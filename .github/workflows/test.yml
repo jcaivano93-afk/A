@@ -23,3 +23,8 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Run regression tests
         run: npm test
+      - name: One-time live 2026 source audit
+        if: github.event_name == 'push' && github.event.head_commit.message == 'Run live 2026 source audit once'
+        env:
+          NFL_SEASON: '2026'
+        run: npm run fetch
