@@ -12,7 +12,8 @@
     "restore:state": "node restore-state.js",
     "restore:data": "node restore-data.js",
     "pack:data": "node pack-data.js",
-    "test": "node --test"
+    "test": "node --test",
+    "audit:data": "node audit-live-data.js"
   },
   "dependencies": {
     "express": "^4.18.0",
