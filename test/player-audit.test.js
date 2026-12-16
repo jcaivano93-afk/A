@@ -1,0 +1,63 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { auditPlayer } = require('../player-audit');
+const G = require('../gaps');
+
+test('returning player with a short recent sample is held for individual verification, not silently discarded', () => {
+  const id = 'returning-wr';
+  const audit = auditPlayer({
+    player: { gsis_id: id, full_name: 'Example Receiver', position: 'WR', team: 'AAA' },
+    studyPlayer: { position: 'WR', fullGames: [
+      { week: 1, team: 'AAA' }, { week: 2, team: 'AAA' }, { week: 3, team: 'AAA' },
+      { week: 4, team: 'AAA' }, { week: 7, team: 'AAA' },
+    ] },
+    snapsByGame: {
+      g7: [{ gsis_id: id, week: 7, team: 'AAA', offense_snaps: 20, snap_share: 0.35 }],
+      g8: [{ gsis_id: id, week: 8, team: 'AAA', offense_snaps: 0, snap_share: 0 }],
+      g9: [{ gsis_id: id, week: 9, team: 'AAA', offense_snaps: 0, snap_share: 0 }],
+    },
+    rosterHistory: [{ gsis_id: id, week: 11, team: 'AAA' }],
+    injuriesRows: [], rosterRows: [], week: 11, depthRank: 3,
+  });
+  assert.equal(audit.status, 'needs_individual_verification');
+  assert.equal(audit.reviewRequired, true);
+  assert.ok(audit.flags.some(f => f.code === 'return_after_absence'));
+  assert.ok(audit.searchQueries.some(q => q.includes('Example Receiver')));
+  assert.equal(audit.decision, 'hold_from_final_picks_until_verified');
+});
+
+test('low snap share and depth rank are context flags, not automatic review holds', () => {
+  const id = 'steady-wr';
+  const fullGames = [1, 2, 3, 4, 5].map(week => ({ week, team: 'AAA' }));
+  const snapsByGame = Object.fromEntries(fullGames.map(g => ['g' + g.week, [
+    { gsis_id: id, week: g.week, team: 'AAA', offense_snaps: 10, snap_share: 0.3 },
+  ]]));
+  const audit = auditPlayer({
+    player: { gsis_id: id, full_name: 'Steady Receiver', position: 'WR', team: 'AAA' },
+    studyPlayer: { position: 'WR', fullGames }, snapsByGame,
+    rosterHistory: [{ gsis_id: id, week: 6, team: 'AAA' }],
+    injuriesRows: [], rosterRows: [], week: 6, depthRank: 4,
+  });
+  assert.equal(audit.reviewRequired, false);
+  assert.ok(audit.flags.some(f => f.code === 'low_recent_snap_share'));
+  assert.ok(audit.flags.some(f => f.code === 'depth_chart_change_or_depth'));
+});
+
+test('confirmed out status remains a hard exclusion', () => {
+  const id = 'out-wr';
+  const audit = auditPlayer({
+    player: { gsis_id: id, full_name: 'Out Receiver', position: 'WR', team: 'AAA' },
+    studyPlayer: { position: 'WR', fullGames: [{ week: 5, team: 'AAA' }, { week: 6, team: 'AAA' }, { week: 7, team: 'AAA' }] },
+    snapsByGame: {}, rosterHistory: [{ gsis_id: id, week: 8, team: 'AAA', game_status: 'Out' }],
+    injuriesRows: [], rosterRows: [{ gsis_id: id, season: 2026, week: 8, game_status: 'Out' }], week: 8,
+  });
+  assert.equal(audit.hardOut, true);
+  assert.equal(audit.decision, 'exclude');
+});
+
+test('sample size, snap share and depth rank no longer independently reject a player', () => {
+  assert.deepEqual(G.eligible({
+    injury: { playable: true }, gamesPlayed: 1, snapShare: 0.1, depthRank: 6, team: 'AAA', week: 10,
+  }), { ok: true, reason: 'eligible_pending_player_audit' });
+});
