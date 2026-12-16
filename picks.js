@@ -3,9 +3,9 @@
 // Market universe is data-driven: only props with an actual player tendency
 // (and at least three observed appearances) become candidates.
 const PROPS_BY_POS = {
-  QB: ['passing_yards','completions','attempts','pass_tds','interceptions','sacks_suffered','pass_rush_yards','rushing_yards','rush_attempts','anytime_td'],
+  QB: ['passing_yards','completions','attempts','pass_tds','interceptions','sacks_suffered','pass_rush_yards','rushing_yards','rush_attempts','kick_returns','kick_return_yards','punt_returns','punt_return_yards','kick_return_tds','punt_return_tds','anytime_td'],
   RB: ['rushing_yards','rush_attempts','rushing_tds','receiving_yards','receptions','targets','receiving_tds','rush_rec_yards','longest_reception','anytime_td'],
-  WR: ['receiving_yards','receptions','targets','receiving_tds','rush_rec_yards','longest_reception','rushing_yards','rush_attempts','anytime_td'],
+  WR: ['receiving_yards','receptions','targets','receiving_tds','rush_rec_yards','longest_reception','rushing_yards','rush_attempts','kick_returns','kick_return_yards','punt_returns','punt_return_yards','kick_return_tds','punt_return_tds','anytime_td'],
   TE: ['receiving_yards','receptions','targets','receiving_tds','rush_rec_yards','longest_reception','rushing_yards','rush_attempts','anytime_td'],
   FB: ['rushing_yards','rush_attempts','rushing_tds','receiving_yards','receptions','targets','anytime_td'],
   EDGE: ['sacks','qb_hits','tackles_for_loss','tackles_solo','tackles_assisted','tackles_combined','forced_fumbles','fumble_recoveries','def_interceptions','passes_defended','def_tds'],
@@ -16,7 +16,7 @@ const PROPS_BY_POS = {
   DE: ['sacks','qb_hits','tackles_for_loss','tackles_solo','tackles_assisted','tackles_combined','forced_fumbles','fumble_recoveries','def_interceptions','passes_defended','def_tds'],
   DT: ['sacks','qb_hits','tackles_for_loss','tackles_solo','tackles_assisted','tackles_combined','forced_fumbles','fumble_recoveries','def_interceptions','passes_defended','def_tds'],
   LB: ['tackles_solo','tackles_assisted','tackles_combined','sacks','qb_hits','tackles_for_loss','forced_fumbles','fumble_recoveries','def_interceptions','passes_defended','def_tds'],
-  DB: ['tackles_solo','tackles_assisted','tackles_combined','def_interceptions','passes_defended','forced_fumbles','fumble_recoveries','def_tds'],
+  DB: ['tackles_solo','tackles_assisted','tackles_combined','def_interceptions','passes_defended','forced_fumbles','fumble_recoveries','kick_returns','kick_return_yards','punt_returns','punt_return_yards','def_tds'],
   CB: ['tackles_solo','tackles_assisted','tackles_combined','def_interceptions','passes_defended','forced_fumbles','fumble_recoveries','def_tds'],
   S: ['tackles_solo','tackles_assisted','tackles_combined','def_interceptions','passes_defended','forced_fumbles','fumble_recoveries','def_tds'],
   FS: ['tackles_solo','tackles_assisted','tackles_combined','def_interceptions','passes_defended','forced_fumbles','fumble_recoveries','def_tds'],
