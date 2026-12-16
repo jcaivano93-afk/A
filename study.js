@@ -188,11 +188,58 @@ function buildPlayerTendencies({ stats, snapsByGame, scheduleByGame, cutoffWeek 
     }
     out[id] = {
       position: p.position, team: p.team, nGames: p.games.length, roleChange, tendencies,
-      recentGames: p.games.slice(-5).map(g => ({ week: g.week, opponent: otherTeam(scheduleByGame, g.game_id, g.team), stats: g.stats })),
-      fullGames: p.games.map(g => ({ week: g.week, opponent: otherTeam(scheduleByGame, g.game_id, g.team), stats: g.stats })),
+      recentGames: p.games.slice(-5).map(g => ({ game_id: g.game_id, week: g.week, opponent: otherTeam(scheduleByGame, g.game_id, g.team), stats: g.stats })),
+      fullGames: p.games.map(g => ({ game_id: g.game_id, week: g.week, opponent: otherTeam(scheduleByGame, g.game_id, g.team), stats: g.stats })),
     };
   }
   return out;
+}
+
+function buildLongestReceptionTendencies({ players, pbp, cutoffWeek }) {
+  // A longest catch is a play-level statistic: derive it from completed passes,
+  // not from season receiving yards or an average of player-level box scores.
+  const longestByPlayerGame = new Map();
+  for (const play of pbp || []) {
+    if (!play || Number(play.week) > cutoffWeek || Number(play.complete_pass) !== 1) continue;
+    const playerId = play.receiver_player_id || play.receiver_id || null;
+    const gameId = play.game_id || null;
+    const yards = Number(play.yards_gained);
+    if (!playerId || !gameId || !Number.isFinite(yards)) continue;
+    const key = `${playerId}|${gameId}`;
+    longestByPlayerGame.set(key, Math.max(longestByPlayerGame.get(key) ?? 0, yards));
+  }
+
+  for (const [id, player] of Object.entries(players || {})) {
+    const games = player.fullGames || [];
+    if (!games.length) continue;
+    const values = games.map(game => longestByPlayerGame.get(`${id}|${game.game_id}`) ?? 0);
+    const weeks = games.map(game => Number(game.week));
+    const weights = weeks.map(week => recencyWeight(week, cutoffWeek, HALF_LIFE));
+    const weightSum = weights.reduce((a, b) => a + b, 0);
+    const weightedMean = weightSum
+      ? values.reduce((sum, value, i) => sum + value * weights[i], 0) / weightSum
+      : mean(values);
+    const last5 = values.slice(-5);
+    const seasonMean = mean(values);
+    const slope = linregSlope(last5);
+    player.tendencies.longest_reception = {
+      n: values.length,
+      mean: +seasonMean.toFixed(2),
+      weightedMean: +weightedMean.toFixed(2),
+      median: +median(values).toFixed(2),
+      low: Math.min(...values),
+      high: Math.max(...values),
+      last5,
+      last5Mean: +mean(last5).toFixed(2),
+      last5vsSeason: seasonMean ? +((mean(last5) - seasonMean) / seasonMean).toFixed(3) : null,
+      trend: trendLabel(slope, seasonMean),
+      slope: +slope.toFixed(3),
+      roleChange: player.roleChange,
+      recentSnapShare: player.tendencies.snap_share?.recentMean ?? player.tendencies.snap_share?.weightedMean ?? null,
+      earlierSnapShare: player.tendencies.snap_share?.weightedMean ?? null,
+    };
+  }
+  return players;
 }
 
 function buildSnapShareTendency({ snapsByGame, cutoffWeek }) {
@@ -289,6 +336,7 @@ function buildStudy(input) {
   const cut = cutoffWeek != null ? cutoffWeek : currentWeek;
   const defenseRanks = buildDefenseRanks({ stats, scheduleByGame, cutoffWeek: cut });
   const players = buildPlayerTendencies({ stats, snapsByGame, scheduleByGame, cutoffWeek: cut });
+  buildLongestReceptionTendencies({ players, pbp, cutoffWeek: cut });
 
   const snapShares = buildSnapShareTendency({ snapsByGame, cutoffWeek: cut });
   for (const id in players) if (snapShares[id]) players[id].tendencies.snap_share = snapShares[id];
@@ -333,4 +381,4 @@ function buildStudy(input) {
 function loadStudy() { try { return JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')); } catch (e) { return null; } }
 function saveStudy(s) { fs.writeFileSync(STATE_FILE, JSON.stringify(s, null, 2)); }
 
-module.exports = { buildStudy, loadStudy, saveStudy, buildDefenseRanks, buildPlayerTendencies, buildSnapShareTendency, buildPlayerTdByType, buildLeagueAvg, updatePropTrust, newPropTrust, recencyWeight, mean, median, linregSlope, trendLabel, HALF_LIFE, HALF_LIFE_ROLE, SHRINK_K, ROLE_DELTA, TRUST_PRIOR, TRUST_STRENGTH };
+module.exports = { buildStudy, loadStudy, saveStudy, buildDefenseRanks, buildPlayerTendencies, buildLongestReceptionTendencies, buildSnapShareTendency, buildPlayerTdByType, buildLeagueAvg, updatePropTrust, newPropTrust, recencyWeight, mean, median, linregSlope, trendLabel, HALF_LIFE, HALF_LIFE_ROLE, SHRINK_K, ROLE_DELTA, TRUST_PRIOR, TRUST_STRENGTH };
