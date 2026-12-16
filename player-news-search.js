@@ -39,7 +39,7 @@ async function searchPlayerNews({ audit, gameId, kickoffIso, fetchImpl = fetch }
     const kickoff = kickoffIso ? new Date(kickoffIso).getTime() : Infinity;
     const preKickoff = all.filter(item => item.publishedAt && new Date(item.publishedAt).getTime() < kickoff);
     const currentSeason = preKickoff.filter(item => new Date(item.publishedAt).getUTCFullYear() === 2026);
-    const results = currentSeason.slice(0, 8);
+    const results = currentSeason.sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt)).slice(0, 8);
     G.recordSearch({
       gameId, gsisId: audit.gsis_id, query, resultUrl: results[0]?.url || null,
       sources: results, publishedAt: results[0]?.publishedAt || null, kickoffIso,
