@@ -7,7 +7,7 @@ const SEASON = Number(process.env.NFL_SEASON || 2026);
 const DATA_DIR = path.join(__dirname, 'data');
 fs.mkdirSync(DATA_DIR, { recursive: true });
 const URLS = {
-  stats_player: `https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_reg_${SEASON}.csv.gz`,
+  stats_player: `https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_${SEASON}.csv.gz`,
   pbp: `https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_${SEASON}.csv.gz`,
   snap_counts: `https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_${SEASON}.csv.gz`,
   schedules: 'https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv',
