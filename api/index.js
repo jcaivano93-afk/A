@@ -11,7 +11,7 @@ function snapshotKey(url) {
   if (p === '/api/data') return 'data.json';
   if (p === '/api/automation') return 'automation.json';
   if (p === '/api/results/all') return 'results/all.json';
-  let m = p.match(/^\/api\/(picks|games|results)\/(\d{1,2})$/);
+  let m = p.match(/^\/api\/(picks|props|games|results)\/(\d{1,2})$/);
   if (m) return `${m[1]}/${m[2]}.json`;
   m = p.match(/^\/api\/matchup\/([^/]+)\/([^/]+)$/);
   if (m) return `matchups/${encodeURIComponent(decodeURIComponent(m[1]))}/${encodeURIComponent(decodeURIComponent(m[2]))}.json`;
