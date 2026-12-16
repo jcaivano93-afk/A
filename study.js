@@ -160,22 +160,46 @@ function buildPlayerTendencies({ stats, snapsByGame, scheduleByGame, cutoffWeek 
     RB: ['rushing_yards', 'rush_attempts', 'receiving_yards', 'receptions', 'rush_rec_yards', 'longest_reception'],
     WR: ['receiving_yards', 'receptions', 'rush_rec_yards', 'longest_reception'],
     TE: ['receiving_yards', 'receptions', 'rush_rec_yards', 'longest_reception'],
+    DL: ['sacks','qb_hits','tackles_for_loss','tackles_solo','tackles_assisted','tackles_combined','forced_fumbles','fumble_recoveries','def_interceptions','passes_defended','def_tds'],
+    DE: ['sacks','qb_hits','tackles_for_loss','tackles_solo','tackles_assisted','tackles_combined','forced_fumbles','fumble_recoveries','def_interceptions','passes_defended','def_tds'],
+    DT: ['sacks','qb_hits','tackles_for_loss','tackles_solo','tackles_assisted','tackles_combined','forced_fumbles','fumble_recoveries','def_interceptions','passes_defended','def_tds'],
+    EDGE: ['sacks','qb_hits','tackles_for_loss','tackles_solo','tackles_assisted','tackles_combined','forced_fumbles','fumble_recoveries','def_interceptions','passes_defended','def_tds'],
+    NT: ['sacks','qb_hits','tackles_for_loss','tackles_solo','tackles_assisted','tackles_combined','forced_fumbles','fumble_recoveries','def_interceptions','passes_defended','def_tds'],
+    LB: ['tackles_solo','tackles_assisted','tackles_combined','sacks','qb_hits','tackles_for_loss','forced_fumbles','fumble_recoveries','def_interceptions','passes_defended','def_tds'],
+    ILB: ['tackles_solo','tackles_assisted','tackles_combined','sacks','qb_hits','tackles_for_loss','forced_fumbles','fumble_recoveries','def_interceptions','passes_defended','def_tds'],
+    OLB: ['tackles_solo','tackles_assisted','tackles_combined','sacks','qb_hits','tackles_for_loss','forced_fumbles','fumble_recoveries','def_interceptions','passes_defended','def_tds'],
+    DB: ['tackles_solo','tackles_assisted','tackles_combined','def_interceptions','passes_defended','forced_fumbles','fumble_recoveries','def_tds'],
+    CB: ['tackles_solo','tackles_assisted','tackles_combined','def_interceptions','passes_defended','forced_fumbles','fumble_recoveries','def_tds'],
+    S: ['tackles_solo','tackles_assisted','tackles_combined','def_interceptions','passes_defended','forced_fumbles','fumble_recoveries','def_tds'],
+    FS: ['tackles_solo','tackles_assisted','tackles_combined','def_interceptions','passes_defended','forced_fumbles','fumble_recoveries','def_tds'],
+    SS: ['tackles_solo','tackles_assisted','tackles_combined','def_interceptions','passes_defended','forced_fumbles','fumble_recoveries','def_tds'],
+    K: ['fg_made','fg_att','fg_long','kicking_points','xp_made','xp_att'],
+    P: ['punt_attempts','punt_yards','punt_avg','punt_long'],
   };
   for (const [gameId, rows] of Object.entries(snapsByGame || {})) {
     for (const snap of rows || []) {
       const id = snap.gsis_id || snap.player_id;
       const position = String(snap.position || '').toUpperCase();
       if (!id || !zeroStatsByPosition[position] || Number(snap.week) > cutoffWeek) continue;
-      const offensiveSnaps = Number(snap.offense_snaps ?? snap.offensive_snaps ?? 0);
-      const offensiveShare = Number(snap.offense_pct ?? snap.offense_snap_pct ?? snap.snap_share ?? 0);
-      if (!(offensiveSnaps > 0 || offensiveShare > 0)) continue;
+      const defensiveSnaps = Number(snap.defense_snaps ?? 0);
+      const defensiveShare = Number(snap.defense_pct ?? 0);
+      const specialTeamsSnaps = Number(snap.st_snaps ?? snap.special_teams_snaps ?? 0);
+      const specialTeamsShare = Number(snap.st_pct ?? snap.special_teams_pct ?? 0);
+      const isDefense = ['DL','DE','DT','EDGE','NT','LB','ILB','OLB','DB','CB','S','FS','SS'].includes(position);
+      const isSpecialTeams = position === 'K' || position === 'P';
+      const participated = isDefense
+        ? (defensiveSnaps > 0 || defensiveShare > 0)
+        : isSpecialTeams
+          ? (specialTeamsSnaps > 0 || specialTeamsShare > 0)
+          : (Number(snap.offense_snaps ?? snap.offensive_snaps ?? 0) > 0 || Number(snap.offense_pct ?? snap.offense_snap_pct ?? snap.snap_share ?? 0) > 0);
+      if (!participated) continue;
       const key = `${id}|${gameId}`;
       if (seenPlayerGames.has(key)) continue;
       const zeroStats = Object.fromEntries(zeroStatsByPosition[position].map(stat => [stat, 0]));
       const game = {
         gsis_id: id, game_id: gameId, week: Number(snap.week),
         team: snap.team || snap.recent_team || null, position,
-        stats: zeroStats, appearanceSource: 'offensive_snaps_only',
+        stats: zeroStats, appearanceSource: isDefense ? 'defense_snaps_only' : (isSpecialTeams ? 'special_teams_snaps_only' : 'offensive_snaps_only'),
       };
       if (!byPlayer[id]) byPlayer[id] = { gsis_id: id, position, team: game.team, games: [] };
       byPlayer[id].games.push(game);
