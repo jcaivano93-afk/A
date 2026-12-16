@@ -79,7 +79,7 @@ function adjudicateSources({ audit, sources, kickoffIso }) {
     const host = hostOf(source.finalUrl || source.url);
     const official = isOfficialHost(host);
     const outSignal = containsPhrase(context, ['ruled out', 'will not play', 'inactive for', 'placed on injured reserve', 'placed on ir', 'season ending injured reserve', 'suspended for']);
-    const activeSignal = containsPhrase(context, ['will play', 'expected to play', 'active for sunday', 'active for monday', 'active for thursday', 'will be active', 'cleared to play', 'activated from injured reserve', 'elevated to the active roster', 'elevated from the practice squad']);
+    const activeSignal = containsPhrase(context, ['will play', 'expected to play', 'active for sunday', 'active for monday', 'active for thursday', 'active for saturday', 'active for the game', 'will be active', 'cleared to play', 'activated from injured reserve', 'elevated to the active roster', 'elevated from the practice squad']);
     const roleSignal = containsPhrase(context, ['will start', 'expected to start', 'named the starter', 'will serve as the starter', 'starting running back', 'starting wide receiver', 'starting tight end']);
     const practiceSignal = containsPhrase(context, ['full participant', 'full practice', 'returned to practice']);
     const identityAndTime = nameMatch && teamMatch && beforeKickoff;
@@ -117,7 +117,7 @@ function adjudicateSources({ audit, sources, kickoffIso }) {
       resolved = true; reason = 'official source confirms starting role';
     } else if (flag.code === 'low_recent_snap_share' && role) {
       resolved = true; reason = 'official source confirms current starting role; retain low-snap history as a caution';
-    } else if (flag.code === 'short_history' && available && audit.gamesInStudy >= 1) {
+    } else if (flag.code === 'short_history' && available) {
       resolved = true; reason = 'official source confirms current game availability; small statistical sample remains a projection limitation';
     }
     const item = { code: flag.code, resolved, reason };
