@@ -1,6 +1,7 @@
 'use strict';
 const { get } = require('@vercel/blob');
 const zlib = require('zlib');
+const { isAllowedPropForPosition } = require('../prop-catalog');
 const { app } = require('../server');
 let snapshotPromise;
 
@@ -29,6 +30,30 @@ async function loadSnapshot() {
   }
   return snapshotPromise;
 }
+function cleanCandidate(candidate) {
+  if (!candidate || !candidate.player) return null;
+  return isAllowedPropForPosition(candidate.player.position, candidate.prop) ? candidate : null;
+}
+
+function filterSnapshotPayload(key, payload) {
+  if (key.startsWith('props/')) {
+    const props = (payload?.props || []).map(cleanCandidate).filter(Boolean);
+    return { ...payload, total: props.length, props };
+  }
+  if (key.startsWith('picks/')) {
+    const picks = (payload?.picks || []).map(card => {
+      const pick = card?.pick;
+      if (!pick) return card;
+      const candidates = (pick.candidateProps || [pick]).map(cleanCandidate).filter(Boolean);
+      if (!candidates.length) return null;
+      const selected = cleanCandidate(pick) || candidates[0];
+      return { ...card, pick: { ...selected, candidateProps: candidates, candidateCount: candidates.length } };
+    }).filter(Boolean);
+    return { ...payload, picks };
+  }
+  return payload;
+}
+
 module.exports = async function handler(req, res) {
   try {
     if (req.method === 'POST' && req.url.split('?')[0] === '/api/slip/combine') return app(req, res);
@@ -41,7 +66,7 @@ module.exports = async function handler(req, res) {
     }
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     res.setHeader('Cache-Control', 'no-store');
-    return res.status(200).json(snapshot[key]);
+    return res.status(200).json(filterSnapshotPayload(key, snapshot[key]));
   } catch (err) {
     console.error('Gridiron Edge snapshot read failed:', err);
     return res.status(503).json({ error: 'Unable to read the validated NFL snapshot', code: 'SNAPSHOT_NOT_READY', detail: err.message });
