@@ -74,7 +74,8 @@ async function runPreKickoff(ctx, gameId) {
     const game = ctx.scheduleByGame[gameId]; if (!game) throw new Error(`unknown game ${gameId}`);
     await astep(run, 'refresh', async () => { await ctx.refreshInjuryFiles({ bypassCache: true }); return 'fresh'; });
     const resolution = await astep(run, 're-resolve-and-audit-players', async () => {
-      const roster = ctx.rowsByGame[gameId] || [], out = [], audits = [];
+      const { isExcludedPlayer } = require('./prop-catalog');
+      const roster = (ctx.rowsByGame[gameId] || []).filter(r => !isExcludedPlayer(r)), out = [], audits = [];
       const PlayerAudit = require('./player-audit');
       const NewsSearch = require('./player-news-search');
       for (const r of roster) {
