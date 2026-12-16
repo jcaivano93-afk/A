@@ -38,9 +38,9 @@ function auditPlayer({ player, studyPlayer, snapsByGame = {}, rosterHistory = []
   if (!studyPlayer || games.length < 3) flags.push({ code: 'short_history', severity: 'review', detail: `Only ${games.length} verified player game appearances are in the study history.` });
   if (gap != null && (interveningTeamGames != null ? interveningTeamGames > 0 : gap >= 2)) flags.push({ code: 'return_after_absence', severity: 'review', detail: `Last recorded appearance was week ${priorWeek}; ${interveningTeamGames == null ? 'the gap needs review' : interveningTeamGames + ' team game(s) occurred'} before week ${week}.` });
   if (teams.length > 1) flags.push({ code: 'team_change', severity: 'review', detail: `Season records show multiple teams: ${teams.join(', ')}.` });
-  if (recentShare != null && recentShare < 0.4) flags.push({ code: 'low_recent_snap_share', severity: 'context', detail: `Recent three-appearance offensive snap share is ${Math.round(recentShare * 100)}%.` });
+  if (recentShare != null && recentShare < 0.4) flags.push({ code: 'low_recent_snap_share', severity: 'review', detail: `Recent three-appearance offensive snap share is ${Math.round(recentShare * 100)}%.` });
   if (recentShare != null && earlierShare != null && recentShare - earlierShare >= 0.2) flags.push({ code: 'role_increase', severity: 'review', detail: `Recent snap share rose from ${Math.round(earlierShare * 100)}% to ${Math.round(recentShare * 100)}%.` });
-  if (depthRank != null && Number(depthRank) > 2) flags.push({ code: 'depth_chart_change_or_depth', severity: 'context', detail: `Listed depth rank is ${depthRank}; verify current role against snaps.` });
+  if (depthRank != null && Number(depthRank) > 2) flags.push({ code: 'depth_chart_change_or_depth', severity: 'review', detail: `Listed depth rank is ${depthRank}; verify current role against snaps.` });
   if (currentSnapCount > 0 && !games.some(g => Number(g.week) === Number(week))) {
     flags.push({ code: 'current_week_snap_without_stats', severity: 'review', detail: 'Offensive snaps exist without a matching player-stat appearance row.' });
   }
