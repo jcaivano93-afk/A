@@ -17,41 +17,113 @@ function trendLabel(slope, ym) { if (ym == null || ym === 0) return 'steady'; co
 function otherTeam(scheduleByGame, game_id, team) { const g = scheduleByGame[game_id]; if (!g) return null; if (g.home_team === team) return g.away_team; if (g.away_team === team) return g.home_team; return null; }
 
 function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek }) {
-  const buckets = {};
-  for (const s of stats) {
-    if (s.week > cutoffWeek) continue;
-    const defTeam = otherTeam(scheduleByGame, s.game_id, s.team);
-    if (!defTeam) continue;
-    for (const stat of Object.keys(s.stats || {})) {
-      const v = s.stats[stat];
-      if (v == null) continue;
-      if (!buckets[s.position]) buckets[s.position] = {};
-      if (!buckets[s.position][stat]) buckets[s.position][stat] = {};
-      if (!buckets[s.position][stat][defTeam]) buckets[s.position][stat][defTeam] = { values: [], weeks: [] };
-      buckets[s.position][stat][defTeam].values.push(v);
-      buckets[s.position][stat][defTeam].weeks.push(s.week);
+  // Build game-level offensive totals first. Averaging player rows gives extra
+  // weight to games with more participating players and is not a defensive
+  // per-game allowance calculation.
+  const offenseTotals = new Map();
+  const teamGameRows = new Set();
+  const statNames = new Set();
+
+  for (const row of stats || []) {
+    if (!row || !row.game_id || !row.team || !row.position || Number(row.week) > cutoffWeek) continue;
+    const rawPos = String(row.position).toUpperCase();
+    const pos = rawPos === 'FB' ? 'RB' : rawPos;
+    if (!['QB', 'RB', 'WR', 'TE'].includes(pos)) continue;
+    const team = String(row.team).toUpperCase();
+    const gameId = String(row.game_id);
+    teamGameRows.add(`${gameId}|${team}`);
+    const key = `${gameId}|${team}|${pos}`;
+    if (!offenseTotals.has(key)) offenseTotals.set(key, {});
+    const totals = offenseTotals.get(key);
+    for (const [stat, rawValue] of Object.entries(row.stats || {})) {
+      if (rawValue == null || rawValue === '') continue;
+      const value = Number(rawValue);
+      if (!Number.isFinite(value)) continue;
+      totals[stat] = (totals[stat] || 0) + value;
+      statNames.add(stat);
     }
   }
+
+  const scheduled = Object.values(scheduleByGame || {})
+    .filter(g => g && g.game_id && Number(g.week) <= cutoffWeek &&
+      String(g.season_type || g.game_type || 'REG').toUpperCase() === 'REG')
+    .sort((a, b) => {
+      const da = Date.parse(a.kickoff_iso || a.gameday || '') || 0;
+      const db = Date.parse(b.kickoff_iso || b.gameday || '') || 0;
+      return da - db || Number(a.week) - Number(b.week) || String(a.game_id).localeCompare(String(b.game_id));
+    });
+
+  const defenseGames = {};
+  const missingGames = {};
+  for (const game of scheduled) {
+    const home = String(game.home_team || '').toUpperCase();
+    const away = String(game.away_team || '').toUpperCase();
+    if (!home || !away) continue;
+    for (const [defense, offense] of [[home, away], [away, home]]) {
+      const key = `${game.game_id}|${offense}`;
+      if (!teamGameRows.has(key)) {
+        (missingGames[defense] ||= []).push({ game_id: game.game_id, week: Number(game.week), opponent: offense });
+        continue;
+      }
+      const totals = {};
+      for (const pos of ['QB', 'RB', 'WR', 'TE']) {
+        totals[pos] = offenseTotals.get(`${game.game_id}|${offense}|${pos}`) || {};
+      }
+      (defenseGames[defense] ||= []).push({
+        game_id: game.game_id,
+        week: Number(game.week),
+        date: game.gameday || game.kickoff_iso || null,
+        opponent: offense,
+        totals,
+      });
+    }
+  }
+
   const ranks = {};
-  for (const pos in buckets) {
+  const positions = ['QB', 'RB', 'WR', 'TE'];
+  for (const pos of positions) {
     ranks[pos] = {};
-    for (const stat in buckets[pos]) {
+    for (const stat of statNames) {
+      const rows = [];
+      for (const [team, games] of Object.entries(defenseGames)) {
+        if (!games.length) continue;
+        const values = games.map(g => Number(g.totals[pos]?.[stat] || 0));
+        const recentGames = games.slice(-5);
+        const recentValues = recentGames.map(g => Number(g.totals[pos]?.[stat] || 0));
+        rows.push({
+          team,
+          mean: mean(values),
+          n: values.length,
+          last5Mean: mean(recentValues),
+          last5N: recentValues.length,
+          gameLog: games.map((g, i) => ({
+            game_id: g.game_id, week: g.week, date: g.date, opponent: g.opponent, allowed: values[i],
+          })),
+          missingGames: (missingGames[team] || []).slice(),
+        });
+      }
+      if (!rows.length) continue;
+      rows.sort((a, b) => a.mean - b.mean || a.team.localeCompare(b.team));
+      const seasonRanks = new Map(rows.map((r, i) => [r.team, i + 1]));
+      const recentSorted = rows.slice().sort((a, b) => a.last5Mean - b.last5Mean || a.team.localeCompare(b.team));
+      const recentRanks = new Map(recentSorted.map((r, i) => [r.team, i + 1]));
       ranks[pos][stat] = {};
-      const teams = Object.keys(buckets[pos][stat]);
-      const rows = teams.map(t => {
-        const b = buckets[pos][stat][t];
-        const last5 = b.weeks.map((w, i) => ({ w, v: b.values[i] })).filter(x => x.w > cutoffWeek - 5).map(x => x.v);
-        return { team: t, mean: mean(b.values), n: b.values.length, last5Mean: mean(last5) };
-      });
-      rows.sort((a, b) => a.mean - b.mean);
-      rows.forEach((r, i) => {
-        ranks[pos][stat][r.team] = { rank: i + 1, allowed: +r.mean.toFixed(2), last5Allowed: r.last5Mean != null ? +r.last5Mean.toFixed(2) : null, n: r.n };
-      });
+      for (const r of rows) {
+        ranks[pos][stat][r.team] = {
+          rank: seasonRanks.get(r.team),
+          allowed: +r.mean.toFixed(2),
+          last5Rank: recentRanks.get(r.team),
+          last5Allowed: r.last5Mean != null ? +r.last5Mean.toFixed(2) : null,
+          n: r.n,
+          last5N: r.last5N,
+          gameLog: r.gameLog,
+          missingGames: r.missingGames,
+        };
+      }
     }
   }
   return ranks;
 }
-
 function buildPlayerTendencies({ stats, snapsByGame, scheduleByGame, cutoffWeek }) {
   const byPlayer = {};
   for (const s of stats) {
