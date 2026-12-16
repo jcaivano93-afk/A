@@ -2,9 +2,9 @@
 
 const PROPS_BY_POS = {
   QB: ['passing_yards','pass_tds','pass_rush_yards','interceptions','longest_completion','rushing_yards','longest_rush','rush_attempts','anytime_td'],
-  RB: ['rushing_yards','longest_rush','rush_attempts','receiving_yards','rush_rec_yards','anytime_td'],
-  WR: ['receiving_yards','rush_rec_yards','anytime_td'],
-  TE: ['receiving_yards','rush_rec_yards','anytime_td'],
+  RB: ['rushing_yards','longest_rush','rush_attempts','receiving_yards','rush_rec_yards','longest_reception','anytime_td'],
+  WR: ['receiving_yards','rush_rec_yards','longest_reception','anytime_td'],
+  TE: ['receiving_yards','rush_rec_yards','longest_reception','anytime_td'],
   K: ['fg_made','kicking_points','xp_made'],
   EDGE: ['sacks'], DE: ['sacks'], DT: ['sacks'], OLB: ['sacks'], LB: ['sacks'], CB: [], S: [],
 };
