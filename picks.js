@@ -158,7 +158,7 @@ function pickGame({ gameId, study, propTrust, eligiblePlayers, gameCtx, tdContex
   // Preserve the legacy best-pick fields while exposing the complete ranked
   // market/player candidate set to the app and snapshot for research review.
   const best = candidates[0];
-  best.candidateProps = candidates;
+  best.candidateProps = candidates.map(candidate => ({ ...candidate }));
   best.candidateCount = candidates.length;
   return best;
 }
