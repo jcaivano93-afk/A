@@ -76,6 +76,8 @@ function normalizeStats(rows) {
     stats.fumble_recoveries = Number(r.fumble_recovery_own || 0) + Number(r.fumble_recovery_opp || 0);
     stats.fumbles_lost = Number(r.fumbles_lost_total ?? (Number(r.sack_fumbles_lost || 0) + Number(r.rushing_fumbles_lost || 0) + Number(r.receiving_fumbles_lost || 0)));
     stats.tackles_combined = Number(r.def_tackles_solo || 0) + Number(r.def_tackle_assists || 0);
+    stats.return_yards = Number(r.punt_return_yards || 0) + Number(r.kickoff_return_yards || 0);
+    stats.return_attempts = Number(r.punt_returns || 0) + Number(r.kickoff_returns || 0);
     stats.pass_rush_yards = (stats.passing_yards || 0) + (stats.rushing_yards || 0);
     stats.rush_rec_yards = (stats.rushing_yards || 0) + (stats.receiving_yards || 0);
     return { ...r, stats };
