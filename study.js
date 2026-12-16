@@ -122,7 +122,8 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek }) {
       ranks[pos][stat] = {};
       for (const r of rows) {
         ranks[pos][stat][r.team] = {
-          rank: seasonRanks.get(r.team) ?? null,\n          seasonComplete: r.n === r.seasonScheduledN,
+          rank: seasonRanks.get(r.team) ?? null,
+          seasonComplete: r.n === r.seasonScheduledN,
           allowed: +r.mean.toFixed(2),
           last5Rank: recentRanks.get(r.team) ?? null,
           last5Allowed: r.last5Mean != null ? +r.last5Mean.toFixed(2) : null,
