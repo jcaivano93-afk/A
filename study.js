@@ -163,6 +163,8 @@ function buildPlayerTendencies({ stats, snapsByGame, scheduleByGame, cutoffWeek 
     DL: ['tackles_combined', 'tackles_solo', 'tackles_assists', 'sacks', 'tackles_for_loss', 'qb_hits', 'forced_fumbles', 'fumble_recoveries', 'defensive_interceptions', 'passes_defended', 'defensive_tds'],
     LB: ['tackles_combined', 'tackles_solo', 'tackles_assists', 'sacks', 'tackles_for_loss', 'qb_hits', 'forced_fumbles', 'fumble_recoveries', 'defensive_interceptions', 'passes_defended', 'defensive_tds'],
     DB: ['tackles_combined', 'tackles_solo', 'tackles_assists', 'defensive_interceptions', 'passes_defended', 'forced_fumbles', 'fumble_recoveries', 'defensive_tds'],
+    K: ['fg_made', 'fg_attempts', 'fg_long', 'xp_made', 'xp_attempts', 'kicking_points'],
+    P: ['punts', 'punt_yards', 'punt_inside_20', 'punt_touchbacks'],
   };
   for (const [gameId, rows] of Object.entries(snapsByGame || {})) {
     for (const snap of rows || []) {
