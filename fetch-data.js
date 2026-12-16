@@ -23,6 +23,56 @@ const PLAYER_FIELDS = ['gsis_id','espn_id','pfr_id','display_name','short_name',
 const DEPTH_FIELDS = ['season','dt','gsis_id','position','depth_team','club_code','team'];
 function selectFields(row, fields) { const out = {}; for (const k of fields) if (row[k] !== undefined) out[k] = row[k]; return out; }
 function seasonRows(rows) { return rows.filter(r => r.season == null || Number(r.season) === SEASON); }
+const REQUIRED_FIELDS = {
+  "stats_player": [
+    "player_id",
+    "game_id",
+    "season",
+    "week",
+    "season_type",
+    "team",
+    "position",
+    "completions",
+    "attempts",
+    "passing_yards",
+    "passing_tds",
+    "passing_interceptions",
+    "sacks_suffered",
+    "carries",
+    "rushing_yards",
+    "receptions",
+    "targets",
+    "receiving_yards"
+  ],
+  "pbp": [
+    "game_id",
+    "season_type",
+    "week",
+    "play_id",
+    "posteam",
+    "defteam",
+    "play_type",
+    "receiver_player_id",
+    "complete_pass",
+    "yards_gained"
+  ],
+  "schedules": [
+    "game_id",
+    "season",
+    "game_type",
+    "week",
+    "gameday",
+    "home_team",
+    "away_team"
+  ]
+};
+function validateSchema(name, rows) {
+  const required = REQUIRED_FIELDS[name];
+  if (!required || !rows.length) return;
+  const columns = new Set(Object.keys(rows[0]));
+  const missing = required.filter(field => !columns.has(field));
+  if (missing.length) throw new Error(`${name} source schema is missing required columns: ${missing.join(', ')}`);
+}
 function compact(name, rows) {
   let out = seasonRows(rows);
   if (name === 'pbp') out = out.filter(r => r.season_type === 'REG').map(r => selectFields(r, PBP_FIELDS));
