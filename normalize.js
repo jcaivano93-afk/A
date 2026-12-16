@@ -4,6 +4,7 @@ const { normalizePosition } = require('./prop-catalog');
 
 const STAT_MAP = {
   passing_yards: 'passing_yards',
+  passing_tds: 'passing_tds',
   pass_tds: 'passing_tds',
   interceptions: 'passing_interceptions',
   completions: 'completions',
