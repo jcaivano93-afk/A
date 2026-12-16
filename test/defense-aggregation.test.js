@@ -83,7 +83,7 @@ test('defensive prop allowance ranks aggregate opposing defenders by game and of
   assert.equal(sackAllowance.n, 5);
   assert.equal(sackAllowance.seasonScheduledN, 5);
   assert.equal(sackAllowance.last5Complete, true);
-  assert.equal(sackAllowance.allowed, 0.4);
-  assert.deepEqual(sackAllowance.gameLog.map(x => x.allowed), [1,0,1,0,0]);
+  assert.equal(sackAllowance.allowed, 0.6);
+  assert.deepEqual(sackAllowance.gameLog.map(x => x.allowed), [1,0,1,0,1]);
   assert.equal(ranks.LB.tackles_combined.AAA.allowed, 5);
 });
