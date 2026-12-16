@@ -22,7 +22,7 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek }) {
   // per-game allowance calculation.
   const offenseTotals = new Map();
   const teamGameRows = new Set();
-  const statNames = new Set();
+  const statNamesByPos = {};
 
   for (const row of stats || []) {
     if (!row || !row.game_id || !row.team || !row.position || Number(row.week) > cutoffWeek) continue;
@@ -40,7 +40,7 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek }) {
       const value = Number(rawValue);
       if (!Number.isFinite(value)) continue;
       totals[stat] = (totals[stat] || 0) + value;
-      statNames.add(stat);
+      (statNamesByPos[pos] ||= new Set()).add(stat);
     }
   }
 
@@ -83,7 +83,7 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek }) {
   const positions = ['QB', 'RB', 'WR', 'TE'];
   for (const pos of positions) {
     ranks[pos] = {};
-    for (const stat of statNames) {
+    for (const stat of (statNamesByPos[pos] || [])) {
       const rows = [];
       for (const [team, games] of Object.entries(defenseGames)) {
         if (!games.length) continue;
