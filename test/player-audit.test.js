@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { auditPlayer } = require('../player-audit');
+const { auditPlayer, verificationPriority } = require('../player-audit');
 const G = require('../gaps');
 
 test('returning player with a short recent sample is held for individual verification, not silently discarded', () => {
@@ -88,4 +88,16 @@ test('a missed scheduled team game triggers individual verification', () => {
   });
   assert.ok(audit.flags.some(f => f.code === 'return_after_absence'));
   assert.equal(audit.reviewRequired, true);
+});
+
+test('returning and newly rostered players outrank ordinary low-snap depth-chart flags for search', () => {
+  const returnAudit = { gsis_id: 'new-player', flags: [
+    { code: 'short_history', severity: 'review' },
+    { code: 'return_after_absence', severity: 'review' },
+  ] };
+  const benchAudit = { gsis_id: 'bench-player', flags: [
+    { code: 'low_recent_snap_share', severity: 'review' },
+    { code: 'depth_chart_change_or_depth', severity: 'review' },
+  ] };
+  assert.ok(verificationPriority(returnAudit) > verificationPriority(benchAudit));
 });
