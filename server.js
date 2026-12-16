@@ -140,14 +140,23 @@ function buildPicksForWeek(week) {
   const tdContext = STATE.STUDY.tdDefense ? { tdDefense: STATE.STUDY.tdDefense, teamTendency: STATE.STUDY.teamTendency, redZone: STATE.STUDY.redZone, leagueAvg: STATE.STUDY.leagueAvg } : null;
   const weights = (() => { try { return require('./tune').loadWeights(); } catch (e) { return null; } })() || require('./tuning').DEFAULT_WEIGHTS;
 
+  const statWeekCounts = STATE.STATS.reduce((out, r) => { const w = Number(r.week); out[w] = (out[w] || 0) + 1; return out; }, {});
+  const diagnostics = { week, games: games.length, statRows: STATE.STATS.length, statWeekCounts,
+    rosterRows: Object.values(STATE.WEEKLY_ROSTER_BY_GAME).reduce((n, rows) => n + rows.length, 0),
+    studyPlayers: Object.keys(STATE.STUDY.players).length,
+    studyGames: Object.values(STATE.STUDY.players).reduce((out, p) => { const n = p.nGames || 0; out[n] = (out[n] || 0) + 1; return out; }, {}) };
+  const rejectionCounts = {};
+  let rosterTotal = 0, eligibleTotal = 0, candidatesWithStudy = 0;
   for (const g of games) {
     const roster = STATE.WEEKLY_ROSTER_BY_GAME[g.game_id] || [];
     const eligible = [];
+    rosterTotal += roster.length;
     for (const r of roster) {
       const inj = G.reconcileInjury({ injuriesRows: STATE.INJURIES, rosterRows: STATE.ROSTERS, gsisId: r.gsis_id, week });
       const sp = STATE.STUDY.players[r.gsis_id];
       const el = G.eligible({ gamesPlayed: sp?.nGames || 0, snapShare: sp?.tendencies?.snap_share?.last5Mean, depthRank: r.depth_rank, injury: inj, team: r.team, week });
-      if (el.ok) eligible.push({ ...r, injury: inj });
+      if (el.ok) { eligible.push({ ...r, injury: inj }); eligibleTotal++; if (sp) candidatesWithStudy++; }
+      else rejectionCounts[el.reason] = (rejectionCounts[el.reason] || 0) + 1;
     }
     if (!eligible.length) continue;
     const pick = P.pickGame({ gameId: g.game_id, study: STATE.STUDY, propTrust: STATE.PROP_TRUST, eligiblePlayers: eligible, weights, gameCtx: { roof: g.roof, spread: g.spread_line, homeTeam: g.home_team, awayTeam: g.away_team }, tdContext, pbpByGame: STATE.PBP_BY_GAME, ftnByGame: STATE.FTN_BY_GAME, playersByGsis: STATE.PLAYERS_BY_GSIS });
@@ -158,6 +167,11 @@ function buildPicksForWeek(week) {
       STATE.PICKS_BY_GAME[g.game_id] = pick;
     }
   }
+  diagnostics.rosterForWeekGames = rosterTotal;
+  diagnostics.eligiblePlayers = eligibleTotal;
+  diagnostics.eligibleWithStudy = candidatesWithStudy;
+  diagnostics.rejectionCounts = rejectionCounts;
+  console.log('PICK_DIAGNOSTICS ' + JSON.stringify(diagnostics));
   console.log(`Built ${Object.keys(STATE.PICKS_BY_GAME).length} picks for week ${week}`);
 }
 
