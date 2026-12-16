@@ -30,6 +30,13 @@ const COUNT_PROPS = new Set([
 const DEFENSIVE_POSITIONS = new Set(['DL', 'LB', 'DB']);
 const ALLOWED_DEFENSIVE_PROPS = new Set(['sacks']);
 
+function isExcludedPlayer(player) {
+  if (!player) return false;
+  const name = String(player.full_name || player.display_name || player.name || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\\s+/g, ' ').trim();
+  const team = String(player.team || player.club || '').toUpperCase();
+  return team === 'NYG' && name === 'jameis winston';
+}
+
 function isAllowedPropForPosition(position, prop) {
   const p = normalizePosition(position);
   return Object.prototype.hasOwnProperty.call(PROPS_BY_POS, p) &&
@@ -45,4 +52,4 @@ function normalizePosition(position) {
   return p;
 }
 
-module.exports = { PROPS_BY_POS, COUNT_PROPS, normalizePosition, isAllowedPropForPosition, DEFENSIVE_POSITIONS, ALLOWED_DEFENSIVE_PROPS };
+module.exports = { PROPS_BY_POS, COUNT_PROPS, normalizePosition, isAllowedPropForPosition, isExcludedPlayer, DEFENSIVE_POSITIONS, ALLOWED_DEFENSIVE_PROPS };
