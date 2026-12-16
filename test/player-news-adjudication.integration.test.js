@@ -26,7 +26,7 @@ test('player search fetches original article and applies official source adjudic
   const result = await searchPlayerNews({
     audit, gameId: 'integration-game-unique', kickoffIso: '2026-12-20T18:00:00.000Z', fetchImpl,
   });
-  assert.equal(calls.length, 2);
+  assert.equal(calls.length, 2, JSON.stringify({ calls, status: result.status, results: result.results, error: result.error, query: result.query }));
   assert.equal(result.status, 'verified_with_official_source');
   assert.equal(result.adjudication.cleared, true);
   assert.equal(audit.reviewRequired, false);
