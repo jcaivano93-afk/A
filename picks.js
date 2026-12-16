@@ -185,7 +185,7 @@ function rankGameProps({ gameId, study, propTrust, eligiblePlayers, gameCtx, tdC
       const c = buildCandidate({
         player: { ...e, team: e.team }, prop, studyPlayer: sp, propTrust,
         injury: e.injury,
-        defenseRankByProp: sp.recentGames[0]?.defenseRanks?.[prop] ?? null,
+        defenseRankByProp: study.defenseRanks?.[sp.position]?.[prop]?.[opponentTeam] ?? sp.recentGames[0]?.defenseRanks?.[prop] ?? null,
         gameCtx, tdContext, opponentTeam,
         weights: weights || require('./tuning').DEFAULT_WEIGHTS,
       });
