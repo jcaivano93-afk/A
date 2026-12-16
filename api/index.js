@@ -1,7 +1,7 @@
 'use strict';
 const { get } = require('@vercel/blob');
 const zlib = require('zlib');
-const { isAllowedPropForPosition } = require('../prop-catalog');
+const { isAllowedPropForPosition, isExcludedPlayer } = require('../prop-catalog');
 const { app } = require('../server');
 let snapshotPromise;
 
@@ -31,7 +31,7 @@ async function loadSnapshot() {
   return snapshotPromise;
 }
 function cleanCandidate(candidate) {
-  if (!candidate || !candidate.player) return null;
+  if (!candidate || !candidate.player || isExcludedPlayer(candidate.player)) return null;
   return isAllowedPropForPosition(candidate.player.position, candidate.prop) ? candidate : null;
 }
 
