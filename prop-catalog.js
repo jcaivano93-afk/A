@@ -4,16 +4,15 @@
 // provide player-game observations. A catalog entry is not a claim that a
 // sportsbook currently offers that market.
 const PROPS_BY_POS = {
-  QB: ['passing_yards','passing_tds','completions','attempts','interceptions','sacks_suffered','rushing_yards','rush_attempts','rushing_tds','pass_rush_yards','longest_pass','longest_completion','longest_rush'],
-  RB: ['rushing_yards','rush_attempts','rushing_tds','anytime_td','receiving_yards','receptions','targets','receiving_tds','rush_rec_yards','longest_reception','longest_rush','special_teams_tds'],
-  WR: ['receiving_yards','receptions','targets','receiving_tds','anytime_td','rush_rec_yards','longest_reception','longest_rush','rushing_yards','rush_attempts','special_teams_tds'],
-  TE: ['receiving_yards','receptions','targets','receiving_tds','anytime_td','rush_rec_yards','longest_reception','longest_rush','special_teams_tds'],
-  FB: ['rushing_yards','rush_attempts','rushing_tds','anytime_td','receiving_yards','receptions','targets','receiving_tds','rush_rec_yards','longest_reception','longest_rush','special_teams_tds'],
+  QB: ['passing_yards','passing_tds','completions','interceptions','attempts','longest_pass','rushing_yards','longest_rush','rush_attempts'],
+  RB: ['rushing_yards','longest_rush','rush_attempts','receiving_yards','rush_rec_yards','receptions','longest_reception'],
+  WR: ['receiving_yards','receptions','longest_reception'],
+  TE: ['receiving_yards','receptions','longest_reception'],
+  FB: ['rushing_yards','longest_rush','rush_attempts','receiving_yards','rush_rec_yards','receptions','longest_reception'],
   DL: ['sacks'],
   LB: ['sacks'],
   DB: ['sacks'],
-  K: ['fg_made','fg_attempts','fg_long','xp_made','xp_attempts','kicking_points'],
-  P: ['punts','punt_yards','punt_inside_20','punt_touchbacks'],
+  K: ['fg_made','fg_attempts'],
 };
 
 const COUNT_PROPS = new Set([
@@ -33,21 +32,8 @@ const ALLOWED_DEFENSIVE_PROPS = new Set(['sacks']);
 
 function isAllowedPropForPosition(position, prop) {
   const p = normalizePosition(position);
-  if (['fumbles_lost','fumbles','forced_fumbles','fumble_recoveries'].includes(prop)) return false;
-  if (['kickoff_returns','kickoff_return_yards','return_attempts','return_yards'].includes(prop)) return false;
-  if (['punt_returns','punt_return_yards','punt_return_longest','longest_punt_return'].includes(prop)) return false;
-  if (prop === 'defensive_interceptions') return false;
-  if (['tackles_combined','tackles_solo','tackles_assists','tackles_for_loss','qb_hits','passes_defended','defensive_tds','defensive_safeties','blocked_punts','blocked_extra_points','blocked_field_goals'].includes(prop)) return false;
-  if (prop === 'interceptions' && p !== 'QB') return false;
-  if (DEFENSIVE_POSITIONS.has(p)) return ALLOWED_DEFENSIVE_PROPS.has(prop);
-  if (prop === 'defensive_interceptions' || prop === 'tackles_combined' ||
-      prop === 'tackles_solo' || prop === 'tackles_assists' ||
-      prop === 'tackles_for_loss' || prop === 'qb_hits' ||
-      prop === 'forced_fumbles' || prop === 'fumble_recoveries' ||
-      prop === 'passes_defended' || prop === 'defensive_tds' ||
-      prop === 'defensive_safeties' || prop === 'blocked_punts' ||
-      prop === 'blocked_extra_points' || prop === 'blocked_field_goals') return false;
-  return true;
+  return Object.prototype.hasOwnProperty.call(PROPS_BY_POS, p) &&
+    PROPS_BY_POS[p].includes(prop);
 }
 
 function normalizePosition(position) {
