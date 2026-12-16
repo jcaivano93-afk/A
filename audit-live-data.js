@@ -45,16 +45,16 @@ for (const [position, metrics] of Object.entries(study.defenseRanks || {})) {
   }
 }
 
-const catchCounts = new Map(), longest = new Map();
+const catchCounts = new Map(), longest = new Map(), longestPlay = new Map();
 for (const play of pbp) {
   if (Number(play.complete_pass) !== 1 || !play.receiver_player_id || !play.game_id) continue;
   const key = `${play.receiver_player_id}|${play.game_id}`;
   catchCounts.set(key, (catchCounts.get(key) || 0) + 1);
   const yards = Number(play.yards_gained);
-  if (Number.isFinite(yards)) longest.set(key, Math.max(longest.get(key) ?? 0, yards));
+  if (Number.isFinite(yards) && yards > (longest.get(key) ?? -Infinity)) { longest.set(key, yards); longestPlay.set(key, { yards, play_id: play.play_id, play_type: play.play_type }); }
 }
 let receptionStatGames = 0, missingCatchLogs = 0, catchCountMismatches = 0, longestOverReceivingYards = 0;
-const mismatchExamples = [];
+const mismatchExamples = [], longestExceedsExamples = [];
 for (const row of stats) {
   const receptions = Number(row.stats?.receptions || 0);
   if (receptions <= 0) continue;
@@ -71,7 +71,14 @@ for (const row of stats) {
   }
   const longestCatch = longest.get(key);
   const receivingYards = Number(row.stats?.receiving_yards);
-  if (longestCatch != null && Number.isFinite(receivingYards) && longestCatch > receivingYards) longestOverReceivingYards++;
+  if (longestCatch != null && Number.isFinite(receivingYards) && longestCatch > receivingYards) {
+    longestOverReceivingYards++;
+    if (longestExceedsExamples.length < 20) longestExceedsExamples.push({
+      player: row.gsis_id, game_id: row.game_id, week: row.week,
+      receptions, receivingYards, longestPbpCatch: longestCatch,
+      play: longestPlay.get(key) || null
+    });
+  }
 }
 const playersWithLongest = Object.values(study.players || {}).filter(p => p.tendencies?.longest_reception).length;
 const longestAppearanceN = Object.values(study.players || {}).reduce((n, p) => n + (p.tendencies?.longest_reception?.n || 0), 0);
@@ -98,6 +105,7 @@ const report = {
     playerGamesMissingPbpCatch: missingCatchLogs,
     playerGamesWithCatchCountMismatch: catchCountMismatches,
     longestCatchExceedsPlayerReceivingYards: longestOverReceivingYards,
+    longestExceedsExamples,
     mismatchExamples
   }
 };
@@ -128,6 +136,8 @@ const summary = [
   `Players with longest-reception tendency: **${playersWithLongest.toLocaleString()}**; appearances in logs: **${longestAppearanceN.toLocaleString()}**.`,
   `Player-games with receptions: **${receptionStatGames.toLocaleString()}**; missing PBP catch: **${missingCatchLogs.toLocaleString()}**; catch-count mismatches: **${catchCountMismatches.toLocaleString()}**; longest catch above player receiving yards: **${longestOverReceivingYards.toLocaleString()}**.`,
   '',
-  mismatchExamples.length ? 'First catch-count mismatch examples are included in the workflow log.' : 'No catch-count mismatch examples.'
+  mismatchExamples.length ? 'First catch-count mismatch examples are included in the workflow log.' : 'No catch-count mismatch examples.',
+  '',
+  'First longest-catch / receiving-yards discrepancies (if any) are included in the workflow log.'
 ];
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary.join('\n') + '\n');
