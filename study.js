@@ -203,7 +203,7 @@ function buildLongestReceptionTendencies({ players, pbp, cutoffWeek }) {
     if (!play || Number(play.week) > cutoffWeek || Number(play.complete_pass) !== 1) continue;
     const playerId = play.receiver_player_id || play.receiver_id || null;
     const gameId = play.game_id || null;
-    const yards = Number(play.yards_gained);
+    const yards = Number(play.receiving_yards);
     if (!playerId || !gameId || !Number.isFinite(yards)) continue;
     const key = `${playerId}|${gameId}`;
     longestByPlayerGame.set(key, Math.max(longestByPlayerGame.get(key) ?? 0, yards));
