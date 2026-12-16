@@ -27,7 +27,7 @@ test('returning player with a short recent sample is held for individual verific
   assert.equal(audit.decision, 'hold_from_final_picks_until_verified');
 });
 
-test('low snap share and depth rank are context flags, not automatic review holds', () => {
+test('low snap share and depth rank trigger verification rather than automatic exclusion', () => {
   const id = 'steady-wr';
   const fullGames = [1, 2, 3, 4, 5].map(week => ({ week, team: 'AAA' }));
   const snapsByGame = Object.fromEntries(fullGames.map(g => ['g' + g.week, [
@@ -39,7 +39,7 @@ test('low snap share and depth rank are context flags, not automatic review hold
     rosterHistory: [{ gsis_id: id, week: 6, team: 'AAA' }],
     injuriesRows: [], rosterRows: [], week: 6, depthRank: 4,
   });
-  assert.equal(audit.reviewRequired, false);
+  assert.equal(audit.reviewRequired, true);
   assert.ok(audit.flags.some(f => f.code === 'low_recent_snap_share'));
   assert.ok(audit.flags.some(f => f.code === 'depth_chart_change_or_depth'));
 });
