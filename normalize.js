@@ -32,24 +32,33 @@ const STAT_MAP = {
   kicking_points: 'kicking_points',
   xp_made: 'pat_made',
   sacks: 'def_sacks',
-  tackles_solo: 'solo_tackles',
-  tackles_assists: 'assist_tackles',
-  tackles_combined: 'total_tackles',
-  tackles_for_loss: 'tackles_for_loss',
-  qb_hits: 'qb_hits',
-  forced_fumbles: 'forced_fumbles',
+  tackles_solo: 'def_tackles_solo',
+  tackles_assists: 'def_tackle_assists',
+  tackles_combined: 'def_tackles_solo',
+  tackles_for_loss: 'def_tackles_for_loss',
+  qb_hits: 'def_qb_hits',
+  forced_fumbles: 'def_fumbles_forced',
   fumble_recoveries: 'fumble_recovery_own',
   defensive_interceptions: 'def_interceptions',
-  passes_defended: 'pass_defended',
+  passes_defended: 'def_pass_defended',
   defensive_tds: 'def_tds',
-  fumbles_lost: 'sack_fumbles_lost',
+  fumbles_lost: 'fumbles_lost_total',
   fg_attempts: 'fg_att',
   fg_long: 'fg_long',
   xp_attempts: 'pat_att',
-  punts: 'punt_attempts',
-  punt_yards: 'punt_yards',
-  punt_inside_20: 'punt_inside_20',
-  punt_touchbacks: 'punt_touchbacks',
+  punts: 'pt_att',
+  punt_returns: 'punt_returns',
+  punt_return_yards: 'punt_return_yards',
+  kickoff_returns: 'kickoff_returns',
+  kickoff_return_yards: 'kickoff_return_yards',
+  special_teams_tds: 'special_teams_tds',
+  defensive_safeties: 'def_safeties',
+  blocked_punts: 'def_punt_blocks',
+  blocked_extra_points: 'def_pat_blocks',
+  blocked_field_goals: 'def_fg_blocks',
+  punt_yards: 'pt_yards',
+  punt_inside_20: 'pt_inside_20',
+  punt_touchbacks: 'pt_touchback',
 };
 function normalizeStats(rows) {
   return rows.map(r => {
@@ -65,8 +74,10 @@ function normalizeStats(rows) {
     stats.anytime_td = (stats.rushing_tds || 0) + (stats.receiving_tds || 0);
     stats.defensive_interceptions = stats.defensive_interceptions ?? 0;
     stats.fumble_recoveries = Number(r.fumble_recovery_own || 0) + Number(r.fumble_recovery_opp || 0);
-    stats.fumbles_lost = Number(r.sack_fumbles_lost || 0) + Number(r.rushing_fumbles_lost || 0) + Number(r.receiving_fumbles_lost || 0);
-    stats.tackles_combined = stats.tackles_combined ?? ((stats.tackles_solo || 0) + (stats.tackles_assists || 0));
+    stats.fumbles_lost = Number(r.fumbles_lost_total ?? (Number(r.sack_fumbles_lost || 0) + Number(r.rushing_fumbles_lost || 0) + Number(r.receiving_fumbles_lost || 0)));
+    stats.tackles_combined = Number(r.def_tackles_solo || 0) + Number(r.def_tackle_assists || 0);
+    stats.return_yards = Number(r.punt_return_yards || 0) + Number(r.kickoff_return_yards || 0);
+    stats.return_attempts = Number(r.punt_returns || 0) + Number(r.kickoff_returns || 0);
     stats.pass_rush_yards = (stats.passing_yards || 0) + (stats.rushing_yards || 0);
     stats.rush_rec_yards = (stats.rushing_yards || 0) + (stats.receiving_yards || 0);
     return { ...r, stats };

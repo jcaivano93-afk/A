@@ -7,9 +7,10 @@ const LABELS = { strong: 'Strong', lean: 'Lean', weak: 'Weak' };
 function median(a) { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y); const m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
 function mean(a) { return a.length ? a.reduce((x, y) => x + y, 0) / a.length : null; }
 
-function usualNumber(last5) {
+function usualNumber(last5, prop) {
   if (!last5 || !last5.length) return null;
-  return Math.ceil(median(last5) * 2) / 2;
+  const threshold = Math.ceil(median(last5) * 2) / 2;
+  return threshold === 0 && COUNT_PROPS.has(prop) ? 0.5 : threshold;
 }
 
 function normCdf(x) {
@@ -125,8 +126,8 @@ function buildCandidate({ player, prop, studyPlayer, propTrust, injury, defenseR
     return { player, prop, usualNumber: 0.5, chance: +chance.toFixed(3), chanceUnder: +(1 - chance).toFixed(3), recommendedSide: chance >= 0.5 ? 'over' : 'under', bestSideChance: +Math.max(chance, 1 - chance).toFixed(3), projection: +v2.lambda.toFixed(2), goodUpto: null, label: labelFor(Math.max(chance, 1 - chance)), last5: tendency.last5, seasonMean: tendency.mean, last5Mean: tendency.last5Mean, n: tendency.n, trend: tendency.trend, roleChange: tendency.roleChange, defenseRank: null, tdModel: 'v2', tdBreakdown: v2.breakdown, ...helpsAndHurts({ player, tendency, prop, defenseRank: null, injury, gameCtx, tdBreakdown: v2.breakdown }) };
   }
 
-  const usual = usualNumber(tendency.last5);
-  if (usual == null) return null;
+  const usual = usualNumber(tendency.last5, prop);
+  if (usual == null || (usual === 0 && !COUNT_PROPS.has(prop))) return null;
   const tAdj = { ...tendency, weightedMean: projection };
   const raw = rawChanceOver(prop, usual, tAdj);
   const chance = blendWithTrust(raw, propTrust, prop);
