@@ -4,7 +4,7 @@ const path = require('path');
 const TdCtx = require('./td-context');
 
 const STATE_FILE = path.join(__dirname, 'study-state.json');
-const HALF_LIFE = 6, HALF_LIFE_ROLE = 3, SHRINK_K = 5, ROLE_DELTA = 0.20, TRUST_PRIOR = 0.5, TRUST_STRENGTH = 4, TREND_REL = 0.05;
+const HALF_LIFE = 6, HALF_LIFE_ROLE = 3, SHRINK_K = 5, ROLE_DELTA = 0.20, TRUST_PRIOR = 0.5, TRUST_STRENGTH = 4, TREND_REL = 0.05;\nconst NON_ADDITIVE_DEFENSE_STATS = new Set(['passing_cpoe', 'target_share', 'air_yards_share', 'wopr']);
 
 function recencyWeight(week, currentWeek, halfLife) {
   const d = Math.max(0, currentWeek - week);
@@ -40,7 +40,7 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek }) {
       const value = Number(rawValue);
       if (!Number.isFinite(value)) continue;
       totals[stat] = (totals[stat] || 0) + value;
-      (statNamesByPos[pos] ||= new Set()).add(stat);
+      if (!NON_ADDITIVE_DEFENSE_STATS.has(stat)) (statNamesByPos[pos] ||= new Set()).add(stat);
     }
   }
 
@@ -61,19 +61,18 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek }) {
     if (!home || !away) continue;
     for (const [defense, offense] of [[home, away], [away, home]]) {
       const key = `${game.game_id}|${offense}`;
-      if (!teamGameRows.has(key)) {
-        (missingGames[defense] ||= []).push({ game_id: game.game_id, week: Number(game.week), opponent: offense });
-        continue;
-      }
+      const available = teamGameRows.has(key);
+      if (!available) (missingGames[defense] ||= []).push({ game_id: game.game_id, week: Number(game.week), opponent: offense });
       const totals = {};
       for (const pos of ['QB', 'RB', 'WR', 'TE']) {
-        totals[pos] = offenseTotals.get(`${game.game_id}|${offense}|${pos}`) || {};
+        totals[pos] = available ? (offenseTotals.get(`${game.game_id}|${offense}|${pos}`) || {}) : null;
       }
       (defenseGames[defense] ||= []).push({
         game_id: game.game_id,
         week: Number(game.week),
         date: game.gameday || game.kickoff_iso || null,
         opponent: offense,
+        available,
         totals,
       });
     }
@@ -87,17 +86,23 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek }) {
       const rows = [];
       for (const [team, games] of Object.entries(defenseGames)) {
         if (!games.length) continue;
-        const values = games.map(g => Number(g.totals[pos]?.[stat] || 0));
+        const values = games.filter(g => g.available).map(g => Number(g.totals[pos]?.[stat] || 0));
+        if (!values.length) continue;
         const recentGames = games.slice(-5);
-        const recentValues = recentGames.map(g => Number(g.totals[pos]?.[stat] || 0));
+        const recentValues = recentGames.filter(g => g.available).map(g => Number(g.totals[pos]?.[stat] || 0));
         rows.push({
           team,
           mean: mean(values),
           n: values.length,
+          seasonScheduledN: games.length,
           last5Mean: mean(recentValues),
           last5N: recentValues.length,
-          gameLog: games.map((g, i) => ({
-            game_id: g.game_id, week: g.week, date: g.date, opponent: g.opponent, allowed: values[i],
+          last5ScheduledN: recentGames.length,
+          last5Complete: recentGames.length === 5 && recentValues.length === 5,
+          gameLog: games.map(g => ({
+            game_id: g.game_id, week: g.week, date: g.date, opponent: g.opponent,
+            allowed: g.available ? Number(g.totals[pos]?.[stat] || 0) : null,
+            dataStatus: g.available ? 'verified' : 'missing',
           })),
           missingGames: (missingGames[team] || []).slice(),
         });
