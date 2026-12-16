@@ -3,6 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const Picks = require('../picks');
 const Normalize = require('../normalize');
+const Study = require('../study');
 
 test('candidate catalog covers offensive, defensive, and special-teams positions', () => {
   for (const position of ['QB','RB','WR','TE','DL','DE','DT','LB','DB','CB','S','FS','SS','K','P']) {
@@ -54,4 +55,20 @@ test('candidate confidence is shrunk toward the observed last-five hit rate', ()
   assert.ok(candidate);
   assert.equal(candidate.last5HitRate, 0);
   assert.ok(candidate.chance < 0.65, `unexpectedly high chance: ${candidate.chance}`);
+});
+
+test('defensive and special-teams snap appearances preserve real zeroes', () => {
+  const snapsByGame = {
+    g1: [{ gsis_id: 'lb-1', position: 'LB', week: 1, defense_snaps: 20, defense_pct: 0.8, team: 'AAA' },
+         { gsis_id: 'k-1', position: 'K', week: 1, st_snaps: 5, st_pct: 0.2, team: 'AAA' }],
+    g2: [{ gsis_id: 'lb-1', position: 'LB', week: 2, defense_snaps: 22, defense_pct: 0.9, team: 'AAA' },
+         { gsis_id: 'k-1', position: 'K', week: 2, st_snaps: 5, st_pct: 0.2, team: 'AAA' }],
+    g3: [{ gsis_id: 'lb-1', position: 'LB', week: 3, defense_snaps: 21, defense_pct: 0.85, team: 'AAA' },
+         { gsis_id: 'k-1', position: 'K', week: 3, st_snaps: 5, st_pct: 0.2, team: 'AAA' }],
+  };
+  const players = Study.buildPlayerTendencies({ stats: [], snapsByGame, scheduleByGame: {}, cutoffWeek: 3 });
+  assert.equal(players['lb-1'].tendencies.tackles_combined.n, 3);
+  assert.deepEqual(players['lb-1'].tendencies.tackles_combined.last5, [0,0,0]);
+  assert.equal(players['k-1'].tendencies.fg_made.n, 3);
+  assert.deepEqual(players['k-1'].tendencies.fg_made.last5, [0,0,0]);
 });
