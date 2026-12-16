@@ -118,8 +118,7 @@ function adjudicateSources({ audit, sources, kickoffIso }) {
     (resolved ? resolvedFlags : unresolvedFlags).push(item);
   }
   const medicalBlocked = Boolean(out) || !audit.injury?.playable;
-  const needsReview = (audit.flags || []).some(f => f.severity === 'review' || f.severity === 'block');
-  const cleared = !medicalBlocked && unresolvedFlags.length === 0 && !needsReview;
+  const cleared = !medicalBlocked && unresolvedFlags.length === 0;
   return {
     status: out ? 'confirmed_out' : (cleared ? 'verified_with_official_source' : 'unresolved'),
     cleared, medicalBlocked, evidence, resolvedFlags, unresolvedFlags,
