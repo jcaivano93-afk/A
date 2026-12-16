@@ -96,3 +96,15 @@ test('status of another player in the same article cannot clear the audited play
   })], kickoffIso });
   assert.equal(result.cleared, false);
 });
+
+test('official game elevation can verify a newly called-up player with zero season appearances', () => {
+  const audit = { ...baseAudit, gamesInStudy: 0, flags: [
+    { code: 'short_history', severity: 'review' },
+  ] };
+  const result = A.adjudicateSources({ audit, sources: [source({
+    fullText: 'The Buffalo Bills elevated Example Receiver from the practice squad to the active roster for the game.',
+  })], kickoffIso });
+  assert.equal(result.cleared, true);
+  assert.equal(result.status, 'verified_with_official_source');
+  assert.ok(result.cautions.some(c => c.includes('limited statistical sample')));
+});
