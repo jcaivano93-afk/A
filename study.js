@@ -336,10 +336,10 @@ function buildStudy(input) {
   const cut = cutoffWeek != null ? cutoffWeek : currentWeek;
   const defenseRanks = buildDefenseRanks({ stats, scheduleByGame, cutoffWeek: cut });
   const players = buildPlayerTendencies({ stats, snapsByGame, scheduleByGame, cutoffWeek: cut });
-  buildLongestReceptionTendencies({ players, pbp, cutoffWeek: cut });
 
   const snapShares = buildSnapShareTendency({ snapsByGame, cutoffWeek: cut });
   for (const id in players) if (snapShares[id]) players[id].tendencies.snap_share = snapShares[id];
+  buildLongestReceptionTendencies({ players, pbp, cutoffWeek: cut });
 
   const byType = buildPlayerTdByType({ stats, cutoffWeek: cut });
   for (const id in players) {
