@@ -51,14 +51,14 @@ function canSearch({ gameId, query }) {
   if (state.budget.used >= SEARCH_BUDGET.monthly) return { ok: false, reason: 'monthly cap' };
   return { ok: true };
 }
-function recordSearch({ gameId, query, resultUrl, publishedAt, kickoffIso, accepted, rejectReason }) {
+function recordSearch({ gameId, gsisId, query, resultUrl, sources, publishedAt, kickoffIso, accepted, rejectReason }) {
   const h = searchHash(query); let acceptedBool = accepted, reason = rejectReason || null;
   if (acceptedBool === undefined) {
     const pub = publishedAt ? new Date(publishedAt) : null, k = kickoffIso ? new Date(kickoffIso) : null;
     const in2026 = pub && pub.getUTCFullYear() === 2026, beforeKick = !k || (pub && pub < k);
     acceptedBool = Boolean(in2026 && beforeKick); if (!acceptedBool) reason = !in2026 ? 'not 2026' : 'after kickoff';
   }
-  state.searchLog.push({ ts: new Date().toISOString(), gameId, query, hash: h, resultUrl, publishedAt, accepted: acceptedBool, rejectReason: reason });
+  state.searchLog.push({ ts: new Date().toISOString(), gameId, gsisId: gsisId || null, query, hash: h, resultUrl: resultUrl || null, sources: sources || [], publishedAt: publishedAt || null, kickoffIso: kickoffIso || null, accepted: acceptedBool, rejectReason: reason });
   if (acceptedBool) state.budget.used++; saveState(); return { accepted: acceptedBool, reason };
 }
 const STALE_HOURS = { stats_player: 24, stats_team: 24, pbp: 24, snap_counts: 24, injuries: 1, weekly_rosters: 12, depth_charts: 12, schedules: 24, ftn_charting: 24, pfr_advstats: 24, players: 168 };
