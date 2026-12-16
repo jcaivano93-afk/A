@@ -1,0 +1,55 @@
+'use strict';
+
+const G = require('./gaps');
+
+function xmlText(block, tag) {
+  const match = block.match(new RegExp('<' + tag + '(?:\\s[^>]*)?>([\\s\\S]*?)</' + tag + '>'));
+  if (!match) return '';
+  return match[1].replace(/^<!\\[CDATA\\[|\\]\\]>$/g, '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&#(\\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/\\s+/g, ' ').trim();
+}
+
+function parseRss(xml) {
+  const items = [];
+  for (const block of xml.match(/<item(?:\\s[^>]*)?>[\\s\\S]*?<\\/item>/gi) || []) {
+    const title = xmlText(block, 'title');
+    const link = xmlText(block, 'link');
+    const publishedAt = xmlText(block, 'pubDate');
+    const source = xmlText(block, 'source');
+    const snippet = xmlText(block, 'description');
+    if (!title || !link) continue;
+    const timestamp = publishedAt ? Date.parse(publishedAt) : NaN;
+    items.push({ title, url: link, source: source || null, publishedAt: Number.isFinite(timestamp) ? new Date(timestamp).toISOString() : null, snippet });
+  }
+  return items;
+}
+
+async function searchPlayerNews({ audit, gameId, kickoffIso, fetchImpl = fetch }) {
+  const query = audit.searchQueries?.[0];
+  if (!query) return { status: 'not_required', results: [], query: null };
+  const budget = G.canSearch({ gameId, query });
+  if (!budget.ok) return { status: 'budget_limited', reason: budget.reason, results: [], query };
+  const url = 'https://news.google.com/rss/search?q=' + encodeURIComponent(query) + '&hl=en-US&gl=US&ceid=US:en';
+  try {
+    const response = await fetchImpl(url, { signal: AbortSignal.timeout(12000), headers: { 'User-Agent': 'GridironEdge/1.0 (player-status research)' } });
+    if (!response.ok) throw new Error('Google News RSS HTTP ' + response.status);
+    const xml = await response.text();
+    const all = parseRss(xml);
+    const kickoff = kickoffIso ? new Date(kickoffIso).getTime() : Infinity;
+    const preKickoff = all.filter(item => item.publishedAt && new Date(item.publishedAt).getTime() < kickoff);
+    const currentSeason = preKickoff.filter(item => new Date(item.publishedAt).getUTCFullYear() === 2026);
+    const results = currentSeason.slice(0, 8);
+    G.recordSearch({
+      gameId, gsisId: audit.gsis_id, query, resultUrl: results[0]?.url || null,
+      sources: results, publishedAt: results[0]?.publishedAt || null, kickoffIso,
+      accepted: results.length > 0,
+      rejectReason: results.length ? null : (all.length ? 'no 2026 pre-kickoff results' : 'no search results'),
+    });
+    return { status: results.length ? 'results_found_needs_review' : 'no_pre_kickoff_results', query, results, rejectedAfterKickoff: all.length - preKickoff.length };
+  } catch (error) {
+    return { status: 'search_failed', query, results: [], error: String(error) };
+  }
+}
+
+module.exports = { searchPlayerNews, parseRss };
