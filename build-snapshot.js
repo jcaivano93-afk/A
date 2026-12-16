@@ -1,0 +1,151 @@
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const zlib = require('zlib');
+const { initialize, STATE } = require('./server');
+const G = require('./gaps');
+const A = require('./automation');
+const M = require('./matchup');
+
+const OUT = path.join(__dirname, 'snapshot');
+function write(rel, value) {
+  const file = path.join(OUT, rel);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, JSON.stringify(value));
+}
+function phaseFor(w) {
+  if (w <= 3) return 'Study only';
+  if (w <= 10) return 'Practice';
+  if (w <= 14) return 'Final exam - method frozen';
+  return 'Real picks';
+}
+function lineup(gameId, team, week) {
+  const roster = (STATE.WEEKLY_ROSTER_BY_GAME[gameId] || []).filter(r => r.team === team);
+  const snaps = STATE.SNAPS_BY_GAME[gameId] || [];
+  return roster.map(r => {
+    const snap = snaps.find(s => s.gsis_id === r.gsis_id);
+    const inj = G.reconcileInjury({ injuriesRows: STATE.INJURIES, rosterRows: STATE.ROSTERS, gsisId: r.gsis_id, week });
+    const sp = STATE.STUDY.players[r.gsis_id];
+    return { gsis_id: r.gsis_id, name: r.full_name || r.gsis_id, position: r.position,
+      depthRank: r.depth_rank, snapShare: snap ? snap.snap_share : null,
+      injury: { label: inj.label, playable: inj.playable }, nGames: sp?.nGames || 0 };
+  });
+}
+function picksForWeek(week) {
+  const picks = [];
+  for (const g of Object.values(STATE.SCHEDULE_BY_GAME).filter(x => Number(x.week) === week)) {
+    const pick = A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id];
+    if (pick) picks.push({ gameId: g.game_id, matchup: `${g.away_team} @ ${g.home_team}`, kickoff: g.kickoff_iso, frozen: Boolean(A.frozenPick(g.game_id)), pick });
+  }
+  return { week, picks };
+}
+function gamesForWeek(week) {
+  const games = Object.values(STATE.SCHEDULE_BY_GAME).filter(x => Number(x.week) === week).map(g => ({
+    gameId: g.game_id, away: g.away_team, home: g.home_team, kickoff: g.kickoff_iso, roof: g.roof, spread: g.spread_line,
+    lineups: { away: lineup(g.game_id, g.away_team, week), home: lineup(g.game_id, g.home_team, week) },
+    bestPick: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]) ? { player: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]).player, prop: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]).prop, chance: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]).chance } : null
+  }));
+  return { week, games };
+}
+function resultsForWeek(week) {
+  const results = [];
+  for (const g of Object.values(STATE.SCHEDULE_BY_GAME).filter(x => Number(x.week) === week)) {
+    const pick = A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id];
+    if (!pick || !pick.gradedAt) continue;
+    results.push({ gameId: g.game_id, matchup: `${g.away_team} @ ${g.home_team}`,
+      pick: { player: pick.player, prop: pick.prop, usualNumber: pick.usualNumber, projection: pick.projection,
+        actual: pick.actual, hit: pick.hit, missLabel: pick.missLabel, chance: pick.chance } });
+  }
+  return { week, results };
+}
+async function main() {
+  await initialize();
+  if (!STATE.CURRENT_WEEK || !Object.keys(STATE.SCHEDULE_BY_GAME).length) throw new Error('Normalized schedule is empty or current week is unknown.');
+  if (STATE.STATS.length < 1000 || Object.keys(STATE.STUDY?.players || {}).length < 100) throw new Error(`Normalized player data looks incomplete (stats=${STATE.STATS.length}, players=${Object.keys(STATE.STUDY?.players || {}).length}).`);
+  const sourceManifest = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'manifest.json'), 'utf8'));
+  if (!sourceManifest.ok) throw new Error('Source manifest is not marked successful; refusing to publish.');
+  const requiredSources = ['stats_player','pbp','snap_counts','schedules','weekly_rosters','depth_charts','injuries','ftn_charting','players'];
+  for (const name of requiredSources) if (!sourceManifest.sources?.[name]) throw new Error(`Source manifest is missing ${name}.`);
+  const allPicks = { ...STATE.PICKS_BY_GAME };
+  for (const gameId of Object.keys(STATE.SCHEDULE_BY_GAME)) {
+    const frozen = A.frozenPick(gameId);
+    if (frozen) allPicks[gameId] = frozen;
+  }
+  const ctx = {
+    fetchScoreboard: async () => (await fetch('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard')).json(),
+    refreshFiles: async () => sourceManifest.sources || {},
+    refreshInjuryFiles: async () => ({ injuries: sourceManifest.sources?.injuries || null }),
+    scheduleByGame: STATE.SCHEDULE_BY_GAME,
+    rowsByGame: STATE.WEEKLY_ROSTER_BY_GAME,
+    statsByGame: Object.values(STATE.STATS).reduce((out, row) => { (out[row.game_id] ||= []).push(row); return out; }, {}),
+    injuriesRows: STATE.INJURIES, rosterRows: STATE.ROSTERS, playersIndex: STATE.PLAYERS_INDEX,
+    propTrust: STATE.PROP_TRUST, study: STATE.STUDY, picksByGame: allPicks,
+    currentWeek: STATE.CURRENT_WEEK,
+    tdContext: STATE.STUDY.tdDefense ? { tdDefense: STATE.STUDY.tdDefense, teamTendency: STATE.STUDY.teamTendency, redZone: STATE.STUDY.redZone, leagueAvg: STATE.STUDY.leagueAvg } : null,
+    pbpByGame: STATE.PBP_BY_GAME, ftnByGame: STATE.FTN_BY_GAME, playersByGsis: STATE.PLAYERS_BY_GSIS,
+    buildMatchup: (pick, gameId) => M.buildMatchup({ study: STATE.STUDY, pick, gameId, pbpByGame: STATE.PBP_BY_GAME, ftnByGame: STATE.FTN_BY_GAME, players: STATE.PLAYERS_BY_GSIS })
+  };
+  // Grade completed games and persist frozen pre-kickoff picks in the durable Blob state.
+  await A.runDaily(ctx);
+  const now = Date.now();
+  for (const game of Object.values(STATE.SCHEDULE_BY_GAME)) {
+    const kickoff = new Date(game.kickoff_iso).getTime();
+    if (kickoff > now && kickoff - now <= 90 * 60 * 1000 && !A.isFrozen(game.game_id)) {
+      await A.runPreKickoff(ctx, game.game_id);
+    }
+    const frozen = A.frozenPick(game.game_id);
+    if (frozen) { allPicks[game.game_id] = frozen; STATE.PICKS_BY_GAME[game.game_id] = frozen; }
+  }
+  fs.rmSync(OUT, { recursive: true, force: true });
+  fs.mkdirSync(OUT, { recursive: true });
+  const weeks = [...new Set(Object.values(STATE.SCHEDULE_BY_GAME).map(g => Number(g.week)).filter(Number.isFinite))].sort((a,b)=>a-b);
+  for (const week of weeks) {
+    write(`picks/${week}.json`, picksForWeek(week));
+    write(`games/${week}.json`, gamesForWeek(week));
+    write(`results/${week}.json`, resultsForWeek(week));
+  }
+  const allResults = [];
+  for (const [gameId, p] of Object.entries(allPicks)) {
+    if (p.gradedAt) allResults.push({ week: p.week, hit: p.hit, chance: p.chance });
+  }
+  write('results/all.json', allResults);
+  write('state.json', { currentWeek: STATE.CURRENT_WEEK, phase: phaseFor(STATE.CURRENT_WEEK),
+    lastDaily: A.getLastRuns().daily, frozenCount: A.getLastRuns().frozenCount,
+    missedCount: A.getLastRuns().missedCount, generatedAt: new Date().toISOString() });
+  const files = {};
+  for (const f of ['stats_player','pbp','snap_counts','injuries','weekly_rosters','depth_charts','schedules','ftn_charting','players']) files[f] = G.freshness(f);
+  write('data.json', { files, lastRun: A.getLastRuns().daily });
+  write('automation.json', { lastRuns: A.getLastRuns(), log: A.getLog(50), missed: A.getMissed() });
+  let matchupCount = 0;
+  for (const [gameId, pick] of Object.entries(allPicks)) {
+    try {
+      // Use the saved pre-kickoff matchup snapshot for frozen historical picks.
+      // Never rebuild a past matchup from current-season data (look-ahead leakage).
+      const detail = A.frozenMatchup(gameId) || (Number(pick.week) === STATE.CURRENT_WEEK
+        ? M.buildMatchup({ study: STATE.STUDY, pick, gameId, pbpByGame: STATE.PBP_BY_GAME, ftnByGame: STATE.FTN_BY_GAME, players: STATE.PLAYERS_BY_GSIS })
+        : null);
+      if (!detail) continue;
+      write(`matchups/${encodeURIComponent(gameId)}/${encodeURIComponent(pick.player.gsis_id)}.json`, detail);
+      matchupCount++;
+    } catch (e) { console.warn(`Matchup snapshot skipped ${gameId}: ${e.message}`); }
+  }
+  const manifest = { schemaVersion: 1, generatedAt: new Date().toISOString(), season: sourceManifest.season,
+    currentWeek: STATE.CURRENT_WEEK, sourceManifest, weeks, counts: { games: Object.keys(STATE.SCHEDULE_BY_GAME).length,
+      players: Object.keys(STATE.STUDY.players).length, picks: Object.keys(STATE.PICKS_BY_GAME).length, matchups: matchupCount } };
+  write('manifest.json', manifest);
+  const bundle = {};
+  const collect = (dir, prefix = '') => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      const rel = path.posix.join(prefix, entry.name);
+      if (entry.isDirectory()) collect(full, rel);
+      else if (entry.name.endsWith('.json')) bundle[rel] = JSON.parse(fs.readFileSync(full, 'utf8'));
+    }
+  };
+  collect(OUT);
+  const packed = zlib.gzipSync(Buffer.from(JSON.stringify(bundle)), { level: 9 });
+  if (packed.length > 100 * 1024 * 1024) throw new Error('Compressed snapshot exceeds the 100 MB function-read safety limit.');
+  fs.writeFileSync(path.join(OUT, 'snapshot.json.gz'), packed);
+  console.log(`Snapshot built: ${manifest.counts.games} games, ${manifest.counts.players} players, ${manifest.counts.picks} current-week picks, ${matchupCount} matchup details; compressed bundle ${(packed.length / 1024 / 1024).toFixed(2)} MB.`);
+}
+main().catch(err => { console.error('Snapshot build failed:', err); process.exit(1); });
