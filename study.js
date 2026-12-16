@@ -113,16 +113,18 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek }) {
         });
       }
       if (!rows.length) continue;
-      rows.sort((a, b) => a.mean - b.mean || a.team.localeCompare(b.team));
-      const seasonRanks = new Map(rows.map((r, i) => [r.team, i + 1]));
-      const recentSorted = rows.slice().sort((a, b) => a.last5Mean - b.last5Mean || a.team.localeCompare(b.team));
+      const seasonSorted = rows.filter(r => r.n === r.seasonScheduledN)
+        .sort((a, b) => a.mean - b.mean || a.team.localeCompare(b.team));
+      const seasonRanks = new Map(seasonSorted.map((r, i) => [r.team, i + 1]));
+      const recentSorted = rows.filter(r => r.last5Complete)
+        .sort((a, b) => a.last5Mean - b.last5Mean || a.team.localeCompare(b.team));
       const recentRanks = new Map(recentSorted.map((r, i) => [r.team, i + 1]));
       ranks[pos][stat] = {};
       for (const r of rows) {
         ranks[pos][stat][r.team] = {
-          rank: seasonRanks.get(r.team),
+          rank: seasonRanks.get(r.team) ?? null,\n          seasonComplete: r.n === r.seasonScheduledN,
           allowed: +r.mean.toFixed(2),
-          last5Rank: recentRanks.get(r.team),
+          last5Rank: recentRanks.get(r.team) ?? null,
           last5Allowed: r.last5Mean != null ? +r.last5Mean.toFixed(2) : null,
           n: r.n,
           seasonScheduledN: r.seasonScheduledN,
