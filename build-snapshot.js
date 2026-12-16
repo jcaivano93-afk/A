@@ -39,6 +39,13 @@ function picksForWeek(week) {
   }
   return { week, picks };
 }
+function propsForWeek(week) {
+  const games = Object.values(STATE.SCHEDULE_BY_GAME).filter(g => Number(g.week) === week);
+  const props = games.flatMap(g => (STATE.PROPS_BY_GAME[g.game_id] || []).map(p => ({
+    gameId: g.game_id, matchup: `${g.away_team} @ ${g.home_team}`, kickoff: g.kickoff_iso, ...p,
+  })));
+  return { week, total: props.length, props };
+}
 function gamesForWeek(week) {
   const games = Object.values(STATE.SCHEDULE_BY_GAME).filter(x => Number(x.week) === week).map(g => ({
     gameId: g.game_id, away: g.away_team, home: g.home_team, kickoff: g.kickoff_iso, roof: g.roof, spread: g.spread_line,
@@ -102,6 +109,7 @@ async function main() {
   const weeks = [...new Set(Object.values(STATE.SCHEDULE_BY_GAME).map(g => Number(g.week)).filter(Number.isFinite))].sort((a,b)=>a-b);
   for (const week of weeks) {
     write(`picks/${week}.json`, picksForWeek(week));
+    write(`props/${week}.json`, propsForWeek(week));
     write(`games/${week}.json`, gamesForWeek(week));
     write(`results/${week}.json`, resultsForWeek(week));
     const weekAudits = Object.entries(STATE.PLAYER_AUDITS_BY_GAME).filter(([gameId]) => Number(STATE.SCHEDULE_BY_GAME[gameId]?.week) === week)
@@ -136,7 +144,8 @@ async function main() {
   }
   const manifest = { schemaVersion: 1, generatedAt: new Date().toISOString(), season: sourceManifest.season,
     currentWeek: STATE.CURRENT_WEEK, sourceManifest, weeks, counts: { games: Object.keys(STATE.SCHEDULE_BY_GAME).length,
-      players: Object.keys(STATE.STUDY.players).length, picks: Object.keys(STATE.PICKS_BY_GAME).length, matchups: matchupCount } };
+      players: Object.keys(STATE.STUDY.players).length, picks: Object.keys(STATE.PICKS_BY_GAME).length,
+      propCandidates: Object.values(STATE.PROPS_BY_GAME).reduce((n, rows) => n + rows.length, 0), matchups: matchupCount } };
   write('manifest.json', manifest);
   const bundle = {};
   const collect = (dir, prefix = '') => {
