@@ -38,7 +38,7 @@ jobs:
           BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
         run: npm run restore:data
       - name: Full daily refresh
-        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '15 11 * * *'
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event.schedule == '15 11 * * *'
         env:
           NFL_SEASON: '2026'
         run: npm run fetch
