@@ -1,6 +1,7 @@
 'use strict';
 
 const G = require('./gaps');
+const Adjudication = require('./player-adjudication');
 
 function xmlText(block, tag) {
   const match = block.match(new RegExp('<' + tag + '(?:\\s[^>]*)?>([\\s\\S]*?)</' + tag + '>'));
@@ -40,13 +41,21 @@ async function searchPlayerNews({ audit, gameId, kickoffIso, queryIndex = 0, fet
     const preKickoff = all.filter(item => item.publishedAt && new Date(item.publishedAt).getTime() < kickoff);
     const currentSeason = preKickoff.filter(item => new Date(item.publishedAt).getUTCFullYear() === 2026);
     const results = currentSeason.sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt)).slice(0, 8);
+    // Fetch a small, bounded number of original publisher pages. RSS headlines
+    // and snippets alone are never enough to clear a player.
+    const fetchedSources = await Promise.all(results.slice(0, 5).map(source => Adjudication.fetchArticle(source)));
+    const adjudication = Adjudication.adjudicateSources({ audit, sources: fetchedSources, kickoffIso });
     G.recordSearch({
       gameId, gsisId: audit.gsis_id, query, resultUrl: results[0]?.url || null,
-      sources: results, publishedAt: results[0]?.publishedAt || null, kickoffIso,
+      sources: adjudication.evidence, publishedAt: results[0]?.publishedAt || null, kickoffIso,
       accepted: results.length > 0,
       rejectReason: results.length ? null : (all.length ? 'no 2026 pre-kickoff results' : 'no search results'),
     });
-    return { status: results.length ? 'results_found_needs_review' : 'no_pre_kickoff_results', query, results, rejectedAfterKickoff: all.length - preKickoff.length };
+    return {
+      status: results.length ? adjudication.status : 'no_pre_kickoff_results',
+      query, results: fetchedSources, adjudication,
+      rejectedAfterKickoff: all.length - preKickoff.length,
+    };
   } catch (error) {
     return { status: 'search_failed', query, results: [], error: String(error) };
   }
