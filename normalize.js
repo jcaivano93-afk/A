@@ -37,7 +37,7 @@ const STAT_MAP = {
   tackles_for_loss: 'tackles_for_loss',
   qb_hits: 'qb_hits',
   forced_fumbles: 'forced_fumbles',
-  fumble_recoveries: 'fumble_recovery',
+  fumble_recoveries: 'fumble_recovery_own',
   defensive_interceptions: 'def_interceptions',
   passes_defended: 'pass_defended',
   defensive_tds: 'def_tds',
@@ -62,7 +62,8 @@ function normalizeStats(rows) {
       if (Number.isFinite(value)) stats[pickProp] = value;
     }
     stats.anytime_td = (stats.rushing_tds || 0) + (stats.receiving_tds || 0);
-    stats.defensive_interceptions = stats.defensive_interceptions ?? stats.interceptions ?? 0;
+    stats.defensive_interceptions = stats.defensive_interceptions ?? 0;
+    stats.fumble_recoveries = Number(r.fumble_recovery_own || 0) + Number(r.fumble_recovery_opp || 0);
     stats.tackles_combined = stats.tackles_combined ?? ((stats.tackles_solo || 0) + (stats.tackles_assists || 0));
     stats.pass_rush_yards = (stats.passing_yards || 0) + (stats.rushing_yards || 0);
     stats.rush_rec_yards = (stats.rushing_yards || 0) + (stats.receiving_yards || 0);
@@ -73,7 +74,7 @@ function normalizePbp(rows) {
   return rows.map(p => { if (p.runner_player_id == null && p.rusher_player_id != null) p.runner_player_id = p.rusher_player_id; return p; });
 }
 function normalizeSnaps(rows) {
-  return rows.map(r => { if (r.gsis_id == null && r.player_id != null) r.gsis_id = r.player_id; if (r.snap_share == null) r.snap_share = r.offense_pct ?? r.pct ?? 0; return r; });
+  return rows.map(r => { if (r.gsis_id == null && r.player_id != null) r.gsis_id = r.player_id; if (r.position) r.position = normalizePosition(r.position); if (r.snap_share == null) r.snap_share = r.offense_pct ?? r.pct ?? 0; return r; });
 }
 function localEasternToIso(day, time) {
   if (!day || !time) return null;
