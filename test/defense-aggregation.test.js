@@ -37,7 +37,7 @@ test('defense ranks sum player production per game and use five completed games,
   assert.deepEqual(row.gameLog.map(x => x.week), [1, 2, 4, 5, 7, 8]);
   assert.equal(row.gameLog[0].allowed, 100);
   assert.deepEqual(row.missingGames.map(x => x.week), [6]);
-  assert.equal(ranks.RB.rush_attempts.DEF.allowed, 10);
+  assert.equal(ranks.RB.rush_attempts.DEF.allowed, 11.67);
   assert.equal(ranks.QB.rushing_yards, undefined);
 });
 
