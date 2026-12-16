@@ -118,11 +118,11 @@ function buildCandidate({ player, prop, studyPlayer, propTrust, injury, defenseR
     if (!canV2) {
       const raw = anytimeTdChance(tendency);
       const chance = blendWithTrust(raw, propTrust, prop);
-      return { player, prop, usualNumber: 0.5, chance: +chance.toFixed(3), projection: +projection.toFixed(2), goodUpto: null, label: labelFor(chance), last5: tendency.last5, seasonMean: tendency.mean, last5Mean: tendency.last5Mean, n: tendency.n, trend: tendency.trend, roleChange: tendency.roleChange, defenseRank: defenseRankByProp, tdModel: 'v1-fallback', ...helpsAndHurts({ player, tendency, prop, defenseRank: defenseRankByProp, injury, gameCtx }) };
+      return { player, prop, usualNumber: 0.5, chance: +chance.toFixed(3), chanceUnder: +(1 - chance).toFixed(3), recommendedSide: chance >= 0.5 ? 'over' : 'under', bestSideChance: +Math.max(chance, 1 - chance).toFixed(3), projection: +projection.toFixed(2), goodUpto: null, label: labelFor(chance), last5: tendency.last5, seasonMean: tendency.mean, last5Mean: tendency.last5Mean, n: tendency.n, trend: tendency.trend, roleChange: tendency.roleChange, defenseRank: defenseRankByProp, tdModel: 'v1-fallback', ...helpsAndHurts({ player, tendency, prop, defenseRank: defenseRankByProp, injury, gameCtx }) };
     }
     const v2 = TdCtx.anytimeTdChanceV2({ player, tendency, tdDefense: tdContext.tdDefense, teamTendency: tdContext.teamTendency, redZone: tdContext.redZone, opponentTeam, playerTeam: player.team, leagueAvg: tdContext.leagueAvg });
     const chance = blendWithTrust(v2.chance, propTrust, prop);
-    return { player, prop, usualNumber: 0.5, chance: +chance.toFixed(3), projection: +v2.lambda.toFixed(2), goodUpto: null, label: labelFor(chance), last5: tendency.last5, seasonMean: tendency.mean, last5Mean: tendency.last5Mean, n: tendency.n, trend: tendency.trend, roleChange: tendency.roleChange, defenseRank: null, tdModel: 'v2', tdBreakdown: v2.breakdown, ...helpsAndHurts({ player, tendency, prop, defenseRank: null, injury, gameCtx, tdBreakdown: v2.breakdown }) };
+    return { player, prop, usualNumber: 0.5, chance: +chance.toFixed(3), chanceUnder: +(1 - chance).toFixed(3), recommendedSide: chance >= 0.5 ? 'over' : 'under', bestSideChance: +Math.max(chance, 1 - chance).toFixed(3), projection: +v2.lambda.toFixed(2), goodUpto: null, label: labelFor(chance), last5: tendency.last5, seasonMean: tendency.mean, last5Mean: tendency.last5Mean, n: tendency.n, trend: tendency.trend, roleChange: tendency.roleChange, defenseRank: null, tdModel: 'v2', tdBreakdown: v2.breakdown, ...helpsAndHurts({ player, tendency, prop, defenseRank: null, injury, gameCtx, tdBreakdown: v2.breakdown }) };
   }
 
   const usual = usualNumber(tendency.last5);
@@ -131,7 +131,7 @@ function buildCandidate({ player, prop, studyPlayer, propTrust, injury, defenseR
   const raw = rawChanceOver(prop, usual, tAdj);
   const chance = blendWithTrust(raw, propTrust, prop);
   const goodUpto = findGoodUpto(prop, tAdj, propTrust);
-  return { player, prop, usualNumber: usual, chance: +chance.toFixed(3), projection: +projection.toFixed(2), goodUpto, label: labelFor(chance), last5: tendency.last5, seasonMean: tendency.mean, last5Mean: tendency.last5Mean, n: tendency.n, trend: tendency.trend, roleChange: tendency.roleChange, defenseRank: defenseRankByProp, ...helpsAndHurts({ player, tendency, prop, defenseRank: defenseRankByProp, injury, gameCtx }) };
+  return { player, prop, usualNumber: usual, chance: +chance.toFixed(3), chanceUnder: +(1 - chance).toFixed(3), recommendedSide: chance >= 0.5 ? 'over' : 'under', bestSideChance: +Math.max(chance, 1 - chance).toFixed(3), projection: +projection.toFixed(2), goodUpto, label: labelFor(chance), last5: tendency.last5, seasonMean: tendency.mean, last5Mean: tendency.last5Mean, n: tendency.n, trend: tendency.trend, roleChange: tendency.roleChange, defenseRank: defenseRankByProp, ...helpsAndHurts({ player, tendency, prop, defenseRank: defenseRankByProp, injury, gameCtx }) };
 }
 
 function pickGame({ gameId, study, propTrust, eligiblePlayers, gameCtx, tdContext, weights, pbpByGame, ftnByGame, playersByGsis }) {
@@ -154,7 +154,7 @@ function pickGame({ gameId, study, propTrust, eligiblePlayers, gameCtx, tdContex
     }
   }
   if (!candidates.length) return null;
-  candidates.sort((a, b) => { if (b.chance !== a.chance) return b.chance - a.chance; return (a.usualNumber ?? 0) - (b.usualNumber ?? 0); });
+  candidates.sort((a, b) => { if (b.bestSideChance !== a.bestSideChance) return b.bestSideChance - a.bestSideChance; return (a.usualNumber ?? 0) - (b.usualNumber ?? 0); });
   // Preserve the legacy best-pick fields while exposing the complete ranked
   // market/player candidate set to the app and snapshot for research review.
   const best = candidates[0];
