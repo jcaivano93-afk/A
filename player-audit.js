@@ -51,8 +51,8 @@ function auditPlayer({ player, studyPlayer, snapsByGame = {}, rosterHistory = []
   const reviewRequired = flags.some(f => f.severity === 'review' || f.severity === 'block');
   const queryName = player.full_name || player.display_name || player.name || id;
   const searchQueries = [
-    `"${queryName}" ${currentTeam || ''} NFL injury practice status ${new Date().getUTCFullYear()}`.trim(),
-    `"${queryName}" ${currentTeam || ''} NFL roster practice squad elevation depth chart ${new Date().getUTCFullYear()}`.trim(),
+    `"${queryName}" ${currentTeam || ''} NFL injury practice status ${new Date().getUTCFullYear()} week ${week}`.trim(),
+    `"${queryName}" ${currentTeam || ''} NFL roster practice squad elevation depth chart ${new Date().getUTCFullYear()} week ${week}`.trim(),
   ];
 
   return {
