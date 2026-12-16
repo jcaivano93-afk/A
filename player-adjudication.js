@@ -69,7 +69,8 @@ function adjudicateSources({ audit, sources, kickoffIso }) {
   const kickoff = kickoffIso ? new Date(kickoffIso).getTime() : Infinity;
   const evidence = [];
   for (const source of sources || []) {
-    const text = cleanText(source.fullText || source.snippet || '').toLowerCase();
+    const pageFetched = Boolean(source.fullText) && (!source.fetchStatus || source.fetchStatus === 'fetched');
+    const text = cleanText(pageFetched ? source.fullText : '').toLowerCase();
     const published = source.publishedAt ? new Date(source.publishedAt).getTime() : NaN;
     const beforeKickoff = Number.isFinite(published) && published < kickoff;
     const nameIndex = name.length >= 5 ? text.indexOf(name) : -1;
@@ -82,7 +83,7 @@ function adjudicateSources({ audit, sources, kickoffIso }) {
     const activeSignal = containsPhrase(context, ['will play', 'expected to play', 'active for sunday', 'active for monday', 'active for thursday', 'active for saturday', 'active for the game', 'will be active', 'cleared to play', 'activated from injured reserve', 'elevated to the active roster', 'elevated from the practice squad']);
     const roleSignal = containsPhrase(context, ['will start', 'expected to start', 'named the starter', 'will serve as the starter', 'starting running back', 'starting wide receiver', 'starting tight end']);
     const practiceSignal = containsPhrase(context, ['full participant', 'full practice', 'returned to practice']);
-    const identityAndTime = nameMatch && teamMatch && beforeKickoff;
+    const identityAndTime = pageFetched && nameMatch && teamMatch && beforeKickoff;
     let finding = 'no_decisive_status';
     if (identityAndTime && official && outSignal) finding = 'official_out';
     else if (identityAndTime && official && activeSignal) finding = 'official_available_or_elevated';
@@ -91,7 +92,7 @@ function adjudicateSources({ audit, sources, kickoffIso }) {
     evidence.push({
       title: source.title || null, url: source.finalUrl || source.url || null,
       host, source: source.source || host, publishedAt: source.publishedAt || null,
-      official, nameMatch, teamMatch, beforeKickoff, finding,
+      official, pageFetched, nameMatch, teamMatch, beforeKickoff, finding,
       excerpt: String(source.fullText || source.snippet || '').slice(0, 700),
     });
   }
