@@ -6,6 +6,7 @@ const fs = require('fs');
 const G = require('./gaps');
 const S = require('./study');
 const P = require('./picks');
+const { isExcludedPlayer } = require('./prop-catalog');
 const N = require('./normalize');
 const M = require('./matchup');
 const A = require('./automation');
@@ -162,7 +163,7 @@ async function buildPicksForWeek(week) {
   const rejectionCounts = {};
   let rosterTotal = 0, eligibleTotal = 0, candidatesWithStudy = 0, verificationHoldTotal = 0;
   for (const g of games) {
-    const roster = STATE.WEEKLY_ROSTER_BY_GAME[g.game_id] || [];
+    const roster = (STATE.WEEKLY_ROSTER_BY_GAME[g.game_id] || []).filter(r => !isExcludedPlayer(r));
     const eligible = [];
     const PlayerAudit = require('./player-audit');
     const audits = PlayerAudit.auditGameRoster({ roster, study: STATE.STUDY, snapsByGame: STATE.SNAPS_BY_GAME,
@@ -245,7 +246,7 @@ app.get('/api/games/:week', (req, res) => {
 });
 
 function buildLineup(gameId, team, week) {
-  const roster = (STATE.WEEKLY_ROSTER_BY_GAME[gameId] || []).filter(r => r.team === team);
+  const roster = (STATE.WEEKLY_ROSTER_BY_GAME[gameId] || []).filter(r => r.team === team && !isExcludedPlayer(r));
   const snaps = STATE.SNAPS_BY_GAME[gameId] || [];
   return roster.map(r => {
     const snap = snaps.find(s => s.gsis_id === r.gsis_id);
