@@ -7,7 +7,7 @@ function average(values) {
   return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
 }
 
-function auditPlayer({ player, studyPlayer, snapsByGame = {}, rosterHistory = [], injuriesRows = [], rosterRows = [], week, depthRank }) {
+function auditPlayer({ player, studyPlayer, snapsByGame = {}, rosterHistory = [], injuriesRows = [], rosterRows = [], scheduleByGame = null, week, depthRank }) {
   const id = String(player.gsis_id || '');
   const games = (studyPlayer?.fullGames || []).slice().sort((a, b) => Number(a.week) - Number(b.week));
   const snapRows = Object.values(snapsByGame).flat().filter(s => String(s.gsis_id || s.player_id || '') === id)
@@ -19,6 +19,11 @@ function auditPlayer({ player, studyPlayer, snapsByGame = {}, rosterHistory = []
   const lastGame = games[games.length - 1] || null;
   const priorWeek = lastGame ? Number(lastGame.week) : null;
   const gap = priorWeek == null ? null : Number(week) - priorWeek;
+  const priorTeam = lastGame?.team || player.team || null;
+  const interveningTeamGames = scheduleByGame && priorWeek != null ? Object.values(scheduleByGame).filter(g =>
+    Number(g.week) > priorWeek && Number(g.week) < Number(week) &&
+    [g.home_team, g.away_team].map(x => String(x || '').toUpperCase()).includes(String(priorTeam || '').toUpperCase()) &&
+    String(g.season_type || g.game_type || 'REG').toUpperCase() === 'REG').length : null;
   const teams = [...new Set([
     ...games.map(g => g.team),
     ...rosterHistory.filter(r => String(r.gsis_id) === id).map(r => r.team || r.club),
@@ -31,7 +36,7 @@ function auditPlayer({ player, studyPlayer, snapsByGame = {}, rosterHistory = []
   const flags = [];
 
   if (!studyPlayer || games.length < 3) flags.push({ code: 'short_history', severity: 'review', detail: `Only ${games.length} verified player game appearances are in the study history.` });
-  if (gap != null && gap >= 2) flags.push({ code: 'return_after_absence', severity: 'review', detail: `Last recorded appearance was week ${priorWeek}; current week is ${week}.` });
+  if (gap != null && (interveningTeamGames != null ? interveningTeamGames > 0 : gap >= 2)) flags.push({ code: 'return_after_absence', severity: 'review', detail: `Last recorded appearance was week ${priorWeek}; ${interveningTeamGames == null ? 'the gap needs review' : interveningTeamGames + ' team game(s) occurred'} before week ${week}.` });
   if (teams.length > 1) flags.push({ code: 'team_change', severity: 'review', detail: `Season records show multiple teams: ${teams.join(', ')}.` });
   if (recentShare != null && recentShare < 0.4) flags.push({ code: 'low_recent_snap_share', severity: 'context', detail: `Recent three-appearance offensive snap share is ${Math.round(recentShare * 100)}%.` });
   if (recentShare != null && earlierShare != null && recentShare - earlierShare >= 0.2) flags.push({ code: 'role_increase', severity: 'review', detail: `Recent snap share rose from ${Math.round(earlierShare * 100)}% to ${Math.round(recentShare * 100)}%.` });
@@ -64,11 +69,11 @@ function auditPlayer({ player, studyPlayer, snapsByGame = {}, rosterHistory = []
   };
 }
 
-function auditGameRoster({ roster, study, snapsByGame, rosterHistory, injuriesRows, rosterRows, week }) {
+function auditGameRoster({ roster, study, snapsByGame, rosterHistory, injuriesRows, rosterRows, scheduleByGame, week }) {
   return (roster || []).map(player => auditPlayer({
     player, studyPlayer: study?.players?.[player.gsis_id], snapsByGame,
     rosterHistory: rosterHistory || [], injuriesRows: injuriesRows || [],
-    rosterRows: rosterRows || [], week, depthRank: player.depth_rank,
+    rosterRows: rosterRows || [], scheduleByGame: scheduleByGame || null, week, depthRank: player.depth_rank,
   }));
 }
 
