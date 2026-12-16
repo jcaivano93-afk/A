@@ -21,9 +21,9 @@ function reconcileInjury({ injuriesRows, rosterRows, gsisId, week }) {
   const inj = (injuriesRows || []).find(r => r.gsis_id === gsisId && Number(r.week) === week && Number(r.season) === 2026);
   const ros = (rosterRows || []).find(r => r.gsis_id === gsisId && Number(r.week) === week && Number(r.season) === 2026);
   const report = inj && inj.report_status ? inj.report_status : null, game = ros && ros.game_status ? ros.game_status : null;
-  const out = ['Out', 'IR', 'PUP', 'Suspended', 'Doubtful'], playable = !out.includes(game) && !out.includes(report);
+  const out = ['Out', 'IR', 'PUP', 'Suspended', 'Doubtful', 'Inactive'], playable = !out.includes(game) && !out.includes(report);
   let label = 'expected to play';
-  if (game === 'Out' || report === 'Out') label = 'out'; else if (report === 'Doubtful') label = 'doubtful'; else if (report === 'Questionable') label = 'questionable';
+  if (game === 'Inactive') label = 'inactive'; else if (game === 'Out' || report === 'Out') label = 'out'; else if (report === 'Doubtful') label = 'doubtful'; else if (report === 'Questionable') label = 'questionable';
   return { playable, label, report, game, source: report ? 'injuries' : (game ? 'weekly_rosters' : 'none') };
 }
 function detectNextWeek(scoreboardJson) {
