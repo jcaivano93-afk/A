@@ -4,10 +4,10 @@ const assert = require('node:assert/strict');
 const { PROPS_BY_POS, normalizePosition } = require('../prop-catalog');
 const { normalizeStats, normalizeSnaps } = require('../normalize');
 const { buildPlayerTendencies, buildLongestPlayTendencies } = require('../study');
-const { gradePick, usualNumber } = require('../picks');
+const { gradePick, usualNumber, buildCandidate } = require('../picks');
 
 test('market catalog covers offensive, defensive, kicking and punting positions', () => {
-  for (const pos of ['QB','RB','WR','TE','DL','LB','DB','K','P']) {
+  for (const pos of ['QB','RB','WR','TE','FB','DL','LB','DB','K','P']) {
     assert.ok(Array.isArray(PROPS_BY_POS[pos]) && PROPS_BY_POS[pos].length > 0, pos);
   }
   assert.ok(PROPS_BY_POS.QB.includes('passing_tds'));
@@ -74,4 +74,30 @@ test('grading respects the recommended under side and treats exact lines as push
 test('zero medians do not create zero model lines for continuous props', () => {
   assert.equal(usualNumber([0,0,0,0,0], 'receptions'), 0.5);
   assert.equal(usualNumber([0,0,0,0,0], 'receiving_yards'), 0);
+});
+
+test('nflverse return and punting fields normalize to player markets', () => {
+  const [row] = normalizeStats([{
+    player_id: 'returner-1', position: 'WR', pt_att: 4, pt_yards: 180,
+    pt_inside_20: 2, pt_touchback: 1, punt_returns: 2, punt_return_yards: 15,
+    kickoff_returns: 1, kickoff_return_yards: 28, special_teams_tds: 1
+  }]);
+  assert.equal(row.stats.punts, 4);
+  assert.equal(row.stats.punt_yards, 180);
+  assert.equal(row.stats.punt_inside_20, 2);
+  assert.equal(row.stats.punt_touchbacks, 1);
+  assert.equal(row.stats.return_attempts, 3);
+  assert.equal(row.stats.return_yards, 43);
+  assert.equal(row.stats.special_teams_tds, 1);
+});
+
+test('continuous props with only zero production are not generated at a zero line', () => {
+  const tendency = { n: 5, last5: [0,0,0,0,0], weightedMean: 0, mean: 0, last5Mean: 0, trend: 'steady', roleChange: false };
+  const studyPlayer = { tendencies: { receiving_yards: tendency }, _study: { defenseRanks: {} } };
+  const candidate = buildCandidate({
+    player: { position: 'WR', team: 'AAA' }, prop: 'receiving_yards', studyPlayer,
+    propTrust: {}, injury: { report: null }, defenseRankByProp: null,
+    gameCtx: { homeTeam: 'AAA', awayTeam: 'BBB' }, opponentTeam: 'BBB'
+  });
+  assert.equal(candidate, null);
 });
