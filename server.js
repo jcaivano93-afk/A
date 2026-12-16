@@ -19,7 +19,7 @@ const STATE = {
   CURRENT_WEEK: null, SCHEDULE_BY_GAME: {}, STATS: [], PBP: [], SNAPS: [],
   INJURIES: [], ROSTERS: [], PLAYERS_INDEX: new Map(), PLAYERS_BY_GSIS: {},
   PBP_BY_GAME: {}, FTN_BY_GAME: {}, SNAPS_BY_GAME: {}, WEEKLY_ROSTER_BY_GAME: {},
-  PICKS_BY_GAME: {}, PLAYER_AUDITS_BY_GAME: {}, STUDY: null, PROP_TRUST: {}, PLAYERS_POS: {}, scoreboard: null,
+  PICKS_BY_GAME: {}, PROPS_BY_GAME: {}, PLAYER_AUDITS_BY_GAME: {}, STUDY: null, PROP_TRUST: {}, PLAYERS_POS: {}, scoreboard: null,
 };
 
 function phaseFor(w) {
@@ -194,7 +194,9 @@ async function buildPicksForWeek(week) {
       }
     }
     if (!eligible.length) continue;
-    const pick = P.pickGame({ gameId: g.game_id, study: STATE.STUDY, propTrust: STATE.PROP_TRUST, eligiblePlayers: eligible, weights, gameCtx: { roof: g.roof, spread: g.spread_line, homeTeam: g.home_team, awayTeam: g.away_team }, tdContext, pbpByGame: STATE.PBP_BY_GAME, ftnByGame: STATE.FTN_BY_GAME, playersByGsis: STATE.PLAYERS_BY_GSIS });
+    const gameProps = P.rankGameProps({ gameId: g.game_id, study: STATE.STUDY, propTrust: STATE.PROP_TRUST, eligiblePlayers: eligible, weights, gameCtx: { roof: g.roof, spread: g.spread_line, homeTeam: g.home_team, awayTeam: g.away_team }, tdContext, pbpByGame: STATE.PBP_BY_GAME, ftnByGame: STATE.FTN_BY_GAME, playersByGsis: STATE.PLAYERS_BY_GSIS });
+    STATE.PROPS_BY_GAME[g.game_id] = gameProps.map(p => ({ ...p, week, gameId: g.game_id, opponentTeam: p.player.team === g.home_team ? g.away_team : g.home_team }));
+    const pick = gameProps[0] || null;
     if (pick) {
       pick.week = week;
       pick.gameId = g.game_id;
@@ -212,6 +214,15 @@ async function buildPicksForWeek(week) {
 }
 
 app.get('/api/state', (req, res) => { res.json({ currentWeek: STATE.CURRENT_WEEK, phase: phaseFor(STATE.CURRENT_WEEK), lastDaily: A.getLastRuns().daily, frozenCount: A.getLastRuns().frozenCount, missedCount: A.getLastRuns().missedCount }); });
+
+app.get('/api/props/:week', (req, res) => {
+  const week = Number(req.params.week);
+  const games = Object.values(STATE.SCHEDULE_BY_GAME).filter(g => Number(g.week) === week);
+  const props = games.flatMap(g => (STATE.PROPS_BY_GAME[g.game_id] || []).map(p => ({
+    gameId: g.game_id, matchup: `${g.away_team} @ ${g.home_team}`, kickoff: g.kickoff_iso, ...p,
+  })));
+  res.json({ week, total: props.length, props });
+});
 
 app.get('/api/picks/:week', (req, res) => {
   const week = Number(req.params.week);
