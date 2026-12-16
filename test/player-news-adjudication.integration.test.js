@@ -20,7 +20,7 @@ test('player search fetches original article and applies official source adjudic
   const audit = {
     gsis_id: 'integration-unique-player', name: 'Example Receiver', team: 'BUF', gamesInStudy: 4,
     injury: { playable: true }, flags: [{ code: 'return_after_absence', severity: 'review' }],
-    searchQueries: ['"Example Receiver" BUF NFL injury practice status 2026 week 16'],
+    searchQueries: ['"Example Receiver" BUF NFL injury practice status 2026 week 16 integration-check-20261216-unique'],
     reviewRequired: true, hardOut: false,
   };
   const result = await searchPlayerNews({
