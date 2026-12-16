@@ -1,0 +1,75 @@
+'use strict';
+
+const STAT_MAP = {
+  passing_yards: 'passing_yards', pass_tds: 'passing_tds', interceptions: 'passing_interceptions',
+  longest_completion: 'passing_longest', rushing_yards: 'rushing_yards', longest_rush: 'rushing_longest',
+  rush_attempts: 'rushing_attempts', receiving_yards: 'receiving_yards', receiving_tds: 'receiving_tds',
+  rushing_tds: 'rushing_tds', fg_made: 'fg_made', kicking_points: 'kicking_points',
+  xp_made: 'pat_made', sacks: 'sacks',
+};
+function normalizeStats(rows) {
+  return rows.map(r => {
+    if (r.gsis_id == null && r.player_id != null) r.gsis_id = r.player_id;
+    if (r.team == null) r.team = r.recent_team || r.team_abbr || r.club || null;
+    const stats = r.stats ? { ...r.stats } : {};
+    for (const [pickProp, nflCol] of Object.entries(STAT_MAP)) if (r[nflCol] != null && stats[pickProp] == null) stats[pickProp] = +r[nflCol];
+    stats.anytime_td = (stats.rushing_tds || 0) + (stats.receiving_tds || 0);
+    stats.pass_rush_yards = (stats.passing_yards || 0) + (stats.rushing_yards || 0);
+    stats.rush_rec_yards = (stats.rushing_yards || 0) + (stats.receiving_yards || 0);
+    return { ...r, stats };
+  });
+}
+function normalizePbp(rows) {
+  return rows.map(p => { if (p.runner_player_id == null && p.rusher_player_id != null) p.runner_player_id = p.rusher_player_id; return p; });
+}
+function normalizeSnaps(rows) {
+  return rows.map(r => { if (r.gsis_id == null && r.player_id != null) r.gsis_id = r.player_id; if (r.snap_share == null) r.snap_share = r.offense_pct ?? r.pct ?? 0; return r; });
+}
+function localEasternToIso(day, time) {
+  if (!day || !time) return null;
+  const clean = String(time).trim();
+  const m = clean.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+  if (!m) return null;
+  const target = new Date(`${day}T${m[1].padStart(2,'0')}:${m[2]}:${(m[3] || '00')}Z`);
+  if (!Number.isFinite(target.getTime())) return null;
+  const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', timeZoneName: 'shortOffset' });
+  const parts = fmt.formatToParts(target);
+  const tz = parts.find(p => p.type === 'timeZoneName')?.value || 'GMT-5';
+  const off = tz.match(/GMT([+-])(\d{1,2})(?::(\d{2}))?/);
+  if (!off) return new Date(target.getTime() + 5 * 3600000).toISOString();
+  const mins = (Number(off[2]) * 60 + Number(off[3] || 0)) * (off[1] === '+' ? 1 : -1);
+  return new Date(target.getTime() - mins * 60000).toISOString();
+}
+function normalizeSchedules(rows) {
+  return rows.map(g => {
+    if (g.kickoff_iso == null) g.kickoff_iso = g.kickoff || localEasternToIso(g.gameday, g.gametime);
+    if (g.season_type == null) g.season_type = g.game_type;
+    if (g.week != null) g.week = Number(g.week);
+    if (g.spread_line != null) g.spread_line = Number(g.spread_line);
+    return g;
+  });
+}
+function normalizeRosters({ rosters, depthCharts, week, kickoffIso }) {
+  const cutoff = kickoffIso ? new Date(kickoffIso).getTime() : Date.now();
+  const byPlayer = new Map();
+  for (const d of depthCharts) {
+    if (d.week != null && Number(d.week) !== week) continue;
+    const t = d.dt ? new Date(d.dt).getTime() : 0;
+    if (t > cutoff || !d.gsis_id || !d.position) continue;
+    const key = `${d.gsis_id}|${d.position}`;
+    const prev = byPlayer.get(key);
+    if (!prev || t > prev._t) byPlayer.set(key, { _t: t, ...d });
+  }
+  return rosters.map(r => {
+    if (r.team == null) r.team = r.club || r.team_abbr || r.team_abbrv || r.tid || null;
+    if (r.full_name == null) r.full_name = r.player_name || r.name || r.gsis_id || null;
+    if (r.depth_rank != null) return r;
+    const match = byPlayer.get(`${r.gsis_id}|${r.position}`);
+    const rank = match ? Number(match.depth_team) : null;
+    return { ...r, depth_rank: Number.isFinite(rank) ? rank : null };
+  });
+}
+function loadAll({ stats_player, pbp, snap_counts, schedules, weekly_rosters, depth_charts, week, kickoffIso }) {
+  return { stats_player: normalizeStats(stats_player), pbp: normalizePbp(pbp), snap_counts: normalizeSnaps(snap_counts), schedules: normalizeSchedules(schedules), weekly_rosters: normalizeRosters({ rosters: weekly_rosters, depthCharts: depth_charts, week, kickoffIso }) };
+}
+module.exports = { loadAll, normalizeStats, normalizePbp, normalizeSnaps, normalizeSchedules, normalizeRosters, STAT_MAP };
