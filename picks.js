@@ -118,7 +118,7 @@ function buildCandidate({ player, prop, studyPlayer, propTrust, injury, defenseR
     if (!canV2) {
       const raw = anytimeTdChance(tendency);
       const chance = blendWithTrust(raw, propTrust, prop);
-      return { player, prop, usualNumber: 0.5, chance: +chance.toFixed(3), chanceUnder: +(1 - chance).toFixed(3), recommendedSide: chance >= 0.5 ? 'over' : 'under', bestSideChance: +Math.max(chance, 1 - chance).toFixed(3), projection: +projection.toFixed(2), goodUpto: null, label: labelFor(Math.max(chance, 1 - chance)), last5: tendency.last5, seasonMean: tendency.mean, last5Mean: tendency.last5Mean, n: tendency.n, trend: tendency.trend, roleChange: tendency.roleChange, defenseRank: defenseRankByProp, tdModel: 'v1-fallback', ...helpsAndHurts({ player, tendency, prop, defenseRank: defenseRankByProp, injury, gameCtx }) };
+      return { player, prop, usualNumber: 0.5, chance: +Math.max(chance, 1 - chance).toFixed(3), chanceOver: +chance.toFixed(3), chanceUnder: +(1 - chance).toFixed(3), recommendedSide: chance >= 0.5 ? 'over' : 'under', bestSideChance: +Math.max(chance, 1 - chance).toFixed(3), projection: +projection.toFixed(2), goodUpto: null, label: labelFor(Math.max(chance, 1 - chance)), last5: tendency.last5, seasonMean: tendency.mean, last5Mean: tendency.last5Mean, n: tendency.n, trend: tendency.trend, roleChange: tendency.roleChange, defenseRank: defenseRankByProp, tdModel: 'v1-fallback', ...helpsAndHurts({ player, tendency, prop, defenseRank: defenseRankByProp, injury, gameCtx }) };
     }
     const v2 = TdCtx.anytimeTdChanceV2({ player, tendency, tdDefense: tdContext.tdDefense, teamTendency: tdContext.teamTendency, redZone: tdContext.redZone, opponentTeam, playerTeam: player.team, leagueAvg: tdContext.leagueAvg });
     const chance = blendWithTrust(v2.chance, propTrust, prop);
@@ -165,7 +165,9 @@ function pickGame({ gameId, study, propTrust, eligiblePlayers, gameCtx, tdContex
 
 function gradePick({ pick, actualStat }) {
   if (actualStat == null) return { hit: null, actual: null, missLabel: 'unclear' };
-  const hit = actualStat > pick.usualNumber;
+  const delta = actualStat - pick.usualNumber;
+  if (delta === 0) return { hit: null, actual: actualStat, push: true, missLabel: 'push' };
+  const hit = pick.recommendedSide === 'under' ? delta < 0 : delta > 0;
   let missLabel = null;
   if (!hit) {
     if (pick.roleChange && pick.trend === 'down') missLabel = 'role change';
