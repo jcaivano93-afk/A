@@ -206,13 +206,16 @@ function buildLongestReceptionTendencies({ players, pbp, cutoffWeek }) {
     const yards = Number(play.receiving_yards);
     if (!playerId || !gameId || !Number.isFinite(yards)) continue;
     const key = `${playerId}|${gameId}`;
-    longestByPlayerGame.set(key, Math.max(longestByPlayerGame.get(key) ?? 0, yards));
+    longestByPlayerGame.set(key, Math.max(longestByPlayerGame.has(key) ? longestByPlayerGame.get(key) : -Infinity, yards));
   }
 
   for (const [id, player] of Object.entries(players || {})) {
     const games = player.fullGames || [];
     if (!games.length) continue;
-    const values = games.map(game => longestByPlayerGame.get(`${id}|${game.game_id}`) ?? 0);
+    const values = games.map(game => {
+      const key = `${id}|${game.game_id}`;
+      return longestByPlayerGame.has(key) ? longestByPlayerGame.get(key) : 0;
+    });
     const weeks = games.map(game => Number(game.week));
     const weights = weeks.map(week => recencyWeight(week, cutoffWeek, HALF_LIFE));
     const weightSum = weights.reduce((a, b) => a + b, 0);
