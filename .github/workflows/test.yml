@@ -24,7 +24,7 @@ jobs:
       - name: Run regression tests
         run: npm test
       - name: One-time live 2026 source audit
-        if: github.event_name == 'push' && github.event.head_commit.message == 'Make source audit workflow manually reusable'
+        if: github.event_name == 'push' && github.event.head_commit.message == 'Add live 2026 audit command to source workflows'
         env:
           NFL_SEASON: '2026'
-        run: npm run fetch
+        run: npm run fetch && npm run audit:data
