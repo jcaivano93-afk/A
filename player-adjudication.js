@@ -135,6 +135,28 @@ function adjudicateSources({ audit, sources, kickoffIso }) {
   };
 }
 
+function applyAdjudication(audit, adjudication) {
+  audit.adjudication = adjudication;
+  audit.resolvedFlags = adjudication.resolvedFlags;
+  audit.unresolvedFlags = adjudication.unresolvedFlags;
+  if (adjudication.status === 'confirmed_out') {
+    audit.hardOut = true;
+    audit.reviewRequired = false;
+    audit.injury = { ...(audit.injury || {}), playable: false, label: 'out', source: 'official_player_adjudication' };
+    audit.status = 'ineligible_medical_status';
+    audit.decision = 'exclude';
+  } else if (adjudication.cleared) {
+    audit.reviewRequired = false;
+    audit.status = 'verified_with_official_source';
+    audit.decision = 'eligible_for_candidate_generation_with_cautions';
+  } else {
+    audit.reviewRequired = true;
+    audit.status = 'needs_individual_verification';
+    audit.decision = 'hold_from_final_picks_until_verified';
+  }
+  return audit;
+}
+
 async function fetchArticle(source, { fetchImpl = fetch } = {}) {
   try {
     const response = await fetchImpl(source.url, {
@@ -149,4 +171,4 @@ async function fetchArticle(source, { fetchImpl = fetch } = {}) {
   }
 }
 
-module.exports = { adjudicateSources, fetchArticle, extractArticleText, isOfficialHost, cleanText, TEAM_NAMES };
+module.exports = { adjudicateSources, applyAdjudication, fetchArticle, extractArticleText, isOfficialHost, cleanText, TEAM_NAMES };
