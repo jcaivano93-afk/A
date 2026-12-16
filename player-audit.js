@@ -69,6 +69,20 @@ function auditPlayer({ player, studyPlayer, snapsByGame = {}, rosterHistory = []
   };
 }
 
+function verificationPriority(audit) {
+  const codes = new Set((audit.flags || []).map(f => f.code));
+  let score = 0;
+  if (codes.has('current_week_snap_without_stats')) score += 12;
+  if (codes.has('team_change')) score += 10;
+  if (codes.has('return_after_absence')) score += 9;
+  if (codes.has('short_history')) score += 8;
+  if (codes.has('role_increase')) score += 6;
+  if (codes.has('depth_chart_change_or_depth')) score += 3;
+  if (codes.has('low_recent_snap_share')) score += 2;
+  if (!audit.gsis_id) score -= 20;
+  return score;
+}
+
 function auditGameRoster({ roster, study, snapsByGame, rosterHistory, injuriesRows, rosterRows, scheduleByGame, week }) {
   return (roster || []).map(player => auditPlayer({
     player, studyPlayer: study?.players?.[player.gsis_id], snapsByGame,
@@ -77,4 +91,4 @@ function auditGameRoster({ roster, study, snapsByGame, rosterHistory, injuriesRo
   }));
 }
 
-module.exports = { auditPlayer, auditGameRoster, OUT_STATUSES };
+module.exports = { auditPlayer, auditGameRoster, verificationPriority, OUT_STATUSES };
