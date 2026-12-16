@@ -28,7 +28,7 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek }) {
   const defenderTeamGameRows = new Set();
   const defenderStatNamesByPos = {};
   const defenderPositions = ['DL','LB','DB'];
-  const defenderProps = new Set(['sacks','qb_hits','tackles_for_loss','tackles_solo','tackles_assists','tackles_combined','forced_fumbles','fumble_recoveries','defensive_interceptions','passes_defended','defensive_tds']);
+  const defenderProps = new Set(['sacks']);
 
   for (const row of stats || []) {
     if (!row || !row.game_id || !row.team || !row.position || Number(row.week) > cutoffWeek) continue;
