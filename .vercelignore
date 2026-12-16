@@ -1,0 +1,10 @@
+node_modules
+.git
+data/
+snapshot/
+*.log
+study.json
+weights.json
+resting.json
+automation-state.json
+gaps-state.json
