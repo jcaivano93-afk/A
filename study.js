@@ -24,14 +24,31 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek }) {
   const offenseTotals = new Map();
   const teamGameRows = new Set();
   const statNamesByPos = {};
+  const defenderTotals = new Map();
+  const defenderTeamGameRows = new Set();
+  const defenderStatNamesByPos = {};
+  const defenderPositions = ['DL','LB','DB'];
+  const defenderProps = new Set(['sacks','qb_hits','tackles_for_loss','tackles_solo','tackles_assists','tackles_combined','forced_fumbles','fumble_recoveries','defensive_interceptions','passes_defended','defensive_tds']);
 
   for (const row of stats || []) {
     if (!row || !row.game_id || !row.team || !row.position || Number(row.week) > cutoffWeek) continue;
     const rawPos = String(row.position).toUpperCase();
-    const pos = rawPos === 'FB' ? 'RB' : rawPos;
-    if (!['QB', 'RB', 'WR', 'TE'].includes(pos)) continue;
     const team = String(row.team).toUpperCase();
     const gameId = String(row.game_id);
+    if (defenderPositions.includes(rawPos)) {
+      defenderTeamGameRows.add(`${gameId}|${team}`);
+      const dKey = `${gameId}|${team}|${rawPos}`;
+      if (!defenderTotals.has(dKey)) defenderTotals.set(dKey, {});
+      const dTotals = defenderTotals.get(dKey);
+      for (const stat of defenderProps) {
+        const value = Number(row.stats?.[stat]);
+        if (!Number.isFinite(value)) continue;
+        dTotals[stat] = (dTotals[stat] || 0) + value;
+        (defenderStatNamesByPos[rawPos] ||= new Set()).add(stat);
+      }
+    }
+    const pos = rawPos === 'FB' ? 'RB' : rawPos;
+    if (!['QB', 'RB', 'WR', 'TE'].includes(pos)) continue;
     teamGameRows.add(`${gameId}|${team}`);
     const key = `${gameId}|${team}|${pos}`;
     if (!offenseTotals.has(key)) offenseTotals.set(key, {});
