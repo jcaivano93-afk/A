@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const { PROPS_BY_POS, normalizePosition } = require('../prop-catalog');
 const { normalizeStats, normalizeSnaps } = require('../normalize');
 const { buildPlayerTendencies, buildLongestPlayTendencies } = require('../study');
-const { gradePick } = require('../picks');
+const { gradePick, usualNumber } = require('../picks');
 
 test('market catalog covers offensive, defensive, kicking and punting positions', () => {
   for (const pos of ['QB','RB','WR','TE','DL','LB','DB','K','P']) {
@@ -21,12 +21,16 @@ test('defensive position aliases normalize without changing player identity', ()
   assert.equal(normalizePosition('DE'), 'DL');
   assert.equal(normalizePosition('OLB'), 'LB');
   assert.equal(normalizePosition('CB'), 'DB');
-  const [row] = normalizeStats([{ player_id: 'gsis-def-1', position: 'DE', def_sacks: 2, solo_tackles: 5, assist_tackles: 3, def_interceptions: 1, pass_defended: 4 }]);
+  const [row] = normalizeStats([{ player_id: 'gsis-def-1', position: 'DE', def_sacks: 2, def_tackles_solo: 5, def_tackle_assists: 3, def_interceptions: 1, def_pass_defended: 4, def_fumbles_forced: 1, def_safeties: 1, def_punt_blocks: 1 }]);
   assert.equal(row.gsis_id, 'gsis-def-1');
   assert.equal(row.position, 'DL');
   assert.equal(row.stats.sacks, 2);
   assert.equal(row.stats.tackles_solo, 5);
   assert.equal(row.stats.tackles_assists, 3);
+  assert.equal(row.stats.tackles_combined, 8);
+  assert.equal(row.stats.forced_fumbles, 1);
+  assert.equal(row.stats.defensive_safeties, 1);
+  assert.equal(row.stats.blocked_punts, 1);
   assert.equal(row.stats.defensive_interceptions, 1);
   assert.equal(row.stats.passes_defended, 4);
 });
@@ -65,4 +69,9 @@ test('grading respects the recommended under side and treats exact lines as push
   assert.equal(gradePick({ pick, actualStat: 20 }).hit, true);
   assert.equal(gradePick({ pick, actualStat: 30 }).hit, false);
   assert.equal(gradePick({ pick, actualStat: 25.5 }).push, true);
+});
+
+test('zero medians do not create zero model lines for continuous props', () => {
+  assert.equal(usualNumber([0,0,0,0,0], 'receptions'), 0.5);
+  assert.equal(usualNumber([0,0,0,0,0], 'receiving_yards'), 0);
 });
