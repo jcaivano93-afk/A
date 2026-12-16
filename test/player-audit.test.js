@@ -101,3 +101,13 @@ test('returning and newly rostered players outrank ordinary low-snap depth-chart
   ] };
   assert.ok(verificationPriority(returnAudit) > verificationPriority(benchAudit));
 });
+
+test('official game-day inactive designation is a hard exclusion', () => {
+  const injury = G.reconcileInjury({
+    injuriesRows: [],
+    rosterRows: [{ gsis_id: 'inactive-player', season: 2026, week: 16, game_status: 'Inactive' }],
+    gsisId: 'inactive-player', week: 16,
+  });
+  assert.equal(injury.playable, false);
+  assert.equal(injury.label, 'inactive');
+});
