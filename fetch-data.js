@@ -92,6 +92,7 @@ async function fetchOne(name, url) {
       let buf = Buffer.from(await resp.arrayBuffer());
       if (url.endsWith('.gz')) buf = zlib.gunzipSync(buf);
       const rows = parse(buf.toString('utf8'), { columns: true, skip_empty_lines: true, relax_quoted_strings: true, bom: true, relax_column_count: true });
+      validateSchema(name, rows);
       const kept = compact(name, rows);
       if (!kept.length) throw new Error('download parsed but produced zero usable rows');
       const file = path.join(DATA_DIR, name + '.json');
@@ -106,7 +107,7 @@ async function fetchOne(name, url) {
   }
   throw new Error(`${name} failed after 3 attempts: ${lastError?.message || 'unknown error'}`);
 }
-(async function main() {
+async function main() {
   const requested = process.argv.slice(2), names = requested.length ? requested : Object.keys(URLS);
   let previous = { sources: {} };
   try { previous = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'manifest.json'), 'utf8')); } catch (_) {}
@@ -119,4 +120,10 @@ async function fetchOne(name, url) {
   fs.writeFileSync(path.join(DATA_DIR, 'manifest.json'), JSON.stringify(manifest, null, 2));
   if (failures.length) { console.error('\nDATA FETCH FAILED:\n' + failures.join('\n')); process.exitCode = 1; }
   else console.log(`\nAll ${names.length} datasets fetched and validated for ${SEASON}.`);
-})();
+}
+
+if (require.main === module) {
+  main().catch(error => { console.error('Data fetch failed:', error); process.exitCode = 1; });
+}
+
+module.exports = { validateSchema, REQUIRED_FIELDS, compact, PBP_FIELDS };
