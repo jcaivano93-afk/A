@@ -1,0 +1,117 @@
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+const G = require('./gaps');
+const STATE_FILE = process.env.VERCEL ? '/tmp/gridiron-edge/automation-state.json' : path.join(__dirname, 'automation-state.json');
+try { fs.mkdirSync(path.dirname(STATE_FILE), { recursive: true }); } catch (e) {}
+const LOG_CAP = 200, DAILY_STALE_HOURS = 25;
+let state = loadState();
+function loadState() {
+  try { return Object.assign({ runs: [], lastDaily: null, lastPreKickoff: {}, frozen: {}, missed: [] }, JSON.parse(fs.readFileSync(STATE_FILE, 'utf8'))); }
+  catch (e) { return { runs: [], lastDaily: null, lastPreKickoff: {}, frozen: {}, missed: [] }; }
+}
+function saveState() { state.runs = state.runs.slice(0, LOG_CAP); fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2)); }
+function newRun(type, gameId) {
+  const run = { id: crypto.randomUUID(), type, gameId: gameId || null, startedAt: new Date().toISOString(), finishedAt: null, durationMs: null, ok: null, steps: [], summary: '', missing: [] };
+  state.runs.unshift(run); return run;
+}
+async function astep(run, name, fn) {
+  const t0 = Date.now();
+  try { const detail = await fn(); run.steps.push({ name, ok: true, durationMs: Date.now() - t0, detail }); return detail; }
+  catch (e) { run.steps.push({ name, ok: false, durationMs: Date.now() - t0, error: String(e) }); throw e; }
+}
+function finish(run, ok, summary) {
+  run.finishedAt = new Date().toISOString(); run.durationMs = new Date(run.finishedAt) - new Date(run.startedAt);
+  run.ok = ok; run.summary = summary || (ok ? 'ok' : 'failed'); saveState();
+}
+function isFrozen(gameId) { return Boolean(state.frozen[gameId]); }
+function freeze(gameId, pick, reason, matchupSnapshot = null) {
+  if (state.frozen[gameId]) return state.frozen[gameId];
+  let clean = null; if (pick) { clean = JSON.parse(JSON.stringify(pick)); delete clean._matchup; }
+  const entry = { frozenAt: new Date().toISOString(), reason, pick: clean, matchupSnapshot: matchupSnapshot ? JSON.parse(JSON.stringify(matchupSnapshot)) : null };
+  state.frozen[gameId] = entry; saveState(); return entry;
+}
+function frozenPick(gameId) { return state.frozen[gameId]?.pick || null; }
+function frozenMatchup(gameId) { return state.frozen[gameId]?.matchupSnapshot || null; }
+async function runDaily(ctx) {
+  const run = newRun('daily');
+  try {
+    let week;
+    await astep(run, 'detect-week', async () => { const sb = await ctx.fetchScoreboard(); week = G.detectNextWeek(sb).week; return week; });
+    await astep(run, 'refresh-files', async () => { const files = await ctx.refreshFiles(); return Object.keys(files).length + ' files'; });
+    await astep(run, 'grade-finished', async () => {
+      const sb = await ctx.fetchScoreboard(), out = { graded: 0, missing: 0 }, Study = require('./study');
+      for (const ev of sb.events || []) {
+        if (ev.competitions?.[0]?.status?.type?.state !== 'post') continue;
+        const comp = ev.competitions?.[0], teamAbbrs = (comp?.competitors || []).map(c => c.team?.abbreviation).filter(Boolean);
+        const eventDay = ev.date ? new Date(ev.date).toISOString().slice(0, 10) : null;
+        const matchedSchedule = Object.values(ctx.scheduleByGame || {}).find(g => {
+          const sameTeams = teamAbbrs.length === 2 && teamAbbrs.includes(g.home_team) && teamAbbrs.includes(g.away_team);
+          const gameDay = String(g.gameday || g.kickoff_iso || '').slice(0, 10);
+          const dayDelta = eventDay && gameDay ? Math.abs(Date.parse(`${eventDay}T00:00:00Z`) - Date.parse(`${gameDay}T00:00:00Z`)) : 0;
+          return sameTeams && (!eventDay || !gameDay || dayDelta <= 86400000);
+        });
+        const gameId = (ev.nflverse_game_id && ctx.scheduleByGame[ev.nflverse_game_id]) ? ev.nflverse_game_id : (matchedSchedule?.game_id || ev.id);
+        const pick = ctx.picksByGame[gameId]; if (!pick || pick.gradedAt) continue;
+        const rows = ctx.statsByGame[gameId]; if (!rows) { out.missing++; continue; }
+        const pr = rows.find(r => r.gsis_id === pick.player.gsis_id), actual = pr?.stats?.[pick.prop];
+        if (actual == null) { out.missing++; continue; }
+        const P = require('./picks'), g = P.gradePick({ pick, actualStat: actual });
+        pick.gradedAt = new Date().toISOString(); pick.actual = actual; pick.hit = g.hit; pick.missLabel = g.missLabel;
+        if (pick.chance != null && g.hit != null) Study.updatePropTrust(ctx.propTrust, pick.prop, pick.chance, g.hit);
+        out.graded++;
+      }
+      return out;
+    });
+    state.lastDaily = new Date().toISOString(); finish(run, true, `week ${week}`); return run;
+  } catch (e) { finish(run, false, String(e)); throw e; }
+}
+async function runPreKickoff(ctx, gameId) {
+  if (isFrozen(gameId)) { const r = newRun('prekick', gameId); finish(r, true, 'already frozen'); return r; }
+  const run = newRun('prekick', gameId);
+  try {
+    const game = ctx.scheduleByGame[gameId]; if (!game) throw new Error(`unknown game ${gameId}`);
+    await astep(run, 'refresh', async () => { await ctx.refreshInjuryFiles({ bypassCache: true }); return 'fresh'; });
+    const eligible = await astep(run, 're-resolve', async () => {
+      const roster = ctx.rowsByGame[gameId] || [], out = [];
+      for (const r of roster) {
+        const inj = G.reconcileInjury({ injuriesRows: ctx.injuriesRows, rosterRows: ctx.rosterRows, gsisId: r.gsis_id, week: game.week });
+        if (!inj.playable) continue;
+        const el = G.eligible({ gamesPlayed: ctx.study.players[r.gsis_id]?.nGames || 0, snapShare: ctx.study.players[r.gsis_id]?.tendencies?.snap_share?.last5Mean, depthRank: r.depth_rank, injury: inj, team: r.team, week: game.week });
+        if (el.ok) out.push({ ...r, injury: inj });
+      }
+      return out;
+    });
+    const pick = await astep(run, 're-pick', async () => {
+      if (!eligible.length) return null;
+      const P = require('./picks');
+      const weights = (() => { try { return require('./tune').loadWeights(); } catch (e) { return null; } })() || require('./tuning').DEFAULT_WEIGHTS;
+      return P.pickGame({ gameId, study: ctx.study, propTrust: ctx.propTrust, eligiblePlayers: eligible, weights,
+        gameCtx: { roof: game.roof, spread: game.spread_line, homeTeam: game.home_team, awayTeam: game.away_team },
+        tdContext: ctx.tdContext, pbpByGame: ctx.pbpByGame, ftnByGame: ctx.ftnByGame, playersByGsis: ctx.playersByGsis });
+    });
+    const matchupSnapshot = pick && ctx.buildMatchup ? await astep(run, 'snapshot-matchup', async () => ctx.buildMatchup(pick, gameId)) : null;
+    await astep(run, 'freeze', async () => { freeze(gameId, pick, 'pre-kickoff', matchupSnapshot); state.lastPreKickoff[gameId] = new Date().toISOString(); return 'frozen'; });
+    finish(run, true, 'frozen'); return run;
+  } catch (e) { finish(run, false, String(e)); throw e; }
+}
+async function runCatchUp(ctx) {
+  const run = newRun('catchup');
+  try {
+    const lastDaily = state.lastDaily ? new Date(state.lastDaily).getTime() : 0, dailyOverdue = !lastDaily || (Date.now() - lastDaily) > DAILY_STALE_HOURS * 3600000;
+    if (dailyOverdue) { run.missing.push('daily overdue — ran now'); try { await runDaily(ctx); } catch (e) { run.missing.push('daily retry failed: ' + e); } }
+    finish(run, true, run.missing.length ? run.missing.join('; ') : 'nothing missed'); return run;
+  } catch (e) { finish(run, false, String(e)); throw e; }
+}
+function armAll(ctx) {
+  G.armDaily(async () => { await runDaily(ctx); });
+  const upcoming = Object.values(ctx.scheduleByGame).filter(g => new Date(g.kickoff_iso).getTime() > Date.now()).slice(0, 20).map(g => ({ id: g.game_id, kickoffIso: g.kickoff_iso, run: () => runPreKickoff(ctx, g.game_id) }));
+  const sched = G.scheduleKickoffJobs(upcoming);
+  setImmediate(() => { runCatchUp(ctx).catch(e => console.error('[catchup]', e)); });
+  return { cancel: sched.cancel, prekickScheduled: sched.scheduled };
+}
+function getLog(limit) { return state.runs.slice(0, limit || 50); }
+function getMissed() { return state.missed.slice(-50); }
+function getLastRuns() { return { daily: state.lastDaily, prekick: state.lastPreKickoff, frozenCount: Object.keys(state.frozen).length, missedCount: state.missed.length }; }
+module.exports = { runDaily, runPreKickoff, runCatchUp, armAll, freeze, frozenPick, frozenMatchup, isFrozen, getLog, getMissed, getLastRuns };
