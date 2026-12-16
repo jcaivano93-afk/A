@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const { PROPS_BY_POS, normalizePosition } = require('../prop-catalog');
 const { normalizeStats, normalizeSnaps } = require('../normalize');
 const { buildPlayerTendencies, buildLongestPlayTendencies } = require('../study');
+const { gradePick } = require('../picks');
 
 test('market catalog covers offensive, defensive, kicking and punting positions', () => {
   for (const pos of ['QB','RB','WR','TE','DL','LB','DB','K','P']) {
@@ -57,4 +58,11 @@ test('longest pass and longest rush are derived from play-by-play by player and 
   assert.deepEqual(players['qb-1'].tendencies.longest_pass.last5, [31]);
   assert.deepEqual(players['qb-1'].tendencies.longest_completion.last5, [31]);
   assert.deepEqual(players['qb-1'].tendencies.longest_rush.last5, [12]);
+});
+
+test('grading respects the recommended under side and treats exact lines as pushes', () => {
+  const pick = { usualNumber: 25.5, recommendedSide: 'under' };
+  assert.equal(gradePick({ pick, actualStat: 20 }).hit, true);
+  assert.equal(gradePick({ pick, actualStat: 30 }).hit, false);
+  assert.equal(gradePick({ pick, actualStat: 25.5 }).push, true);
 });
