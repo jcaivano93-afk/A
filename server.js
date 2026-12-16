@@ -84,7 +84,19 @@ async function boot() {
   STATE.PBP_BY_GAME = groupByGame(normalized.pbp);
   STATE.FTN_BY_GAME = groupByGame(raw.ftn_charting);
   STATE.SNAPS_BY_GAME = groupByGame(normalized.snap_counts);
-  STATE.WEEKLY_ROSTER_BY_GAME = groupByGame(normalized.weekly_rosters);
+  STATE.WEEKLY_ROSTER_BY_GAME = {};
+  const rosterByWeekTeam = new Map();
+  for (const r of normalized.weekly_rosters) {
+    if (r.week == null || !r.team) continue;
+    const key = `${Number(r.week)}|${String(r.team).toUpperCase()}`;
+    if (!rosterByWeekTeam.has(key)) rosterByWeekTeam.set(key, []);
+    rosterByWeekTeam.get(key).push(r);
+  }
+  for (const g of Object.values(STATE.SCHEDULE_BY_GAME)) {
+    const home = rosterByWeekTeam.get(`${Number(g.week)}|${String(g.home_team).toUpperCase()}`) || [];
+    const away = rosterByWeekTeam.get(`${Number(g.week)}|${String(g.away_team).toUpperCase()}`) || [];
+    STATE.WEEKLY_ROSTER_BY_GAME[g.game_id] = home.concat(away);
+  }
   STATE.PLAYERS_INDEX = G.buildPlayerIndex(raw.players);
   for (const p of raw.players) if (p.gsis_id) STATE.PLAYERS_BY_GSIS[p.gsis_id] = p;
   STATE.PLAYERS_POS = {};
