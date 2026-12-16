@@ -23,6 +23,8 @@ jobs:
         env:
           NFL_SEASON: '2026'
         run: npm run fetch
+      - name: Audit defensive samples and longest reception logs
+        run: npm run audit:data
       - name: Publish source audit summary
         run: |
           node <<'NODE'
