@@ -24,14 +24,31 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek }) {
   const offenseTotals = new Map();
   const teamGameRows = new Set();
   const statNamesByPos = {};
+  const defenderTotals = new Map();
+  const defenderTeamGameRows = new Set();
+  const defenderStatNamesByPos = {};
+  const defenderPositions = ['DL','DE','DT','EDGE','NT','LB','ILB','OLB','DB','CB','S','FS','SS'];
+  const defenderProps = new Set(['sacks','qb_hits','tackles_for_loss','tackles_solo','tackles_assisted','tackles_combined','forced_fumbles','fumble_recoveries','def_interceptions','passes_defended','def_tds']);
 
   for (const row of stats || []) {
     if (!row || !row.game_id || !row.team || !row.position || Number(row.week) > cutoffWeek) continue;
     const rawPos = String(row.position).toUpperCase();
-    const pos = rawPos === 'FB' ? 'RB' : rawPos;
-    if (!['QB', 'RB', 'WR', 'TE'].includes(pos)) continue;
     const team = String(row.team).toUpperCase();
     const gameId = String(row.game_id);
+    if (defenderPositions.includes(rawPos)) {
+      defenderTeamGameRows.add(`${gameId}|${team}`);
+      const dKey = `${gameId}|${team}|${rawPos}`;
+      if (!defenderTotals.has(dKey)) defenderTotals.set(dKey, {});
+      const dTotals = defenderTotals.get(dKey);
+      for (const stat of defenderProps) {
+        const value = Number(row.stats?.[stat]);
+        if (!Number.isFinite(value)) continue;
+        dTotals[stat] = (dTotals[stat] || 0) + value;
+        (defenderStatNamesByPos[rawPos] ||= new Set()).add(stat);
+      }
+    }
+    const pos = rawPos === 'FB' ? 'RB' : rawPos;
+    if (!['QB', 'RB', 'WR', 'TE'].includes(pos)) continue;
     teamGameRows.add(`${gameId}|${team}`);
     const key = `${gameId}|${team}|${pos}`;
     if (!offenseTotals.has(key)) offenseTotals.set(key, {});
@@ -136,6 +153,55 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek }) {
           missingGames: r.missingGames,
         };
       }
+    }
+  }
+  // For defensive player props, measure the defensive production generated
+  // against each offense. This is the opponent's allowance to opposing defenders.
+  const defenderGamesAllowed = {};
+  for (const game of scheduled) {
+    const home = String(game.home_team || '').toUpperCase();
+    const away = String(game.away_team || '').toUpperCase();
+    if (!home || !away) continue;
+    for (const [offense, defense] of [[home, away], [away, home]]) {
+      const available = defenderTeamGameRows.has(`${game.game_id}|${defense}`);
+      const totals = {};
+      for (const pos of defenderPositions) totals[pos] = available ? (defenderTotals.get(`${game.game_id}|${defense}|${pos}`) || {}) : null;
+      (defenderGamesAllowed[offense] ||= []).push({ game_id: game.game_id, week: Number(game.week), date: game.gameday || game.kickoff_iso || null, opponent: defense, available, totals });
+    }
+  }
+  for (const pos of defenderPositions) {
+    for (const stat of (defenderStatNamesByPos[pos] || defenderProps)) {
+      const rows = [];
+      for (const [offense, games] of Object.entries(defenderGamesAllowed)) {
+        if (!games.length) continue;
+        const values = games.filter(g => g.available).map(g => Number(g.totals[pos]?.[stat] || 0));
+        if (!values.length) continue;
+        const recentGames = games.slice(-5);
+        const recentValues = recentGames.filter(g => g.available).map(g => Number(g.totals[pos]?.[stat] || 0));
+        rows.push({
+          team: offense, mean: mean(values), n: values.length, seasonScheduledN: games.length,
+          last5Mean: mean(recentValues), last5N: recentValues.length, last5ScheduledN: recentGames.length,
+          last5Complete: recentGames.length === 5 && recentValues.length === 5,
+          gameLog: games.map(g => ({ game_id: g.game_id, week: g.week, date: g.date, opponent: g.opponent,
+            allowed: g.available ? Number(g.totals[pos]?.[stat] || 0) : null, dataStatus: g.available ? 'verified' : 'missing' })),
+          missingGames: games.filter(g => !g.available).map(g => ({ game_id: g.game_id, week: g.week, opponent: g.opponent })),
+        });
+      }
+      if (!rows.length) continue;
+      const seasonSorted = rows.filter(r => r.n === r.seasonScheduledN).sort((a,b) => a.mean - b.mean || a.team.localeCompare(b.team));
+      const seasonRanks = new Map(seasonSorted.map((r,i) => [r.team, i + 1]));
+      const recentSorted = rows.filter(r => r.last5Complete).sort((a,b) => a.last5Mean - b.last5Mean || a.team.localeCompare(b.team));
+      const recentRanks = new Map(recentSorted.map((r,i) => [r.team, i + 1]));
+      ranks[pos] ||= {};
+      ranks[pos][stat] ||= {};
+      for (const r of rows) ranks[pos][stat][r.team] = {
+        rank: seasonRanks.get(r.team) ?? null, seasonComplete: r.n === r.seasonScheduledN,
+        allowed: +r.mean.toFixed(2), last5Rank: recentRanks.get(r.team) ?? null,
+        last5Allowed: r.last5Mean != null ? +r.last5Mean.toFixed(2) : null,
+        n: r.n, seasonScheduledN: r.seasonScheduledN, last5N: r.last5N,
+        last5ScheduledN: r.last5ScheduledN, last5Complete: r.last5Complete,
+        gameLog: r.gameLog, missingGames: r.missingGames,
+      };
     }
   }
   return ranks;
