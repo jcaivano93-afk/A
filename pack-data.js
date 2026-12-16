@@ -1,0 +1,15 @@
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const { execFileSync } = require('child_process');
+const dataDir = path.join(__dirname, 'data');
+const manifestPath = path.join(dataDir, 'manifest.json');
+if (!fs.existsSync(manifestPath)) throw new Error('NFL data manifest is missing.');
+const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+if (!manifest.ok) throw new Error('Refusing to pack datasets from a failed fetch manifest.');
+const archive = '/tmp/gridiron-edge/raw-data.tar.gz';
+fs.mkdirSync(path.dirname(archive), { recursive: true });
+execFileSync('tar', ['-czf', archive, '-C', __dirname, 'data'], { stdio: 'inherit' });
+const size = fs.statSync(archive).size;
+console.log(`Packed validated NFL source bundle: ${(size / 1024 / 1024).toFixed(2)} MB.`);
+if (size > 900 * 1024 * 1024) throw new Error('Raw data bundle exceeds the 900 MB safety ceiling for the free storage allowance.');
