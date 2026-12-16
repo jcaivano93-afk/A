@@ -146,6 +146,18 @@ async function main() {
   const packed = zlib.gzipSync(Buffer.from(JSON.stringify(bundle)), { level: 9 });
   if (packed.length > 100 * 1024 * 1024) throw new Error('Compressed snapshot exceeds the 100 MB function-read safety limit.');
   fs.writeFileSync(path.join(OUT, 'snapshot.json.gz'), packed);
+  const currentPicks = picksForWeek(STATE.CURRENT_WEEK).picks;
+  for (const item of currentPicks) {
+    const p = item.pick;
+    console.log('CURRENT_WEEK_PICK ' + JSON.stringify({
+      matchup: item.matchup, player: p.player?.full_name || p.player?.name || p.player?.gsis_id,
+      team: p.player?.team, position: p.player?.position, prop: p.prop,
+      threshold: p.usualNumber, projection: p.projection, chance: p.chance,
+      label: p.label, last5: p.last5, last5Mean: p.last5Mean,
+      seasonMean: p.seasonMean, n: p.n, trend: p.trend,
+      defenseRank: p.defenseRank, helps: p.helps, hurts: p.hurts
+    }));
+  }
   console.log(`Snapshot built: ${manifest.counts.games} games, ${manifest.counts.players} players, ${manifest.counts.picks} current-week picks, ${matchupCount} matchup details; compressed bundle ${(packed.length / 1024 / 1024).toFixed(2)} MB.`);
 }
 main().catch(err => { console.error('Snapshot build failed:', err); process.exit(1); });
