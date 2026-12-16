@@ -1,0 +1,91 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const A = require('../player-adjudication');
+
+const kickoffIso = '2026-12-20T18:00:00.000Z';
+const baseAudit = {
+  gsis_id: '00-001', name: 'Example Receiver', team: 'BUF', gamesInStudy: 4,
+  injury: { playable: true, report: null, game: null },
+  flags: [
+    { code: 'return_after_absence', severity: 'review' },
+    { code: 'no_current_injury_record', severity: 'context' },
+  ],
+};
+
+function source(overrides = {}) {
+  return {
+    title: 'Bills confirm Example Receiver will play',
+    url: 'https://www.buffalobills.com/news/example',
+    finalUrl: 'https://www.buffalobills.com/news/example',
+    publishedAt: '2026-12-19T16:00:00.000Z',
+    fullText: 'The Buffalo Bills confirmed Example Receiver will play in Sunday game after returning from injury.',
+    ...overrides,
+  };
+}
+
+test('only a pre-kickoff official source with matching player and team can clear a return flag', () => {
+  const result = A.adjudicateSources({ audit: baseAudit, sources: [source()], kickoffIso });
+  assert.equal(result.status, 'verified_with_official_source');
+  assert.equal(result.cleared, true);
+  assert.equal(result.unresolvedFlags.length, 0);
+  assert.equal(result.evidence[0].finding, 'official_available_or_elevated');
+});
+
+test('non-official source cannot clear a player even when wording is positive', () => {
+  const result = A.adjudicateSources({ audit: baseAudit, sources: [source({
+    url: 'https://sports-rumors.example/story', finalUrl: 'https://sports-rumors.example/story',
+  })], kickoffIso });
+  assert.equal(result.cleared, false);
+  assert.equal(result.status, 'unresolved');
+});
+
+test('wrong-team article cannot clear a player', () => {
+  const result = A.adjudicateSources({ audit: baseAudit, sources: [source({
+    fullText: 'The Miami Dolphins confirmed Example Receiver will play Sunday.',
+  })], kickoffIso });
+  assert.equal(result.cleared, false);
+});
+
+test('post-kickoff reporting cannot be used to clear a pregame player', () => {
+  const result = A.adjudicateSources({ audit: baseAudit, sources: [source({
+    publishedAt: '2026-12-20T19:00:00.000Z',
+  })], kickoffIso });
+  assert.equal(result.cleared, false);
+  assert.equal(result.evidence[0].beforeKickoff, false);
+});
+
+test('practice participation alone does not clear game availability', () => {
+  const result = A.adjudicateSources({ audit: baseAudit, sources: [source({
+    fullText: 'The Buffalo Bills say Example Receiver was a full participant in practice Friday.',
+  })], kickoffIso });
+  assert.equal(result.cleared, false);
+  assert.equal(result.evidence[0].finding, 'official_practice_update_only');
+});
+
+test('official out report overrides a positive eligibility record', () => {
+  const result = A.adjudicateSources({ audit: baseAudit, sources: [source({
+    fullText: 'The Buffalo Bills ruled out Example Receiver for Sunday.',
+  })], kickoffIso });
+  assert.equal(result.status, 'confirmed_out');
+  assert.equal(result.decision, 'exclude');
+});
+
+test('official starter confirmation can resolve depth and low-snap role flags', () => {
+  const audit = { ...baseAudit, flags: [
+    { code: 'depth_chart_change_or_depth', severity: 'review' },
+    { code: 'low_recent_snap_share', severity: 'review' },
+  ] };
+  const result = A.adjudicateSources({ audit, sources: [source({
+    fullText: 'The Buffalo Bills announced Example Receiver will start at wide receiver Sunday.',
+  })], kickoffIso });
+  assert.equal(result.cleared, true);
+  assert.equal(result.resolvedFlags.length, 2);
+});
+
+test('article text extraction keeps the article body and strips markup', () => {
+  const text = A.extractArticleText('<html><head><title>Report</title></head><body><article><p>Example Receiver will play.</p></article></body></html>');
+  assert.match(text, /Report/);
+  assert.match(text, /Example Receiver will play/);
+  assert.doesNotMatch(text, /<p>/);
+});
