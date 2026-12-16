@@ -29,6 +29,23 @@ const STAT_MAP = {
   kicking_points: 'kicking_points',
   xp_made: 'pat_made',
   sacks: 'def_sacks',
+  qb_hits: 'def_qb_hits',
+  tackles_solo: 'def_tackles_solo',
+  tackles_assisted: 'def_tackles_with_assist',
+  tackles_for_loss: 'def_tackles_for_loss',
+  passes_defended: 'def_pass_defended',
+  def_interceptions: 'def_interceptions',
+  forced_fumbles: 'def_fumbles_forced',
+  fumble_recoveries: 'def_fumble_recovered',
+  def_tds: 'def_tds',
+  tackles_combined: 'def_tackles',
+  fg_att: 'fg_att',
+  fg_long: 'fg_long',
+  xp_att: 'pat_att',
+  punt_attempts: 'punt_attempts',
+  punt_yards: 'punt_yards',
+  punt_avg: 'punt_avg',
+  punt_long: 'punt_long',
 };
 function normalizeStats(rows) {
   return rows.map(r => {
