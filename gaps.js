@@ -21,9 +21,9 @@ function reconcileInjury({ injuriesRows, rosterRows, gsisId, week }) {
   const inj = (injuriesRows || []).find(r => r.gsis_id === gsisId && Number(r.week) === week && Number(r.season) === 2026);
   const ros = (rosterRows || []).find(r => r.gsis_id === gsisId && Number(r.week) === week && Number(r.season) === 2026);
   const report = inj && inj.report_status ? inj.report_status : null, game = ros && ros.game_status ? ros.game_status : null;
-  const out = ['Out', 'IR', 'PUP', 'Suspended', 'Doubtful'], playable = !out.includes(game) && !out.includes(report);
+  const out = ['Out', 'IR', 'PUP', 'Suspended', 'Doubtful', 'Inactive'], playable = !out.includes(game) && !out.includes(report);
   let label = 'expected to play';
-  if (game === 'Out' || report === 'Out') label = 'out'; else if (report === 'Doubtful') label = 'doubtful'; else if (report === 'Questionable') label = 'questionable';
+  if (game === 'Inactive') label = 'inactive'; else if (game === 'Out' || report === 'Out') label = 'out'; else if (report === 'Doubtful') label = 'doubtful'; else if (report === 'Questionable') label = 'questionable';
   return { playable, label, report, game, source: report ? 'injuries' : (game ? 'weekly_rosters' : 'none') };
 }
 function detectNextWeek(scoreboardJson) {
@@ -39,7 +39,7 @@ function detectNextWeek(scoreboardJson) {
   const last = sorted[sorted.length - 1]; return { week: last ? last[0] : null, state: last ? 'all finished' : 'no data' };
 }
 function kickoffFromEvent(ev) { const iso = (ev.competitions && ev.competitions[0] && ev.competitions[0].date) || ev.date; return iso ? new Date(iso).toISOString() : null; }
-const SEARCH_BUDGET = { monthly: 1000, perGame: 3 };
+const SEARCH_BUDGET = { monthly: 1000, perGame: 12 };
 function monthKey(d = new Date()) { return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`; }
 function normalizeQuery(q) { return q.toLowerCase().replace(/\s+/g, ' ').trim(); }
 function searchHash(q) { return crypto.createHash('sha256').update(normalizeQuery(q)).digest('hex').slice(0, 16); }
@@ -51,14 +51,14 @@ function canSearch({ gameId, query }) {
   if (state.budget.used >= SEARCH_BUDGET.monthly) return { ok: false, reason: 'monthly cap' };
   return { ok: true };
 }
-function recordSearch({ gameId, query, resultUrl, publishedAt, kickoffIso, accepted, rejectReason }) {
+function recordSearch({ gameId, gsisId, query, resultUrl, sources, publishedAt, kickoffIso, accepted, rejectReason }) {
   const h = searchHash(query); let acceptedBool = accepted, reason = rejectReason || null;
   if (acceptedBool === undefined) {
     const pub = publishedAt ? new Date(publishedAt) : null, k = kickoffIso ? new Date(kickoffIso) : null;
     const in2026 = pub && pub.getUTCFullYear() === 2026, beforeKick = !k || (pub && pub < k);
     acceptedBool = Boolean(in2026 && beforeKick); if (!acceptedBool) reason = !in2026 ? 'not 2026' : 'after kickoff';
   }
-  state.searchLog.push({ ts: new Date().toISOString(), gameId, query, hash: h, resultUrl, publishedAt, accepted: acceptedBool, rejectReason: reason });
+  state.searchLog.push({ ts: new Date().toISOString(), gameId, gsisId: gsisId || null, query, hash: h, resultUrl: resultUrl || null, sources: sources || [], publishedAt: publishedAt || null, kickoffIso: kickoffIso || null, accepted: acceptedBool, rejectReason: reason });
   if (acceptedBool) state.budget.used++; saveState(); return { accepted: acceptedBool, reason };
 }
 const STALE_HOURS = { stats_player: 24, stats_team: 24, pbp: 24, snap_counts: 24, injuries: 1, weekly_rosters: 12, depth_charts: 12, schedules: 24, ftn_charting: 24, pfr_advstats: 24, players: 168 };
@@ -68,13 +68,13 @@ function freshness(file) {
   const hrs = (Date.now() - new Date(t).getTime()) / 36e5, limit = STALE_HOURS[file] || 24;
   return { file, fetchedAt: t, ageHours: +hrs.toFixed(1), stale: hrs > limit, limit };
 }
-function eligible({ gamesPlayed, snapShare, depthRank, injury, team, week }) {
+function eligible({ injury, team, week }) {
+  // Sample size, snap share and depth rank are audit signals, not automatic
+  // exclusions. Player-audit.js decides whether individual verification is
+  // required before a candidate can reach the final pick list.
   if (!injury.playable) return { ok: false, reason: injury.label };
-  if (gamesPlayed < 3) return { ok: false, reason: `only ${gamesPlayed} games` };
-  if (snapShare != null && snapShare < 0.4) return { ok: false, reason: `snap ${(snapShare * 100).toFixed(0)}%` };
-  if (depthRank != null && depthRank > 2) return { ok: false, reason: `depth rank ${depthRank}` };
   if (week >= 17 && team) { const risk = require('./tune').restingRisk(team, week); if (risk) return { ok: false, reason: `resting: ${risk.reason}` }; }
-  return { ok: true, reason: 'eligible' };
+  return { ok: true, reason: 'eligible_pending_player_audit' };
 }
 function scheduleKickoffJobs(games) {
   const timers = [];

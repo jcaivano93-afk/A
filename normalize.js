@@ -82,10 +82,14 @@ function normalizeRosters({ rosters, depthCharts, week, kickoffIso }) {
   for (const d of depthCharts) {
     if (d.week != null && Number(d.week) !== week) continue;
     const t = d.dt ? new Date(d.dt).getTime() : 0;
-    if (t > cutoff || !d.gsis_id || !d.position) continue;
-    const key = `${d.gsis_id}|${d.position}`;
+    // 2025+ nflverse depth charts use player_gsis_id/pos_abb/pos_rank
+    // and timestamped daily snapshots; older releases use gsis_id/position/depth_team.
+    const id = d.gsis_id || d.player_gsis_id;
+    const position = d.position || d.pos_abb;
+    if (t > cutoff || !id || !position) continue;
+    const key = `${id}|${position}`;
     const prev = byPlayer.get(key);
-    if (!prev || t > prev._t) byPlayer.set(key, { _t: t, ...d });
+    if (!prev || t > prev._t) byPlayer.set(key, { _t: t, ...d, gsis_id: id, position, depth_team: d.depth_team ?? d.pos_rank });
   }
   return rosters.map(r => {
     if (r.week != null) r.week = Number(r.week);

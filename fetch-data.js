@@ -20,7 +20,7 @@ const URLS = {
 const PBP_FIELDS = ['game_id','season','season_type','week','play_id','posteam','defteam','play_type','touchdown','rush_touchdown','pass_touchdown','runner_player_id','rusher_player_id','receiver_player_id','passer_player_id','pass_attempt','complete_pass','yards_gained','receiving_yards','lateral_reception','lateral_receiver_player_id','lateral_receiving_yards','yardline_100'];
 const FTN_FIELDS = ['game_id','season','week','play_id','coverage_scheme','defender_id'];
 const PLAYER_FIELDS = ['gsis_id','espn_id','pfr_id','display_name','short_name','position','latest_team'];
-const DEPTH_FIELDS = ['season','dt','gsis_id','position','depth_team','club_code','team'];
+const DEPTH_FIELDS = ['season','dt','gsis_id','player_gsis_id','position','pos_abb','depth_team','pos_rank','club_code','team'];
 function selectFields(row, fields) { const out = {}; for (const k of fields) if (row[k] !== undefined) out[k] = row[k]; return out; }
 function seasonRows(rows) { return rows.filter(r => r.season == null || Number(r.season) === SEASON); }
 const REQUIRED_FIELDS = {

@@ -73,16 +73,32 @@ async function runPreKickoff(ctx, gameId) {
   try {
     const game = ctx.scheduleByGame[gameId]; if (!game) throw new Error(`unknown game ${gameId}`);
     await astep(run, 'refresh', async () => { await ctx.refreshInjuryFiles({ bypassCache: true }); return 'fresh'; });
-    const eligible = await astep(run, 're-resolve', async () => {
-      const roster = ctx.rowsByGame[gameId] || [], out = [];
+    const resolution = await astep(run, 're-resolve-and-audit-players', async () => {
+      const roster = ctx.rowsByGame[gameId] || [], out = [], audits = [];
+      const PlayerAudit = require('./player-audit');
+      const NewsSearch = require('./player-news-search');
       for (const r of roster) {
-        const inj = G.reconcileInjury({ injuriesRows: ctx.injuriesRows, rosterRows: ctx.rosterRows, gsisId: r.gsis_id, week: game.week });
-        if (!inj.playable) continue;
-        const el = G.eligible({ gamesPlayed: ctx.study.players[r.gsis_id]?.nGames || 0, snapShare: ctx.study.players[r.gsis_id]?.tendencies?.snap_share?.last5Mean, depthRank: r.depth_rank, injury: inj, team: r.team, week: game.week });
-        if (el.ok) out.push({ ...r, injury: inj });
+        const audit = PlayerAudit.auditPlayer({ player: r, studyPlayer: ctx.study.players[r.gsis_id],
+          snapsByGame: ctx.snapsByGame || {}, rosterHistory: ctx.rosterHistory || ctx.rosterRows, scheduleByGame: ctx.scheduleByGame,
+          injuriesRows: ctx.injuriesRows, rosterRows: ctx.rosterRows, week: game.week, depthRank: r.depth_rank });
+        audits.push(audit);
       }
-      return out;
+      const searchQueue = audits.filter(x => x.reviewRequired && !x.hardOut)
+        .sort((a, b) => PlayerAudit.verificationPriority(b) - PlayerAudit.verificationPriority(a) || (b.recentSnapShare ?? -1) - (a.recentSnapShare ?? -1) || b.gamesInStudy - a.gamesInStudy).slice(0, 6);
+      for (const audit of searchQueue) {
+        audit.search = await NewsSearch.searchPlayerNews({ audit, gameId, kickoffIso: game.kickoff_iso, queryIndex: 1 });
+        audit.externalSearchStatus = audit.search.status;
+      }
+      for (let i = 0; i < roster.length; i++) {
+        const r = roster[i], audit = audits[i], inj = audit.injury;
+        if (!inj.playable || audit.reviewRequired || audit.hardOut) continue;
+        const el = G.eligible({ injury: inj, team: r.team, week: game.week });
+        if (el.ok) out.push({ ...r, injury: inj, playerAudit: audit });
+      }
+      return { eligible: out, audits, held: audits.filter(x => x.reviewRequired).length,
+        searches: searchQueue.length, searchStatuses: searchQueue.map(x => x.externalSearchStatus) };
     });
+    const eligible = resolution.eligible;
     const pick = await astep(run, 're-pick', async () => {
       if (!eligible.length) return null;
       const P = require('./picks');
