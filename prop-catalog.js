@@ -32,7 +32,7 @@ const ALLOWED_DEFENSIVE_PROPS = new Set(['sacks']);
 
 function isExcludedPlayer(player) {
   if (!player) return false;
-  const name = String(player.full_name || player.display_name || player.name || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\\s+/g, ' ').trim();
+  const name = String(player.full_name || player.display_name || player.name || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
   const team = String(player.team || player.club || '').toUpperCase();
   return team === 'NYG' && name === 'jameis winston';
 }
