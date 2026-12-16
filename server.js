@@ -19,7 +19,7 @@ const STATE = {
   CURRENT_WEEK: null, SCHEDULE_BY_GAME: {}, STATS: [], PBP: [], SNAPS: [],
   INJURIES: [], ROSTERS: [], PLAYERS_INDEX: new Map(), PLAYERS_BY_GSIS: {},
   PBP_BY_GAME: {}, FTN_BY_GAME: {}, SNAPS_BY_GAME: {}, WEEKLY_ROSTER_BY_GAME: {},
-  PICKS_BY_GAME: {}, PLAYER_AUDITS_BY_GAME: {}, STUDY: null, PROP_TRUST: {}, PLAYERS_POS: {}, scoreboard: null,
+  PICKS_BY_GAME: {}, PROPS_BY_GAME: {}, PLAYER_AUDITS_BY_GAME: {}, STUDY: null, PROP_TRUST: {}, PLAYERS_POS: {}, scoreboard: null,
 };
 
 function phaseFor(w) {
@@ -200,6 +200,7 @@ async function buildPicksForWeek(week) {
       pick.gameId = g.game_id;
       pick.opponentTeam = pick.player.team === g.home_team ? g.away_team : g.home_team;
       STATE.PICKS_BY_GAME[g.game_id] = pick;
+      STATE.PROPS_BY_GAME[g.game_id] = (pick.candidateProps || [pick]).map(candidate => ({ ...candidate, week, gameId: g.game_id, opponentTeam: candidate.player.team === g.home_team ? g.away_team : g.home_team }));
     }
   }
   diagnostics.rosterForWeekGames = rosterTotal;
@@ -222,6 +223,15 @@ app.get('/api/picks/:week', (req, res) => {
     cards.push({ gameId: g.game_id, matchup: `${g.away_team} @ ${g.home_team}`, kickoff: g.kickoff_iso, frozen: Boolean(A.frozenPick(g.game_id)), pick });
   }
   res.json({ week, picks: cards });
+});
+
+app.get('/api/props/:week', (req, res) => {
+  const week = Number(req.params.week);
+  const games = Object.values(STATE.SCHEDULE_BY_GAME).filter(g => Number(g.week) === week);
+  const props = games.flatMap(g => (STATE.PROPS_BY_GAME[g.game_id] || []).map(p => ({
+    gameId: g.game_id, matchup: `${g.away_team} @ ${g.home_team}`, kickoff: g.kickoff_iso, ...p,
+  })));
+  res.json({ week, total: props.length, props });
 });
 
 app.get('/api/games/:week', (req, res) => {
