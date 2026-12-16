@@ -24,6 +24,26 @@ const COUNT_PROPS = new Set([
   'fg_made','fg_attempts','xp_made','xp_attempts','punts','punt_inside_20','punt_touchbacks','punt_returns','kickoff_returns','return_attempts','special_teams_tds'
 ]);
 
+// Defensive player markets are intentionally limited to sacks. QB
+// interceptions remain an offensive/QB prop; defensive interceptions are not
+// offered as a market. Keep this guard separate from the stat feed, which may
+// still retain defensive statistics for research/context.
+const DEFENSIVE_POSITIONS = new Set(['DL', 'LB', 'DB']);
+const ALLOWED_DEFENSIVE_PROPS = new Set(['sacks']);
+
+function isAllowedPropForPosition(position, prop) {
+  const p = normalizePosition(position);
+  if (DEFENSIVE_POSITIONS.has(p)) return ALLOWED_DEFENSIVE_PROPS.has(prop);
+  if (prop === 'defensive_interceptions' || prop === 'tackles_combined' ||
+      prop === 'tackles_solo' || prop === 'tackles_assists' ||
+      prop === 'tackles_for_loss' || prop === 'qb_hits' ||
+      prop === 'forced_fumbles' || prop === 'fumble_recoveries' ||
+      prop === 'passes_defended' || prop === 'defensive_tds' ||
+      prop === 'defensive_safeties' || prop === 'blocked_punts' ||
+      prop === 'blocked_extra_points' || prop === 'blocked_field_goals') return false;
+  return true;
+}
+
 function normalizePosition(position) {
   const p = String(position || '').toUpperCase();
   if (['DE','DT','NT','EDGE','ED'].includes(p)) return 'DL';
@@ -33,4 +53,4 @@ function normalizePosition(position) {
   return p;
 }
 
-module.exports = { PROPS_BY_POS, COUNT_PROPS, normalizePosition };
+module.exports = { PROPS_BY_POS, COUNT_PROPS, normalizePosition, isAllowedPropForPosition, DEFENSIVE_POSITIONS, ALLOWED_DEFENSIVE_PROPS };
