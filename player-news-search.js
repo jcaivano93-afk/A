@@ -43,7 +43,7 @@ async function searchPlayerNews({ audit, gameId, kickoffIso, queryIndex = 0, fet
     const results = currentSeason.sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt)).slice(0, 8);
     // Fetch a small, bounded number of original publisher pages. RSS headlines
     // and snippets alone are never enough to clear a player.
-    const fetchedSources = await Promise.all(results.slice(0, 5).map(source => Adjudication.fetchArticle(source, { fetchImpl })));
+    const fetchedSources = await Promise.all(results.slice(0, 3).map(source => Adjudication.fetchArticle(source, { fetchImpl })));
     const adjudication = Adjudication.adjudicateSources({ audit, sources: fetchedSources, kickoffIso });
     Adjudication.applyAdjudication(audit, adjudication);
     G.recordSearch({
