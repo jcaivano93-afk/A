@@ -37,6 +37,9 @@ test('defense ranks sum player production per game and preserve missing games in
   assert.equal(row.last5N, 4);
   assert.equal(row.last5ScheduledN, 5);
   assert.equal(row.last5Complete, false);
+  assert.equal(row.seasonComplete, false);
+  assert.equal(row.rank, null);
+  assert.equal(row.last5Rank, null);
   assert.equal(row.last5Allowed, 70);
   assert.deepEqual(row.gameLog.map(x => x.week), [1, 2, 4, 5, 6, 7, 8]);
   assert.equal(row.gameLog[0].allowed, 100);
