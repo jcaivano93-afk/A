@@ -1,0 +1,47 @@
+name: Gridiron Edge source-data audit
+
+on:
+  push:
+    branches: [docs/holistic-research-spec]
+
+permissions:
+  contents: read
+
+jobs:
+  source-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Fetch and validate live 2026 NFL source files
+        env:
+          NFL_SEASON: '2026'
+        run: npm run fetch
+      - name: Publish source audit summary
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const m = JSON.parse(fs.readFileSync('data/manifest.json', 'utf8'));
+          if (!m.ok) throw new Error(JSON.stringify(m.failures));
+          const lines = [
+            '# Gridiron Edge source-data audit',
+            '',
+            `Season: **${m.season}**`,
+            `Started: ${m.startedAt}`,
+            `Finished: ${m.finishedAt}`,
+            '',
+            '| Source | Rows | Size (MB) | Fetched at |',
+            '|---|---:|---:|---|',
+            ...Object.entries(m.sources).map(([name, s]) => `| ${name} | ${s.rows} | ${(s.bytes / 1048576).toFixed(2)} | ${s.fetchedAt} |`),
+            '',
+            'All required source schemas passed validation.'
+          ];
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n');
+          NODE
