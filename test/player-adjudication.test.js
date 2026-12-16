@@ -108,3 +108,12 @@ test('official game elevation can verify a newly called-up player with zero seas
   assert.equal(result.status, 'verified_with_official_source');
   assert.ok(result.cautions.some(c => c.includes('limited statistical sample')));
 });
+
+test('RSS headline or snippet cannot clear a player when the publisher page was not fetched', () => {
+  const result = A.adjudicateSources({ audit: baseAudit, sources: [source({
+    fullText: undefined, snippet: 'Example Receiver will play Sunday for the Buffalo Bills.',
+    fetchStatus: 'http_404',
+  })], kickoffIso });
+  assert.equal(result.cleared, false);
+  assert.equal(result.evidence[0].pageFetched, false);
+});
