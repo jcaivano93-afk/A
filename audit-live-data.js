@@ -1,0 +1,175 @@
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const { normalizeStats, normalizePbp, normalizeSnaps, normalizeSchedules } = require('./normalize');
+const { buildStudy } = require('./study');
+
+const DATA = path.join(__dirname, 'data');
+function read(name) { return JSON.parse(fs.readFileSync(path.join(DATA, name + '.json'), 'utf8')); }
+function completed(game) {
+  return game.home_score != null && game.home_score !== '' && game.away_score != null && game.away_score !== '';
+}
+function add(map, key, value) { if (!map.has(key)) map.set(key, value); }
+
+const rawStats = read('stats_player');
+const rawPbp = read('pbp');
+const rawSnaps = read('snap_counts');
+const rawSchedules = read('schedules');
+const stats = normalizeStats(rawStats).filter(r => String(r.season_type || 'REG').toUpperCase() === 'REG');
+const pbp = normalizePbp(rawPbp).filter(r => String(r.season_type || 'REG').toUpperCase() === 'REG');
+const snaps = normalizeSnaps(rawSnaps);
+const schedules = normalizeSchedules(rawSchedules).filter(g => String(g.season_type || 'REG').toUpperCase() === 'REG');
+const scheduleByGame = Object.fromEntries(schedules.map(g => [g.game_id, g]));
+const snapsByGame = {};
+for (const row of snaps) if (row.game_id) (snapsByGame[row.game_id] ||= []).push(row);
+const completedGames = schedules.filter(completed);
+const cutoffWeek = completedGames.reduce((max, g) => Math.max(max, Number(g.week) || 0), 0);
+if (!stats.length || !pbp.length || !completedGames.length || !cutoffWeek) throw new Error('Insufficient normalized 2026 regular-season data to audit.');
+
+const study = buildStudy({ stats, snapsByGame, scheduleByGame, currentWeek: cutoffWeek, cutoffWeek, pbp });
+const defense = [];
+let defenseMissingRows = 0, defenseMetricRows = 0, incompleteLast5 = 0;
+for (const [position, metrics] of Object.entries(study.defenseRanks || {})) {
+  for (const [metric, teams] of Object.entries(metrics)) {
+    for (const [team, row] of Object.entries(teams)) {
+      defenseMetricRows++;
+      if (!row.last5Complete) incompleteLast5++;
+      if (row.missingGames?.length) defenseMissingRows += row.missingGames.length;
+      if (position === 'RB' && metric === 'rushing_yards') defense.push({
+        team, last5Allowed: row.last5Allowed, last5N: row.last5N,
+        last5ScheduledN: row.last5ScheduledN, last5Complete: row.last5Complete,
+        seasonN: row.n, seasonScheduledN: row.seasonScheduledN,
+        missingGames: row.missingGames?.map(g => ({ week: g.week, opponent: g.opponent })) || []
+      });
+    }
+  }
+}
+
+const catchCounts = new Map(), longest = new Map();
+const receiverYardsTotals = new Map(), lateralYardsTotals = new Map();
+for (const play of pbp) {
+  if (Number(play.complete_pass) !== 1 || !play.receiver_player_id || !play.game_id) continue;
+  const key = `${play.receiver_player_id}|${play.game_id}`;
+  catchCounts.set(key, (catchCounts.get(key) || 0) + 1);
+  const yards = Number(play.receiving_yards);
+  if (Number.isFinite(yards)) {
+    receiverYardsTotals.set(key, (receiverYardsTotals.get(key) || 0) + yards);
+    longest.set(key, Math.max(longest.has(key) ? longest.get(key) : -Infinity, yards));
+  }
+  const lateralId = play.lateral_receiver_player_id;
+  const lateralYards = Number(play.lateral_receiving_yards);
+  if (lateralId && Number.isFinite(lateralYards)) {
+    const lateralKey = `${lateralId}|${play.game_id}`;
+    lateralYardsTotals.set(lateralKey, (lateralYardsTotals.get(lateralKey) || 0) + lateralYards);
+  }
+}
+let receptionStatGames = 0, missingCatchLogs = 0, catchCountMismatches = 0, receivingYardsTotalMismatches = 0;
+const mismatchExamples = [], receivingYardsMismatchExamples = [];
+for (const row of stats) {
+  const receptions = Number(row.stats?.receptions || 0);
+  const key = `${row.gsis_id}|${row.game_id}`;
+  const pbpCatches = catchCounts.get(key) || 0;
+  if (receptions > 0) {
+    receptionStatGames++;
+    if (!pbpCatches) missingCatchLogs++;
+    if (pbpCatches !== receptions) {
+      catchCountMismatches++;
+      if (mismatchExamples.length < 12) mismatchExamples.push({
+        player: row.gsis_id, game_id: row.game_id, week: row.week,
+        boxScoreReceptions: receptions, pbpCompletedPasses: pbpCatches
+      });
+    }
+  }
+  const boxScoreReceivingYards = Number(row.stats?.receiving_yards);
+  if (row.stats?.receiving_yards == null || !Number.isFinite(boxScoreReceivingYards)) continue;
+  const pbpReceivingYards = (receiverYardsTotals.get(key) || 0) + (lateralYardsTotals.get(key) || 0);
+  if (pbpReceivingYards !== boxScoreReceivingYards) {
+    receivingYardsTotalMismatches++;
+    if (receivingYardsMismatchExamples.length < 20) receivingYardsMismatchExamples.push({
+      player: row.gsis_id, game_id: row.game_id, week: row.week,
+      boxScoreReceivingYards, pbpReceiverYards: receiverYardsTotals.get(key) || 0,
+      pbpLateralYards: lateralYardsTotals.get(key) || 0,
+      pbpCombinedReceivingYards: pbpReceivingYards,
+      boxScoreReceptions: receptions, pbpCompletedPasses: pbpCatches
+    });
+  }
+}
+let longestLogMismatches = 0;
+const longestLogMismatchExamples = [];
+let snapOnlyAppearances = 0;
+for (const [playerId, player] of Object.entries(study.players || {})) {
+  const games = player.fullGames || [];
+  snapOnlyAppearances += games.filter(g => g.appearanceSource === 'offensive_snaps_only').length;
+  const expectedLast5 = games.slice(-5).map(game => longest.get(`${playerId}|${game.game_id}`) ?? 0);
+  const actualLast5 = player.tendencies?.longest_reception?.last5 || [];
+  if (JSON.stringify(expectedLast5) !== JSON.stringify(actualLast5)) {
+    longestLogMismatches++;
+    if (longestLogMismatchExamples.length < 12) longestLogMismatchExamples.push({
+      player: playerId, expectedLast5, actualLast5
+    });
+  }
+}
+const playersWithLongest = Object.values(study.players || {}).filter(p => p.tendencies?.longest_reception).length;
+const longestAppearanceN = Object.values(study.players || {}).reduce((n, p) => n + (p.tendencies?.longest_reception?.n || 0), 0);
+const report = {
+  season: 2026, cutoffWeek, sourceRows: {
+    stats_player: rawStats.length, pbp: rawPbp.length, snap_counts: rawSnaps.length,
+    schedules: rawSchedules.length
+  },
+  normalized: {
+    regularSeasonPlayerGameRows: stats.length, regularSeasonPbpRows: pbp.length,
+    completedScheduledGames: completedGames.length,
+    playerRecords: Object.keys(study.players || {}).length
+  },
+  defense: {
+    positionMetricTeamRows: defenseMetricRows,
+    rowsWithIncompleteLast5: incompleteLast5,
+    missingOpponentGameRows: defenseMissingRows,
+    rbRushingYardsLast5: defense.sort((a,b)=>a.team.localeCompare(b.team))
+  },
+  longestReception: {
+    playersWithTendency: playersWithLongest,
+    playerAppearancesInLogs: longestAppearanceN,
+    snapOnlyOffensiveAppearancesAdded: snapOnlyAppearances,
+    playerGameLast5LogMismatches: longestLogMismatches,
+    longestLogMismatchExamples,
+    playerGamesWithReceptions: receptionStatGames,
+    playerGamesMissingPbpCatch: missingCatchLogs,
+    playerGamesWithCatchCountMismatch: catchCountMismatches,
+    receivingYardsTotalMismatches,
+    receivingYardsMismatchExamples,
+    mismatchExamples
+  }
+};
+console.log('GRIDIRON_EDGE_LIVE_AUDIT ' + JSON.stringify(report));
+const summary = [
+  '# Gridiron Edge live 2026 data audit',
+  '',
+  `Cutoff week: **${cutoffWeek}**; completed scheduled games: **${completedGames.length}**.`,
+  '',
+  '## Source and normalized rows',
+  '',
+  '| Dataset | Rows |',
+  '|---|---:|',
+  ...Object.entries(report.sourceRows).map(([name, count]) => `| ${name} | ${count.toLocaleString()} |`),
+  '',
+  `Normalized player-game rows: **${stats.length.toLocaleString()}**; PBP rows: **${pbp.length.toLocaleString()}**; player records: **${report.normalized.playerRecords.toLocaleString()}**.`,
+  '',
+  '## Defensive sample completeness',
+  '',
+  `Position/metric/team rows: **${defenseMetricRows.toLocaleString()}**; rows with incomplete last-five samples: **${incompleteLast5.toLocaleString()}**; missing opponent-game records: **${defenseMissingRows.toLocaleString()}**.`,
+  '',
+  '| Defense | RB rush allowed, last 5 | Games observed / scheduled | Complete |',
+  '|---|---:|---:|---|',
+  ...report.defense.rbRushingYardsLast5.map(r => `| ${r.team} | ${r.last5Allowed ?? '—'} | ${r.last5N} / ${r.last5ScheduledN} | ${r.last5Complete ? 'yes' : 'no'} |`),
+  '',
+  '## Longest reception PBP cross-check',
+  '',
+  `Players with longest-reception tendency: **${playersWithLongest.toLocaleString()}**; appearances in logs: **${longestAppearanceN.toLocaleString()}**.`,
+   `Player-games with receptions: **${receptionStatGames.toLocaleString()}**; missing PBP catch: **${missingCatchLogs.toLocaleString()}**; catch-count mismatches: **${catchCountMismatches.toLocaleString()}**; player-game receiving-yard total mismatches (including lateral yards): **${receivingYardsTotalMismatches.toLocaleString()}**.`,
+  '',
+  mismatchExamples.length ? 'First catch-count mismatch examples are included in the workflow log.' : 'No catch-count mismatch examples.',
+  '',
+  'First player-game receiving-yard total mismatches (if any) are included in the workflow log.'
+];
+if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary.join('\n') + '\n');

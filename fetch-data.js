@@ -17,12 +17,63 @@ const URLS = {
   ftn_charting: `https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_${SEASON}.csv`,
   players: 'https://github.com/nflverse/nflverse-data/releases/download/players/players.csv.gz',
 };
-const PBP_FIELDS = ['game_id','season','season_type','week','play_id','posteam','defteam','play_type','touchdown','rush_touchdown','pass_touchdown','runner_player_id','rusher_player_id','receiver_player_id','passer_player_id','pass_attempt','complete_pass','yards_gained','yardline_100'];
+const PBP_FIELDS = ['game_id','season','season_type','week','play_id','posteam','defteam','play_type','touchdown','rush_touchdown','pass_touchdown','runner_player_id','rusher_player_id','receiver_player_id','passer_player_id','pass_attempt','complete_pass','yards_gained','receiving_yards','lateral_reception','lateral_receiver_player_id','lateral_receiving_yards','yardline_100'];
 const FTN_FIELDS = ['game_id','season','week','play_id','coverage_scheme','defender_id'];
 const PLAYER_FIELDS = ['gsis_id','espn_id','pfr_id','display_name','short_name','position','latest_team'];
 const DEPTH_FIELDS = ['season','dt','gsis_id','position','depth_team','club_code','team'];
 function selectFields(row, fields) { const out = {}; for (const k of fields) if (row[k] !== undefined) out[k] = row[k]; return out; }
 function seasonRows(rows) { return rows.filter(r => r.season == null || Number(r.season) === SEASON); }
+const REQUIRED_FIELDS = {
+  "stats_player": [
+    "player_id",
+    "game_id",
+    "season",
+    "week",
+    "season_type",
+    "team",
+    "position",
+    "completions",
+    "attempts",
+    "passing_yards",
+    "passing_tds",
+    "passing_interceptions",
+    "sacks_suffered",
+    "carries",
+    "rushing_yards",
+    "receptions",
+    "targets",
+    "receiving_yards"
+  ],
+  "pbp": [
+    "game_id",
+    "season_type",
+    "week",
+    "play_id",
+    "posteam",
+    "defteam",
+    "play_type",
+    "receiver_player_id",
+    "complete_pass",
+    "yards_gained",
+    "receiving_yards"
+  ],
+  "schedules": [
+    "game_id",
+    "season",
+    "game_type",
+    "week",
+    "gameday",
+    "home_team",
+    "away_team"
+  ]
+};
+function validateSchema(name, rows) {
+  const required = REQUIRED_FIELDS[name];
+  if (!required || !rows.length) return;
+  const columns = new Set(Object.keys(rows[0]));
+  const missing = required.filter(field => !columns.has(field));
+  if (missing.length) throw new Error(`${name} source schema is missing required columns: ${missing.join(', ')}`);
+}
 function compact(name, rows) {
   let out = seasonRows(rows);
   if (name === 'pbp') out = out.filter(r => r.season_type === 'REG').map(r => selectFields(r, PBP_FIELDS));
@@ -42,6 +93,7 @@ async function fetchOne(name, url) {
       let buf = Buffer.from(await resp.arrayBuffer());
       if (url.endsWith('.gz')) buf = zlib.gunzipSync(buf);
       const rows = parse(buf.toString('utf8'), { columns: true, skip_empty_lines: true, relax_quoted_strings: true, bom: true, relax_column_count: true });
+      validateSchema(name, rows);
       const kept = compact(name, rows);
       if (!kept.length) throw new Error('download parsed but produced zero usable rows');
       const file = path.join(DATA_DIR, name + '.json');
@@ -56,7 +108,7 @@ async function fetchOne(name, url) {
   }
   throw new Error(`${name} failed after 3 attempts: ${lastError?.message || 'unknown error'}`);
 }
-(async function main() {
+async function main() {
   const requested = process.argv.slice(2), names = requested.length ? requested : Object.keys(URLS);
   let previous = { sources: {} };
   try { previous = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'manifest.json'), 'utf8')); } catch (_) {}
@@ -69,4 +121,10 @@ async function fetchOne(name, url) {
   fs.writeFileSync(path.join(DATA_DIR, 'manifest.json'), JSON.stringify(manifest, null, 2));
   if (failures.length) { console.error('\nDATA FETCH FAILED:\n' + failures.join('\n')); process.exitCode = 1; }
   else console.log(`\nAll ${names.length} datasets fetched and validated for ${SEASON}.`);
-})();
+}
+
+if (require.main === module) {
+  main().catch(error => { console.error('Data fetch failed:', error); process.exitCode = 1; });
+}
+
+module.exports = { validateSchema, REQUIRED_FIELDS, compact, PBP_FIELDS };

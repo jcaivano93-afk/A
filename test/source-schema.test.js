@@ -1,0 +1,31 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { validateSchema, REQUIRED_FIELDS, compact } = require('../fetch-data');
+
+test('source schema validation accepts required nflverse columns', () => {
+  for (const [name, fields] of Object.entries(REQUIRED_FIELDS)) {
+    const row = Object.fromEntries(fields.map(field => [field, 0]));
+    assert.doesNotThrow(() => validateSchema(name, [row]), name);
+  }
+});
+
+test('source schema validation fails fast with named missing columns', () => {
+  assert.throws(
+    () => validateSchema('pbp', [{ game_id: 'g1', week: 1 }]),
+    /pbp source schema is missing required columns:/
+  );
+});
+
+test('PBP compaction retains fields required for longest reception derivation', () => {
+  const row = {
+    season: 2026, season_type: 'REG', game_id: 'g1', week: 1, play_id: 10,
+    posteam: 'AAA', defteam: 'BBB', play_type: 'pass', receiver_player_id: 'gsis-1',
+    complete_pass: 1, yards_gained: 42, receiving_yards: 21,
+  };
+  const [kept] = compact('pbp', [row]);
+  assert.equal(kept.receiver_player_id, 'gsis-1');
+  assert.equal(kept.complete_pass, 1);
+  assert.equal(kept.yards_gained, 42);
+  assert.equal(kept.receiving_yards, 21);
+});

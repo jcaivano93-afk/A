@@ -1,15 +1,13 @@
 'use strict';
 
 const PROPS_BY_POS = {
-  QB: ['passing_yards','pass_tds','pass_rush_yards','interceptions','longest_completion','rushing_yards','longest_rush','rush_attempts','anytime_td'],
-  RB: ['rushing_yards','longest_rush','rush_attempts','receiving_yards','rush_rec_yards','anytime_td'],
-  WR: ['receiving_yards','rush_rec_yards','anytime_td'],
-  TE: ['receiving_yards','rush_rec_yards','anytime_td'],
-  K: ['fg_made','kicking_points','xp_made'],
-  EDGE: ['sacks'], DE: ['sacks'], DT: ['sacks'], OLB: ['sacks'], LB: ['sacks'], CB: [], S: [],
+  QB: ['passing_yards','completions','attempts','interceptions','pass_rush_yards','rushing_yards','rush_attempts'],
+  RB: ['rushing_yards','rush_attempts','receiving_yards','receptions','rush_rec_yards','longest_reception'],
+  WR: ['receiving_yards','receptions','rush_rec_yards','longest_reception'],
+  TE: ['receiving_yards','receptions','rush_rec_yards','longest_reception'],
 };
 
-const COUNT_PROPS = new Set(['pass_tds','interceptions','anytime_td','sacks','fg_made','xp_made']);
+const COUNT_PROPS = new Set(['interceptions','completions','attempts','rush_attempts','receptions']);
 const NO_GOODUPTO = new Set(['anytime_td']);
 const LABELS = { strong: 'Strong', lean: 'Lean', weak: 'Weak' };
 

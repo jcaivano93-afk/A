@@ -1,18 +1,45 @@
 'use strict';
 
 const STAT_MAP = {
-  passing_yards: 'passing_yards', pass_tds: 'passing_tds', interceptions: 'passing_interceptions',
-  longest_completion: 'passing_longest', rushing_yards: 'rushing_yards', longest_rush: 'rushing_longest',
-  rush_attempts: 'rushing_attempts', receiving_yards: 'receiving_yards', receiving_tds: 'receiving_tds',
-  rushing_tds: 'rushing_tds', fg_made: 'fg_made', kicking_points: 'kicking_points',
-  xp_made: 'pat_made', sacks: 'sacks',
+  passing_yards: 'passing_yards',
+  pass_tds: 'passing_tds',
+  interceptions: 'passing_interceptions',
+  completions: 'completions',
+  attempts: 'attempts',
+  sacks_suffered: 'sacks_suffered',
+  passing_air_yards: 'passing_air_yards',
+  passing_yards_after_catch: 'passing_yards_after_catch',
+  passing_epa: 'passing_epa',
+  passing_cpoe: 'passing_cpoe',
+  rushing_yards: 'rushing_yards',
+  rush_attempts: 'carries',
+  rushing_tds: 'rushing_tds',
+  rushing_epa: 'rushing_epa',
+  receiving_yards: 'receiving_yards',
+  receptions: 'receptions',
+  targets: 'targets',
+  receiving_tds: 'receiving_tds',
+  receiving_air_yards: 'receiving_air_yards',
+  receiving_yards_after_catch: 'receiving_yards_after_catch',
+  receiving_epa: 'receiving_epa',
+  target_share: 'target_share',
+  air_yards_share: 'air_yards_share',
+  wopr: 'wopr',
+  fg_made: 'fg_made',
+  kicking_points: 'kicking_points',
+  xp_made: 'pat_made',
+  sacks: 'def_sacks',
 };
 function normalizeStats(rows) {
   return rows.map(r => {
     if (r.gsis_id == null && r.player_id != null) r.gsis_id = r.player_id;
     if (r.team == null) r.team = r.recent_team || r.team_abbr || r.club || null;
     const stats = r.stats ? { ...r.stats } : {};
-    for (const [pickProp, nflCol] of Object.entries(STAT_MAP)) if (r[nflCol] != null && stats[pickProp] == null) stats[pickProp] = +r[nflCol];
+    for (const [pickProp, nflCol] of Object.entries(STAT_MAP)) {
+      if (r[nflCol] == null || stats[pickProp] != null || r[nflCol] === '') continue;
+      const value = Number(r[nflCol]);
+      if (Number.isFinite(value)) stats[pickProp] = value;
+    }
     stats.anytime_td = (stats.rushing_tds || 0) + (stats.receiving_tds || 0);
     stats.pass_rush_yards = (stats.passing_yards || 0) + (stats.rushing_yards || 0);
     stats.rush_rec_yards = (stats.rushing_yards || 0) + (stats.receiving_yards || 0);
