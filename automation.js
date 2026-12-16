@@ -84,7 +84,7 @@ async function runPreKickoff(ctx, gameId) {
         audits.push(audit);
       }
       const searchQueue = audits.filter(x => x.reviewRequired && !x.hardOut)
-        .sort((a, b) => (b.recentSnapShare ?? -1) - (a.recentSnapShare ?? -1) || b.gamesInStudy - a.gamesInStudy).slice(0, 3);
+        .sort((a, b) => PlayerAudit.verificationPriority(b) - PlayerAudit.verificationPriority(a) || (b.recentSnapShare ?? -1) - (a.recentSnapShare ?? -1) || b.gamesInStudy - a.gamesInStudy).slice(0, 6);
       for (const audit of searchQueue) {
         audit.search = await NewsSearch.searchPlayerNews({ audit, gameId, kickoffIso: game.kickoff_iso, queryIndex: 1 });
         audit.externalSearchStatus = audit.search.status;
