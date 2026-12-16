@@ -1,6 +1,6 @@
 'use strict';
 
-const { PROPS_BY_POS, COUNT_PROPS, isAllowedPropForPosition } = require('./prop-catalog');
+const { PROPS_BY_POS, COUNT_PROPS, isAllowedPropForPosition, isExcludedPlayer } = require('./prop-catalog');
 const NO_GOODUPTO = new Set(['anytime_td']);
 const LABELS = { strong: 'Strong', lean: 'Lean', weak: 'Weak' };
 
@@ -138,6 +138,7 @@ function buildCandidate({ player, prop, studyPlayer, propTrust, injury, defenseR
 function pickGame({ gameId, study, propTrust, eligiblePlayers, gameCtx, tdContext, weights, pbpByGame, ftnByGame, playersByGsis }) {
   const candidates = [];
   for (const e of eligiblePlayers) {
+    if (isExcludedPlayer(e)) continue;
     const sp = study.players[e.gsis_id];
     if (!sp) continue;
     sp._study = study;
