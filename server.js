@@ -166,7 +166,7 @@ function buildPicksForWeek(week) {
     const eligible = [];
     const PlayerAudit = require('./player-audit');
     const audits = PlayerAudit.auditGameRoster({ roster, study: STATE.STUDY, snapsByGame: STATE.SNAPS_BY_GAME,
-      rosterHistory: STATE.ROSTERS, injuriesRows: STATE.INJURIES, rosterRows: STATE.ROSTERS, week });
+      rosterHistory: STATE.ROSTERS, injuriesRows: STATE.INJURIES, rosterRows: STATE.ROSTERS, scheduleByGame: STATE.SCHEDULE_BY_GAME, week });
     STATE.PLAYER_AUDITS_BY_GAME[g.game_id] = audits;
     const auditById = new Map(audits.map(a => [a.gsis_id, a]));
     rosterTotal += roster.length;
