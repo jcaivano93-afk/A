@@ -45,41 +45,52 @@ for (const [position, metrics] of Object.entries(study.defenseRanks || {})) {
   }
 }
 
-const catchCounts = new Map(), longest = new Map(), longestPlay = new Map();
+const catchCounts = new Map(), longest = new Map();
+const receiverYardsTotals = new Map(), lateralYardsTotals = new Map();
 for (const play of pbp) {
   if (Number(play.complete_pass) !== 1 || !play.receiver_player_id || !play.game_id) continue;
   const key = `${play.receiver_player_id}|${play.game_id}`;
   catchCounts.set(key, (catchCounts.get(key) || 0) + 1);
   const yards = Number(play.receiving_yards);
-  if (Number.isFinite(yards) && yards > (longest.get(key) ?? -Infinity)) {
-    longest.set(key, yards);
-    longestPlay.set(key, { receiving_yards: yards, yards_gained: Number(play.yards_gained), play_id: play.play_id, play_type: play.play_type, lateral_reception: play.lateral_reception, lateral_receiver_player_id: play.lateral_receiver_player_id });
+  if (Number.isFinite(yards)) {
+    receiverYardsTotals.set(key, (receiverYardsTotals.get(key) || 0) + yards);
+    longest.set(key, Math.max(longest.has(key) ? longest.get(key) : -Infinity, yards));
+  }
+  const lateralId = play.lateral_receiver_player_id;
+  const lateralYards = Number(play.lateral_receiving_yards);
+  if (lateralId && Number.isFinite(lateralYards)) {
+    const lateralKey = `${lateralId}|${play.game_id}`;
+    lateralYardsTotals.set(lateralKey, (lateralYardsTotals.get(lateralKey) || 0) + lateralYards);
   }
 }
-let receptionStatGames = 0, missingCatchLogs = 0, catchCountMismatches = 0, longestOverReceivingYards = 0;
-const mismatchExamples = [], longestExceedsExamples = [];
+let receptionStatGames = 0, missingCatchLogs = 0, catchCountMismatches = 0, receivingYardsTotalMismatches = 0;
+const mismatchExamples = [], receivingYardsMismatchExamples = [];
 for (const row of stats) {
   const receptions = Number(row.stats?.receptions || 0);
-  if (receptions <= 0) continue;
-  receptionStatGames++;
   const key = `${row.gsis_id}|${row.game_id}`;
   const pbpCatches = catchCounts.get(key) || 0;
-  if (!pbpCatches) missingCatchLogs++;
-  if (pbpCatches !== receptions) {
-    catchCountMismatches++;
-    if (mismatchExamples.length < 12) mismatchExamples.push({
-      player: row.gsis_id, game_id: row.game_id, week: row.week,
-      boxScoreReceptions: receptions, pbpCompletedPasses: pbpCatches
-    });
+  if (receptions > 0) {
+    receptionStatGames++;
+    if (!pbpCatches) missingCatchLogs++;
+    if (pbpCatches !== receptions) {
+      catchCountMismatches++;
+      if (mismatchExamples.length < 12) mismatchExamples.push({
+        player: row.gsis_id, game_id: row.game_id, week: row.week,
+        boxScoreReceptions: receptions, pbpCompletedPasses: pbpCatches
+      });
+    }
   }
-  const longestCatch = longest.get(key);
-  const receivingYards = Number(row.stats?.receiving_yards);
-  if (longestCatch != null && Number.isFinite(receivingYards) && longestCatch > receivingYards) {
-    longestOverReceivingYards++;
-    if (longestExceedsExamples.length < 20) longestExceedsExamples.push({
+  const boxScoreReceivingYards = Number(row.stats?.receiving_yards);
+  if (row.stats?.receiving_yards == null || !Number.isFinite(boxScoreReceivingYards)) continue;
+  const pbpReceivingYards = (receiverYardsTotals.get(key) || 0) + (lateralYardsTotals.get(key) || 0);
+  if (pbpReceivingYards !== boxScoreReceivingYards) {
+    receivingYardsTotalMismatches++;
+    if (receivingYardsMismatchExamples.length < 20) receivingYardsMismatchExamples.push({
       player: row.gsis_id, game_id: row.game_id, week: row.week,
-      receptions, receivingYards, longestPbpCatch: longestCatch,
-      play: longestPlay.get(key) || null
+      boxScoreReceivingYards, pbpReceiverYards: receiverYardsTotals.get(key) || 0,
+      pbpLateralYards: lateralYardsTotals.get(key) || 0,
+      pbpCombinedReceivingYards: pbpReceivingYards,
+      boxScoreReceptions: receptions, pbpCompletedPasses: pbpCatches
     });
   }
 }
@@ -107,8 +118,8 @@ const report = {
     playerGamesWithReceptions: receptionStatGames,
     playerGamesMissingPbpCatch: missingCatchLogs,
     playerGamesWithCatchCountMismatch: catchCountMismatches,
-    longestCatchExceedsPlayerReceivingYards: longestOverReceivingYards,
-    longestExceedsExamples,
+    receivingYardsTotalMismatches,
+    receivingYardsMismatchExamples,
     mismatchExamples
   }
 };
@@ -137,10 +148,10 @@ const summary = [
   '## Longest reception PBP cross-check',
   '',
   `Players with longest-reception tendency: **${playersWithLongest.toLocaleString()}**; appearances in logs: **${longestAppearanceN.toLocaleString()}**.`,
-  `Player-games with receptions: **${receptionStatGames.toLocaleString()}**; missing PBP catch: **${missingCatchLogs.toLocaleString()}**; catch-count mismatches: **${catchCountMismatches.toLocaleString()}**; longest catch above player receiving yards: **${longestOverReceivingYards.toLocaleString()}**.`,
+   `Player-games with receptions: **${receptionStatGames.toLocaleString()}**; missing PBP catch: **${missingCatchLogs.toLocaleString()}**; catch-count mismatches: **${catchCountMismatches.toLocaleString()}**; player-game receiving-yard total mismatches (including lateral yards): **${receivingYardsTotalMismatches.toLocaleString()}**.`,
   '',
   mismatchExamples.length ? 'First catch-count mismatch examples are included in the workflow log.' : 'No catch-count mismatch examples.',
   '',
-  'First longest-catch / receiving-yards discrepancies (if any) are included in the workflow log.'
+  'First player-game receiving-yard total mismatches (if any) are included in the workflow log.'
 ];
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary.join('\n') + '\n');
