@@ -80,7 +80,7 @@ function adjudicateSources({ audit, sources, kickoffIso }) {
     const host = hostOf(source.finalUrl || source.url);
     const official = isOfficialHost(host);
     const outSignal = containsPhrase(context, ['ruled out', 'will not play', 'inactive for', 'placed on injured reserve', 'placed on ir', 'season ending injured reserve', 'suspended for']);
-    const activeSignal = containsPhrase(context, ['will play', 'expected to play', 'active for sunday', 'active for monday', 'active for thursday', 'active for saturday', 'active for the game', 'will be active', 'cleared to play', 'activated from injured reserve', 'elevated to the active roster', 'elevated from the practice squad']);
+    const activeSignal = containsPhrase(context, ['will play', 'expected to play', 'active for sunday', 'active for monday', 'active for thursday', 'active for saturday', 'active for the game', 'will be active', 'cleared to play', 'activated from injured reserve', 'elevated to the active roster', 'elevated from the practice squad']) || (context.includes('elevated') && (context.includes('practice squad') || context.includes('active roster'))) || (context.includes('activated') && context.includes('injured reserve'));
     const roleSignal = containsPhrase(context, ['will start', 'expected to start', 'named the starter', 'will serve as the starter', 'starting running back', 'starting wide receiver', 'starting tight end']);
     const practiceSignal = containsPhrase(context, ['full participant', 'full practice', 'returned to practice']);
     const identityAndTime = pageFetched && nameMatch && teamMatch && beforeKickoff;
