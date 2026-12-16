@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { PROPS_BY_POS, normalizePosition } = require('../prop-catalog');
 const { normalizeStats, normalizeSnaps } = require('../normalize');
-const { buildPlayerTendencies } = require('../study');
+const { buildPlayerTendencies, buildLongestPlayTendencies } = require('../study');
 
 test('market catalog covers offensive, defensive, kicking and punting positions', () => {
   for (const pos of ['QB','RB','WR','TE','DL','LB','DB','K','P']) {
@@ -41,4 +41,20 @@ test('defensive and special-teams snap appearances preserve zero-stat games', ()
   assert.deepEqual(study['def-1'].tendencies.sacks.last5, [0]);
   assert.equal(study['k-1'].tendencies.fg_made.n, 1);
   assert.equal(study['p-1'].tendencies.punts.n, 1);
+});
+
+test('longest pass and longest rush are derived from play-by-play by player and game', () => {
+  const players = buildPlayerTendencies({
+    stats: [{ gsis_id: 'qb-1', position: 'QB', team: 'AAA', game_id: 'g1', week: 1, stats: { passing_yards: 220 } }],
+    snapsByGame: {}, scheduleByGame: {}, cutoffWeek: 1
+  });
+  buildLongestPlayTendencies({ players, cutoffWeek: 1, pbp: [
+    { game_id: 'g1', week: 1, play_type: 'pass', complete_pass: 1, passer_player_id: 'qb-1', yards_gained: 31 },
+    { game_id: 'g1', week: 1, play_type: 'pass', complete_pass: 0, passer_player_id: 'qb-1', yards_gained: 0 },
+    { game_id: 'g1', week: 1, play_type: 'run', runner_player_id: 'qb-1', yards_gained: 12 },
+    { game_id: 'g1', week: 1, play_type: 'run', runner_player_id: 'qb-1', yards_gained: 4 }
+  ]});
+  assert.deepEqual(players['qb-1'].tendencies.longest_pass.last5, [31]);
+  assert.deepEqual(players['qb-1'].tendencies.longest_completion.last5, [31]);
+  assert.deepEqual(players['qb-1'].tendencies.longest_rush.last5, [12]);
 });
