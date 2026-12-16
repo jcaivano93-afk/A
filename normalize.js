@@ -1,7 +1,10 @@
 'use strict';
 
+const { normalizePosition } = require('./prop-catalog');
+
 const STAT_MAP = {
   passing_yards: 'passing_yards',
+  passing_tds: 'passing_tds',
   pass_tds: 'passing_tds',
   interceptions: 'passing_interceptions',
   completions: 'completions',
@@ -29,11 +32,30 @@ const STAT_MAP = {
   kicking_points: 'kicking_points',
   xp_made: 'pat_made',
   sacks: 'def_sacks',
+  tackles_solo: 'solo_tackles',
+  tackles_assists: 'assist_tackles',
+  tackles_combined: 'total_tackles',
+  tackles_for_loss: 'tackles_for_loss',
+  qb_hits: 'qb_hits',
+  forced_fumbles: 'forced_fumbles',
+  fumble_recoveries: 'fumble_recovery_own',
+  defensive_interceptions: 'def_interceptions',
+  passes_defended: 'pass_defended',
+  defensive_tds: 'def_tds',
+  fumbles_lost: 'sack_fumbles_lost',
+  fg_attempts: 'fg_att',
+  fg_long: 'fg_long',
+  xp_attempts: 'pat_att',
+  punts: 'punt_attempts',
+  punt_yards: 'punt_yards',
+  punt_inside_20: 'punt_inside_20',
+  punt_touchbacks: 'punt_touchbacks',
 };
 function normalizeStats(rows) {
   return rows.map(r => {
     if (r.gsis_id == null && r.player_id != null) r.gsis_id = r.player_id;
     if (r.team == null) r.team = r.recent_team || r.team_abbr || r.club || null;
+    if (r.position) r.position = normalizePosition(r.position);
     const stats = r.stats ? { ...r.stats } : {};
     for (const [pickProp, nflCol] of Object.entries(STAT_MAP)) {
       if (r[nflCol] == null || stats[pickProp] != null || r[nflCol] === '') continue;
@@ -41,6 +63,10 @@ function normalizeStats(rows) {
       if (Number.isFinite(value)) stats[pickProp] = value;
     }
     stats.anytime_td = (stats.rushing_tds || 0) + (stats.receiving_tds || 0);
+    stats.defensive_interceptions = stats.defensive_interceptions ?? 0;
+    stats.fumble_recoveries = Number(r.fumble_recovery_own || 0) + Number(r.fumble_recovery_opp || 0);
+    stats.fumbles_lost = Number(r.sack_fumbles_lost || 0) + Number(r.rushing_fumbles_lost || 0) + Number(r.receiving_fumbles_lost || 0);
+    stats.tackles_combined = stats.tackles_combined ?? ((stats.tackles_solo || 0) + (stats.tackles_assists || 0));
     stats.pass_rush_yards = (stats.passing_yards || 0) + (stats.rushing_yards || 0);
     stats.rush_rec_yards = (stats.rushing_yards || 0) + (stats.receiving_yards || 0);
     return { ...r, stats };
@@ -50,7 +76,7 @@ function normalizePbp(rows) {
   return rows.map(p => { if (p.runner_player_id == null && p.rusher_player_id != null) p.runner_player_id = p.rusher_player_id; return p; });
 }
 function normalizeSnaps(rows) {
-  return rows.map(r => { if (r.gsis_id == null && r.player_id != null) r.gsis_id = r.player_id; if (r.snap_share == null) r.snap_share = r.offense_pct ?? r.pct ?? 0; return r; });
+  return rows.map(r => { if (r.gsis_id == null && r.player_id != null) r.gsis_id = r.player_id; if (r.position) r.position = normalizePosition(r.position); if (r.snap_share == null) r.snap_share = r.offense_pct ?? r.pct ?? 0; return r; });
 }
 function localEasternToIso(day, time) {
   if (!day || !time) return null;
@@ -95,6 +121,7 @@ function normalizeRosters({ rosters, depthCharts, week, kickoffIso }) {
     if (r.week != null) r.week = Number(r.week);
     if (r.season != null) r.season = Number(r.season);
     if (r.team == null) r.team = r.club || r.team_abbr || r.team_abbrv || r.tid || null;
+    if (r.position) r.position = normalizePosition(r.position);
     if (r.full_name == null) r.full_name = r.player_name || r.name || r.gsis_id || null;
     if (r.depth_rank != null) return r;
     const match = byPlayer.get(`${r.gsis_id}|${r.position}`);
