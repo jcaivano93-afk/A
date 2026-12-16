@@ -74,7 +74,7 @@ function adjudicateSources({ audit, sources, kickoffIso }) {
     const beforeKickoff = Number.isFinite(published) && published < kickoff;
     const nameIndex = name.length >= 5 ? text.indexOf(name) : -1;
     const nameMatch = nameIndex >= 0;
-    const context = nameMatch ? text.slice(Math.max(0, nameIndex - 450), Math.min(text.length, nameIndex + name.length + 650)) : '';
+    const context = nameMatch ? text.split(/(?<=[.!?])\\s+/).filter(sentence => sentence.includes(name)).join(' ') : '';
     const teamMatch = teamNames.some(t => text.includes(t)) || text.includes(team.toLowerCase());
     const host = hostOf(source.finalUrl || source.url);
     const official = isOfficialHost(host);
