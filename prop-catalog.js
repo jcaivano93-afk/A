@@ -6,7 +6,7 @@
 const PROPS_BY_POS = {
   QB: ['passing_yards','passing_tds','completions','attempts','interceptions','sacks_suffered','rushing_yards','rush_attempts','rushing_tds','pass_rush_yards','longest_pass','longest_completion','longest_rush','fumbles_lost'],
   RB: ['rushing_yards','rush_attempts','rushing_tds','anytime_td','receiving_yards','receptions','targets','receiving_tds','rush_rec_yards','longest_reception','longest_rush','fumbles_lost'],
-  WR: ['receiving_yards','receptions','targets','receiving_tds','anytime_td','rush_rec_yards','longest_reception','rushing_yards','rush_attempts','fumbles_lost'],
+  WR: ['receiving_yards','receptions','targets','receiving_tds','anytime_td','rush_rec_yards','longest_reception','longest_rush','rushing_yards','rush_attempts','fumbles_lost'],
   TE: ['receiving_yards','receptions','targets','receiving_tds','anytime_td','rush_rec_yards','longest_reception','longest_rush','fumbles_lost'],
   FB: ['rushing_yards','rush_attempts','rushing_tds','anytime_td','receiving_yards','receptions','targets','receiving_tds','rush_rec_yards','longest_reception','longest_rush','fumbles_lost'],
   DL: ['tackles_combined','tackles_solo','tackles_assists','sacks','tackles_for_loss','qb_hits','forced_fumbles','fumble_recoveries','defensive_interceptions'],
