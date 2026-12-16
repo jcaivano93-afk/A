@@ -35,7 +35,11 @@ function normalizeStats(rows) {
     if (r.gsis_id == null && r.player_id != null) r.gsis_id = r.player_id;
     if (r.team == null) r.team = r.recent_team || r.team_abbr || r.club || null;
     const stats = r.stats ? { ...r.stats } : {};
-    for (const [pickProp, nflCol] of Object.entries(STAT_MAP)) {\n      if (r[nflCol] == null || stats[pickProp] != null || r[nflCol] === '') continue;\n      const value = Number(r[nflCol]);\n      if (Number.isFinite(value)) stats[pickProp] = value;\n    }
+    for (const [pickProp, nflCol] of Object.entries(STAT_MAP)) {
+      if (r[nflCol] == null || stats[pickProp] != null || r[nflCol] === '') continue;
+      const value = Number(r[nflCol]);
+      if (Number.isFinite(value)) stats[pickProp] = value;
+    }
     stats.anytime_td = (stats.rushing_tds || 0) + (stats.receiving_tds || 0);
     stats.pass_rush_yards = (stats.passing_yards || 0) + (stats.rushing_yards || 0);
     stats.rush_rec_yards = (stats.rushing_yards || 0) + (stats.receiving_yards || 0);
