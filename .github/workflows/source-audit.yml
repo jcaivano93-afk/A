@@ -1,8 +1,7 @@
 name: Gridiron Edge source-data audit
 
 on:
-  push:
-    branches: [docs/holistic-research-spec]
+  workflow_dispatch:
 
 permissions:
   contents: read
