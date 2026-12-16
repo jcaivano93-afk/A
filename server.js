@@ -172,7 +172,7 @@ async function buildPicksForWeek(week) {
     // their content is checked against official roster/injury/snap evidence.
     const NewsSearch = require('./player-news-search');
     const searchQueue = audits.filter(a => a.reviewRequired && !a.hardOut)
-      .sort((a, b) => (b.recentSnapShare ?? -1) - (a.recentSnapShare ?? -1) || b.gamesInStudy - a.gamesInStudy).slice(0, 3);
+      .sort((a, b) => PlayerAudit.verificationPriority(b) - PlayerAudit.verificationPriority(a) || (b.recentSnapShare ?? -1) - (a.recentSnapShare ?? -1) || b.gamesInStudy - a.gamesInStudy).slice(0, 6);
     for (const audit of searchQueue) {
       audit.search = await NewsSearch.searchPlayerNews({ audit, gameId: g.game_id, kickoffIso: g.kickoff_iso });
       audit.externalSearchStatus = audit.search.status;
