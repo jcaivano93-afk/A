@@ -68,3 +68,23 @@ test('normalizer maps nflverse source names and preserves zeroes without inventi
   assert.equal(row.stats.sacks_suffered, 0);
   assert.equal(Object.hasOwn(row.stats, 'passing_yards'), false);
 });
+
+
+test('defensive prop allowance ranks aggregate opposing defenders by game and offense', () => {
+  const schedules = [1,2,3,4,5].map(game);
+  const scheduleByGame = Object.fromEntries(schedules.map(g => [g.game_id, g]));
+  const stats = [];
+  for (const week of [1,2,3,4,5]) {
+    stats.push(rb(week, `rb-${week}`, 30));
+    stats.push({ game_id: game(week).game_id, week, team: 'DEF', position: 'LB', gsis_id: `lb-${week}`,
+      stats: { sacks: week % 2, tackles_solo: week + 1, tackles_assists: 1, tackles_combined: week + 2 } });
+  }
+  const ranks = buildDefenseRanks({ stats, scheduleByGame, cutoffWeek: 5 });
+  const sackAllowance = ranks.LB.sacks.AAA;
+  assert.equal(sackAllowance.n, 5);
+  assert.equal(sackAllowance.seasonScheduledN, 5);
+  assert.equal(sackAllowance.last5Complete, true);
+  assert.equal(sackAllowance.allowed, 0.6);
+  assert.deepEqual(sackAllowance.gameLog.map(x => x.allowed), [1,0,1,0,1]);
+  assert.equal(ranks.LB.tackles_combined.AAA.allowed, 5);
+});
