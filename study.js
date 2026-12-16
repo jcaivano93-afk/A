@@ -125,7 +125,10 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek }) {
           last5Rank: recentRanks.get(r.team),
           last5Allowed: r.last5Mean != null ? +r.last5Mean.toFixed(2) : null,
           n: r.n,
+          seasonScheduledN: r.seasonScheduledN,
           last5N: r.last5N,
+          last5ScheduledN: r.last5ScheduledN,
+          last5Complete: r.last5Complete,
           gameLog: r.gameLog,
           missingGames: r.missingGames,
         };
