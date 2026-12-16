@@ -24,7 +24,7 @@ jobs:
       - name: Run regression tests
         run: npm test
       - name: One-time live 2026 source audit
-        if: github.event_name == 'push' && github.event.head_commit.message == 'Inspect longest-reception outliers'
+        if: github.event_name == 'push' && github.event.head_commit.message == 'Verify receiver-specific catch distances against 2026 PBP'
         env:
           NFL_SEASON: '2026'
         run: npm run fetch && npm run audit:data
