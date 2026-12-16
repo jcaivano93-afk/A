@@ -4,7 +4,8 @@ const path = require('path');
 const TdCtx = require('./td-context');
 
 const STATE_FILE = path.join(__dirname, 'study-state.json');
-const HALF_LIFE = 6, HALF_LIFE_ROLE = 3, SHRINK_K = 5, ROLE_DELTA = 0.20, TRUST_PRIOR = 0.5, TRUST_STRENGTH = 4, TREND_REL = 0.05;\nconst NON_ADDITIVE_DEFENSE_STATS = new Set(['passing_cpoe', 'target_share', 'air_yards_share', 'wopr']);
+const HALF_LIFE = 6, HALF_LIFE_ROLE = 3, SHRINK_K = 5, ROLE_DELTA = 0.20, TRUST_PRIOR = 0.5, TRUST_STRENGTH = 4, TREND_REL = 0.05;
+const NON_ADDITIVE_DEFENSE_STATS = new Set(['passing_cpoe', 'target_share', 'air_yards_share', 'wopr']);
 
 function recencyWeight(week, currentWeek, halfLife) {
   const d = Math.max(0, currentWeek - week);
@@ -45,8 +46,12 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek }) {
   }
 
   const scheduled = Object.values(scheduleByGame || {})
-    .filter(g => g && g.game_id && Number(g.week) <= cutoffWeek &&
-      String(g.season_type || g.game_type || 'REG').toUpperCase() === 'REG')
+    .filter(g => {
+      if (!g || !g.game_id || Number(g.week) > cutoffWeek || String(g.season_type || g.game_type || 'REG').toUpperCase() !== 'REG') return false;
+      const hasFinalScore = g.home_score != null && g.home_score !== '' && g.away_score != null && g.away_score !== '';
+      const hasAnyStats = teamGameRows.has(`${g.game_id}|${String(g.home_team || '').toUpperCase()}`) || teamGameRows.has(`${g.game_id}|${String(g.away_team || '').toUpperCase()}`);
+      return hasFinalScore || hasAnyStats;
+    })
     .sort((a, b) => {
       const da = Date.parse(a.kickoff_iso || a.gameday || '') || 0;
       const db = Date.parse(b.kickoff_iso || b.gameday || '') || 0;
