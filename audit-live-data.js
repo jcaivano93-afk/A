@@ -50,8 +50,11 @@ for (const play of pbp) {
   if (Number(play.complete_pass) !== 1 || !play.receiver_player_id || !play.game_id) continue;
   const key = `${play.receiver_player_id}|${play.game_id}`;
   catchCounts.set(key, (catchCounts.get(key) || 0) + 1);
-  const yards = Number(play.yards_gained);
-  if (Number.isFinite(yards) && yards > (longest.get(key) ?? -Infinity)) { longest.set(key, yards); longestPlay.set(key, { yards, play_id: play.play_id, play_type: play.play_type }); }
+  const yards = Number(play.receiving_yards);
+  if (Number.isFinite(yards) && yards > (longest.get(key) ?? -Infinity)) {
+    longest.set(key, yards);
+    longestPlay.set(key, { receiving_yards: yards, yards_gained: Number(play.yards_gained), play_id: play.play_id, play_type: play.play_type, lateral_reception: play.lateral_reception, lateral_receiver_player_id: play.lateral_receiver_player_id });
+  }
 }
 let receptionStatGames = 0, missingCatchLogs = 0, catchCountMismatches = 0, longestOverReceivingYards = 0;
 const mismatchExamples = [], longestExceedsExamples = [];
