@@ -1,6 +1,6 @@
 'use strict';
 
-const OUT_STATUSES = new Set(['Out', 'IR', 'PUP', 'Suspended', 'Doubtful']);
+const OUT_STATUSES = new Set(['Out', 'IR', 'PUP', 'Suspended', 'Doubtful', 'Inactive']);
 
 function average(values) {
   const xs = values.filter(v => Number.isFinite(Number(v))).map(Number);
