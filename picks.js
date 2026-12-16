@@ -1,13 +1,6 @@
 'use strict';
 
-const PROPS_BY_POS = {
-  QB: ['passing_yards','completions','attempts','interceptions','pass_rush_yards','rushing_yards','rush_attempts'],
-  RB: ['rushing_yards','rush_attempts','receiving_yards','receptions','rush_rec_yards','longest_reception'],
-  WR: ['receiving_yards','receptions','rush_rec_yards','longest_reception'],
-  TE: ['receiving_yards','receptions','rush_rec_yards','longest_reception'],
-};
-
-const COUNT_PROPS = new Set(['interceptions','completions','attempts','rush_attempts','receptions']);
+const { PROPS_BY_POS, COUNT_PROPS } = require('./prop-catalog');
 const NO_GOODUPTO = new Set(['anytime_td']);
 const LABELS = { strong: 'Strong', lean: 'Lean', weak: 'Weak' };
 
@@ -162,7 +155,12 @@ function pickGame({ gameId, study, propTrust, eligiblePlayers, gameCtx, tdContex
   }
   if (!candidates.length) return null;
   candidates.sort((a, b) => { if (b.chance !== a.chance) return b.chance - a.chance; return (a.usualNumber ?? 0) - (b.usualNumber ?? 0); });
-  return candidates[0];
+  // Preserve the legacy best-pick fields while exposing the complete ranked
+  // market/player candidate set to the app and snapshot for research review.
+  const best = candidates[0];
+  best.candidateProps = candidates;
+  best.candidateCount = candidates.length;
+  return best;
 }
 
 function gradePick({ pick, actualStat }) {
