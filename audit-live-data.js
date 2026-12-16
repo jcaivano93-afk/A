@@ -94,6 +94,21 @@ for (const row of stats) {
     });
   }
 }
+let longestLogMismatches = 0;
+const longestLogMismatchExamples = [];
+let snapOnlyAppearances = 0;
+for (const [playerId, player] of Object.entries(study.players || {})) {
+  const games = player.fullGames || [];
+  snapOnlyAppearances += games.filter(g => g.appearanceSource === 'offensive_snaps_only').length;
+  const expectedLast5 = games.slice(-5).map(game => longest.get(`${playerId}|${game.game_id}`) ?? 0);
+  const actualLast5 = player.tendencies?.longest_reception?.last5 || [];
+  if (JSON.stringify(expectedLast5) !== JSON.stringify(actualLast5)) {
+    longestLogMismatches++;
+    if (longestLogMismatchExamples.length < 12) longestLogMismatchExamples.push({
+      player: playerId, expectedLast5, actualLast5
+    });
+  }
+}
 const playersWithLongest = Object.values(study.players || {}).filter(p => p.tendencies?.longest_reception).length;
 const longestAppearanceN = Object.values(study.players || {}).reduce((n, p) => n + (p.tendencies?.longest_reception?.n || 0), 0);
 const report = {
@@ -115,6 +130,9 @@ const report = {
   longestReception: {
     playersWithTendency: playersWithLongest,
     playerAppearancesInLogs: longestAppearanceN,
+    snapOnlyOffensiveAppearancesAdded: snapOnlyAppearances,
+    playerGameLast5LogMismatches: longestLogMismatches,
+    longestLogMismatchExamples,
     playerGamesWithReceptions: receptionStatGames,
     playerGamesMissingPbpCatch: missingCatchLogs,
     playerGamesWithCatchCountMismatch: catchCountMismatches,
