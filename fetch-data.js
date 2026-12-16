@@ -1,0 +1,72 @@
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const zlib = require('zlib');
+const { parse } = require('csv-parse/sync');
+const SEASON = Number(process.env.NFL_SEASON || 2026);
+const DATA_DIR = path.join(__dirname, 'data');
+fs.mkdirSync(DATA_DIR, { recursive: true });
+const URLS = {
+  stats_player: `https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_reg_${SEASON}.csv.gz`,
+  pbp: `https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_${SEASON}.csv.gz`,
+  snap_counts: `https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_${SEASON}.csv.gz`,
+  schedules: 'https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv',
+  weekly_rosters: `https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_${SEASON}.csv.gz`,
+  depth_charts: `https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_${SEASON}.csv.gz`,
+  injuries: `https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_${SEASON}.csv.gz`,
+  ftn_charting: `https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_${SEASON}.csv`,
+  players: 'https://github.com/nflverse/nflverse-data/releases/download/players/players.csv.gz',
+};
+const PBP_FIELDS = ['game_id','season','season_type','week','play_id','posteam','defteam','play_type','touchdown','rush_touchdown','pass_touchdown','runner_player_id','rusher_player_id','receiver_player_id','passer_player_id','pass_attempt','complete_pass','yards_gained','yardline_100'];
+const FTN_FIELDS = ['game_id','season','week','play_id','coverage_scheme','defender_id'];
+const PLAYER_FIELDS = ['gsis_id','espn_id','pfr_id','display_name','short_name','position','latest_team'];
+const DEPTH_FIELDS = ['season','dt','gsis_id','position','depth_team','club_code','team'];
+function selectFields(row, fields) { const out = {}; for (const k of fields) if (row[k] !== undefined) out[k] = row[k]; return out; }
+function seasonRows(rows) { return rows.filter(r => r.season == null || Number(r.season) === SEASON); }
+function compact(name, rows) {
+  let out = seasonRows(rows);
+  if (name === 'pbp') out = out.filter(r => r.season_type === 'REG').map(r => selectFields(r, PBP_FIELDS));
+  if (name === 'ftn_charting') out = out.filter(r => r.season_type == null || r.season_type === 'REG').map(r => selectFields(r, FTN_FIELDS));
+  if (name === 'schedules') out = out.filter(r => Number(r.season) === SEASON && ['REG','POST'].includes(r.game_type)).map(r => ({ ...r, season_type: r.game_type, week: Number(r.week) }));
+  if (name === 'players') out = out.map(r => selectFields(r, PLAYER_FIELDS));
+  if (name === 'depth_charts') out = out.map(r => selectFields(r, DEPTH_FIELDS));
+  return out;
+}
+async function fetchOne(name, url) {
+  console.log(`Fetching ${name} from ${url}`);
+  let lastError;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const resp = await fetch(url, { signal: AbortSignal.timeout(120000) });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      let buf = Buffer.from(await resp.arrayBuffer());
+      if (url.endsWith('.gz')) buf = zlib.gunzipSync(buf);
+      const rows = parse(buf.toString('utf8'), { columns: true, skip_empty_lines: true, relax_quoted_strings: true, bom: true, relax_column_count: true });
+      const kept = compact(name, rows);
+      if (!kept.length) throw new Error('download parsed but produced zero usable rows');
+      const file = path.join(DATA_DIR, name + '.json');
+      fs.writeFileSync(file, JSON.stringify(kept));
+      const stat = fs.statSync(file);
+      console.log(`  OK ${kept.length} rows, ${(stat.size / 1024 / 1024).toFixed(2)} MB`);
+      return { rows: kept.length, bytes: stat.size, url, fetchedAt: new Date().toISOString() };
+    } catch (e) {
+      lastError = e; console.error(`  attempt ${attempt}/3 failed: ${e.message}`);
+      if (attempt < 3) await new Promise(r => setTimeout(r, attempt * 1500));
+    }
+  }
+  throw new Error(`${name} failed after 3 attempts: ${lastError?.message || 'unknown error'}`);
+}
+(async function main() {
+  const requested = process.argv.slice(2), names = requested.length ? requested : Object.keys(URLS);
+  let previous = { sources: {} };
+  try { previous = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'manifest.json'), 'utf8')); } catch (_) {}
+  const manifest = { season: SEASON, startedAt: new Date().toISOString(), sources: { ...(previous.sources || {}) } }, failures = [];
+  for (const name of names) {
+    if (!URLS[name]) { failures.push(`${name}: unknown dataset`); continue; }
+    try { manifest.sources[name] = await fetchOne(name, URLS[name]); } catch (e) { failures.push(e.message); }
+  }
+  manifest.finishedAt = new Date().toISOString(); manifest.ok = failures.length === 0; manifest.failures = failures;
+  fs.writeFileSync(path.join(DATA_DIR, 'manifest.json'), JSON.stringify(manifest, null, 2));
+  if (failures.length) { console.error('\nDATA FETCH FAILED:\n' + failures.join('\n')); process.exitCode = 1; }
+  else console.log(`\nAll ${names.length} datasets fetched and validated for ${SEASON}.`);
+})();
