@@ -78,6 +78,7 @@ async function main() {
     scheduleByGame: STATE.SCHEDULE_BY_GAME,
     rowsByGame: STATE.WEEKLY_ROSTER_BY_GAME,
     statsByGame: Object.values(STATE.STATS).reduce((out, row) => { (out[row.game_id] ||= []).push(row); return out; }, {}),
+    snapsByGame: STATE.SNAPS_BY_GAME, rosterHistory: STATE.ROSTERS,
     injuriesRows: STATE.INJURIES, rosterRows: STATE.ROSTERS, playersIndex: STATE.PLAYERS_INDEX,
     propTrust: STATE.PROP_TRUST, study: STATE.STUDY, picksByGame: allPicks,
     currentWeek: STATE.CURRENT_WEEK,
@@ -103,6 +104,10 @@ async function main() {
     write(`picks/${week}.json`, picksForWeek(week));
     write(`games/${week}.json`, gamesForWeek(week));
     write(`results/${week}.json`, resultsForWeek(week));
+    const weekAudits = Object.entries(STATE.PLAYER_AUDITS_BY_GAME).filter(([gameId]) => Number(STATE.SCHEDULE_BY_GAME[gameId]?.week) === week)
+      .flatMap(([gameId, audits]) => audits.map(a => ({ gameId, ...a })));
+    write(`player-audits/${week}.json`, { week, total: weekAudits.length,
+      heldForVerification: weekAudits.filter(a => a.reviewRequired).length, audits: weekAudits });
   }
   const allResults = [];
   for (const [gameId, p] of Object.entries(allPicks)) {
