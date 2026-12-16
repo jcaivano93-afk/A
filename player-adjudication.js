@@ -27,7 +27,7 @@ const OFFICIAL_HOSTS = new Set([
   'buffalobills.com', 'miamidolphins.com', 'patriots.com', 'newyorkjets.com',
   'atlantafalcons.com', 'carolinapanthers.com', 'chicagobears.com',
   'detroitlions.com', 'packers.com', 'vikings.com', 'saints.com',
-  'buccaneers.com', 'therams.com', 'seahawks.com', '49ers.com', 'azcardinals.com',
+  'buccaneers.com', 'therams.com', 'seahawks.com', '49ers.com', 'azcardinals.com', 'tennesseetitans.com',
 ]);
 
 function cleanText(value) {
@@ -72,14 +72,16 @@ function adjudicateSources({ audit, sources, kickoffIso }) {
     const text = cleanText(source.fullText || source.snippet || '').toLowerCase();
     const published = source.publishedAt ? new Date(source.publishedAt).getTime() : NaN;
     const beforeKickoff = Number.isFinite(published) && published < kickoff;
-    const nameMatch = name.length >= 5 && text.includes(name);
+    const nameIndex = name.length >= 5 ? text.indexOf(name) : -1;
+    const nameMatch = nameIndex >= 0;
+    const context = nameMatch ? text.slice(Math.max(0, nameIndex - 450), Math.min(text.length, nameIndex + name.length + 650)) : '';
     const teamMatch = teamNames.some(t => text.includes(t)) || text.includes(team.toLowerCase());
     const host = hostOf(source.finalUrl || source.url);
     const official = isOfficialHost(host);
-    const outSignal = containsPhrase(text, ['ruled out', 'will not play', 'inactive for', 'placed on injured reserve', 'placed on ir', 'season ending injured reserve', 'suspended for']);
-    const activeSignal = containsPhrase(text, ['will play', 'expected to play', 'active for sunday', 'active for monday', 'active for thursday', 'will be active', 'cleared to play', 'activated from injured reserve', 'elevated to the active roster', 'elevated from the practice squad']);
-    const roleSignal = containsPhrase(text, ['will start', 'expected to start', 'named the starter', 'will serve as the starter', 'starting running back', 'starting wide receiver', 'starting tight end']);
-    const practiceSignal = containsPhrase(text, ['full participant', 'full practice', 'returned to practice']);
+    const outSignal = containsPhrase(context, ['ruled out', 'will not play', 'inactive for', 'placed on injured reserve', 'placed on ir', 'season ending injured reserve', 'suspended for']);
+    const activeSignal = containsPhrase(context, ['will play', 'expected to play', 'active for sunday', 'active for monday', 'active for thursday', 'will be active', 'cleared to play', 'activated from injured reserve', 'elevated to the active roster', 'elevated from the practice squad']);
+    const roleSignal = containsPhrase(context, ['will start', 'expected to start', 'named the starter', 'will serve as the starter', 'starting running back', 'starting wide receiver', 'starting tight end']);
+    const practiceSignal = containsPhrase(context, ['full participant', 'full practice', 'returned to practice']);
     const identityAndTime = nameMatch && teamMatch && beforeKickoff;
     let finding = 'no_decisive_status';
     if (identityAndTime && official && outSignal) finding = 'official_out';
