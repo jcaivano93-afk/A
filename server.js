@@ -112,7 +112,7 @@ async function boot() {
   STATE.PROP_TRUST = STATE.STUDY.propTrust || {};
   console.log(`Study: ${Object.keys(STATE.STUDY.players).length} players`);
 
-  if (STATE.CURRENT_WEEK >= 4) { console.log('Building picks...'); buildPicksForWeek(STATE.CURRENT_WEEK); }
+  if (STATE.CURRENT_WEEK >= 4) { console.log('Building picks...'); await buildPicksForWeek(STATE.CURRENT_WEEK); }
 
   if (!IS_SERVERLESS) {
     try { A.armAll(buildAutomationCtx()); console.log('Automation armed.'); }
@@ -149,7 +149,7 @@ function buildAutomationCtx() {
   };
 }
 
-function buildPicksForWeek(week) {
+async function buildPicksForWeek(week) {
   const games = Object.values(STATE.SCHEDULE_BY_GAME).filter(g => g.week === week);
   const tdContext = STATE.STUDY.tdDefense ? { tdDefense: STATE.STUDY.tdDefense, teamTendency: STATE.STUDY.teamTendency, redZone: STATE.STUDY.redZone, leagueAvg: STATE.STUDY.leagueAvg } : null;
   const weights = (() => { try { return require('./tune').loadWeights(); } catch (e) { return null; } })() || require('./tuning').DEFAULT_WEIGHTS;
@@ -167,6 +167,16 @@ function buildPicksForWeek(week) {
     const PlayerAudit = require('./player-audit');
     const audits = PlayerAudit.auditGameRoster({ roster, study: STATE.STUDY, snapsByGame: STATE.SNAPS_BY_GAME,
       rosterHistory: STATE.ROSTERS, injuriesRows: STATE.INJURIES, rosterRows: STATE.ROSTERS, scheduleByGame: STATE.SCHEDULE_BY_GAME, week });
+    // Search only the highest-opportunity flagged players, with a strict free
+    // per-game/monthly query budget. Search hits remain review-required until
+    // their content is checked against official roster/injury/snap evidence.
+    const NewsSearch = require('./player-news-search');
+    const searchQueue = audits.filter(a => a.reviewRequired && !a.hardOut)
+      .sort((a, b) => (b.recentSnapShare ?? -1) - (a.recentSnapShare ?? -1) || b.gamesInStudy - a.gamesInStudy).slice(0, 3);
+    for (const audit of searchQueue) {
+      audit.search = await NewsSearch.searchPlayerNews({ audit, gameId: g.game_id, kickoffIso: g.kickoff_iso });
+      audit.externalSearchStatus = audit.search.status;
+    }
     STATE.PLAYER_AUDITS_BY_GAME[g.game_id] = audits;
     const auditById = new Map(audits.map(a => [a.gsis_id, a]));
     rosterTotal += roster.length;
