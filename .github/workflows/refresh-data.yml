@@ -66,3 +66,4 @@ jobs:
         env:
           BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
         run: npm run upload:snapshot
+# Trigger a fresh validated snapshot after the all-market prop board merge.
