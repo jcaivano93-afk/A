@@ -61,6 +61,8 @@ function normalizeRosters({ rosters, depthCharts, week, kickoffIso }) {
     if (!prev || t > prev._t) byPlayer.set(key, { _t: t, ...d });
   }
   return rosters.map(r => {
+    if (r.week != null) r.week = Number(r.week);
+    if (r.season != null) r.season = Number(r.season);
     if (r.team == null) r.team = r.club || r.team_abbr || r.team_abbrv || r.tid || null;
     if (r.full_name == null) r.full_name = r.player_name || r.name || r.gsis_id || null;
     if (r.depth_rank != null) return r;
