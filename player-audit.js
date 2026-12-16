@@ -26,8 +26,8 @@ function auditPlayer({ player, studyPlayer, snapsByGame = {}, rosterHistory = []
   const injury = require('./gaps').reconcileInjury({ injuriesRows, rosterRows, gsisId: id, week });
   const currentRoster = rosterHistory.find(r => String(r.gsis_id) === id && Number(r.week) === Number(week)) || player;
   const currentTeam = currentRoster.team || currentRoster.club || player.team || null;
-  const currentSnap = recentSnaps[recentSnaps.length - 1] || null;
-  const currentSnapCount = Number(currentSnap?.offense_snaps ?? currentSnap?.offensive_snaps ?? 0);
+  const currentWeekSnap = snapRows.find(s => Number(s.week) === Number(week)) || null;
+  const currentSnapCount = Number(currentWeekSnap?.offense_snaps ?? currentWeekSnap?.offensive_snaps ?? 0);
   const flags = [];
 
   if (!studyPlayer || games.length < 3) flags.push({ code: 'short_history', severity: 'review', detail: `Only ${games.length} verified player game appearances are in the study history.` });
@@ -36,7 +36,7 @@ function auditPlayer({ player, studyPlayer, snapsByGame = {}, rosterHistory = []
   if (recentShare != null && recentShare < 0.4) flags.push({ code: 'low_recent_snap_share', severity: 'context', detail: `Recent three-appearance offensive snap share is ${Math.round(recentShare * 100)}%.` });
   if (recentShare != null && earlierShare != null && recentShare - earlierShare >= 0.2) flags.push({ code: 'role_increase', severity: 'review', detail: `Recent snap share rose from ${Math.round(earlierShare * 100)}% to ${Math.round(recentShare * 100)}%.` });
   if (depthRank != null && Number(depthRank) > 2) flags.push({ code: 'depth_chart_change_or_depth', severity: 'context', detail: `Listed depth rank is ${depthRank}; verify current role against snaps.` });
-  if (currentSnapCount > 0 && lastGame && Number(lastGame.week) < Number(week) && !games.some(g => Number(g.week) === Number(week))) {
+  if (currentSnapCount > 0 && !games.some(g => Number(g.week) === Number(week))) {
     flags.push({ code: 'current_week_snap_without_stats', severity: 'review', detail: 'Offensive snaps exist without a matching player-stat appearance row.' });
   }
   if (!injury.source || injury.source === 'none') flags.push({ code: 'no_current_injury_record', severity: 'context', detail: 'No matching current-week injury or game-status row was found.' });
