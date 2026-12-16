@@ -68,13 +68,13 @@ function freshness(file) {
   const hrs = (Date.now() - new Date(t).getTime()) / 36e5, limit = STALE_HOURS[file] || 24;
   return { file, fetchedAt: t, ageHours: +hrs.toFixed(1), stale: hrs > limit, limit };
 }
-function eligible({ gamesPlayed, snapShare, depthRank, injury, team, week }) {
+function eligible({ injury, team, week }) {
+  // Sample size, snap share and depth rank are audit signals, not automatic
+  // exclusions. Player-audit.js decides whether individual verification is
+  // required before a candidate can reach the final pick list.
   if (!injury.playable) return { ok: false, reason: injury.label };
-  if (gamesPlayed < 3) return { ok: false, reason: `only ${gamesPlayed} games` };
-  if (snapShare != null && snapShare < 0.4) return { ok: false, reason: `snap ${(snapShare * 100).toFixed(0)}%` };
-  if (depthRank != null && depthRank > 2) return { ok: false, reason: `depth rank ${depthRank}` };
   if (week >= 17 && team) { const risk = require('./tune').restingRisk(team, week); if (risk) return { ok: false, reason: `resting: ${risk.reason}` }; }
-  return { ok: true, reason: 'eligible' };
+  return { ok: true, reason: 'eligible_pending_player_audit' };
 }
 function scheduleKickoffJobs(games) {
   const timers = [];
