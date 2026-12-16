@@ -25,8 +25,8 @@ function parseRss(xml) {
   return items;
 }
 
-async function searchPlayerNews({ audit, gameId, kickoffIso, fetchImpl = fetch }) {
-  const query = audit.searchQueries?.[0];
+async function searchPlayerNews({ audit, gameId, kickoffIso, queryIndex = 0, fetchImpl = fetch }) {
+  const query = audit.searchQueries?.[queryIndex] || audit.searchQueries?.[0];
   if (!query) return { status: 'not_required', results: [], query: null };
   const budget = G.canSearch({ gameId, query });
   if (!budget.ok) return { status: 'budget_limited', reason: budget.reason, results: [], query };
