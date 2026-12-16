@@ -156,13 +156,13 @@ function buildPlayerTendencies({ stats, snapsByGame, scheduleByGame, cutoffWeek 
   // as zeroes for that player's relevant offensive markets; do not create rows
   // for players who only appeared on defense or special teams.
   const zeroStatsByPosition = {
-    QB: ['passing_yards', 'completions', 'attempts', 'interceptions', 'pass_rush_yards', 'rushing_yards', 'rush_attempts', 'longest_pass', 'longest_completion', 'longest_rush'],
-    RB: ['rushing_yards', 'rush_attempts', 'receiving_yards', 'receptions', 'rush_rec_yards', 'longest_reception', 'longest_rush'],
-    WR: ['receiving_yards', 'receptions', 'rush_rec_yards', 'longest_reception', 'longest_rush'],
-    TE: ['receiving_yards', 'receptions', 'rush_rec_yards', 'longest_reception', 'longest_rush'],
-    DL: ['tackles_combined', 'tackles_solo', 'tackles_assists', 'sacks', 'tackles_for_loss', 'qb_hits', 'forced_fumbles', 'fumble_recoveries', 'defensive_interceptions', 'passes_defended', 'defensive_tds'],
-    LB: ['tackles_combined', 'tackles_solo', 'tackles_assists', 'sacks', 'tackles_for_loss', 'qb_hits', 'forced_fumbles', 'fumble_recoveries', 'defensive_interceptions', 'passes_defended', 'defensive_tds'],
-    DB: ['tackles_combined', 'tackles_solo', 'tackles_assists', 'defensive_interceptions', 'passes_defended', 'forced_fumbles', 'fumble_recoveries', 'defensive_tds'],
+    QB: ['passing_yards', 'passing_tds', 'completions', 'attempts', 'interceptions', 'sacks_suffered', 'pass_rush_yards', 'rushing_yards', 'rush_attempts', 'rushing_tds', 'anytime_td', 'fumbles_lost', 'longest_pass', 'longest_completion', 'longest_rush'],
+    RB: ['rushing_yards', 'rush_attempts', 'rushing_tds', 'receiving_yards', 'receptions', 'targets', 'receiving_tds', 'anytime_td', 'rush_rec_yards', 'longest_reception', 'longest_rush', 'fumbles_lost', 'kickoff_returns', 'kickoff_return_yards', 'punt_returns', 'punt_return_yards', 'return_attempts', 'return_yards', 'special_teams_tds'],
+    WR: ['receiving_yards', 'receptions', 'targets', 'receiving_tds', 'anytime_td', 'rush_rec_yards', 'longest_reception', 'longest_rush', 'rushing_yards', 'rush_attempts', 'fumbles_lost', 'kickoff_returns', 'kickoff_return_yards', 'punt_returns', 'punt_return_yards', 'return_attempts', 'return_yards', 'special_teams_tds'],
+    TE: ['receiving_yards', 'receptions', 'targets', 'receiving_tds', 'anytime_td', 'rush_rec_yards', 'longest_reception', 'longest_rush', 'fumbles_lost'],
+    DL: ['tackles_combined', 'tackles_solo', 'tackles_assists', 'sacks', 'tackles_for_loss', 'qb_hits', 'forced_fumbles', 'fumble_recoveries', 'defensive_interceptions', 'passes_defended', 'defensive_tds', 'defensive_safeties', 'blocked_punts', 'blocked_extra_points', 'blocked_field_goals'],
+    LB: ['tackles_combined', 'tackles_solo', 'tackles_assists', 'sacks', 'tackles_for_loss', 'qb_hits', 'forced_fumbles', 'fumble_recoveries', 'defensive_interceptions', 'passes_defended', 'defensive_tds', 'defensive_safeties', 'blocked_punts', 'blocked_extra_points', 'blocked_field_goals'],
+    DB: ['tackles_combined', 'tackles_solo', 'tackles_assists', 'defensive_interceptions', 'passes_defended', 'forced_fumbles', 'fumble_recoveries', 'defensive_tds', 'defensive_safeties', 'blocked_punts', 'blocked_extra_points', 'blocked_field_goals'],
     K: ['fg_made', 'fg_attempts', 'fg_long', 'xp_made', 'xp_attempts', 'kicking_points'],
     P: ['punts', 'punt_yards', 'punt_inside_20', 'punt_touchbacks'],
   };
