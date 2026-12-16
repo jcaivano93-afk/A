@@ -2,6 +2,11 @@
 
 2026 NFL player-prop research app. The selection engine currently chooses one candidate per game from the available nflverse-derived player and matchup evidence. It does **not** yet have a verified live sportsbook prop-line feed, so its candidate output must not be represented as a current priced bet.
 
+## Research methodology
+
+- [Holistic research and learning specification](docs/RESEARCH_SPEC.md) — game-by-game context, player/defense matchup evaluation, pregame/postgame separation and continuous learning rules.
+- [Implementation audit](docs/IMPLEMENTATION_AUDIT.md) — current capabilities, correctness gaps and prioritized implementation plan.
+
 ## Data pipeline architecture
 
 - **GitHub Actions:** one complete source refresh daily, plus incremental injury refreshes near NFL kickoff windows.
