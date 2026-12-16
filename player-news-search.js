@@ -5,14 +5,14 @@ const G = require('./gaps');
 function xmlText(block, tag) {
   const match = block.match(new RegExp('<' + tag + '(?:\\s[^>]*)?>([\\s\\S]*?)</' + tag + '>'));
   if (!match) return '';
-  return match[1].replace(/^<!\\[CDATA\\[|\\]\\]>$/g, '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&')
+  return match[1].replace(/^<!\[CDATA\[|\]\]>$/g, '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&')
     .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>')
-    .replace(/&#(\\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/\\s+/g, ' ').trim();
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/\s+/g, ' ').trim();
 }
 
 function parseRss(xml) {
   const items = [];
-  for (const block of xml.match(/<item(?:\\s[^>]*)?>[\\s\\S]*?<\\/item>/gi) || []) {
+  for (const block of xml.match(/<item(?:\s[^>]*)?>[\s\S]*?<\/item>/gi) || []) {
     const title = xmlText(block, 'title');
     const link = xmlText(block, 'link');
     const publishedAt = xmlText(block, 'pubDate');
