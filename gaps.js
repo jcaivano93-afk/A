@@ -39,7 +39,7 @@ function detectNextWeek(scoreboardJson) {
   const last = sorted[sorted.length - 1]; return { week: last ? last[0] : null, state: last ? 'all finished' : 'no data' };
 }
 function kickoffFromEvent(ev) { const iso = (ev.competitions && ev.competitions[0] && ev.competitions[0].date) || ev.date; return iso ? new Date(iso).toISOString() : null; }
-const SEARCH_BUDGET = { monthly: 1000, perGame: 6 };
+const SEARCH_BUDGET = { monthly: 1000, perGame: 12 };
 function monthKey(d = new Date()) { return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`; }
 function normalizeQuery(q) { return q.toLowerCase().replace(/\s+/g, ' ').trim(); }
 function searchHash(q) { return crypto.createHash('sha256').update(normalizeQuery(q)).digest('hex').slice(0, 16); }
