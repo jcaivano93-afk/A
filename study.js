@@ -160,6 +160,9 @@ function buildPlayerTendencies({ stats, snapsByGame, scheduleByGame, cutoffWeek 
     RB: ['rushing_yards', 'rush_attempts', 'receiving_yards', 'receptions', 'rush_rec_yards', 'longest_reception'],
     WR: ['receiving_yards', 'receptions', 'rush_rec_yards', 'longest_reception'],
     TE: ['receiving_yards', 'receptions', 'rush_rec_yards', 'longest_reception'],
+    DL: ['tackles_combined', 'tackles_solo', 'tackles_assists', 'sacks', 'tackles_for_loss', 'qb_hits', 'forced_fumbles', 'fumble_recoveries', 'defensive_interceptions', 'passes_defended', 'defensive_tds'],
+    LB: ['tackles_combined', 'tackles_solo', 'tackles_assists', 'sacks', 'tackles_for_loss', 'qb_hits', 'forced_fumbles', 'fumble_recoveries', 'defensive_interceptions', 'passes_defended', 'defensive_tds'],
+    DB: ['tackles_combined', 'tackles_solo', 'tackles_assists', 'defensive_interceptions', 'passes_defended', 'forced_fumbles', 'fumble_recoveries', 'defensive_tds'],
   };
   for (const [gameId, rows] of Object.entries(snapsByGame || {})) {
     for (const snap of rows || []) {
@@ -168,7 +171,10 @@ function buildPlayerTendencies({ stats, snapsByGame, scheduleByGame, cutoffWeek 
       if (!id || !zeroStatsByPosition[position] || Number(snap.week) > cutoffWeek) continue;
       const offensiveSnaps = Number(snap.offense_snaps ?? snap.offensive_snaps ?? 0);
       const offensiveShare = Number(snap.offense_pct ?? snap.offense_snap_pct ?? snap.snap_share ?? 0);
-      if (!(offensiveSnaps > 0 || offensiveShare > 0)) continue;
+      const defensiveSnaps = Number(snap.defense_snaps ?? snap.def_snaps ?? 0);
+      const specialTeamsSnaps = Number(snap.st_snaps ?? snap.special_teams_snaps ?? 0);
+      const hasRelevantSnaps = ['DL','LB','DB'].includes(position) ? defensiveSnaps > 0 : ['K','P'].includes(position) ? specialTeamsSnaps > 0 : (offensiveSnaps > 0 || offensiveShare > 0);
+      if (!hasRelevantSnaps) continue;
       const key = `${id}|${gameId}`;
       if (seenPlayerGames.has(key)) continue;
       const zeroStats = Object.fromEntries(zeroStatsByPosition[position].map(stat => [stat, 0]));
