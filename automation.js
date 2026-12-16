@@ -78,7 +78,7 @@ async function runPreKickoff(ctx, gameId) {
       const PlayerAudit = require('./player-audit');
       for (const r of roster) {
         const audit = PlayerAudit.auditPlayer({ player: r, studyPlayer: ctx.study.players[r.gsis_id],
-          snapsByGame: ctx.snapsByGame || {}, rosterHistory: ctx.rosterHistory || ctx.rosterRows,
+          snapsByGame: ctx.snapsByGame || {}, rosterHistory: ctx.rosterHistory || ctx.rosterRows, scheduleByGame: ctx.scheduleByGame,
           injuriesRows: ctx.injuriesRows, rosterRows: ctx.rosterRows, week: game.week, depthRank: r.depth_rank });
         audits.push(audit);
         const inj = audit.injury;
