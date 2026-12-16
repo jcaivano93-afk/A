@@ -19,7 +19,7 @@ const STATE = {
   CURRENT_WEEK: null, SCHEDULE_BY_GAME: {}, STATS: [], PBP: [], SNAPS: [],
   INJURIES: [], ROSTERS: [], PLAYERS_INDEX: new Map(), PLAYERS_BY_GSIS: {},
   PBP_BY_GAME: {}, FTN_BY_GAME: {}, SNAPS_BY_GAME: {}, WEEKLY_ROSTER_BY_GAME: {},
-  PICKS_BY_GAME: {}, STUDY: null, PROP_TRUST: {}, PLAYERS_POS: {}, scoreboard: null,
+  PICKS_BY_GAME: {}, PLAYER_AUDITS_BY_GAME: {}, STUDY: null, PROP_TRUST: {}, PLAYERS_POS: {}, scoreboard: null,
 };
 
 function phaseFor(w) {
@@ -131,6 +131,8 @@ function buildAutomationCtx() {
     scheduleByGame: STATE.SCHEDULE_BY_GAME,
     rowsByGame: STATE.WEEKLY_ROSTER_BY_GAME,
     statsByGame: groupByGame(STATE.STATS),
+    snapsByGame: STATE.SNAPS_BY_GAME,
+    rosterHistory: STATE.ROSTERS,
     injuriesRows: STATE.INJURIES,
     rosterRows: STATE.ROSTERS,
     playersIndex: STATE.PLAYERS_INDEX,
@@ -158,17 +160,28 @@ function buildPicksForWeek(week) {
     studyPlayers: Object.keys(STATE.STUDY.players).length,
     studyGames: Object.values(STATE.STUDY.players).reduce((out, p) => { const n = p.nGames || 0; out[n] = (out[n] || 0) + 1; return out; }, {}) };
   const rejectionCounts = {};
-  let rosterTotal = 0, eligibleTotal = 0, candidatesWithStudy = 0;
+  let rosterTotal = 0, eligibleTotal = 0, candidatesWithStudy = 0, verificationHoldTotal = 0;
   for (const g of games) {
     const roster = STATE.WEEKLY_ROSTER_BY_GAME[g.game_id] || [];
     const eligible = [];
+    const PlayerAudit = require('./player-audit');
+    const audits = PlayerAudit.auditGameRoster({ roster, study: STATE.STUDY, snapsByGame: STATE.SNAPS_BY_GAME,
+      rosterHistory: STATE.ROSTERS, injuriesRows: STATE.INJURIES, rosterRows: STATE.ROSTERS, week });
+    STATE.PLAYER_AUDITS_BY_GAME[g.game_id] = audits;
+    const auditById = new Map(audits.map(a => [a.gsis_id, a]));
     rosterTotal += roster.length;
     for (const r of roster) {
-      const inj = G.reconcileInjury({ injuriesRows: STATE.INJURIES, rosterRows: STATE.ROSTERS, gsisId: r.gsis_id, week });
+      const audit = auditById.get(String(r.gsis_id));
+      const inj = audit?.injury || G.reconcileInjury({ injuriesRows: STATE.INJURIES, rosterRows: STATE.ROSTERS, gsisId: r.gsis_id, week });
       const sp = STATE.STUDY.players[r.gsis_id];
-      const el = G.eligible({ gamesPlayed: sp?.nGames || 0, snapShare: sp?.tendencies?.snap_share?.last5Mean, depthRank: r.depth_rank, injury: inj, team: r.team, week });
-      if (el.ok) { eligible.push({ ...r, injury: inj }); eligibleTotal++; if (sp) candidatesWithStudy++; }
-      else rejectionCounts[el.reason] = (rejectionCounts[el.reason] || 0) + 1;
+      const el = G.eligible({ injury: inj, team: r.team, week });
+      if (el.ok && audit && !audit.reviewRequired && !audit.hardOut) {
+        eligible.push({ ...r, injury: inj, playerAudit: audit }); eligibleTotal++; if (sp) candidatesWithStudy++;
+      } else {
+        const reason = !el.ok ? el.reason : (audit?.status || 'player_audit_missing');
+        rejectionCounts[reason] = (rejectionCounts[reason] || 0) + 1;
+        if (audit?.reviewRequired) verificationHoldTotal++;
+      }
     }
     if (!eligible.length) continue;
     const pick = P.pickGame({ gameId: g.game_id, study: STATE.STUDY, propTrust: STATE.PROP_TRUST, eligiblePlayers: eligible, weights, gameCtx: { roof: g.roof, spread: g.spread_line, homeTeam: g.home_team, awayTeam: g.away_team }, tdContext, pbpByGame: STATE.PBP_BY_GAME, ftnByGame: STATE.FTN_BY_GAME, playersByGsis: STATE.PLAYERS_BY_GSIS });
@@ -183,6 +196,7 @@ function buildPicksForWeek(week) {
   diagnostics.eligiblePlayers = eligibleTotal;
   diagnostics.eligibleWithStudy = candidatesWithStudy;
   diagnostics.rejectionCounts = rejectionCounts;
+  diagnostics.verificationHoldTotal = verificationHoldTotal;
   console.log('PICK_DIAGNOSTICS ' + JSON.stringify(diagnostics));
   console.log(`Built ${Object.keys(STATE.PICKS_BY_GAME).length} picks for week ${week}`);
 }
@@ -245,6 +259,13 @@ app.get('/api/data', (req, res) => {
 });
 
 app.get('/api/automation', (req, res) => { res.json({ lastRuns: A.getLastRuns(), log: A.getLog(50), missed: A.getMissed() }); });
+app.get('/api/audits/:week', (req, res) => {
+  const week = Number(req.params.week);
+  const games = Object.values(STATE.SCHEDULE_BY_GAME).filter(g => Number(g.week) === week);
+  const audits = games.flatMap(g => (STATE.PLAYER_AUDITS_BY_GAME[g.game_id] || []).map(a => ({ gameId: g.game_id, matchup: `${g.away_team} @ ${g.home_team}`, ...a })));
+  res.json({ week, total: audits.length, heldForVerification: audits.filter(a => a.reviewRequired).length,
+    audits: audits.filter(a => a.reviewRequired || a.hardOut || a.flags.length) });
+});
 
 app.get('/api/matchup/:gameId/:gsisId', (req, res) => {
   const pick = STATE.PICKS_BY_GAME[req.params.gameId];
