@@ -97,7 +97,8 @@ test('continuous props with only zero production are not generated at a zero lin
   const candidate = buildCandidate({
     player: { position: 'WR', team: 'AAA' }, prop: 'receiving_yards', studyPlayer,
     propTrust: {}, injury: { report: null }, defenseRankByProp: null,
-    gameCtx: { homeTeam: 'AAA', awayTeam: 'BBB' }, opponentTeam: 'BBB'
+    gameCtx: { homeTeam: 'AAA', awayTeam: 'BBB' }, opponentTeam: 'BBB',
+    weights: require('../tuning').DEFAULT_WEIGHTS
   });
   assert.equal(candidate, null);
 });
