@@ -45,6 +45,7 @@ async function searchPlayerNews({ audit, gameId, kickoffIso, queryIndex = 0, fet
     // and snippets alone are never enough to clear a player.
     const fetchedSources = await Promise.all(results.slice(0, 5).map(source => Adjudication.fetchArticle(source)));
     const adjudication = Adjudication.adjudicateSources({ audit, sources: fetchedSources, kickoffIso });
+    Adjudication.applyAdjudication(audit, adjudication);
     G.recordSearch({
       gameId, gsisId: audit.gsis_id, query, resultUrl: results[0]?.url || null,
       sources: adjudication.evidence, publishedAt: results[0]?.publishedAt || null, kickoffIso,
