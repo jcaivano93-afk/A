@@ -7,11 +7,11 @@ const { normalizeStats } = require('../normalize');
 function game(week) {
   const game_id = `2026_${String(week).padStart(2, '0')}_AAA_DEF`;
   return { game_id, season: 2026, game_type: 'REG', season_type: 'REG', week,
-    gameday: `2026-09-${String(week + 1).padStart(2, '0')}`, away_team: 'AAA', home_team: 'DEF' };
+    gameday: `2026-09-${String(week + 1).padStart(2, '0')}`, away_team: 'AAA', home_team: 'DEF',\n    away_score: week === 9 ? null : 14, home_score: week === 9 ? null : 20 };
 }
 function rb(game_id, week, gsis_id, rushing_yards) {
   return { game_id, week, team: 'AAA', position: 'RB', gsis_id,
-    stats: { rushing_yards, rush_attempts: 10 } };
+    stats: { rushing_yards, rush_attempts: 10, target_share: 0.2 } };
 }
 
 test('defense ranks sum player production per game and use five completed games, not five weeks', () => {
