@@ -1,13 +1,27 @@
 'use strict';
 
+// Market universe is data-driven: only props with an actual player tendency
+// (and at least three observed appearances) become candidates.
 const PROPS_BY_POS = {
-  QB: ['passing_yards','completions','attempts','interceptions','pass_rush_yards','rushing_yards','rush_attempts'],
-  RB: ['rushing_yards','rush_attempts','receiving_yards','receptions','rush_rec_yards','longest_reception'],
-  WR: ['receiving_yards','receptions','rush_rec_yards','longest_reception'],
-  TE: ['receiving_yards','receptions','rush_rec_yards','longest_reception'],
+  QB: ['passing_yards','completions','attempts','pass_tds','interceptions','sacks_suffered','pass_rush_yards','rushing_yards','rush_attempts','anytime_td'],
+  RB: ['rushing_yards','rush_attempts','rushing_tds','receiving_yards','receptions','targets','receiving_tds','rush_rec_yards','longest_reception','anytime_td'],
+  WR: ['receiving_yards','receptions','targets','receiving_tds','rush_rec_yards','longest_reception','rushing_yards','rush_attempts','anytime_td'],
+  TE: ['receiving_yards','receptions','targets','receiving_tds','rush_rec_yards','longest_reception','rushing_yards','rush_attempts','anytime_td'],
+  FB: ['rushing_yards','rush_attempts','rushing_tds','receiving_yards','receptions','targets','anytime_td'],
+  DL: ['sacks','qb_hits','tackles_for_loss','tackles_solo','tackles_assisted','tackles_combined','forced_fumbles','fumble_recoveries','def_interceptions','passes_defended','def_tds'],
+  DE: ['sacks','qb_hits','tackles_for_loss','tackles_solo','tackles_assisted','tackles_combined','forced_fumbles','fumble_recoveries','def_interceptions','passes_defended','def_tds'],
+  DT: ['sacks','qb_hits','tackles_for_loss','tackles_solo','tackles_assisted','tackles_combined','forced_fumbles','fumble_recoveries','def_interceptions','passes_defended','def_tds'],
+  LB: ['tackles_solo','tackles_assisted','tackles_combined','sacks','qb_hits','tackles_for_loss','forced_fumbles','fumble_recoveries','def_interceptions','passes_defended','def_tds'],
+  DB: ['tackles_solo','tackles_assisted','tackles_combined','def_interceptions','passes_defended','forced_fumbles','fumble_recoveries','def_tds'],
+  CB: ['tackles_solo','tackles_assisted','tackles_combined','def_interceptions','passes_defended','forced_fumbles','fumble_recoveries','def_tds'],
+  S: ['tackles_solo','tackles_assisted','tackles_combined','def_interceptions','passes_defended','forced_fumbles','fumble_recoveries','def_tds'],
+  FS: ['tackles_solo','tackles_assisted','tackles_combined','def_interceptions','passes_defended','forced_fumbles','fumble_recoveries','def_tds'],
+  SS: ['tackles_solo','tackles_assisted','tackles_combined','def_interceptions','passes_defended','forced_fumbles','fumble_recoveries','def_tds'],
+  K: ['fg_made','fg_att','fg_long','kicking_points','xp_made','xp_att'],
+  P: ['punt_attempts','punt_yards','punt_avg','punt_long'],
 };
 
-const COUNT_PROPS = new Set(['interceptions','completions','attempts','rush_attempts','receptions']);
+const COUNT_PROPS = new Set(['interceptions','completions','attempts','rush_attempts','receptions','pass_tds','rushing_tds','receiving_tds','sacks_suffered','anytime_td','sacks','qb_hits','tackles_for_loss','tackles_solo','tackles_assisted','tackles_combined','forced_fumbles','fumble_recoveries','def_interceptions','passes_defended','def_tds','fg_made','fg_att','xp_made','xp_att','punt_attempts']);
 const NO_GOODUPTO = new Set(['anytime_td']);
 const LABELS = { strong: 'Strong', lean: 'Lean', weak: 'Weak' };
 
@@ -132,16 +146,22 @@ function buildCandidate({ player, prop, studyPlayer, propTrust, injury, defenseR
     return { player, prop, usualNumber: 0.5, chance: +chance.toFixed(3), projection: +v2.lambda.toFixed(2), goodUpto: null, label: labelFor(chance), last5: tendency.last5, seasonMean: tendency.mean, last5Mean: tendency.last5Mean, n: tendency.n, trend: tendency.trend, roleChange: tendency.roleChange, defenseRank: null, tdModel: 'v2', tdBreakdown: v2.breakdown, ...helpsAndHurts({ player, tendency, prop, defenseRank: null, injury, gameCtx, tdBreakdown: v2.breakdown }) };
   }
 
-  const usual = usualNumber(tendency.last5);
+  const usual = prop === 'anytime_td' ? 0.5 : usualNumber(tendency.last5);
   if (usual == null) return null;
   const tAdj = { ...tendency, weightedMean: projection };
-  const raw = rawChanceOver(prop, usual, tAdj);
-  const chance = blendWithTrust(raw, propTrust, prop);
+  const raw = prop === 'anytime_td' ? anytimeTdChance(tAdj) : rawChanceOver(prop, usual, tAdj);
+  const modelChance = blendWithTrust(raw, propTrust, prop);
+  const hitCount = tendency.last5.filter(v => v > usual).length;
+  const empirical = tendency.last5.length ? (hitCount + 2) / (tendency.last5.length + 4) : 0.5;
+  // Shrink model confidence toward observed player-level hit frequency.
+  // This prevents a season-weighted mean from turning five recent zeroes into
+  // a near-certain over at a zero/near-zero line.
+  const chance = 0.5 * modelChance + 0.5 * empirical;
   const goodUpto = findGoodUpto(prop, tAdj, propTrust);
-  return { player, prop, usualNumber: usual, chance: +chance.toFixed(3), projection: +projection.toFixed(2), goodUpto, label: labelFor(chance), last5: tendency.last5, seasonMean: tendency.mean, last5Mean: tendency.last5Mean, n: tendency.n, trend: tendency.trend, roleChange: tendency.roleChange, defenseRank: defenseRankByProp, ...helpsAndHurts({ player, tendency, prop, defenseRank: defenseRankByProp, injury, gameCtx }) };
+  return { player, prop, usualNumber: usual, chance: +chance.toFixed(3), modelChance: +modelChance.toFixed(3), last5HitRate: tendency.last5.length ? +(hitCount / tendency.last5.length).toFixed(3) : null, projection: +projection.toFixed(2), goodUpto, label: labelFor(chance), last5: tendency.last5, seasonMean: tendency.mean, last5Mean: tendency.last5Mean, n: tendency.n, trend: tendency.trend, roleChange: tendency.roleChange, defenseRank: defenseRankByProp, ...helpsAndHurts({ player, tendency, prop, defenseRank: defenseRankByProp, injury, gameCtx }) };
 }
 
-function pickGame({ gameId, study, propTrust, eligiblePlayers, gameCtx, tdContext, weights, pbpByGame, ftnByGame, playersByGsis }) {
+function rankGameProps({ gameId, study, propTrust, eligiblePlayers, gameCtx, tdContext, weights, pbpByGame, ftnByGame, playersByGsis }) {
   const candidates = [];
   for (const e of eligiblePlayers) {
     const sp = study.players[e.gsis_id];
@@ -162,7 +182,12 @@ function pickGame({ gameId, study, propTrust, eligiblePlayers, gameCtx, tdContex
   }
   if (!candidates.length) return null;
   candidates.sort((a, b) => { if (b.chance !== a.chance) return b.chance - a.chance; return (a.usualNumber ?? 0) - (b.usualNumber ?? 0); });
-  return candidates[0];
+  return candidates;
+}
+
+function pickGame(args) {
+  const candidates = rankGameProps(args);
+  return candidates[0] || null;
 }
 
 function gradePick({ pick, actualStat }) {
@@ -179,4 +204,4 @@ function gradePick({ pick, actualStat }) {
   return { hit, actual: actualStat, missLabel };
 }
 
-module.exports = { usualNumber, rawChanceOver, blendWithTrust, anytimeTdChance, findGoodUpto, labelFor, helpsAndHurts, buildCandidate, pickGame, gradePick, PROPS_BY_POS, COUNT_PROPS, NO_GOODUPTO, LABELS };
+module.exports = { usualNumber, rawChanceOver, blendWithTrust, anytimeTdChance, findGoodUpto, labelFor, helpsAndHurts, buildCandidate, rankGameProps, pickGame, gradePick, PROPS_BY_POS, COUNT_PROPS, NO_GOODUPTO, LABELS };
