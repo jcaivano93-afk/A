@@ -102,6 +102,10 @@ function adjudicateSources({ audit, sources, kickoffIso }) {
   const resolvedFlags = [];
   const unresolvedFlags = [];
   for (const flag of audit.flags || []) {
+    if (flag.severity !== 'review' && flag.severity !== 'block') {
+      resolvedFlags.push({ code: flag.code, resolved: true, reason: 'context-only flag; not a verification blocker' });
+      continue;
+    }
     let resolved = false, reason = null;
     if (flag.code === 'team_change' && (available || role)) {
       resolved = true; reason = 'official source confirms current-team availability/role';
