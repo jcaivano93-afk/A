@@ -89,3 +89,10 @@ test('article text extraction keeps the article body and strips markup', () => {
   assert.match(text, /Example Receiver will play/);
   assert.doesNotMatch(text, /<p>/);
 });
+
+test('status of another player in the same article cannot clear the audited player', () => {
+  const result = A.adjudicateSources({ audit: baseAudit, sources: [source({
+    fullText: 'Josh Allen will play Sunday. Example Receiver is still questionable for the Buffalo Bills.',
+  })], kickoffIso });
+  assert.equal(result.cleared, false);
+});
