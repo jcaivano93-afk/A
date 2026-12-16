@@ -21,7 +21,7 @@ const PROPS_BY_POS = {
   P: ['punt_attempts','punt_yards','punt_avg','punt_long'],
 };
 
-const COUNT_PROPS = new Set(['interceptions','completions','attempts','rush_attempts','receptions','pass_tds','rushing_tds','receiving_tds','sacks_suffered','anytime_td','sacks','qb_hits','tackles_for_loss','tackles_solo','tackles_assisted','tackles_combined','forced_fumbles','fumble_recoveries','def_interceptions','passes_defended','def_tds','fg_made','fg_att','xp_made','xp_att','punt_attempts']);
+const COUNT_PROPS = new Set(['interceptions','completions','attempts','rush_attempts','receptions','pass_tds','rushing_tds','receiving_tds','sacks_suffered','anytime_td','sacks','qb_hits','tackles_for_loss','tackles_solo','tackles_assisted','tackles_combined','forced_fumbles','fumble_recoveries','def_interceptions','passes_defended','def_tds','fg_made','fg_att','xp_made','xp_att','punt_attempts','targets','fg_made','kicking_points','xp_made','punt_yards']);
 const NO_GOODUPTO = new Set(['anytime_td']);
 const LABELS = { strong: 'Strong', lean: 'Lean', weak: 'Weak' };
 
