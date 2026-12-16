@@ -42,7 +42,15 @@ const STAT_MAP = {
   fg_att: 'fg_att',
   fg_long: 'fg_long',
   xp_att: 'pat_att',
-  punt_attempts: 'punt_attempts',
+  punt_attempts: 'punts',
+  kick_returns: 'kick_returns',
+  kick_return_yards: 'kick_return_yards',
+  kick_return_tds: 'kick_return_tds',
+  punt_returns: 'punt_returns',
+  punt_return_yards: 'punt_return_yards',
+  punt_return_tds: 'punt_return_tds',
+  special_teams_tds: 'special_teams_tds',
+  def_safeties: 'def_safeties',
   punt_yards: 'punt_yards',
   punt_avg: 'punt_avg',
   punt_long: 'punt_long',
@@ -58,6 +66,9 @@ function normalizeStats(rows) {
       if (Number.isFinite(value)) stats[pickProp] = value;
     }
     stats.anytime_td = (stats.rushing_tds || 0) + (stats.receiving_tds || 0);
+    if (stats.tackles_combined == null && (stats.tackles_solo != null || stats.tackles_assisted != null)) {
+      stats.tackles_combined = (stats.tackles_solo || 0) + (stats.tackles_assisted || 0);
+    }
     stats.pass_rush_yards = (stats.passing_yards || 0) + (stats.rushing_yards || 0);
     stats.rush_rec_yards = (stats.rushing_yards || 0) + (stats.receiving_yards || 0);
     return { ...r, stats };
