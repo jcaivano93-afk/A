@@ -21,10 +21,11 @@ test('PBP compaction retains fields required for longest reception derivation', 
   const row = {
     season: 2026, season_type: 'REG', game_id: 'g1', week: 1, play_id: 10,
     posteam: 'AAA', defteam: 'BBB', play_type: 'pass', receiver_player_id: 'gsis-1',
-    complete_pass: 1, yards_gained: 42,
+    complete_pass: 1, yards_gained: 42, receiving_yards: 21,
   };
   const [kept] = compact('pbp', [row]);
   assert.equal(kept.receiver_player_id, 'gsis-1');
   assert.equal(kept.complete_pass, 1);
   assert.equal(kept.yards_gained, 42);
+  assert.equal(kept.receiving_yards, 21);
 });
