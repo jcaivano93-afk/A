@@ -142,10 +142,45 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek }) {
 }
 function buildPlayerTendencies({ stats, snapsByGame, scheduleByGame, cutoffWeek }) {
   const byPlayer = {};
-  for (const s of stats) {
-    if (s.week > cutoffWeek) continue;
-    if (!byPlayer[s.gsis_id]) byPlayer[s.gsis_id] = { gsis_id: s.gsis_id, position: s.position, team: s.team, games: [] };
-    byPlayer[s.gsis_id].games.push(s);
+  const seenPlayerGames = new Set();
+  for (const s of stats || []) {
+    if (!s || s.week > cutoffWeek || !s.gsis_id || !s.game_id) continue;
+    const id = String(s.gsis_id);
+    if (!byPlayer[id]) byPlayer[id] = { gsis_id: id, position: s.position, team: s.team, games: [] };
+    byPlayer[id].games.push({ ...s, appearanceSource: 'player_stats' });
+    seenPlayerGames.add(`${id}|${s.game_id}`);
+  }
+
+  // Player-stat feeds can omit a player-game when the player took offensive
+  // snaps but recorded no box-score statistic. Preserve those real appearances
+  // as zeroes for that player's relevant offensive markets; do not create rows
+  // for players who only appeared on defense or special teams.
+  const zeroStatsByPosition = {
+    QB: ['passing_yards', 'completions', 'attempts', 'interceptions', 'pass_rush_yards', 'rushing_yards', 'rush_attempts'],
+    RB: ['rushing_yards', 'rush_attempts', 'receiving_yards', 'receptions', 'rush_rec_yards', 'longest_reception'],
+    WR: ['receiving_yards', 'receptions', 'rush_rec_yards', 'longest_reception'],
+    TE: ['receiving_yards', 'receptions', 'rush_rec_yards', 'longest_reception'],
+  };
+  for (const [gameId, rows] of Object.entries(snapsByGame || {})) {
+    for (const snap of rows || []) {
+      const id = snap.gsis_id || snap.player_id;
+      const position = String(snap.position || '').toUpperCase();
+      if (!id || !zeroStatsByPosition[position] || Number(snap.week) > cutoffWeek) continue;
+      const offensiveSnaps = Number(snap.offense_snaps ?? snap.offensive_snaps ?? 0);
+      const offensiveShare = Number(snap.offense_pct ?? snap.offense_snap_pct ?? snap.snap_share ?? 0);
+      if (!(offensiveSnaps > 0 || offensiveShare > 0)) continue;
+      const key = `${id}|${gameId}`;
+      if (seenPlayerGames.has(key)) continue;
+      const zeroStats = Object.fromEntries(zeroStatsByPosition[position].map(stat => [stat, 0]));
+      const game = {
+        gsis_id: id, game_id: gameId, week: Number(snap.week),
+        team: snap.team || snap.recent_team || null, position,
+        stats: zeroStats, appearanceSource: 'offensive_snaps_only',
+      };
+      if (!byPlayer[id]) byPlayer[id] = { gsis_id: id, position, team: game.team, games: [] };
+      byPlayer[id].games.push(game);
+      seenPlayerGames.add(key);
+    }
   }
   const out = {};
   for (const id in byPlayer) {
@@ -188,8 +223,8 @@ function buildPlayerTendencies({ stats, snapsByGame, scheduleByGame, cutoffWeek 
     }
     out[id] = {
       position: p.position, team: p.team, nGames: p.games.length, roleChange, tendencies,
-      recentGames: p.games.slice(-5).map(g => ({ game_id: g.game_id, week: g.week, opponent: otherTeam(scheduleByGame, g.game_id, g.team), stats: g.stats })),
-      fullGames: p.games.map(g => ({ game_id: g.game_id, week: g.week, opponent: otherTeam(scheduleByGame, g.game_id, g.team), stats: g.stats })),
+      recentGames: p.games.slice(-5).map(g => ({ game_id: g.game_id, week: g.week, opponent: otherTeam(scheduleByGame, g.game_id, g.team), appearanceSource: g.appearanceSource || 'player_stats', stats: g.stats })),
+      fullGames: p.games.map(g => ({ game_id: g.game_id, week: g.week, opponent: otherTeam(scheduleByGame, g.game_id, g.team), appearanceSource: g.appearanceSource || 'player_stats', stats: g.stats })),
     };
   }
   return out;
