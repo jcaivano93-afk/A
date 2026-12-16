@@ -8,6 +8,10 @@ const PROPS_BY_POS = {
   WR: ['receiving_yards','receptions','targets','receiving_tds','rush_rec_yards','longest_reception','rushing_yards','rush_attempts','anytime_td'],
   TE: ['receiving_yards','receptions','targets','receiving_tds','rush_rec_yards','longest_reception','rushing_yards','rush_attempts','anytime_td'],
   FB: ['rushing_yards','rush_attempts','rushing_tds','receiving_yards','receptions','targets','anytime_td'],
+  EDGE: ['sacks','qb_hits','tackles_for_loss','tackles_solo','tackles_assisted','tackles_combined','forced_fumbles','fumble_recoveries','def_interceptions','passes_defended','def_tds'],
+  NT: ['sacks','qb_hits','tackles_for_loss','tackles_solo','tackles_assisted','tackles_combined','forced_fumbles','fumble_recoveries','def_interceptions','passes_defended','def_tds'],
+  ILB: ['tackles_solo','tackles_assisted','tackles_combined','sacks','qb_hits','tackles_for_loss','forced_fumbles','fumble_recoveries','def_interceptions','passes_defended','def_tds'],
+  OLB: ['tackles_solo','tackles_assisted','tackles_combined','sacks','qb_hits','tackles_for_loss','forced_fumbles','fumble_recoveries','def_interceptions','passes_defended','def_tds'],
   DL: ['sacks','qb_hits','tackles_for_loss','tackles_solo','tackles_assisted','tackles_combined','forced_fumbles','fumble_recoveries','def_interceptions','passes_defended','def_tds'],
   DE: ['sacks','qb_hits','tackles_for_loss','tackles_solo','tackles_assisted','tackles_combined','forced_fumbles','fumble_recoveries','def_interceptions','passes_defended','def_tds'],
   DT: ['sacks','qb_hits','tackles_for_loss','tackles_solo','tackles_assisted','tackles_combined','forced_fumbles','fumble_recoveries','def_interceptions','passes_defended','def_tds'],
@@ -19,9 +23,11 @@ const PROPS_BY_POS = {
   SS: ['tackles_solo','tackles_assisted','tackles_combined','def_interceptions','passes_defended','forced_fumbles','fumble_recoveries','def_tds'],
   K: ['fg_made','fg_att','fg_long','kicking_points','xp_made','xp_att'],
   P: ['punt_attempts','punt_yards','punt_avg','punt_long'],
+  KR: ['kick_returns','kick_return_yards','kick_return_tds','anytime_td'],
+  PR: ['punt_returns','punt_return_yards','punt_return_tds','anytime_td'],
 };
 
-const COUNT_PROPS = new Set(['interceptions','completions','attempts','rush_attempts','receptions','pass_tds','rushing_tds','receiving_tds','sacks_suffered','anytime_td','sacks','qb_hits','tackles_for_loss','tackles_solo','tackles_assisted','tackles_combined','forced_fumbles','fumble_recoveries','def_interceptions','passes_defended','def_tds','fg_made','fg_att','xp_made','xp_att','punt_attempts','targets','fg_made','kicking_points','xp_made','punt_yards']);
+const COUNT_PROPS = new Set(['interceptions','completions','attempts','rush_attempts','receptions','pass_tds','rushing_tds','receiving_tds','sacks_suffered','anytime_td','sacks','qb_hits','tackles_for_loss','tackles_solo','tackles_assisted','tackles_combined','forced_fumbles','fumble_recoveries','def_interceptions','passes_defended','def_tds','fg_made','fg_att','xp_made','xp_att','punt_attempts','targets','kick_returns','kick_return_yards','kick_return_tds','punt_returns','punt_return_yards','punt_return_tds','special_teams_tds','def_safeties','fg_made','kicking_points','xp_made','punt_yards']);
 const NO_GOODUPTO = new Set(['anytime_td']);
 const LABELS = { strong: 'Strong', lean: 'Lean', weak: 'Weak' };
 
@@ -138,12 +144,18 @@ function buildCandidate({ player, prop, studyPlayer, propTrust, injury, defenseR
     const canV2 = tdContext && tdContext.tdDefense && tendency.byType && (tendency.byType.rush || tendency.byType.pass);
     if (!canV2) {
       const raw = anytimeTdChance(tendency);
-      const chance = blendWithTrust(raw, propTrust, prop);
-      return { player, prop, usualNumber: 0.5, chance: +chance.toFixed(3), projection: +projection.toFixed(2), goodUpto: null, label: labelFor(chance), last5: tendency.last5, seasonMean: tendency.mean, last5Mean: tendency.last5Mean, n: tendency.n, trend: tendency.trend, roleChange: tendency.roleChange, defenseRank: defenseRankByProp, tdModel: 'v1-fallback', ...helpsAndHurts({ player, tendency, prop, defenseRank: defenseRankByProp, injury, gameCtx }) };
+      const modelChance = blendWithTrust(raw, propTrust, prop);
+      const tdHits = tendency.last5.filter(v => v > 0).length;
+      const empirical = tendency.last5.length ? (tdHits + 2) / (tendency.last5.length + 4) : 0.5;
+      const chance = 0.5 * modelChance + 0.5 * empirical;
+      return { player, prop, usualNumber: 0.5, chance: +chance.toFixed(3), modelChance: +modelChance.toFixed(3), last5HitRate: tendency.last5.length ? +(tdHits / tendency.last5.length).toFixed(3) : null, projection: +projection.toFixed(2), goodUpto: null, label: labelFor(chance), last5: tendency.last5, seasonMean: tendency.mean, last5Mean: tendency.last5Mean, n: tendency.n, trend: tendency.trend, roleChange: tendency.roleChange, defenseRank: defenseRankByProp, tdModel: 'v1-fallback', ...helpsAndHurts({ player, tendency, prop, defenseRank: defenseRankByProp, injury, gameCtx }) };
     }
     const v2 = TdCtx.anytimeTdChanceV2({ player, tendency, tdDefense: tdContext.tdDefense, teamTendency: tdContext.teamTendency, redZone: tdContext.redZone, opponentTeam, playerTeam: player.team, leagueAvg: tdContext.leagueAvg });
-    const chance = blendWithTrust(v2.chance, propTrust, prop);
-    return { player, prop, usualNumber: 0.5, chance: +chance.toFixed(3), projection: +v2.lambda.toFixed(2), goodUpto: null, label: labelFor(chance), last5: tendency.last5, seasonMean: tendency.mean, last5Mean: tendency.last5Mean, n: tendency.n, trend: tendency.trend, roleChange: tendency.roleChange, defenseRank: null, tdModel: 'v2', tdBreakdown: v2.breakdown, ...helpsAndHurts({ player, tendency, prop, defenseRank: null, injury, gameCtx, tdBreakdown: v2.breakdown }) };
+    const modelChance = blendWithTrust(v2.chance, propTrust, prop);
+    const tdHits = tendency.last5.filter(v => v > 0).length;
+    const empirical = tendency.last5.length ? (tdHits + 2) / (tendency.last5.length + 4) : 0.5;
+    const chance = 0.5 * modelChance + 0.5 * empirical;
+    return { player, prop, usualNumber: 0.5, chance: +chance.toFixed(3), modelChance: +modelChance.toFixed(3), last5HitRate: tendency.last5.length ? +(tdHits / tendency.last5.length).toFixed(3) : null, projection: +v2.lambda.toFixed(2), goodUpto: null, label: labelFor(chance), last5: tendency.last5, seasonMean: tendency.mean, last5Mean: tendency.last5Mean, n: tendency.n, trend: tendency.trend, roleChange: tendency.roleChange, defenseRank: null, tdModel: 'v2', tdBreakdown: v2.breakdown, ...helpsAndHurts({ player, tendency, prop, defenseRank: null, injury, gameCtx, tdBreakdown: v2.breakdown }) };
   }
 
   const usual = prop === 'anytime_td' ? 0.5 : usualNumber(tendency.last5);
