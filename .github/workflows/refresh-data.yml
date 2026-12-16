@@ -1,0 +1,66 @@
+name: Refresh Gridiron Edge data
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 11 * * *'
+    - cron: '15 17,20 * * 0'
+    - cron: '15 0 * * 1,2,5'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gridiron-edge-data-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Restore frozen picks and pipeline state from private Blob
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+        run: npm run restore:state
+      - name: Restore raw NFL source datasets from private Blob
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+        run: npm run restore:data
+      - name: Full daily refresh
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '15 11 * * *'
+        env:
+          NFL_SEASON: '2026'
+        run: npm run fetch
+      - name: Incremental injury refresh
+        if: github.event_name == 'schedule' && github.event.schedule != '15 11 * * *'
+        env:
+          NFL_SEASON: '2026'
+        run: |
+          if [ "$(cat /tmp/gridiron-edge/raw-data-restored.flag 2>/dev/null || true)" != "ok" ]; then
+            echo 'No prior complete raw-data bundle; performing the initial full refresh.'
+            npm run fetch
+          else
+            npm run fetch -- injuries
+          fi
+      - name: Validate complete source bundle
+        run: test -f data/manifest.json && node -e "const m=require('./data/manifest.json'); if(!m.ok) process.exit(1); for(const f of ['stats_player','pbp','snap_counts','schedules','weekly_rosters','depth_charts','injuries','ftn_charting','players']) if(!require('fs').existsSync('data/'+f+'.json')) process.exit(1)"
+      - name: Persist validated raw source bundle
+        run: npm run pack:data
+      - name: Build and grade application snapshot
+        env:
+          NFL_SEASON: '2026'
+          VERCEL: '1'
+        run: npm run build:snapshot
+      - name: Upload snapshot and durable state
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+        run: npm run upload:snapshot
