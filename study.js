@@ -151,10 +151,9 @@ function buildPlayerTendencies({ stats, snapsByGame, scheduleByGame, cutoffWeek 
     seenPlayerGames.add(`${id}|${s.game_id}`);
   }
 
-  // Player-stat feeds can omit a player-game when the player took offensive
-  // snaps but recorded no box-score statistic. Preserve those real appearances
-  // as zeroes for that player's relevant offensive markets; do not create rows
-  // for players who only appeared on defense or special teams.
+  // Player-stat feeds can omit player-games with no recorded box-score event.
+  // Use participation-specific snap counts to preserve real zero-stat appearances
+  // for offense, defense, and kickers/punters without treating non-participation as zero.
   const zeroStatsByPosition = {
     QB: ['passing_yards', 'completions', 'attempts', 'interceptions', 'pass_rush_yards', 'rushing_yards', 'rush_attempts'],
     RB: ['rushing_yards', 'rush_attempts', 'receiving_yards', 'receptions', 'rush_rec_yards', 'longest_reception'],
