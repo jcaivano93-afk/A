@@ -17,12 +17,12 @@ test('longest reception uses the longest completed catch per player appearance',
     },
   };
   const pbp = [
-    { game_id: 'g1', week: 1, complete_pass: 1, receiver_player_id: 'receiver', yards_gained: 12 },
-    { game_id: 'g1', week: 1, complete_pass: 1, receiver_player_id: 'receiver', yards_gained: 34 },
+    { game_id: 'g1', week: 1, complete_pass: 1, receiver_player_id: 'receiver', receiving_yards: 12, yards_gained: 12 },
+    { game_id: 'g1', week: 1, complete_pass: 1, receiver_player_id: 'receiver', receiving_yards: 34, receiving_yards: 99, yards_gained: 99 },
     { game_id: 'g1', week: 1, complete_pass: 0, receiver_player_id: 'receiver', yards_gained: 99 },
-    { game_id: 'g2', week: 2, complete_pass: '1', receiver_player_id: 'receiver', yards_gained: 7 },
-    { game_id: 'g3', week: 3, complete_pass: 1, receiver_player_id: 'other', yards_gained: 80 },
-    { game_id: 'g4', week: 4, complete_pass: 1, receiver_player_id: 'receiver', yards_gained: 90 },
+    { game_id: 'g2', week: 2, complete_pass: '1', receiver_player_id: 'receiver', receiving_yards: 7, yards_gained: 7 },
+    { game_id: 'g3', week: 3, complete_pass: 1, receiver_player_id: 'other', receiving_yards: 80, yards_gained: 80 },
+    { game_id: 'g4', week: 4, complete_pass: 1, receiver_player_id: 'receiver', receiving_yards: 90, yards_gained: 90 },
   ];
 
   buildLongestReceptionTendencies({ players, pbp, cutoffWeek: 3 });
