@@ -10,10 +10,12 @@ function knownNumber(value) {
 
 function gradeSide(actual, threshold, side) {
   if (!knownNumber(actual)) return { status: 'missing_actual', hit: null };
-  if (!knownNumber(threshold) || !['over', 'under'].includes(side)) return { status: 'no_valid_side_or_threshold', hit: null };
+  // Anytime-TD scorer markets are yes/no; "yes" grades as the positive event.
+  const normalizedSide = side === 'yes' ? 'over' : side;
+  if (!knownNumber(threshold) || !['over', 'under'].includes(normalizedSide)) return { status: 'no_valid_side_or_threshold', hit: null };
   const a = Number(actual), line = Number(threshold);
   if (a === line) return { status: 'push', hit: null };
-  const hit = side === 'over' ? a > line : a < line;
+  const hit = normalizedSide === 'over' ? a > line : a < line;
   return { status: hit ? 'hit' : 'miss', hit };
 }
 
