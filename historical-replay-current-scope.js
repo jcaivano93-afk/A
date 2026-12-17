@@ -634,7 +634,9 @@ function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes })
           bettingRole: player.bettingRole, evidence: player.bettingRoleEvidence,
           priorOffensiveSnaps: player.priorOffensiveSnaps ?? null,
           priorPassingAttempts: player.priorPassingAttempts ?? null,
-          pregameAvailabilityStatus: availability?.status || 'unknown' };
+          pregameAvailabilityStatus: availability?.status || 'unknown',
+          teamBelongsToMatchup: [game.home_team, game.away_team].map(x => String(x).toUpperCase())
+            .includes(String(player.team || '').toUpperCase()) };
       }).sort((a, b) => String(a.team).localeCompare(String(b.team)) ||
         String(a.position).localeCompare(String(b.position)) || String(a.name).localeCompare(String(b.name))),
       defensiveSnapRoleWatch: auditMarketWatchlist(bettingUniverse.defensiveSackResearch, {
