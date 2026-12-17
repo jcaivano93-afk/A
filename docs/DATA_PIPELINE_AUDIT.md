@@ -43,7 +43,11 @@ Consequences:
 - incomplete source coverage can create false hit-rate observations and role signals;
 - combined metrics can be understated if one component is absent.
 
-**Decision:** Repair. Preserve null/unknown unless the source contract establishes that a field is a true zero. Derive a sum only when all required components are present, or expose a separate partial/coverage status. Keep actual zero values intact.
+**Decision / branch implementation:** The feature branch now removes the zero defaults in `normalizeStats()` and `normalizeSnaps()`. Derived totals are created only when every required component is present. Explicit zero values are retained. Missing source fields remain absent/unknown. Regression coverage was added in `test-normalize-integrity.js`.
+
+The repair also extends downstream: snap-only appearances retain an empty stats object; defensive sack totals require every recorded player row at that position to have a known sack value; snap-share averages exclude missing values; longest catch/rush/pass values are only admitted when play counts reconcile with the player's box-score counts; and pick/matchup/player-audit calculations exclude null values instead of allowing JavaScript's `Number(null) === 0` coercion.
+
+The official player-stats documentation says the feed aims to match official NFL box scores, but it does not define an absent player-game row or absent field as a verified zero. Therefore this implementation does not infer zero from absence. See the [player-stats loader documentation](https://nflreadr.nflverse.com/reference/load_player_stats.html) and [player-stats dictionary](https://nflreadr.nflverse.com/articles/dictionary_player_stats.html).
 
 ### P0 — Pregame cutoffs are week-based, not game-time-based
 
@@ -89,13 +93,13 @@ The initial defensive aggregation treated absent position/stat rows as zero. The
 
 A player taking one offensive snap is not equivalent to having a meaningful opportunity in every market. A snap-only zero can be valid for a receiving result only if PBP/box-score coverage is confirmed for that game.
 
-**Decision:** Retain the approach but represent appearance, participation and market opportunity separately. Build each market's denominator from verified eligible appearances/opportunities.
+**Decision / branch implementation:** Snap-only rows are now retained as appearances with `stats: {}` and `appearanceSource: 'snaps_only_stats_unknown'`; they no longer generate zeroes for every position-appropriate market. Player tendencies preserve a five-appearance array with `null` in unknown positions and report known observation count separately from appearance count. The PFR-to-GSIS crosswalk remains unresolved, so raw snap rows still may not join to player histories until that separate P0 identity repair is completed.
 
 ### P1 — Longest-reception zeros depend on PBP completeness
 
 `buildLongestReceptionTendencies()` assigns zero when no completed catch was found in PBP. That is valid only if the PBP source for that game is complete and the player's appearance is confirmed. The current audit's expected-log comparison also uses zero when the PBP map has no record, so it can fail to distinguish no catch from missing PBP.
 
-**Decision:** Repair the coverage contract. Store PBP game completeness and derive longest reception only for covered games. Cross-check per-player game receptions and receiving yards against player stats; preserve a missing status when source coverage is incomplete.
+**Decision / branch implementation:** Longest reception now requires the PBP completed-catch count to match the player's official reception count for that game. Longest rush and QB longest completion use the same reconciliation against carries and completions. A mismatch or missing player-stat count remains unknown; an explicit zero-attempt/reception game remains zero. The last-five array retains unknown games as `null`, rather than backfilling with older known games. This is a conservative per-player reconciliation, not a global PBP completeness certificate.
 
 ### P1 — PBP compaction discards useful football context
 
@@ -130,7 +134,7 @@ nflverse documents that PBP/player stats update after game windows and that stat
 
 1. **Identity joins:** PFR snap ID -> GSIS crosswalk; quantify match coverage.
 2. **Season-type isolation:** REG/POST explicit filters across player stats, snaps, rosters, PBP and schedule.
-3. **Missing-vs-zero semantics:** remove silent zero defaults and add market-specific observation status.
+3. **Missing-vs-zero semantics:** [partially implemented on this branch] remove silent zero defaults and add market-specific observation status.
 4. **Game-time cutoff:** per-target-game as-of timestamps; chronological completed-game windows.
 5. **Source manifest/schema contracts:** atomic writes, per-source version/freshness/hash, bundle-level validity.
 6. **PBP coverage and longest reception:** verified covered games, separate missing/no-catch outcomes.
@@ -149,11 +153,13 @@ nflverse documents that PBP/player stats update after game windows and that stat
 
 ## Test-suite status observed during this audit
 
-The focused command `npm run test:all` passed:
+Before the latest missing-value repair, the focused command `npm run test:all` passed:
 - 6 existing pick-engine regression checks.
-- 1 new defensive missing-data regression check.
+- 1 defensive missing-data regression check.
 
-The broader repository command `npm test` ran 46 tests and failed 3:
+The branch now adds normalization, player-study, pick-engine, and matchup regression suites to `npm run test:all`. **Those expanded tests have not yet been executed against the latest branch head**: the GitHub connector reports no workflow run or commit status for the latest commits, and a local clone could not be obtained because the execution environment could not resolve GitHub. Do not treat the new tests as passing until an actual run completes.
+
+The previously observed broader repository command `npm test` ran 46 tests and failed 3:
 1. `test/all-prop-markets.test.js`: expects a broad catalog including punting, tackles, TDs and defensive interceptions; current catalog does not contain all those markets.
 2. `test/defense-aggregation.test.js`: defensive sack-allowance assertion fails because the expected `ranks.LB.sacks.AAA` result is undefined.
 3. `test/prop-scope.test.js`: expects a broad candidate catalog including TDs, tackles, defensive interceptions, kicking/punting and longest-play markets; current catalog does not match those expectations.
