@@ -1,6 +1,7 @@
 'use strict';
 
 const { PROPS_BY_POS, COUNT_PROPS, isAllowedPropForPosition, isExcludedPlayer } = require('./prop-catalog');
+const { sideEvidence, rankCandidates } = require('./candidate-ranking');
 const NO_GOODUPTO = new Set(['anytime_td']);
 const LABELS = { strong: 'High historical rate', lean: 'Moderate historical rate', weak: 'Low historical rate' };
 
@@ -122,6 +123,16 @@ const MIN_RECENT_MEAN = {
   longest_reception: 10, longest_rush: 5, fg_attempts: 1,
 };
 
+function candidateEvidence({ tendency, studyPlayer, prop, threshold }) {
+  const recentValues = tendency.last5 || [];
+  const seasonValues = (studyPlayer.fullGames || []).map(game => game.stats?.[prop] ?? null);
+  return {
+    over: { recent: sideEvidence(recentValues, threshold, 'over'), season: sideEvidence(seasonValues, threshold, 'over') },
+    under: { recent: sideEvidence(recentValues, threshold, 'under'), season: sideEvidence(seasonValues, threshold, 'under') },
+    rankingPolicy: 'historical_consistency_wilson_lower_bound_v1',
+  };
+}
+
 function buildCandidate({ player, prop, studyPlayer, propTrust, injury, defenseRankByProp, gameCtx, tdContext, opponentTeam, weights }) {
   const tendency = studyPlayer.tendencies[prop];
   if (!tendency || tendency.n < 4) return null;
@@ -144,6 +155,7 @@ function buildCandidate({ player, prop, studyPlayer, propTrust, injury, defenseR
   const minMean = MIN_RECENT_MEAN[prop];
   if (minMean != null && mean(recent) < minMean) return null;
   if (minMean != null && recent.filter(v => v > 0).length < 3) return null;
+  const evidence = candidateEvidence({ tendency, studyPlayer, prop, threshold: usual });
   const defenseRank = defenseRankByProp || studyPlayer._study?.defenseRanks?.[player.position]?.[prop]?.[opponentTeam] || null;
 
   const T = require('./tuning');
@@ -158,12 +170,12 @@ function buildCandidate({ player, prop, studyPlayer, propTrust, injury, defenseR
     if (!canV2) {
       const raw = anytimeTdChance(tendency);
       const chance = raw;
-      return { player, prop, usualNumber: 0.5, chance: +Math.max(chance, 1 - chance).toFixed(3), chanceOver: +chance.toFixed(3), chanceUnder: +(1 - chance).toFixed(3), recommendedSide: chance >= 0.5 ? 'over' : 'under', bestSideChance: +Math.max(chance, 1 - chance).toFixed(3), projection: +projection.toFixed(2), goodUpto: null, label: labelFor(Math.max(chance, 1 - chance)), last5: tendency.last5, seasonMean: tendency.mean, last5Mean: tendency.last5Mean, n: tendency.n, trend: tendency.trend, roleChange: tendency.roleChange, defenseRank: defenseRankByProp, tdModel: 'v1-fallback', ...helpsAndHurts({ player, tendency, prop, defenseRank: defenseRankByProp, injury, gameCtx }) };
+      return { player, prop, usualNumber: 0.5, chance: +Math.max(chance, 1 - chance).toFixed(3), chanceOver: +chance.toFixed(3), chanceUnder: +(1 - chance).toFixed(3), recommendedSide: chance >= 0.5 ? 'over' : 'under', bestSideChance: +Math.max(chance, 1 - chance).toFixed(3), projection: +projection.toFixed(2), goodUpto: null, label: labelFor(Math.max(chance, 1 - chance)), last5: tendency.last5, seasonMean: tendency.mean, last5Mean: tendency.last5Mean, n: tendency.n, trend: tendency.trend, roleChange: tendency.roleChange, defenseRank: defenseRankByProp, tdModel: 'historical-frequency-only', evidence, ...helpsAndHurts({ player, tendency, prop, defenseRank: defenseRankByProp, injury, gameCtx }) };
     }
     const v2 = TdCtx.anytimeTdChanceV2({ player, tendency, tdDefense: tdContext.tdDefense, teamTendency: tdContext.teamTendency, redZone: tdContext.redZone, opponentTeam, playerTeam: player.team, leagueAvg: tdContext.leagueAvg });
     const empiricalTdRate = anytimeTdChance(tendency);
     const chance = empiricalTdRate; // V2 matchup factors are not validated or calibrated; do not let them alter the displayed rate.
-    return { player, prop, usualNumber: 0.5, chance: +chance.toFixed(3), chanceUnder: +(1 - chance).toFixed(3), recommendedSide: chance >= 0.5 ? 'over' : 'under', bestSideChance: +Math.max(chance, 1 - chance).toFixed(3), projection: +v2.lambda.toFixed(2), goodUpto: null, label: labelFor(Math.max(chance, 1 - chance)), last5: tendency.last5, seasonMean: tendency.mean, last5Mean: tendency.last5Mean, n: tendency.n, trend: tendency.trend, roleChange: tendency.roleChange, defenseRank, tdModel: 'v2', tdBreakdown: v2.breakdown, ...helpsAndHurts({ player, tendency, prop, defenseRank: null, injury, gameCtx, tdBreakdown: v2.breakdown }) };
+    return { player, prop, usualNumber: 0.5, chance: +chance.toFixed(3), chanceUnder: +(1 - chance).toFixed(3), recommendedSide: chance >= 0.5 ? 'over' : 'under', bestSideChance: +Math.max(chance, 1 - chance).toFixed(3), projection: +tendency.weightedMean.toFixed(2), goodUpto: null, evidence, label: labelFor(Math.max(chance, 1 - chance)), last5: tendency.last5, seasonMean: tendency.mean, last5Mean: tendency.last5Mean, n: tendency.n, trend: tendency.trend, roleChange: tendency.roleChange, defenseRank, tdModel: 'v2', tdBreakdown: v2.breakdown, ...helpsAndHurts({ player, tendency, prop, defenseRank: null, injury, gameCtx, tdBreakdown: v2.breakdown }) };
   }
 
   if (usual == null || usual <= 0) return null;
@@ -175,7 +187,7 @@ function buildCandidate({ player, prop, studyPlayer, propTrust, injury, defenseR
   const recommendedSide = chance >= chanceUnder ? 'over' : 'under';
   const bestSideChance = Math.max(chance, chanceUnder);
   const goodUpto = findGoodUpto(prop, tAdj, propTrust);
-  return { player, prop, usualNumber: usual, chance: +chance.toFixed(3), chanceUnder: +chanceUnder.toFixed(3), recommendedSide, bestSideChance: +bestSideChance.toFixed(3), projection: +projection.toFixed(2), goodUpto, label: labelFor(bestSideChance), last5: tendency.last5, seasonMean: tendency.mean, last5Mean: tendency.last5Mean, n: tendency.n, trend: tendency.trend, roleChange: tendency.roleChange, defenseRank, ...helpsAndHurts({ player, tendency, prop, defenseRank, injury, gameCtx }) };
+  return { player, prop, usualNumber: usual, chance: +chance.toFixed(3), chanceUnder: +chanceUnder.toFixed(3), recommendedSide, bestSideChance: +bestSideChance.toFixed(3), projection: +projection.toFixed(2), goodUpto, evidence, label: labelFor(bestSideChance), last5: tendency.last5, seasonMean: tendency.mean, last5Mean: tendency.last5Mean, n: tendency.n, trend: tendency.trend, roleChange: tendency.roleChange, defenseRank, ...helpsAndHurts({ player, tendency, prop, defenseRank, injury, gameCtx }) };
 }
 
 function pickGame({ gameId, study, propTrust, eligiblePlayers, gameCtx, tdContext, weights, pbpByGame, ftnByGame, playersByGsis }) {
@@ -200,22 +212,13 @@ function pickGame({ gameId, study, propTrust, eligiblePlayers, gameCtx, tdContex
     }
   }
   if (!candidates.length) return null;
-  candidates.sort((a, b) => {
-    if (b.bestSideChance !== a.bestSideChance) return b.bestSideChance - a.bestSideChance;
-    if ((b.last5Mean || 0) !== (a.last5Mean || 0)) return (b.last5Mean || 0) - (a.last5Mean || 0);
-    if ((b.seasonMean || 0) !== (a.seasonMean || 0)) return (b.seasonMean || 0) - (a.seasonMean || 0);
-    return (b.n || 0) - (a.n || 0);
-  });
-  // Preserve the legacy best-pick fields while exposing the complete ranked
-  // market/player candidate set to the app and snapshot for research review.
-  const best = candidates[0];
-  // Rank each direction independently so the slate is not dominated by one
-  // side (often unders at median-derived reference lines).
-  const overRanked = candidates.filter(c => Number.isFinite(c.chance) && c.chance > 0.5)
-    .slice().sort((a, b) => b.chance - a.chance || b.n - a.n);
-  const underRanked = candidates.filter(c => Number.isFinite(c.chanceUnder) && c.chanceUnder > 0.5)
-    .slice().sort((a, b) => b.chanceUnder - a.chanceUnder || b.n - a.n);
-  best.candidateProps = candidates.map(candidate => ({ ...candidate }));
+  const ranked = rankCandidates(candidates);
+  const overRanked = rankCandidates(candidates.filter(candidate =>
+    candidate.evidence?.over?.recent?.rate != null && candidate.evidence.over.recent.rate > 0.5), 'over');
+  const underRanked = rankCandidates(candidates.filter(candidate =>
+    candidate.evidence?.under?.recent?.rate != null && candidate.evidence.under.recent.rate > 0.5), 'under');
+  const best = ranked[0];
+  best.candidateProps = ranked.map((candidate, index) => ({ ...candidate, historicalEvidenceRank: index + 1 }));
   best.topOver = overRanked.length ? { ...overRanked[0] } : null;
   best.topUnder = underRanked.length ? { ...underRanked[0] } : null;
   best.candidateCount = candidates.length;
