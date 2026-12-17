@@ -283,6 +283,13 @@ async function buildPicksForWeek(week) {
   console.log(`Built ${Object.keys(STATE.PICKS_BY_GAME).length} picks for week ${week}`);
 }
 
+function pregamePickView(pick) {
+  if (!pick) return pick;
+  const clean = JSON.parse(JSON.stringify(pick));
+  for (const key of ['gradedAt','actual','hit','missLabel']) delete clean[key];
+  return clean;
+}
+
 app.get('/api/state', (req, res) => { res.json({ currentWeek: STATE.CURRENT_WEEK, phase: phaseFor(STATE.CURRENT_WEEK), lastDaily: A.getLastRuns().daily, frozenCount: A.getLastRuns().frozenCount, missedCount: A.getLastRuns().missedCount }); });
 
 app.get('/api/picks/:week', (req, res) => {
@@ -291,7 +298,7 @@ app.get('/api/picks/:week', (req, res) => {
   for (const g of Object.values(STATE.SCHEDULE_BY_GAME).filter(x => x.week === week)) {
     const pick = A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id];
     if (!pick) continue;
-    cards.push({ gameId: g.game_id, matchup: `${g.away_team} @ ${g.home_team}`, kickoff: g.kickoff_iso, frozen: Boolean(A.frozenPick(g.game_id)), pick });
+    cards.push({ gameId: g.game_id, matchup: `${g.away_team} @ ${g.home_team}`, kickoff: g.kickoff_iso, frozen: Boolean(A.frozenPick(g.game_id)), pick: pregamePickView(pick) });
   }
   res.json({ week, picks: cards });
 });
@@ -392,7 +399,7 @@ app.get('/api/player/:gameId/:gsisId', (req, res) => {
     const context = targetContextForGame(req.params.gameId);
     const sp = context.study.players[req.params.gsisId];
     if (!sp) return res.status(404).json({ error: 'not found' });
-    const pick = STATE.PICKS_BY_GAME[req.params.gameId] || A.frozenPick(req.params.gameId) || {};
+    const pick = pregamePickView(STATE.PICKS_BY_GAME[req.params.gameId] || A.frozenPick(req.params.gameId) || {});
     return res.json({ gsis_id: req.params.gsisId, position: sp.position, team: sp.team, nGames: sp.nGames,
       roleChange: sp.roleChange, pregameCutoff: context.study.pregameCutoff,
       props: M.buildAllProps({ player: { gsis_id: req.params.gsisId, position: sp.position }, sp, pick, study: context.study }) });
