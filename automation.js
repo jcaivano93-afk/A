@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const G = require('./gaps');
+const { buildPregameBettingUniverse } = require('./betting-universe');
 const STATE_FILE = process.env.VERCEL ? '/tmp/gridiron-edge/automation-state.json' : path.join(__dirname, 'automation-state.json');
 try { fs.mkdirSync(path.dirname(STATE_FILE), { recursive: true }); } catch (e) {}
 const LOG_CAP = 200, DAILY_STALE_HOURS = 25;
@@ -127,7 +128,12 @@ async function runPreKickoff(ctx, gameId) {
     if (cutoff.sourceAsOfKickoff !== true) throw new Error(`Model source snapshot is not verified as pre-kickoff for ${gameId}.`);
     const resolution = await astep(run, 're-resolve-and-audit-players', async () => {
       const { isExcludedPlayer } = require('./prop-catalog');
-      const roster = (ctx.rowsByGame[gameId] || []).filter(r => !isExcludedPlayer(r)), out = [], audits = [];
+      const sourceRoster = (ctx.rowsByGame[gameId] || []).filter(r => !isExcludedPlayer(r));
+      const universe = buildPregameBettingUniverse({ roster: sourceRoster,
+        snapsByGame: targetContext.snapsByGame || ctx.snapsByGame || {},
+        scheduleByGame: ctx.scheduleByGame, statsByGame: ctx.statsByGame || {},
+        kickoffIso: game.kickoff_iso, excludePlayer: isExcludedPlayer });
+      const roster = universe.players, out = [], audits = [];
       const PlayerAudit = require('./player-audit');
       const NewsSearch = require('./player-news-search');
       for (const r of roster) {
@@ -149,6 +155,7 @@ async function runPreKickoff(ctx, gameId) {
         if (el.ok) out.push({ ...r, injury: inj, playerAudit: audit });
       }
       return { eligible: out, audits, held: audits.filter(x => x.reviewRequired).length,
+        universeSummary: universe.summary,
         searches: searchQueue.length, searchStatuses: searchQueue.map(x => x.externalSearchStatus) };
     });
     const eligible = resolution.eligible;
