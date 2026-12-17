@@ -2,6 +2,13 @@ name: Historical replay (Weeks 1-14)
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'historical-replay.js'
+      - 'test-historical-replay.js'
+      - 'package.json'
+      - '.github/workflows/historical-replay.yml'
   push:
     branches: [feature/historical-blind-replay]
     paths:
