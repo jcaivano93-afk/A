@@ -11,6 +11,7 @@ const P = require('./picks');
 const WF = require('./walk-forward');
 const PlayerAudit = require('./player-audit');
 const { isExcludedPlayer, isAllowedActiveResearchPropForPosition } = require('./prop-catalog');
+const { buildPregameBettingUniverse } = require('./betting-universe');
 const { DEFAULT_WEIGHTS } = require('./tuning');
 const { wilsonLowerBound, rankCandidates } = require('./candidate-ranking');
 
@@ -535,6 +536,11 @@ function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes })
   const target = targetContextForGame(game.game_id);
   const cutoffAudit = assertCutoff(game, game, STATE.SCHEDULE_BY_GAME, target.study?.pregameCutoff);
   const roster = (STATE.WEEKLY_ROSTER_BY_GAME[game.game_id] || []).filter(r => !isExcludedPlayer(r));
+  const bettingUniverse = buildPregameBettingUniverse({ roster,
+    snapsByGame: target.snapsByGame || {}, scheduleByGame: STATE.SCHEDULE_BY_GAME,
+    statsByGame, kickoffIso: game.kickoff_iso, excludePlayer: isExcludedPlayer,
+    availabilityForPlayer: player => G.reconcileInjury({ injuriesRows: STATE.INJURIES,
+      rosterRows: STATE.ROSTERS, gsisId: player.gsis_id, week: Number(game.week), kickoffIso: game.kickoff_iso }) });
   // Use target-game snap rows for postgame diagnostics. target.snapsByGame contains
   // only eligible prior-game history and must not be mistaken for this game's snaps.
   const participationAudit = auditGameParticipation(roster, STATE.SNAPS_BY_GAME[game.game_id] || [],
@@ -543,7 +549,7 @@ function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes })
     .filter(row => row.status === 'confirmed_participation').map(row => row.gsis_id));
   // Historical candidate selection must not use target-game snaps or box scores:
   // those are post-kickoff facts. Keep the participation audit diagnostic only.
-  const researchRoster = roster;
+  const researchRoster = bettingUniverse.players;
   const audits = PlayerAudit.auditGameRoster({ roster: researchRoster, study: target.study,
     snapsByGame: target.snapsByGame || {}, snapsByPlayer: snapsByPlayerIndex(target.snapsByGame || {}),
     rosterHistory: STATE.ROSTERS, rosterHistoryByPlayer: indexes.rosterHistoryByPlayer,
@@ -598,7 +604,8 @@ function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes })
   const rankedRecords = rankCandidates(records).map((record, index) => ({ ...record, candidateRank: index + 1 }));
   return { game: { gameId: game.game_id, week: Number(game.week),
     matchup: `${game.away_team} @ ${game.home_team}`, kickoff: game.kickoff_iso },
-    cutoffAudit, rosterCount: roster.length, participantCount: participatingIds.size, participationAudit: participationAudit.summary, eligiblePlayerCount: eligible.length,
+    cutoffAudit, rosterCount: roster.length, bettingUniverse: bettingUniverse.summary,
+    participantCount: participatingIds.size, participationAudit: participationAudit.summary, eligiblePlayerCount: eligible.length,
     holds, auditCounts: { total: audits.length, reviewRequired: audits.filter(a => a.reviewRequired).length,
       hardOut: audits.filter(a => a.hardOut).length },
     candidateCount: rankedRecords.length, topCandidate: rankedRecords.find(r => r.candidateRank === 1) || null,
@@ -633,6 +640,16 @@ async function main() {
   const holdoutRows = candidates.filter(row => row.week >= HOLDOUT_START_WEEK && row.week <= HOLDOUT_END_WEEK);
   const methods = aggregate(candidates);
   const restrictedMethods = aggregate(holdoutRows);
+  const bettingUniverseTotals = replayed.reduce((out, game) => {
+    for (const [key, value] of Object.entries(game.bettingUniverse || {})) {
+      if (typeof value === 'number') out[key] = (out[key] || 0) + value;
+      else if (key === 'byPosition' || key === 'excluded') {
+        out[key] ||= {};
+        for (const [subKey, subValue] of Object.entries(value || {})) out[key][subKey] = (out[key][subKey] || 0) + subValue;
+      }
+    }
+    return out;
+  }, {});
   const rankingValidation = {
     allWeeks: {
       rankedCandidates: methods.model_recommended.topRanked.candidates,
@@ -695,6 +712,7 @@ async function main() {
       cutoffFailures: 0,
       totalEligiblePlayers: replayed.reduce((n,x)=>n+x.eligiblePlayerCount,0),
       totalRosterRows: replayed.reduce((n,x)=>n+x.rosterCount,0),
+      bettingUniverse: bettingUniverseTotals,
       totalConfirmedParticipants: replayed.reduce((n,x)=>n+(x.participantCount || 0),0),
       participation: replayed.reduce((out,x)=>{ for(const [k,v] of Object.entries(x.participationAudit || {})) out[k]=(out[k]||0)+v; return out; },{}),
       holds: replayed.reduce((out,x)=>{ for(const [k,v] of Object.entries(x.holds)) out[k]=(out[k]||0)+v; return out; },{}) },
@@ -706,6 +724,8 @@ async function main() {
       'Weeks 11–14 use the repository restricted-history cutoff (history capped at Week 10), but are not an untouched holdout because the implementation was developed after those games and some outcomes were previously examined.',
       'Weeks 1–10 are development replay, not an untouched blind test. Prior development exposure to some season results is known.',
       'Target-game snaps and box-score production are postgame diagnostics only; they do not select or exclude historical pregame candidates. Participation evidence is reported separately to audit weekly-roster coverage.',
+      'The betting research universe is position-aware: one pregame-identified starting QB per team; RB/WR/TE with prior offensive snaps in their last five recorded appearances or pregame depth rank 1; offensive linemen and unrelated roster positions are excluded from prop research.',
+      'Defenders with prior defensive snaps and depth-rank-1 kickers are reported in separate market-watch pools. They are not assumed to have sportsbook markets; an actual sportsbook listing must be verified before researching a sack or field-goal prop.',
       'Depth-chart rank is retained as contextual evidence for participants; it is not used alone to infer actual participation.',
       'A player with no snap or box-score evidence is classified as no participation evidence, not conclusively inactive; incomplete source coverage remains a limitation.',
       'Availability is fail-closed: out, doubtful, questionable and unknown statuses are not treated as healthy; missing injury records remain unknown.',

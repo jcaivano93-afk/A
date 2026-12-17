@@ -7,6 +7,7 @@ const G = require('./gaps');
 const S = require('./study');
 const P = require('./picks');
 const { isExcludedPlayer } = require('./prop-catalog');
+const { buildPregameBettingUniverse } = require('./betting-universe');
 const N = require('./normalize');
 const M = require('./matchup');
 const A = require('./automation');
@@ -212,9 +213,12 @@ async function buildPicksForWeek(week) {
     studyPlayers: Object.keys(STATE.STUDY.players).length,
     studyGames: Object.values(STATE.STUDY.players).reduce((out, p) => { const n = p.nGames || 0; out[n] = (out[n] || 0) + 1; return out; }, {}) };
   const rejectionCounts = {};
+  const statsByGame = groupByGame(STATE.STATS);
+  const universeDiagnostics = { sourceRosterRecords: 0, offensiveBettingResearchPlayers: 0,
+    startingQuarterbacks: 0, offensiveSkillPlayers: 0, defensiveSackMarketWatch: 0, startingKickerMarketWatch: 0 };
   let rosterTotal = 0, eligibleTotal = 0, candidatesWithStudy = 0, verificationHoldTotal = 0;
   for (const g of games) {
-    const roster = (STATE.WEEKLY_ROSTER_BY_GAME[g.game_id] || []).filter(r => !isExcludedPlayer(r));
+    const sourceRoster = (STATE.WEEKLY_ROSTER_BY_GAME[g.game_id] || []).filter(r => !isExcludedPlayer(r));
     const eligible = [];
     const PlayerAudit = require('./player-audit');
     let targetContext;
@@ -225,6 +229,13 @@ async function buildPicksForWeek(week) {
       continue;
     }
     const gameStudy = targetContext.study;
+    const universe = buildPregameBettingUniverse({ roster: sourceRoster,
+      snapsByGame: targetContext.snapsByGame, scheduleByGame: STATE.SCHEDULE_BY_GAME,
+      statsByGame, kickoffIso: g.kickoff_iso, excludePlayer: isExcludedPlayer,
+      availabilityForPlayer: player => G.reconcileInjury({ injuriesRows: STATE.INJURIES,
+        rosterRows: STATE.ROSTERS, gsisId: player.gsis_id, week, kickoffIso: g.kickoff_iso }) });
+    const roster = universe.players;
+    for (const key of Object.keys(universeDiagnostics)) universeDiagnostics[key] += universe.summary[key] || 0;
     if (gameStudy?.pregameCutoff?.sourceAsOfKickoff !== true) {
       rejectionCounts.source_snapshot_not_pregame = (rejectionCounts.source_snapshot_not_pregame || 0) + 1;
       console.warn(`Skipping ${g.game_id}: one or more model sources were fetched at or after kickoff.`);
@@ -270,6 +281,7 @@ async function buildPicksForWeek(week) {
     }
   }
   diagnostics.rosterForWeekGames = rosterTotal;
+  diagnostics.bettingUniverse = universeDiagnostics;
   diagnostics.eligiblePlayers = eligibleTotal;
   diagnostics.eligibleWithStudy = candidatesWithStudy;
   diagnostics.rejectionCounts = rejectionCounts;
