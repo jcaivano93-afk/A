@@ -34,4 +34,23 @@ const zeroSackCandidate = P.buildCandidate({
 assert.equal(zeroSackCandidate, null,
   'defenders with no sacks in their last five appearances must not dominate the slate as automatic unders');
 
+const partialTdModel = P.buildCandidate({
+  player: { gsis_id: 'td-player', position: 'RB', team: 'AAA' },
+  prop: 'anytime_td',
+  studyPlayer: {
+    _study: { defenseRanks: {} },
+    tendencies: {
+      anytime_td: { n: 5, last5: [1, 0, 1, 0, 1], mean: 0.6, weightedMean: 0.6, trend: 'unknown', roleChange: false,
+        byType: { rush: { weightedMean: 0.4 }, pass: null } },
+    },
+  },
+  propTrust: {},
+  injury: {},
+  gameCtx: {},
+  opponentTeam: 'BBB',
+  tdContext: { tdDefense: {}, teamTendency: {}, redZone: {}, leagueAvg: {} },
+});
+assert.equal(partialTdModel.tdModel, 'v1-fallback',
+  'split TD model must not treat a missing production type as zero');
+
 console.log('PASS pick-engine regression tests (6)');
