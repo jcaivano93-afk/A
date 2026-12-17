@@ -45,3 +45,15 @@ test('PBP compaction retains fields required for longest reception derivation', 
   assert.equal(kept.yards_gained, 42);
   assert.equal(kept.receiving_yards, 21);
 });
+
+
+test('depth chart source preserves week and validates player, position, and rank aliases', () => {
+  const row = { season: 2026, week: 7, dt: '2026-10-25T12:00:00Z', player_gsis_id: 'p1', pos_abb: 'WR', pos_rank: 2, team: 'AAA' };
+  assert.doesNotThrow(() => validateSchema('depth_charts', [row]));
+  const [kept] = compact('depth_charts', [row]);
+  assert.equal(kept.week, 7, 'week must survive source compaction for weekly chart selection');
+  assert.equal(kept.player_gsis_id, 'p1');
+  assert.equal(kept.pos_rank, 2);
+  assert.throws(() => validateSchema('depth_charts', [{ player_gsis_id: 'p1', pos_abb: 'WR', pos_rank: 1 }]), /missing required fields: week/);
+  assert.throws(() => validateSchema('depth_charts', [{ week: 7, pos_abb: 'WR', pos_rank: 1 }]), /missing required fields: player_gsis_id or gsis_id/);
+});
