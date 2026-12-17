@@ -10,7 +10,7 @@ const { phaseFor } = require('./phase');
 const M = require('./matchup');
 const WF = require('./walk-forward');
 const { pregamePickView, isVerifiedFrozenMatchup } = require('./pregame-view');
-const { buildPregameEvidence } = require('./pregame-evidence');
+const { buildPregameEvidence, buildSourceArchiveReference } = require('./pregame-evidence');
 
 const OUT = path.join(__dirname, 'snapshot');
 
@@ -171,6 +171,9 @@ async function main() {
   if (!sourceManifest.ok) throw new Error('Source manifest is not marked successful; refusing to publish.');
   const requiredSources = ['stats_player','pbp','snap_counts','schedules','weekly_rosters','depth_charts','injuries','ftn_charting','players'];
   for (const name of requiredSources) if (!sourceManifest.sources?.[name]) throw new Error(`Source manifest is missing ${name}.`);
+  const sourceArchiveRef = await buildSourceArchiveReference({
+    file: path.join('/tmp/gridiron-edge', 'pregame-source.tar.gz'), sourceManifest,
+  });
   const allPicks = { ...STATE.PICKS_BY_GAME };
   for (const gameId of Object.keys(STATE.SCHEDULE_BY_GAME)) {
     const frozen = A.frozenPick(gameId);
@@ -214,7 +217,7 @@ async function main() {
     // never the global study shared by the current snapshot build.
     contextForGame: async gameId => cachedTargetData(gameId).context,
     requireEvidenceArchive: true,
-    archivePregameEvidence: args => buildPregameEvidence({ ...args, outputDir: path.join('/tmp/gridiron-edge', 'pregame-evidence') }),
+    archivePregameEvidence: args => buildPregameEvidence({ ...args, sourceArchiveRef, outputDir: path.join('/tmp/gridiron-edge', 'pregame-evidence') }),
     rowsByGame: STATE.WEEKLY_ROSTER_BY_GAME,
     statsByGame: Object.values(STATE.STATS).reduce((out, row) => { (out[row.game_id] ||= []).push(row); return out; }, {}),
     snapsByGame: STATE.SNAPS_BY_GAME, rosterHistory: STATE.ROSTERS,
