@@ -10,7 +10,7 @@ const { isExcludedPlayer } = require('./prop-catalog');
 const N = require('./normalize');
 const M = require('./matchup');
 const A = require('./automation');
-const { pregamePickView } = require('./pregame-view');
+const { pregamePickView, isVerifiedFrozenMatchup } = require('./pregame-view');
 
 const app = express();
 const IS_SERVERLESS = Boolean(process.env.VERCEL);
@@ -388,7 +388,7 @@ app.get('/api/matchup/:gameId/:gsisId', (req, res) => {
   if (!pick || String(pick.player?.gsis_id) !== String(gsisId)) return res.status(404).json({ error: 'not found' });
   try {
     const frozen = A.frozenMatchup(gameId);
-    if (frozen?.contextPolicy === 'target-specific-v2') return res.json(frozen);
+    if (isVerifiedFrozenMatchup(frozen) && String(frozen.pregameCutoff.targetGameId) === String(gameId)) return res.json(frozen);
     const context = targetContextForGame(gameId);
     const cutoff = context.study?.pregameCutoff;
     if (!cutoff || String(cutoff.targetGameId) !== String(gameId) || cutoff.sourceAsOfKickoff !== true ||
