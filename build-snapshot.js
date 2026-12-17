@@ -10,6 +10,7 @@ const { phaseFor } = require('./phase');
 const M = require('./matchup');
 const WF = require('./walk-forward');
 const { pregamePickView, isVerifiedFrozenMatchup } = require('./pregame-view');
+const { buildPregameEvidence } = require('./pregame-evidence');
 
 const OUT = path.join(__dirname, 'snapshot');
 
@@ -212,6 +213,8 @@ async function main() {
     // Pregame freezes must use the exact target-specific eligible-game context,
     // never the global study shared by the current snapshot build.
     contextForGame: async gameId => cachedTargetData(gameId).context,
+    requireEvidenceArchive: true,
+    archivePregameEvidence: args => buildPregameEvidence({ ...args, outputDir: path.join('/tmp/gridiron-edge', 'pregame-evidence') }),
     rowsByGame: STATE.WEEKLY_ROSTER_BY_GAME,
     statsByGame: Object.values(STATE.STATS).reduce((out, row) => { (out[row.game_id] ||= []).push(row); return out; }, {}),
     snapsByGame: STATE.SNAPS_BY_GAME, rosterHistory: STATE.ROSTERS,
