@@ -2,7 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
-const { initialize, STATE } = require('./server');
+const { initialize, STATE, targetContextForGame } = require('./server');
 const G = require('./gaps');
 const A = require('./automation');
 const M = require('./matchup');
@@ -145,9 +145,14 @@ async function main() {
     try {
       // Use the saved pre-kickoff matchup snapshot for frozen historical picks.
       // Never rebuild a past matchup from current-season data (look-ahead leakage).
-      const detail = A.frozenMatchup(gameId) || (Number(pick.week) === STATE.CURRENT_WEEK
-        ? M.buildMatchup({ study: STATE.STUDY, pick, gameId, pbpByGame: STATE.PBP_BY_GAME, ftnByGame: STATE.FTN_BY_GAME, players: STATE.PLAYERS_BY_GSIS })
-        : null);
+      let detail = A.frozenMatchup(gameId);
+      if (!detail && Number(pick.week) === STATE.CURRENT_WEEK) {
+        const targetContext = targetContextForGame(gameId);
+        detail = M.buildMatchup({ study: targetContext.study, pick, gameId,
+          pbpByGame: targetContext.pbpByGame, ftnByGame: targetContext.ftnByGame,
+          players: STATE.PLAYERS_BY_GSIS });
+        if (detail) detail.pregameCutoff = targetContext.study.pregameCutoff;
+      }
       if (!detail) continue;
       write(`matchups/${encodeURIComponent(gameId)}/${encodeURIComponent(pick.player.gsis_id)}.json`, detail);
       matchupCount++;
