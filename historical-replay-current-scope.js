@@ -160,6 +160,42 @@ function aggregate(records) {
   return result;
 }
 
+function matchedMethodComparison(records, primaryMethod, baselineMethod) {
+  const selected = (records || []).filter(row => row.candidateRank === 1);
+  const statusFor = (row, method) => row.outcomes?.[method]?.status || 'missing_outcome';
+  const isGraded = status => status === 'hit' || status === 'miss';
+  const matched = selected.filter(row =>
+    isGraded(statusFor(row, primaryMethod)) && isGraded(statusFor(row, baselineMethod)));
+  const summarizeMatched = method => {
+    const hits = matched.filter(row => statusFor(row, method) === 'hit').length;
+    const misses = matched.length - hits;
+    return { hits, misses, graded: matched.length, hitRate: matched.length ? hits / matched.length : null };
+  };
+  const statusCounts = method => Object.fromEntries(
+    [...new Set(selected.map(row => statusFor(row, method)))].sort()
+      .map(status => [status, selected.filter(row => statusFor(row, method) === status).length]));
+  const primary = summarizeMatched(primaryMethod);
+  const baseline = summarizeMatched(baselineMethod);
+  return {
+    candidateRecords: selected.length,
+    matchedRecords: matched.length,
+    excludedRecords: selected.length - matched.length,
+    primaryMethod,
+    baselineMethod,
+    primary,
+    baseline,
+    hitRateDifference: primary.hitRate == null || baseline.hitRate == null
+      ? null : primary.hitRate - baseline.hitRate,
+    statusCounts: {
+      primary: statusCounts(primaryMethod),
+      baseline: statusCounts(baselineMethod),
+    },
+  };
+}
+function matchedTopRankedComparisons(records) {
+  return Object.fromEntries(['last5_majority', 'season_majority', 'always_over', 'always_under']
+    .map(method => [method, matchedMethodComparison(records, 'model_recommended', method)]));
+}
 function groupedSummaries(records, keyFn) {
   const groups = new Map();
   for (const row of records) {
@@ -846,6 +882,7 @@ async function main() {
         ? null : methods.model_recommended.topRanked.hitRate - methods.last5_majority.topRanked.hitRate,
       modelMinusSeason: methods.model_recommended.topRanked.hitRate == null || methods.season_majority.topRanked.hitRate == null
         ? null : methods.model_recommended.topRanked.hitRate - methods.season_majority.topRanked.hitRate,
+      matchedComparisons: matchedTopRankedComparisons(candidates),
     },
     restrictedHistoryWeeks11to14: {
       rankedCandidates: restrictedMethods.model_recommended.topRanked.candidates,
@@ -857,6 +894,7 @@ async function main() {
         ? null : restrictedMethods.model_recommended.topRanked.hitRate - restrictedMethods.last5_majority.topRanked.hitRate,
       modelMinusSeason: restrictedMethods.model_recommended.topRanked.hitRate == null || restrictedMethods.season_majority.topRanked.hitRate == null
         ? null : restrictedMethods.model_recommended.topRanked.hitRate - restrictedMethods.season_majority.topRanked.hitRate,
+      matchedComparisons: matchedTopRankedComparisons(holdoutRows),
     },
     interpretation: 'This ranking has not been validated as a predictive improvement. Compare it with all simple baselines on identical candidate and threshold records.',
   };
@@ -976,5 +1014,5 @@ if (require.main === module) {
   catch (error) { console.error('Historical replay failed:', error); process.exit(1); }
 }
 
-module.exports = { MARKET_AUDIT_PROPS_BY_POS, marketDataSource, buildMarketCoverageAudit, aggregateMarketCoverageAudits, auditMarketWatchlist, auditDepthChartLinkage, buildDepthChartLinkageAudit, sourceFieldProfile, completed, gradeCandidate, summarize, aggregate, groupedSummaries, historicalScheduleForTarget, actualValueForProp, assertCutoff, replayGame, filterActiveCandidates, numericSnapTotal, hasRecordedBoxScoreProduction, classifyGameParticipation, auditGameParticipation };
+module.exports = { MARKET_AUDIT_PROPS_BY_POS, marketDataSource, buildMarketCoverageAudit, aggregateMarketCoverageAudits, auditMarketWatchlist, auditDepthChartLinkage, buildDepthChartLinkageAudit, sourceFieldProfile, completed, gradeCandidate, summarize, aggregate, matchedMethodComparison, matchedTopRankedComparisons, groupedSummaries, historicalScheduleForTarget, actualValueForProp, assertCutoff, replayGame, filterActiveCandidates, numericSnapTotal, hasRecordedBoxScoreProduction, classifyGameParticipation, auditGameParticipation };
 

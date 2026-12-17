@@ -63,6 +63,25 @@ assert.equal(empty.model_recommended.allCandidates.candidates, 0);
 assert.equal(empty.model_recommended.allCandidates.hitRate, null);
 assert.equal(empty.always_under.allCandidates.graded, 0);
 
+const comparisonRows = [
+  { candidateRank: 1, outcomes: { model_recommended: { status: 'hit' }, last5_majority: { status: 'miss' } } },
+  { candidateRank: 1, outcomes: { model_recommended: { status: 'miss' }, last5_majority: { status: 'hit' } } },
+  { candidateRank: 1, outcomes: { model_recommended: { status: 'hit' }, last5_majority: { status: 'no_valid_side_or_threshold' } } },
+  { candidateRank: 1, outcomes: { model_recommended: { status: 'push' }, last5_majority: { status: 'hit' } } },
+  { candidateRank: 1, outcomes: { model_recommended: { status: 'missing_actual' }, last5_majority: { status: 'missing_actual' } } },
+  { candidateRank: 2, outcomes: { model_recommended: { status: 'hit' }, last5_majority: { status: 'miss' } } },
+];
+const matchedComparison = H.matchedMethodComparison(comparisonRows, 'model_recommended', 'last5_majority');
+assert.equal(matchedComparison.candidateRecords, 5);
+assert.equal(matchedComparison.matchedRecords, 2,
+  'model and baseline must be compared only where both sides have a graded hit/miss');
+assert.equal(matchedComparison.excludedRecords, 3);
+assert.equal(matchedComparison.primary.hitRate, 0.5);
+assert.equal(matchedComparison.baseline.hitRate, 0.5);
+assert.equal(matchedComparison.hitRateDifference, 0);
+assert.equal(matchedComparison.statusCounts.primary.push, 1);
+assert.equal(H.matchedTopRankedComparisons(comparisonRows).last5_majority.matchedRecords, 2);
+
 const participant = { gsis_id: 'p1', full_name: 'Player One', position: 'WR', team: 'SF', depth_rank: 2 };
 assert.deepEqual(H.classifyGameParticipation(participant, {
   snapRows: [{ gsis_id: 'p1', offense_snaps: 22, defense_snaps: 0, st_snaps: 1 }],
