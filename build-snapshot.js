@@ -11,6 +11,7 @@ const M = require('./matchup');
 const WF = require('./walk-forward');
 const { pregamePickView, isVerifiedFrozenMatchup } = require('./pregame-view');
 const { buildPregameEvidence, buildSourceArchiveReference } = require('./pregame-evidence');
+const RoleDiscovery = require('./role-discovery');
 
 const OUT = path.join(__dirname, 'snapshot');
 
@@ -112,6 +113,22 @@ function lineup(gameId, team, week, sourceManifest) {
   // Use the same strict pregame schedule cutoff as buildTargetGameStudy.
   const eligible = eligibleGameSet(gameId);
   const roster = (STATE.WEEKLY_ROSTER_BY_GAME[gameId] || []).filter(r => r.team === team);
+  // The current-week production snapshot is the live Games view. Build role
+  // signals against this exact target game's pregame context; do not use the
+  // season-global study or leak later games into a player's recent role trend.
+  let roleById = new Map();
+  if (Number(week) === Number(STATE.CURRENT_WEEK)) {
+    const targetContext = cachedTargetData(gameId).context;
+    const injuriesByPlayer = Object.fromEntries(roster.map(r => [String(r.gsis_id),
+      G.reconcileInjury({ injuriesRows: STATE.INJURIES, rosterRows: STATE.ROSTERS,
+        gsisId: r.gsis_id, week, kickoffIso: game.kickoff_iso })]));
+    const roleWatchlist = RoleDiscovery.discoverRoleOpportunities({
+      roster, studyPlayers: targetContext.study.players,
+      snapsByGame: targetContext.snapsByGame, scheduleByGame: targetContext.scheduleByGame,
+      injuriesByPlayer, kickoffIso: game.kickoff_iso,
+    });
+    roleById = new Map(roleWatchlist.map(row => [String(row.gsis_id), row]));
+  }
   return roster.map(r => {
     const historicalSnaps = (SNAP_HISTORY_BY_PLAYER.get(String(r.gsis_id)) || [])
       .filter(s => eligible.has(s._gameId));
@@ -123,7 +140,7 @@ function lineup(gameId, team, week, sourceManifest) {
       depthRank: r.depth_rank, snapShare: latestSnap?.snap_share ?? null,
       injury: { label: inj.label, playable: inj.playable, status: inj.status },
       evidenceMode: G.modelSourceCutoff(sourceManifest, game.kickoff_iso).sourceAsOfKickoff ? 'verified_pregame_source_snapshot' : 'retrospective_reconstruction',
-      nGames };
+      nGames, roleDiscovery: roleById.get(String(r.gsis_id)) || null };
   });
 }
 
