@@ -59,7 +59,6 @@ async function runDaily(ctx) {
         if (actual == null) { out.missing++; continue; }
         const P = require('./picks'), g = P.gradePick({ pick, actualStat: actual });
         pick.gradedAt = new Date().toISOString(); pick.actual = actual; pick.hit = g.hit; pick.missLabel = g.missLabel;
-        if (pick.chance != null && g.hit != null) Study.updatePropTrust(ctx.propTrust, pick.prop, pick.chance, g.hit);
         out.graded++;
       }
       return out;
