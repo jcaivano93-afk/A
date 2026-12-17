@@ -182,12 +182,20 @@ async function main() {
       // Use the saved pre-kickoff matchup snapshot for frozen historical picks.
       // Never rebuild a past matchup from current-season data (look-ahead leakage).
       let detail = A.frozenMatchup(gameId);
-      if (!detail && Number(pick.week) === STATE.CURRENT_WEEK) {
+      if (detail?.contextPolicy !== 'target-specific-v2') {
         const targetContext = targetContextForGame(gameId);
+        const cutoff = targetContext.study?.pregameCutoff;
+        if (!cutoff || String(cutoff.targetGameId) !== String(gameId) ||
+            Date.parse(cutoff.targetKickoffIso || '') !== Date.parse(STATE.SCHEDULE_BY_GAME[gameId]?.kickoff_iso || '')) {
+          throw new Error('Exact target-game context is unavailable for historical matchup rebuild.');
+        }
         detail = M.buildMatchup({ study: targetContext.study, pick, gameId,
           pbpByGame: targetContext.pbpByGame, ftnByGame: targetContext.ftnByGame,
           players: STATE.PLAYERS_BY_GSIS });
-        if (detail) detail.pregameCutoff = targetContext.study.pregameCutoff;
+        if (detail) {
+          detail.pregameCutoff = cutoff;
+          detail.contextPolicy = 'target-specific-v2';
+        }
       }
       if (!detail) continue;
       write(`matchups/${encodeURIComponent(gameId)}/${encodeURIComponent(pick.player.gsis_id)}.json`, detail);
