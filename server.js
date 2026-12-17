@@ -253,6 +253,13 @@ async function buildPicksForWeek(week) {
       audit.search = await NewsSearch.searchPlayerNews({ audit, gameId: g.game_id, kickoffIso: g.kickoff_iso });
       audit.externalSearchStatus = audit.search.status;
     }
+    const GameDayAvailability = require('./game-day-availability');
+    const gameDayAvailability = await GameDayAvailability.resolveGameDayAvailability({
+      game: g, week, audits, rosterRows: STATE.ROSTERS, kickoffIso: g.kickoff_iso,
+    });
+    if (gameDayAvailability.searched) console.log('GAME_DAY_AVAILABILITY ' + JSON.stringify({
+      gameId: g.game_id, ...gameDayAvailability,
+    }));
     STATE.PLAYER_AUDITS_BY_GAME[g.game_id] = audits;
     const auditById = new Map(audits.map(a => [a.gsis_id, a]));
     rosterTotal += roster.length;
