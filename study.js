@@ -531,10 +531,11 @@ function buildLongestPlayTendencies({ players, pbp, cutoffWeek }) {
     // rusher_player_id, so use the passer ID only for a verified kneel event.
     // Exclude no-play rush events, which are not official carries.
     const hasRushAttemptFlag = play.rush_attempt != null && play.rush_attempt !== '';
-    const isRushAttempt = isKneel || (hasRushAttemptFlag
+    const isTwoPointAttempt = Number(play.two_point_attempt) === 1;
+    const isRushAttempt = isKneel || (!isTwoPointAttempt && (hasRushAttemptFlag
       ? Number(play.rush_attempt) === 1
-      : play.play_type === 'run');
-    if (Number(play.no_play) === 1) continue;
+      : play.play_type === 'run'));
+    if (Number(play.no_play) === 1 || play.play_type === 'no_play') continue;
     if (runner && isRushAttempt) {
       const key = `${runner}|${play.game_id}`;
       rushCounts.set(key, (rushCounts.get(key) || 0) + 1);

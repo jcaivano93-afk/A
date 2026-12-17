@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { buildMarketValueSourceAudit } = require('./market-source-audit');
 const S = require('./study');
 const { actualValueForProp } = require('./historical-replay-current-scope');
-const { validateSchema, REQUIRED_FIELDS } = require('./fetch-data');
+const { validateSchema, REQUIRED_FIELDS, PBP_FIELDS } = require('./fetch-data');
 
 const players = {
   qb: { position: 'QB', tendencies: {}, fullGames: [
@@ -123,4 +123,34 @@ const noPlayUnavailableAudit = buildMarketValueSourceAudit({ stats: [], pbp: [
 assert.equal(noPlayUnavailableAudit.rushAttemptDiagnostics.noPlayFieldAvailable, false);
 assert.equal(noPlayUnavailableAudit.rushAttemptDiagnostics.noPlayRushAttemptRows, null);
 assert.equal(noPlayUnavailableAudit.rushAttemptDiagnostics.rushAttemptRowsWithUnknownNoPlayStatus, 1);
+
+assert.ok(PBP_FIELDS.includes('two_point_attempt'),
+  'compact PBP must retain the two-point attempt indicator');
+
+const twoPointPlayers = { qb: { position: 'QB', tendencies: {}, fullGames: [
+  { game_id: 'two-point', week: 1, stats: { rush_attempts: 1 } },
+] } };
+const twoPointPbp = [
+  { game_id: 'two-point', week: 1, play_type: 'run', rush_attempt: 1,
+    two_point_attempt: 1, rusher_player_id: 'qb', yards_gained: 2 },
+  { game_id: 'two-point', week: 1, play_type: 'run', rush_attempt: 1,
+    two_point_attempt: 0, rusher_player_id: 'qb', yards_gained: 7 },
+];
+S.buildLongestPlayTendencies({ players: twoPointPlayers, cutoffWeek: 1, pbp: twoPointPbp });
+assert.equal(twoPointPlayers.qb.tendencies.longest_rush.n, 1);
+assert.deepEqual(twoPointPlayers.qb.tendencies.longest_rush.last5, [7],
+  'two-point conversion rushes are tracked separately from official carries');
+
+const twoPointActual = actualValueForProp({ prop: 'longest_rush', playerId: 'qb',
+  statRow: { game_id: 'two-point', stats: { rush_attempts: 1 } }, pbpRows: twoPointPbp });
+assert.equal(twoPointActual, 7);
+
+const twoPointAudit = buildMarketValueSourceAudit({ stats: [
+  { gsis_id: 'qb', game_id: 'two-point', week: 1, position: 'QB', stats: { rush_attempts: 1 } },
+], pbp: twoPointPbp });
+assert.equal(twoPointAudit.playByPlay.longest_rush.reconciled, 1);
+assert.equal(twoPointAudit.rushAttemptDiagnostics.twoPointAttemptFieldAvailable, true);
+assert.equal(twoPointAudit.rushAttemptDiagnostics.twoPointAttemptRows, 1);
+assert.equal(twoPointAudit.rushAttemptDiagnostics.rushAttemptTwoPointRows, 1);
+
 
