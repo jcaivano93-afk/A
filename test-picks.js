@@ -21,4 +21,13 @@ const rejected = P.buildCandidate({
   studyPlayer: { tendencies: { receiving_yards: { n: 5, last5: [0, 0, 0, 0, 0] } } },
 });
 assert.equal(rejected, null, 'zero-production players must be rejected');
-console.log('PASS pick-engine regression tests (5)');
+
+const zeroSackCandidate = P.buildCandidate({
+  player: { position: 'DL', team: 'AAA' },
+  prop: 'sacks',
+  studyPlayer: { tendencies: { sacks: { n: 5, last5: [0, 0, 0, 0, 0] } } },
+});
+assert.equal(zeroSackCandidate, null,
+  'defenders with no sacks in their last five appearances must not dominate the slate as automatic unders');
+
+console.log('PASS pick-engine regression tests (6)');
