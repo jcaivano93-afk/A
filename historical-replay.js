@@ -121,24 +121,26 @@ function initializeHistoricalState() {
 
   // Normalize each week's roster against only that week's depth-chart snapshot
   // available before the target kickoff. Do not use a current-week roster view.
-  const normalizedRosterByWeek = new Map();
+  const weeklyRosterByGame = {};
+  const rosterHistoryByKey = new Map();
   for (const game of schedules) {
     const week = Number(game.week);
-    if (!normalizedRosterByWeek.has(week)) {
-      normalizedRosterByWeek.set(week, N.normalizeRosters({
-        rosters: raw.weekly_rosters.filter(r => Number(r.week) === week),
-        depthCharts: raw.depth_charts, week, kickoffIso: game.kickoff_iso,
-      }));
-    }
-  }
-  const rosterHistory = [...normalizedRosterByWeek.values()].flat();
-  const weeklyRosterByGame = {};
-  for (const game of schedules) {
-    const rows = normalizedRosterByWeek.get(Number(game.week)) || [];
+    // Resolve the depth chart separately for each target kickoff. A later game
+    // may legitimately have a newer pregame chart than an earlier game that
+    // same week; never borrow the later chart for the earlier target.
+    const rows = N.normalizeRosters({
+      rosters: raw.weekly_rosters.filter(r => Number(r.week) === week),
+      depthCharts: raw.depth_charts, week, kickoffIso: game.kickoff_iso,
+    });
     weeklyRosterByGame[game.game_id] = rows.filter(r =>
       String(r.team || '').toUpperCase() === String(game.home_team || '').toUpperCase() ||
       String(r.team || '').toUpperCase() === String(game.away_team || '').toUpperCase());
+    for (const row of weeklyRosterByGame[game.game_id]) {
+      const key = `${row.gsis_id}|${row.week}|${String(row.team || '').toUpperCase()}`;
+      if (!rosterHistoryByKey.has(key)) rosterHistoryByKey.set(key, row);
+    }
   }
+  const rosterHistory = [...rosterHistoryByKey.values()];
 
   STATE.CURRENT_WEEK = LAST_WEEK + 1;
   STATE.SCHEDULE_BY_GAME = scheduleByGame;
@@ -163,6 +165,7 @@ function initializeHistoricalState() {
   STATE.PROP_TRUST = STATE.STUDY.propTrust || {};
   return { STATE, targetContextForGame, manifest, statsByGame, sourceVintage: {
     sourceManifestFinishedAt: manifest.finishedAt || null,
+    sourceFetchedAtByName: Object.fromEntries(Object.entries(manifest.sources || {}).map(([name, source]) => [name, source.fetchedAt || null])),
     sourceAsOfKickoff: false,
     classification: 'retrospective_reconstruction_from_currently_available_historical_datasets',
   } };
