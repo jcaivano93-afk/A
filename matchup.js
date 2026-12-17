@@ -25,7 +25,7 @@ function buildAllProps({ player, sp, pick, study }) {
       ? +(decisive.filter(v => v > usual).length / decisive.length).toFixed(2) : null;
     const P = require('./picks');
     let chance = null;
-    if (prop === 'anytime_td' && knownLast5.length) chance = pick.tdModel === 'v2' && pick.tdBreakdown ? pick.chance : P.anytimeTdChance(t);
+    if (prop === 'anytime_td' && knownLast5.length) chance = P.anytimeTdChance(t);
     else if (usual != null) {
       const raw = P.rawChanceOver(prop, usual, t);
       chance = raw;
