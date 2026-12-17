@@ -3,7 +3,8 @@
 **Status date:** 2026-12-17  
 **Repository:** `jcaivano93-afk/A`  
 **Default branch:** `main`  
-**Baseline commit:** `b1d33780f713e5ae98c768dbe49d576f6c88cbfe`  
+**Current main commit:** `8e34dcbe9b21accc2b1f592f1a0c4907ca561fc4`  
+**Source-audit baseline commit:** `b1d33780f713e5ae98c768dbe49d576f6c88cbfe`  
 **Purpose:** Current evidence-backed status ledger. This document supersedes stale runtime-status statements in earlier static audits, while preserving those documents as historical records.
 
 ## Executive decision
@@ -20,6 +21,7 @@ Keep the existing application and nflverse/ESPN pipeline. Do not rebuild. The me
 - PR #9: frozen-pregame walk-forward baseline evaluator.
 - PR #11/#12: snapshot context caching and lightweight lineup generation.
 - PR #13: scheduled pregame freeze execution path.
+- PR #17: corrected walk-forward final-score validation (merged after the source-audit baseline).
 
 PR #13 merge commit is the current main baseline: `b1d33780f713e5ae98c768dbe49d576f6c88cbfe`.
 
@@ -69,11 +71,11 @@ This verifies a real fetch/build/upload pipeline run. It does not prove the late
 
 ## Confirmed defects and operational gaps
 
-### P0 — Walk-forward completion logic counts empty score strings as completed
+### RESOLVED IN MAIN — Walk-forward completion logic counted empty score strings as completed
 
-In `walk-forward.js`, both the game-final check and historical-game completeness check reject `null` and `undefined`, but do not reject empty strings. The live snapshot build consequently reported 272 completed games, while the source audit correctly reported only 208 completed regular-season games.
+The December 17 pre-fix snapshot reported 272 completed games, while the independent source audit correctly reported 208 completed regular-season games. PR #17 added a shared finite-score check for both target-game completion and historical cutoff completeness, while preserving legitimate 0-0 finals. It added regression fixtures for empty strings, null/missing scores, valid zero scores, and blank-score historical games.
 
-The current walk-forward report from that build is not trustworthy for completed-game coverage. Add a shared finite-score check and regression fixtures for empty strings, nulls, and valid zero scores. Re-run the evaluator after the fix.
+PR #17 was merged as `8e34dcbe9b21accc2b1f592f1a0c4907ca561fc4`. Both the regular test workflow [#49996629201](https://github.com/jcaivano93-afk/A/actions/runs/49996629201) and correctness workflow [#49996629470](https://github.com/jcaivano93-afk/A/actions/runs/49996629470) passed. The post-merge full refresh/build [#49996738381](https://github.com/jcaivano93-afk/A/actions/runs/49996738381) is still running; the corrected 208-game coverage count is not yet verified until its output is inspected.
 
 ### P0 — Availability policy blocks players with no injury-report row
 
