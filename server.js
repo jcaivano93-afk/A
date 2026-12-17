@@ -191,7 +191,8 @@ function buildAutomationCtx() {
     pbpByGame: STATE.PBP_BY_GAME,
     ftnByGame: STATE.FTN_BY_GAME,
     playersByGsis: STATE.PLAYERS_BY_GSIS,
-    contextForGame: targetContextForGame,\n    buildMatchup: (pick, gameId, context = {}) => M.buildMatchup({ study: context.study || STATE.STUDY, pick, gameId, pbpByGame: context.pbpByGame || STATE.PBP_BY_GAME, ftnByGame: context.ftnByGame || STATE.FTN_BY_GAME, players: STATE.PLAYERS_BY_GSIS }),
+    contextForGame: targetContextForGame,
+    buildMatchup: (pick, gameId, context = {}) => M.buildMatchup({ study: context.study || STATE.STUDY, pick, gameId, pbpByGame: context.pbpByGame || STATE.PBP_BY_GAME, ftnByGame: context.ftnByGame || STATE.FTN_BY_GAME, players: STATE.PLAYERS_BY_GSIS }),
   };
 }
 
