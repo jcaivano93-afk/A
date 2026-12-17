@@ -71,7 +71,23 @@ function recordSearch({ gameId, gsisId, query, resultUrl, sources, publishedAt, 
   if (acceptedBool) state.budget.used++; saveState(); return { accepted: acceptedBool, reason };
 }
 const STALE_HOURS = { stats_player: 24, stats_team: 24, pbp: 24, snap_counts: 24, injuries: 1, weekly_rosters: 12, depth_charts: 12, schedules: 24, ftn_charting: 24, pfr_advstats: 24, players: 168 };
-function markFetched(file) { state.fetchedAt[file] = new Date().toISOString(); saveState(); }
+function markFetched(file, fetchedAt = null) {
+  if (!fetchedAt || !Number.isFinite(new Date(fetchedAt).getTime())) throw new Error(`Cannot mark ${file} fetched without a verified source timestamp.`);
+  state.fetchedAt[file] = new Date(fetchedAt).toISOString(); saveState();
+}
+function validateRefreshEvidence(result, { kickoffIso, now = Date.now(), maxAgeHours = STALE_HOURS.injuries } = {}) {
+  if (!result || result.ok !== true || result.validated !== true) throw new Error('Injury refresh was not completed and validated.');
+  if (!result.source || !result.url) throw new Error('Injury refresh evidence is missing its source identity.');
+  if (!Number.isFinite(Number(result.rows)) || Number(result.rows) <= 0) throw new Error('Injury refresh contains no validated rows.');
+  const fetched = result.fetchedAt ? new Date(result.fetchedAt).getTime() : NaN;
+  if (!Number.isFinite(fetched)) throw new Error('Injury refresh evidence has no valid fetchedAt timestamp.');
+  if (fetched > now + 60000) throw new Error('Injury source timestamp is in the future.');
+  if ((now - fetched) > maxAgeHours * 3600000) throw new Error(`Injury source is stale (older than ${maxAgeHours} hours).`);
+  const kickoff = kickoffIso ? new Date(kickoffIso).getTime() : NaN;
+  if (!Number.isFinite(kickoff)) throw new Error('Target game kickoff is missing or invalid.');
+  if (fetched >= kickoff) throw new Error('Injury source was fetched at or after kickoff; it cannot support a pregame decision.');
+  return { ok: true, source: result.source, url: result.url, fetchedAt: new Date(fetched).toISOString(), rows: Number(result.rows), ageHours: +((now - fetched) / 3600000).toFixed(2) };
+}
 function freshness(file) {
   const t = state.fetchedAt[file]; if (!t) return { file, fetchedAt: null, stale: true, reason: 'never fetched' };
   const hrs = (Date.now() - new Date(t).getTime()) / 36e5, limit = STALE_HOURS[file] || 24;
@@ -108,4 +124,4 @@ function buildPlayerIndex(playersRows) {
   for (const p of playersRows) if (p.gsis_id) idx.set(p.gsis_id, { gsis_id: p.gsis_id, espn_id: p.espn_id || null, pfr_id: p.pfr_id || null, display_name: p.display_name || p.short_name || null, position: p.position || null, team: p.latest_team || null });
   return idx;
 }
-module.exports = { filter2026, filterReg2026, resolveDepthChart, reconcileInjury, detectNextWeek, kickoffFromEvent, canSearch, recordSearch, SEARCH_BUDGET, markFetched, freshness, STALE_HOURS, eligible, scheduleKickoffJobs, armDaily, buildPlayerIndex, state, saveState };
+module.exports = { filter2026, filterReg2026, resolveDepthChart, reconcileInjury, detectNextWeek, kickoffFromEvent, canSearch, recordSearch, SEARCH_BUDGET, markFetched, freshness, STALE_HOURS, validateRefreshEvidence, eligible, scheduleKickoffJobs, armDaily, buildPlayerIndex, state, saveState };
