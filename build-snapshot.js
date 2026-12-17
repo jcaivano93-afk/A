@@ -304,6 +304,12 @@ async function main() {
       .flatMap(([gameId, audits]) => audits.map(a => ({ gameId, ...a })));
     write(`player-audits/${week}.json`, { week, total: weekAudits.length,
       heldForVerification: weekAudits.filter(a => a.reviewRequired).length, audits: weekAudits });
+    const availabilityAudit = G.summarizeAvailabilityAudits(weekAudits);
+    write(`availability-audits/${week}.json`, { week, ...availabilityAudit });
+    console.log('AVAILABILITY_AUDIT ' + JSON.stringify({ week, total: availabilityAudit.total,
+      byStatus: availabilityAudit.byStatus, unknownReasons: availabilityAudit.unknownReasons,
+      byInjuryRecord: availabilityAudit.byInjuryRecord, byRosterRecord: availabilityAudit.byRosterRecord,
+      byTeam: availabilityAudit.byTeam, byPosition: availabilityAudit.byPosition }));
   }
   const allResults = [];
   for (const game of Object.values(STATE.SCHEDULE_BY_GAME)) {
