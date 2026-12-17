@@ -110,7 +110,7 @@ async function runPreKickoff(ctx, gameId) {
       if (!eligible.length) return null;
       const P = require('./picks');
       const weights = (() => { try { return require('./tune').loadWeights(); } catch (e) { return null; } })() || require('./tuning').DEFAULT_WEIGHTS;
-      return P.pickGame({ gameId, study: targetStudy, propTrust: targetStudy.propTrust || ctx.propTrust, eligiblePlayers: eligible, weights,
+      return P.pickGame({ gameId, study: targetStudy, propTrust: ctx.propTrust, eligiblePlayers: eligible, weights,
         gameCtx: { roof: game.roof, spread: game.spread_line, homeTeam: game.home_team, awayTeam: game.away_team },
         tdContext: targetContext.tdContext, pbpByGame: targetContext.pbpByGame, ftnByGame: targetContext.ftnByGame, playersByGsis: ctx.playersByGsis });
     });
