@@ -58,7 +58,8 @@ function reconcileInjury({ injuriesRows, rosterRows, gsisId, week, kickoffIso })
   return { playable: status === 'out' ? false : status === 'available' ? true : null, status, label, report,
     game: null, rosterStatus: ros?.status || null, source: inj ? 'injuries' : 'none',
     injuryRecordFound: Boolean(inj), rosterRecordFound: Boolean(ros),
-    dateModified: inj?.date_modified || null,\n    timingEvidence: inj ? (inj.date_modified ? 'row_timestamp_before_target_kickoff' : 'target_week_nfl_injury_report_pre_kickoff_policy') : null };
+    dateModified: inj?.date_modified || null,
+    timingEvidence: inj ? (inj.date_modified ? 'row_timestamp_before_target_kickoff' : 'target_week_nfl_injury_report_pre_kickoff_policy') : null };
 }
 function detectNextWeek(scoreboardJson) {
   const weeks = new Map();
