@@ -1,6 +1,6 @@
 'use strict';
 const assert = require('node:assert/strict');
-const { wilsonLowerBound, wilsonUpperBound, sideEvidence, rankCandidates, rankWithinComparableGroups, rankAgainstHistoricalBaseline } = require('./candidate-ranking');
+const { wilsonLowerBound, sideEvidence, rankCandidates, rankAgainstPeerBaseline, peerRateSummary } = require('./candidate-ranking');
 const P = require('./picks');
 const T = require('./tuning');
 
@@ -19,54 +19,41 @@ const b = { player: { name: 'B' }, recommendedSide: 'over',
   evidence: { over: { recent: { wilsonLower: 0.56, rate: 1, n: 5 }, season: { wilsonLower: 0.25, rate: 0.55, n: 20 } } },
   defenseRank: { rank: 1 } };
 assert.deepEqual(rankCandidates([a, b]).map(x => x.player.name), ['B', 'A'],
-  'recent evidence confidence leads; matchup rank cannot change candidate order');
+  'legacy historical-consistency ordering remains available for comparison');
 assert.deepEqual(rankCandidates([a, b], 'over').map(x => x.player.name), ['B', 'A']);
-
 const noEvidence = { player: { name: 'C' }, recommendedSide: 'over', evidence: {} };
 assert.equal(rankCandidates([a, noEvidence])[1].player.name, 'C');
 
-const grouped = rankWithinComparableGroups([
-  { player: { name: 'WR A', position: 'WR' }, prop: 'receiving_yards', recommendedSide: 'over',
-    evidence: { over: { recent: { wilsonLower: 0.3, rate: 0.6, n: 5 }, season: { wilsonLower: 0.2, rate: 0.6, n: 20 } } },
-    historicalEvidenceRank: 1 },
-  { player: { name: 'WR B', position: 'WR' }, prop: 'receiving_yards', recommendedSide: 'over',
-    evidence: { over: { recent: { wilsonLower: 0.5, rate: 0.8, n: 5 }, season: { wilsonLower: 0.3, rate: 0.7, n: 20 } } },
-    historicalEvidenceRank: 2 },
-  { player: { name: 'WR C', position: 'WR' }, prop: 'longest_reception', recommendedSide: 'over',
-    evidence: { over: { recent: { wilsonLower: 0.4, rate: 0.8, n: 5 }, season: { wilsonLower: 0.2, rate: 0.7, n: 20 } } },
-    historicalEvidenceRank: 3 },
-]);
-assert.equal(grouped.find(x => x.player.name === 'WR B').historicalEvidenceRank, 1);
-assert.equal(grouped.find(x => x.player.name === 'WR A').historicalEvidenceRank, 2);
-assert.equal(grouped.find(x => x.player.name === 'WR C').historicalEvidenceRank, 1,
-  'a different market must have its own ranking group and leader');
-assert.equal(grouped.find(x => x.player.name === 'WR B').rankingGroup, 'WR|receiving_yards|over');
-assert.equal(grouped.find(x => x.player.name === 'WR C').rankingGroup, 'WR|longest_reception|over');
-assert.equal(grouped.filter(x => x.historicalEvidenceRank === 1).length, 2,
-  'distinct prop markets must not be collapsed into one global winner');
+const studyPlayers = { target: { position: 'WR', tendencies: { receiving_yards: { last5: [100,100,100,100,100] } },
+  fullGames: Array.from({ length: 10 }, (_, i) => ({ stats: { receiving_yards: 100 } })) } };
+for (let i = 0; i < 20; i++) {
+  studyPlayers[`peer-${i}`] = { position: 'WR',
+    tendencies: { receiving_yards: { last5: [10,20,30,40,45] } },
+    fullGames: Array.from({ length: 10 }, (_, j) => ({ stats: { receiving_yards: [10,20,30,40,45,15,25,35,42,48][j] } })) };
+}
+const strong = { player: { gsis_id: 'target', position: 'WR', full_name: 'Strong WR' },
+  position: 'WR', prop: 'receiving_yards', usualNumber: 50, recommendedSide: 'over',
+  evidence: { over: { recent: { n: 5, hits: 5, rate: 1 }, season: { n: 10, hits: 9, rate: 0.9 } } } };
+const weak = { player: { gsis_id: 'target', position: 'WR', full_name: 'Weak WR' },
+  position: 'WR', prop: 'receiving_yards', usualNumber: 50, recommendedSide: 'over',
+  evidence: { over: { recent: { n: 5, hits: 2, rate: 0.4 }, season: { n: 10, hits: 4, rate: 0.4 } } } };
+const peerSummary = peerRateSummary(strong, studyPlayers, 'season');
+assert.equal(peerSummary.players, 20, 'candidate must be excluded from its own peer group');
+assert.equal(peerSummary.meanRate, 0, 'peer rates must use the candidate exact threshold');
+const ranked = rankAgainstPeerBaseline([weak, strong], studyPlayers);
+assert.equal(ranked[0].player.full_name, 'Strong WR');
+assert.equal(ranked[0].candidateRank, 1);
+assert.ok(ranked[0].conservativeEdge > 0);
+assert.equal(ranked[1].candidateRank, null);
+assert.equal(ranked[1].rankingStatus, 'no_positive_peer_relative_edge');
 
-assert.ok(wilsonUpperBound(20, 50) > 20 / 50);
-const baseline = new Map([
-  ['WR|receiving_yards|over', { hits: 20, n: 50 }],
-]);
-const relative = rankAgainstHistoricalBaseline([
-  { player: { name: 'Strong', position: 'WR' }, position: 'WR', prop: 'receiving_yards',
-    recommendedSide: 'over',
-    evidence: { over: { recent: { wilsonLower: 0.72 }, season: { wilsonLower: 0.68 } } } },
-  { player: { name: 'Weak', position: 'WR' }, position: 'WR', prop: 'receiving_yards',
-    recommendedSide: 'over',
-    evidence: { over: { recent: { wilsonLower: 0.42 }, season: { wilsonLower: 0.39 } } } },
-  { player: { name: 'No Baseline', position: 'WR' }, position: 'WR', prop: 'longest_reception',
-    recommendedSide: 'over',
-    evidence: { over: { recent: { wilsonLower: 0.9 }, season: { wilsonLower: 0.9 } } } },
-], baseline);
-assert.equal(relative.find(x => x.player.name === 'Strong').candidateRank, 1);
-assert.ok(relative.find(x => x.player.name === 'Strong').conservativeEdge > 0);
-assert.equal(relative.find(x => x.player.name === 'Weak').candidateRank, null);
-assert.equal(relative.find(x => x.player.name === 'Weak').rankingStatus, 'no_positive_conservative_edge');
-assert.equal(relative.find(x => x.player.name === 'No Baseline').candidateRank, null);
-assert.equal(relative.find(x => x.player.name === 'No Baseline').rankingStatus, 'insufficient_comparable_baseline');
-
+const noPeers = rankAgainstPeerBaseline([{
+  player: { gsis_id: 'alone', position: 'QB', full_name: 'Alone QB' },
+  position: 'QB', prop: 'longest_pass', usualNumber: 30, recommendedSide: 'over',
+  evidence: { over: { recent: { n: 5, rate: 1 }, season: { n: 10, rate: 0.9 } } },
+}], { alone: { position: 'QB', fullGames: [] } });
+assert.equal(noPeers[0].candidateRank, null);
+assert.equal(noPeers[0].rankingStatus, 'insufficient_peer_evidence');
 
 const lowVolume = P.buildCandidate({
   player: { gsis_id: 'low-volume-qb', full_name: 'Low Volume QB', position: 'QB', team: 'AAA' },
@@ -86,4 +73,4 @@ const lowVolume = P.buildCandidate({
 });
 assert.ok(lowVolume, 'candidate generation must not silently exclude a player solely for an unvalidated attempts/mean cutoff');
 
-console.log('PASS candidate ranking uses transparent historical confidence bounds and ignores matchup ranks');
+console.log('PASS matched peer-baseline ranking, candidate self-exclusion, exact-threshold comparisons, and legacy rank compatibility');
