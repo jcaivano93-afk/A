@@ -140,8 +140,7 @@ function buildCandidate({ player, prop, studyPlayer, propTrust, injury, defenseR
     return { player, prop, usualNumber: 0.5, chance: +chance.toFixed(3), chanceUnder: +(1 - chance).toFixed(3), recommendedSide: chance >= 0.5 ? 'over' : 'under', bestSideChance: +Math.max(chance, 1 - chance).toFixed(3), projection: +v2.lambda.toFixed(2), goodUpto: null, label: labelFor(Math.max(chance, 1 - chance)), last5: tendency.last5, seasonMean: tendency.mean, last5Mean: tendency.last5Mean, n: tendency.n, trend: tendency.trend, roleChange: tendency.roleChange, defenseRank, tdModel: 'v2', tdBreakdown: v2.breakdown, ...helpsAndHurts({ player, tendency, prop, defenseRank: null, injury, gameCtx, tdBreakdown: v2.breakdown }) };
   }
 
-  const usual = usualNumber(tendency.last5, prop);
-  if (usual == null || (usual === 0 && !COUNT_PROPS.has(prop))) return null;
+  if (usual == null || usual <= 0) return null;
   const tAdj = { ...tendency, weightedMean: projection };
   const raw = rawChanceOver(prop, usual, tAdj);
   const chance = blendWithTrust(raw, propTrust, prop);
