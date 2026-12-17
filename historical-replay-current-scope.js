@@ -103,7 +103,7 @@ function actualValueForProp({ prop, playerId, statRow, pbpRows = [] }) {
       const isRushAttempt = isKneel || (!isTwoPointAttempt && (hasRushAttemptFlag
         ? Number(play.rush_attempt) === 1
         : play.play_type === 'run'));
-      if (Number(play.no_play) === 1) continue;
+      if (Number(play.no_play) === 1 || play.play_type === 'no_play') continue;
       matches = String(runner || '') === String(playerId) && isRushAttempt;
       yards = play.yards_gained;
     }
