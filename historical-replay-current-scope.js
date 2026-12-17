@@ -606,10 +606,11 @@ function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes })
     matchup: `${game.away_team} @ ${game.home_team}`, kickoff: game.kickoff_iso },
     cutoffAudit, rosterCount: roster.length, bettingUniverse: bettingUniverse.summary,
     bettingUniverseAudit: {
-      offensivePlayers: [...bettingUniverse.quarterbacks, ...bettingUniverse.players].map(player => {
-        const availability = G.reconcileInjury({ injuriesRows: STATE.INJURIES,
-          rosterRows: STATE.ROSTERS, gsisId: player.gsis_id, week: Number(game.week),
-          kickoffIso: game.kickoff_iso });
+      offensivePlayers: bettingUniverse.players.map(player => {
+        // Reuse the injury adjudication already computed for this research player.
+        // Re-scanning full season injury and roster datasets here for every player
+        // would multiply the same lookup thousands of times per replay.
+        const availability = auditById.get(String(player.gsis_id))?.injury || null;
         return { gsis_id: player.gsis_id, name: player.full_name || player.player_name || player.name || null,
           team: player.team || null, position: player.position || null, depth_rank: player.depth_rank ?? null,
           bettingRole: player.bettingRole, evidence: player.bettingRoleEvidence,
