@@ -43,4 +43,35 @@ function rankCandidates(candidates, forcedSide = null) {
   });
 }
 
-module.exports = { wilsonLowerBound, sideEvidence, rankCandidates };
+
+function comparableGroupKey(candidate) {
+  const position = String(candidate.player?.position || candidate.position || 'UNKNOWN').toUpperCase();
+  const prop = String(candidate.prop || 'UNKNOWN');
+  const side = String(candidate.recommendedSide || 'UNKNOWN').toLowerCase();
+  return `${position}|${prop}|${side}`;
+}
+
+// Rank only candidates that represent the same position, market and side.
+// Different prop markets have different base rates and cannot be meaningfully
+// ordered by raw hit-rate confidence bounds on one global leaderboard.
+function rankWithinComparableGroups(candidates) {
+  const groups = new Map();
+  for (const candidate of candidates || []) {
+    const key = comparableGroupKey(candidate);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(candidate);
+  }
+  const ranked = [];
+  for (const [group, rows] of [...groups.entries()].sort(([a], [b]) => a.localeCompare(b))) {
+    const sorted = rankCandidates(rows);
+    sorted.forEach((candidate, index) => ranked.push({
+      ...candidate,
+      rankingGroup: group,
+      historicalEvidenceRank: index + 1,
+      legacyGlobalRank: candidate.historicalEvidenceRank ?? null,
+    }));
+  }
+  return ranked;
+}
+
+module.exports = { wilsonLowerBound, sideEvidence, rankCandidates, comparableGroupKey, rankWithinComparableGroups };
