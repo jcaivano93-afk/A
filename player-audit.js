@@ -7,11 +7,14 @@ function average(values) {
   return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
 }
 
-function auditPlayer({ player, studyPlayer, snapsByGame = {}, rosterHistory = [], injuriesRows = [], rosterRows = [], scheduleByGame = null, week, depthRank, kickoffIso }) {
+function auditPlayer({ player, studyPlayer, snapsByGame = {}, snapsByPlayer = null,
+  rosterHistory = [], rosterHistoryByPlayer = null, injuriesRows = [], rosterRows = [],
+  injuryIndex = null, rosterIndex = null, scheduleByGame = null, week, depthRank, kickoffIso }) {
   const id = String(player.gsis_id || '');
   const games = (studyPlayer?.fullGames || []).slice().sort((a, b) => Number(a.week) - Number(b.week));
-  const snapRows = Object.values(snapsByGame).flat().filter(s => String(s.gsis_id || s.player_id || '') === id)
-    .sort((a, b) => Number(a.week) - Number(b.week));
+  const snapSource = snapsByPlayer instanceof Map ? (snapsByPlayer.get(id) || [])
+    : Object.values(snapsByGame).flat().filter(s => String(s.gsis_id || s.player_id || '') === id);
+  const snapRows = snapSource.slice().sort((a, b) => Number(a.week) - Number(b.week));
   const recentSnaps = snapRows.slice(-3);
   const earlierSnaps = snapRows.slice(0, -3);
   const shareFor = s => {
@@ -31,14 +34,17 @@ function auditPlayer({ player, studyPlayer, snapsByGame = {}, rosterHistory = []
     Number(g.week) > priorWeek && Number(g.week) < Number(week) &&
     [g.home_team, g.away_team].map(x => String(x || '').toUpperCase()).includes(String(priorTeam || '').toUpperCase()) &&
     String(g.season_type || g.game_type || 'REG').toUpperCase() === 'REG').length : null;
-  const priorRosterHistory = rosterHistory.filter(r => String(r.gsis_id) === id &&
-    Number(r.week) < Number(week));
+  const playerRosterHistory = rosterHistoryByPlayer instanceof Map
+    ? (rosterHistoryByPlayer.get(id) || [])
+    : rosterHistory.filter(r => String(r.gsis_id) === id);
+  const priorRosterHistory = playerRosterHistory.filter(r => Number(r.week) < Number(week));
   const teams = [...new Set([
     ...games.map(g => g.team),
     ...priorRosterHistory.map(r => r.team || r.club),
     player.team,
   ].filter(Boolean).map(String))];
-  const injury = require('./gaps').reconcileInjury({ injuriesRows, rosterRows, gsisId: id, week, kickoffIso });
+  const injury = require('./gaps').reconcileInjury({ injuriesRows, rosterRows, injuryIndex, rosterIndex,
+    gsisId: id, week, kickoffIso });
   const currentRoster = player;
   const currentTeam = currentRoster.team || currentRoster.club || player.team || null;
   const currentWeekSnap = snapRows.find(s => Number(s.week) === Number(week)) || null;
@@ -106,11 +112,14 @@ function verificationPriority(audit) {
   return score;
 }
 
-function auditGameRoster({ roster, study, snapsByGame, rosterHistory, injuriesRows, rosterRows, scheduleByGame, week, kickoffIso }) {
+function auditGameRoster({ roster, study, snapsByGame, snapsByPlayer, rosterHistory,
+  rosterHistoryByPlayer, injuriesRows, rosterRows, injuryIndex, rosterIndex,
+  scheduleByGame, week, kickoffIso }) {
   return (roster || []).map(player => auditPlayer({
-    player, studyPlayer: study?.players?.[player.gsis_id], snapsByGame,
-    rosterHistory: rosterHistory || [], injuriesRows: injuriesRows || [],
-    rosterRows: rosterRows || [], scheduleByGame: scheduleByGame || null, week, kickoffIso, depthRank: player.depth_rank,
+    player, studyPlayer: study?.players?.[player.gsis_id], snapsByGame, snapsByPlayer,
+    rosterHistory: rosterHistory || [], rosterHistoryByPlayer,
+    injuriesRows: injuriesRows || [], rosterRows: rosterRows || [], injuryIndex, rosterIndex,
+    scheduleByGame: scheduleByGame || null, week, kickoffIso, depthRank: player.depth_rank,
   }));
 }
 
