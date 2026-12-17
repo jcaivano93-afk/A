@@ -78,7 +78,8 @@ function parseOfficialInactiveReport({ html, finalUrl, week, homeTeam, awayTeam,
     const section = nextHeading >= 0 ? next.slice(0, nextHeading) : next;
     const names = [...section.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)]
       .map(match => parseListItem(match[1])).filter(Boolean);
-    const unique = [...new Set(names.map(normalizeName).filter(Boolean))];
+    const uniqueDisplayNames = [...new Set(names)];
+    const unique = [...new Set(uniqueDisplayNames.map(normalizeName).filter(Boolean))];
     if (unique.length < MIN_INACTIVES_PER_TEAM) {
       return { ok: false, reason: 'incomplete_inactive_list', team: heading.team, listedCount: unique.length };
     }
