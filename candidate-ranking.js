@@ -35,7 +35,7 @@ const T95 = [null, 12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306,
   2.045, 2.042];
 
 function tCritical95(df) {
-  return df >= 30 ? 1.96 : (T95[df] || 1.96);
+  return df > 30 ? 1.96 : (T95[df] || 1.96);
 }
 
 function playerPropValues(studyPlayer, prop, period) {
