@@ -83,7 +83,8 @@ function actualValueForProp({ prop, playerId, statRow, pbpRows = [] }) {
   }
   let expected, observed = 0, knownYards = 0, longest = null;
   for (const play of pbpRows || []) {
-    if (!play || play.game_id !== statRow?.game_id || play.yards_gained == null && play.receiving_yards == null) continue;
+    if (!play || play.game_id !== statRow?.game_id) continue;
+    if (prop !== 'longest_reception' && (play.yards_gained == null || play.yards_gained === '')) continue;
     let matches = false, yards = null;
     if (prop === 'longest_reception') {
       matches = Number(play.complete_pass) === 1 &&
