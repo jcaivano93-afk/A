@@ -1,0 +1,53 @@
+name: Historical Weeks 1–14 retrospective replay
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gridiron-edge-historical-replay
+  cancel-in-progress: false
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out selected branch
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Run complete regression suite
+        run: npm run test:all
+      - name: Restore validated historical source bundle
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+        run: npm run restore:data
+      - name: Verify source manifest and required historical inputs
+        run: |
+          node - <<'NODE'
+          const fs = require('fs');
+          const m = JSON.parse(fs.readFileSync('data/manifest.json', 'utf8'));
+          if (m.ok !== true || Number(m.season) !== 2026) throw new Error('Expected validated 2026 source manifest');
+          for (const name of ['stats_player','pbp','snap_counts','schedules','weekly_rosters','depth_charts','injuries','ftn_charting','players']) {
+            if (!m.sources?.[name] || !fs.existsSync(`data/${name}.json`)) throw new Error(`Missing historical source: ${name}`);
+          }
+          console.log(JSON.stringify({season:m.season,finishedAt:m.finishedAt,sources:Object.keys(m.sources)},null,2));
+          NODE
+      - name: Run Weeks 1–14 current-scope retrospective reconstruction
+        env:
+          NFL_SEASON: '2026'
+        run: npm run backtest:historical:current-scope
+      - name: Upload report and full candidate ledger
+        uses: actions/upload-artifact@v4
+        with:
+          name: gridiron-edge-weeks-1-14-current-scope-replay
+          path: historical-replay/report.json
+          if-no-files-found: error
+          retention-days: 90
