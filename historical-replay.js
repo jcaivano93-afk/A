@@ -120,7 +120,8 @@ function gradeCandidate(candidate, actual) {
   const last5Side = WF.majoritySide(candidate.last5, threshold);
   const seasonSide = seasonMajority(candidate);
   return {
-    model_recommended: WF.gradeSide(actual, threshold, candidate.recommendedSide),
+    model_recommended: WF.gradeSide(actual, threshold,
+      candidate.recommendedSide === 'yes' ? 'over' : candidate.recommendedSide),
     always_over: WF.gradeSide(actual, threshold, 'over'),
     always_under: WF.gradeSide(actual, threshold, 'under'),
     last5_majority: WF.gradeSide(actual, threshold, last5Side),
