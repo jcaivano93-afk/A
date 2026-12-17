@@ -1,0 +1,54 @@
+'use strict';
+const assert = require('node:assert/strict');
+const G = require('./gaps');
+const { auditPlayer } = require('./player-audit');
+const Adjudication = require('./player-adjudication');
+
+const kickoffIso = '2026-12-20T18:00:00.000Z';
+const now = Date.parse('2026-12-20T16:00:00.000Z');
+const evidence = { ok: true, validated: true, source: 'nflverse injuries',
+  url: 'https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.csv.gz',
+  fetchedAt: '2026-12-20T15:30:00.000Z', rows: 1200 };
+assert.equal(G.validateRefreshEvidence(evidence, { kickoffIso, now }).ok, true);
+assert.throws(() => G.validateRefreshEvidence(null, { kickoffIso, now }), /not completed and validated/);
+assert.throws(() => G.validateRefreshEvidence({ ...evidence, fetchedAt: '2026-12-20T14:00:00.000Z' }, { kickoffIso, now }), /stale/);
+assert.throws(() => G.validateRefreshEvidence({ ...evidence, fetchedAt: '2026-12-20T18:01:00.000Z' }, { kickoffIso, now }), /future/);
+assert.throws(() => G.validateRefreshEvidence({ ...evidence, fetchedAt: kickoffIso }, { kickoffIso, now }), /at or after kickoff/);
+assert.throws(() => G.validateRefreshEvidence({ ...evidence, rows: 0 }, { kickoffIso, now }), /no validated rows/);
+
+const unknown = G.reconcileInjury({ injuriesRows: [], rosterRows: [], gsisId: 'p1', week: 15 });
+assert.equal(unknown.status, 'unknown');
+assert.equal(unknown.playable, null);
+assert.equal(G.eligible({ injury: unknown, team: 'TB', week: 15 }).ok, false);
+
+const active = G.reconcileInjury({ injuriesRows: [], rosterRows: [
+  { gsis_id: 'p1', season: 2026, week: 15, game_status: 'Active' }
+], gsisId: 'p1', week: 15 });
+assert.equal(active.status, 'available');
+assert.equal(active.playable, true);
+assert.equal(G.eligible({ injury: active, team: 'TB', week: 15 }).ok, true);
+
+const out = G.reconcileInjury({ injuriesRows: [
+  { gsis_id: 'p1', season: 2026, week: 15, report_status: 'Out' }
+], rosterRows: [], gsisId: 'p1', week: 15 });
+assert.equal(out.status, 'out');
+assert.equal(G.eligible({ injury: out, team: 'TB', week: 15 }).ok, false);
+
+const player = { gsis_id: 'p1', full_name: 'John Smith', position: 'WR', team: 'TB' };
+const studyPlayer = { position: 'WR', fullGames: [1,2,3,4,5].map(week => ({ week, team: 'TB' })) };
+const audit = auditPlayer({ player, studyPlayer, injuriesRows: [], rosterRows: [], week: 15, scheduleByGame: {} });
+assert.equal(audit.hardOut, false, 'unknown status is a hold, not a hard medical out');
+assert.equal(audit.reviewRequired, true, 'unknown current game status must block candidacy');
+assert.equal(audit.injury.status, 'unknown');
+
+const source = { title: 'John Smith will be active for Sunday', url: 'https://www.buccaneers.com/news/john-smith-status',
+  finalUrl: 'https://www.buccaneers.com/news/john-smith-status', publishedAt: '2026-12-20T14:00:00.000Z',
+  fullText: 'John Smith of the Tampa Bay Buccaneers will be active for Sunday.' };
+const adjudication = Adjudication.adjudicateSources({ audit, sources: [source], kickoffIso });
+assert.equal(adjudication.availabilityConfirmed, true);
+assert.equal(adjudication.cleared, true, 'explicit official pre-kickoff availability can clear unknown status');
+Adjudication.applyAdjudication(audit, adjudication);
+assert.equal(audit.injury.status, 'available');
+assert.equal(audit.reviewRequired, false);
+
+console.log('PASS pregame refresh evidence and player eligibility fail-closed tests');
