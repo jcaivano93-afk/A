@@ -52,6 +52,6 @@ assert.throws(() => normalizeOddsGapSample({ ...base, meta: { ...base.meta,
 assert.throws(() => normalizeOddsGapSample({ ...base, rows: [{ ...base.rows[0], result:'under' }] }), /result mismatch/);
 assert.throws(() => normalizeOddsGapSample({ ...base, rows: [{ ...base.rows[0], league:'nba' }] }), /Unexpected league/);
 assert.throws(() => normalizeOddsGapSample({ ...base, rows: [{ ...base.rows[0], player_id:null }] }), /Missing player_id/);
-assert.deepEqual(Object.keys(MARKET_MAP).sort(), Object.keys(MARKET_MAP).sort());
+assert.equal(MARKET_MAP.player_pass_yds, 'passing_yards');\nassert.equal(MARKET_MAP.player_reception_longest, 'longest_reception');\nassert.equal(MARKET_MAP.player_sacks, 'sacks');\nassert.equal(MARKET_MAP.player_tackles_assists, undefined);
 
 console.log('PASS Odds Gap free-sample schema, market mapping, identity, void, and closing-line grading tests');
