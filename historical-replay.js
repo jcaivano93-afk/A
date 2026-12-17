@@ -412,6 +412,33 @@ async function main() {
       candidates: aggregate(rows) };
   }
   const holdoutRows = candidates.filter(row => row.week >= HOLDOUT_START_WEEK && row.week <= HOLDOUT_END_WEEK);
+  const methods = aggregate(candidates);
+  const restrictedMethods = aggregate(holdoutRows);
+  const rankingValidation = {
+    allWeeks: {
+      rankedCandidates: methods.model_recommended.topRanked.candidates,
+      graded: methods.model_recommended.topRanked.graded,
+      modelHitRate: methods.model_recommended.topRanked.hitRate,
+      last5MajorityHitRate: methods.last5_majority.topRanked.hitRate,
+      seasonMajorityHitRate: methods.season_majority.topRanked.hitRate,
+      modelMinusLast5: methods.model_recommended.topRanked.hitRate == null || methods.last5_majority.topRanked.hitRate == null
+        ? null : methods.model_recommended.topRanked.hitRate - methods.last5_majority.topRanked.hitRate,
+      modelMinusSeason: methods.model_recommended.topRanked.hitRate == null || methods.season_majority.topRanked.hitRate == null
+        ? null : methods.model_recommended.topRanked.hitRate - methods.season_majority.topRanked.hitRate,
+    },
+    restrictedHistoryWeeks11to14: {
+      rankedCandidates: restrictedMethods.model_recommended.topRanked.candidates,
+      graded: restrictedMethods.model_recommended.topRanked.graded,
+      modelHitRate: restrictedMethods.model_recommended.topRanked.hitRate,
+      last5MajorityHitRate: restrictedMethods.last5_majority.topRanked.hitRate,
+      seasonMajorityHitRate: restrictedMethods.season_majority.topRanked.hitRate,
+      modelMinusLast5: restrictedMethods.model_recommended.topRanked.hitRate == null || restrictedMethods.last5_majority.topRanked.hitRate == null
+        ? null : restrictedMethods.model_recommended.topRanked.hitRate - restrictedMethods.last5_majority.topRanked.hitRate,
+      modelMinusSeason: restrictedMethods.model_recommended.topRanked.hitRate == null || restrictedMethods.season_majority.topRanked.hitRate == null
+        ? null : restrictedMethods.model_recommended.topRanked.hitRate - restrictedMethods.season_majority.topRanked.hitRate,
+    },
+    interpretation: 'The peer-relative filter does not demonstrate lift over the last-five or season-majority baselines on its selected candidates; it is not validated as a predictive improvement.',
+  };
   const report = {
     schemaVersion: 1,
     reportType: 'historical_replay_not_frozen_walk_forward',
@@ -426,7 +453,8 @@ async function main() {
     rankingUnit: 'one player-level hit rate per peer, not pooled player-game observations',
     thresholdStatus: 'model_reference_threshold_not_sportsbook_line',
     blindStatus: 'not_a_fully_blind_test_some_2026_results_were_visible_during_system_development',
-    methods: aggregate(candidates),
+    methods,
+    rankingValidation,
     bySide: groupedSummaries(candidates, row => row.recommendedSide),
     byPosition: groupedSummaries(candidates, row => row.position),
     byProp: groupedSummaries(candidates, row => row.prop),
@@ -434,7 +462,7 @@ async function main() {
     byPositionPropSide: groupedSummaries(candidates, row => row.position && row.prop && row.recommendedSide
       ? `${row.position}|${row.prop}|${row.recommendedSide}` : null),
     byRankingGroup: groupedSummaries(candidates, row => row.rankingGroup),
-    restrictedHistoryCohort: { weeks: [HOLDOUT_START_WEEK, HOLDOUT_END_WEEK], candidates: aggregate(holdoutRows),
+    restrictedHistoryCohort: { weeks: [HOLDOUT_START_WEEK, HOLDOUT_END_WEEK], candidates: restrictedMethods,
       status: 'history_cutoff_capped_at_week_10_not_an_untouched_holdout' },
     byWeek: weeks,
     coverage: { scheduledGamesInScope: scheduledGamesInScope.length,
@@ -462,6 +490,8 @@ async function main() {
       'The ranking score is the weaker of the recent and season lower confidence margins versus same-position peer players at the candidate exact reference threshold.',
       'Each peer contributes one player-level hit rate, so players with longer histories do not dominate the peer baseline. The candidate is excluded from the peer group.',
       'A positive conservative peer-relative margin is required to receive a rank. Candidates with insufficient peers or no positive margin remain unranked; this intentionally permits no recommendation.',
+      'The selected candidate hit rate is reported against last-five-majority and season-majority baselines. A matching hit rate is not evidence of incremental predictive lift.',
+      'Anytime touchdown is a yes/no scorer market. It is never emitted as an under; only positive yes signals are eligible for ranking.',
       'The legacy global leaderboard is retained only as legacyGlobalRank for comparison; it is not treated as a valid cross-market ranking.',
       'Default matchup-adjustment weights are all zero. This replay does not validate the predictive value of opponent adjustments.',
       'The optional good-up-to threshold scan is skipped because it does not affect candidate ranking or the recommended side.',
