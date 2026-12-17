@@ -317,6 +317,7 @@ function buildDepthChartLinkageAudit(raw) {
     playerIdFoundButPositionMismatch: 0, playerIdNotFound: 0, gamesAudited: 0,
     gamesWithoutValidKickoff: 0, timestampedSnapshotsSelected: 0 };
   const examples = [], rosterRows = [];
+  const mismatchByRosterPosition = {}, mismatchByPositionPair = {}, missingByRosterPosition = {};
   const depthChartsByTeam = new Map();
   for (const row of raw.depth_charts) {
     const team = String(row.team || row.club_code || '').toUpperCase();
@@ -349,13 +350,20 @@ function buildDepthChartLinkageAudit(raw) {
     for (const key of ['rosterRows','rosterRowsWithId','missingRosterId','distinctDepthChartPlayerIds',
       'rosterRowsWithPlayerIdFoundInDepthCharts','exactPlayerIdAndPositionMatches','exactMatchesWithNumericRank',
       'playerIdFoundButPositionMismatch','playerIdNotFound']) totals[key] += audit.join[key] || 0;
-    if (examples.length < 8) examples.push(...audit.join.unmatchedExamples.slice(0, 8 - examples.length));
+    for (const [key, count] of Object.entries(audit.join.mismatchByRosterPosition || {}))
+      mismatchByRosterPosition[key] = (mismatchByRosterPosition[key] || 0) + count;
+    for (const [key, count] of Object.entries(audit.join.mismatchByPositionPair || {}))
+      mismatchByPositionPair[key] = (mismatchByPositionPair[key] || 0) + count;
+    for (const [key, count] of Object.entries(audit.join.missingByRosterPosition || {}))
+      missingByRosterPosition[key] = (missingByRosterPosition[key] || 0) + count;
+    if (examples.length < 20) examples.push(...audit.join.unmatchedExamples.slice(0, 20 - examples.length));
     rosterRows.push(...gameRosters);
   }
   return {
     weeklyRoster: sourceFieldProfile(rosterRows),
     depthCharts: sourceFieldProfile(raw.depth_charts),
-    join: { ...totals, unmatchedExamples: examples },
+    join: { ...totals, mismatchByRosterPosition, mismatchByPositionPair,
+      missingByRosterPosition, unmatchedExamples: examples },
     interpretation: '2026 timestamped depth-chart snapshots are selected separately for each game using only records with dt at or before kickoff; joins are diagnostic context, not participation evidence.'
   };
 }
