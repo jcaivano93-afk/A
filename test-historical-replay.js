@@ -28,6 +28,15 @@ const target = { game_id: 'target', kickoff_iso: '2026-10-01T17:00:00Z',
   home_score: 20, away_score: 17, game_type: 'REG' };
 const prior = { game_id: 'prior', kickoff_iso: '2026-09-25T17:00:00Z',
   home_score: 14, away_score: 10, game_type: 'REG' };
+const sameWeekEarlier = { game_id: 'sameEarlier', week: 4, kickoff_iso: '2026-10-01T13:00:00Z',
+  home_score: 14, away_score: 10, game_type: 'REG' };
+const sameWeekLater = { game_id: 'sameLater', week: 4, kickoff_iso: '2026-10-01T20:00:00Z',
+  home_score: null, away_score: null, game_type: 'REG' };
+const filteredSchedule = H.historicalScheduleForTarget(
+  { game_id: 'target', week: 4 }, { prior: { ...prior, week: 3 },
+    target: { ...target, week: 4 }, sameEarlier, sameLater });
+assert.deepEqual(Object.keys(filteredSchedule).sort(), ['prior', 'target'],
+  'same-week games are excluded when no verified final timestamp is available');
 assert.deepEqual(H.assertCutoff(target, target, { prior, target }, {
   targetGameId: 'target', targetKickoffIso: target.kickoff_iso,
   eligibleGameIds: ['prior'], cutoffWeek: 3, holdoutApplied: false,
