@@ -1,6 +1,6 @@
 'use strict';
 const assert = require('node:assert/strict');
-const { wilsonLowerBound, sideEvidence, rankCandidates } = require('./candidate-ranking');
+const { wilsonLowerBound, sideEvidence, rankCandidates, rankWithinComparableGroups } = require('./candidate-ranking');
 const P = require('./picks');
 const T = require('./tuning');
 
@@ -24,6 +24,27 @@ assert.deepEqual(rankCandidates([a, b], 'over').map(x => x.player.name), ['B', '
 
 const noEvidence = { player: { name: 'C' }, recommendedSide: 'over', evidence: {} };
 assert.equal(rankCandidates([a, noEvidence])[1].player.name, 'C');
+
+const grouped = rankWithinComparableGroups([
+  { player: { name: 'WR A', position: 'WR' }, prop: 'receiving_yards', recommendedSide: 'over',
+    evidence: { over: { recent: { wilsonLower: 0.3, rate: 0.6, n: 5 }, season: { wilsonLower: 0.2, rate: 0.6, n: 20 } } },
+    historicalEvidenceRank: 1 },
+  { player: { name: 'WR B', position: 'WR' }, prop: 'receiving_yards', recommendedSide: 'over',
+    evidence: { over: { recent: { wilsonLower: 0.5, rate: 0.8, n: 5 }, season: { wilsonLower: 0.3, rate: 0.7, n: 20 } } },
+    historicalEvidenceRank: 2 },
+  { player: { name: 'WR C', position: 'WR' }, prop: 'longest_reception', recommendedSide: 'over',
+    evidence: { over: { recent: { wilsonLower: 0.4, rate: 0.8, n: 5 }, season: { wilsonLower: 0.2, rate: 0.7, n: 20 } } },
+    historicalEvidenceRank: 3 },
+]);
+assert.equal(grouped.find(x => x.player.name === 'WR B').historicalEvidenceRank, 1);
+assert.equal(grouped.find(x => x.player.name === 'WR A').historicalEvidenceRank, 2);
+assert.equal(grouped.find(x => x.player.name === 'WR C').historicalEvidenceRank, 1,
+  'a different market must have its own ranking group and leader');
+assert.equal(grouped.find(x => x.player.name === 'WR B').rankingGroup, 'WR|receiving_yards|over');
+assert.equal(grouped.find(x => x.player.name === 'WR C').rankingGroup, 'WR|longest_reception|over');
+assert.equal(grouped.filter(x => x.historicalEvidenceRank === 1).length, 2,
+  'distinct prop markets must not be collapsed into one global winner');
+
 const lowVolume = P.buildCandidate({
   player: { gsis_id: 'low-volume-qb', full_name: 'Low Volume QB', position: 'QB', team: 'AAA' },
   prop: 'passing_yards',
