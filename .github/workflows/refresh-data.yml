@@ -9,6 +9,12 @@ on:
     - cron: '15 17 * * 0'
     - cron: '25 20 * * 0'
     - cron: '20 0 * * 1,2,5'
+    # Serverless deployments cannot keep Node timers alive. Poll game windows
+    # every 15 minutes, refresh injury/roster feeds, then run the snapshot freezer.
+    # UTC daytime windows cover Saturday/Sunday kickoffs (including international games).
+    - cron: '*/15 12-23 * * 0,6'
+    # UTC overnight windows cover late Saturday/Sunday, Thursday and Monday games.
+    - cron: '*/15 0-2 * * 0,1,2,5'
 
 permissions:
   contents: read
