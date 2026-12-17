@@ -12,7 +12,7 @@ const WF = require('./walk-forward');
 const PlayerAudit = require('./player-audit');
 const { isExcludedPlayer } = require('./prop-catalog');
 const { DEFAULT_WEIGHTS } = require('./tuning');
-const { wilsonLowerBound } = require('./candidate-ranking');
+const { wilsonLowerBound, rankWithinComparableGroups } = require('./candidate-ranking');
 
 const DATA = path.join(__dirname, 'data');
 const OUT = path.join(__dirname, 'historical-replay');
@@ -348,7 +348,8 @@ function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes })
     gameCtx: { roof: game.roof, spread: game.spread_line, homeTeam: game.home_team, awayTeam: game.away_team },
     tdContext: target.tdContext, pbpByGame: target.pbpByGame, ftnByGame: target.ftnByGame,
     playersByGsis: STATE.PLAYERS_BY_GSIS, skipGoodUpto: true }) : null;
-  const candidates = pick?.candidateProps?.length ? pick.candidateProps : (pick ? [pick] : []);
+  const legacyCandidates = pick?.candidateProps?.length ? pick.candidateProps : (pick ? [pick] : []);
+  const candidates = rankWithinComparableGroups(legacyCandidates);
   const actualByPlayer = new Map((statsByGame[game.game_id] || []).map(row => [String(row.gsis_id || ''), row]));
   const records = candidates.map((candidate, index) => {
     const playerId = String(candidate.player?.gsis_id || '');
@@ -360,6 +361,8 @@ function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes })
       evidenceMode: 'retrospective_reconstruction_not_contemporaneous_frozen_prediction',
       sourceAsOfKickoff: false, cutoffAudit,
       candidateRank: Number(candidate.historicalEvidenceRank || index + 1),
+      legacyGlobalRank: candidate.legacyGlobalRank == null ? null : Number(candidate.legacyGlobalRank),
+      rankingGroup: candidate.rankingGroup || null,
       playerId, player: candidate.player?.full_name || candidate.player?.name || playerId,
       team: candidate.player?.team || null, position: candidate.player?.position || null,
       prop: candidate.prop, referenceThreshold: candidate.usualNumber,
@@ -412,6 +415,8 @@ async function main() {
     modelVersion: process.env.GITHUB_SHA || null,
     sourceVintage,
     probabilityStatus: 'not_calibrated',
+    rankingPolicy: 'within_position_prop_side_groups_wilson_lower_bound_v1',
+    rankingInterpretation: 'Candidates are ranked only against the same position, prop market and recommended side. Group leaders are not a single cross-market best bet.',
     thresholdStatus: 'model_reference_threshold_not_sportsbook_line',
     blindStatus: 'not_a_fully_blind_test_some_2026_results_were_visible_during_system_development',
     methods: aggregate(candidates),
@@ -421,6 +426,7 @@ async function main() {
     byPropSide: groupedSummaries(candidates, row => row.prop && row.recommendedSide ? `${row.prop}|${row.recommendedSide}` : null),
     byPositionPropSide: groupedSummaries(candidates, row => row.position && row.prop && row.recommendedSide
       ? `${row.position}|${row.prop}|${row.recommendedSide}` : null),
+    byRankingGroup: groupedSummaries(candidates, row => row.rankingGroup),
     restrictedHistoryCohort: { weeks: [HOLDOUT_START_WEEK, HOLDOUT_END_WEEK], candidates: aggregate(holdoutRows),
       status: 'history_cutoff_capped_at_week_10_not_an_untouched_holdout' },
     byWeek: weeks,
@@ -446,7 +452,10 @@ async function main() {
       'Player audits requiring verification are held; this historical replay does not run retrospective web/news searches.',
       'All generated thresholds are model reference thresholds, not sportsbook lines. Hit rates are not calibrated probabilities or ROI.',
       'Candidate records from the same game/player are correlated and are not independent betting opportunities.',
-      'The current candidate ranker orders by historical-consistency evidence; default matchup-adjustment weights are all zero. This replay does not validate the predictive value of opponent adjustments.',
+      'Ranking is evaluated within comparable position/prop/side groups because raw hit-rate confidence bounds are not comparable across different markets. A group leader is not a single cross-market best bet.',
+      'Within each group, ordering uses recent and season Wilson lower bounds; it is historical consistency evidence, not a calibrated probability or expected value.',
+      'The former global leaderboard is retained as legacyGlobalRank for comparison only; it is not treated as a valid cross-market ranking.',
+      'Default matchup-adjustment weights are all zero. This replay does not validate the predictive value of opponent adjustments.',
       'The optional good-up-to threshold scan is skipped because it does not affect candidate ranking or the recommended side.',
       'Default model weights are used; no tuned weights or post-season fit is loaded.',
     ],
