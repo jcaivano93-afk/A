@@ -31,12 +31,15 @@ function auditPlayer({ player, studyPlayer, snapsByGame = {}, rosterHistory = []
     Number(g.week) > priorWeek && Number(g.week) < Number(week) &&
     [g.home_team, g.away_team].map(x => String(x || '').toUpperCase()).includes(String(priorTeam || '').toUpperCase()) &&
     String(g.season_type || g.game_type || 'REG').toUpperCase() === 'REG').length : null;
+  const priorRosterHistory = rosterHistory.filter(r => String(r.gsis_id) === id &&
+    Number(r.week) < Number(week));
   const teams = [...new Set([
     ...games.map(g => g.team),
-    ...rosterHistory.filter(r => String(r.gsis_id) === id).map(r => r.team || r.club),
+    ...priorRosterHistory.map(r => r.team || r.club),
+    player.team,
   ].filter(Boolean).map(String))];
   const injury = require('./gaps').reconcileInjury({ injuriesRows, rosterRows, gsisId: id, week, kickoffIso });
-  const currentRoster = rosterHistory.find(r => String(r.gsis_id) === id && Number(r.week) === Number(week)) || player;
+  const currentRoster = player;
   const currentTeam = currentRoster.team || currentRoster.club || player.team || null;
   const currentWeekSnap = snapRows.find(s => Number(s.week) === Number(week)) || null;
   const currentPosition = String(player.position || studyPlayer?.position || '').toUpperCase();
