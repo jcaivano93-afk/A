@@ -12,6 +12,7 @@ const rows = normalizeStats([
     punt_returns: 0, kickoff_returns: 0,
     fumble_recovery_own: 0, fumble_recovery_opp: 0,
     sack_fumbles_lost: 0, rushing_fumbles_lost: 0, receiving_fumbles_lost: 0,
+    fumbles_lost_total: 99, // not an nflverse player-stats dictionary field
   },
   {
     gsis_id: 'unknown-components',
