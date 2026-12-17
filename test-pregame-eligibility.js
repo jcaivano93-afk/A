@@ -11,8 +11,8 @@ const evidence = { ok: true, validated: true, source: 'nflverse injuries',
   fetchedAt: '2026-12-20T15:30:00.000Z', rows: 1200, targetWeek: 15, rosterSource: 'nflverse weekly_rosters', rosterFetchedAt: '2026-12-20T14:00:00.000Z', rosterRows: 1800 };
 assert.equal(G.validateRefreshEvidence(evidence, { kickoffIso, targetWeek: 15, now }).ok, true);
 assert.throws(() => G.validateRefreshEvidence(null, { kickoffIso, targetWeek: 15, now }), /not completed and validated/);
-assert.throws(() => G.validateRefreshEvidence({ ...evidence, fetchedAt: '2026-12-20T14:00:00.000Z' }, { kickoffIso, now }), /stale/);
-assert.throws(() => G.validateRefreshEvidence({ ...evidence, fetchedAt: '2026-12-20T18:01:00.000Z' }, { kickoffIso, now }), /future/);
+assert.throws(() => G.validateRefreshEvidence({ ...evidence, fetchedAt: '2026-12-20T14:00:00.000Z' }, { kickoffIso, targetWeek: 15, now }), /stale/);
+assert.throws(() => G.validateRefreshEvidence({ ...evidence, fetchedAt: '2026-12-20T18:01:00.000Z' }, { kickoffIso, targetWeek: 15, now }), /future/);
 assert.throws(() => G.validateRefreshEvidence({ ...evidence, fetchedAt: kickoffIso }, { kickoffIso, targetWeek: 15, now: Date.parse('2026-12-20T18:01:00.000Z') }), /at or after kickoff/);
 assert.throws(() => G.validateRefreshEvidence({ ...evidence, rows: 0 }, { kickoffIso, targetWeek: 15, now }), /no validated rows/);
 assert.throws(() => G.validateRefreshEvidence({ ...evidence, targetWeek: 14 }, { kickoffIso, targetWeek: 15, now }), /does not identify the target game week/);
