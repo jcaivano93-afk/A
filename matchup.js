@@ -20,14 +20,15 @@ function buildAllProps({ player, sp, pick, study }) {
     const knownLast5 = last5.filter(isKnownNumber).map(Number);
     const med = median(knownLast5);
     const usual = prop === 'anytime_td' ? 0.5 : (med == null ? null : Math.ceil(med * 2) / 2);
-    const hitRate = knownLast5.length && usual != null
-      ? +(knownLast5.filter(v => v > usual).length / knownLast5.length).toFixed(2) : null;
+    const decisive = knownLast5.filter(v => v !== usual);
+    const hitRate = decisive.length && usual != null
+      ? +(decisive.filter(v => v > usual).length / decisive.length).toFixed(2) : null;
     const P = require('./picks');
     let chance = null;
     if (prop === 'anytime_td' && knownLast5.length) chance = pick.tdModel === 'v2' && pick.tdBreakdown ? pick.chance : P.anytimeTdChance(t);
     else if (usual != null) {
       const raw = P.rawChanceOver(prop, usual, t);
-      chance = P.blendWithTrust(raw, study.propTrust, prop);
+      chance = raw;
     }
     out.push({ prop, usual, projection: t.weightedMean, chance: chance == null ? null : +chance.toFixed(3),
       label: chance == null ? P.labelFor(null) : P.labelFor(chance), last5, last5Mean: t.last5Mean,
@@ -62,9 +63,9 @@ function buildMatchup({ study, pick, gameId, pbpByGame, ftnByGame, players }) {
   return { gameId, pick, form, opponent, across, setup, allProps };
 }
 function combineProbabilities(picks) {
-  const p = picks.reduce((acc, x) => acc * (x.chance ?? 0), 1), byGame = {};
+  const byGame = {};
   for (const x of picks) byGame[x.gameId] = (byGame[x.gameId] || 0) + 1;
   const correlatedGames = Object.keys(byGame).filter(g => byGame[g] > 1);
-  return { combined: +p.toFixed(4), combinedPct: +(p * 100).toFixed(1), independenceAssumed: true, correlatedGames, warning: correlatedGames.length ? `Picks in ${correlatedGames.length} shared game(s) are correlated.` : null };
+  return { combined: null, combinedPct: null, disabled: true, correlatedGames, warning: 'Combined probability is disabled: historical side rates are not calibrated forward probabilities and must not be multiplied.' };
 }
 module.exports = { buildMatchup, buildAllProps, combineProbabilities };
