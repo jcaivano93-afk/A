@@ -12,6 +12,7 @@ const WF = require('./walk-forward');
 const PlayerAudit = require('./player-audit');
 const { isExcludedPlayer } = require('./prop-catalog');
 const { DEFAULT_WEIGHTS } = require('./tuning');
+const { wilsonLowerBound } = require('./candidate-ranking');
 
 const DATA = path.join(__dirname, 'data');
 const OUT = path.join(__dirname, 'historical-replay');
@@ -66,9 +67,7 @@ function summarize(rows, method, scope = 'all_candidates') {
   const graded = hits + misses;
   return { method, scope, candidates: selected.length, graded, hits, misses, pushes,
     missingActual, invalid, hitRate: graded ? hits / graded : null,
-    wilsonLower95: WF.summarize([], method).wilsonLower95 === null
-      ? require('./candidate-ranking').wilsonLowerBound(hits, graded)
-      : require('./candidate-ranking').wilsonLowerBound(hits, graded) };
+    wilsonLower95: wilsonLowerBound(hits, graded) };
 }
 function aggregate(records) {
   const methods = ['model_recommended','always_over','last5_majority','season_majority'];
