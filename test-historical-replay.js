@@ -23,6 +23,14 @@ assert.deepEqual({ candidates: all.candidates, graded: all.graded, hits: all.hit
   misses: all.misses, pushes: all.pushes, missingActual: all.missingActual, hitRate: all.hitRate },
 { candidates: 4, graded: 2, hits: 1, misses: 1, pushes: 1, missingActual: 1, hitRate: 0.5 });
 assert.equal(H.summarize(rows, 'model_recommended', 'top_ranked').candidates, 2);
+const split = H.groupedSummaries([
+  { recommendedSide: 'over', position: 'WR', prop: 'receiving_yards',
+    candidateRank: 1, outcomes: { model_recommended: { status: 'hit' } } },
+  { recommendedSide: 'under', position: 'RB', prop: 'rushing_yards',
+    candidateRank: 1, outcomes: { model_recommended: { status: 'miss' } } },
+], row => row.recommendedSide);
+assert.equal(split.over.allCandidates.hits, 1);
+assert.equal(split.under.allCandidates.misses, 1);
 
 const target = { game_id: 'target', kickoff_iso: '2026-10-01T17:00:00Z',
   home_score: 20, away_score: 17, game_type: 'REG' };
