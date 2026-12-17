@@ -536,7 +536,9 @@ async function main() {
       gamesWithNoCandidates: replayed.filter(x => x.candidateCount === 0).length,
       cutoffFailures: 0,
       totalEligiblePlayers: replayed.reduce((n,x)=>n+x.eligiblePlayerCount,0),
-      totalRosterRows: replayed.reduce((n,x)=>n+x.rosterCount,0),\n      totalConfirmedParticipants: replayed.reduce((n,x)=>n+(x.participantCount || 0),0),\n      participation: replayed.reduce((out,x)=>{ for(const [k,v] of Object.entries(x.participationAudit || {})) out[k]=(out[k]||0)+v; return out; },{}),
+      totalRosterRows: replayed.reduce((n,x)=>n+x.rosterCount,0),
+      totalConfirmedParticipants: replayed.reduce((n,x)=>n+(x.participantCount || 0),0),
+      participation: replayed.reduce((out,x)=>{ for(const [k,v] of Object.entries(x.participationAudit || {})) out[k]=(out[k]||0)+v; return out; },{}),
       holds: replayed.reduce((out,x)=>{ for(const [k,v] of Object.entries(x.holds)) out[k]=(out[k]||0)+v; return out; },{}) },
     notes: [
       'This is a retrospective reconstruction using currently available historical datasets, not an immutable pregame prediction.',
@@ -545,7 +547,10 @@ async function main() {
       'Same-week games are conservatively excluded from the replay history because the schedule source does not provide a verified final timestamp proving they ended before a later same-day kickoff.',
       'Weeks 11–14 use the repository restricted-history cutoff (history capped at Week 10), but are not an untouched holdout because the implementation was developed after those games and some outcomes were previously examined.',
       'Weeks 1–10 are development replay, not an untouched blind test. Prior development exposure to some season results is known.',
-      'Target-game snaps and box-score production are postgame diagnostics only; they do not select or exclude historical pregame candidates. Participation evidence is reported separately to audit weekly-roster coverage.',\n      'Depth-chart rank is retained as contextual evidence for participants; it is not used alone to infer actual participation.',\n      'A player with no snap or box-score evidence is classified as no participation evidence, not conclusively inactive; incomplete source coverage remains a limitation.',\n      'Availability is fail-closed: out, doubtful, questionable and unknown statuses are not treated as healthy; missing injury records remain unknown.',
+      'Target-game snaps and box-score production are postgame diagnostics only; they do not select or exclude historical pregame candidates. Participation evidence is reported separately to audit weekly-roster coverage.',
+      'Depth-chart rank is retained as contextual evidence for participants; it is not used alone to infer actual participation.',
+      'A player with no snap or box-score evidence is classified as no participation evidence, not conclusively inactive; incomplete source coverage remains a limitation.',
+      'Availability is fail-closed: out, doubtful, questionable and unknown statuses are not treated as healthy; missing injury records remain unknown.',
       'Player audits requiring verification are held; this historical replay does not run retrospective web/news searches.',
       'Only current ACTIVE_RESEARCH_PROPS_BY_POS markets are included; the broader catalog is excluded.',
       'The current four-usable-appearance eligibility gate is unchanged. Zero-coverage weeks remain explicit.',
@@ -594,8 +599,10 @@ async function main() {
     '## Important interpretation',
     '',
     'This is not a fully blind test or a true walk-forward result. Current historical source files are used to reconstruct each target cutoff; the report is explicitly retrospective. Weeks 11–14 are reported separately because the historical information cutoff is capped at Week 10; this is not an untouched holdout.',
-  ].join('\n');
-  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
+  ].join('
+');
+  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '
+');
   console.log('HISTORICAL_REPLAY_COVERAGE ' + JSON.stringify(report.coverage));
   console.log('HISTORICAL_REPLAY_RESULTS ' + JSON.stringify(report.methods));
   console.log('HISTORICAL_REPLAY_RESTRICTED_HISTORY ' + JSON.stringify(report.restrictedHistoryCohort));
