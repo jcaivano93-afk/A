@@ -682,6 +682,12 @@ function buildTargetGameStudy({ targetGame, scheduleByGame, stats, snapsByGame, 
   const eligibleSet = new Set(eligibleGameIds);
   const eligibleStats = (stats || []).filter(row => eligibleSet.has(String(row.game_id)));
   const eligiblePbp = (pbp || []).filter(row => eligibleSet.has(String(row.game_id)));
+  // Position labels for historical PBP interpretation must come from the
+  // eligible pregame information set, not the latest roster in the full season.
+  const eligiblePlayersPos = {};
+  for (const row of eligibleStats) {
+    if (row.gsis_id && row.position) eligiblePlayersPos[String(row.gsis_id)] = String(row.position).toUpperCase();
+  }
   const eligibleSnapsByGame = {};
   for (const gameId of eligibleGameIds) {
     if (snapsByGame?.[gameId]) eligibleSnapsByGame[gameId] = snapsByGame[gameId];
@@ -690,7 +696,7 @@ function buildTargetGameStudy({ targetGame, scheduleByGame, stats, snapsByGame, 
   const study = buildStudy({
     stats: eligibleStats, snapsByGame: eligibleSnapsByGame,
     scheduleByGame: eligibleScheduleByGame, currentWeek: targetWeek,
-    cutoffWeek, pbp: eligiblePbp, playersPos,
+    cutoffWeek, pbp: eligiblePbp, playersPos: eligiblePlayersPos,
   });
   study.pregameCutoff = {
     policy: 'completed_regular_season_games_strictly_before_target_kickoff',
@@ -704,7 +710,7 @@ function buildTargetGameStudy({ targetGame, scheduleByGame, stats, snapsByGame, 
     builtAt: study.builtAt,
   };
   return { study, eligibleGameIds, eligibleGames, stats: eligibleStats, pbp: eligiblePbp,
-    snapsByGame: eligibleSnapsByGame, scheduleByGame: eligibleScheduleByGame };
+    snapsByGame: eligibleSnapsByGame, scheduleByGame: eligibleScheduleByGame, playersPos: eligiblePlayersPos };
 }
 
 function loadStudy() { try { return JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')); } catch (e) { return null; } }
