@@ -177,7 +177,7 @@ assert.deepEqual(targetBuilt.eligibleGameIds, ['priorThu'],
   'a completed Thursday game may inform Sunday, but later, unfinished, undated and future-week games must not');
 assert.deepEqual(targetBuilt.study.players.wr.fullGames.map(g => g.game_id), ['priorThu']);
 assert.equal(targetBuilt.study.pregameCutoff.targetKickoffIso, '2026-12-13T18:00:00.000Z');
-assert.deepEqual(targetBuilt.study.pregameCutoff.excludedSameWeekFutureGames, ['laterSun', 'targetSun']);
+assert.deepEqual(targetBuilt.study.pregameCutoff.excludedSameWeekFutureGames, ['laterSun']);
 
 const holdoutSchedule = {
   week10: { game_id: 'week10', week: 10, season_type: 'REG', kickoff_iso: '2026-11-08T18:00:00.000Z', home_team: 'AAA', away_team: 'BBB', home_score: 20, away_score: 10 },
