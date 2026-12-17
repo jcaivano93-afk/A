@@ -532,6 +532,24 @@ function auditGameParticipation(roster, snapsByGame = {}, statsRows = []) {
   } };
 }
 
+function auditMarketWatchlist(players = [], { homeTeam, awayTeam, availabilityForPlayer = () => null } = {}) {
+  const allowedTeams = new Set([homeTeam, awayTeam].map(team => String(team || '').toUpperCase()));
+  return (players || []).map(player => {
+    const availability = availabilityForPlayer(player) || {};
+    const team = String(player.team || '').toUpperCase();
+    return { gsis_id: player.gsis_id || null,
+      name: player.full_name || player.player_name || player.name || null,
+      team: player.team || null, position: player.position || null,
+      depth_rank: player.depth_rank ?? null, bettingRole: player.bettingRole || null,
+      evidence: player.bettingRoleEvidence || null,
+      priorDefensiveSnaps: player.priorDefensiveSnaps ?? null,
+      pregameAvailabilityStatus: availability.status || 'unknown',
+      teamBelongsToMatchup: allowedTeams.has(team),
+      marketStatus: 'not_verified_requires_sportsbook_listing' };
+  }).sort((a, b) => String(a.team).localeCompare(String(b.team)) ||
+    String(a.position).localeCompare(String(b.position)) || String(a.name).localeCompare(String(b.name)));
+}
+
 function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes }) {
   const target = targetContextForGame(game.game_id);
   const cutoffAudit = assertCutoff(game, game, STATE.SCHEDULE_BY_GAME, target.study?.pregameCutoff);
@@ -619,33 +637,18 @@ function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes })
           pregameAvailabilityStatus: availability?.status || 'unknown' };
       }).sort((a, b) => String(a.team).localeCompare(String(b.team)) ||
         String(a.position).localeCompare(String(b.position)) || String(a.name).localeCompare(String(b.name))),
-      defensiveSnapRoleWatch: bettingUniverse.defensiveSackResearch.map(player => {
-        const availability = G.reconcileInjury({ injuriesRows: STATE.INJURIES,
+      defensiveSnapRoleWatch: auditMarketWatchlist(bettingUniverse.defensiveSackResearch, {
+        homeTeam: game.home_team, awayTeam: game.away_team,
+        availabilityForPlayer: player => G.reconcileInjury({ injuriesRows: STATE.INJURIES,
           rosterRows: STATE.ROSTERS, injuryIndex: indexes.injuryIndex, rosterIndex: indexes.rosterIndex,
-          gsisId: player.gsis_id, week: Number(game.week), kickoffIso: game.kickoff_iso });
-        return { gsis_id: player.gsis_id, name: player.full_name || player.player_name || player.name || null,
-          team: player.team || null, position: player.position || null, depth_rank: player.depth_rank ?? null,
-          bettingRole: player.bettingRole, evidence: player.bettingRoleEvidence,
-          priorDefensiveSnaps: player.priorDefensiveSnaps ?? null,
-          pregameAvailabilityStatus: availability.status || 'unknown',
-          teamBelongsToMatchup: [game.home_team, game.away_team].map(x => String(x).toUpperCase())
-            .includes(String(player.team || '').toUpperCase()),
-          marketStatus: 'not_verified_requires_sportsbook_listing' };
-      }).sort((a, b) => String(a.team).localeCompare(String(b.team)) ||
-        String(a.position).localeCompare(String(b.position)) || String(a.name).localeCompare(String(b.name))),
-      startingKickerRoleWatch: bettingUniverse.kickerFieldGoalResearch.map(player => {
-        const availability = G.reconcileInjury({ injuriesRows: STATE.INJURIES,
+          gsisId: player.gsis_id, week: Number(game.week), kickoffIso: game.kickoff_iso })
+      }),
+      startingKickerRoleWatch: auditMarketWatchlist(bettingUniverse.kickerFieldGoalResearch, {
+        homeTeam: game.home_team, awayTeam: game.away_team,
+        availabilityForPlayer: player => G.reconcileInjury({ injuriesRows: STATE.INJURIES,
           rosterRows: STATE.ROSTERS, injuryIndex: indexes.injuryIndex, rosterIndex: indexes.rosterIndex,
-          gsisId: player.gsis_id, week: Number(game.week), kickoffIso: game.kickoff_iso });
-        return { gsis_id: player.gsis_id, name: player.full_name || player.player_name || player.name || null,
-          team: player.team || null, position: player.position || null, depth_rank: player.depth_rank ?? null,
-          bettingRole: player.bettingRole, evidence: player.bettingRoleEvidence,
-          pregameAvailabilityStatus: availability.status || 'unknown',
-          teamBelongsToMatchup: [game.home_team, game.away_team].map(x => String(x).toUpperCase())
-            .includes(String(player.team || '').toUpperCase()),
-          marketStatus: 'not_verified_requires_sportsbook_listing' };
-      }).sort((a, b) => String(a.team).localeCompare(String(b.team)) ||
-        String(a.position).localeCompare(String(b.position)) || String(a.name).localeCompare(String(b.name))),
+          gsisId: player.gsis_id, week: Number(game.week), kickoffIso: game.kickoff_iso })
+      }).map(player => ({ ...player, priorDefensiveSnaps: null })),
       defensiveSnapRoleWatchCount: bettingUniverse.defensiveSackResearch.length,
       startingKickerRoleWatchCount: bettingUniverse.kickerFieldGoalResearch.length,
       teamAssignmentMismatchCount: [
@@ -840,5 +843,5 @@ if (require.main === module) {
   catch (error) { console.error('Historical replay failed:', error); process.exit(1); }
 }
 
-module.exports = { auditDepthChartLinkage, buildDepthChartLinkageAudit, sourceFieldProfile, completed, gradeCandidate, summarize, aggregate, groupedSummaries, historicalScheduleForTarget, actualValueForProp, assertCutoff, replayGame, filterActiveCandidates, numericSnapTotal, hasRecordedBoxScoreProduction, classifyGameParticipation, auditGameParticipation };
+module.exports = { auditMarketWatchlist, auditDepthChartLinkage, buildDepthChartLinkageAudit, sourceFieldProfile, completed, gradeCandidate, summarize, aggregate, groupedSummaries, historicalScheduleForTarget, actualValueForProp, assertCutoff, replayGame, filterActiveCandidates, numericSnapTotal, hasRecordedBoxScoreProduction, classifyGameParticipation, auditGameParticipation };
 
