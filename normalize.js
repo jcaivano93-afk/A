@@ -62,7 +62,12 @@ function normalizeStats(rows) {
     if (r.gsis_id == null && r.player_id != null) r.gsis_id = r.player_id;
     if (r.team == null) r.team = r.recent_team || r.team_abbr || r.club || null;
     if (r.position) r.position = normalizePosition(r.position);
-    const stats = r.stats ? { ...r.stats } : {};
+    const stats = {};
+    for (const [key, rawValue] of Object.entries(r.stats || {})) {
+      if (rawValue == null || rawValue === '') { stats[key] = null; continue; }
+      const numericValue = Number(rawValue);
+      stats[key] = Number.isFinite(numericValue) ? numericValue : null;
+    }
     for (const [pickProp, nflCol] of Object.entries(STAT_MAP)) {
       if (r[nflCol] == null || stats[pickProp] != null || r[nflCol] === '') continue;
       const value = Number(r[nflCol]);
