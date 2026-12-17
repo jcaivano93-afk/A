@@ -117,6 +117,10 @@ const pbpWithoutNoPlay = Object.fromEntries(REQUIRED_FIELDS.pbp
   .filter(field => field !== 'no_play').map(field => [field, '']));
 assert.doesNotThrow(() => validateSchema('pbp', [pbpWithoutNoPlay]),
   'no_play must be optional when the 2026 provider omits it');
+const pbpWithoutTwoPointFlag = Object.fromEntries(REQUIRED_FIELDS.pbp
+  .filter(field => field !== 'two_point_attempt').map(field => [field, '']));
+assert.throws(() => validateSchema('pbp', [pbpWithoutTwoPointFlag]), /two_point_attempt/,
+  'two_point_attempt must be present to reconcile official carry counts');
 const noPlayUnavailableAudit = buildMarketValueSourceAudit({ stats: [], pbp: [
   { game_id: 'g1', rusher_player_id: 'rb', rush_attempt: 1, play_type: 'run', yards_gained: 5 },
 ] });
