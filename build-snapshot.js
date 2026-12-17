@@ -6,7 +6,7 @@ const { initialize, STATE, targetContextForGame } = require('./server');
 const G = require('./gaps');
 const A = require('./automation');
 const M = require('./matchup');
-const { pregamePickView } = require('./pregame-view');
+const { pregamePickView, isVerifiedFrozenMatchup } = require('./pregame-view');
 
 const OUT = path.join(__dirname, 'snapshot');
 function write(rel, value) {
@@ -185,7 +185,7 @@ async function main() {
       // Use the saved pre-kickoff matchup snapshot for frozen historical picks.
       // Never rebuild a past matchup from current-season data (look-ahead leakage).
       let detail = A.frozenMatchup(gameId);
-      if (detail?.contextPolicy !== 'target-specific-v2') {
+      if (!isVerifiedFrozenMatchup(detail) || String(detail.pregameCutoff.targetGameId) !== String(gameId)) {
         // A legacy frozen detail cannot be repaired from today's data: source
         // corrections may have arrived after the target kickoff. Only create a
         // new detail for an upcoming/current target whose sources are all pregame.
