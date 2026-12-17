@@ -60,8 +60,10 @@ function blendWithTrust(raw, propTrust, prop) {
 }
 
 function anytimeTdChance(tendency) {
-  const lambda = Math.max(0.01, tendency.weightedMean);
-  return Math.max(0, Math.min(1, 1 - Math.exp(-lambda)));
+  const values = (tendency.last5 || []).filter(v => Number.isFinite(Number(v))).map(Number);
+  if (!values.length) return 0.5;
+  const hits = values.filter(v => v > 0).length;
+  return (hits + 2) / (values.length + 4);
 }
 
 function findGoodUpto(prop, tendency, propTrust) {
