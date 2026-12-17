@@ -605,6 +605,23 @@ function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes })
   return { game: { gameId: game.game_id, week: Number(game.week),
     matchup: `${game.away_team} @ ${game.home_team}`, kickoff: game.kickoff_iso },
     cutoffAudit, rosterCount: roster.length, bettingUniverse: bettingUniverse.summary,
+    bettingUniverseAudit: {
+      offensivePlayers: [...bettingUniverse.quarterbacks, ...bettingUniverse.players].map(player => {
+        const availability = G.reconcileInjury({ injuriesRows: STATE.INJURIES,
+          rosterRows: STATE.ROSTERS, gsisId: player.gsis_id, week: Number(game.week),
+          kickoffIso: game.kickoff_iso });
+        return { gsis_id: player.gsis_id, name: player.full_name || player.player_name || player.name || null,
+          team: player.team || null, position: player.position || null, depth_rank: player.depth_rank ?? null,
+          bettingRole: player.bettingRole, evidence: player.bettingRoleEvidence,
+          priorOffensiveSnaps: player.priorOffensiveSnaps ?? null,
+          priorPassingAttempts: player.priorPassingAttempts ?? null,
+          pregameAvailabilityStatus: availability?.status || 'unknown' };
+      }).sort((a, b) => String(a.team).localeCompare(String(b.team)) ||
+        String(a.position).localeCompare(String(b.position)) || String(a.name).localeCompare(String(b.name))),
+      defensiveSnapRoleWatchCount: bettingUniverse.defensiveSackResearch.length,
+      startingKickerRoleWatchCount: bettingUniverse.kickerFieldGoalResearch.length,
+      sportsbookMarketAvailabilityVerified: false
+    },
     participantCount: participatingIds.size, participationAudit: participationAudit.summary, eligiblePlayerCount: eligible.length,
     holds, auditCounts: { total: audits.length, reviewRequired: audits.filter(a => a.reviewRequired).length,
       hardOut: audits.filter(a => a.hardOut).length },
