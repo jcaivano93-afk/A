@@ -42,6 +42,16 @@ const out = G.reconcileInjury({ injuriesRows: [
 ], rosterRows: [], gsisId: 'p1', week: 15, kickoffIso });
 assert.equal(out.status, 'out');
 assert.equal(G.eligible({ injury: out, team: 'TB', week: 15 }).ok, false);
+const undatedOut = G.reconcileInjury({ injuriesRows: [
+  { gsis_id: 'p1', season: 2026, week: 15, report_status: 'Out' }
+], rosterRows: [], gsisId: 'p1', week: 15, kickoffIso });
+assert.equal(undatedOut.status, 'unknown', 'injury status without a report timestamp cannot be proven pregame');
+const questionable = G.reconcileInjury({ injuriesRows: [
+  { gsis_id: 'p1', season: 2026, week: 15, report_status: 'Questionable', date_modified: '2026-12-20T15:00:00.000Z' }
+], rosterRows: [], gsisId: 'p1', week: 15, kickoffIso });
+assert.equal(questionable.status, 'questionable');
+assert.equal(questionable.playable, null);
+assert.equal(G.eligible({ injury: questionable, team: 'TB', week: 15 }).ok, false);
 const postKickoffOut = G.reconcileInjury({ injuriesRows: [
   { gsis_id: 'p1', season: 2026, week: 15, report_status: 'Out', date_modified: '2026-12-20T19:00:00.000Z' }
 ], rosterRows: [], gsisId: 'p1', week: 15, kickoffIso });
