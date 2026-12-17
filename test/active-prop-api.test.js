@@ -35,6 +35,14 @@ test('snapshot recommendation endpoints remove out-of-scope legacy markets', () 
   assert.equal(props.total, 1);
   assert.deepEqual(props.props.map(x => x.prop), ['rushing_yards']);
 
+  const matchupResearch = [{ prop: 'anytime_td' }, { prop: 'rushing_yards' }];
+  const matchup = filterSnapshotPayload('matchups/g1/p1', {
+    pick: { player: { gsis_id: 'p1', position: 'RB' }, prop: 'anytime_td' },
+    allProps: matchupResearch,
+  });
+  assert.equal(matchup.pick, null, 'out-of-scope market is not presented as the selected matchup recommendation');
+  assert.deepEqual(matchup.allProps, matchupResearch, 'the broader prop breakdown remains available as research context');
+
   const games = filterSnapshotPayload('games/15', {
     week: 15,
     games: [
