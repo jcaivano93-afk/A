@@ -16,7 +16,7 @@
     "audit:data": "node audit-live-data.js",
     "test:picks": "node test-picks.js",
     "test:defense": "node test-defense-allowance.js",
-    "test:all": "npm run test:picks && npm run test:defense && node test-normalize-integrity.js && node test-study-integrity.js && node test-matchup-integrity.js"
+    "test:all": "npm run test:picks && npm run test:defense && node test-normalize-integrity.js && node test-study-integrity.js && node test-matchup-integrity.js && node test-player-audit-integrity.js"
   },
   "dependencies": {
     "express": "^4.18.0",
