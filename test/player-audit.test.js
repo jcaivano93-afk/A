@@ -77,6 +77,21 @@ test('a bye week alone does not trigger a return-from-absence hold', () => {
   assert.equal(audit.reviewRequired, true, 'unknown medical status remains held even when the absence is explained by a bye');
 });
 
+
+test('future weekly roster team changes cannot contaminate a historical pregame audit', () => {
+  const id = 'historical-wr';
+  const audit = auditPlayer({
+    player: { gsis_id: id, full_name: 'Historical Receiver', position: 'WR', team: 'AAA' },
+    studyPlayer: { position: 'WR', fullGames: [1,2,3,4].map(week => ({ week, team: 'AAA' })) },
+    snapsByGame: {}, rosterHistory: [
+      { gsis_id: id, week: 3, team: 'AAA' },
+      { gsis_id: id, week: 8, team: 'BBB' },
+    ],
+    injuriesRows: [], rosterRows: [], week: 5, kickoffIso: '2026-10-01T18:00:00.000Z',
+  });
+  assert.equal(audit.flags.some(flag => flag.code === 'team_change'), false);
+});
+
 test('a missed scheduled team game triggers individual verification', () => {
   const id = 'missed-wr';
   const audit = auditPlayer({
