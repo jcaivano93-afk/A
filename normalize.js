@@ -34,11 +34,9 @@ const STAT_MAP = {
   sacks: 'def_sacks',
   tackles_solo: 'def_tackles_solo',
   tackles_assists: 'def_tackle_assists',
-  tackles_combined: 'def_tackles_solo',
   tackles_for_loss: 'def_tackles_for_loss',
   qb_hits: 'def_qb_hits',
   forced_fumbles: 'def_fumbles_forced',
-  fumble_recoveries: 'fumble_recovery_own',
   defensive_interceptions: 'def_interceptions',
   passes_defended: 'def_pass_defended',
   defensive_tds: 'def_tds',
@@ -71,15 +69,23 @@ function normalizeStats(rows) {
       const value = Number(r[nflCol]);
       if (Number.isFinite(value)) stats[pickProp] = value;
     }
-    stats.anytime_td = (stats.rushing_tds || 0) + (stats.receiving_tds || 0);
-    stats.defensive_interceptions = stats.defensive_interceptions ?? 0;
-    stats.fumble_recoveries = Number(r.fumble_recovery_own || 0) + Number(r.fumble_recovery_opp || 0);
-    stats.fumbles_lost = Number(r.fumbles_lost_total ?? (Number(r.sack_fumbles_lost || 0) + Number(r.rushing_fumbles_lost || 0) + Number(r.receiving_fumbles_lost || 0)));
-    stats.tackles_combined = Number(r.def_tackles_solo || 0) + Number(r.def_tackle_assists || 0);
-    stats.return_yards = Number(r.punt_return_yards || 0) + Number(r.kickoff_return_yards || 0);
-    stats.return_attempts = Number(r.punt_returns || 0) + Number(r.kickoff_returns || 0);
-    stats.pass_rush_yards = (stats.passing_yards || 0) + (stats.rushing_yards || 0);
-    stats.rush_rec_yards = (stats.rushing_yards || 0) + (stats.receiving_yards || 0);
+    // Derived totals are only valid when every component is explicitly present.
+    // Missing source fields remain unknown; they are never silently treated as zero.
+    const numberIfPresent = value => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value))
+      ? Number(value) : null;
+    const deriveSum = (key, components) => {
+      if (stats[key] != null) return;
+      const values = components.map(numberIfPresent);
+      if (values.every(value => value != null)) stats[key] = values.reduce((sum, value) => sum + value, 0);
+    };
+    deriveSum('anytime_td', [stats.rushing_tds, stats.receiving_tds]);
+    deriveSum('fumble_recoveries', [r.fumble_recovery_own, r.fumble_recovery_opp]);
+    deriveSum('fumbles_lost', [r.sack_fumbles_lost, r.rushing_fumbles_lost, r.receiving_fumbles_lost]);
+    deriveSum('tackles_combined', [r.def_tackles_solo, r.def_tackle_assists]);
+    deriveSum('return_yards', [r.punt_return_yards, r.kickoff_return_yards]);
+    deriveSum('return_attempts', [r.punt_returns, r.kickoff_returns]);
+    deriveSum('pass_rush_yards', [stats.passing_yards, stats.rushing_yards]);
+    deriveSum('rush_rec_yards', [stats.rushing_yards, stats.receiving_yards]);
     return { ...r, stats };
   });
 }
@@ -87,7 +93,7 @@ function normalizePbp(rows) {
   return rows.map(p => { if (p.runner_player_id == null && p.rusher_player_id != null) p.runner_player_id = p.rusher_player_id; return p; });
 }
 function normalizeSnaps(rows) {
-  return rows.map(r => { if (r.gsis_id == null && r.player_id != null) r.gsis_id = r.player_id; if (r.position) r.position = normalizePosition(r.position); if (r.snap_share == null) r.snap_share = r.offense_pct ?? r.pct ?? 0; return r; });
+  return rows.map(r => { if (r.gsis_id == null && r.player_id != null) r.gsis_id = r.player_id; if (r.position) r.position = normalizePosition(r.position); if (r.snap_share == null) r.snap_share = r.offense_pct ?? r.pct ?? null; return r; });
 }
 function localEasternToIso(day, time) {
   if (!day || !time) return null;
