@@ -46,3 +46,10 @@ The study-integrity tests cover:
 The manual live-data audit also applies the same selector to every scheduled 2026 regular-season target game, checks eligible game links for leakage, and fails if it finds a selection violation. Games with missing target kickoff timestamps are reported separately because no target-specific prediction can be built for them.
 
 These checks validate cutoff integrity, not prediction accuracy.
+
+
+## Injury-report timing exception (nflverse 2025+)
+
+The nflverse 2025+ injury export omits the per-row `date_modified` field. nflverse maintainers state that the upstream injury-report source does not provide a row timestamp and that NFL injury reports are submitted before that week's game. Therefore, an undated injury row may be used only when its `season` and `week` exactly match the target game. This is recorded as week-scoped pre-kickoff policy evidence, not as a fabricated timestamp. If a row does include `date_modified`, it must parse and be strictly earlier than target kickoff; malformed or post-kickoff timestamps are excluded. A missing player row remains unknown and is never interpreted as healthy. The source file itself must still have a verified fetch time before target kickoff under the normal source-cutoff check.
+
+Reference: nflverse maintainers' explanation in [nflverse-rosters issue #100](https://github.com/nflverse/nflverse-rosters/issues/100), and the [nflverse injury data dictionary](https://nflreadr.nflverse.com/articles/dictionary_injuries.html).
