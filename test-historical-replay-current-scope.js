@@ -2,6 +2,7 @@
 const assert = require('node:assert/strict');
 const H = require('./historical-replay-current-scope');
 const W = require('./walk-forward');
+const N = require('./normalize');
 
 const candidate = (position, prop, line = 50.5, side = 'over') => ({
   player: { position }, prop, usualNumber: line, recommendedSide: side,
@@ -111,6 +112,19 @@ assert.equal(depthAudit.join.exactMatchesWithNumericRank, 1);
 assert.equal(depthAudit.join.playerIdFoundButPositionMismatch, 1);
 assert.equal(depthAudit.join.playerIdNotFound, 0);
 assert.ok(depthAudit.depthCharts.fields.includes('pos_rank'));
+const timestampedRoster = N.normalizeRosters({
+  rosters: [{ gsis_id: 'p1', position: 'WR', team: 'AAA', week: 1 }],
+  depthCharts: [
+    { gsis_id: 'p1', pos_abb: 'WR', pos_rank: 2, team: 'AAA', dt: '2026-09-01T12:00:00Z' },
+    { gsis_id: 'p1', pos_abb: 'WR', pos_rank: 1, team: 'AAA', dt: '2026-09-10T12:00:00Z' },
+    { gsis_id: 'p1', pos_abb: 'WR', pos_rank: 3, team: 'BBB', dt: '2026-09-11T12:00:00Z' },
+    { gsis_id: 'p1', pos_abb: 'WR', pos_rank: 4, team: 'AAA', dt: '2026-09-15T12:00:00Z' },
+  ],
+  kickoffIso: '2026-09-13T17:00:00Z',
+});
+assert.equal(timestampedRoster[0].depth_rank, 1,
+  'use the latest same-team depth-chart timestamp before kickoff, excluding later snapshots and other teams');
+
 const sourceBundle = {
   weekly_rosters: [
     { gsis_id: 'p1', position: 'WR', team: 'AAA', week: 1, full_name: 'Player One' },
