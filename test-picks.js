@@ -48,6 +48,7 @@ const partialTdModel = P.buildCandidate({
     tendencies: {
       anytime_td: { n: 5, last5: [1, 0, 1, 0, 1], mean: 0.6, weightedMean: 0.6, trend: 'unknown', roleChange: false,
         byType: { rush: { weightedMean: 0.4 }, pass: null } },
+      rush_attempts: { n: 5, last5: [5, 5, 5, 5, 5], mean: 5, weightedMean: 5, trend: 'steady', roleChange: false },
     },
   },
   propTrust: {},
