@@ -14,8 +14,15 @@ function auditPlayer({ player, studyPlayer, snapsByGame = {}, rosterHistory = []
     .sort((a, b) => Number(a.week) - Number(b.week));
   const recentSnaps = snapRows.slice(-3);
   const earlierSnaps = snapRows.slice(0, -3);
-  const recentShare = average(recentSnaps.map(s => s.snap_share ?? s.offense_pct ?? s.offense_snap_pct));
-  const earlierShare = average(earlierSnaps.map(s => s.snap_share ?? s.offense_pct ?? s.offense_snap_pct));
+  const shareFor = s => {
+    const position = String(s.position || player.position || '').toUpperCase();
+    return s.snap_share ?? (
+      ['DL','LB','DB'].includes(position) ? s.defense_pct
+        : ['K','P'].includes(position) ? s.st_pct : (s.offense_pct ?? s.offense_snap_pct)
+    );
+  };
+  const recentShare = average(recentSnaps.map(shareFor));
+  const earlierShare = average(earlierSnaps.map(shareFor));
   const lastGame = games[games.length - 1] || null;
   const priorWeek = lastGame ? Number(lastGame.week) : null;
   const gap = priorWeek == null ? null : Number(week) - priorWeek;
