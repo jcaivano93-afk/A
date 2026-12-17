@@ -57,6 +57,8 @@ const futureKickoff = new Date(Date.now() + 30 * 60 * 1000).toISOString();
   const successRun = await A.runPreKickoff({
     scheduleByGame: { [successId]: { game_id: successId, week: 15, kickoff_iso: successKickoff, home_team: 'TB', away_team: 'NO' } },
     rowsByGame: { [successId]: [] },
+    // A deliberately wrong global study proves the target-specific provider wins.
+    study: { pregameCutoff: { targetGameId: 'wrong-global-context' } },
     refreshInjuryFiles: async () => successEvidence,
     contextForGame: async () => ({ study: { pregameCutoff: {
       targetGameId: successId, targetKickoffIso: successKickoff,
