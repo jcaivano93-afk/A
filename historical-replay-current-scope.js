@@ -312,7 +312,7 @@ function initializeHistoricalState() {
       postKickoffOrUnverifiedSources: sourceCutoff.postKickoffOrUnverifiedSources };
     return { ...base, study: { ...base.study, pregameCutoff } };
   }
-  return { STATE, targetContextForGame: cachedTargetContextForGame, manifest, statsByGame,
+  return { STATE, targetContextForGame: cachedTargetContextForGame, manifest, statsByGame, raw,
     indexes: { rosterHistoryByPlayer, rosterIndex, injuryIndex }, sourceVintage: {
     sourceManifestFinishedAt: manifest.finishedAt || null,
     sourceFetchedAtByName: Object.fromEntries(Object.entries(manifest.sources || {}).map(([name, source]) => [name, source.fetchedAt || null])),
