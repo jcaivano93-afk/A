@@ -103,8 +103,13 @@ async function main() {
       const targetWeek = Number(options.week);
       return { ok: true, validated: true, source: 'nflverse injuries', url: source.url,
         fetchedAt: source.fetchedAt, rows: source.rows, targetWeek,
-        rosterSource: 'nflverse weekly_rosters', rosterFetchedAt: rosterSource.fetchedAt,
-        rosterRows: STATE.ROSTERS.filter(row => Number(row.week) === targetWeek && Number(row.season) === Number(sourceManifest.season)).length };
+        rosterSource: 'nflverse weekly_rosters', rosterUrl: rosterSource.url, rosterFetchedAt: rosterSource.fetchedAt,
+        rosterRows: STATE.ROSTERS.filter(row => Number(row.week) === targetWeek && Number(row.season) === Number(sourceManifest.season)).length,
+        targetTeams: [options.homeTeam, options.awayTeam],
+        teamCoverage: Object.fromEntries([options.homeTeam, options.awayTeam].filter(Boolean).map(team => [
+          String(team).toUpperCase(), STATE.ROSTERS.filter(row => Number(row.week) === targetWeek &&
+            Number(row.season) === Number(sourceManifest.season) && String(row.team || '').toUpperCase() === String(team).toUpperCase()).length
+        ])) };
     },
     scheduleByGame: STATE.SCHEDULE_BY_GAME,
     rowsByGame: STATE.WEEKLY_ROSTER_BY_GAME,
