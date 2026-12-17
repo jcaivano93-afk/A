@@ -9,6 +9,18 @@ function sha256(buffer) {
   return crypto.createHash('sha256').update(buffer).digest('hex');
 }
 
+function normalizeSourceManifest(manifest) {
+  return {
+    season: manifest?.season ?? null,
+    finishedAt: manifest?.finishedAt ?? null,
+    ok: manifest?.ok === true,
+    sources: Object.fromEntries(Object.entries(manifest?.sources || {}).map(([name, source]) => [name, {
+      fetchedAt: source.fetchedAt ?? null, rows: source.rows ?? null,
+      bytes: source.bytes ?? null, url: source.url ?? null,
+    }])),
+  };
+}
+
 async function buildSourceArchiveReference({ file, sourceManifest }) {
   if (!file || !sourceManifest || sourceManifest.ok !== true || !fs.existsSync(file)) {
     throw new Error('A validated immutable source-data archive is required before freezing.');
@@ -26,7 +38,7 @@ async function buildSourceArchiveReference({ file, sourceManifest }) {
     bytes,
     pathname: `gridiron-edge/pregame-source/${digest}.tar.gz`,
     contentType: 'application/gzip',
-    sourceManifestSha256: sha256(Buffer.from(JSON.stringify(sourceManifest))),
+    sourceManifestSha256: sha256(Buffer.from(JSON.stringify(normalizeSourceManifest(sourceManifest)))),
   };
 }
 
@@ -112,4 +124,4 @@ function buildPregameEvidence({
   };
 }
 
-module.exports = { buildPregameEvidence, buildSourceArchiveReference, sha256 };
+module.exports = { buildPregameEvidence, buildSourceArchiveReference, normalizeSourceManifest, sha256 };
