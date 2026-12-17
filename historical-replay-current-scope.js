@@ -550,3 +550,4 @@ if (require.main === module) {
 }
 
 module.exports = { completed, gradeCandidate, summarize, aggregate, groupedSummaries, historicalScheduleForTarget, actualValueForProp, assertCutoff, replayGame, filterActiveCandidates };
+
