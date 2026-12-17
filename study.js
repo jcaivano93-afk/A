@@ -669,19 +669,18 @@ function buildStudy(input) {
 }
 
 
-function buildTargetGameStudy({ targetGame, scheduleByGame, stats, snapsByGame, pbp }) {
-  if (!targetGame?.game_id) throw new Error('A target game with game_id is required for a pregame study.');
+function selectPregameGames({ targetGame, scheduleByGame }) {
+  if (!targetGame?.game_id) throw new Error('A target game with game_id is required for a pregame cutoff.');
   const targetKickoffMs = Date.parse(targetGame.kickoff_iso || '');
   if (!Number.isFinite(targetKickoffMs)) throw new Error(`Target game ${targetGame.game_id} has no valid kickoff timestamp.`);
   const targetWeek = Number(targetGame.week);
   if (!Number.isFinite(targetWeek)) throw new Error(`Target game ${targetGame.game_id} has no valid week.`);
-
   // Weeks 11–14 are the frozen-method holdout. Their information set remains
   // capped at Week 10, regardless of earlier kickoffs within the holdout weeks.
   const holdoutApplied = targetWeek >= 11 && targetWeek <= 14;
   const cutoffWeek = holdoutApplied ? 10 : targetWeek;
   const eligibleGames = Object.values(scheduleByGame || {}).filter(game => {
-    if (!game?.game_id || game.game_id === targetGame.game_id) return false;
+    if (!game?.game_id || String(game.game_id) === String(targetGame.game_id)) return false;
     if (String(game.season_type || game.game_type || 'REG').toUpperCase() !== 'REG') return false;
     const week = Number(game.week);
     if (!Number.isFinite(week) || week > cutoffWeek) return false;
@@ -690,15 +689,32 @@ function buildTargetGameStudy({ targetGame, scheduleByGame, stats, snapsByGame, 
     // A kickoff before the target is not enough: the prior game must be final.
     if (game.home_score == null || game.home_score === '' || game.away_score == null || game.away_score === '') return false;
     return true;
-  }).sort((a, b) => Date.parse(a.kickoff_iso) - Date.parse(b.kickoff_iso));
-  const eligibleGameIds = eligibleGames.map(game => String(game.game_id));
+  }).sort((a, b) => Date.parse(a.kickoff_iso) - Date.parse(b.kickoff_iso)
+    || String(a.game_id).localeCompare(String(b.game_id)));
+  return {
+    targetGameId: String(targetGame.game_id), targetWeek,
+    targetKickoffIso: new Date(targetKickoffMs).toISOString(),
+    cutoffWeek, holdoutApplied, eligibleGames,
+    eligibleGameIds: eligibleGames.map(game => String(game.game_id)),
+    excludedSameWeekFutureGames: Object.values(scheduleByGame || {}).filter(game =>
+      String(game?.game_id) !== String(targetGame.game_id) && Number(game?.week) === targetWeek
+      && Number.isFinite(Date.parse(game.kickoff_iso || '')) && Date.parse(game.kickoff_iso) >= targetKickoffMs
+    ).map(game => String(game.game_id)),
+  };
+}
+
+function buildTargetGameStudy({ targetGame, scheduleByGame, stats, snapsByGame, pbp }) {
+  const cutoff = selectPregameGames({ targetGame, scheduleByGame });
+  const { targetWeek, cutoffWeek, holdoutApplied, eligibleGames, eligibleGameIds } = cutoff;
   const eligibleSet = new Set(eligibleGameIds);
   const eligibleStats = (stats || []).filter(row => eligibleSet.has(String(row.game_id)));
   const eligiblePbp = (pbp || []).filter(row => eligibleSet.has(String(row.game_id)));
   // Position labels for historical PBP interpretation must come from the
   // eligible pregame information set, not the latest roster in the full season.
   const eligiblePlayersPos = {};
-  for (const row of eligibleStats) {
+  const kickoffByGame = new Map(eligibleGames.map(game => [String(game.game_id), Date.parse(game.kickoff_iso)]));
+  for (const row of eligibleStats.slice().sort((a, b) =>
+    (kickoffByGame.get(String(a.game_id)) || 0) - (kickoffByGame.get(String(b.game_id)) || 0))) {
     if (row.gsis_id && row.position) eligiblePlayersPos[String(row.gsis_id)] = String(row.position).toUpperCase();
   }
   const eligibleSnapsByGame = {};
@@ -713,13 +729,9 @@ function buildTargetGameStudy({ targetGame, scheduleByGame, stats, snapsByGame, 
   });
   study.pregameCutoff = {
     policy: 'completed_regular_season_games_strictly_before_target_kickoff',
-    targetGameId: String(targetGame.game_id),
-    targetKickoffIso: new Date(targetKickoffMs).toISOString(),
-    cutoffWeek, holdoutApplied,
-    eligibleGameIds, eligibleGameCount: eligibleGameIds.length,
-    excludedSameWeekFutureGames: Object.values(scheduleByGame || {}).filter(game =>
-      String(game?.game_id) !== String(targetGame.game_id) && Number(game?.week) === targetWeek && Date.parse(game.kickoff_iso || '') >= targetKickoffMs
-    ).map(game => String(game.game_id)),
+    targetGameId: cutoff.targetGameId, targetKickoffIso: cutoff.targetKickoffIso,
+    cutoffWeek, holdoutApplied, eligibleGameIds, eligibleGameCount: eligibleGameIds.length,
+    excludedSameWeekFutureGames: cutoff.excludedSameWeekFutureGames,
     builtAt: study.builtAt,
   };
   return { study, eligibleGameIds, eligibleGames, stats: eligibleStats, pbp: eligiblePbp,
@@ -729,4 +741,4 @@ function buildTargetGameStudy({ targetGame, scheduleByGame, stats, snapsByGame, 
 function loadStudy() { try { return JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')); } catch (e) { return null; } }
 function saveStudy(s) { fs.writeFileSync(STATE_FILE, JSON.stringify(s, null, 2)); }
 
-module.exports = { buildStudy, buildTargetGameStudy, loadStudy, saveStudy, buildDefenseRanks, buildPlayerTendencies, buildLongestReceptionTendencies, buildLongestPlayTendencies, buildSnapShareTendency, buildPlayerTdByType, buildLeagueAvg, updatePropTrust, newPropTrust, recencyWeight, mean, median, linregSlope, trendLabel, HALF_LIFE, HALF_LIFE_ROLE, SHRINK_K, ROLE_DELTA, TRUST_PRIOR, TRUST_STRENGTH };
+module.exports = { buildStudy, buildTargetGameStudy, selectPregameGames, loadStudy, saveStudy, buildDefenseRanks, buildPlayerTendencies, buildLongestReceptionTendencies, buildLongestPlayTendencies, buildSnapShareTendency, buildPlayerTdByType, buildLeagueAvg, updatePropTrust, newPropTrust, recencyWeight, mean, median, linregSlope, trendLabel, HALF_LIFE, HALF_LIFE_ROLE, SHRINK_K, ROLE_DELTA, TRUST_PRIOR, TRUST_STRENGTH };
