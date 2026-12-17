@@ -16,6 +16,12 @@ assert.equal(P.rawChanceOver('receiving_yards', 50, { last5: [null, 100] }), 0.6
   'unknown last-five entries must not be converted into zero-production games');
 assert.ok(Math.abs(P.anytimeTdChance({ last5: [null, 0, 0] }) - (1 / 3)) < 1e-12,
   'unknown touchdown observations must not be counted as zero-touchdown games');
+assert.equal(P.rawChanceOver('receiving_yards', 50, { last5: [null, null] }), null,
+  'no known observations must produce an unknown probability, not 50%');
+assert.equal(P.anytimeTdChance({ last5: [null, null] }), null,
+  'no known touchdown observations must remain unknown');
+assert.equal(P.blendWithTrust(null, {}, 'receiving_yards'), null,
+  'trust adjustment must not turn an unknown rate into a numeric probability');
 assert.equal(P.anytimeTdChance({ last5: [0, 0, 0, 0, 0] }), 2 / 9,
   'TD probability must not be inferred as near-certain from a faulty mean');
 
