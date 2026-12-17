@@ -42,10 +42,11 @@ const epaSchedule = {
   e1: { game_id: 'e1', week: 1, season_type: 'REG', gameday: '2026-09-10', home_team: 'AAA', away_team: 'BBB', home_score: 20, away_score: 10 },
   e2: { game_id: 'e2', week: 2, season_type: 'REG', gameday: '2026-09-17', home_team: 'AAA', away_team: 'CCC', home_score: 20, away_score: 10 },
   e3: { game_id: 'e3', week: 3, season_type: 'REG', gameday: '2026-09-24', home_team: 'AAA', away_team: 'DDD', home_score: 20, away_score: 10 },
+  e4: { game_id: 'e4', week: 4, season_type: 'REG', gameday: '2026-10-01', home_team: 'AAA', away_team: 'EEE', home_score: 20, away_score: 10 },
 };
 const epaRanks = buildDefenseRanks({
   scheduleByGame: epaSchedule,
-  cutoffWeek: 3,
+  cutoffWeek: 4,
   stats: [
     { ...row('e1', 'BBB', 'QB', { passing_epa: 2, rushing_epa: 1 }, 1), gsis_id: 'qb1' },
     { ...row('e1', 'AAA', 'QB', { passing_epa: 0, rushing_epa: 0 }, 1), gsis_id: 'qbA1' },
@@ -53,6 +54,8 @@ const epaRanks = buildDefenseRanks({
     { ...row('e2', 'AAA', 'QB', { passing_epa: 0 }, 2), gsis_id: 'qbA2' },
     { ...row('e3', 'DDD', 'QB', { passing_yards: 180 }, 3), gsis_id: 'qb3' },
     { ...row('e3', 'AAA', 'QB', { passing_epa: 0 }, 3), gsis_id: 'qbA3' },
+    { ...row('e4', 'EEE', 'QB', { passing_yards: 140 }, 4), gsis_id: 'qb4' },
+    { ...row('e4', 'AAA', 'QB', { passing_epa: 0 }, 4), gsis_id: 'qbA4' },
   ],
   pbp: [
     { game_id: 'e1', week: 1, play_type: 'pass', posteam: 'BBB', passer_player_id: 'qb1' },
@@ -67,7 +70,10 @@ assert.equal(aaaQbRush[1].dataStatus, 'verified_zero_opportunity');
 assert.equal(aaaQbRush[1].opportunityCount, 0);
 const aaaQbPass = epaRanks.QB.passing_epa.AAA.gameLog;
 assert.equal(aaaQbPass[2].allowed, null, 'a pass event with missing passer EPA must remain unknown');
-assert.equal(aaaQbPass[2].dataStatus, 'missing');
+assert.equal(aaaQbPass[2].dataStatus, 'missing_source_stat_for_opportunity');
 assert.equal(aaaQbPass[2].opportunityCount, 1);
+const aaaQbPassNoPbp = epaRanks.QB.passing_epa.AAA.gameLog[3];
+assert.equal(aaaQbPassNoPbp.allowed, null, 'a game without PBP coverage must not be treated as a zero');
+assert.equal(aaaQbPassNoPbp.dataStatus, 'missing_pbp_game');
 
 console.log('PASS defensive allowance and EPA opportunity integrity tests (2)');
