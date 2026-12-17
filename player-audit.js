@@ -39,7 +39,14 @@ function auditPlayer({ player, studyPlayer, snapsByGame = {}, rosterHistory = []
   const currentRoster = rosterHistory.find(r => String(r.gsis_id) === id && Number(r.week) === Number(week)) || player;
   const currentTeam = currentRoster.team || currentRoster.club || player.team || null;
   const currentWeekSnap = snapRows.find(s => Number(s.week) === Number(week)) || null;
-  const currentSnapRaw = currentWeekSnap?.offense_snaps ?? currentWeekSnap?.offensive_snaps;
+  const currentPosition = String(player.position || studyPlayer?.position || '').toUpperCase();
+  const defensivePosition = ['DL','LB','DB','DE','DT','NT','EDGE','ED','ILB','OLB','MLB','LOLB','ROLB','CB','S','FS','SS'].includes(currentPosition);
+  const specialTeamsPosition = ['K','P'].includes(currentPosition);
+  const currentSnapRaw = defensivePosition
+    ? (currentWeekSnap?.defense_snaps ?? currentWeekSnap?.def_snaps)
+    : specialTeamsPosition
+      ? (currentWeekSnap?.st_snaps ?? currentWeekSnap?.special_teams_snaps)
+      : (currentWeekSnap?.offense_snaps ?? currentWeekSnap?.offensive_snaps);
   const currentSnapCount = currentSnapRaw == null || currentSnapRaw === '' ? null : Number(currentSnapRaw);
   const flags = [];
 
