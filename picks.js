@@ -113,7 +113,7 @@ function buildCandidate({ player, prop, studyPlayer, propTrust, injury, defenseR
   // Reject thin appearance logs, zero/negative reference lines, and players
   // without repeatable recent involvement. Do not turn a zero median into a pick.
   if (recent.length < 4) return null;
-  const usual = prop === 'anytime_td' ? 0.5 : usualNumber(recent);
+  const usual = prop === 'anytime_td' ? 0.5 : usualNumber(recent, prop);
   if (usual == null || usual <= 0) return null;
   const minMean = MIN_RECENT_MEAN[prop];
   if (minMean != null && mean(recent) < minMean) return null;
@@ -135,7 +135,8 @@ function buildCandidate({ player, prop, studyPlayer, propTrust, injury, defenseR
       return { player, prop, usualNumber: 0.5, chance: +Math.max(chance, 1 - chance).toFixed(3), chanceOver: +chance.toFixed(3), chanceUnder: +(1 - chance).toFixed(3), recommendedSide: chance >= 0.5 ? 'over' : 'under', bestSideChance: +Math.max(chance, 1 - chance).toFixed(3), projection: +projection.toFixed(2), goodUpto: null, label: labelFor(Math.max(chance, 1 - chance)), last5: tendency.last5, seasonMean: tendency.mean, last5Mean: tendency.last5Mean, n: tendency.n, trend: tendency.trend, roleChange: tendency.roleChange, defenseRank: defenseRankByProp, tdModel: 'v1-fallback', ...helpsAndHurts({ player, tendency, prop, defenseRank: defenseRankByProp, injury, gameCtx }) };
     }
     const v2 = TdCtx.anytimeTdChanceV2({ player, tendency, tdDefense: tdContext.tdDefense, teamTendency: tdContext.teamTendency, redZone: tdContext.redZone, opponentTeam, playerTeam: player.team, leagueAvg: tdContext.leagueAvg });
-    const chance = blendWithTrust(v2.chance, propTrust, prop);
+    const empiricalTdRate = anytimeTdChance(tendency);
+    const chance = blendWithTrust((v2.chance * 0.5) + (empiricalTdRate * 0.5), propTrust, prop);
     return { player, prop, usualNumber: 0.5, chance: +chance.toFixed(3), chanceUnder: +(1 - chance).toFixed(3), recommendedSide: chance >= 0.5 ? 'over' : 'under', bestSideChance: +Math.max(chance, 1 - chance).toFixed(3), projection: +v2.lambda.toFixed(2), goodUpto: null, label: labelFor(Math.max(chance, 1 - chance)), last5: tendency.last5, seasonMean: tendency.mean, last5Mean: tendency.last5Mean, n: tendency.n, trend: tendency.trend, roleChange: tendency.roleChange, defenseRank, tdModel: 'v2', tdBreakdown: v2.breakdown, ...helpsAndHurts({ player, tendency, prop, defenseRank: null, injury, gameCtx, tdBreakdown: v2.breakdown }) };
   }
 
@@ -170,7 +171,12 @@ function pickGame({ gameId, study, propTrust, eligiblePlayers, gameCtx, tdContex
     }
   }
   if (!candidates.length) return null;
-  candidates.sort((a, b) => { if (b.bestSideChance !== a.bestSideChance) return b.bestSideChance - a.bestSideChance; return (a.usualNumber ?? 0) - (b.usualNumber ?? 0); });
+  candidates.sort((a, b) => {
+    if (b.bestSideChance !== a.bestSideChance) return b.bestSideChance - a.bestSideChance;
+    if ((b.last5Mean || 0) !== (a.last5Mean || 0)) return (b.last5Mean || 0) - (a.last5Mean || 0);
+    if ((b.seasonMean || 0) !== (a.seasonMean || 0)) return (b.seasonMean || 0) - (a.seasonMean || 0);
+    return (b.n || 0) - (a.n || 0);
+  });
   // Preserve the legacy best-pick fields while exposing the complete ranked
   // market/player candidate set to the app and snapshot for research review.
   const best = candidates[0];
