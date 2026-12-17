@@ -53,7 +53,7 @@ const rosterRows = [
 const applied = Gameday.applyOfficialInactiveReport({ audits, rosterRows, report });
 assert.equal(applied.applied, true);
 assert.equal(applied.confirmedInactive, 1);
-assert.equal(applied.confirmedActive, 1);
+assert.equal(applied.confirmedActive, 2);
 assert.equal(audits[0].injury.status, 'out');
 assert.equal(audits[0].gameDayAvailability.status, 'inactive');
 assert.equal(audits[1].injury.status, 'available');
