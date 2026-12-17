@@ -402,8 +402,7 @@ app.get('/api/matchup/:gameId/:gsisId', (req, res) => {
 app.get('/api/player/:gameId/:gsisId', (req, res) => {
   try {
     const context = targetContextForGame(req.params.gameId);
-    if (context.study?.pregameCutoff?.sourceAsOfKickoff !== true &&
-        !A.frozenPick(req.params.gameId)) {
+    if (context.study?.pregameCutoff?.sourceAsOfKickoff !== true) {
       return res.status(409).json({ error: 'No verified pregame source snapshot exists for this historical game.' });
     }
     const sp = context.study.players[req.params.gsisId];
