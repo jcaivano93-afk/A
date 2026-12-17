@@ -656,7 +656,7 @@ function buildStudy(input) {
 }
 
 
-function buildTargetGameStudy({ targetGame, scheduleByGame, stats, snapsByGame, pbp, playersPos }) {
+function buildTargetGameStudy({ targetGame, scheduleByGame, stats, snapsByGame, pbp }) {
   if (!targetGame?.game_id) throw new Error('A target game with game_id is required for a pregame study.');
   const targetKickoffMs = Date.parse(targetGame.kickoff_iso || '');
   if (!Number.isFinite(targetKickoffMs)) throw new Error(`Target game ${targetGame.game_id} has no valid kickoff timestamp.`);
