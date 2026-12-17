@@ -1,0 +1,159 @@
+# Gridiron Edge — Verified Project Status
+
+**Status date:** 2026-12-17  
+**Repository:** `jcaivano93-afk/A`  
+**Default branch:** `main`  
+**Baseline commit:** `b1d33780f713e5ae98c768dbe49d576f6c88cbfe`  
+**Purpose:** Current evidence-backed status ledger. This document supersedes stale runtime-status statements in earlier static audits, while preserving those documents as historical records.
+
+## Executive decision
+
+Keep the existing application and nflverse/ESPN pipeline. Do not rebuild. The merged data-integrity work has now passed a live 2026 source audit, and a complete refresh/build/Blob upload has succeeded. The system is not yet a validated prediction product: active prop scope, availability policy, walk-forward diagnostics, matchup intelligence, calibrated probabilities, sportsbook lines, and post-merge scheduled execution still need work.
+
+## Verified completed work
+
+### Merged code
+
+- PR #1: holistic research specification and implementation audit.
+- PR #7: data integrity and snap identity crosswalk.
+- PR #8: player availability/research-warning separation.
+- PR #9: frozen-pregame walk-forward baseline evaluator.
+- PR #11/#12: snapshot context caching and lightweight lineup generation.
+- PR #13: scheduled pregame freeze execution path.
+
+PR #13 merge commit is the current main baseline: `b1d33780f713e5ae98c768dbe49d576f6c88cbfe`.
+
+### Live source audit
+
+GitHub Actions run [#49984734127](https://github.com/jcaivano93-afk/A/actions/runs/49984734127) completed successfully on the exact main baseline commit on 2026-12-17. The workflow fetched all nine required 2026 source datasets and ran `npm run audit:data`.
+
+Verified audit results:
+
+| Measurement | Result |
+|---|---:|
+| Player-stat source rows | 14,419 |
+| Play-by-play source rows | 36,228 |
+| Snap-count source rows | 19,416 |
+| Schedule rows | 272 |
+| Player records in study | 1,951 |
+| Completed regular-season games | 208 |
+| Target-game cutoff checks | 272 |
+| Pregame cutoff violations | 0 |
+| Snap identities matched | 19,416 / 19,416 (100%) |
+| Defensive position/metric/team rows | 6,208 |
+| Defensive rows with incomplete last-five samples | 0 |
+| Missing opponent-game records | 0 |
+| EPA opportunity rows | 2,700 verified; 1,876 verified zero-opportunity |
+| Longest-reception player-game log mismatches | 0 |
+| Player games with receptions but no PBP catch | 0 |
+| Catch-count mismatches | 0 |
+| Receiving-yard total mismatches | 4 raw; all 4 verified multi-lateral exceptions |
+| Unresolved receiving-yard mismatches | 0 |
+
+The four receiving-yard differences were reconciled to official NFL gamebook evidence for multi-lateral plays. They are not unexplained discrepancies. Longest-reception calculations remain based on completed catches, not lateral yards.
+
+The audit's target-game cutoff check included 32,904 eligible game links, included 771 same-week earlier games where permitted, excluded 2,528 same-week later games, and found zero violations.
+
+### Full refresh, build and upload
+
+GitHub Actions run [#49984734301](https://github.com/jcaivano93-afk/A/actions/runs/49984734301) completed successfully on the same main commit.
+
+Verified in its logs:
+- All nine source datasets fetched and validated.
+- Full source bundle validation passed.
+- Snapshot build completed: 272 scheduled games, 1,951 players, 3 current-week picks, 3 matchup details.
+- Compressed snapshot: 0.98 MB.
+- Uploaded private Blob objects: raw data (10.08 MB), automation state (0.03 MB), gap state (0.44 MB), and snapshot (0.98 MB).
+
+This verifies a real fetch/build/upload pipeline run. It does not prove the latest main commit is deployed to the public application or that recommendations are accurate.
+
+## Confirmed defects and operational gaps
+
+### P0 — Walk-forward completion logic counts empty score strings as completed
+
+In `walk-forward.js`, both the game-final check and historical-game completeness check reject `null` and `undefined`, but do not reject empty strings. The live snapshot build consequently reported 272 completed games, while the source audit correctly reported only 208 completed regular-season games.
+
+The current walk-forward report from that build is not trustworthy for completed-game coverage. Add a shared finite-score check and regression fixtures for empty strings, nulls, and valid zero scores. Re-run the evaluator after the fix.
+
+### P0 — Availability policy blocks players with no injury-report row
+
+The Week 15 snapshot diagnostic reported 2,588 roster/player-game entries, only 56 eligible players, and 2,532 held for unknown status. In `gaps.js`, no matching injury row becomes `status: unknown`; `player-audit.js` then holds that player.
+
+Do not convert missing injury data into a confirmed healthy or active designation. But do distinguish:
+- not listed on the injury report / no known injury designation;
+- questionable or otherwise designated;
+- confirmed out/doubtful/inactive;
+- source unavailable or identity unresolved;
+- official game-day active/inactive confirmation.
+
+The current gate is operationally too restrictive for initial candidate research. Reconcile it with the approved policy: initial research should focus on players without a known limiting designation, questionable players remain held for the near-kickoff check, and official inactives are checked separately. Preserve uncertainty in the displayed status.
+
+### P0 — Active candidate generation exceeds the approved narrowed prop scope
+
+The approved `docs/RESEARCH_SPEC.md` says the active narrowed workflow excludes touchdown props, defensive player props, longest completion and longest rush. However, `picks.js` iterates all entries in `PROPS_BY_POS`, and `prop-catalog.js` currently includes touchdown markets, sacks, kicker markets, longest pass and longest rush.
+
+The catalog can retain extra data fields for research, but candidate generation must enforce the approved active-market allowlist. Add tests that prove excluded markets cannot enter live candidate recommendations. Do not silently change the approved scope.
+
+### P1 — Historical replay is retrospective reconstruction, not a fully timestamped blind live archive
+
+PR #14 is still an open draft and is not part of main. It reconstructs 2026 Weeks 1–14 from prior-week completed games, conservatively excluding same-week games where the earlier game's completion time cannot be proven. It uses retrospective source vintage and is explicitly not a fully archived contemporaneous pregame feed.
+
+Reported PR #14 results:
+- 208/208 completed games reconstructed; 142 produced candidates.
+- 3,555 candidate records; 3,145 graded.
+- Peer-relative top-ranked candidates: 75 hits / 98 graded (76.5%), with 11 missing actuals.
+- The same selected candidates score 76.5% under last-five-majority and season-majority baselines.
+- Weeks 11–14: 29/37 (78.4%); both simple baselines also 78.4%.
+- Measured incremental lift: 0 percentage points.
+- The selected set remains 95 unders and 14 yes-only touchdown scorer signals, with zero standard over recommendations.
+
+This does not demonstrate predictive improvement. Keep PR #14 experimental and unmerged. Do not promote its ranker to live recommendations. Any future holdout must be protected from method selection informed by its outcomes.
+
+### P1 — Pregame scheduler has not yet completed a post-merge scheduled run
+
+PR #13 is merged and its execution path is installed. The repository's scheduled-run history currently contains only the pre-merge scheduled run from 2026-12-16. The successful 2026-12-17 refresh and source-audit runs were push-triggered by the merge, not schedule-triggered.
+
+The refresh log's pregame scan found no games in the 60-minute window, so it made zero freeze attempts. It does not verify a real scheduled game freeze. Keep this item open until a post-merge scheduled run produces a real `PREKICKOFF_FREEZE_ATTEMPT` and a verified immutable frozen entry for a target game. A frozen no-pick entry is distinct from a saved player pick.
+
+GitHub documents scheduled events as best-effort and potentially delayed or dropped under load. Do not claim schedule reliability from the cron file alone.
+
+### P1 — Production deployment does not yet prove current-main deployment
+
+Vercel has a READY production deployment, but the latest deployment record found was created 2026-12-16 08:29:35 UTC, before the current main merge on 2026-12-17. Its deployment metadata did not expose a commit SHA. The successful Blob upload is not itself a Vercel app deployment. Verify the current-main commit is deployed and test the live app/API response before calling the production path verified.
+
+### P1 — Probabilities and sportsbook value are not validated
+
+Current displayed chances are smoothed historical hit rates, not calibrated forward probabilities. The project does not have a verified live sportsbook player-prop line/price feed. Reference thresholds must not be described as current book lines or betting prices.
+
+### P1 — Full holistic matchup intelligence is incomplete
+
+The project has useful player histories, positional defensive aggregates, PBP and limited FTN charting. It does not yet have the complete verified player-archetype, individual-defender, route/coverage, offensive-line/blocking, historical weather, and circumstance-aware matchup model described in the approved research specification. Expose gaps instead of inventing features.
+
+## Open pull requests
+
+- PR #14 — historical replay and candidate-ranking audit: open draft, experimental, no demonstrated lift.
+- PR #15 — free Odds Gap sample importer: open draft, local-only, personal/non-commercial restriction, no production integration. Do not expose, redistribute, or commercialize the sample. It is not a full historical market archive or live odds feed.
+
+## Documentation that must be reconciled
+
+Earlier `README.md`, `docs/DATA_PIPELINE_AUDIT.md`, and `docs/IMPLEMENTATION_AUDIT.md` contain historical statements that the full data pipeline and live source audit had not run. Those statements predate the successful December 17 runs and must be clearly superseded by this ledger, while preserving their original audit findings as historical context.
+
+## Agreed next work order
+
+1. Reconcile the documentation and keep this status ledger current.
+2. Fix and test empty-score handling in `walk-forward.js`; regenerate accurate coverage.
+3. Reconcile the no-injury-record availability policy without falsely declaring players active.
+4. Enforce the approved prop scope at candidate generation and add regression tests.
+5. Re-run the historical replay only after its grading/coverage and methodology are independently audited; preserve the zero-lift result.
+6. Verify the latest main commit is deployed, then verify an actual post-merge scheduled freeze on a real target game.
+7. Only after those steps, build additional matchup intelligence and validate its incremental predictive contribution chronologically.
+
+## Working rules
+
+- Preserve the existing project; do not rebuild without evidence.
+- Missing is unknown, never a fabricated zero.
+- Separate verified facts, corroborated claims, inferences, hypotheses and predictions.
+- Freeze all pregame evidence before kickoff; postgame learning never rewrites it.
+- No arbitrary weights, forced picks, unsupported probabilities or sportsbook attribution.
+- Every material change needs a reason, regression test, reproducible run and measurable result.
+- Passing tests and green workflows prove only what those tests and workflows actually cover.
