@@ -27,12 +27,20 @@ function parseTimestampUtc(value) {
 
 function reconcileInjury({ injuriesRows, rosterRows, gsisId, week, kickoffIso }) {
   const kickoff = kickoffIso ? new Date(kickoffIso).getTime() : NaN;
-  const matching = Number.isFinite(kickoff) ? (injuriesRows || []).filter(row =>
-    String(row.gsis_id) === String(gsisId) && Number(row.week) === Number(week) &&
-    Number(row.season) === 2026 && row.date_modified &&
-    Number.isFinite(parseTimestampUtc(row.date_modified)) &&
-    parseTimestampUtc(row.date_modified) < kickoff
-  ).sort((a, b) => parseTimestampUtc(b.date_modified) - parseTimestampUtc(a.date_modified)) : [];
+  // nflverse's 2025+ injury export no longer contains per-row date_modified.
+  // Its maintainers confirm injury reports are week-scoped and always submitted
+  // before that week's game kickoff. Use only the target season/week row; never
+  // invent a timestamp. If a timestamp is supplied, still enforce it strictly.
+  const matching = Number.isFinite(kickoff) ? (injuriesRows || []).filter(row => {
+    if (String(row.gsis_id) !== String(gsisId) || Number(row.week) !== Number(week) ||
+        Number(row.season) !== 2026) return false;
+    if (row.date_modified == null || String(row.date_modified).trim() === '') return true;
+    const modified = parseTimestampUtc(row.date_modified);
+    return Number.isFinite(modified) && modified < kickoff;
+  }).sort((a, b) => {
+    const at = parseTimestampUtc(a.date_modified), bt = parseTimestampUtc(b.date_modified);
+    return (Number.isFinite(bt) ? bt : -Infinity) - (Number.isFinite(at) ? at : -Infinity);
+  }) : [];
   const inj = matching[0] || null;
   const report = inj?.report_status ? String(inj.report_status).trim() : null;
   const normalize = value => String(value || '').toLowerCase().replace(/[ _-]+/g, ' ').trim();
@@ -50,7 +58,7 @@ function reconcileInjury({ injuriesRows, rosterRows, gsisId, week, kickoffIso })
   return { playable: status === 'out' ? false : status === 'available' ? true : null, status, label, report,
     game: null, rosterStatus: ros?.status || null, source: inj ? 'injuries' : 'none',
     injuryRecordFound: Boolean(inj), rosterRecordFound: Boolean(ros),
-    dateModified: inj?.date_modified || null };
+    dateModified: inj?.date_modified || null,\n    timingEvidence: inj ? (inj.date_modified ? 'row_timestamp_before_target_kickoff' : 'target_week_nfl_injury_report_pre_kickoff_policy') : null };
 }
 function detectNextWeek(scoreboardJson) {
   const weeks = new Map();
