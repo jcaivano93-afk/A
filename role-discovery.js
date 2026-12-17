@@ -73,6 +73,8 @@ function discoverRoleOpportunities({
     const priorCount = average(prior.map(row => snapCount(row, position)));
     const depthRank = finite(player.depth_rank);
     const injury = injuriesByPlayer[id] || { status: 'unknown', playable: null };
+    const availabilityStatus = String(injury.status || 'unknown').toLowerCase();
+    if (['out','doubtful','inactive','ir','pup','suspended'].includes(availabilityStatus)) return null;
     const reasons = [];
 
     if (depthRank === 1 && fullGames.length < 4) {
@@ -96,7 +98,6 @@ function discoverRoleOpportunities({
       reasons.push({ code: 'rising_snap_volume', detail: `Average recent snap count increased from ${Math.round(priorCount)} to ${Math.round(recentCount)}.` });
     }
 
-    const availabilityStatus = String(injury.status || 'unknown').toLowerCase();
     return {
       gsis_id: id,
       name: player.full_name || player.display_name || player.name || id,
@@ -112,7 +113,7 @@ function discoverRoleOpportunities({
       discoveryStatus: reasons.length ? 'watchlist' : 'no_role_change_signal',
       reasons,
     };
-  }).filter(row => row.reasons.length > 0)
+  }).filter(row => row && row.reasons.length > 0)
     .sort((a, b) => b.reasons.length - a.reasons.length ||
       (a.depthRank ?? 99) - (b.depthRank ?? 99) ||
       a.name.localeCompare(b.name));
