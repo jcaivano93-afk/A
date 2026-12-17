@@ -343,15 +343,20 @@ function buildLongestReceptionTendencies({ players, pbp, cutoffWeek }) {
   // player's official reception count for that game.
   const longestByPlayerGame = new Map();
   const catchesByPlayerGame = new Map();
+  const knownCatchYardsByPlayerGame = new Map();
   for (const play of pbp || []) {
     if (!play || Number(play.week) > cutoffWeek || Number(play.complete_pass) !== 1) continue;
     const playerId = play.receiver_player_id || play.receiver_id || null;
     const gameId = play.game_id || null;
+    if (!playerId || !gameId) continue;
+    const key = `${playerId}|${gameId}`;
+    // Count every completed catch before checking yardage. A catch with missing
+    // yards must not disappear from the reconciliation denominator.
+    catchesByPlayerGame.set(key, (catchesByPlayerGame.get(key) || 0) + 1);
     if (play.receiving_yards == null || play.receiving_yards === '') continue;
     const yards = Number(play.receiving_yards);
-    if (!playerId || !gameId || !Number.isFinite(yards)) continue;
-    const key = `${playerId}|${gameId}`;
-    catchesByPlayerGame.set(key, (catchesByPlayerGame.get(key) || 0) + 1);
+    if (!Number.isFinite(yards)) continue;
+    knownCatchYardsByPlayerGame.set(key, (knownCatchYardsByPlayerGame.get(key) || 0) + 1);
     longestByPlayerGame.set(key, Math.max(longestByPlayerGame.has(key) ? longestByPlayerGame.get(key) : -Infinity, yards));
   }
 
@@ -367,7 +372,9 @@ function buildLongestReceptionTendencies({ players, pbp, cutoffWeek }) {
         valueByGame.set(game.game_id, 0);
         return { week: Number(game.week), value: 0 };
       }
-      if (Number(receptions) > 0 && observedCatches === Number(receptions) && longestByPlayerGame.has(key)) {
+      if (Number(receptions) > 0 && observedCatches === Number(receptions)
+        && (knownCatchYardsByPlayerGame.get(key) || 0) === Number(receptions)
+        && longestByPlayerGame.has(key)) {
         const value = longestByPlayerGame.get(key);
         valueByGame.set(game.game_id, value);
         return { week: Number(game.week), value };
