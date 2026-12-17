@@ -395,7 +395,7 @@ app.get('/api/matchup/:gameId/:gsisId', (req, res) => {
     if (frozen?.contextPolicy === 'target-specific-v2') return res.json(frozen);
     const context = targetContextForGame(gameId);
     const cutoff = context.study?.pregameCutoff;
-    if (!cutoff || String(cutoff.targetGameId) !== String(gameId) ||
+    if (!cutoff || String(cutoff.targetGameId) !== String(gameId) || cutoff.sourceAsOfKickoff !== true ||
         Date.parse(cutoff.targetKickoffIso || '') !== Date.parse(STATE.SCHEDULE_BY_GAME[gameId]?.kickoff_iso || '')) {
       throw new Error('Exact target-game context is unavailable; refusing to rebuild matchup detail.');
     }
@@ -407,6 +407,10 @@ app.get('/api/matchup/:gameId/:gsisId', (req, res) => {
 app.get('/api/player/:gameId/:gsisId', (req, res) => {
   try {
     const context = targetContextForGame(req.params.gameId);
+    if (context.study?.pregameCutoff?.sourceAsOfKickoff !== true &&
+        !A.frozenPick(req.params.gameId)) {
+      return res.status(409).json({ error: 'No verified pregame source snapshot exists for this historical game.' });
+    }
     const sp = context.study.players[req.params.gsisId];
     if (!sp) return res.status(404).json({ error: 'not found' });
     const pick = pregamePickView(A.frozenPick(req.params.gameId) || STATE.PICKS_BY_GAME[req.params.gameId] || {});
