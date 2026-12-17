@@ -176,12 +176,13 @@ async function main() {
       historicalSideRate: pick.recommendedSide === 'under' ? pick.chanceUnder : pick.chance });
   }
   write('results/all.json', allResults);
-  const frozenPredictionsByGame = {};
+  const frozenEntriesByGame = {};
   for (const game of Object.values(STATE.SCHEDULE_BY_GAME)) {
-    if (A.isFrozen(game.game_id)) frozenPredictionsByGame[game.game_id] = A.frozenPick(game.game_id);
+    const entry = A.frozenEntry(game.game_id);
+    if (entry) frozenEntriesByGame[game.game_id] = entry;
   }
   const walkForward = WF.evaluateFrozenPredictions({ scheduleByGame: STATE.SCHEDULE_BY_GAME,
-    frozenPredictionsByGame, statsByGame: ctx.statsByGame });
+    frozenEntriesByGame, statsByGame: ctx.statsByGame });
   write('walk-forward.json', walkForward);
   console.log('WALK_FORWARD_COVERAGE ' + JSON.stringify(walkForward.coverage));
   write('state.json', { currentWeek: STATE.CURRENT_WEEK, phase: phaseFor(STATE.CURRENT_WEEK),
