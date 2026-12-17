@@ -98,8 +98,13 @@ async function main() {
     refreshInjuryFiles: async () => {
       const source = sourceManifest.sources?.injuries;
       if (sourceManifest.ok !== true || !source) throw new Error('Validated injury source is missing from the source manifest.');
+      const rosterSource = sourceManifest.sources?.weekly_rosters;
+      if (!rosterSource) throw new Error('Validated weekly-roster source is missing from the source manifest.');
+      const targetWeek = Number(arguments[0]?.week);
       return { ok: true, validated: true, source: 'nflverse injuries', url: source.url,
-        fetchedAt: source.fetchedAt, rows: source.rows };
+        fetchedAt: source.fetchedAt, rows: source.rows, targetWeek,
+        rosterSource: 'nflverse weekly_rosters', rosterFetchedAt: rosterSource.fetchedAt,
+        rosterRows: STATE.ROSTERS.filter(row => Number(row.week) === targetWeek && Number(row.season) === Number(sourceManifest.season)).length };
     },
     scheduleByGame: STATE.SCHEDULE_BY_GAME,
     rowsByGame: STATE.WEEKLY_ROSTER_BY_GAME,
