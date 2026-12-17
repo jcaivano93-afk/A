@@ -22,7 +22,7 @@ function buildAllProps({ player, sp, pick, study }) {
       ? +(knownLast5.filter(v => v > usual).length / knownLast5.length).toFixed(2) : null;
     const P = require('./picks');
     let chance = null;
-    if (prop === 'anytime_td') chance = pick.tdModel === 'v2' && pick.tdBreakdown ? pick.chance : P.anytimeTdChance(t);
+    if (prop === 'anytime_td' && knownLast5.length) chance = pick.tdModel === 'v2' && pick.tdBreakdown ? pick.chance : P.anytimeTdChance(t);
     else if (usual != null) {
       const raw = P.rawChanceOver(prop, usual, t);
       chance = P.blendWithTrust(raw, study.propTrust, prop);
