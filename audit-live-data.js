@@ -132,7 +132,7 @@ for (const [playerId, player] of Object.entries(study.players || {})) {
     const catches = catchCounts.get(key) || 0;
     if (receptions == null || receptions === '' || !Number.isFinite(Number(receptions))) return null;
     if (Number(receptions) === 0 && catches === 0) return 0;
-    if (Number(receptions) > 0 && catches === Number(receptions) && longest.has(key)) return longest.get(key);
+    if (Number(receptions) > 0 && catches === Number(receptions) && (receiverYardsKnownCounts.get(key) || 0) === catches && longest.has(key)) return longest.get(key);
     return null;
   });
   const actualLast5 = player.tendencies?.longest_reception?.last5 || [];
@@ -165,7 +165,7 @@ const report = {
   longestReception: {
     playersWithTendency: playersWithLongest,
     playerAppearancesInLogs: longestAppearanceN,
-    snapOnlyOffensiveAppearancesAdded: snapOnlyAppearances,
+    snapOnlyAppearancesAdded: snapOnlyAppearances,
     playerGameLast5LogMismatches: longestLogMismatches,
     longestLogMismatchExamples,
     playerGamesWithReceptions: receptionStatGames,
