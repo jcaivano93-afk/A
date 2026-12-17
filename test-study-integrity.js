@@ -150,4 +150,50 @@ assert.equal(sackAllowance.n, 1, 'only the explicitly observed defensive sack va
 assert.equal(sackAllowance.gameLog[0].allowed, null, 'missing defensive sack stat must remain unknown');
 assert.equal(sackAllowance.gameLog[1].allowed, 0, 'explicit zero defensive sacks must remain zero');
 
-console.log('PASS study missing-vs-zero tests');
+
+const targetSchedule = {
+  priorThu: { game_id: 'priorThu', week: 15, season_type: 'REG', kickoff_iso: '2026-12-10T18:00:00.000Z', home_team: 'AAA', away_team: 'BBB', home_score: 20, away_score: 10 },
+  targetSun: { game_id: 'targetSun', week: 15, season_type: 'REG', kickoff_iso: '2026-12-13T18:00:00.000Z', home_team: 'CCC', away_team: 'DDD', home_score: null, away_score: null },
+  laterSun: { game_id: 'laterSun', week: 15, season_type: 'REG', kickoff_iso: '2026-12-13T21:00:00.000Z', home_team: 'EEE', away_team: 'FFF', home_score: 17, away_score: 14 },
+  futureMon: { game_id: 'futureMon', week: 16, season_type: 'REG', kickoff_iso: '2026-12-14T18:00:00.000Z', home_team: 'GGG', away_team: 'HHH', home_score: 21, away_score: 7 },
+  unfinished: { game_id: 'unfinished', week: 15, season_type: 'REG', kickoff_iso: '2026-12-12T18:00:00.000Z', home_team: 'III', away_team: 'JJJ', home_score: null, away_score: null },
+  noTime: { game_id: 'noTime', week: 15, season_type: 'REG', gameday: '2026-12-11', home_team: 'KKK', away_team: 'LLL', home_score: 10, away_score: 7 },
+};
+const targetBuilt = S.buildTargetGameStudy({
+  targetGame: targetSchedule.targetSun, scheduleByGame: targetSchedule,
+  stats: [
+    { gsis_id: 'wr', game_id: 'priorThu', week: 15, team: 'AAA', position: 'WR', stats: { receiving_yards: 75 } },
+    { gsis_id: 'wr', game_id: 'laterSun', week: 15, team: 'EEE', position: 'WR', stats: { receiving_yards: 120 } },
+  ],
+  snapsByGame: { priorThu: [{ gsis_id: 'wr', week: 15, position: 'WR', offense_snaps: 40, offense_pct: 0.8 }],
+    laterSun: [{ gsis_id: 'wr', week: 15, position: 'WR', offense_snaps: 50, offense_pct: 1 }] },
+  pbp: [
+    { game_id: 'priorThu', week: 15, play_type: 'pass', complete_pass: 1, receiver_player_id: 'wr', receiving_yards: 75 },
+    { game_id: 'laterSun', week: 15, play_type: 'pass', complete_pass: 1, receiver_player_id: 'wr', receiving_yards: 120 },
+  ],
+  playersPos: { wr: 'WR' },
+});
+assert.deepEqual(targetBuilt.eligibleGameIds, ['priorThu'],
+  'a completed Thursday game may inform Sunday, but later, unfinished, undated and future-week games must not');
+assert.deepEqual(targetBuilt.study.players.wr.fullGames.map(g => g.game_id), ['priorThu']);
+assert.equal(targetBuilt.study.pregameCutoff.targetKickoffIso, '2026-12-13T18:00:00.000Z');
+assert.deepEqual(targetBuilt.study.pregameCutoff.excludedSameWeekFutureGames, ['laterSun', 'targetSun']);
+
+const holdoutSchedule = {
+  week10: { game_id: 'week10', week: 10, season_type: 'REG', kickoff_iso: '2026-11-08T18:00:00.000Z', home_team: 'AAA', away_team: 'BBB', home_score: 20, away_score: 10 },
+  week11Earlier: { game_id: 'week11Earlier', week: 11, season_type: 'REG', kickoff_iso: '2026-11-12T18:00:00.000Z', home_team: 'CCC', away_team: 'DDD', home_score: 20, away_score: 10 },
+  holdoutTarget: { game_id: 'holdoutTarget', week: 12, season_type: 'REG', kickoff_iso: '2026-11-22T18:00:00.000Z', home_team: 'EEE', away_team: 'FFF', home_score: null, away_score: null },
+};
+const holdoutBuilt = S.buildTargetGameStudy({
+  targetGame: holdoutSchedule.holdoutTarget, scheduleByGame: holdoutSchedule,
+  stats: [{ gsis_id: 'wr', game_id: 'week10', week: 10, team: 'AAA', position: 'WR', stats: { receiving_yards: 40 } },
+    { gsis_id: 'wr', game_id: 'week11Earlier', week: 11, team: 'CCC', position: 'WR', stats: { receiving_yards: 90 } }],
+  snapsByGame: {}, pbp: [], playersPos: {},
+});
+assert.deepEqual(holdoutBuilt.eligibleGameIds, ['week10'],
+  'Weeks 11–14 must retain the fixed Week 10 holdout cutoff even when earlier same-week games are complete');
+assert.equal(holdoutBuilt.study.pregameCutoff.holdoutApplied, true);
+assert.equal(holdoutBuilt.study.cutoffWeek, 10);
+
+
+console.log('PASS study missing-vs-zero and target-cutoff tests');
