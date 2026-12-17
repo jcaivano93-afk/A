@@ -1,5 +1,5 @@
 name: Historical Weeks 1–14 retrospective replay
-# Re-run after depth-chart position-group normalization (PR #36).
+# Re-run after detailed remaining depth-chart mismatch audit (PR #37).
 
 on:
   push:
