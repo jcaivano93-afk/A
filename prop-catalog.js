@@ -15,6 +15,17 @@ const PROPS_BY_POS = {
   K: ['fg_made','fg_attempts','xp_made','xp_attempts'],
 };
 
+// Active recommendation markets are intentionally narrower than the full
+// source/stat catalog. Excluded markets remain available for historical research,
+// but cannot enter the current recommendation card.
+const ACTIVE_RESEARCH_PROPS_BY_POS = {
+  QB: ['passing_yards','completions','attempts','interceptions','rushing_yards','rush_attempts'],
+  RB: ['rushing_yards','rush_attempts','receiving_yards','receptions','rush_rec_yards','longest_reception'],
+  FB: ['rushing_yards','rush_attempts','receiving_yards','receptions','rush_rec_yards','longest_reception'],
+  WR: ['receiving_yards','receptions','longest_reception'],
+  TE: ['receiving_yards','receptions','longest_reception'],
+};
+
 const COUNT_PROPS = new Set([
   'completions','attempts','interceptions','passing_tds','anytime_td','sacks_suffered','kicking_points','rush_attempts','rushing_tds',
   'receptions','targets','receiving_tds','sacks','tackles_combined',
@@ -43,6 +54,12 @@ function isAllowedPropForPosition(position, prop) {
     PROPS_BY_POS[p].includes(prop);
 }
 
+function isAllowedActiveResearchPropForPosition(position, prop) {
+  const p = normalizePosition(position);
+  return Array.isArray(ACTIVE_RESEARCH_PROPS_BY_POS[p]) &&
+    ACTIVE_RESEARCH_PROPS_BY_POS[p].includes(prop) && isAllowedPropForPosition(p, prop);
+}
+
 function normalizePosition(position) {
   const p = String(position || '').toUpperCase();
   if (['DE','DT','NT','EDGE','ED'].includes(p)) return 'DL';
@@ -52,4 +69,4 @@ function normalizePosition(position) {
   return p;
 }
 
-module.exports = { PROPS_BY_POS, COUNT_PROPS, normalizePosition, isAllowedPropForPosition, isExcludedPlayer, DEFENSIVE_POSITIONS, ALLOWED_DEFENSIVE_PROPS };
+module.exports = { PROPS_BY_POS, ACTIVE_RESEARCH_PROPS_BY_POS, COUNT_PROPS, normalizePosition, isAllowedPropForPosition, isAllowedActiveResearchPropForPosition, isExcludedPlayer, DEFENSIVE_POSITIONS, ALLOWED_DEFENSIVE_PROPS };

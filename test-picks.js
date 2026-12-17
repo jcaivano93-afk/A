@@ -58,7 +58,7 @@ const partialTdModel = P.buildCandidate({
   tdContext: { tdDefense: {}, teamTendency: {}, redZone: {}, leagueAvg: {} },
   weights: require('./tuning').DEFAULT_WEIGHTS,
 });
-assert.equal(partialTdModel.tdModel, 'historical-frequency-only',
-  'split TD model must not treat a missing production type as zero');
+assert.equal(partialTdModel, null,
+  'touchdown props remain in the source catalog but are excluded from active recommendations');
 
 console.log('PASS pick-engine regression tests');
