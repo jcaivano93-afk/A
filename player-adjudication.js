@@ -110,7 +110,11 @@ function adjudicateSources({ audit, sources, kickoffIso }) {
       continue;
     }
     let resolved = false, reason = null;
-    if (flag.code === 'team_change' && (available || role)) {
+    if (flag.code === 'no_current_injury_record' && available) {
+      resolved = true; reason = 'official pre-kickoff source explicitly confirms game availability';
+    } else if (flag.code === 'questionable_medical_status' && available) {
+      resolved = true; reason = 'official pre-kickoff source explicitly confirms game availability';
+    } else if (flag.code === 'team_change' && (available || role)) {
       resolved = true; reason = 'official source confirms current-team availability/role';
     } else if (flag.code === 'return_after_absence' && available) {
       resolved = true; reason = 'official source explicitly confirms game availability after absence';
@@ -124,11 +128,13 @@ function adjudicateSources({ audit, sources, kickoffIso }) {
     const item = { code: flag.code, resolved, reason };
     (resolved ? resolvedFlags : unresolvedFlags).push(item);
   }
-  const medicalBlocked = Boolean(out) || !audit.injury?.playable;
-  const cleared = !medicalBlocked && unresolvedFlags.length === 0;
+  const medicalBlocked = Boolean(out) || audit.injury?.status === 'out';
+  const medicalUnknown = !audit.injury || !['available','out'].includes(audit.injury.status);
+  const availabilityConfirmed = Boolean(available);
+  const cleared = !medicalBlocked && unresolvedFlags.length === 0 && (!medicalUnknown || availabilityConfirmed);
   return {
     status: out ? 'confirmed_out' : (cleared ? 'verified_with_official_source' : 'unresolved'),
-    cleared, medicalBlocked, evidence, resolvedFlags, unresolvedFlags,
+    cleared, medicalBlocked, availabilityConfirmed, evidence, resolvedFlags, unresolvedFlags,
     decision: out ? 'exclude' : (cleared ? 'eligible_for_candidate_generation_with_cautions' : 'hold_from_final_picks'),
     cautions: [
       ...(practice ? ['Practice participation alone does not confirm game availability.'] : []),
@@ -149,6 +155,7 @@ function applyAdjudication(audit, adjudication) {
     audit.status = 'ineligible_medical_status';
     audit.decision = 'exclude';
   } else if (adjudication.cleared) {
+    if (adjudication.availabilityConfirmed) audit.injury = { ...(audit.injury || {}), playable: true, status: 'available', label: 'verified active', source: 'official_player_adjudication' };
     audit.reviewRequired = false;
     audit.status = 'verified_with_official_source';
     audit.decision = 'eligible_for_candidate_generation_with_cautions';
