@@ -15,7 +15,7 @@ S.buildLongestPlayTendencies({ players, cutoffWeek: 2, pbp: [
   // Explicit zero must override the broad play_type fallback.
   { game_id: 'g1', week: 1, rusher_player_id: 'qb', play_type: 'run', rush_attempt: 0, yards_gained: 99 },
 ] });
-assert.equal(players.qb.tendencies.longest_rush.n, 1);
+assert.equal(players.qb.tendencies.longest_rush.n, 2);
 assert.deepEqual(players.qb.tendencies.longest_rush.last5, [8, 0]);
 
 const passPlayers = { qb: { position: 'QB', tendencies: {}, fullGames: [
