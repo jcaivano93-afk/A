@@ -12,7 +12,7 @@ const WF = require('./walk-forward');
 const PlayerAudit = require('./player-audit');
 const { isExcludedPlayer } = require('./prop-catalog');
 const { DEFAULT_WEIGHTS } = require('./tuning');
-const { wilsonLowerBound, baselineGroupKey, rankAgainstHistoricalBaseline } = require('./candidate-ranking');
+const { wilsonLowerBound, baselineGroupKey, rankAgainstPeerBaseline } = require('./candidate-ranking');
 
 const DATA = path.join(__dirname, 'data');
 const OUT = path.join(__dirname, 'historical-replay');
@@ -166,21 +166,6 @@ function groupedSummaries(records, keyFn) {
       topRanked: summarize(rows, 'model_recommended', 'top_ranked'),
     }]));
 }
-function updateHistoricalBaseline(records, baselineByGroup) {
-  for (const row of records || []) {
-    for (const side of ['over','under']) {
-      const outcome = row.outcomes?.[side === 'over' ? 'always_over' : 'always_under'];
-      if (!outcome || !['hit','miss'].includes(outcome.status)) continue;
-      const key = baselineGroupKey({ position: row.position, prop: row.prop, recommendedSide: side });
-      const current = baselineByGroup.get(key) || { hits: 0, n: 0 };
-      current.n++;
-      if (outcome.status === 'hit') current.hits++;
-      baselineByGroup.set(key, current);
-    }
-  }
-  return baselineByGroup;
-}
-
 function historicalScheduleForTarget(targetGame, scheduleByGame) {
   const targetWeek = Number(targetGame?.week);
   return Object.fromEntries(Object.entries(scheduleByGame || {}).filter(([gameId, game]) =>
@@ -336,7 +321,7 @@ function initializeHistoricalState() {
   } };
 }
 
-function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes, baselineByGroup }) {
+function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes }) {
   const target = targetContextForGame(game.game_id);
   const cutoffAudit = assertCutoff(game, game, STATE.SCHEDULE_BY_GAME, target.study?.pregameCutoff);
   const roster = (STATE.WEEKLY_ROSTER_BY_GAME[game.game_id] || []).filter(r => !isExcludedPlayer(r));
@@ -390,7 +375,7 @@ function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes, b
       outcomes: gradeCandidate(candidate, actual),
     };
   });
-  const rankedRecords = rankAgainstHistoricalBaseline(records, baselineByGroup || new Map());
+  const rankedRecords = rankAgainstPeerBaseline(records, target.study?.players || {});
   return { game: { gameId: game.game_id, week: Number(game.week),
     matchup: `${game.away_team} @ ${game.home_team}`, kickoff: game.kickoff_iso },
     cutoffAudit, rosterCount: roster.length, eligiblePlayerCount: eligible.length,
@@ -410,24 +395,11 @@ async function main() {
       String(a.game_id).localeCompare(String(b.game_id)));
   if (!games.length) throw new Error('No completed regular-season games found in Weeks 1–14.');
   const replayed = [];
-  const baselineByGroup = new Map();
-  let completedCount = 0;
-  for (let week = FIRST_WEEK; week <= LAST_WEEK; week++) {
-    const weekGames = games.filter(game => Number(game.week) === week);
-    const weekResults = [];
-    for (const game of weekGames) {
-      const result = replayGame({ game, STATE, targetContextForGame, statsByGame, indexes, baselineByGroup });
-      weekResults.push(result);
-      completedCount++;
-      if (completedCount % 10 === 0 || completedCount === games.length) {
-        console.log('HISTORICAL_REPLAY_PROGRESS ' + JSON.stringify({ completed: completedCount, total: games.length }));
-      }
-    }
-    replayed.push(...weekResults);
-    // Use only completed prior-week results to build the baseline. All games
-    // in a week share the same baseline; Weeks 11–14 never update it.
-    if (week < HOLDOUT_START_WEEK) {
-      updateHistoricalBaseline(weekResults.flatMap(result => result.candidates), baselineByGroup);
+  for (let index = 0; index < games.length; index++) {
+    const game = games[index];
+    replayed.push(replayGame({ game, STATE, targetContextForGame, statsByGame, indexes }));
+    if ((index + 1) % 10 === 0 || index + 1 === games.length) {
+      console.log('HISTORICAL_REPLAY_PROGRESS ' + JSON.stringify({ completed: index + 1, total: games.length }));
     }
   }
   const candidates = replayed.flatMap(x => x.candidates);
@@ -447,12 +419,9 @@ async function main() {
     modelVersion: process.env.GITHUB_SHA || null,
     sourceVintage,
     probabilityStatus: 'not_calibrated',
-    rankingPolicy: 'conservative_candidate_wilson_lower_minus_prior_group_wilson_upper_v1',
-    rankingInterpretation: 'A candidate is rankable only when the weaker of its recent and season Wilson lower bounds exceeds the prior-week cohort Wilson upper bound for the same position, prop market and side. Positive margins rank across markets; no positive margin means no recommendation.',
-    baselineTrainingWeeks: [FIRST_WEEK, HOLDOUT_START_WEEK - 1],
-    baselineFrozenAfterWeek: HOLDOUT_START_WEEK - 1,
-    baselineSummary: { groups: baselineByGroup.size,
-      observations: [...baselineByGroup.values()].reduce((total, value) => total + Number(value.n || 0), 0) },
+    rankingPolicy: 'matched_player_peer_conservative_edge_v1',
+    rankingInterpretation: 'Each candidate is compared with other players at the same position and prop market, applying that candidate exact reference threshold to peer histories. The candidate is excluded from its peer group. Both recent and season peer-relative lower confidence margins must be positive to rank.',
+    rankingUnit: 'one player-level hit rate per peer, not pooled player-game observations',
     thresholdStatus: 'model_reference_threshold_not_sportsbook_line',
     blindStatus: 'not_a_fully_blind_test_some_2026_results_were_visible_during_system_development',
     methods: aggregate(candidates),
@@ -488,11 +457,10 @@ async function main() {
       'Player audits requiring verification are held; this historical replay does not run retrospective web/news searches.',
       'All generated thresholds are model reference thresholds, not sportsbook lines. Hit rates are not calibrated probabilities or ROI.',
       'Candidate records from the same game/player are correlated and are not independent betting opportunities.',
-      'The ranking score is the conservative margin between the candidate minimum recent/season Wilson lower bound and the prior-week cohort Wilson upper bound for the same position, prop and side.',
-      'The prior-week baseline uses both over and under outcomes for every eligible candidate, is updated only after an entire week, and is frozen after Week 10 for the Weeks 11–14 restricted-history cohort.',
-      'A positive conservative margin is required to receive a rank. Candidates with no comparable baseline or no positive margin remain unranked; this intentionally permits no recommendation.',
+      'The ranking score is the weaker of the recent and season lower confidence margins versus same-position peer players at the candidate exact reference threshold.',
+      'Each peer contributes one player-level hit rate, so players with longer histories do not dominate the peer baseline. The candidate is excluded from the peer group.',
+      'A positive conservative peer-relative margin is required to receive a rank. Candidates with insufficient peers or no positive margin remain unranked; this intentionally permits no recommendation.',
       'The legacy global leaderboard is retained only as legacyGlobalRank for comparison; it is not treated as a valid cross-market ranking.',
-      'The baseline is trained from Weeks 1–10 and contains ' + baselineByGroup.size + ' position/prop/side groups and ' + [...baselineByGroup.values()].reduce((total, value) => total + Number(value.n || 0), 0) + ' side observations.',
       'Default matchup-adjustment weights are all zero. This replay does not validate the predictive value of opponent adjustments.',
       'The optional good-up-to threshold scan is skipped because it does not affect candidate ranking or the recommended side.',
       'Default model weights are used; no tuned weights or post-season fit is loaded.',
@@ -548,4 +516,4 @@ if (require.main === module) {
   catch (error) { console.error('Historical replay failed:', error); process.exit(1); }
 }
 
-module.exports = { completed, gradeCandidate, summarize, aggregate, groupedSummaries, historicalScheduleForTarget, actualValueForProp, updateHistoricalBaseline, assertCutoff, replayGame };
+module.exports = { completed, gradeCandidate, summarize, aggregate, groupedSummaries, historicalScheduleForTarget, actualValueForProp, assertCutoff, replayGame };
