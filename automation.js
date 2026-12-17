@@ -73,14 +73,20 @@ async function runPreKickoff(ctx, gameId) {
   try {
     const game = ctx.scheduleByGame[gameId]; if (!game) throw new Error(`unknown game ${gameId}`);
     await astep(run, 'refresh', async () => { await ctx.refreshInjuryFiles({ bypassCache: true }); return 'fresh'; });
+    const targetContext = ctx.contextForGame ? await ctx.contextForGame(gameId) : {
+      study: ctx.study, snapsByGame: ctx.snapsByGame || {}, tdContext: ctx.tdContext,
+      pbpByGame: ctx.pbpByGame, ftnByGame: ctx.ftnByGame,
+    };
+    const targetStudy = targetContext.study;
+    if (!targetStudy) throw new Error(`No target-specific study available for ${gameId}`);
     const resolution = await astep(run, 're-resolve-and-audit-players', async () => {
       const { isExcludedPlayer } = require('./prop-catalog');
       const roster = (ctx.rowsByGame[gameId] || []).filter(r => !isExcludedPlayer(r)), out = [], audits = [];
       const PlayerAudit = require('./player-audit');
       const NewsSearch = require('./player-news-search');
       for (const r of roster) {
-        const audit = PlayerAudit.auditPlayer({ player: r, studyPlayer: ctx.study.players[r.gsis_id],
-          snapsByGame: ctx.snapsByGame || {}, rosterHistory: ctx.rosterHistory || ctx.rosterRows, scheduleByGame: ctx.scheduleByGame,
+        const audit = PlayerAudit.auditPlayer({ player: r, studyPlayer: targetStudy.players[r.gsis_id],
+          snapsByGame: targetContext.snapsByGame || ctx.snapsByGame || {}, rosterHistory: ctx.rosterHistory || ctx.rosterRows, scheduleByGame: ctx.scheduleByGame,
           injuriesRows: ctx.injuriesRows, rosterRows: ctx.rosterRows, week: game.week, depthRank: r.depth_rank });
         audits.push(audit);
       }
@@ -104,12 +110,12 @@ async function runPreKickoff(ctx, gameId) {
       if (!eligible.length) return null;
       const P = require('./picks');
       const weights = (() => { try { return require('./tune').loadWeights(); } catch (e) { return null; } })() || require('./tuning').DEFAULT_WEIGHTS;
-      return P.pickGame({ gameId, study: ctx.study, propTrust: ctx.propTrust, eligiblePlayers: eligible, weights,
+      return P.pickGame({ gameId, study: targetStudy, propTrust: targetStudy.propTrust || ctx.propTrust, eligiblePlayers: eligible, weights,
         gameCtx: { roof: game.roof, spread: game.spread_line, homeTeam: game.home_team, awayTeam: game.away_team },
-        tdContext: ctx.tdContext, pbpByGame: ctx.pbpByGame, ftnByGame: ctx.ftnByGame, playersByGsis: ctx.playersByGsis });
+        tdContext: targetContext.tdContext, pbpByGame: targetContext.pbpByGame, ftnByGame: targetContext.ftnByGame, playersByGsis: ctx.playersByGsis });
     });
-    const matchupSnapshot = pick && ctx.buildMatchup ? await astep(run, 'snapshot-matchup', async () => ctx.buildMatchup(pick, gameId)) : null;
-    await astep(run, 'freeze', async () => { freeze(gameId, pick, 'pre-kickoff', matchupSnapshot); state.lastPreKickoff[gameId] = new Date().toISOString(); return 'frozen'; });
+    const matchupSnapshot = pick && ctx.buildMatchup ? await astep(run, 'snapshot-matchup', async () => ctx.buildMatchup(pick, gameId, targetContext)) : null;
+    if (pick) pick.pregameCutoff = targetStudy.pregameCutoff;\n    await astep(run, 'freeze', async () => { freeze(gameId, pick, 'pre-kickoff', matchupSnapshot); state.lastPreKickoff[gameId] = new Date().toISOString(); return 'frozen'; });
     finish(run, true, 'frozen'); return run;
   } catch (e) { finish(run, false, String(e)); throw e; }
 }
