@@ -16,7 +16,9 @@
     "audit:data": "node audit-live-data.js",
     "test:picks": "node test-picks.js",
     "test:defense": "node test-defense-allowance.js",
-    "test:all": "node test-phase.js && node --check server.js && node --check automation.js && node --check audit-live-data.js && node --check build-snapshot.js && node --check pack-data.js && node --check upload-snapshot.js && node --check pregame-evidence.js && npm run test:picks && npm run test:defense && node test-normalize-integrity.js && node test-study-integrity.js && node test-matchup-integrity.js && node test-player-audit-integrity.js && node test-role-discovery.js && node test-pregame-eligibility.js && node test-automation-refresh.js && node test-pregame-view.js && node test-probability-integrity.js && node test-candidate-ranking.js && node test-automation-grade-immutability.js && node --test test/player-audit.test.js && node test-walk-forward.js"
+    "test:all": "node test-phase.js && node --check server.js && node --check automation.js && node --check audit-live-data.js && node --check build-snapshot.js && node --check pack-data.js && node --check upload-snapshot.js && node --check pregame-evidence.js && npm run test:picks && npm run test:defense && node test-normalize-integrity.js && node test-study-integrity.js && node test-matchup-integrity.js && node test-player-audit-integrity.js && node test-role-discovery.js && node test-pregame-eligibility.js && node test-automation-refresh.js && node test-pregame-view.js && node test-probability-integrity.js && node test-candidate-ranking.js && node test-automation-grade-immutability.js && node --test test/player-audit.test.js && node test-walk-forward.js && node test-historical-replay-current-scope.js",
+    "backtest:historical:current-scope": "node historical-replay-current-scope.js",
+    "test:historical:current-scope": "node test-historical-replay-current-scope.js"
   },
   "dependencies": {
     "express": "^4.18.0",
