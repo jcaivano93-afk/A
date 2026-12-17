@@ -93,7 +93,20 @@ function normalizePbp(rows) {
   return rows.map(p => { if (p.runner_player_id == null && p.rusher_player_id != null) p.runner_player_id = p.rusher_player_id; return p; });
 }
 function normalizeSnaps(rows) {
-  return rows.map(r => { if (r.gsis_id == null && r.player_id != null) r.gsis_id = r.player_id; if (r.position) r.position = normalizePosition(r.position); if (r.snap_share == null) r.snap_share = r.offense_pct ?? r.pct ?? null; return r; });
+  return rows.map(r => {
+    if (r.gsis_id == null && r.player_id != null) r.gsis_id = r.player_id;
+    if (r.position) r.position = normalizePosition(r.position);
+    if (r.snap_share == null) {
+      const position = String(r.position || '').toUpperCase();
+      const share = ['DL','LB','DB'].includes(position)
+        ? r.defense_pct
+        : ['K','P'].includes(position)
+          ? r.st_pct
+          : r.offense_pct;
+      r.snap_share = share ?? r.pct ?? null;
+    }
+    return r;
+  });
 }
 function localEasternToIso(day, time) {
   if (!day || !time) return null;
