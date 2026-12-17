@@ -1,6 +1,8 @@
 name: Current-scope historical replay tests
 
 on:
+  push:
+    branches: [rebuild/current-scope-historical-replay]
   pull_request:
     branches: [main]
 
