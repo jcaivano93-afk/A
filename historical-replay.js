@@ -128,7 +128,8 @@ function gradeCandidate(candidate, actual) {
   };
 }
 function summarize(rows, method, scope = 'all_candidates') {
-  const selected = scope === 'top_ranked' ? rows.filter(row => row.candidateRank === 1) : rows;
+  const selected = scope === 'top_ranked' ? rows.filter(row => row.candidateRank === 1)
+    : scope === 'legacy_top_ranked' ? rows.filter(row => row.legacyGlobalRank === 1) : rows;
   const outcomes = selected.map(row => row.outcomes[method]);
   const hits = outcomes.filter(x => x.status === 'hit').length;
   const misses = outcomes.filter(x => x.status === 'miss').length;
@@ -146,6 +147,7 @@ function aggregate(records) {
   for (const method of methods) result[method] = {
     allCandidates: summarize(records, method),
     topRanked: summarize(records, method, 'top_ranked'),
+    legacyGlobalTopRanked: summarize(records, method, 'legacy_top_ranked'),
   };
   return result;
 }
@@ -449,6 +451,8 @@ async function main() {
     rankingInterpretation: 'A candidate is rankable only when the weaker of its recent and season Wilson lower bounds exceeds the prior-week cohort Wilson upper bound for the same position, prop market and side. Positive margins rank across markets; no positive margin means no recommendation.',
     baselineTrainingWeeks: [FIRST_WEEK, HOLDOUT_START_WEEK - 1],
     baselineFrozenAfterWeek: HOLDOUT_START_WEEK - 1,
+    baselineSummary: { groups: baselineByGroup.size,
+      observations: [...baselineByGroup.values()].reduce((total, value) => total + Number(value.n || 0), 0) },
     thresholdStatus: 'model_reference_threshold_not_sportsbook_line',
     blindStatus: 'not_a_fully_blind_test_some_2026_results_were_visible_during_system_development',
     methods: aggregate(candidates),
@@ -488,6 +492,7 @@ async function main() {
       'The prior-week baseline uses both over and under outcomes for every eligible candidate, is updated only after an entire week, and is frozen after Week 10 for the Weeks 11–14 restricted-history cohort.',
       'A positive conservative margin is required to receive a rank. Candidates with no comparable baseline or no positive margin remain unranked; this intentionally permits no recommendation.',
       'The legacy global leaderboard is retained only as legacyGlobalRank for comparison; it is not treated as a valid cross-market ranking.',
+      'The baseline is trained from Weeks 1–10 and contains ' + baselineByGroup.size + ' position/prop/side groups and ' + [...baselineByGroup.values()].reduce((total, value) => total + Number(value.n || 0), 0) + ' side observations.',
       'Default matchup-adjustment weights are all zero. This replay does not validate the predictive value of opponent adjustments.',
       'The optional good-up-to threshold scan is skipped because it does not affect candidate ranking or the recommended side.',
       'Default model weights are used; no tuned weights or post-season fit is loaded.',
@@ -512,9 +517,11 @@ async function main() {
     '| Scope | Candidates | Graded | Hits | Misses | Pushes | Missing | Hit rate |',
     '|---|---:|---:|---:|---:|---:|---:|---:|',
     ...[['Weeks 1–14', report.methods.model_recommended.allCandidates],
-      ['Weeks 1–14 top-ranked', report.methods.model_recommended.topRanked],
+      ['Weeks 1–14 new conservative-edge top-ranked', report.methods.model_recommended.topRanked],
+      ['Weeks 1–14 legacy global top-ranked (comparison only)', report.methods.model_recommended.legacyGlobalTopRanked],
       ['Weeks 11–14 restricted-history cohort', report.restrictedHistoryCohort.candidates.model_recommended.allCandidates],
-      ['Weeks 11–14 top-ranked', report.restrictedHistoryCohort.candidates.model_recommended.topRanked]]
+      ['Weeks 11–14 new conservative-edge top-ranked', report.restrictedHistoryCohort.candidates.model_recommended.topRanked],
+      ['Weeks 11–14 legacy global top-ranked (comparison only)', report.restrictedHistoryCohort.candidates.model_recommended.legacyGlobalTopRanked]]
       .map(([label, row]) => `| ${label} | ${row.candidates} | ${row.graded} | ${row.hits} | ${row.misses} | ${row.pushes} | ${row.missingActual} | ${row.hitRate == null ? '—' : (row.hitRate*100).toFixed(1)+'%'} |`),
     '',
     '## Recommended side split',
