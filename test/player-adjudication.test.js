@@ -6,7 +6,7 @@ const A = require('../player-adjudication');
 const kickoffIso = '2026-12-20T18:00:00.000Z';
 const baseAudit = {
   gsis_id: '00-001', name: 'Example Receiver', team: 'BUF', gamesInStudy: 4,
-  injury: { playable: true, report: null, game: null },
+  injury: { playable: true, status: 'available', report: null, game: 'Active' },
   flags: [
     { code: 'return_after_absence', severity: 'review' },
     { code: 'no_current_injury_record', severity: 'context' },
