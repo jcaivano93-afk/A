@@ -16,6 +16,7 @@ const rawPbp = read('pbp');
 const rawSnaps = read('snap_counts');
 const rawPlayers = read('players');
 const rawSchedules = read('schedules');
+const verifiedLateralAdjustments = new Map(read('verified-multiple-lateral-reconciliations-2026').map(row => [`${row.player_id}|${row.game_id}`, row]));
 const stats = normalizeStats(rawStats).filter(r => String(r.season_type || 'REG').toUpperCase() === 'REG');
 const pbp = normalizePbp(rawPbp).filter(r => String(r.season_type || 'REG').toUpperCase() === 'REG');
 const snaps = normalizeSnaps(rawSnaps, rawPlayers);
@@ -139,6 +140,7 @@ for (const play of pbp) {
   }
 }
 let receptionStatGames = 0, missingCatchLogs = 0, catchCountMismatches = 0, receivingYardsTotalMismatches = 0;
+let verifiedMultipleLateralReconciliations = 0, unresolvedReceivingYardsTotalMismatches = 0;
 const mismatchExamples = [], receivingYardsMismatchExamples = [];
 for (const row of stats) {
   const rawReceptions = row.stats?.receptions;
@@ -165,12 +167,21 @@ for (const row of stats) {
   const pbpReceivingYards = (receiverYardsTotals.get(key) ?? 0) + (lateralYardsTotals.get(key) ?? 0);
   if (pbpReceivingYards !== boxScoreReceivingYards) {
     receivingYardsTotalMismatches++;
+    const lateralAdjustment = verifiedLateralAdjustments.get(key) || null;
+    const lateralReconciles = Boolean(lateralAdjustment
+      && pbpReceivingYards + Number(lateralAdjustment.netLateralAdjustmentYards) === boxScoreReceivingYards);
+    if (lateralReconciles) verifiedMultipleLateralReconciliations++;
+    else unresolvedReceivingYardsTotalMismatches++;
     if (receivingYardsMismatchExamples.length < 20) receivingYardsMismatchExamples.push({
       player: row.gsis_id, game_id: row.game_id, week: row.week,
       boxScoreReceivingYards, pbpReceiverYards: receiverYardsTotals.get(key) || 0,
       pbpLateralYards: lateralYardsTotals.get(key) || 0,
       pbpCombinedReceivingYards: pbpReceivingYards,
       boxScoreReceptions: receptions, pbpCompletedPasses: pbpCatches,
+      classification: lateralReconciles ? 'verified_multi_lateral_limitation' : 'unresolved',
+      netLateralAdjustmentYards: lateralAdjustment?.netLateralAdjustmentYards ?? null,
+      gamebookEvidence: lateralAdjustment?.gamebookEvidence ?? null,
+      gamebookSource: lateralAdjustment?.gamebookSource ?? null,
       plays: pbp.filter(p => p.game_id === row.game_id
         && (p.receiver_player_id === row.gsis_id || p.lateral_receiver_player_id === row.gsis_id))
         .map(p => ({
@@ -234,6 +245,28 @@ const report = {
     }, {})).map(([key, count]) => ({ positionMetric: key, count })).sort((a,b) => b.count-a.count || a.positionMetric.localeCompare(b.positionMetric)),
     incompleteRows: incompleteDefenseRows,
     missingOpponentGameRows: defenseMissingRows,
+    epaOpportunityAudit: (() => {
+      const statusCounts = {};
+      const incompleteExamples = [];
+      for (const [position, metrics] of Object.entries(study.defenseRanks || {})) {
+        for (const [metric, teams] of Object.entries(metrics || {})) {
+          if (!['passing_epa', 'rushing_epa', 'receiving_epa'].includes(metric)) continue;
+          for (const [team, row] of Object.entries(teams || {})) {
+            for (const game of row.gameLog || []) {
+              const status = game.dataStatus || 'unknown';
+              statusCounts[status] = (statusCounts[status] || 0) + 1;
+              if (status === 'missing' || status === 'unmapped_opportunity_player') {
+                if (incompleteExamples.length < 40) incompleteExamples.push({
+                  position, metric, team, game_id: game.game_id,
+                  opportunityCount: game.opportunityCount, dataStatus: status
+                });
+              }
+            }
+          }
+        }
+      }
+      return { statusCounts, incompleteExamples };
+    })(),
     rbRushingYardsLast5: defense.sort((a,b)=>a.team.localeCompare(b.team))
   },
   longestReception: {
@@ -246,6 +279,11 @@ const report = {
     playerGamesMissingPbpCatch: missingCatchLogs,
     playerGamesWithCatchCountMismatch: catchCountMismatches,
     receivingYardsTotalMismatches,
+    receivingYardsReconciliation: {
+      rawMismatchCount: receivingYardsTotalMismatches,
+      verifiedMultipleLateralReconciliations,
+      unresolvedMismatchCount: unresolvedReceivingYardsTotalMismatches,
+    },
     receivingYardsMismatchExamples,
     mismatchExamples
   }
