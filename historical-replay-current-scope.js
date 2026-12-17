@@ -384,10 +384,10 @@ function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes })
     statsByGame[game.game_id] || []);
   const participatingIds = new Set(participationAudit.details
     .filter(row => row.status === 'confirmed_participation').map(row => row.gsis_id));
-  // Only players with positive game participation evidence enter candidate research.
-  // Depth rank remains attached for audit context; it is not a substitute for participation.
-  const participantRoster = roster.filter(player => participatingIds.has(String(player.gsis_id || '')));
-  const audits = PlayerAudit.auditGameRoster({ roster: participantRoster, study: target.study,
+  // Historical candidate selection must not use target-game snaps or box scores:
+  // those are post-kickoff facts. Keep the participation audit diagnostic only.
+  const researchRoster = roster;
+  const audits = PlayerAudit.auditGameRoster({ roster: researchRoster, study: target.study,
     snapsByGame: target.snapsByGame || {}, snapsByPlayer: snapsByPlayerIndex(target.snapsByGame || {}),
     rosterHistory: STATE.ROSTERS, rosterHistoryByPlayer: indexes.rosterHistoryByPlayer,
     injuriesRows: STATE.INJURIES, rosterRows: STATE.ROSTERS,
@@ -395,7 +395,7 @@ function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes })
     scheduleByGame: STATE.SCHEDULE_BY_GAME, week: Number(game.week), kickoffIso: game.kickoff_iso });
   const auditById = new Map(audits.map(a => [String(a.gsis_id), a]));
   const eligible = [], holds = { out: 0, questionable: 0, unknown: 0, researchReview: 0 };
-  for (const player of participantRoster) {
+  for (const player of researchRoster) {
     const audit = auditById.get(String(player.gsis_id));
     const injury = audit?.injury || G.reconcileInjury({ injuriesRows: STATE.INJURIES,
       rosterRows: STATE.ROSTERS, injuryIndex: indexes.injuryIndex, rosterIndex: indexes.rosterIndex,
@@ -441,7 +441,7 @@ function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes })
   const rankedRecords = rankCandidates(records).map((record, index) => ({ ...record, candidateRank: index + 1 }));
   return { game: { gameId: game.game_id, week: Number(game.week),
     matchup: `${game.away_team} @ ${game.home_team}`, kickoff: game.kickoff_iso },
-    cutoffAudit, rosterCount: roster.length, participantCount: participantRoster.length, participationAudit: participationAudit.summary, eligiblePlayerCount: eligible.length,
+    cutoffAudit, rosterCount: roster.length, participantCount: participatingIds.size, participationAudit: participationAudit.summary, eligiblePlayerCount: eligible.length,
     holds, auditCounts: { total: audits.length, reviewRequired: audits.filter(a => a.reviewRequired).length,
       hardOut: audits.filter(a => a.hardOut).length },
     candidateCount: rankedRecords.length, topCandidate: rankedRecords.find(r => r.candidateRank === 1) || null,
@@ -545,7 +545,7 @@ async function main() {
       'Same-week games are conservatively excluded from the replay history because the schedule source does not provide a verified final timestamp proving they ended before a later same-day kickoff.',
       'Weeks 11–14 use the repository restricted-history cutoff (history capped at Week 10), but are not an untouched holdout because the implementation was developed after those games and some outcomes were previously examined.',
       'Weeks 1–10 are development replay, not an untouched blind test. Prior development exposure to some season results is known.',
-      'Player research pool is restricted to players with positive snap counts or nonzero box-score production in the target game. Roster-only records, zero-snap records, and rows without participation evidence are reported separately and are not treated as confirmed participants.',\n      'Depth-chart rank is retained as contextual evidence for participants; it is not used alone to infer actual participation.',\n      'A player with no snap or box-score evidence is classified as no participation evidence, not conclusively inactive; incomplete source coverage remains a limitation.',\n      'Availability is fail-closed: out, doubtful, questionable and unknown statuses are not treated as healthy; missing injury records remain unknown.',
+      'Target-game snaps and box-score production are postgame diagnostics only; they do not select or exclude historical pregame candidates. Participation evidence is reported separately to audit weekly-roster coverage.',\n      'Depth-chart rank is retained as contextual evidence for participants; it is not used alone to infer actual participation.',\n      'A player with no snap or box-score evidence is classified as no participation evidence, not conclusively inactive; incomplete source coverage remains a limitation.',\n      'Availability is fail-closed: out, doubtful, questionable and unknown statuses are not treated as healthy; missing injury records remain unknown.',
       'Player audits requiring verification are held; this historical replay does not run retrospective web/news searches.',
       'Only current ACTIVE_RESEARCH_PROPS_BY_POS markets are included; the broader catalog is excluded.',
       'The current four-usable-appearance eligibility gate is unchanged. Zero-coverage weeks remain explicit.',
