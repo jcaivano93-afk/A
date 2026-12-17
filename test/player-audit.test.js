@@ -58,7 +58,7 @@ test('confirmed out status remains a hard exclusion', () => {
 
 test('sample size, snap share and depth rank no longer independently reject a player', () => {
   assert.deepEqual(G.eligible({
-    injury: { playable: true }, gamesPlayed: 1, snapShare: 0.1, depthRank: 6, team: 'AAA', week: 10,
+    injury: { playable: true, status: 'available' }, gamesPlayed: 1, snapShare: 0.1, depthRank: 6, team: 'AAA', week: 10,
   }), { ok: true, reason: 'eligible_pending_player_audit' });
 });
 
@@ -68,7 +68,7 @@ test('a bye week alone does not trigger a return-from-absence hold', () => {
     player: { gsis_id: id, full_name: 'Bye Receiver', position: 'WR', team: 'AAA' },
     studyPlayer: { position: 'WR', fullGames: [1, 2, 3, 4, 5].map(week => ({ week, team: 'AAA' })) },
     snapsByGame: {}, rosterHistory: [{ gsis_id: id, week: 7, team: 'AAA' }],
-    injuriesRows: [], rosterRows: [], week: 7, scheduleByGame: {
+    injuriesRows: [], rosterRows: [{ gsis_id: id, season: 2026, week: 7, game_status: 'Active' }], week: 7, scheduleByGame: {
       g6: { game_id: 'g6', week: 6, home_team: 'BBB', away_team: 'CCC', game_type: 'REG' },
     },
   });
