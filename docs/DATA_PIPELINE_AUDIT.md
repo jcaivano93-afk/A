@@ -155,13 +155,15 @@ nflverse documents that PBP/player stats update after game windows and that stat
 
 ## Test-suite status observed during this audit
 
-Before the latest missing-value repair, the focused command `npm run test:all` passed:
-- 6 existing pick-engine regression checks.
-- 1 defensive missing-data regression check.
+**Validation completed on feature commit `41251c37577d7fa51d2338daed4754a5f9a17c1f`:**
+- `npm run test:all`: passed, including pick-engine, defensive-allowance, normalization, player-study, matchup, and player-audit integrity regressions.
+- `npm test`: **50 tests passed, 0 failed**.
+- GitHub Actions correctness workflow: passed.
+- GitHub Actions full regression workflow: passed.
 
-The branch now adds normalization, player-study, pick-engine, and matchup regression suites to `npm run test:all` (five focused groups including the defensive-allowance regression). **Those expanded tests have not yet been executed against the latest branch head**: the GitHub connector reports no workflow run or commit status for the latest commits, and a local clone could not be obtained because the execution environment could not resolve GitHub. Do not treat the new tests as passing until an actual run completes.
+The full-suite test expectations were updated where they encoded the old unsafe behavior (for example, treating snap-only appearances as verified zero production) or conflicted with the approved prop scope (defensive recommendations are sacks-only). The market catalog now includes the supported TD and target markets and kicker field-goal/extra-point markets, while unsupported punting markets are excluded.
 
-The previously observed broader repository command `npm test` ran 46 tests and failed 3:
+The one-time live 2026 source audit step was skipped. These test results validate code behavior against fixtures; they do **not** establish live data coverage, source freshness, prediction accuracy, or calibrated probabilities.
 1. `test/all-prop-markets.test.js`: expects a broad catalog including punting, tackles, TDs and defensive interceptions; current catalog does not contain all those markets.
 2. `test/defense-aggregation.test.js`: defensive sack-allowance assertion fails because the expected `ranks.LB.sacks.AAA` result is undefined.
 3. `test/prop-scope.test.js`: expects a broad candidate catalog including TDs, tackles, defensive interceptions, kicking/punting and longest-play markets; current catalog does not match those expectations.
