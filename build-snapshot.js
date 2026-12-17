@@ -17,10 +17,18 @@ const OUT = path.join(__dirname, 'snapshot');
 // Keep this cache build-scoped; never persist target contexts across refreshes.
 const TARGET_CONTEXT_CACHE = new Map();
 let SNAP_HISTORY_BY_PLAYER = new Map();
+let PLAYER_STATS_GAMES_BY_PLAYER = new Map();
 const ELIGIBLE_GAME_SET_CACHE = new Map();
 
 function buildSnapHistoryIndex() {
   const byPlayer = new Map();
+  const statsGamesByPlayer = new Map();
+  for (const row of STATE.STATS || []) {
+    if (!row?.gsis_id || !row?.game_id) continue;
+    const playerId = String(row.gsis_id);
+    if (!statsGamesByPlayer.has(playerId)) statsGamesByPlayer.set(playerId, new Set());
+    statsGamesByPlayer.get(playerId).add(String(row.game_id));
+  }
   for (const [gameId, rows] of Object.entries(STATE.SNAPS_BY_GAME || {})) {
     for (const snap of rows || []) {
       const playerId = String(snap.gsis_id || snap.player_id || '');
@@ -34,6 +42,27 @@ function buildSnapHistoryIndex() {
       Date.parse(STATE.SCHEDULE_BY_GAME[b._gameId]?.kickoff_iso || ''));
   }
   SNAP_HISTORY_BY_PLAYER = byPlayer;
+  PLAYER_STATS_GAMES_BY_PLAYER = statsGamesByPlayer;
+}
+
+function playerAppearanceCount(playerId, eligible, snaps) {
+  const statsGames = PLAYER_STATS_GAMES_BY_PLAYER.get(String(playerId)) || new Set();
+  const appearances = new Set([...statsGames].filter(gameId => eligible.has(gameId)));
+  const numeric = value => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value)) ? Number(value) : null;
+  for (const snap of snaps) {
+    if (!eligible.has(snap._gameId) || statsGames.has(snap._gameId)) continue;
+    const position = String(snap.position || '').toUpperCase();
+    if (!['QB','RB','WR','TE','FB','DL','LB','DB','K','P'].includes(position)) continue;
+    const offensiveSnaps = numeric(snap.offense_snaps ?? snap.offensive_snaps);
+    const offensiveShare = numeric(snap.offense_pct ?? snap.offense_snap_pct ?? snap.snap_share);
+    const defensiveSnaps = numeric(snap.defense_snaps ?? snap.def_snaps);
+    const specialTeamsSnaps = numeric(snap.st_snaps ?? snap.special_teams_snaps);
+    const relevant = ['DL','LB','DB'].includes(position) ? defensiveSnaps > 0
+      : ['K','P'].includes(position) ? specialTeamsSnaps > 0
+        : offensiveSnaps > 0 || offensiveShare > 0;
+    if (relevant) appearances.add(snap._gameId);
+  }
+  return appearances.size;
 }
 
 function eligibleGameSet(gameId) {
@@ -89,12 +118,12 @@ function lineup(gameId, team, week, sourceManifest) {
     const latestSnap = historicalSnaps[historicalSnaps.length - 1] || null;
     const inj = G.reconcileInjury({ injuriesRows: STATE.INJURIES, rosterRows: STATE.ROSTERS,
       gsisId: r.gsis_id, week, kickoffIso: game.kickoff_iso });
-    const sp = context.study.players[r.gsis_id];
+    const nGames = playerAppearanceCount(r.gsis_id, eligible, historicalSnaps);
     return { gsis_id: r.gsis_id, name: r.full_name || r.gsis_id, position: r.position,
       depthRank: r.depth_rank, snapShare: latestSnap?.snap_share ?? null,
       injury: { label: inj.label, playable: inj.playable, status: inj.status },
       evidenceMode: G.modelSourceCutoff(sourceManifest, game.kickoff_iso).sourceAsOfKickoff ? 'verified_pregame_source_snapshot' : 'retrospective_reconstruction',
-      nGames: sp?.nGames || 0 };
+      nGames };
   });
 }
 
