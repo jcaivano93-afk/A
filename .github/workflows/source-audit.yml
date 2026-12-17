@@ -2,6 +2,17 @@ name: Gridiron Edge source-data audit
 
 on:
   workflow_dispatch:
+  # Run the live source audit when its workflow or audited ingestion logic changes.
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/source-audit.yml'
+      - 'audit-live-data.js'
+      - 'fetch-data.js'
+      - 'normalize.js'
+      - 'study.js'
+      - 'gaps.js'
+      - 'data/verified-multiple-lateral-reconciliations-2026.json'
 
 permissions:
   contents: read
