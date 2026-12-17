@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
 const { initialize, STATE, targetContextForGame } = require('./server');
+const { selectPregameGames } = require('./study');
 const G = require('./gaps');
 const A = require('./automation');
 const M = require('./matchup');
@@ -15,6 +16,35 @@ const OUT = path.join(__dirname, 'snapshot');
 // team lineups and matchup-detail generation instead of rebuilding it per player.
 // Keep this cache build-scoped; never persist target contexts across refreshes.
 const TARGET_CONTEXT_CACHE = new Map();
+let SNAP_HISTORY_BY_PLAYER = new Map();
+const ELIGIBLE_GAME_SET_CACHE = new Map();
+
+function buildSnapHistoryIndex() {
+  const byPlayer = new Map();
+  for (const [gameId, rows] of Object.entries(STATE.SNAPS_BY_GAME || {})) {
+    for (const snap of rows || []) {
+      const playerId = String(snap.gsis_id || snap.player_id || '');
+      if (!playerId) continue;
+      if (!byPlayer.has(playerId)) byPlayer.set(playerId, []);
+      byPlayer.get(playerId).push({ ...snap, _gameId: String(gameId) });
+    }
+  }
+  for (const rows of byPlayer.values()) {
+    rows.sort((a, b) => Date.parse(STATE.SCHEDULE_BY_GAME[a._gameId]?.kickoff_iso || '') -
+      Date.parse(STATE.SCHEDULE_BY_GAME[b._gameId]?.kickoff_iso || ''));
+  }
+  SNAP_HISTORY_BY_PLAYER = byPlayer;
+}
+
+function eligibleGameSet(gameId) {
+  if (ELIGIBLE_GAME_SET_CACHE.has(gameId)) return ELIGIBLE_GAME_SET_CACHE.get(gameId);
+  const targetGame = STATE.SCHEDULE_BY_GAME[gameId];
+  if (!targetGame) throw new Error(`Unknown game ${gameId}`);
+  const selected = selectPregameGames({ targetGame, scheduleByGame: STATE.SCHEDULE_BY_GAME });
+  const eligible = new Set(selected.eligibleGameIds);
+  ELIGIBLE_GAME_SET_CACHE.set(gameId, eligible);
+  return eligible;
+}
 function cachedTargetData(gameId) {
   if (TARGET_CONTEXT_CACHE.has(gameId)) return TARGET_CONTEXT_CACHE.get(gameId);
   const context = targetContextForGame(gameId);
@@ -46,13 +76,16 @@ function phaseFor(w) {
   if (w <= 14) return 'Final exam - method frozen';
   return 'Real picks';
 }
-function lineup(gameId, team, week) {
+function lineup(gameId, team, week, sourceManifest) {
   const game = STATE.SCHEDULE_BY_GAME[gameId];
   if (!game) throw new Error(`Unknown game ${gameId}`);
-  const { context, snapsByPlayer } = cachedTargetData(gameId);
+  // Lineup cards need only the latest eligible snap row, not a full rebuilt study.
+  // Use the same strict pregame schedule cutoff as buildTargetGameStudy.
+  const eligible = eligibleGameSet(gameId);
   const roster = (STATE.WEEKLY_ROSTER_BY_GAME[gameId] || []).filter(r => r.team === team);
   return roster.map(r => {
-    const historicalSnaps = snapsByPlayer.get(String(r.gsis_id)) || [];
+    const historicalSnaps = (SNAP_HISTORY_BY_PLAYER.get(String(r.gsis_id)) || [])
+      .filter(s => eligible.has(s._gameId));
     const latestSnap = historicalSnaps[historicalSnaps.length - 1] || null;
     const inj = G.reconcileInjury({ injuriesRows: STATE.INJURIES, rosterRows: STATE.ROSTERS,
       gsisId: r.gsis_id, week, kickoffIso: game.kickoff_iso });
@@ -60,7 +93,7 @@ function lineup(gameId, team, week) {
     return { gsis_id: r.gsis_id, name: r.full_name || r.gsis_id, position: r.position,
       depthRank: r.depth_rank, snapShare: latestSnap?.snap_share ?? null,
       injury: { label: inj.label, playable: inj.playable, status: inj.status },
-      evidenceMode: context.study.pregameCutoff.sourceAsOfKickoff ? 'verified_pregame_source_snapshot' : 'retrospective_reconstruction',
+      evidenceMode: G.modelSourceCutoff(sourceManifest, game.kickoff_iso).sourceAsOfKickoff ? 'verified_pregame_source_snapshot' : 'retrospective_reconstruction',
       nGames: sp?.nGames || 0 };
   });
 }
@@ -80,10 +113,10 @@ function propsForWeek(week) {
   })));
   return { week, total: props.length, props };
 }
-function gamesForWeek(week) {
+function gamesForWeek(week, sourceManifest) {
   const games = Object.values(STATE.SCHEDULE_BY_GAME).filter(x => Number(x.week) === week).map(g => ({
     gameId: g.game_id, away: g.away_team, home: g.home_team, kickoff: g.kickoff_iso, roof: g.roof, spread: g.spread_line,
-    lineups: { away: lineup(g.game_id, g.away_team, week), home: lineup(g.game_id, g.home_team, week) },
+    lineups: { away: lineup(g.game_id, g.away_team, week, sourceManifest), home: lineup(g.game_id, g.home_team, week, sourceManifest) },
     bestPick: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]) ? { player: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]).player, prop: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]).prop, chance: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]).chance } : null
   }));
   return { week, games };
@@ -105,6 +138,7 @@ async function main() {
   if (!STATE.CURRENT_WEEK || !Object.keys(STATE.SCHEDULE_BY_GAME).length) throw new Error('Normalized schedule is empty or current week is unknown.');
   if (STATE.STATS.length < 1000 || Object.keys(STATE.STUDY?.players || {}).length < 100) throw new Error(`Normalized player data looks incomplete (stats=${STATE.STATS.length}, players=${Object.keys(STATE.STUDY?.players || {}).length}).`);
   const sourceManifest = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'manifest.json'), 'utf8'));
+  buildSnapHistoryIndex();
   if (!sourceManifest.ok) throw new Error('Source manifest is not marked successful; refusing to publish.');
   const requiredSources = ['stats_player','pbp','snap_counts','schedules','weekly_rosters','depth_charts','injuries','ftn_charting','players'];
   for (const name of requiredSources) if (!sourceManifest.sources?.[name]) throw new Error(`Source manifest is missing ${name}.`);
@@ -183,7 +217,7 @@ async function main() {
   for (const week of weeks) {
     write(`picks/${week}.json`, picksForWeek(week));
     write(`props/${week}.json`, propsForWeek(week));
-    write(`games/${week}.json`, gamesForWeek(week));
+    write(`games/${week}.json`, gamesForWeek(week, sourceManifest));
     write(`results/${week}.json`, resultsForWeek(week));
     const weekAudits = Object.entries(STATE.PLAYER_AUDITS_BY_GAME).filter(([gameId]) => Number(STATE.SCHEDULE_BY_GAME[gameId]?.week) === week)
       .flatMap(([gameId, audits]) => audits.map(a => ({ gameId, ...a })));
