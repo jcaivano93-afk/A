@@ -152,6 +152,10 @@ function kickoffRefreshAt(kickoffIso) {
   if (!Number.isFinite(kickoff)) throw new Error('Cannot schedule game-day refresh without a valid kickoff timestamp.');
   return kickoff - KICKOFF_REFRESH_LEAD_MS;
 }
+function shouldRunKickoffRefresh(kickoffIso, now = Date.now()) {
+  const kickoff = new Date(kickoffIso).getTime();
+  return Number.isFinite(kickoff) && kickoff > now && kickoff - now <= KICKOFF_REFRESH_LEAD_MS;
+}
 function scheduleKickoffJobs(games) {
   const timers = [];
   for (const g of games) {
@@ -175,4 +179,4 @@ function buildPlayerIndex(playersRows) {
   for (const p of playersRows) if (p.gsis_id) idx.set(p.gsis_id, { gsis_id: p.gsis_id, espn_id: p.espn_id || null, pfr_id: p.pfr_id || null, display_name: p.display_name || p.short_name || null, position: p.position || null, team: p.latest_team || null });
   return idx;
 }
-module.exports = { filter2026, filterReg2026, resolveDepthChart, parseTimestampUtc, reconcileInjury, detectNextWeek, kickoffFromEvent, canSearch, recordSearch, SEARCH_BUDGET, markFetched, freshness, STALE_HOURS, validateRefreshEvidence, modelSourceCutoff, eligible, KICKOFF_REFRESH_LEAD_MS, kickoffRefreshAt, scheduleKickoffJobs, armDaily, buildPlayerIndex, state, saveState };
+module.exports = { filter2026, filterReg2026, resolveDepthChart, parseTimestampUtc, reconcileInjury, detectNextWeek, kickoffFromEvent, canSearch, recordSearch, SEARCH_BUDGET, markFetched, freshness, STALE_HOURS, validateRefreshEvidence, modelSourceCutoff, eligible, KICKOFF_REFRESH_LEAD_MS, kickoffRefreshAt, shouldRunKickoffRefresh, scheduleKickoffJobs, armDaily, buildPlayerIndex, state, saveState };
