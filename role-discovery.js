@@ -51,7 +51,9 @@ function discoverRoleOpportunities({
   roster = [], studyPlayers = {}, snapsByGame = {}, scheduleByGame = {},
   injuriesByPlayer = {}, kickoffIso = null,
 }) {
-  const players = (roster || []).filter(row => row?.gsis_id);
+  const supportedPositions = new Set(['QB','RB','HB','FB','WR','TE']);
+  const players = (roster || []).filter(row => row?.gsis_id &&
+    supportedPositions.has(String(row.position || '').toUpperCase()));
   const byTeamPosition = new Map();
   for (const row of players) {
     const key = `${String(row.team || '').toUpperCase()}|${positionKey(row.position)}`;
