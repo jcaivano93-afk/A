@@ -4,7 +4,7 @@ const P = require('./picks');
 
 assert.equal(P.usualNumber([0, 0, 0, 0, 0], 'receiving_yards'), 0,
   'zero-yard receiving history must not manufacture a positive line');
-assert.equal(P.usualNumber([0, 0, 0, 0, 0], 'pass_tds'), 0.5,
+assert.equal(P.usualNumber([0, 0, 0, 0, 0], 'passing_tds'), 0.5,
   'count props use a half-unit line when the median is zero');
 assert.equal(P.rawChanceOver('receiving_yards', 50, { last5: [100, 100, 0, 0, 0] }), 4 / 9,
   'side rate must be smoothed from actual last-five outcomes');
