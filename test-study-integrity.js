@@ -20,6 +20,21 @@ assert.equal(players['snap-only'].nGames, 1, 'snap record should preserve an app
 assert.deepEqual(players['snap-only'].fullGames[0].stats, {}, 'snap-only appearance must not manufacture zero box-score stats');
 assert.equal(players['snap-only'].tendencies.receptions, undefined, 'unknown receptions must not become a zero tendency');
 
+const partialPlayer = S.buildPlayerTendencies({
+  stats: [
+    { gsis_id: 'partial', game_id: 'g1', week: 1, team: 'AAA', position: 'WR', stats: { receiving_yards: 10 } },
+    { gsis_id: 'partial', game_id: 'g2', week: 2, team: 'AAA', position: 'WR', stats: {} },
+  ],
+  scheduleByGame: schedule,
+  cutoffWeek: 2,
+  snapsByGame: {},
+});
+assert.deepEqual(partialPlayer.partial.tendencies.receiving_yards.last5, [10, null],
+  'last-five history must preserve the unknown second appearance rather than backfill it');
+assert.equal(partialPlayer.partial.tendencies.receiving_yards.last5N, 1);
+assert.equal(partialPlayer.partial.tendencies.receiving_yards.last5AppearanceN, 2);
+assert.equal(partialPlayer.partial.tendencies.receiving_yards.last5Complete, false);
+
 const shares = S.buildSnapShareTendency({
   cutoffWeek: 2,
   snapsByGame: {
@@ -38,6 +53,7 @@ const longestPlayers = {
     fullGames: [
       { game_id: 'g1', week: 1, stats: { receptions: 1 } },
       { game_id: 'g2', week: 2, stats: { receptions: 0 } },
+      { game_id: 'g3', week: 3, stats: { receptions: 2 } },
     ],
   },
 };
@@ -49,8 +65,10 @@ S.buildLongestReceptionTendencies({
   ],
 });
 assert.equal(longestPlayers.receiver.tendencies.longest_reception.n, 2);
-assert.deepEqual(longestPlayers.receiver.tendencies.longest_reception.last5, [24, 0],
-  'verified catch and verified zero-reception game should both be represented');
+assert.deepEqual(longestPlayers.receiver.tendencies.longest_reception.last5, [24, 0, null],
+  'last-five appearance window must retain a missing PBP result as null');
+assert.equal(longestPlayers.receiver.tendencies.longest_reception.last5N, 2);
+assert.equal(longestPlayers.receiver.tendencies.longest_reception.last5Complete, false);
 
 const incompletePbpPlayer = {
   receiver: {
@@ -68,6 +86,7 @@ const rushPlayers = {
     fullGames: [
       { game_id: 'g1', week: 1, stats: { rush_attempts: 1 } },
       { game_id: 'g2', week: 2, stats: { rush_attempts: 0 } },
+      { game_id: 'g3', week: 3, stats: { rush_attempts: 1 } },
     ],
   },
 };
@@ -76,8 +95,9 @@ S.buildLongestPlayTendencies({
   cutoffWeek: 2,
   pbp: [{ game_id: 'g1', week: 1, play_type: 'run', runner_player_id: 'runner', yards_gained: 8 }],
 });
-assert.deepEqual(rushPlayers.runner.tendencies.longest_rush.last5, [8, 0],
-  'verified rush and verified zero-carry game should both be represented');
+assert.deepEqual(rushPlayers.runner.tendencies.longest_rush.last5, [8, 0, null],
+  'longest-rush history must not invent a zero when a play is missing');
+assert.equal(rushPlayers.runner.tendencies.longest_rush.last5Complete, false);
 
 const ranks = S.buildDefenseRanks({
   scheduleByGame: schedule,
