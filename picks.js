@@ -1,6 +1,6 @@
 'use strict';
 
-const { PROPS_BY_POS, COUNT_PROPS, isAllowedPropForPosition, isExcludedPlayer } = require('./prop-catalog');
+const { PROPS_BY_POS, ACTIVE_RESEARCH_PROPS_BY_POS, COUNT_PROPS, isAllowedActiveResearchPropForPosition, isExcludedPlayer } = require('./prop-catalog');
 const { sideEvidence, rankCandidates } = require('./candidate-ranking');
 const NO_GOODUPTO = new Set(['anytime_td']);
 const LABELS = { strong: 'High historical rate', lean: 'Moderate historical rate', weak: 'Low historical rate' };
@@ -128,7 +128,8 @@ function candidateEvidence({ tendency, studyPlayer, prop, threshold }) {
 }
 
 function buildCandidate({ player, prop, studyPlayer, propTrust, injury, defenseRankByProp, gameCtx, tdContext, opponentTeam, weights }) {
-  const tendency = studyPlayer.tendencies[prop];
+  if (!isAllowedActiveResearchPropForPosition(player?.position, prop)) return null;
+  const tendency = studyPlayer?.tendencies?.[prop];
   if (!tendency || tendency.n < 4) return null;
   const recent = (tendency.last5 || []).filter(isKnownNumber).map(Number);
   // A sack under at 0.5 is not a useful candidate when the defender has no
@@ -184,9 +185,9 @@ function pickGame({ gameId, study, propTrust, eligiblePlayers, gameCtx, tdContex
     if (!sp) continue;
     sp._study = study;
     const opponentTeam = e.team === gameCtx.homeTeam ? gameCtx.awayTeam : gameCtx.homeTeam;
-    const props = PROPS_BY_POS[sp.position] || [];
+    const props = ACTIVE_RESEARCH_PROPS_BY_POS[sp.position] || [];
     for (const prop of props) {
-      if (!isAllowedPropForPosition(sp.position, prop)) continue;
+      if (!isAllowedActiveResearchPropForPosition(sp.position, prop)) continue;
       const c = buildCandidate({
         player: { ...e, team: e.team }, prop, studyPlayer: sp, propTrust,
         injury: e.injury,
@@ -227,4 +228,4 @@ function gradePick({ pick, actualStat }) {
   return { hit, actual: actualStat, missLabel };
 }
 
-module.exports = { usualNumber, rawChanceOver, rawChanceUnder, blendWithTrust, anytimeTdChance, findGoodUpto, labelFor, helpsAndHurts, buildCandidate, pickGame, gradePick, PROPS_BY_POS, COUNT_PROPS, NO_GOODUPTO, LABELS };
+module.exports = { usualNumber, rawChanceOver, rawChanceUnder, blendWithTrust, anytimeTdChance, findGoodUpto, labelFor, helpsAndHurts, buildCandidate, pickGame, gradePick, PROPS_BY_POS, ACTIVE_RESEARCH_PROPS_BY_POS, COUNT_PROPS, NO_GOODUPTO, LABELS };
