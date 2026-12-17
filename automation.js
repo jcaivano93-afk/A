@@ -88,6 +88,7 @@ async function runPreKickoff(ctx, gameId) {
       throw new Error(`Target-specific study kickoff mismatch for ${gameId}; refusing to build or freeze a pick.`);
     }
     if (!Array.isArray(cutoff.eligibleGameIds)) throw new Error(`Target-specific study has no audited eligible-game set for ${gameId}.`);
+    if (cutoff.sourceAsOfKickoff !== true) throw new Error(`Model source snapshot is not verified as pre-kickoff for ${gameId}.`);
     const resolution = await astep(run, 're-resolve-and-audit-players', async () => {
       const { isExcludedPlayer } = require('./prop-catalog');
       const roster = (ctx.rowsByGame[gameId] || []).filter(r => !isExcludedPlayer(r)), out = [], audits = [];
