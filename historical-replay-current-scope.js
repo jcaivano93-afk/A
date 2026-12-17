@@ -321,6 +321,11 @@ function initializeHistoricalState() {
   } };
 }
 
+function filterActiveCandidates(candidates = []) {
+  return candidates.filter(candidate =>
+    isAllowedActiveResearchPropForPosition(candidate.player?.position, candidate.prop));
+}
+
 function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes }) {
   const target = targetContextForGame(game.game_id);
   const cutoffAudit = assertCutoff(game, game, STATE.SCHEDULE_BY_GAME, target.study?.pregameCutoff);
@@ -354,8 +359,7 @@ function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes })
   const rawCandidates = pick?.candidateProps?.length ? pick.candidateProps : (pick ? [pick] : []);
   // Apply today's approved market scope before ranking or grading. The broad
   // research catalog is deliberately not a prediction eligibility list.
-  const candidates = rawCandidates.filter(candidate =>
-    isAllowedActiveResearchPropForPosition(candidate.player?.position, candidate.prop));
+  const candidates = filterActiveCandidates(rawCandidates);
   const actualByPlayer = new Map((statsByGame[game.game_id] || []).map(row => [String(row.gsis_id || ''), row]));
   const records = candidates.map((candidate, index) => {
     const playerId = String(candidate.player?.gsis_id || '');
@@ -438,7 +442,7 @@ async function main() {
       modelMinusSeason: restrictedMethods.model_recommended.topRanked.hitRate == null || restrictedMethods.season_majority.topRanked.hitRate == null
         ? null : restrictedMethods.model_recommended.topRanked.hitRate - restrictedMethods.season_majority.topRanked.hitRate,
     },
-    interpretation: 'The peer-relative filter does not demonstrate lift over the last-five or season-majority baselines on its selected candidates; it is not validated as a predictive improvement.',
+    interpretation: 'This ranking has not been validated as a predictive improvement. Compare it with all simple baselines on identical candidate and threshold records.',
   };
   const report = {
     schemaVersion: 1,
@@ -450,7 +454,7 @@ async function main() {
     sourceVintage,
     probabilityStatus: 'not_calibrated',
     rankingPolicy: 'current_candidate_ranking_wilson_lower_bound_v1',
-    rankingInterpretation: 'Candidates are ranked by current production code candidate-ranking.js using the candidate recent and season Wilson lower bounds. This is retrospective reconstruction, not a contemporaneous prediction.'
+    rankingInterpretation: 'Candidates are ranked by current production code candidate-ranking.js using the candidate recent and season Wilson lower bounds. This is retrospective reconstruction, not a contemporaneous prediction.',
     thresholdStatus: 'model_reference_threshold_not_sportsbook_line',
     blindStatus: 'not_a_fully_blind_test_some_2026_results_were_visible_during_system_development',
     methods,
@@ -516,10 +520,9 @@ async function main() {
     '| Scope | Candidates | Graded | Hits | Misses | Pushes | Missing | Hit rate |',
     '|---|---:|---:|---:|---:|---:|---:|---:|',
     ...[['Weeks 1–14', report.methods.model_recommended.allCandidates],
-      ['Weeks 1–14 new conservative-edge top-ranked', report.methods.model_recommended.topRanked],
+      ['Weeks 1–14 current-code top-ranked', report.methods.model_recommended.topRanked],
         ['Weeks 11–14 restricted-history cohort', report.restrictedHistoryCohort.candidates.model_recommended.allCandidates],
-      ['Weeks 11–14 new conservative-edge top-ranked', report.restrictedHistoryCohort.candidates.model_recommended.topRanked],
-      ['Weeks 11–14 restricted-history top-ranked', report.restrictedHistoryCohort.candidates.model_recommended.topRanked]]
+      ['Weeks 11–14 current-code top-ranked', report.restrictedHistoryCohort.candidates.model_recommended.topRanked]]
       .map(([label, row]) => `| ${label} | ${row.candidates} | ${row.graded} | ${row.hits} | ${row.misses} | ${row.pushes} | ${row.missingActual} | ${row.hitRate == null ? '—' : (row.hitRate*100).toFixed(1)+'%'} |`),
     '',
     '## Recommended side split',
@@ -546,4 +549,4 @@ if (require.main === module) {
   catch (error) { console.error('Historical replay failed:', error); process.exit(1); }
 }
 
-module.exports = { completed, gradeCandidate, summarize, aggregate, groupedSummaries, historicalScheduleForTarget, actualValueForProp, assertCutoff, replayGame };
+module.exports = { completed, gradeCandidate, summarize, aggregate, groupedSummaries, historicalScheduleForTarget, actualValueForProp, assertCutoff, replayGame, filterActiveCandidates };
