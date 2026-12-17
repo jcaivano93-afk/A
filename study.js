@@ -523,7 +523,7 @@ function buildSnapShareTendency({ snapsByGame, cutoffWeek, scheduleByGame = {} }
       ) ?? row.pct;
       const share = rawShare != null && rawShare !== '' && Number.isFinite(Number(rawShare))
         ? Number(rawShare) : null;
-      byPlayer[id].push({ week: row.week, share });
+      byPlayer[id].push({ game_id: gameId, week: row.week, share });
     }
   }
   const out = {};
