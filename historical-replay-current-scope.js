@@ -379,21 +379,33 @@ function auditDepthChartLinkage(weeklyRosters = [], depthCharts = []) {
     if(pos){const k=id+'|'+pos+'|'+team;if(!byIdPosTeam.has(k))byIdPosTeam.set(k,[]);byIdPosTeam.get(k).push(d);}
   }
   let withId=0, exact=0, exactRank=0, idOnly=0, posMismatch=0, missingId=0;
-  const examples=[];
+  const examples=[], mismatchByPair={}, mismatchByRosterPosition={}, missingByRosterPosition={};
   for(const r of weeklyRosters){
     const id=idOf(r),pos=posOf(r),team=teamOf(r);if(!id){missingId++;continue;}withId++;
     const matches=byIdPosTeam.get(id+'|'+pos+'|'+team)||[];
     const any=(byId.get(id)||[]).filter(d => !team || teamOf(d) === team);
     if(matches.length){exact++;if(matches.some(d=>rankOf(d)!=null&&Number.isFinite(Number(rankOf(d)))))exactRank++;}
-    else if(any.length){posMismatch++;if(examples.length<8)examples.push({player:r.full_name||r.player_name||null,id,rosterPosition:pos,depthChartPositions:[...new Set(any.map(posOf))]});}
-    else if(examples.length<8)examples.push({player:r.full_name||r.player_name||null,id,rosterPosition:pos,depthChartPositions:[]});
+    else if(any.length){
+      posMismatch++;
+      const rawRoster=String(r?.position||'').trim().toUpperCase();
+      mismatchByRosterPosition[rawRoster]=(mismatchByRosterPosition[rawRoster]||0)+1;
+      const rawDepth=[...new Set(any.map(d=>String(d?.pos_abb||d?.position||'').trim().toUpperCase()))];
+      for(const dp of rawDepth){const key=rawRoster+' -> '+dp;mismatchByPair[key]=(mismatchByPair[key]||0)+1;}
+      if(examples.length<20)examples.push({player:r.full_name||r.player_name||null,id,team,rosterPosition:rawRoster,depthChartPositions:rawDepth});
+    }
+    else {
+      const rawRoster=String(r?.position||'').trim().toUpperCase();
+      missingByRosterPosition[rawRoster]=(missingByRosterPosition[rawRoster]||0)+1;
+      if(examples.length<20)examples.push({player:r.full_name||r.player_name||null,id,team,rosterPosition:rawRoster,depthChartPositions:[]});
+    }
     if(any.length)idOnly++;
   }
   return {weeklyRoster:sourceFieldProfile(weeklyRosters),depthCharts:sourceFieldProfile(depthCharts),
     join:{rosterRows:weeklyRosters.length,rosterRowsWithId:withId,missingRosterId:missingId,
       distinctDepthChartPlayerIds:byId.size,rosterRowsWithPlayerIdFoundInDepthCharts:idOnly,
       exactPlayerIdAndPositionMatches:exact,exactMatchesWithNumericRank:exactRank,
-      playerIdFoundButPositionMismatch:posMismatch,playerIdNotFound:withId-idOnly,unmatchedExamples:examples},
+      playerIdFoundButPositionMismatch:posMismatch,playerIdNotFound:withId-idOnly,
+      mismatchByRosterPosition,mismatchByPositionPair:mismatchByPair,missingByRosterPosition,unmatchedExamples:examples},
     interpretation:'Diagnostics only; depth-chart context does not infer participation or alter pregame eligibility.'};
 }
 function filterActiveCandidates(candidates = []) {
