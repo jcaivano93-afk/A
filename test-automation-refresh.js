@@ -1,0 +1,54 @@
+'use strict';
+const assert = require('node:assert/strict');
+process.env.VERCEL = '1';
+const A = require('./automation');
+const futureKickoff = new Date(Date.now() + 30 * 60 * 1000).toISOString();
+
+(async () => {
+  const gameId = 'test-refresh-fail-closed-2026';
+  assert.equal(A.isFrozen(gameId), false);
+  await assert.rejects(
+    A.runPreKickoff({
+      scheduleByGame: { [gameId]: { game_id: gameId, week: 15, kickoff_iso: futureKickoff } },
+      refreshInjuryFiles: async () => ({}),
+    }, gameId),
+    /not completed and validated/
+  );
+  assert.equal(A.isFrozen(gameId), false, 'failed refresh must never freeze a pregame pick');
+
+  let earlyRefreshCalled = false;
+  const earlyId = 'test-refresh-too-early-2026';
+  await assert.rejects(A.runPreKickoff({
+    scheduleByGame: { [earlyId]: { game_id: earlyId, week: 15, kickoff_iso: new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString() } },
+    refreshInjuryFiles: async () => { earlyRefreshCalled = true; return {}; },
+  }, earlyId), /only allowed inside the one-hour kickoff window/);
+  assert.equal(earlyRefreshCalled, false);
+  assert.equal(A.isFrozen(earlyId), false);
+
+  let lateRefreshCalled = false;
+  const lateId = 'test-refresh-after-kickoff-2026';
+  await assert.rejects(A.runPreKickoff({
+    scheduleByGame: { [lateId]: { game_id: lateId, week: 15, kickoff_iso: new Date(Date.now() - 1000).toISOString() } },
+    refreshInjuryFiles: async () => { lateRefreshCalled = true; return {}; },
+  }, lateId), /already started/);
+  assert.equal(lateRefreshCalled, false);
+  assert.equal(A.isFrozen(lateId), false);
+
+  const mismatchId = 'test-target-context-mismatch-2026';
+  const freshEvidence = { ok: true, validated: true, source: 'nflverse injuries',
+    url: 'https://example.test/injuries.csv', fetchedAt: new Date().toISOString(), rows: 100,
+    targetWeek: 15, rosterSource: 'nflverse weekly_rosters', rosterUrl: 'https://example.test/rosters.csv', rosterFetchedAt: new Date().toISOString(), rosterRows: 100, targetTeams: ['TB','NO'], teamCoverage: { TB: 50, NO: 50 } };
+  await assert.rejects(
+    A.runPreKickoff({
+      scheduleByGame: { [mismatchId]: { game_id: mismatchId, week: 15, kickoff_iso: futureKickoff } },
+      refreshInjuryFiles: async () => freshEvidence,
+      contextForGame: async () => ({ study: { pregameCutoff: {
+        targetGameId: 'some-other-game', targetKickoffIso: futureKickoff, eligibleGameIds: []
+      } } }),
+    }, mismatchId),
+    /Target-specific study mismatch/
+  );
+  assert.equal(A.isFrozen(mismatchId), false, 'mismatched target context must never freeze a pick');
+
+  console.log('PASS pregame automation refuses invalid refreshes and mismatched target contexts');
+})().catch(error => { console.error(error); process.exitCode = 1; });

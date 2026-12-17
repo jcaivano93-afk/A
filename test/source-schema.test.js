@@ -17,6 +17,22 @@ test('source schema validation fails fast with named missing columns', () => {
   );
 });
 
+test('injury schema requires status fields but permits the absent 2025+ date_modified column', () => {
+  assert.doesNotThrow(() => validateSchema('injuries', [{
+    season: 2026, week: 1, team: 'AAA', gsis_id: 'p1', report_status: 'Out', practice_status: 'DNP'
+  }]));
+  assert.throws(() => validateSchema('injuries', [{
+    season: 2026, week: 1, team: 'AAA', gsis_id: 'p1', practice_status: 'DNP'
+  }]), /injuries source schema is missing required columns: report_status/);
+  assert.throws(() => validateSchema('weekly_rosters', [{ season: 2026, week: 1, team: 'AAA', gsis_id: 'p1' }]),
+    /weekly_rosters source schema is missing required columns: status/);
+});
+
+test('source schema validation requires the PFR-to-GSIS crosswalk fields', () => {
+  assert.throws(() => validateSchema('players', [{ gsis_id: '00-0000001' }]), /players source schema is missing required columns: pfr_id/);
+  assert.throws(() => validateSchema('snap_counts', [{ game_id: 'g1', week: 1 }]), /snap_counts source schema is missing required columns:/);
+});
+
 test('PBP compaction retains fields required for longest reception derivation', () => {
   const row = {
     season: 2026, season_type: 'REG', game_id: 'g1', week: 1, play_id: 10,

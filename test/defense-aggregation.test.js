@@ -80,11 +80,12 @@ test('defensive prop allowance ranks aggregate opposing defenders by game and of
       stats: { sacks: week % 2, tackles_solo: week + 1, tackles_assists: 1, tackles_combined: week + 2 } });
   }
   const ranks = buildDefenseRanks({ stats, scheduleByGame, cutoffWeek: 5 });
+  assert.ok(ranks.LB?.sacks?.AAA, `missing LB sack allowance: ${JSON.stringify(ranks.LB || {})}`);
   const sackAllowance = ranks.LB.sacks.AAA;
   assert.equal(sackAllowance.n, 5);
   assert.equal(sackAllowance.seasonScheduledN, 5);
   assert.equal(sackAllowance.last5Complete, true);
   assert.equal(sackAllowance.allowed, 0.6);
   assert.deepEqual(sackAllowance.gameLog.map(x => x.allowed), [1,0,1,0,1]);
-  assert.equal(ranks.LB.tackles_combined.AAA.allowed, 5);
+  assert.equal(ranks.LB.tackles_combined, undefined, 'defensive prop research is limited to sacks');
 });

@@ -1,0 +1,34 @@
+[
+  {
+    "game_id": "2026_10_SF_DAL",
+    "player_id": "00-0039348",
+    "player_name": "Cooper Beebe",
+    "netLateralAdjustmentYards": -6,
+    "gamebookSource": "https://static.www.nfl.com/image/upload/v1794829724/gamecenter/ab78a748-4feb-11f1-abca-2c54536568a9.pdf",
+    "gamebookEvidence": "Final play at 0:02: pass to Ryan Flournoy followed by multiple laterals; Cooper Beebe receives a lateral for -6 yards. Standard PBP retains only the last lateral receiver."
+  },
+  {
+    "game_id": "2026_12_CHI_DET",
+    "player_id": "00-0033106",
+    "player_name": "Jared Goff",
+    "netLateralAdjustmentYards": 3,
+    "gamebookSource": "https://static.www.nfl.com/image/upload/v1795780126/gamecenter/abbf2c16-4feb-11f1-abca-2c54536568a9.pdf",
+    "gamebookEvidence": "Final play at 0:03: multi-lateral sequence includes a lateral to Jared Goff for +3 yards; standard PBP does not retain this intermediate lateral recipient."
+  },
+  {
+    "game_id": "2026_12_CHI_DET",
+    "player_id": "00-0037240",
+    "player_name": "Jameson Williams",
+    "netLateralAdjustmentYards": 9,
+    "gamebookSource": "https://static.www.nfl.com/image/upload/v1795780126/gamecenter/abbf2c16-4feb-11f1-abca-2c54536568a9.pdf",
+    "gamebookEvidence": "Final play at 0:03: multi-lateral sequence includes a lateral to Jameson Williams for +9 yards; standard PBP does not retain this intermediate lateral recipient."
+  },
+  {
+    "game_id": "2026_12_CHI_DET",
+    "player_id": "00-0039139",
+    "player_name": "Jahmyr Gibbs",
+    "netLateralAdjustmentYards": -6,
+    "gamebookSource": "https://static.www.nfl.com/image/upload/v1795780126/gamecenter/abbf2c16-4feb-11f1-abca-2c54536568a9.pdf",
+    "gamebookEvidence": "Final play at 0:03: Jahmyr Gibbs receives two laterals, -6 and +11 yards, for +5 net yards. Standard PBP records only the final +11-yard lateral."
+  }
+]

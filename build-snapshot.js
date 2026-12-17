@@ -2,12 +2,102 @@
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
-const { initialize, STATE } = require('./server');
+const { initialize, STATE, targetContextForGame } = require('./server');
+const { selectPregameGames } = require('./study');
 const G = require('./gaps');
 const A = require('./automation');
 const M = require('./matchup');
+const WF = require('./walk-forward');
+const { pregamePickView, isVerifiedFrozenMatchup } = require('./pregame-view');
 
 const OUT = path.join(__dirname, 'snapshot');
+
+// A target study is immutable during one snapshot build. Reuse it across both
+// team lineups and matchup-detail generation instead of rebuilding it per player.
+// Keep this cache build-scoped; never persist target contexts across refreshes.
+const TARGET_CONTEXT_CACHE = new Map();
+let SNAP_HISTORY_BY_PLAYER = new Map();
+let PLAYER_STATS_GAMES_BY_PLAYER = new Map();
+const ELIGIBLE_GAME_SET_CACHE = new Map();
+
+function buildSnapHistoryIndex() {
+  const byPlayer = new Map();
+  const statsGamesByPlayer = new Map();
+  for (const row of STATE.STATS || []) {
+    if (!row?.gsis_id || !row?.game_id) continue;
+    const playerId = String(row.gsis_id);
+    if (!statsGamesByPlayer.has(playerId)) statsGamesByPlayer.set(playerId, new Set());
+    statsGamesByPlayer.get(playerId).add(String(row.game_id));
+  }
+  for (const [gameId, rows] of Object.entries(STATE.SNAPS_BY_GAME || {})) {
+    const seenPlayerGames = new Set();
+    for (const snap of rows || []) {
+      const playerId = String(snap.gsis_id || snap.player_id || '');
+      if (!playerId) continue;
+      const appearanceKey = `${playerId}|${gameId}`;
+      if (seenPlayerGames.has(appearanceKey)) continue;
+      seenPlayerGames.add(appearanceKey);
+      if (!byPlayer.has(playerId)) byPlayer.set(playerId, []);
+      byPlayer.get(playerId).push({ ...snap, _gameId: String(gameId) });
+    }
+  }
+  for (const rows of byPlayer.values()) {
+    rows.sort((a, b) => Date.parse(STATE.SCHEDULE_BY_GAME[a._gameId]?.kickoff_iso || '') -
+      Date.parse(STATE.SCHEDULE_BY_GAME[b._gameId]?.kickoff_iso || ''));
+  }
+  SNAP_HISTORY_BY_PLAYER = byPlayer;
+  PLAYER_STATS_GAMES_BY_PLAYER = statsGamesByPlayer;
+}
+
+function playerAppearanceCount(playerId, eligible, snaps) {
+  const statsGames = PLAYER_STATS_GAMES_BY_PLAYER.get(String(playerId)) || new Set();
+  const appearances = new Set([...statsGames].filter(gameId => eligible.has(gameId)));
+  const numeric = value => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value)) ? Number(value) : null;
+  for (const snap of snaps) {
+    if (!eligible.has(snap._gameId) || statsGames.has(snap._gameId)) continue;
+    const position = String(snap.position || '').toUpperCase();
+    if (!['QB','RB','WR','TE','FB','DL','LB','DB','K','P'].includes(position)) continue;
+    const offensiveSnaps = numeric(snap.offense_snaps ?? snap.offensive_snaps);
+    const offensiveShare = numeric(snap.offense_pct ?? snap.offense_snap_pct ?? snap.snap_share);
+    const defensiveSnaps = numeric(snap.defense_snaps ?? snap.def_snaps);
+    const specialTeamsSnaps = numeric(snap.st_snaps ?? snap.special_teams_snaps);
+    const relevant = ['DL','LB','DB'].includes(position) ? defensiveSnaps > 0
+      : ['K','P'].includes(position) ? specialTeamsSnaps > 0
+        : offensiveSnaps > 0 || offensiveShare > 0;
+    if (relevant) appearances.add(snap._gameId);
+  }
+  return appearances.size;
+}
+
+function eligibleGameSet(gameId) {
+  if (ELIGIBLE_GAME_SET_CACHE.has(gameId)) return ELIGIBLE_GAME_SET_CACHE.get(gameId);
+  const targetGame = STATE.SCHEDULE_BY_GAME[gameId];
+  if (!targetGame) throw new Error(`Unknown game ${gameId}`);
+  const selected = selectPregameGames({ targetGame, scheduleByGame: STATE.SCHEDULE_BY_GAME });
+  const eligible = new Set(selected.eligibleGameIds);
+  ELIGIBLE_GAME_SET_CACHE.set(gameId, eligible);
+  return eligible;
+}
+function cachedTargetData(gameId) {
+  if (TARGET_CONTEXT_CACHE.has(gameId)) return TARGET_CONTEXT_CACHE.get(gameId);
+  const context = targetContextForGame(gameId);
+  const snapsByPlayer = new Map();
+  for (const [priorGameId, rows] of Object.entries(context.snapsByGame || {})) {
+    for (const snap of rows || []) {
+      const playerId = String(snap.gsis_id || snap.player_id || '');
+      if (!playerId) continue;
+      if (!snapsByPlayer.has(playerId)) snapsByPlayer.set(playerId, []);
+      snapsByPlayer.get(playerId).push({ ...snap, _gameId: priorGameId });
+    }
+  }
+  for (const rows of snapsByPlayer.values()) {
+    rows.sort((a, b) => Date.parse(context.scheduleByGame[a._gameId]?.kickoff_iso || '') -
+      Date.parse(context.scheduleByGame[b._gameId]?.kickoff_iso || ''));
+  }
+  const value = { context, snapsByPlayer };
+  TARGET_CONTEXT_CACHE.set(gameId, value);
+  return value;
+}
 function write(rel, value) {
   const file = path.join(OUT, rel);
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -19,23 +109,33 @@ function phaseFor(w) {
   if (w <= 14) return 'Final exam - method frozen';
   return 'Real picks';
 }
-function lineup(gameId, team, week) {
+function lineup(gameId, team, week, sourceManifest) {
+  const game = STATE.SCHEDULE_BY_GAME[gameId];
+  if (!game) throw new Error(`Unknown game ${gameId}`);
+  // Lineup cards need only the latest eligible snap row, not a full rebuilt study.
+  // Use the same strict pregame schedule cutoff as buildTargetGameStudy.
+  const eligible = eligibleGameSet(gameId);
   const roster = (STATE.WEEKLY_ROSTER_BY_GAME[gameId] || []).filter(r => r.team === team);
-  const snaps = STATE.SNAPS_BY_GAME[gameId] || [];
   return roster.map(r => {
-    const snap = snaps.find(s => s.gsis_id === r.gsis_id);
-    const inj = G.reconcileInjury({ injuriesRows: STATE.INJURIES, rosterRows: STATE.ROSTERS, gsisId: r.gsis_id, week });
-    const sp = STATE.STUDY.players[r.gsis_id];
+    const historicalSnaps = (SNAP_HISTORY_BY_PLAYER.get(String(r.gsis_id)) || [])
+      .filter(s => eligible.has(s._gameId));
+    const latestSnap = historicalSnaps[historicalSnaps.length - 1] || null;
+    const inj = G.reconcileInjury({ injuriesRows: STATE.INJURIES, rosterRows: STATE.ROSTERS,
+      gsisId: r.gsis_id, week, kickoffIso: game.kickoff_iso });
+    const nGames = playerAppearanceCount(r.gsis_id, eligible, historicalSnaps);
     return { gsis_id: r.gsis_id, name: r.full_name || r.gsis_id, position: r.position,
-      depthRank: r.depth_rank, snapShare: snap ? snap.snap_share : null,
-      injury: { label: inj.label, playable: inj.playable }, nGames: sp?.nGames || 0 };
+      depthRank: r.depth_rank, snapShare: latestSnap?.snap_share ?? null,
+      injury: { label: inj.label, playable: inj.playable, status: inj.status },
+      evidenceMode: G.modelSourceCutoff(sourceManifest, game.kickoff_iso).sourceAsOfKickoff ? 'verified_pregame_source_snapshot' : 'retrospective_reconstruction',
+      nGames };
   });
 }
+
 function picksForWeek(week) {
   const picks = [];
   for (const g of Object.values(STATE.SCHEDULE_BY_GAME).filter(x => Number(x.week) === week)) {
     const pick = A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id];
-    if (pick) picks.push({ gameId: g.game_id, matchup: `${g.away_team} @ ${g.home_team}`, kickoff: g.kickoff_iso, frozen: Boolean(A.frozenPick(g.game_id)), pick });
+    if (pick) picks.push({ gameId: g.game_id, matchup: `${g.away_team} @ ${g.home_team}`, kickoff: g.kickoff_iso, frozen: Boolean(A.frozenPick(g.game_id)), pick: pregamePickView(pick) });
   }
   return { week, picks };
 }
@@ -46,10 +146,10 @@ function propsForWeek(week) {
   })));
   return { week, total: props.length, props };
 }
-function gamesForWeek(week) {
+function gamesForWeek(week, sourceManifest) {
   const games = Object.values(STATE.SCHEDULE_BY_GAME).filter(x => Number(x.week) === week).map(g => ({
     gameId: g.game_id, away: g.away_team, home: g.home_team, kickoff: g.kickoff_iso, roof: g.roof, spread: g.spread_line,
-    lineups: { away: lineup(g.game_id, g.away_team, week), home: lineup(g.game_id, g.home_team, week) },
+    lineups: { away: lineup(g.game_id, g.away_team, week, sourceManifest), home: lineup(g.game_id, g.home_team, week, sourceManifest) },
     bestPick: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]) ? { player: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]).player, prop: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]).prop, chance: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]).chance } : null
   }));
   return { week, games };
@@ -57,11 +157,12 @@ function gamesForWeek(week) {
 function resultsForWeek(week) {
   const results = [];
   for (const g of Object.values(STATE.SCHEDULE_BY_GAME).filter(x => Number(x.week) === week)) {
-    const pick = A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id];
-    if (!pick || !pick.gradedAt) continue;
+    const pick = A.frozenPick(g.game_id), grade = A.gradeForGame(g.game_id);
+    if (!pick || !grade) continue;
     results.push({ gameId: g.game_id, matchup: `${g.away_team} @ ${g.home_team}`,
       pick: { player: pick.player, prop: pick.prop, usualNumber: pick.usualNumber, projection: pick.projection,
-        actual: pick.actual, hit: pick.hit, missLabel: pick.missLabel, chance: pick.chance } });
+        actual: grade.actual, hit: grade.hit, missLabel: grade.missLabel,
+        historicalSideRate: pick.recommendedSide === 'under' ? pick.chanceUnder : pick.chance } });
   }
   return { week, results };
 }
@@ -70,6 +171,7 @@ async function main() {
   if (!STATE.CURRENT_WEEK || !Object.keys(STATE.SCHEDULE_BY_GAME).length) throw new Error('Normalized schedule is empty or current week is unknown.');
   if (STATE.STATS.length < 1000 || Object.keys(STATE.STUDY?.players || {}).length < 100) throw new Error(`Normalized player data looks incomplete (stats=${STATE.STATS.length}, players=${Object.keys(STATE.STUDY?.players || {}).length}).`);
   const sourceManifest = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'manifest.json'), 'utf8'));
+  buildSnapHistoryIndex();
   if (!sourceManifest.ok) throw new Error('Source manifest is not marked successful; refusing to publish.');
   const requiredSources = ['stats_player','pbp','snap_counts','schedules','weekly_rosters','depth_charts','injuries','ftn_charting','players'];
   for (const name of requiredSources) if (!sourceManifest.sources?.[name]) throw new Error(`Source manifest is missing ${name}.`);
@@ -91,8 +193,26 @@ async function main() {
         return { events: [] };
       }
     },
-    refreshFiles: async () => sourceManifest.sources || {},
-    refreshInjuryFiles: async () => ({ injuries: sourceManifest.sources?.injuries || null }),
+    refreshFiles: async () => {
+      if (sourceManifest.ok !== true) throw new Error('Full source refresh is not validated.');
+      return sourceManifest.sources || {};
+    },
+    refreshInjuryFiles: async (options = {}) => {
+      const source = sourceManifest.sources?.injuries;
+      if (sourceManifest.ok !== true || !source) throw new Error('Validated injury source is missing from the source manifest.');
+      const rosterSource = sourceManifest.sources?.weekly_rosters;
+      if (!rosterSource) throw new Error('Validated weekly-roster source is missing from the source manifest.');
+      const targetWeek = Number(options.week);
+      return { ok: true, validated: true, source: 'nflverse injuries', url: source.url,
+        fetchedAt: source.fetchedAt, rows: source.rows, targetWeek,
+        rosterSource: 'nflverse weekly_rosters', rosterUrl: rosterSource.url, rosterFetchedAt: rosterSource.fetchedAt,
+        rosterRows: STATE.ROSTERS.filter(row => Number(row.week) === targetWeek && Number(row.season) === Number(sourceManifest.season)).length,
+        targetTeams: [options.homeTeam, options.awayTeam],
+        teamCoverage: Object.fromEntries([options.homeTeam, options.awayTeam].filter(Boolean).map(team => [
+          String(team).toUpperCase(), STATE.ROSTERS.filter(row => Number(row.week) === targetWeek &&
+            Number(row.season) === Number(sourceManifest.season) && String(row.team || '').toUpperCase() === String(team).toUpperCase()).length
+        ])) };
+    },
     scheduleByGame: STATE.SCHEDULE_BY_GAME,
     rowsByGame: STATE.WEEKLY_ROSTER_BY_GAME,
     statsByGame: Object.values(STATE.STATS).reduce((out, row) => { (out[row.game_id] ||= []).push(row); return out; }, {}),
@@ -102,14 +222,23 @@ async function main() {
     currentWeek: STATE.CURRENT_WEEK,
     tdContext: STATE.STUDY.tdDefense ? { tdDefense: STATE.STUDY.tdDefense, teamTendency: STATE.STUDY.teamTendency, redZone: STATE.STUDY.redZone, leagueAvg: STATE.STUDY.leagueAvg } : null,
     pbpByGame: STATE.PBP_BY_GAME, ftnByGame: STATE.FTN_BY_GAME, playersByGsis: STATE.PLAYERS_BY_GSIS,
-    buildMatchup: (pick, gameId) => M.buildMatchup({ study: STATE.STUDY, pick, gameId, pbpByGame: STATE.PBP_BY_GAME, ftnByGame: STATE.FTN_BY_GAME, players: STATE.PLAYERS_BY_GSIS })
+    buildMatchup: (pick, gameId, context = {}) => {
+      const cutoff = context.study?.pregameCutoff;
+      if (!cutoff || String(cutoff.targetGameId) !== String(gameId) ||
+          Date.parse(cutoff.targetKickoffIso || '') !== Date.parse(STATE.SCHEDULE_BY_GAME[gameId]?.kickoff_iso || '')) {
+        throw new Error(`Refusing to build frozen matchup snapshot without exact target context for ${gameId}.`);
+      }
+      return M.buildMatchup({ study: context.study, pick, gameId,
+        pbpByGame: context.pbpByGame || {}, ftnByGame: context.ftnByGame || {},
+        players: STATE.PLAYERS_BY_GSIS });
+    }
   };
   // Grade completed games and persist frozen pre-kickoff picks in the durable Blob state.
   await A.runDaily(ctx);
   const now = Date.now();
   for (const game of Object.values(STATE.SCHEDULE_BY_GAME)) {
     const kickoff = new Date(game.kickoff_iso).getTime();
-    if (kickoff > now && kickoff - now <= 90 * 60 * 1000 && !A.isFrozen(game.game_id)) {
+    if (G.shouldRunKickoffRefresh(game.kickoff_iso, now) && !A.isFrozen(game.game_id)) {
       await A.runPreKickoff(ctx, game.game_id);
     }
     const frozen = A.frozenPick(game.game_id);
@@ -121,7 +250,7 @@ async function main() {
   for (const week of weeks) {
     write(`picks/${week}.json`, picksForWeek(week));
     write(`props/${week}.json`, propsForWeek(week));
-    write(`games/${week}.json`, gamesForWeek(week));
+    write(`games/${week}.json`, gamesForWeek(week, sourceManifest));
     write(`results/${week}.json`, resultsForWeek(week));
     const weekAudits = Object.entries(STATE.PLAYER_AUDITS_BY_GAME).filter(([gameId]) => Number(STATE.SCHEDULE_BY_GAME[gameId]?.week) === week)
       .flatMap(([gameId, audits]) => audits.map(a => ({ gameId, ...a })));
@@ -129,10 +258,21 @@ async function main() {
       heldForVerification: weekAudits.filter(a => a.reviewRequired).length, audits: weekAudits });
   }
   const allResults = [];
-  for (const [gameId, p] of Object.entries(allPicks)) {
-    if (p.gradedAt) allResults.push({ week: p.week, hit: p.hit, chance: p.chance });
+  for (const game of Object.values(STATE.SCHEDULE_BY_GAME)) {
+    const pick = A.frozenPick(game.game_id), grade = A.gradeForGame(game.game_id);
+    if (pick && grade) allResults.push({ week: pick.week, hit: grade.hit,
+      historicalSideRate: pick.recommendedSide === 'under' ? pick.chanceUnder : pick.chance });
   }
   write('results/all.json', allResults);
+  const frozenEntriesByGame = {};
+  for (const game of Object.values(STATE.SCHEDULE_BY_GAME)) {
+    const entry = A.frozenEntry(game.game_id);
+    if (entry) frozenEntriesByGame[game.game_id] = entry;
+  }
+  const walkForward = WF.evaluateFrozenPredictions({ scheduleByGame: STATE.SCHEDULE_BY_GAME,
+    frozenEntriesByGame, statsByGame: ctx.statsByGame });
+  write('walk-forward.json', walkForward);
+  console.log('WALK_FORWARD_COVERAGE ' + JSON.stringify(walkForward.coverage));
   write('state.json', { currentWeek: STATE.CURRENT_WEEK, phase: phaseFor(STATE.CURRENT_WEEK),
     lastDaily: A.getLastRuns().daily, frozenCount: A.getLastRuns().frozenCount,
     missedCount: A.getLastRuns().missedCount, generatedAt: new Date().toISOString() });
@@ -145,9 +285,27 @@ async function main() {
     try {
       // Use the saved pre-kickoff matchup snapshot for frozen historical picks.
       // Never rebuild a past matchup from current-season data (look-ahead leakage).
-      const detail = A.frozenMatchup(gameId) || (Number(pick.week) === STATE.CURRENT_WEEK
-        ? M.buildMatchup({ study: STATE.STUDY, pick, gameId, pbpByGame: STATE.PBP_BY_GAME, ftnByGame: STATE.FTN_BY_GAME, players: STATE.PLAYERS_BY_GSIS })
-        : null);
+      let detail = A.frozenMatchup(gameId);
+      if (!isVerifiedFrozenMatchup(detail) || String(detail.pregameCutoff.targetGameId) !== String(gameId)) {
+        // A legacy frozen detail cannot be repaired from today's data: source
+        // corrections may have arrived after the target kickoff. Only create a
+        // new detail for an upcoming/current target whose sources are all pregame.
+        if (detail || Number(pick.week) !== STATE.CURRENT_WEEK) continue;
+        const targetContext = cachedTargetData(gameId).context;
+        const cutoff = targetContext.study?.pregameCutoff;
+        if (!cutoff || String(cutoff.targetGameId) !== String(gameId) ||
+            cutoff.sourceAsOfKickoff !== true ||
+            Date.parse(cutoff.targetKickoffIso || '') !== Date.parse(STATE.SCHEDULE_BY_GAME[gameId]?.kickoff_iso || '')) {
+          throw new Error('Exact pregame source and target-game context is unavailable.');
+        }
+        detail = M.buildMatchup({ study: targetContext.study, pick, gameId,
+          pbpByGame: targetContext.pbpByGame, ftnByGame: targetContext.ftnByGame,
+          players: STATE.PLAYERS_BY_GSIS });
+        if (detail) {
+          detail.pregameCutoff = cutoff;
+          detail.contextPolicy = 'target-specific-v2';
+        }
+      }
       if (!detail) continue;
       write(`matchups/${encodeURIComponent(gameId)}/${encodeURIComponent(pick.player.gsis_id)}.json`, detail);
       matchupCount++;
@@ -156,7 +314,9 @@ async function main() {
   const manifest = { schemaVersion: 1, generatedAt: new Date().toISOString(), season: sourceManifest.season,
     currentWeek: STATE.CURRENT_WEEK, sourceManifest, weeks, counts: { games: Object.keys(STATE.SCHEDULE_BY_GAME).length,
       players: Object.keys(STATE.STUDY.players).length, picks: Object.keys(STATE.PICKS_BY_GAME).length,
-      propCandidates: Object.values(STATE.PROPS_BY_GAME).reduce((n, rows) => n + rows.length, 0), matchups: matchupCount } };
+      propCandidates: Object.values(STATE.PROPS_BY_GAME).reduce((n, rows) => n + rows.length, 0), matchups: matchupCount,
+      walkForwardCandidates: walkForward.coverage.candidateRecords,
+      walkForwardVerifiedGames: walkForward.coverage.verifiedPregameGames } };
   write('manifest.json', manifest);
   const bundle = {};
   const collect = (dir, prefix = '') => {

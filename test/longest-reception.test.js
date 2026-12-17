@@ -10,9 +10,9 @@ test('longest reception uses the longest completed catch per player appearance',
       roleChange: false,
       tendencies: {},
       fullGames: [
-        { game_id: 'g1', week: 1 },
-        { game_id: 'g2', week: 2 },
-        { game_id: 'g3', week: 3 },
+        { game_id: 'g1', week: 1, stats: { receptions: 2 } },
+        { game_id: 'g2', week: 2, stats: { receptions: 1 } },
+        { game_id: 'g3', week: 3, stats: { receptions: 2 } },
       ],
     },
   };

@@ -1,24 +1,40 @@
 'use strict';
-function median(a) { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y); const m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
+function isKnownNumber(value) {
+  return value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value));
+}
+function median(a) { const values = (a || []).filter(isKnownNumber).map(Number); if (!values.length) return null; const s = values.sort((x, y) => x - y); const m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
 function buildAllProps({ player, sp, pick, study }) {
   const PROP_MAP = {
-    QB: ['passing_yards','pass_tds','pass_rush_yards','interceptions','longest_completion','rushing_yards','longest_rush','rush_attempts','anytime_td'],
-    RB: ['rushing_yards','longest_rush','rush_attempts','receiving_yards','rush_rec_yards','anytime_td'],
-    WR: ['receiving_yards','rush_rec_yards','anytime_td'], TE: ['receiving_yards','rush_rec_yards','anytime_td'],
-    K: ['fg_made','kicking_points','xp_made'], EDGE: ['sacks'], DE: ['sacks'], DT: ['sacks'], OLB: ['sacks'], LB: ['sacks'],
+    QB: ['passing_yards','passing_tds','pass_rush_yards','interceptions','longest_pass','rushing_yards','rushing_tds','longest_rush','rush_attempts','anytime_td'],
+    RB: ['rushing_yards','rushing_tds','longest_rush','rush_attempts','receiving_yards','receiving_tds','rush_rec_yards','receptions','targets','longest_reception','anytime_td'],
+    WR: ['receiving_yards','receiving_tds','receptions','targets','longest_reception','anytime_td'],
+    TE: ['receiving_yards','receiving_tds','receptions','targets','longest_reception','anytime_td'],
+    FB: ['rushing_yards','rushing_tds','longest_rush','rush_attempts','receiving_yards','receiving_tds','rush_rec_yards','receptions','targets','longest_reception','anytime_td'],
+    K: ['fg_made','fg_attempts','xp_made','xp_attempts'], DL: ['sacks'], DE: ['sacks'], DT: ['sacks'], OLB: ['sacks'], LB: ['sacks'], DB: ['sacks'],
   };
   const props = PROP_MAP[sp.position] || [];
   const out = [];
   for (const prop of props) {
     const t = sp.tendencies[prop]; if (!t) continue;
-    const usual = prop === 'anytime_td' ? 0.5 : Math.ceil((t.last5 && t.last5.length ? median(t.last5) : t.mean) * 2) / 2;
     const last5 = t.last5 || [];
-    const hitRate = last5.length ? +(last5.filter(v => v > usual).length / last5.length).toFixed(2) : null;
+    const knownLast5 = last5.filter(isKnownNumber).map(Number);
+    const med = median(knownLast5);
+    const usual = prop === 'anytime_td' ? 0.5 : (med == null ? null : Math.ceil(med * 2) / 2);
+    const decisive = knownLast5.filter(v => v !== usual);
+    const hitRate = decisive.length && usual != null
+      ? +(decisive.filter(v => v > usual).length / decisive.length).toFixed(2) : null;
     const P = require('./picks');
-    let chance;
-    if (prop === 'anytime_td') chance = pick.tdModel === 'v2' && pick.tdBreakdown ? pick.chance : P.anytimeTdChance(t);
-    else { const raw = P.rawChanceOver(prop, usual, t); chance = P.blendWithTrust(raw, study.propTrust, prop); }
-    out.push({ prop, usual, projection: t.weightedMean, chance: +chance.toFixed(3), label: P.labelFor(chance), last5, last5Mean: t.last5Mean, mean: t.mean, median: t.median, low: t.low, high: t.high, hitRate, n: t.n, trend: t.trend, roleChange: t.roleChange });
+    let chance = null;
+    if (prop === 'anytime_td' && knownLast5.length) chance = P.anytimeTdChance(t);
+    else if (usual != null) {
+      const raw = P.rawChanceOver(prop, usual, t);
+      chance = raw;
+    }
+    out.push({ prop, usual, projection: t.weightedMean, chance: chance == null ? null : +chance.toFixed(3),
+      label: chance == null ? P.labelFor(null) : P.labelFor(chance), last5, last5Mean: t.last5Mean,
+      mean: t.mean, median: t.median, low: t.low, high: t.high, hitRate, n: t.n,
+      last5N: t.last5N ?? knownLast5.length, last5AppearanceN: t.last5AppearanceN ?? last5.length,
+      trend: t.trend, roleChange: t.roleChange });
   }
   return out;
 }
@@ -26,7 +42,7 @@ function buildMatchup({ study, pick, gameId, pbpByGame, ftnByGame, players }) {
   const sp = study.players[pick.player.gsis_id]; if (!sp) return null;
   const tendency = sp.tendencies[pick.prop] || {};
   const opponentTeam = pick.opponentTeam || null;
-  const form = { last5: tendency.last5 || [], last5Mean: tendency.last5Mean, seasonMean: tendency.mean, delta: tendency.mean ? +(((tendency.last5Mean - tendency.mean) / tendency.mean) * 100).toFixed(1) : null, trend: tendency.trend, slope: tendency.slope, roleChange: tendency.roleChange, snapShare: sp.tendencies.snap_share || null, vsBuckets: tendency.vsBuckets || null };
+  const form = { last5: tendency.last5 || [], last5Mean: tendency.last5Mean, seasonMean: tendency.mean, delta: tendency.mean && tendency.last5Mean != null ? +(((tendency.last5Mean - tendency.mean) / tendency.mean) * 100).toFixed(1) : null, trend: tendency.trend, slope: tendency.slope, roleChange: tendency.roleChange, snapShare: sp.tendencies.snap_share || null, vsBuckets: tendency.vsBuckets || null };
   const defenseRank = study.defenseRanks?.[sp.position]?.[pick.prop]?.[opponentTeam];
   const opponent = { team: opponentTeam, allowedRank: defenseRank ? defenseRank.rank : null, allowedPerGame: defenseRank ? defenseRank.allowed : null, last5Allowed: defenseRank ? defenseRank.last5Allowed : null, tdSplit: pick.tdBreakdown ? { rushFactor: pick.tdBreakdown.rushFactor, passFactor: pick.tdBreakdown.passFactor, rzCarryFactor: pick.tdBreakdown.rzCarryFactor, rzTargetFactor: pick.tdBreakdown.rzTargetFactor } : null };
   const gameFtn = (ftnByGame && ftnByGame[gameId]) || [], gamePbp = (pbpByGame && pbpByGame[gameId]) || [];
@@ -47,9 +63,9 @@ function buildMatchup({ study, pick, gameId, pbpByGame, ftnByGame, players }) {
   return { gameId, pick, form, opponent, across, setup, allProps };
 }
 function combineProbabilities(picks) {
-  const p = picks.reduce((acc, x) => acc * (x.chance ?? 0), 1), byGame = {};
+  const byGame = {};
   for (const x of picks) byGame[x.gameId] = (byGame[x.gameId] || 0) + 1;
   const correlatedGames = Object.keys(byGame).filter(g => byGame[g] > 1);
-  return { combined: +p.toFixed(4), combinedPct: +(p * 100).toFixed(1), independenceAssumed: true, correlatedGames, warning: correlatedGames.length ? `Picks in ${correlatedGames.length} shared game(s) are correlated.` : null };
+  return { combined: null, combinedPct: null, disabled: true, correlatedGames, warning: 'Combined probability is disabled: historical side rates are not calibrated forward probabilities and must not be multiplied.' };
 }
 module.exports = { buildMatchup, buildAllProps, combineProbabilities };

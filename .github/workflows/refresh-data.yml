@@ -2,12 +2,13 @@ name: Refresh Gridiron Edge data
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/phase1-data-integrity]
   workflow_dispatch:
   schedule:
     - cron: '15 11 * * *'
-    - cron: '15 17,20 * * 0'
-    - cron: '15 0 * * 1,2,5'
+    - cron: '15 17 * * 0'
+    - cron: '25 20 * * 0'
+    - cron: '20 0 * * 1,2,5'
 
 permissions:
   contents: read
@@ -44,7 +45,7 @@ jobs:
         env:
           NFL_SEASON: '2026'
         run: npm run fetch
-      - name: Incremental injury refresh
+      - name: Incremental injury and weekly-roster refresh
         if: github.event_name == 'schedule' && github.event.schedule != '15 11 * * *'
         env:
           NFL_SEASON: '2026'
@@ -53,7 +54,7 @@ jobs:
             echo 'No prior complete raw-data bundle; performing the initial full refresh.'
             npm run fetch
           else
-            npm run fetch -- injuries
+            npm run fetch -- injuries weekly_rosters
           fi
       - name: Validate complete source bundle
         run: test -f data/manifest.json && node -e "const m=require('./data/manifest.json'); if(!m.ok) process.exit(1); for(const f of ['stats_player','pbp','snap_counts','schedules','weekly_rosters','depth_charts','injuries','ftn_charting','players']) if(!require('fs').existsSync('data/'+f+'.json')) process.exit(1)"

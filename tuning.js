@@ -1,6 +1,6 @@
 'use strict';
 
-const DEFAULT_WEIGHTS = { opp: 0.25, across: 0.25, setup: 0.25 };
+const DEFAULT_WEIGHTS = { opp: 0, across: 0, setup: 0 }; // Disabled until matchup features pass out-of-sample validation.
 
 function opponentFactor({ study, player, prop, opponentTeam }) {
   const rank = study.defenseRanks?.[player.position]?.[prop]?.[opponentTeam];
@@ -40,53 +40,17 @@ function logLoss(p, y) {
   const pp = Math.max(eps, Math.min(1 - eps, p));
   return -(y * Math.log(pp) + (1 - y) * Math.log(1 - pp));
 }
-function chanceUnder({ pick, weights, study }) {
-  const P = require('./picks');
-  const sp = study.players[pick.player.gsis_id];
-  const t = sp?.tendencies?.[pick.prop];
-  if (!t) return pick.chance;
-  const oppF = opponentFactor({ study, player: pick.player, prop: pick.prop, opponentTeam: pick.opponentTeam });
-  const acrF = 1.0;
-  const setF = setupFactor({ prop: pick.prop, gameCtx: pick.gameCtx });
-  const base = t.weightedMean;
-  const adj = adjustedProjection({ base, weights, oppF, acrF, setF });
-  const tAdj = { ...t, weightedMean: adj };
-  if (pick.prop === 'anytime_td') {
-    const raw = P.anytimeTdChance(tAdj);
-    return P.blendWithTrust(raw, study.propTrust, pick.prop);
-  }
-  const raw = P.rawChanceOver(pick.prop, pick.usualNumber, tAdj);
-  return P.blendWithTrust(raw, study.propTrust, pick.prop);
+function chanceUnder({ pick }) {
+  // Legacy name retained for callers; this is a historical side rate, not a
+  // calibrated probability. Always select the rate for the actual recommended side.
+  return pick?.recommendedSide === 'under' ? pick.chanceUnder : pick?.chance;
 }
-function sweepWeights({ outcomes, study, current }) {
-  const grid = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0];
-  const report = {};
-  for (const pillar of ['opp', 'across', 'setup']) {
-    let best = null;
-    const curve = [];
-    for (const v of grid) {
-      const w = { ...current, [pillar]: v };
-      let total = 0, n = 0;
-      for (const o of outcomes) {
-        try { const p = chanceUnder({ pick: o.pick, weights: w, study }); total += logLoss(p, o.hit ? 1 : 0); n++; } catch (e) {}
-      }
-      const mean = n ? total / n : null;
-      curve.push({ value: v, meanLogLoss: mean != null ? +mean.toFixed(4) : null });
-      if (mean != null && (best == null || mean < best.meanLogLoss)) best = { value: v, meanLogLoss: +mean.toFixed(4) };
-    }
-    report[pillar] = { best, curve };
-  }
-  return report;
+
+function sweepWeights() {
+  return { disabled: true, reason: 'Weight tuning is disabled until immutable pregame feature snapshots and chronological out-of-sample validation are implemented.' };
 }
-function fitWeights({ outcomes, study, current }) {
-  const sweep = sweepWeights({ outcomes, study, current: current || DEFAULT_WEIGHTS });
-  return {
-    fittedAt: new Date().toISOString(),
-    practiceWeeks: '4-10',
-    outcomesCount: outcomes.length,
-    weights: { ...DEFAULT_WEIGHTS, opp: sweep.opp.best.value, across: sweep.across.best.value, setup: sweep.setup.best.value },
-    sweep,
-    note: 'Weights frozen at week 10.',
-  };
+function fitWeights() {
+  return { disabled: true, reason: 'Weight fitting is disabled; no validated training and holdout procedure is available.' };
 }
+
 module.exports = { DEFAULT_WEIGHTS, opponentFactor, acrossFactor, setupFactor, adjustedProjection, logLoss, chanceUnder, sweepWeights, fitWeights };

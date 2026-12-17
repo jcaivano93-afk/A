@@ -6,15 +6,18 @@ const { normalizeStats, normalizeSnaps } = require('../normalize');
 const { buildPlayerTendencies, buildLongestPlayTendencies } = require('../study');
 const { gradePick, usualNumber, buildCandidate } = require('../picks');
 
-test('market catalog covers offensive, defensive, kicking and punting positions', () => {
-  for (const pos of ['QB','RB','WR','TE','FB','DL','LB','DB','K','P']) {
+test('market catalog exposes supported player props and limits defensive markets to sacks', () => {
+  for (const pos of ['QB','RB','WR','TE','FB','DL','LB','DB','K']) {
     assert.ok(Array.isArray(PROPS_BY_POS[pos]) && PROPS_BY_POS[pos].length > 0, pos);
   }
+  assert.equal(PROPS_BY_POS.P, undefined, 'punting markets are not present in the documented player-stats feed');
   assert.ok(PROPS_BY_POS.QB.includes('passing_tds'));
-  assert.ok(PROPS_BY_POS.LB.includes('tackles_combined'));
-  assert.ok(PROPS_BY_POS.DB.includes('defensive_interceptions'));
+  assert.ok(PROPS_BY_POS.QB.includes('anytime_td'));
+  assert.ok(PROPS_BY_POS.RB.includes('rushing_tds'));
+  assert.ok(PROPS_BY_POS.RB.includes('receiving_tds'));
+  assert.ok(PROPS_BY_POS.WR.includes('receiving_tds'));
   assert.ok(PROPS_BY_POS.K.includes('fg_made'));
-  assert.ok(PROPS_BY_POS.P.includes('punts'));
+  for (const pos of ['DL','LB','DB']) assert.deepEqual(PROPS_BY_POS[pos], ['sacks']);
 });
 
 test('defensive position aliases normalize without changing player identity', () => {
@@ -30,27 +33,31 @@ test('defensive position aliases normalize without changing player identity', ()
   assert.equal(row.stats.tackles_combined, 8);
   assert.equal(row.stats.forced_fumbles, 1);
   assert.equal(row.stats.defensive_safeties, 1);
-  assert.equal(row.stats.blocked_punts, 1);
+  assert.equal(row.stats.blocked_punts, undefined, 'unsupported punt-block field must remain unknown');
   assert.equal(row.stats.defensive_interceptions, 1);
   assert.equal(row.stats.passes_defended, 4);
 });
 
-test('defensive and special-teams snap appearances preserve zero-stat games', () => {
+test('defensive and special-teams snap appearances do not manufacture zero-stat games', () => {
   const snaps = normalizeSnaps([
     { gsis_id: 'def-1', position: 'DE', week: 1, def_snaps: 42 },
     { gsis_id: 'k-1', position: 'K', week: 1, st_snaps: 8 },
     { gsis_id: 'p-1', position: 'P', week: 1, st_snaps: 12 },
   ]);
   const study = buildPlayerTendencies({ stats: [], snapsByGame: { game1: snaps }, scheduleByGame: {}, cutoffWeek: 1 });
-  assert.equal(study['def-1'].tendencies.sacks.n, 1);
-  assert.deepEqual(study['def-1'].tendencies.sacks.last5, [0]);
-  assert.equal(study['k-1'].tendencies.fg_made.n, 1);
-  assert.equal(study['p-1'].tendencies.punts.n, 1);
+  for (const id of ['def-1','k-1','p-1']) {
+    assert.equal(study[id].nGames, 1);
+    assert.deepEqual(study[id].fullGames[0].stats, {});
+  }
+  assert.equal(study['def-1'].tendencies.sacks, undefined);
+  assert.equal(study['k-1'].tendencies.fg_made, undefined);
+  assert.equal(study['p-1'].tendencies.punts, undefined);
 });
 
 test('longest pass and longest rush are derived from play-by-play by player and game', () => {
   const players = buildPlayerTendencies({
-    stats: [{ gsis_id: 'qb-1', position: 'QB', team: 'AAA', game_id: 'g1', week: 1, stats: { passing_yards: 220 } }],
+    stats: [{ gsis_id: 'qb-1', position: 'QB', team: 'AAA', game_id: 'g1', week: 1,
+      stats: { passing_yards: 220, completions: 1, rush_attempts: 2 } }],
     snapsByGame: {}, scheduleByGame: {}, cutoffWeek: 1
   });
   buildLongestPlayTendencies({ players, cutoffWeek: 1, pbp: [
@@ -76,16 +83,16 @@ test('zero medians do not create zero model lines for continuous props', () => {
   assert.equal(usualNumber([0,0,0,0,0], 'receiving_yards'), 0);
 });
 
-test('nflverse return and punting fields normalize to player markets', () => {
+test('documented return fields normalize while unsupported punting fields stay unknown', () => {
   const [row] = normalizeStats([{
     player_id: 'returner-1', position: 'WR', pt_att: 4, pt_yards: 180,
     pt_inside_20: 2, pt_touchback: 1, punt_returns: 2, punt_return_yards: 15,
     kickoff_returns: 1, kickoff_return_yards: 28, special_teams_tds: 1
   }]);
-  assert.equal(row.stats.punts, 4);
-  assert.equal(row.stats.punt_yards, 180);
-  assert.equal(row.stats.punt_inside_20, 2);
-  assert.equal(row.stats.punt_touchbacks, 1);
+  assert.equal(row.stats.punts, undefined);
+  assert.equal(row.stats.punt_yards, undefined);
+  assert.equal(row.stats.punt_inside_20, undefined);
+  assert.equal(row.stats.punt_touchbacks, undefined);
   assert.equal(row.stats.return_attempts, 3);
   assert.equal(row.stats.return_yards, 43);
   assert.equal(row.stats.special_teams_tds, 1);

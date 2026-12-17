@@ -17,14 +17,49 @@ function resolveDepthChart(dcRows, { week, kickoffIso }) {
   const snapshotDt = before.length ? new Date(Math.max(...before.map(r => new Date(r.dt).getTime()))).toISOString() : null;
   return { rows: Array.from(latest.values()).map(({ _t, ...r }) => r), snapshotDt, stale: !snapshotDt, reason: snapshotDt ? 'pre-kickoff snapshot used' : 'no pre-kickoff snapshot' };
 }
-function reconcileInjury({ injuriesRows, rosterRows, gsisId, week }) {
-  const inj = (injuriesRows || []).find(r => r.gsis_id === gsisId && Number(r.week) === week && Number(r.season) === 2026);
-  const ros = (rosterRows || []).find(r => r.gsis_id === gsisId && Number(r.week) === week && Number(r.season) === 2026);
-  const report = inj && inj.report_status ? inj.report_status : null, game = ros && ros.game_status ? ros.game_status : null;
-  const out = ['Out', 'IR', 'PUP', 'Suspended', 'Doubtful', 'Inactive'], playable = !out.includes(game) && !out.includes(report);
-  let label = 'expected to play';
-  if (game === 'Inactive') label = 'inactive'; else if (game === 'Out' || report === 'Out') label = 'out'; else if (report === 'Doubtful') label = 'doubtful'; else if (report === 'Questionable') label = 'questionable';
-  return { playable, label, report, game, source: report ? 'injuries' : (game ? 'weekly_rosters' : 'none') };
+function parseTimestampUtc(value) {
+  const raw = String(value || '').trim();
+  if (!raw) return NaN;
+  if (/[zZ]$|[+-]\d{2}:?\d{2}$/.test(raw)) return Date.parse(raw);
+  const normalized = raw.includes('T') ? raw : raw.replace(' ', 'T');
+  return Date.parse(normalized + 'Z');
+}
+
+function reconcileInjury({ injuriesRows, rosterRows, gsisId, week, kickoffIso }) {
+  const kickoff = kickoffIso ? new Date(kickoffIso).getTime() : NaN;
+  // nflverse's 2025+ injury export no longer contains per-row date_modified.
+  // Its maintainers confirm injury reports are week-scoped and always submitted
+  // before that week's game kickoff. Use only the target season/week row; never
+  // invent a timestamp. If a timestamp is supplied, still enforce it strictly.
+  const matching = Number.isFinite(kickoff) ? (injuriesRows || []).filter(row => {
+    if (String(row.gsis_id) !== String(gsisId) || Number(row.week) !== Number(week) ||
+        Number(row.season) !== 2026) return false;
+    if (row.date_modified == null || String(row.date_modified).trim() === '') return true;
+    const modified = parseTimestampUtc(row.date_modified);
+    return Number.isFinite(modified) && modified < kickoff;
+  }).sort((a, b) => {
+    const at = parseTimestampUtc(a.date_modified), bt = parseTimestampUtc(b.date_modified);
+    return (Number.isFinite(bt) ? bt : -Infinity) - (Number.isFinite(at) ? at : -Infinity);
+  }) : [];
+  const inj = matching[0] || null;
+  const report = inj?.report_status ? String(inj.report_status).trim() : null;
+  const normalize = value => String(value || '').toLowerCase().replace(/[ _-]+/g, ' ').trim();
+  const r = normalize(report);
+  const outStatuses = new Set(['out', 'ir', 'injured reserve', 'pup', 'suspended', 'doubtful', 'inactive']);
+  const availableStatuses = new Set(['available', 'active', 'probable']);
+  const noGameDesignation = Boolean(inj) && !report;
+  const status = outStatuses.has(r) ? 'out' : (r === 'questionable' ? 'questionable' : (availableStatuses.has(r) || noGameDesignation ? 'available' : 'unknown'));
+  const label = status === 'out' ? (r === 'doubtful' ? 'doubtful' : 'out')
+    : status === 'questionable' ? 'questionable' : status === 'available' ? (noGameDesignation ? 'no game designation on official report' : 'available designation') : 'status unknown';
+  // Weekly-roster status is not a game-day inactive list. It is retained only
+  // as context and never promotes a player to active or clears a medical hold.
+  const ros = (rosterRows || []).find(row => String(row.gsis_id) === String(gsisId) &&
+    Number(row.week) === Number(week) && Number(row.season) === 2026) || null;
+  return { playable: status === 'out' ? false : status === 'available' ? true : null, status, label, report,
+    game: null, rosterStatus: ros?.status || null, source: inj ? 'injuries' : 'none',
+    injuryRecordFound: Boolean(inj), rosterRecordFound: Boolean(ros),
+    dateModified: inj?.date_modified || null,
+    timingEvidence: inj ? (inj.date_modified ? 'row_timestamp_before_target_kickoff' : 'target_week_nfl_injury_report_pre_kickoff_policy') : null };
 }
 function detectNextWeek(scoreboardJson) {
   const weeks = new Map();
@@ -62,7 +97,51 @@ function recordSearch({ gameId, gsisId, query, resultUrl, sources, publishedAt, 
   if (acceptedBool) state.budget.used++; saveState(); return { accepted: acceptedBool, reason };
 }
 const STALE_HOURS = { stats_player: 24, stats_team: 24, pbp: 24, snap_counts: 24, injuries: 1, weekly_rosters: 12, depth_charts: 12, schedules: 24, ftn_charting: 24, pfr_advstats: 24, players: 168 };
-function markFetched(file) { state.fetchedAt[file] = new Date().toISOString(); saveState(); }
+function markFetched(file, fetchedAt = null) {
+  if (!fetchedAt || !Number.isFinite(new Date(fetchedAt).getTime())) throw new Error(`Cannot mark ${file} fetched without a verified source timestamp.`);
+  state.fetchedAt[file] = new Date(fetchedAt).toISOString(); saveState();
+}
+function modelSourceCutoff(sourceManifest, kickoffIso) {
+  const kickoff = kickoffIso ? new Date(kickoffIso).getTime() : NaN;
+  const required = ['stats_player','pbp','snap_counts','schedules','weekly_rosters','depth_charts','injuries','ftn_charting','players'];
+  const sourceTimes = Object.fromEntries(required.map(name => [name,
+    sourceManifest?.sources?.[name]?.fetchedAt ? new Date(sourceManifest.sources[name].fetchedAt).getTime() : NaN]));
+  const postKickoffOrUnverifiedSources = required.filter(name =>
+    !Number.isFinite(sourceTimes[name]) || !Number.isFinite(kickoff) || sourceTimes[name] >= kickoff);
+  return { sourceAsOfKickoff: Boolean(sourceManifest?.ok === true && postKickoffOrUnverifiedSources.length === 0),
+    postKickoffOrUnverifiedSources };
+}
+function validateRefreshEvidence(result, { kickoffIso, targetWeek, now = Date.now() } = {}) {
+  if (!result || result.ok !== true || result.validated !== true) throw new Error('Pregame source refresh was not completed and validated.');
+  if (!result.source || !result.url) throw new Error('Injury refresh evidence is missing its source identity.');
+  if (!Number.isFinite(Number(result.rows)) || Number(result.rows) <= 0) throw new Error('Injury refresh contains no validated rows.');
+  const kickoff = kickoffIso ? new Date(kickoffIso).getTime() : NaN;
+  if (!Number.isFinite(kickoff)) throw new Error('Target game kickoff is missing or invalid.');
+  if (!Number.isInteger(Number(targetWeek)) || Number(result.targetWeek) !== Number(targetWeek)) throw new Error('Refresh evidence does not identify the target game week.');
+  if (!result.rosterSource || !result.rosterUrl) throw new Error('Weekly-roster refresh evidence is missing its source identity.');
+  if (!Number.isFinite(Number(result.rosterRows)) || Number(result.rosterRows) <= 0) throw new Error('No weekly roster rows cover the target game week.');
+  const teams = (result.targetTeams || []).map(team => String(team || '').toUpperCase()).filter(Boolean);
+  if (teams.length !== 2 || new Set(teams).size !== 2) throw new Error('Refresh evidence does not identify both target-game teams.');
+  for (const team of teams) {
+    if (!Number.isFinite(Number(result.teamCoverage?.[team])) || Number(result.teamCoverage[team]) <= 0) {
+      throw new Error(`Weekly-roster source has no target-week rows for ${team}.`);
+    }
+  }
+  const checkSource = (label, fetchedAt, maxAgeHours) => {
+    const fetched = fetchedAt ? new Date(fetchedAt).getTime() : NaN;
+    if (!Number.isFinite(fetched)) throw new Error(`${label} source has no valid fetchedAt timestamp.`);
+    if (fetched > now + 60000) throw new Error(`${label} source timestamp is in the future.`);
+    if ((now - fetched) > maxAgeHours * 3600000) throw new Error(`${label} source is stale (older than ${maxAgeHours} hours).`);
+    if (fetched >= kickoff) throw new Error(`${label} source was fetched at or after kickoff; it cannot support a pregame decision.`);
+    return { fetchedAt: new Date(fetched).toISOString(), ageHours: +((now - fetched) / 3600000).toFixed(2) };
+  };
+  const injuryFreshness = checkSource('Injury', result.fetchedAt, STALE_HOURS.injuries);
+  const rosterFreshness = checkSource('Weekly roster', result.rosterFetchedAt, STALE_HOURS.weekly_rosters);
+  return { ok: true, source: result.source, url: result.url, fetchedAt: injuryFreshness.fetchedAt,
+    rows: Number(result.rows), ageHours: injuryFreshness.ageHours, targetWeek: Number(targetWeek),
+    rosterSource: result.rosterSource || null, rosterFetchedAt: rosterFreshness.fetchedAt,
+    rosterRows: Number(result.rosterRows), rosterAgeHours: rosterFreshness.ageHours };
+}
 function freshness(file) {
   const t = state.fetchedAt[file]; if (!t) return { file, fetchedAt: null, stale: true, reason: 'never fetched' };
   const hrs = (Date.now() - new Date(t).getTime()) / 36e5, limit = STALE_HOURS[file] || 24;
@@ -72,14 +151,24 @@ function eligible({ injury, team, week }) {
   // Sample size, snap share and depth rank are audit signals, not automatic
   // exclusions. Player-audit.js decides whether individual verification is
   // required before a candidate can reach the final pick list.
-  if (!injury.playable) return { ok: false, reason: injury.label };
+  if (injury.status !== 'available' || injury.playable !== true) return { ok: false, reason: injury.label || 'status unknown' };
   if (week >= 17 && team) { const risk = require('./tune').restingRisk(team, week); if (risk) return { ok: false, reason: `resting: ${risk.reason}` }; }
   return { ok: true, reason: 'eligible_pending_player_audit' };
+}
+const KICKOFF_REFRESH_LEAD_MS = 60 * 60 * 1000;
+function kickoffRefreshAt(kickoffIso) {
+  const kickoff = new Date(kickoffIso).getTime();
+  if (!Number.isFinite(kickoff)) throw new Error('Cannot schedule game-day refresh without a valid kickoff timestamp.');
+  return kickoff - KICKOFF_REFRESH_LEAD_MS;
+}
+function shouldRunKickoffRefresh(kickoffIso, now = Date.now()) {
+  const kickoff = new Date(kickoffIso).getTime();
+  return Number.isFinite(kickoff) && kickoff > now && kickoff - now <= KICKOFF_REFRESH_LEAD_MS;
 }
 function scheduleKickoffJobs(games) {
   const timers = [];
   for (const g of games) {
-    const k = new Date(g.kickoffIso).getTime(), fireAt = k - 75 * 60 * 1000, delay = fireAt - Date.now(), key = `prekick:${g.id}`;
+    const fireAt = kickoffRefreshAt(g.kickoffIso), delay = fireAt - Date.now(), key = `prekick:${g.id}`;
     if (delay <= 0) { state.lastRuns[key] = { at: new Date().toISOString(), note: 'window passed; catch-up on open' }; saveState(); continue; }
     const t = setTimeout(async () => { try { await g.run(); state.lastRuns[key] = { at: new Date().toISOString(), ok: true }; } catch (e) { state.lastRuns[key] = { at: new Date().toISOString(), ok: false, error: String(e) }; } saveState(); }, delay);
     timers.push(t);
@@ -99,4 +188,4 @@ function buildPlayerIndex(playersRows) {
   for (const p of playersRows) if (p.gsis_id) idx.set(p.gsis_id, { gsis_id: p.gsis_id, espn_id: p.espn_id || null, pfr_id: p.pfr_id || null, display_name: p.display_name || p.short_name || null, position: p.position || null, team: p.latest_team || null });
   return idx;
 }
-module.exports = { filter2026, filterReg2026, resolveDepthChart, reconcileInjury, detectNextWeek, kickoffFromEvent, canSearch, recordSearch, SEARCH_BUDGET, markFetched, freshness, STALE_HOURS, eligible, scheduleKickoffJobs, armDaily, buildPlayerIndex, state, saveState };
+module.exports = { filter2026, filterReg2026, resolveDepthChart, parseTimestampUtc, reconcileInjury, detectNextWeek, kickoffFromEvent, canSearch, recordSearch, SEARCH_BUDGET, markFetched, freshness, STALE_HOURS, validateRefreshEvidence, modelSourceCutoff, eligible, KICKOFF_REFRESH_LEAD_MS, kickoffRefreshAt, shouldRunKickoffRefresh, scheduleKickoffJobs, armDaily, buildPlayerIndex, state, saveState };

@@ -29,65 +29,136 @@ const STAT_MAP = {
   air_yards_share: 'air_yards_share',
   wopr: 'wopr',
   fg_made: 'fg_made',
-  kicking_points: 'kicking_points',
   xp_made: 'pat_made',
   sacks: 'def_sacks',
   tackles_solo: 'def_tackles_solo',
   tackles_assists: 'def_tackle_assists',
-  tackles_combined: 'def_tackles_solo',
   tackles_for_loss: 'def_tackles_for_loss',
   qb_hits: 'def_qb_hits',
   forced_fumbles: 'def_fumbles_forced',
-  fumble_recoveries: 'fumble_recovery_own',
   defensive_interceptions: 'def_interceptions',
   passes_defended: 'def_pass_defended',
   defensive_tds: 'def_tds',
-  fumbles_lost: 'fumbles_lost_total',
   fg_attempts: 'fg_att',
   fg_long: 'fg_long',
   xp_attempts: 'pat_att',
-  punts: 'pt_att',
   punt_returns: 'punt_returns',
   punt_return_yards: 'punt_return_yards',
   kickoff_returns: 'kickoff_returns',
   kickoff_return_yards: 'kickoff_return_yards',
   special_teams_tds: 'special_teams_tds',
   defensive_safeties: 'def_safeties',
-  blocked_punts: 'def_punt_blocks',
-  blocked_extra_points: 'def_pat_blocks',
-  blocked_field_goals: 'def_fg_blocks',
-  punt_yards: 'pt_yards',
-  punt_inside_20: 'pt_inside_20',
-  punt_touchbacks: 'pt_touchback',
 };
 function normalizeStats(rows) {
   return rows.map(r => {
     if (r.gsis_id == null && r.player_id != null) r.gsis_id = r.player_id;
     if (r.team == null) r.team = r.recent_team || r.team_abbr || r.club || null;
     if (r.position) r.position = normalizePosition(r.position);
-    const stats = r.stats ? { ...r.stats } : {};
+    const stats = {};
+    for (const [key, rawValue] of Object.entries(r.stats || {})) {
+      if (rawValue == null || rawValue === '') { stats[key] = null; continue; }
+      const numericValue = Number(rawValue);
+      stats[key] = Number.isFinite(numericValue) ? numericValue : null;
+    }
     for (const [pickProp, nflCol] of Object.entries(STAT_MAP)) {
       if (r[nflCol] == null || stats[pickProp] != null || r[nflCol] === '') continue;
       const value = Number(r[nflCol]);
       if (Number.isFinite(value)) stats[pickProp] = value;
     }
-    stats.anytime_td = (stats.rushing_tds || 0) + (stats.receiving_tds || 0);
-    stats.defensive_interceptions = stats.defensive_interceptions ?? 0;
-    stats.fumble_recoveries = Number(r.fumble_recovery_own || 0) + Number(r.fumble_recovery_opp || 0);
-    stats.fumbles_lost = Number(r.fumbles_lost_total ?? (Number(r.sack_fumbles_lost || 0) + Number(r.rushing_fumbles_lost || 0) + Number(r.receiving_fumbles_lost || 0)));
-    stats.tackles_combined = Number(r.def_tackles_solo || 0) + Number(r.def_tackle_assists || 0);
-    stats.return_yards = Number(r.punt_return_yards || 0) + Number(r.kickoff_return_yards || 0);
-    stats.return_attempts = Number(r.punt_returns || 0) + Number(r.kickoff_returns || 0);
-    stats.pass_rush_yards = (stats.passing_yards || 0) + (stats.rushing_yards || 0);
-    stats.rush_rec_yards = (stats.rushing_yards || 0) + (stats.receiving_yards || 0);
+    // Derived totals are only valid when every component is explicitly present.
+    // Missing source fields remain unknown; they are never silently treated as zero.
+    const numberIfPresent = value => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value))
+      ? Number(value) : null;
+    const deriveSum = (key, components) => {
+      if (stats[key] != null) return;
+      const values = components.map(numberIfPresent);
+      if (values.every(value => value != null)) stats[key] = values.reduce((sum, value) => sum + value, 0);
+    };
+    deriveSum('anytime_td', [stats.rushing_tds, stats.receiving_tds]);
+    deriveSum('fumble_recoveries', [r.fumble_recovery_own, r.fumble_recovery_opp]);
+    deriveSum('fumbles_lost', [r.sack_fumbles_lost, r.rushing_fumbles_lost, r.receiving_fumbles_lost]);
+    deriveSum('tackles_combined', [r.def_tackles_solo, r.def_tackle_assists]);
+    deriveSum('return_yards', [r.punt_return_yards, r.kickoff_return_yards]);
+    deriveSum('return_attempts', [r.punt_returns, r.kickoff_returns]);
+    deriveSum('pass_rush_yards', [stats.passing_yards, stats.rushing_yards]);
+    deriveSum('rush_rec_yards', [stats.rushing_yards, stats.receiving_yards]);
     return { ...r, stats };
   });
 }
 function normalizePbp(rows) {
   return rows.map(p => { if (p.runner_player_id == null && p.rusher_player_id != null) p.runner_player_id = p.rusher_player_id; return p; });
 }
-function normalizeSnaps(rows) {
-  return rows.map(r => { if (r.gsis_id == null && r.player_id != null) r.gsis_id = r.player_id; if (r.position) r.position = normalizePosition(r.position); if (r.snap_share == null) r.snap_share = r.offense_pct ?? r.pct ?? 0; return r; });
+function cleanId(value) {
+  return value == null ? null : String(value).trim() || null;
+}
+
+function buildPfrToGsis(players = []) {
+  const map = new Map();
+  const ambiguous = new Set();
+  for (const player of players || []) {
+    const pfrId = cleanId(player?.pfr_id);
+    const gsisId = cleanId(player?.gsis_id);
+    if (!pfrId || !gsisId || ambiguous.has(pfrId)) continue;
+    const existing = map.get(pfrId);
+    if (existing && existing !== gsisId) {
+      map.delete(pfrId);
+      ambiguous.add(pfrId);
+    } else {
+      map.set(pfrId, gsisId);
+    }
+  }
+  return { map, ambiguous };
+}
+
+function normalizeSnaps(rows, players = []) {
+  const { map: pfrToGsis, ambiguous: ambiguousPfrIds } = buildPfrToGsis(players);
+  return rows.map(source => {
+    const r = { ...source };
+    const pfrId = cleanId(r.pfr_player_id || r.pfr_id);
+    const directGsisId = cleanId(r.gsis_id || r.player_id);
+    let gsisId = directGsisId;
+    let identityMatchStatus = 'missing_player_id';
+
+    if (directGsisId && pfrId) {
+      if (ambiguousPfrIds.has(pfrId)) {
+        identityMatchStatus = 'direct_gsis_id_ambiguous_pfr_reference';
+      } else if (pfrToGsis.has(pfrId) && pfrToGsis.get(pfrId) !== directGsisId) {
+        identityMatchStatus = 'pfr_gsis_conflict';
+        gsisId = null;
+        r.reported_gsis_id = directGsisId;
+      } else if (pfrToGsis.has(pfrId)) {
+        identityMatchStatus = 'direct_gsis_id_confirmed';
+      } else {
+        identityMatchStatus = 'direct_gsis_id_unverified_pfr_reference';
+      }
+    } else if (directGsisId) {
+      identityMatchStatus = 'direct_gsis_id';
+    } else if (pfrId && ambiguousPfrIds.has(pfrId)) {
+      identityMatchStatus = 'ambiguous_pfr_id';
+    } else if (pfrId && pfrToGsis.has(pfrId)) {
+      gsisId = pfrToGsis.get(pfrId);
+      identityMatchStatus = 'crosswalked_pfr_id';
+    } else if (pfrId) {
+      identityMatchStatus = 'unmatched_pfr_id';
+    }
+
+    if (gsisId) r.gsis_id = gsisId;
+    else delete r.gsis_id;
+    if (pfrId) r.pfr_id = pfrId;
+    r.identity_match_status = identityMatchStatus;
+
+    if (r.position) r.position = normalizePosition(r.position);
+    if (r.snap_share == null) {
+      const position = String(r.position || '').toUpperCase();
+      const share = ['DL','LB','DB'].includes(position)
+        ? r.defense_pct
+        : ['K','P'].includes(position)
+          ? r.st_pct
+          : r.offense_pct;
+      r.snap_share = share ?? r.pct ?? null;
+    }
+    return r;
+  });
 }
 function localEasternToIso(day, time) {
   if (!day || !time) return null;
@@ -140,7 +211,7 @@ function normalizeRosters({ rosters, depthCharts, week, kickoffIso }) {
     return { ...r, depth_rank: Number.isFinite(rank) ? rank : null };
   });
 }
-function loadAll({ stats_player, pbp, snap_counts, schedules, weekly_rosters, depth_charts, week, kickoffIso }) {
-  return { stats_player: normalizeStats(stats_player), pbp: normalizePbp(pbp), snap_counts: normalizeSnaps(snap_counts), schedules: normalizeSchedules(schedules), weekly_rosters: normalizeRosters({ rosters: weekly_rosters, depthCharts: depth_charts, week, kickoffIso }) };
+function loadAll({ stats_player, pbp, snap_counts, schedules, weekly_rosters, depth_charts, players = [], week, kickoffIso }) {
+  return { stats_player: normalizeStats(stats_player), pbp: normalizePbp(pbp), snap_counts: normalizeSnaps(snap_counts, players), schedules: normalizeSchedules(schedules), weekly_rosters: normalizeRosters({ rosters: weekly_rosters, depthCharts: depth_charts, week, kickoffIso }) };
 }
-module.exports = { loadAll, normalizeStats, normalizePbp, normalizeSnaps, normalizeSchedules, normalizeRosters, STAT_MAP };
+module.exports = { loadAll, normalizeStats, normalizePbp, normalizeSnaps, normalizeSchedules, normalizeRosters, buildPfrToGsis, STAT_MAP };

@@ -8,8 +8,22 @@ try { fs.mkdirSync(path.dirname(STATE_FILE), { recursive: true }); } catch (e) {
 const LOG_CAP = 200, DAILY_STALE_HOURS = 25;
 let state = loadState();
 function loadState() {
-  try { return Object.assign({ runs: [], lastDaily: null, lastPreKickoff: {}, frozen: {}, missed: [] }, JSON.parse(fs.readFileSync(STATE_FILE, 'utf8'))); }
-  catch (e) { return { runs: [], lastDaily: null, lastPreKickoff: {}, frozen: {}, missed: [] }; }
+  let loaded;
+  try { loaded = JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')); } catch (e) { loaded = {}; }
+  const next = Object.assign({ runs: [], lastDaily: null, lastPreKickoff: {}, frozen: {}, grades: {}, missed: [] }, loaded);
+  next.grades ||= {};
+  // One-time migration: preserve old grading metadata, but remove it from the
+  // immutable pregame prediction record.
+  for (const [gameId, entry] of Object.entries(next.frozen || {})) {
+    const pick = entry?.pick;
+    if (!pick) continue;
+    if (pick.gradedAt && !next.grades[gameId]) {
+      next.grades[gameId] = { gradedAt: pick.gradedAt, actual: pick.actual ?? null,
+        hit: pick.hit ?? null, missLabel: pick.missLabel ?? null };
+    }
+    for (const key of ['gradedAt','actual','hit','missLabel']) delete pick[key];
+  }
+  return next;
 }
 function saveState() { state.runs = state.runs.slice(0, LOG_CAP); fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2)); }
 function newRun(type, gameId) {
@@ -32,8 +46,22 @@ function freeze(gameId, pick, reason, matchupSnapshot = null) {
   const entry = { frozenAt: new Date().toISOString(), reason, pick: clean, matchupSnapshot: matchupSnapshot ? JSON.parse(JSON.stringify(matchupSnapshot)) : null };
   state.frozen[gameId] = entry; saveState(); return entry;
 }
-function frozenPick(gameId) { return state.frozen[gameId]?.pick || null; }
-function frozenMatchup(gameId) { return state.frozen[gameId]?.matchupSnapshot || null; }
+function frozenEntry(gameId) {
+  const entry = state.frozen[gameId];
+  return entry ? JSON.parse(JSON.stringify(entry)) : null;
+}
+function frozenPick(gameId) {
+  const pick = state.frozen[gameId]?.pick;
+  return pick ? JSON.parse(JSON.stringify(pick)) : null;
+}
+function frozenMatchup(gameId) {
+  const snapshot = state.frozen[gameId]?.matchupSnapshot;
+  return snapshot ? JSON.parse(JSON.stringify(snapshot)) : null;
+}
+function gradeForGame(gameId) {
+  const grade = state.grades?.[gameId];
+  return grade ? JSON.parse(JSON.stringify(grade)) : null;
+}
 async function runDaily(ctx) {
   const run = newRun('daily');
   try {
@@ -53,13 +81,15 @@ async function runDaily(ctx) {
           return sameTeams && (!eventDay || !gameDay || dayDelta <= 86400000);
         });
         const gameId = (ev.nflverse_game_id && ctx.scheduleByGame[ev.nflverse_game_id]) ? ev.nflverse_game_id : (matchedSchedule?.game_id || ev.id);
-        const pick = ctx.picksByGame[gameId]; if (!pick || pick.gradedAt) continue;
+        const frozenEntry = state.frozen[gameId];
+        const pick = frozenEntry?.pick;
+        if (!pick || state.grades?.[gameId]) continue;
         const rows = ctx.statsByGame[gameId]; if (!rows) { out.missing++; continue; }
-        const pr = rows.find(r => r.gsis_id === pick.player.gsis_id), actual = pr?.stats?.[pick.prop];
+        const pr = rows.find(r => String(r.gsis_id) === String(pick.player.gsis_id)), actual = pr?.stats?.[pick.prop];
         if (actual == null) { out.missing++; continue; }
-        const P = require('./picks'), g = P.gradePick({ pick, actualStat: actual });
-        pick.gradedAt = new Date().toISOString(); pick.actual = actual; pick.hit = g.hit; pick.missLabel = g.missLabel;
-        if (pick.chance != null && g.hit != null) Study.updatePropTrust(ctx.propTrust, pick.prop, pick.chance, g.hit);
+        const P = require('./picks'), grade = P.gradePick({ pick, actualStat: actual });
+        state.grades[gameId] = { gradedAt: new Date().toISOString(), actual,
+          hit: grade.hit, missLabel: grade.missLabel, push: grade.push || false };
         out.graded++;
       }
       return out;
@@ -72,19 +102,40 @@ async function runPreKickoff(ctx, gameId) {
   const run = newRun('prekick', gameId);
   try {
     const game = ctx.scheduleByGame[gameId]; if (!game) throw new Error(`unknown game ${gameId}`);
-    await astep(run, 'refresh', async () => { await ctx.refreshInjuryFiles({ bypassCache: true }); return 'fresh'; });
+    const kickoffMs = Date.parse(game.kickoff_iso || '');
+    if (!Number.isFinite(kickoffMs)) throw new Error('Target game kickoff is missing or invalid; refusing to freeze a pregame prediction.');
+    const remainingMs = kickoffMs - Date.now();
+    if (remainingMs <= 0) throw new Error('Target game has already started; refusing to freeze a pregame prediction.');
+    if (remainingMs > G.KICKOFF_REFRESH_LEAD_MS) throw new Error('Pregame refresh is only allowed inside the one-hour kickoff window.');
+    await astep(run, 'refresh', async () => { const evidence = await ctx.refreshInjuryFiles({ bypassCache: true, gameId, kickoffIso: game.kickoff_iso, week: game.week, homeTeam: game.home_team, awayTeam: game.away_team });
+      const verified = G.validateRefreshEvidence(evidence, { kickoffIso: game.kickoff_iso, targetWeek: game.week });
+      return verified; });
+    const targetContext = ctx.contextForGame ? await ctx.contextForGame(gameId) : {
+      study: ctx.study, snapsByGame: ctx.snapsByGame || {}, tdContext: ctx.tdContext,
+      pbpByGame: ctx.pbpByGame, ftnByGame: ctx.ftnByGame,
+    };
+    const targetStudy = targetContext.study;
+    const cutoff = targetStudy?.pregameCutoff;
+    if (!cutoff || String(cutoff.targetGameId) !== String(gameId)) {
+      throw new Error(`Target-specific study mismatch for ${gameId}; refusing to build or freeze a pick.`);
+    }
+    if (Date.parse(cutoff.targetKickoffIso || '') !== Date.parse(game.kickoff_iso || '')) {
+      throw new Error(`Target-specific study kickoff mismatch for ${gameId}; refusing to build or freeze a pick.`);
+    }
+    if (!Array.isArray(cutoff.eligibleGameIds)) throw new Error(`Target-specific study has no audited eligible-game set for ${gameId}.`);
+    if (cutoff.sourceAsOfKickoff !== true) throw new Error(`Model source snapshot is not verified as pre-kickoff for ${gameId}.`);
     const resolution = await astep(run, 're-resolve-and-audit-players', async () => {
       const { isExcludedPlayer } = require('./prop-catalog');
       const roster = (ctx.rowsByGame[gameId] || []).filter(r => !isExcludedPlayer(r)), out = [], audits = [];
       const PlayerAudit = require('./player-audit');
       const NewsSearch = require('./player-news-search');
       for (const r of roster) {
-        const audit = PlayerAudit.auditPlayer({ player: r, studyPlayer: ctx.study.players[r.gsis_id],
-          snapsByGame: ctx.snapsByGame || {}, rosterHistory: ctx.rosterHistory || ctx.rosterRows, scheduleByGame: ctx.scheduleByGame,
-          injuriesRows: ctx.injuriesRows, rosterRows: ctx.rosterRows, week: game.week, depthRank: r.depth_rank });
+        const audit = PlayerAudit.auditPlayer({ player: r, studyPlayer: targetStudy.players[r.gsis_id],
+          snapsByGame: targetContext.snapsByGame || ctx.snapsByGame || {}, rosterHistory: ctx.rosterHistory || ctx.rosterRows, scheduleByGame: ctx.scheduleByGame,
+          injuriesRows: ctx.injuriesRows, rosterRows: ctx.rosterRows, week: game.week, kickoffIso: game.kickoff_iso, depthRank: r.depth_rank });
         audits.push(audit);
       }
-      const searchQueue = audits.filter(x => x.reviewRequired && !x.hardOut)
+      const searchQueue = audits.filter(x => x.needsIndividualReview && !x.hardOut)
         .sort((a, b) => PlayerAudit.verificationPriority(b) - PlayerAudit.verificationPriority(a) || (b.recentSnapShare ?? -1) - (a.recentSnapShare ?? -1) || b.gamesInStudy - a.gamesInStudy).slice(0, 6);
       for (const audit of searchQueue) {
         audit.search = await NewsSearch.searchPlayerNews({ audit, gameId, kickoffIso: game.kickoff_iso, queryIndex: 1 });
@@ -104,11 +155,13 @@ async function runPreKickoff(ctx, gameId) {
       if (!eligible.length) return null;
       const P = require('./picks');
       const weights = (() => { try { return require('./tune').loadWeights(); } catch (e) { return null; } })() || require('./tuning').DEFAULT_WEIGHTS;
-      return P.pickGame({ gameId, study: ctx.study, propTrust: ctx.propTrust, eligiblePlayers: eligible, weights,
+      return P.pickGame({ gameId, study: targetStudy, propTrust: ctx.propTrust, eligiblePlayers: eligible, weights,
         gameCtx: { roof: game.roof, spread: game.spread_line, homeTeam: game.home_team, awayTeam: game.away_team },
-        tdContext: ctx.tdContext, pbpByGame: ctx.pbpByGame, ftnByGame: ctx.ftnByGame, playersByGsis: ctx.playersByGsis });
+        tdContext: targetContext.tdContext, pbpByGame: targetContext.pbpByGame, ftnByGame: targetContext.ftnByGame, playersByGsis: ctx.playersByGsis });
     });
-    const matchupSnapshot = pick && ctx.buildMatchup ? await astep(run, 'snapshot-matchup', async () => ctx.buildMatchup(pick, gameId)) : null;
+    const matchupSnapshot = pick && ctx.buildMatchup ? await astep(run, 'snapshot-matchup', async () => ctx.buildMatchup(pick, gameId, targetContext)) : null;
+    if (matchupSnapshot) { matchupSnapshot.pregameCutoff = targetStudy.pregameCutoff; matchupSnapshot.contextPolicy = 'target-specific-v2'; }
+    if (pick) pick.pregameCutoff = targetStudy.pregameCutoff;
     await astep(run, 'freeze', async () => { freeze(gameId, pick, 'pre-kickoff', matchupSnapshot); state.lastPreKickoff[gameId] = new Date().toISOString(); return 'frozen'; });
     finish(run, true, 'frozen'); return run;
   } catch (e) { finish(run, false, String(e)); throw e; }
@@ -131,4 +184,4 @@ function armAll(ctx) {
 function getLog(limit) { return state.runs.slice(0, limit || 50); }
 function getMissed() { return state.missed.slice(-50); }
 function getLastRuns() { return { daily: state.lastDaily, prekick: state.lastPreKickoff, frozenCount: Object.keys(state.frozen).length, missedCount: state.missed.length }; }
-module.exports = { runDaily, runPreKickoff, runCatchUp, armAll, freeze, frozenPick, frozenMatchup, isFrozen, getLog, getMissed, getLastRuns };
+module.exports = { runDaily, runPreKickoff, runCatchUp, armAll, freeze, frozenEntry, frozenPick, frozenMatchup, gradeForGame, isFrozen, getLog, getMissed, getLastRuns };

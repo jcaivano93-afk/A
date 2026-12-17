@@ -4,30 +4,13 @@ const path = require('path');
 const T = require('./tuning');
 const WEIGHTS_FILE = path.join(__dirname, 'weights.json');
 const RESTING_FILE = path.join(__dirname, 'resting-risks.json');
-function loadWeights() { try { return JSON.parse(fs.readFileSync(WEIGHTS_FILE, 'utf8')).weights; } catch (e) { return null; } }
+function loadWeights() { return null; } // Ignore legacy weights until a validated time-split trainer exists.
 function saveWeights(report) { fs.writeFileSync(WEIGHTS_FILE, JSON.stringify(report, null, 2)); }
 function loadResting() { try { return JSON.parse(fs.readFileSync(RESTING_FILE, 'utf8')); } catch (e) { return {}; } }
 function restingRisk(team, week) { const r = loadResting()[week]?.[team]; return r && r.status === 'confirmed' ? r : null; }
-function fit({ gradedPicks, study }) {
-  const outcomes = gradedPicks.filter(p => p.week >= 4 && p.week <= 10 && p.gradedAt != null).map(p => ({ pick: p, hit: p.hit }));
-  if (outcomes.length < 20) return { error: `only ${outcomes.length} graded picks in weeks 4-10` };
-  const report = T.fitWeights({ outcomes, study, current: T.DEFAULT_WEIGHTS }); saveWeights(report); return report;
-}
-function rollingCV({ gradedPicks, study }) {
-  const results = [];
-  for (let wk = 5; wk <= 10; wk++) {
-    const train = gradedPicks.filter(p => p.week >= 4 && p.week < wk && p.gradedAt != null);
-    const test = gradedPicks.filter(p => p.week === wk && p.gradedAt != null);
-    if (train.length < 10 || !test.length) { results.push({ week: wk, skipped: true }); continue; }
-    const fit_ = T.fitWeights({ outcomes: train.map(p => ({ pick: p, hit: p.hit })), study, current: T.DEFAULT_WEIGHTS });
-    let ll = 0;
-    for (const p of test) { try { const prob = T.chanceUnder({ pick: p, weights: fit_.weights, study }); ll += T.logLoss(prob, p.hit ? 1 : 0); } catch (e) {} }
-    results.push({ week: wk, weights: fit_.weights, meanLogLoss: +(ll / test.length).toFixed(4), n: test.length });
-  }
-  const finalW = results.filter(r => r.weights).pop()?.weights, firstW = results.filter(r => r.weights)[0]?.weights;
-  const converged = finalW && firstW && ['opp', 'across', 'setup'].every(k => Math.abs(finalW[k] - firstW[k]) < 0.15);
-  return { converged, byWeek: results };
-}
+function fit() { return { disabled: true, reason: 'Weight fitting is paused until immutable pregame feature snapshots and chronological out-of-sample validation are available.' }; }
+function rollingCV() { return { disabled: true, reason: 'Rolling CV is paused: the legacy evaluator used future-inclusive study features and an incorrectly directed side outcome.' }; }
+
 async function checkResting({ week, teams, searchFn }) {
   if (week < 17) return { skipped: 'only weeks 17-18' };
   const risks = loadResting(), weekRisks = risks[week] || {};
