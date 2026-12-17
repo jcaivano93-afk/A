@@ -211,18 +211,22 @@ assert.deepEqual(targetBuilt.study.pregameCutoff.excludedSameWeekFutureGames, ['
 const holdoutSchedule = {
   week10: { game_id: 'week10', week: 10, season_type: 'REG', kickoff_iso: '2026-11-08T18:00:00.000Z', home_team: 'AAA', away_team: 'BBB', home_score: 20, away_score: 10 },
   week11Earlier: { game_id: 'week11Earlier', week: 11, season_type: 'REG', kickoff_iso: '2026-11-12T18:00:00.000Z', home_team: 'CCC', away_team: 'DDD', home_score: 20, away_score: 10 },
+  week12Earlier: { game_id: 'week12Earlier', week: 12, season_type: 'REG', kickoff_iso: '2026-11-19T18:00:00.000Z', home_team: 'GGG', away_team: 'HHH', home_score: 17, away_score: 14 },
   holdoutTarget: { game_id: 'holdoutTarget', week: 12, season_type: 'REG', kickoff_iso: '2026-11-22T18:00:00.000Z', home_team: 'EEE', away_team: 'FFF', home_score: null, away_score: null },
 };
 const holdoutBuilt = S.buildTargetGameStudy({
   targetGame: holdoutSchedule.holdoutTarget, scheduleByGame: holdoutSchedule,
   stats: [{ gsis_id: 'wr', game_id: 'week10', week: 10, team: 'AAA', position: 'WR', stats: { receiving_yards: 40 } },
-    { gsis_id: 'wr', game_id: 'week11Earlier', week: 11, team: 'CCC', position: 'WR', stats: { receiving_yards: 90 } }],
+    { gsis_id: 'wr', game_id: 'week11Earlier', week: 11, team: 'CCC', position: 'WR', stats: { receiving_yards: 90 } },
+    { gsis_id: 'wr', game_id: 'week12Earlier', week: 12, team: 'GGG', position: 'WR', stats: { receiving_yards: 110 } }],
   snapsByGame: {}, pbp: [], playersPos: {},
 });
 assert.deepEqual(holdoutBuilt.eligibleGameIds, ['week10'],
   'Weeks 11–14 must retain the fixed Week 10 holdout cutoff even when earlier same-week games are complete');
 assert.equal(holdoutBuilt.study.pregameCutoff.holdoutApplied, true);
 assert.equal(holdoutBuilt.study.cutoffWeek, 10);
+assert.throws(() => S.selectPregameGames({ targetGame: { game_id: 'missing-kickoff', week: 15 }, scheduleByGame: targetSchedule }), /no valid kickoff timestamp/,
+  'a target without an exact kickoff must fail closed instead of guessing a cutoff');
 
 
 console.log('PASS study missing-vs-zero and target-cutoff tests');
