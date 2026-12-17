@@ -68,7 +68,7 @@ const REQUIRED_FIELDS = {
   ],
   "players": ["gsis_id", "pfr_id"],
   "weekly_rosters": ["season", "week", "team", "gsis_id", "status"],
-  "injuries": ["season", "week", "team", "gsis_id", "report_status", "practice_status", "date_modified"],
+  "injuries": ["season", "week", "team", "gsis_id", "report_status", "practice_status"],
   "snap_counts": [
     "game_id", "week", "pfr_player_id", "position", "team",
     "offense_snaps", "offense_pct", "defense_snaps", "defense_pct", "st_snaps", "st_pct"
