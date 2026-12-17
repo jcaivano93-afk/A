@@ -203,7 +203,15 @@ function pickGame({ gameId, study, propTrust, eligiblePlayers, gameCtx, tdContex
   // Preserve the legacy best-pick fields while exposing the complete ranked
   // market/player candidate set to the app and snapshot for research review.
   const best = candidates[0];
+  // Rank each direction independently so the slate is not dominated by one
+  // side (often unders at median-derived reference lines).
+  const overRanked = candidates.filter(c => Number.isFinite(c.chance) && c.chance > 0.5)
+    .slice().sort((a, b) => b.chance - a.chance || b.n - a.n);
+  const underRanked = candidates.filter(c => Number.isFinite(c.chanceUnder) && c.chanceUnder > 0.5)
+    .slice().sort((a, b) => b.chanceUnder - a.chanceUnder || b.n - a.n);
   best.candidateProps = candidates.map(candidate => ({ ...candidate }));
+  best.topOver = overRanked.length ? { ...overRanked[0] } : null;
+  best.topUnder = underRanked.length ? { ...underRanked[0] } : null;
   best.candidateCount = candidates.length;
   return best;
 }
