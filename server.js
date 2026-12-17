@@ -242,7 +242,7 @@ async function buildPicksForWeek(week) {
       }
     }
     if (!eligible.length) continue;
-    const pick = P.pickGame({ gameId: g.game_id, study: gameStudy, propTrust: gameStudy.propTrust, eligiblePlayers: eligible, weights, gameCtx: { roof: g.roof, spread: g.spread_line, homeTeam: g.home_team, awayTeam: g.away_team }, tdContext: targetContext.tdContext, pbpByGame: targetContext.pbpByGame, ftnByGame: targetContext.ftnByGame, playersByGsis: STATE.PLAYERS_BY_GSIS });
+    const pick = P.pickGame({ gameId: g.game_id, study: gameStudy, propTrust: STATE.PROP_TRUST, eligiblePlayers: eligible, weights, gameCtx: { roof: g.roof, spread: g.spread_line, homeTeam: g.home_team, awayTeam: g.away_team }, tdContext: targetContext.tdContext, pbpByGame: targetContext.pbpByGame, ftnByGame: targetContext.ftnByGame, playersByGsis: STATE.PLAYERS_BY_GSIS });
     if (pick) {
       pick.week = week;
       pick.gameId = g.game_id;
