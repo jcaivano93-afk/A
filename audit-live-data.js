@@ -2,7 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 const { normalizeStats, normalizePbp, normalizeSnaps, normalizeSchedules } = require('./normalize');
-const { buildStudy } = require('./study');
+const { buildStudy, selectPregameGames } = require('./study');
 
 const DATA = path.join(__dirname, 'data');
 function read(name) { return JSON.parse(fs.readFileSync(path.join(DATA, name + '.json'), 'utf8')); }
@@ -38,6 +38,49 @@ const completedGames = schedules.filter(completed);
 const cutoffWeek = completedGames.reduce((max, g) => Math.max(max, Number(g.week) || 0), 0);
 if (!stats.length || !pbp.length || !completedGames.length || !cutoffWeek) throw new Error('Insufficient normalized 2026 regular-season data to audit.');
 
+const cutoffAudit = {
+  targetGamesChecked: 0, targetGamesMissingKickoff: [],
+  eligibleGameLinks: 0, sameWeekPriorGamesIncluded: 0, sameWeekLaterGamesExcluded: 0,
+  violations: [],
+};
+for (const targetGame of schedules) {
+  let selected;
+  try {
+    selected = selectPregameGames({ targetGame, scheduleByGame });
+  } catch (error) {
+    cutoffAudit.targetGamesMissingKickoff.push({ game_id: targetGame.game_id, week: targetGame.week, reason: error.message });
+    continue;
+  }
+  cutoffAudit.targetGamesChecked++;
+  const eligible = new Set(selected.eligibleGameIds);
+  cutoffAudit.eligibleGameLinks += eligible.size;
+  for (const prior of selected.eligibleGames) {
+    const priorKickoff = Date.parse(prior.kickoff_iso || '');
+    const targetKickoff = Date.parse(targetGame.kickoff_iso || '');
+    if (String(prior.game_id) === String(targetGame.game_id)
+      || String(prior.season_type || prior.game_type || '').toUpperCase() !== 'REG'
+      || !Number.isFinite(priorKickoff) || priorKickoff >= targetKickoff || !completed(prior)
+      || Number(prior.week) > selected.cutoffWeek) {
+      cutoffAudit.violations.push({ target: targetGame.game_id, included: prior.game_id, reason: 'ineligible_game_included' });
+    }
+  }
+  for (const candidate of schedules) {
+    if (String(candidate.game_id) === String(targetGame.game_id) || Number(candidate.week) !== Number(targetGame.week)) continue;
+    const candidateKickoff = Date.parse(candidate.kickoff_iso || '');
+    if (!Number.isFinite(candidateKickoff)) continue;
+    if (candidateKickoff >= Date.parse(targetGame.kickoff_iso)) {
+      if (eligible.has(String(candidate.game_id))) cutoffAudit.violations.push({
+        target: targetGame.game_id, included: candidate.game_id, reason: 'same_week_game_at_or_after_target_kickoff',
+      });
+      else cutoffAudit.sameWeekLaterGamesExcluded++;
+    } else if (!selected.holdoutApplied && completed(candidate)) {
+      if (!eligible.has(String(candidate.game_id))) cutoffAudit.violations.push({
+        target: targetGame.game_id, omitted: candidate.game_id, reason: 'completed_same_week_prior_game_omitted',
+      });
+      else cutoffAudit.sameWeekPriorGamesIncluded++;
+    }
+  }
+}
 const study = buildStudy({ stats, snapsByGame, scheduleByGame, currentWeek: cutoffWeek, cutoffWeek, pbp });
 const defense = [];
 const incompleteDefenseRows = [];
@@ -174,6 +217,7 @@ const report = {
     stats_player: rawStats.length, pbp: rawPbp.length, snap_counts: rawSnaps.length,
     schedules: rawSchedules.length, players: rawPlayers.length
   },
+  pregameCutoffs: cutoffAudit,
   normalized: {
     regularSeasonPlayerGameRows: stats.length, regularSeasonPbpRows: pbp.length,
     completedScheduledGames: completedGames.length,
@@ -220,6 +264,10 @@ const summary = [
   '',
   `Normalized player-game rows: **${stats.length.toLocaleString()}**; PBP rows: **${pbp.length.toLocaleString()}**; player records: **${report.normalized.playerRecords.toLocaleString()}**.`,
   `Snap identity crosswalk: **${snapIdentityMatched.toLocaleString()} / ${snaps.length.toLocaleString()}** matched (${snapIdentityAudit.matchRate ?? 'n/a'}); unmatched: **${snapIdentityAudit.unmatched.toLocaleString()}**.`,
+  '',
+  '## Target-game pregame cutoff audit',
+  '',
+  `Target games checked: **${cutoffAudit.targetGamesChecked.toLocaleString()}**; missing target kickoff timestamps: **${cutoffAudit.targetGamesMissingKickoff.length.toLocaleString()}**; eligible game links checked: **${cutoffAudit.eligibleGameLinks.toLocaleString()}**; same-week earlier games included: **${cutoffAudit.sameWeekPriorGamesIncluded.toLocaleString()}**; same-week later games excluded: **${cutoffAudit.sameWeekLaterGamesExcluded.toLocaleString()}**; leakage violations: **${cutoffAudit.violations.length.toLocaleString()}**.`,
   '',
   '## Defensive sample completeness',
   '',
