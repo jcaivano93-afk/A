@@ -57,7 +57,9 @@ assert.equal(G.eligible({ injury: out, team: 'TB', week: 15 }).ok, false);
 const undatedOut = G.reconcileInjury({ injuriesRows: [
   { gsis_id: 'p1', season: 2026, week: 15, report_status: 'Out' }
 ], rosterRows: [], gsisId: 'p1', week: 15, kickoffIso });
-assert.equal(undatedOut.status, 'unknown', 'injury status without a report timestamp cannot be proven pregame');
+assert.equal(undatedOut.status, 'out', 'week-scoped nflverse injury reports are pre-kickoff even when the 2025+ export omits date_modified');
+assert.equal(undatedOut.dateModified, null, 'do not fabricate a missing per-row timestamp');
+assert.equal(undatedOut.timingEvidence, 'target_week_nfl_injury_report_pre_kickoff_policy');
 const utcTimestampOut = G.reconcileInjury({ injuriesRows: [
   { gsis_id: 'p1', season: 2026, week: 15, report_status: 'Out', date_modified: '2026-12-20 15:00:00' }
 ], rosterRows: [], gsisId: 'p1', week: 15, kickoffIso });
@@ -79,7 +81,11 @@ assert.equal(G.eligible({ injury: availableDesignation, team: 'TB', week: 15 }).
 const postKickoffOut = G.reconcileInjury({ injuriesRows: [
   { gsis_id: 'p1', season: 2026, week: 15, report_status: 'Out', date_modified: '2026-12-20T19:00:00.000Z' }
 ], rosterRows: [], gsisId: 'p1', week: 15, kickoffIso });
-assert.equal(postKickoffOut.status, 'unknown', 'post-kickoff injury updates must not affect pregame eligibility');
+assert.equal(postKickoffOut.status, 'unknown', 'explicit post-kickoff injury timestamps must not affect pregame eligibility');
+const invalidTimestampOut = G.reconcileInjury({ injuriesRows: [
+  { gsis_id: 'p1', season: 2026, week: 15, report_status: 'Out', date_modified: 'not-a-date' }
+], rosterRows: [], gsisId: 'p1', week: 15, kickoffIso });
+assert.equal(invalidTimestampOut.status, 'unknown', 'malformed explicit timestamps are not treated as missing timestamps');
 
 const player = { gsis_id: 'p1', full_name: 'John Smith', position: 'WR', team: 'TB' };
 const studyPlayer = { position: 'WR', fullGames: [1,2,3,4,5].map(week => ({ week, team: 'TB' })) };
