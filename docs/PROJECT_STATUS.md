@@ -88,7 +88,7 @@ Do not convert missing injury data into a confirmed healthy or active designatio
 - source unavailable or identity unresolved;
 - official game-day active/inactive confirmation.
 
-The current gate is operationally too restrictive for initial candidate research. Reconcile it with the approved policy: initial research should focus on players without a known limiting designation, questionable players remain held for the near-kickoff check, and official inactives are checked separately. Preserve uncertainty in the displayed status.
+The current gate is operationally too restrictive for initial candidate research. The Weeks 1–14 replay log independently counted 33,995 roster rows, 29,485 unknown injury statuses, 995 out, 977 questionable and 30,462 research-review holds. Reconcile this with the approved policy: a player absent from a fresh weekly injury report but present on the target-week roster should be labeled **not listed on the injury report**, not called confirmed healthy or active; that status can permit initial research while remaining explicitly unconfirmed. Questionable players remain held for the near-kickoff check, out/doubtful/inactive remain excluded, and official inactives must be checked separately. If the injury feed or target-week roster coverage is incomplete, keep the status unknown and hold the player. Preserve uncertainty in the displayed status.
 
 ### P0 — Active candidate generation exceeds the approved narrowed prop scope
 
@@ -98,7 +98,7 @@ The catalog can retain extra data fields for research, but candidate generation 
 
 ### P1 — Historical replay is retrospective reconstruction, not a fully timestamped blind live archive
 
-PR #14 is still an open draft and is not part of main. It reconstructs 2026 Weeks 1–14 from prior-week completed games, conservatively excluding same-week games where the earlier game's completion time cannot be proven. It uses retrospective source vintage and is explicitly not a fully archived contemporaneous pregame feed.
+PR #14 is still an open draft and is not part of main. Its own code and report explicitly state that this is **not a fully blind test or a true walk-forward result**: source files were fetched after target games, so `sourceAsOfKickoff` is false; Weeks 1–10 are development replay with known prior outcome exposure; Weeks 11–14 are not an untouched holdout because the implementation was developed after those games and some outcomes were previously examined. It reconstructs each target study from prior-week completed games and conservatively excludes same-week games where the earlier game's completion time cannot be proven. Target-game stats/PBP/snaps are used only for grading. This is a retrospective diagnostic, not a contemporaneous archived pregame experiment.
 
 Reported PR #14 results:
 - 208/208 completed games reconstructed; 142 produced candidates.
