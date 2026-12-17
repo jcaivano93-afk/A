@@ -16,7 +16,7 @@
     "audit:data": "node audit-live-data.js",
     "test:picks": "node test-picks.js",
     "test:defense": "node test-defense-allowance.js",
-    "test:all": "node --check server.js && node --check automation.js && node --check audit-live-data.js && node --check build-snapshot.js && npm run test:picks && npm run test:defense && node test-normalize-integrity.js && node test-study-integrity.js && node test-matchup-integrity.js && node test-player-audit-integrity.js && node test-pregame-eligibility.js && node test-automation-refresh.js"
+    "test:all": "node --check server.js && node --check automation.js && node --check audit-live-data.js && node --check build-snapshot.js && npm run test:picks && npm run test:defense && node test-normalize-integrity.js && node test-study-integrity.js && node test-matchup-integrity.js && node test-player-audit-integrity.js && node test-pregame-eligibility.js && node test-automation-refresh.js && node test-pregame-view.js"
   },
   "dependencies": {
     "express": "^4.18.0",
