@@ -51,6 +51,7 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek, pbp, playersPos 
   const playerPositionByGame = new Map();
   const playerPosition = new Map(Object.entries(playersPos || {}).map(([id, pos]) => [String(id), String(pos || '').toUpperCase()]));
   const epaOpportunityPlayers = new Map();
+  const epaOpportunityCounts = new Map();
   const epaKnownPlayers = new Map();
   const epaUnmappedOpportunityGames = new Set();
   const addSetValue = (map, key, value) => {
@@ -119,6 +120,7 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek, pbp, playersPos 
     const pos = ['FB', 'HB'].includes(String(rawPos).toUpperCase()) ? 'RB' : String(rawPos).toUpperCase();
     const key = `${gameId}|${String(play.posteam).toUpperCase()}|${pos}|${metric}`;
     addSetValue(epaOpportunityPlayers, key, playerId);
+    epaOpportunityCounts.set(key, (epaOpportunityCounts.get(key) || 0) + 1);
   };
   for (const play of pbp || []) {
     if (!play?.game_id || Number(play.week) > cutoffWeek) continue;
@@ -182,7 +184,7 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek, pbp, playersPos 
           const opportunityKey = `${game.game_id}|${offense}|${pos}|${stat}`;
           const eventPlayers = epaOpportunityPlayers.get(opportunityKey) || new Set();
           const hasUnmappedEvents = epaUnmappedOpportunityGames.has(`${game.game_id}|${stat}`);
-          if (eventPlayers.size === 0 && !hasUnmappedEvents) positionTotals[stat] = 0;
+          if ((epaOpportunityCounts.get(opportunityKey) || 0) === 0 && !hasUnmappedEvents) positionTotals[stat] = 0;
         }
         totals[pos] = Object.keys(positionTotals).length ? positionTotals : null;
       }
@@ -224,7 +226,7 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek, pbp, playersPos 
             const isEpa = ['passing_epa', 'rushing_epa', 'receiving_epa'].includes(stat);
             const opportunityKey = `${g.game_id}|${team}|${pos}|${stat}`;
             const opportunityPlayers = epaOpportunityPlayers.get(opportunityKey) || new Set();
-            const opportunityCount = isEpa ? opportunityPlayers.size : null;
+            const opportunityCount = isEpa ? (epaOpportunityCounts.get(opportunityKey) || 0) : null;
             const hasUnmappedEvents = isEpa && epaUnmappedOpportunityGames.has(`${g.game_id}|${stat}`);
             const zeroOpportunity = isEpa && allowed === 0 && opportunityCount === 0 && !hasUnmappedEvents;
             return {
