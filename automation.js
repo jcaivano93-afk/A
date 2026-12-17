@@ -150,6 +150,10 @@ async function runPreKickoff(ctx, gameId) {
         audit.search = await NewsSearch.searchPlayerNews({ audit, gameId, kickoffIso: game.kickoff_iso, queryIndex: 1 });
         audit.externalSearchStatus = audit.search.status;
       }
+      const GameDayAvailability = require('./game-day-availability');
+      const gameDayAvailability = await GameDayAvailability.resolveGameDayAvailability({
+        game, week: game.week, audits, rosterRows: ctx.rosterRows, kickoffIso: game.kickoff_iso,
+      });
       for (let i = 0; i < roster.length; i++) {
         const r = roster[i], audit = audits[i], inj = audit.injury;
         if (!inj.playable || audit.reviewRequired || audit.hardOut) continue;
@@ -157,7 +161,7 @@ async function runPreKickoff(ctx, gameId) {
         if (el.ok) out.push({ ...r, injury: inj, playerAudit: audit });
       }
       return { eligible: out, audits, held: audits.filter(x => x.reviewRequired).length,
-        universeSummary: universe.summary,
+        universeSummary: universe.summary, gameDayAvailability,
         searches: searchQueue.length, searchStatuses: searchQueue.map(x => x.externalSearchStatus) };
     });
     const eligible = resolution.eligible;
