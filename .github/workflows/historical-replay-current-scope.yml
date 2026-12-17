@@ -6,6 +6,9 @@ on:
     branches: [main]
     paths:
       - 'historical-replay-current-scope.js'
+      - 'market-source-audit.js'
+      - 'fetch-data.js'
+      - 'study.js'
       - 'prop-catalog.js'
       - 'normalize.js'
       - 'test/depth-chart-normalization.test.js'

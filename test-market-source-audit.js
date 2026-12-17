@@ -62,9 +62,14 @@ assert.equal(sourceAudit.boxScore.rush_rec_yards.exactMatches, 1);
 
 const mismatch = buildMarketValueSourceAudit({
   stats: [{ gsis_id: 'qb', game_id: 'g1', week: 1, position: 'QB', stats: { rush_attempts: 2 } }],
-  pbp: [{ game_id: 'g1', rusher_player_id: 'qb', rush_attempt: 1, play_type: 'run', yards_gained: 5 }],
+  pbp: [{ game_id: 'g1', play_id: 'rush-1', rusher_player_id: 'qb', rush_attempt: 1,
+    no_play: 0, play_type: 'run', yards_gained: 5 }],
 });
 assert.equal(mismatch.playByPlay.longest_rush.countMismatch, 1);
+assert.equal(mismatch.samples[0].plays.length, 1);
+assert.equal(mismatch.samples[0].plays[0].playId, 'rush-1');
+assert.equal(mismatch.samples[0].plays[0].rushAttempt, 1);
+assert.equal(mismatch.samples[0].plays[0].noPlay, 0);
 console.log('PASS market source reconciliation tests');
 
 const kneelPlayers = { qb: { position: 'QB', tendencies: {}, fullGames: [
@@ -94,12 +99,16 @@ const kneelActual = actualValueForProp({ prop: 'longest_rush', playerId: 'qb',
   ] });
 assert.equal(kneelActual, 7);
 
-const kneelSourceAudit = buildMarketValueSourceAudit({ stats: [], pbp: [
+const kneelSourceAudit = buildMarketValueSourceAudit({ stats: [
+  { gsis_id: 'qb', game_id: 'kneel', week: 1, position: 'QB', stats: { rush_attempts: 1 } },
+], pbp: [
   { game_id: 'kneel', play_type: 'qb_kneel', qb_kneel: 1, rush_attempt: 1,
     passer_player_id: 'qb', yards_gained: -1 },
   { game_id: 'kneel', play_type: 'run', rush_attempt: 1, no_play: 1,
     rusher_player_id: 'rb', yards_gained: 99 },
 ] });
+assert.equal(kneelSourceAudit.playByPlay.longest_rush.reconciled, 1,
+  'a passer-only kneel must reconcile to the quarterback carry count');
 assert.equal(kneelSourceAudit.rushAttemptDiagnostics.qbKneelRows, 1);
 assert.equal(kneelSourceAudit.rushAttemptDiagnostics.qbKneelsWithPasserIdOnly, 1);
 assert.equal(kneelSourceAudit.rushAttemptDiagnostics.noPlayRushAttemptRows, 1);
