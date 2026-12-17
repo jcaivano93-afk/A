@@ -4,8 +4,11 @@ const { PROPS_BY_POS, COUNT_PROPS, isAllowedPropForPosition, isExcludedPlayer } 
 const NO_GOODUPTO = new Set(['anytime_td']);
 const LABELS = { strong: 'Strong', lean: 'Lean', weak: 'Weak' };
 
-function median(a) { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y); const m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
-function mean(a) { return a.length ? a.reduce((x, y) => x + y, 0) / a.length : null; }
+function isKnownNumber(value) {
+  return value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value));
+}
+function median(a) { const values = (a || []).filter(isKnownNumber).map(Number); if (!values.length) return null; const s = values.sort((x, y) => x - y); const m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
+function mean(a) { const values = (a || []).filter(isKnownNumber).map(Number); return values.length ? values.reduce((x, y) => x + y, 0) / values.length : null; }
 
 function usualNumber(last5, prop) {
   if (!last5 || !last5.length) return null;
@@ -28,7 +31,8 @@ function poisson(k, lambda) {
 }
 
 function computeSd(last5, meanVal, prop) {
-  if (!last5 || last5.length < 2) { const floor = COUNT_PROPS.has(prop) ? 0.6 : Math.max(8, 0.20 * (meanVal || 0)); return floor; }
+  last5 = (last5 || []).filter(isKnownNumber).map(Number);
+  if (last5.length < 2) { const floor = COUNT_PROPS.has(prop) ? 0.6 : Math.max(8, 0.20 * (meanVal || 0)); return floor; }
   const m = mean(last5);
   const v = last5.reduce((a, x) => a + (x - m) ** 2, 0) / (last5.length - 1);
   const sd = Math.sqrt(v);
@@ -37,7 +41,7 @@ function computeSd(last5, meanVal, prop) {
 }
 
 function empiricalSideRate(tendency, threshold, side) {
-  const values = (tendency.last5 || []).filter(v => Number.isFinite(Number(v))).map(Number);
+  const values = (tendency.last5 || []).filter(isKnownNumber).map(Number);
   if (!values.length || !Number.isFinite(Number(threshold))) return 0.5;
   // Pushes are excluded from both sides, matching the grading rules.
   const decisive = values.filter(v => v !== Number(threshold));
@@ -119,7 +123,7 @@ const MIN_RECENT_MEAN = {
 function buildCandidate({ player, prop, studyPlayer, propTrust, injury, defenseRankByProp, gameCtx, tdContext, opponentTeam, weights }) {
   const tendency = studyPlayer.tendencies[prop];
   if (!tendency || tendency.n < 4) return null;
-  const recent = (tendency.last5 || []).filter(v => Number.isFinite(Number(v))).map(Number);
+  const recent = (tendency.last5 || []).filter(isKnownNumber).map(Number);
   // A sack under at 0.5 is not a useful candidate when the defender has no
   // sacks in any of his last five appearances: this otherwise dominates the
   // slate as a trivial 5/5 under despite negligible pass-rush production.
@@ -130,7 +134,7 @@ function buildCandidate({ player, prop, studyPlayer, propTrust, injury, defenseR
   const usual = prop === 'anytime_td' ? 0.5 : usualNumber(recent, prop);
   if (usual == null || usual <= 0) return null;
   const usage = studyPlayer.tendencies || {};
-  const avg = key => mean((usage[key]?.last5 || []).filter(v => Number.isFinite(Number(v))).map(Number)) || 0;
+  const avg = key => mean((usage[key]?.last5 || []).filter(isKnownNumber).map(Number)) || 0;
   if (['passing_yards','passing_tds','interceptions','completions','attempts','longest_pass'].includes(prop) && avg('attempts') < 15) return null;
   if (['receiving_yards','receptions','longest_reception'].includes(prop) && avg('targets') < 2) return null;
   if (['rushing_yards','rush_attempts','longest_rush'].includes(prop) && avg('rush_attempts') < 4) return null;
