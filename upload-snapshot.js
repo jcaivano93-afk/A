@@ -20,7 +20,7 @@ if (!fs.existsSync(bundle) || !fs.existsSync(path.join(ROOT, 'manifest.json'))) 
   if (fs.existsSync(automationStatePath)) {
     const automationState = JSON.parse(fs.readFileSync(automationStatePath, 'utf8'));
     const archived = new Map();
-    let sharedSourceRef = null;
+    const sourceArchives = new Map();
     for (const [gameId, entry] of Object.entries(automationState.frozen || {})) {
       const ref = entry?.evidenceArchive;
       if (!ref) continue; // Legacy freezes remain readable but are not retroactively verifiable.
@@ -29,6 +29,10 @@ if (!fs.existsSync(bundle) || !fs.existsSync(path.join(ROOT, 'manifest.json'))) 
           ref.pathname !== `gridiron-edge/pregame-evidence/${encodeURIComponent(String(gameId))}/${ref.sha256}.json.gz`) {
         throw new Error(`Invalid immutable evidence reference for frozen game ${gameId}.`);
       }
+      const file = path.join(STATE, 'pregame-evidence', encodeURIComponent(String(gameId)), ref.sha256 + '.json.gz');
+      // Evidence archives from prior successful workflow runs are already durable
+      // in Blob; only archives staged in this run need to be uploaded again.
+      if (!fs.existsSync(file)) continue;
       const sourceRef = ref.sourceArchive;
       if (!sourceRef || !/^[a-f0-9]{64}$/.test(String(sourceRef.sha256 || '')) ||
           !Number.isFinite(Number(sourceRef.bytes)) || Number(sourceRef.bytes) <= 0 ||
@@ -36,12 +40,7 @@ if (!fs.existsSync(bundle) || !fs.existsSync(path.join(ROOT, 'manifest.json'))) 
           sourceRef.sourceManifestSha256 !== ref.sourceManifestSha256) {
         throw new Error(`Invalid shared source archive reference for frozen game ${gameId}.`);
       }
-      if (sharedSourceRef && JSON.stringify(sharedSourceRef) !== JSON.stringify(sourceRef)) {
-        throw new Error('A single snapshot build cannot reference multiple source archive versions.');
-      }
-      sharedSourceRef = sourceRef;
-      const file = path.join(STATE, 'pregame-evidence', encodeURIComponent(String(gameId)), ref.sha256 + '.json.gz');
-      if (!fs.existsSync(file)) throw new Error(`Staged pregame evidence archive is missing for ${gameId}.`);
+      sourceArchives.set(sourceRef.pathname, sourceRef);
       const body = fs.readFileSync(file);
       const digest = crypto.createHash('sha256').update(body).digest('hex');
       if (digest !== ref.sha256 || body.length !== Number(ref.bytes)) {
@@ -49,19 +48,20 @@ if (!fs.existsSync(bundle) || !fs.existsSync(path.join(ROOT, 'manifest.json'))) 
       }
       archived.set(ref.pathname, { body });
     }
-    if (sharedSourceRef) {
+    if (sourceArchives.size) {
       const sourceFile = path.join(STATE, 'pregame-source.tar.gz');
       if (!fs.existsSync(sourceFile)) throw new Error('Staged immutable pregame source archive is missing.');
       const sourceBody = fs.readFileSync(sourceFile);
       const sourceDigest = crypto.createHash('sha256').update(sourceBody).digest('hex');
-      if (sourceDigest !== sharedSourceRef.sha256 || sourceBody.length !== Number(sharedSourceRef.bytes)) {
-        throw new Error('Staged immutable pregame source archive failed integrity validation.');
+      const currentSourceRef = [...sourceArchives.values()].find(ref => ref.sha256 === sourceDigest && Number(ref.bytes) === sourceBody.length);
+      if (!currentSourceRef || sourceArchives.size !== 1) {
+        throw new Error('New game evidence does not consistently reference this run\'s source archive.');
       }
       // The pathname is content-addressed: re-uploading it can only write the
       // exact same bytes after the SHA-256 and byte-count checks above.
-      await put(sharedSourceRef.pathname, sourceBody, { access: 'private', token, addRandomSuffix: false,
+      await put(currentSourceRef.pathname, sourceBody, { access: 'private', token, addRandomSuffix: false,
         allowOverwrite: true, contentType: 'application/gzip', cacheControlMaxAge: 60 });
-      console.log(`Uploaded content-addressed source archive ${sharedSourceRef.pathname} (${(sourceBody.length / 1024 / 1024).toFixed(2)} MB).`);
+      console.log(`Uploaded content-addressed source archive ${currentSourceRef.pathname} (${(sourceBody.length / 1024 / 1024).toFixed(2)} MB).`);
     }
     for (const [pathname, item] of archived) {
       await put(pathname, item.body, { access: 'private', token, addRandomSuffix: false,
