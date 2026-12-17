@@ -7,7 +7,7 @@ function average(values) {
   return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
 }
 
-function auditPlayer({ player, studyPlayer, snapsByGame = {}, rosterHistory = [], injuriesRows = [], rosterRows = [], scheduleByGame = null, week, depthRank }) {
+function auditPlayer({ player, studyPlayer, snapsByGame = {}, rosterHistory = [], injuriesRows = [], rosterRows = [], scheduleByGame = null, week, depthRank, kickoffIso }) {
   const id = String(player.gsis_id || '');
   const games = (studyPlayer?.fullGames || []).slice().sort((a, b) => Number(a.week) - Number(b.week));
   const snapRows = Object.values(snapsByGame).flat().filter(s => String(s.gsis_id || s.player_id || '') === id)
@@ -35,7 +35,7 @@ function auditPlayer({ player, studyPlayer, snapsByGame = {}, rosterHistory = []
     ...games.map(g => g.team),
     ...rosterHistory.filter(r => String(r.gsis_id) === id).map(r => r.team || r.club),
   ].filter(Boolean).map(String))];
-  const injury = require('./gaps').reconcileInjury({ injuriesRows, rosterRows, gsisId: id, week });
+  const injury = require('./gaps').reconcileInjury({ injuriesRows, rosterRows, gsisId: id, week, kickoffIso });
   const currentRoster = rosterHistory.find(r => String(r.gsis_id) === id && Number(r.week) === Number(week)) || player;
   const currentTeam = currentRoster.team || currentRoster.club || player.team || null;
   const currentWeekSnap = snapRows.find(s => Number(s.week) === Number(week)) || null;
@@ -99,11 +99,11 @@ function verificationPriority(audit) {
   return score;
 }
 
-function auditGameRoster({ roster, study, snapsByGame, rosterHistory, injuriesRows, rosterRows, scheduleByGame, week }) {
+function auditGameRoster({ roster, study, snapsByGame, rosterHistory, injuriesRows, rosterRows, scheduleByGame, week, kickoffIso }) {
   return (roster || []).map(player => auditPlayer({
     player, studyPlayer: study?.players?.[player.gsis_id], snapsByGame,
     rosterHistory: rosterHistory || [], injuriesRows: injuriesRows || [],
-    rosterRows: rosterRows || [], scheduleByGame: scheduleByGame || null, week, depthRank: player.depth_rank,
+    rosterRows: rosterRows || [], scheduleByGame: scheduleByGame || null, week, kickoffIso, depthRank: player.depth_rank,
   }));
 }
 
