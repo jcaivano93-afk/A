@@ -3,6 +3,8 @@ const assert = require('node:assert/strict');
 const H = require('./historical-replay');
 const G = require('./gaps');
 const PlayerAudit = require('./player-audit');
+const Picks = require('./picks');
+const { DEFAULT_WEIGHTS } = require('./tuning');
 
 const candidate = (side = 'over') => ({
   usualNumber: 50.5, recommendedSide: side, last5: [55, 60, 40, 70, 30],
@@ -97,4 +99,19 @@ const auditIndexed = PlayerAudit.auditPlayer({ ...auditInput,
   rosterHistoryByPlayer: new Map([['p', auditInput.rosterHistory]]),
   injuryIndex, rosterIndex });
 assert.deepEqual(auditIndexed, auditPlain);
-console.log('PASS retrospective replay grading, indexed-audit parity, and strict cutoff tests');
+
+const tendency = { n: 5, last5: [50, 60, 40, 70, 30], weightedMean: 50,
+  mean: 50, median: 50, low: 30, high: 70, trend: 'unknown', roleChange: false };
+const studyPlayer = { position: 'RB', fullGames: [50,60,40,70,30].map((value, i) => ({
+  game_id: `g${i}`, week: i + 1, stats: { rushing_yards: value } })),
+  tendencies: { rushing_yards: tendency }, _study: { defenseRanks: {} } };
+const candidateArgs = { player: { gsis_id: 'p', full_name: 'Player P', position: 'RB', team: 'A' },
+  prop: 'rushing_yards', studyPlayer, propTrust: {}, injury: { status: 'available', playable: true },
+  gameCtx: { homeTeam: 'A', awayTeam: 'B' }, opponentTeam: 'B', weights: DEFAULT_WEIGHTS };
+const regularCandidate = Picks.buildCandidate(candidateArgs);
+const replayCandidate = Picks.buildCandidate({ ...candidateArgs, skipGoodUpto: true });
+assert.ok(regularCandidate && replayCandidate);
+assert.equal(replayCandidate.goodUpto, null);
+assert.equal(replayCandidate.recommendedSide, regularCandidate.recommendedSide);
+assert.deepEqual(replayCandidate.evidence, regularCandidate.evidence);
+console.log('PASS replay grading, indexed-audit parity, non-ranking scan bypass, and strict cutoff tests');
