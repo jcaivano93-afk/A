@@ -149,7 +149,7 @@ async function main() {
   const now = Date.now();
   for (const game of Object.values(STATE.SCHEDULE_BY_GAME)) {
     const kickoff = new Date(game.kickoff_iso).getTime();
-    if (kickoff > now && kickoff - now <= 90 * 60 * 1000 && !A.isFrozen(game.game_id)) {
+    if (G.shouldRunKickoffRefresh(game.kickoff_iso, now) && !A.isFrozen(game.game_id)) {
       await A.runPreKickoff(ctx, game.game_id);
     }
     const frozen = A.frozenPick(game.game_id);

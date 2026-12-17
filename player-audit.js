@@ -53,21 +53,25 @@ function auditPlayer({ player, studyPlayer, snapsByGame = {}, rosterHistory = []
   const currentSnapCount = currentSnapRaw == null || currentSnapRaw === '' ? null : Number(currentSnapRaw);
   const flags = [];
 
-  if (!studyPlayer || games.length < 3) flags.push({ code: 'short_history', severity: 'review', detail: `Only ${games.length} verified player game appearances are in the study history.` });
-  if (gap != null && (interveningTeamGames != null ? interveningTeamGames > 0 : gap >= 2)) flags.push({ code: 'return_after_absence', severity: 'review', detail: `Last recorded appearance was week ${priorWeek}; ${interveningTeamGames == null ? 'the gap needs review' : interveningTeamGames + ' team game(s) occurred'} before week ${week}.` });
-  if (teams.length > 1) flags.push({ code: 'team_change', severity: 'review', detail: `Season records show multiple teams: ${teams.join(', ')}.` });
-  if (recentShare != null && recentShare < 0.4) flags.push({ code: 'low_recent_snap_share', severity: 'review', detail: `Recent three-appearance offensive snap share is ${Math.round(recentShare * 100)}%.` });
-  if (recentShare != null && earlierShare != null && recentShare - earlierShare >= 0.2) flags.push({ code: 'role_increase', severity: 'review', detail: `Recent snap share rose from ${Math.round(earlierShare * 100)}% to ${Math.round(recentShare * 100)}%.` });
-  if (depthRank != null && Number(depthRank) > 2) flags.push({ code: 'depth_chart_change_or_depth', severity: 'review', detail: `Listed depth rank is ${depthRank}; verify current role against snaps.` });
+  if (!studyPlayer || games.length < 3) flags.push({ code: 'short_history', severity: 'warning', detail: `Only ${games.length} verified player game appearances are in the study history.` });
+  if (gap != null && (interveningTeamGames != null ? interveningTeamGames > 0 : gap >= 2)) flags.push({ code: 'return_after_absence', severity: 'warning', detail: `Last recorded appearance was week ${priorWeek}; ${interveningTeamGames == null ? 'the gap needs review' : interveningTeamGames + ' team game(s) occurred'} before week ${week}.` });
+  if (teams.length > 1) flags.push({ code: 'team_change', severity: 'warning', detail: `Season records show multiple teams: ${teams.join(', ')}.` });
+  if (recentShare != null && recentShare < 0.4) flags.push({ code: 'low_recent_snap_share', severity: 'warning', detail: `Recent three-appearance offensive snap share is ${Math.round(recentShare * 100)}%.` });
+  if (recentShare != null && earlierShare != null && recentShare - earlierShare >= 0.2) flags.push({ code: 'role_increase', severity: 'warning', detail: `Recent snap share rose from ${Math.round(earlierShare * 100)}% to ${Math.round(recentShare * 100)}%.` });
+  if (depthRank != null && Number(depthRank) > 2) flags.push({ code: 'depth_chart_change_or_depth', severity: 'warning', detail: `Listed depth rank is ${depthRank}; verify current role against snaps.` });
   if (currentSnapCount > 0 && !games.some(g => Number(g.week) === Number(week))) {
-    flags.push({ code: 'current_week_snap_without_stats', severity: 'review', detail: 'Offensive snaps exist without a matching player-stat appearance row.' });
+    flags.push({ code: 'current_week_snap_without_stats', severity: 'warning', detail: 'Offensive snaps exist without a matching player-stat appearance row.' });
   }
   if (injury.status === 'unknown') flags.push({ code: 'no_current_injury_record', severity: 'review', detail: 'No verified current-week active/inactive status was found; hold until verified.' });
   if (injury.status === 'questionable') flags.push({ code: 'questionable_medical_status', severity: 'review', detail: 'Player has a questionable medical designation; hold until game availability is confirmed.' });
   if (!id) flags.push({ code: 'missing_identity', severity: 'block', detail: 'No GSIS player ID; identity cannot be safely reconciled.' });
 
   const hardOut = injury.status === 'out' || injury.playable === false;
-  const reviewRequired = flags.some(f => f.severity === 'review' || f.severity === 'block');
+  const availabilityHold = !hardOut && injury.status !== 'available';
+  const researchFlags = flags.filter(f => f.severity === 'warning');
+  const blockingFlags = flags.filter(f => f.severity === 'block');
+  const reviewRequired = availabilityHold || blockingFlags.length > 0;
+  const needsIndividualReview = reviewRequired || researchFlags.length > 0;
   const queryName = player.full_name || player.display_name || player.name || id;
   const searchQueries = [
     `"${queryName}" ${currentTeam || ''} NFL injury practice status ${new Date().getUTCFullYear()} week ${week}`.trim(),
@@ -80,11 +84,11 @@ function auditPlayer({ player, studyPlayer, snapsByGame = {}, rosterHistory = []
     lastAppearanceWeek: priorWeek, appearanceGapWeeks: gap,
     recentSnapShare: recentShare, earlierSnapShare: earlierShare,
     depthRank: depthRank == null ? null : Number(depthRank),
-    injury, flags, hardOut, reviewRequired,
-    status: hardOut ? 'ineligible_medical_status' : (reviewRequired ? 'needs_individual_verification' : 'data_reconciled'),
-    externalSearchStatus: reviewRequired ? 'pending' : 'not_required',
-    searchQueries: reviewRequired ? searchQueries : [],
-    decision: hardOut ? 'exclude' : (reviewRequired ? 'hold_from_final_picks_until_verified' : 'eligible_for_candidate_generation'),
+    injury, flags, researchFlags, hardOut, availabilityHold, reviewRequired, needsIndividualReview,
+    status: hardOut ? 'ineligible_medical_status' : (reviewRequired ? 'needs_individual_verification' : researchFlags.length ? 'eligible_with_research_cautions' : 'data_reconciled'),
+    externalSearchStatus: needsIndividualReview ? 'pending' : 'not_required',
+    searchQueries: needsIndividualReview ? searchQueries : [],
+    decision: hardOut ? 'exclude' : (reviewRequired ? 'hold_for_availability_confirmation' : 'eligible_for_candidate_generation_with_research_cautions'),
   };
 }
 
