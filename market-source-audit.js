@@ -13,7 +13,7 @@ function buildMarketValueSourceAudit({ stats = [], pbp = [] } = {}) {
     if (!id || !gameId) return;
     const k = key(id, gameId);
     if (!playsByPlayerGame.has(k)) playsByPlayerGame.set(k, {
-      rushAttempts: 0, rushYardsKnown: 0, longestRush: null,
+      rushAttempts: 0, rushYardsKnown: 0, longestRush: null, rushPlays: [],
       completions: 0, completionYardsKnown: 0, longestPass: null,
       receptions: 0, receptionYardsKnown: 0, longestReception: null,
     });
@@ -41,7 +41,21 @@ function buildMarketValueSourceAudit({ stats = [], pbp = [] } = {}) {
     const runner = play.runner_player_id || play.rusher_player_id || (isKneel ? play.passer_player_id : null);
     const hasRushFlag = play.rush_attempt != null && play.rush_attempt !== '';
     const isRush = isKneel || (hasRushFlag ? Number(play.rush_attempt) === 1 : play.play_type === 'run');
-    if (runner && isRush && Number(play.no_play) !== 1) add('rush', runner, play.game_id, yards);
+    if (runner && isRush && Number(play.no_play) !== 1) {
+      add('rush', runner, play.game_id, yards);
+      const record = playsByPlayerGame.get(key(runner, play.game_id));
+      record.rushPlays.push({
+        playId: play.play_id ?? null,
+        playType: play.play_type ?? null,
+        rushAttempt: play.rush_attempt ?? null,
+        qbKneel: play.qb_kneel ?? null,
+        noPlay: play.no_play ?? null,
+        runnerPlayerId: play.runner_player_id ?? null,
+        rusherPlayerId: play.rusher_player_id ?? null,
+        passerPlayerId: play.passer_player_id ?? null,
+        yardsGained: play.yards_gained ?? null,
+      });
+    }
     if (play.passer_player_id && Number(play.complete_pass) === 1) add('pass', play.passer_player_id, play.game_id, yards);
     const receiver = play.receiver_player_id || play.receiver_id;
     if (receiver && Number(play.complete_pass) === 1) add('reception', receiver, play.game_id, play.receiving_yards);
@@ -76,6 +90,7 @@ function buildMarketValueSourceAudit({ stats = [], pbp = [] } = {}) {
         summary.countMismatch++;
         if (samples.length < 40) samples.push({ prop, playerId: String(id), name: row.player_name || row.player_display_name || null,
           gameId: String(row.game_id), week: Number(row.week), position, expected, observed, knownYards,
+          plays: prop === 'longest_rush' ? (actual.rushPlays || []) : undefined,
           reason: 'play_count_does_not_match_box_score' });
       } else if (knownYards !== expected) {
         summary.missingYardage++;
