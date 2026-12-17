@@ -162,7 +162,7 @@ function buildCandidate({ player, prop, studyPlayer, propTrust, injury, defenseR
     }
     const v2 = TdCtx.anytimeTdChanceV2({ player, tendency, tdDefense: tdContext.tdDefense, teamTendency: tdContext.teamTendency, redZone: tdContext.redZone, opponentTeam, playerTeam: player.team, leagueAvg: tdContext.leagueAvg });
     const empiricalTdRate = anytimeTdChance(tendency);
-    const chance = (v2.chance * 0.5) + (empiricalTdRate * 0.5);
+    const chance = empiricalTdRate; // V2 matchup factors are not validated or calibrated; do not let them alter the displayed rate.
     return { player, prop, usualNumber: 0.5, chance: +chance.toFixed(3), chanceUnder: +(1 - chance).toFixed(3), recommendedSide: chance >= 0.5 ? 'over' : 'under', bestSideChance: +Math.max(chance, 1 - chance).toFixed(3), projection: +v2.lambda.toFixed(2), goodUpto: null, label: labelFor(Math.max(chance, 1 - chance)), last5: tendency.last5, seasonMean: tendency.mean, last5Mean: tendency.last5Mean, n: tendency.n, trend: tendency.trend, roleChange: tendency.roleChange, defenseRank, tdModel: 'v2', tdBreakdown: v2.breakdown, ...helpsAndHurts({ player, tendency, prop, defenseRank: null, injury, gameCtx, tdBreakdown: v2.breakdown }) };
   }
 
