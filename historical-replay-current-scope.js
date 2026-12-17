@@ -223,26 +223,20 @@ function initializeHistoricalState() {
   // available before the target kickoff. Do not use a current-week roster view.
   const weeklyRosterByGame = {};
   const rosterHistoryByKey = new Map();
-  const weeklyRostersByWeek = new Map(), depthChartsByWeek = new Map();
+  const weeklyRostersByWeek = new Map();
   for (const row of raw.weekly_rosters) {
     const week = Number(row.week);
     if (!weeklyRostersByWeek.has(week)) weeklyRostersByWeek.set(week, []);
     weeklyRostersByWeek.get(week).push(row);
   }
-  for (const row of raw.depth_charts) {
-    const week = Number(row.week);
-    if (!depthChartsByWeek.has(week)) depthChartsByWeek.set(week, []);
-    depthChartsByWeek.get(week).push(row);
-  }
   for (const game of schedules) {
     const week = Number(game.week);
-    // Resolve the depth chart separately for each target kickoff. A later game
-    // may legitimately have a newer pregame chart than an earlier game that
-    // same week; never borrow the later chart for the earlier target. Week
-    // indexes avoid rescanning the entire season's chart for every target.
+    // 2026 depth charts are timestamped daily snapshots, not week-keyed rows.
+    // Pass the full 2026 history; normalizeRosters selects each player's latest
+    // same-team snapshot at or before this game's kickoff.
     const rows = N.normalizeRosters({
       rosters: weeklyRostersByWeek.get(week) || [],
-      depthCharts: depthChartsByWeek.get(week) || [], week, kickoffIso: game.kickoff_iso,
+      depthCharts: raw.depth_charts, week, kickoffIso: game.kickoff_iso,
     });
     weeklyRosterByGame[game.game_id] = rows.filter(r =>
       String(r.team || '').toUpperCase() === String(game.home_team || '').toUpperCase() ||
@@ -322,13 +316,52 @@ function initializeHistoricalState() {
 }
 
 function buildDepthChartLinkageAudit(raw) {
-  if (!raw || !Array.isArray(raw.weekly_rosters) || !Array.isArray(raw.depth_charts)) {
-    throw new Error('Depth-chart linkage audit requires raw weekly_rosters and depth_charts datasets.');
+  if (!raw || !Array.isArray(raw.weekly_rosters) || !Array.isArray(raw.depth_charts) || !Array.isArray(raw.schedules)) {
+    throw new Error('Depth-chart linkage audit requires raw weekly_rosters, depth_charts, and schedules datasets.');
   }
-  const inScope = rows => rows.filter(row => Number(row.week) >= FIRST_WEEK && Number(row.week) <= LAST_WEEK);
-  return auditDepthChartLinkage(inScope(raw.weekly_rosters), inScope(raw.depth_charts));
+  const schedules = N.normalizeSchedules(raw.schedules).filter(game =>
+    Number(game.week) >= FIRST_WEEK && Number(game.week) <= LAST_WEEK &&
+    String(game.season_type || game.game_type || 'REG').toUpperCase() === 'REG');
+  const totals = { rosterRows: 0, rosterRowsWithId: 0, missingRosterId: 0,
+    distinctDepthChartPlayerIds: 0, rosterRowsWithPlayerIdFoundInDepthCharts: 0,
+    exactPlayerIdAndPositionMatches: 0, exactMatchesWithNumericRank: 0,
+    playerIdFoundButPositionMismatch: 0, playerIdNotFound: 0, gamesAudited: 0,
+    gamesWithoutValidKickoff: 0, timestampedSnapshotsSelected: 0 };
+  const examples = [], rosterRows = [];
+  for (const game of schedules) {
+    const kickoff = Date.parse(game.kickoff_iso || '');
+    if (!Number.isFinite(kickoff)) { totals.gamesWithoutValidKickoff++; continue; }
+    const teams = new Set([game.home_team, game.away_team].filter(Boolean).map(x => String(x).toUpperCase()));
+    const gameRosters = raw.weekly_rosters.filter(row =>
+      Number(row.week) === Number(game.week) && teams.has(String(row.team || row.club || '').toUpperCase()));
+    const latest = new Map();
+    for (const row of raw.depth_charts) {
+      const timestamp = Date.parse(row.dt || '');
+      const team = String(row.team || row.club_code || '').toUpperCase();
+      const id = String(row.gsis_id || row.player_gsis_id || '').trim();
+      const position = String(row.pos_abb || row.position || '').trim().toUpperCase();
+      if (!Number.isFinite(timestamp) || timestamp > kickoff || !teams.has(team) || !id || !position) continue;
+      const key = id + '|' + position + '|' + team;
+      const prior = latest.get(key);
+      if (!prior || timestamp > prior._timestamp) latest.set(key, { ...row, _timestamp: timestamp });
+    }
+    const snapshot = [...latest.values()];
+    const audit = auditDepthChartLinkage(gameRosters, snapshot);
+    totals.gamesAudited++;
+    totals.timestampedSnapshotsSelected += snapshot.length;
+    for (const key of ['rosterRows','rosterRowsWithId','missingRosterId','distinctDepthChartPlayerIds',
+      'rosterRowsWithPlayerIdFoundInDepthCharts','exactPlayerIdAndPositionMatches','exactMatchesWithNumericRank',
+      'playerIdFoundButPositionMismatch','playerIdNotFound']) totals[key] += audit.join[key] || 0;
+    if (examples.length < 8) examples.push(...audit.join.unmatchedExamples.slice(0, 8 - examples.length));
+    rosterRows.push(...gameRosters);
+  }
+  return {
+    weeklyRoster: sourceFieldProfile(rosterRows),
+    depthCharts: sourceFieldProfile(raw.depth_charts),
+    join: { ...totals, unmatchedExamples: examples },
+    interpretation: '2026 timestamped depth-chart snapshots are selected separately for each game using only records with dt at or before kickoff; joins are diagnostic context, not participation evidence.'
+  };
 }
-
 function sourceFieldProfile(rows = []) {
   const keys = new Set(), populated = {};
   for (const row of rows) for (const [key,value] of Object.entries(row || {})) {
@@ -340,18 +373,20 @@ function sourceFieldProfile(rows = []) {
 function auditDepthChartLinkage(weeklyRosters = [], depthCharts = []) {
   const idOf = r => String(r?.gsis_id || r?.player_gsis_id || r?.player_id || '').trim();
   const posOf = r => String(r?.position || r?.pos_abb || '').trim().toUpperCase();
+  const teamOf = r => String(r?.team || r?.club || r?.club_code || '').trim().toUpperCase();
   const rankOf = r => r?.depth_team ?? r?.pos_rank ?? r?.depth_rank ?? r?.rank ?? null;
-  const byId = new Map(), byIdPos = new Map();
+  const byId = new Map(), byIdPosTeam = new Map();
   for (const d of depthCharts) {
-    const id=idOf(d), pos=posOf(d); if(!id) continue;
+    const id=idOf(d), pos=posOf(d), team=teamOf(d); if(!id) continue;
     if(!byId.has(id)) byId.set(id,[]); byId.get(id).push(d);
-    if(pos){const k=id+'|'+pos;if(!byIdPos.has(k))byIdPos.set(k,[]);byIdPos.get(k).push(d);}
+    if(pos){const k=id+'|'+pos+'|'+team;if(!byIdPosTeam.has(k))byIdPosTeam.set(k,[]);byIdPosTeam.get(k).push(d);}
   }
   let withId=0, exact=0, exactRank=0, idOnly=0, posMismatch=0, missingId=0;
   const examples=[];
   for(const r of weeklyRosters){
-    const id=idOf(r),pos=posOf(r);if(!id){missingId++;continue;}withId++;
-    const matches=byIdPos.get(id+'|'+pos)||[], any=byId.get(id)||[];
+    const id=idOf(r),pos=posOf(r),team=teamOf(r);if(!id){missingId++;continue;}withId++;
+    const matches=byIdPosTeam.get(id+'|'+pos+'|'+team)||[];
+    const any=(byId.get(id)||[]).filter(d => !team || teamOf(d) === team);
     if(matches.length){exact++;if(matches.some(d=>rankOf(d)!=null&&Number.isFinite(Number(rankOf(d)))))exactRank++;}
     else if(any.length){posMismatch++;if(examples.length<8)examples.push({player:r.full_name||r.player_name||null,id,rosterPosition:pos,depthChartPositions:[...new Set(any.map(posOf))]});}
     else if(examples.length<8)examples.push({player:r.full_name||r.player_name||null,id,rosterPosition:pos,depthChartPositions:[]});
