@@ -17,6 +17,13 @@ test('source schema validation fails fast with named missing columns', () => {
   );
 });
 
+test('source schema validation requires injury and weekly-roster status fields', () => {
+  assert.throws(() => validateSchema('injuries', [{ season: 2026, week: 1, team: 'AAA', gsis_id: 'p1' }]),
+    /injuries source schema is missing required columns:/);
+  assert.throws(() => validateSchema('weekly_rosters', [{ season: 2026, week: 1, team: 'AAA', gsis_id: 'p1' }]),
+    /weekly_rosters source schema is missing required columns: status/);
+});
+
 test('source schema validation requires the PFR-to-GSIS crosswalk fields', () => {
   assert.throws(() => validateSchema('players', [{ gsis_id: '00-0000001' }]), /players source schema is missing required columns: pfr_id/);
   assert.throws(() => validateSchema('snap_counts', [{ game_id: 'g1', week: 1 }]), /snap_counts source schema is missing required columns:/);
