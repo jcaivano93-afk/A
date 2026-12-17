@@ -55,8 +55,7 @@ function validPregameSnapshot(gameId, game, pick, frozenAt, scheduleByGame) {
   for (const historicalId of cutoff.eligibleGameIds) {
     const historical = scheduleByGame[historicalId];
     const historicalKickoff = Date.parse(historical?.kickoff_iso || '');
-    const complete = historical?.home_score !== null && historical?.home_score !== undefined &&
-      historical?.away_score !== null && historical?.away_score !== undefined;
+    const complete = hasFinalScore(historical);
     const regularSeason = String(historical?.season_type || historical?.game_type || 'REG').toUpperCase() === 'REG';
     if (String(historicalId) === String(gameId) || !historical || !Number.isFinite(historicalKickoff) ||
         historicalKickoff >= targetKickoff || !complete || !regularSeason) {
