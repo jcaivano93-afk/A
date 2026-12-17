@@ -6,17 +6,20 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const zlib = require('node:zlib');
-const { buildPregameEvidence, sha256 } = require('../pregame-evidence');
+const { buildPregameEvidence, buildSourceArchiveReference, normalizeSourceManifest, sha256 } = require('../pregame-evidence');
 
 test('pregame evidence archive is target-specific, content-addressed, and contains its source inputs', () => {
   const outputDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gridiron-evidence-'));
   try {
     const gameId = '2026_15_TB_NO';
     const kickoff = '2026-12-20T18:00:00.000Z';
-    const sourceManifest = { ok: true, season: 2026, sources: {
+    const sourceManifest = normalizeSourceManifest({ ok: true, season: 2026, sources: {
       stats_player: { fetchedAt: '2026-12-20T15:00:00.000Z', rows: 20 },
       injuries: { fetchedAt: '2026-12-20T17:30:00.000Z', rows: 5 },
-    } };
+    } });
+    const sourceArchiveRef = { schemaVersion: 1, sha256: 'c'.repeat(64), bytes: 1234,
+      pathname: `gridiron-edge/pregame-source/${'c'.repeat(64)}.tar.gz`, contentType: 'application/gzip',
+      sourceManifestSha256: sha256(Buffer.from(JSON.stringify(sourceManifest))) };
     const targetContext = {
       study: { pregameCutoff: { targetGameId: gameId, targetKickoffIso: kickoff,
         sourceAsOfKickoff: true, eligibleGameIds: ['prior-game'], sourceManifest, modelVersion: 'test-sha' } },
@@ -30,7 +33,7 @@ test('pregame evidence archive is target-specific, content-addressed, and contai
     };
     const ref = buildPregameEvidence({
       gameId, game: { game_id: gameId, week: 15, kickoff_iso: kickoff },
-      targetContext, rosterRows: [{ gsis_id: 'p1', team: 'TB' }],
+      targetContext, targetStudy: targetContext.study, sourceArchiveRef, rosterRows: [{ gsis_id: 'p1', team: 'TB' }],
       rosterHistory: [{ gsis_id: 'p1', week: 14 }, { gsis_id: 'other', week: 14 }],
       injuriesRows: [{ gsis_id: 'p1', week: 15, season: 2026 }, { gsis_id: 'other', week: 15, season: 2026 }],
       playersByGsis: { p1: { gsis_id: 'p1', name: 'Player One' }, other: { gsis_id: 'other' } },
@@ -47,7 +50,9 @@ test('pregame evidence archive is target-specific, content-addressed, and contai
     assert.equal(sha256(bytes), ref.sha256);
     const payload = JSON.parse(zlib.gunzipSync(bytes).toString('utf8'));
     assert.deepEqual(payload.pregameCutoff.eligibleGameIds, ['prior-game']);
-    assert.equal(payload.inputs.stats[0].stats.receiving_yards, 50);
+    assert.equal(payload.sourceArchive.sha256, sourceArchiveRef.sha256);
+    assert.deepEqual(payload.decision.targetStudy.pregameCutoff.eligibleGameIds, ['prior-game']);
+    assert.equal(Object.hasOwn(payload.inputs, 'stats'), false, 'large shared source datasets are referenced, not duplicated per game');
     assert.equal(payload.inputs.relevantRosterHistory.length, 1);
     assert.equal(payload.inputs.targetWeekInjuries.length, 1);
     assert.deepEqual(Object.keys(payload.inputs.playerIdentity), ['p1']);
@@ -61,4 +66,21 @@ test('pregame evidence archive rejects an unverified or mismatched target cutoff
     gameId: 'target', game: { game_id: 'target', kickoff_iso: '2026-12-20T18:00:00Z' },
     targetContext: { study: { pregameCutoff: { targetGameId: 'other', targetKickoffIso: '2026-12-20T18:00:00Z', sourceAsOfKickoff: true } } },
   }), /exact, verified target-game cutoff/);
+});
+
+test('shared source archive reference hashes deterministic source bytes and manifest', async () => {
+  const outputDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gridiron-source-'));
+  try {
+    const file = path.join(outputDir, 'source.tar.gz');
+    const bytes = Buffer.from('deterministic source archive bytes');
+    fs.writeFileSync(file, bytes);
+    const sourceManifest = normalizeSourceManifest({ ok: true, season: 2026, sources: { players: { fetchedAt: '2026-12-17T15:00:00Z', rows: 1 } } });
+    const ref = await buildSourceArchiveReference({ file, sourceManifest });
+    assert.equal(ref.sha256, sha256(bytes));
+    assert.equal(ref.bytes, bytes.length);
+    assert.equal(ref.pathname, `gridiron-edge/pregame-source/${ref.sha256}.tar.gz`);
+    assert.equal(ref.sourceManifestSha256, sha256(Buffer.from(JSON.stringify(sourceManifest))));
+  } finally {
+    fs.rmSync(outputDir, { recursive: true, force: true });
+  }
 });
