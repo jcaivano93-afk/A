@@ -99,6 +99,22 @@ S.buildLongestReceptionTendencies({ players: incompletePbpPlayer, pbp: [], cutof
 assert.equal(incompletePbpPlayer.receiver.tendencies.longest_reception, undefined,
   'missing PBP events for a player with receptions must remain unknown');
 
+// A completed catch with missing yardage must still count toward reconciliation.
+// It cannot be silently dropped and turn a positive catch count into an apparent zero.
+const missingCatchYardsPlayer = {
+  receiver: {
+    position: 'WR', roleChange: false, tendencies: {},
+    fullGames: [{ game_id: 'g1', week: 1, stats: { receptions: 0 } }],
+  },
+};
+S.buildLongestReceptionTendencies({
+  players: missingCatchYardsPlayer,
+  cutoffWeek: 1,
+  pbp: [{ game_id: 'g1', week: 1, complete_pass: 1, receiver_player_id: 'receiver', receiving_yards: null }],
+});
+assert.equal(missingCatchYardsPlayer.receiver.tendencies.longest_reception, undefined,
+  'a completed catch with missing yards must not be discarded to manufacture a verified zero');
+
 const rushPlayers = {
   runner: {
     position: 'RB', tendencies: {},
