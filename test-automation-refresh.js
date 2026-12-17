@@ -59,6 +59,11 @@ const futureKickoff = new Date(Date.now() + 30 * 60 * 1000).toISOString();
     rowsByGame: { [successId]: [] },
     // A deliberately wrong global study proves the target-specific provider wins.
     study: { pregameCutoff: { targetGameId: 'wrong-global-context' } },
+    requireEvidenceArchive: true,
+    archivePregameEvidence: async () => ({    schemaVersion: 1, gameId: String(successId), targetKickoffIso: successKickoff,
+    sourceManifestSha256: 'a'.repeat(64), sha256: 'b'.repeat(64), bytes: 123,
+    pathname: `gridiron-edge/pregame-evidence/${encodeURIComponent(successId)}/${'b'.repeat(64)}.json.gz`,
+    contentType: 'application/gzip', archivedAt: new Date().toISOString()}),
     refreshInjuryFiles: async () => successEvidence,
     contextForGame: async () => ({ study: { pregameCutoff: {
       targetGameId: successId, targetKickoffIso: successKickoff,
@@ -70,6 +75,17 @@ const futureKickoff = new Date(Date.now() + 30 * 60 * 1000).toISOString();
   assert.equal(A.isFrozen(successId), true, 'valid pregame evidence and exact target context must create a durable frozen entry');
   assert.equal(A.frozenEntry(successId).reason, 'pre-kickoff');
   assert.equal(A.frozenEntry(successId).pick, null, 'a no-candidate game is frozen explicitly without inventing a pick');
+  assert.equal(A.frozenEntry(successId).evidenceArchive.sha256, 'b'.repeat(64), 'the immutable evidence reference is stored with the frozen entry');
 
-  console.log('PASS pregame automation refuses invalid refreshes, rejects mismatched contexts, and freezes valid target games');
+  const missingArchiveId = 'test-required-evidence-archive-2026';
+  await assert.rejects(A.runPreKickoff({
+    scheduleByGame: { [missingArchiveId]: { game_id: missingArchiveId, week: 15, kickoff_iso: new Date(Date.now() + 30 * 60 * 1000).toISOString(), home_team: 'TB', away_team: 'NO' } },
+    rowsByGame: { [missingArchiveId]: [] }, requireEvidenceArchive: true,
+    refreshInjuryFiles: async () => ({ ...freshEvidence, fetchedAt: new Date().toISOString(), rosterFetchedAt: new Date().toISOString() }),
+    contextForGame: async () => ({ study: { pregameCutoff: { targetGameId: missingArchiveId,
+      targetKickoffIso: new Date(Date.now() + 30 * 60 * 1000).toISOString(), eligibleGameIds: [], sourceAsOfKickoff: true } } }),
+  }, missingArchiveId), /evidence archiver is unavailable/);
+  assert.equal(A.isFrozen(missingArchiveId), false, 'production freeze mode must fail closed without an evidence archiver');
+
+  console.log('PASS pregame automation refuses invalid refreshes, rejects mismatched contexts, and freezes valid target games only with required evidence archival');
 })().catch(error => { console.error(error); process.exitCode = 1; });
