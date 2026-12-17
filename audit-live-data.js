@@ -287,3 +287,7 @@ const summary = [
   'First player-game receiving-yard total mismatches (if any) are included in the workflow log.'
 ];
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary.join('\n') + '\n');
+if (cutoffAudit.violations.length) {
+  console.error('PREGAME_CUTOFF_VIOLATIONS ' + JSON.stringify(cutoffAudit.violations.slice(0, 25)));
+  throw new Error(`Pregame cutoff audit found ${cutoffAudit.violations.length} leakage/selection violations.`);
+}
