@@ -1,5 +1,8 @@
 'use strict';
-function median(a) { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y); const m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
+function isKnownNumber(value) {
+  return value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value));
+}
+function median(a) { const values = (a || []).filter(isKnownNumber).map(Number); if (!values.length) return null; const s = values.sort((x, y) => x - y); const m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
 function buildAllProps({ player, sp, pick, study }) {
   const PROP_MAP = {
     QB: ['passing_yards','pass_tds','pass_rush_yards','interceptions','longest_completion','rushing_yards','longest_rush','rush_attempts','anytime_td'],
@@ -11,14 +14,24 @@ function buildAllProps({ player, sp, pick, study }) {
   const out = [];
   for (const prop of props) {
     const t = sp.tendencies[prop]; if (!t) continue;
-    const usual = prop === 'anytime_td' ? 0.5 : Math.ceil((t.last5 && t.last5.length ? median(t.last5) : t.mean) * 2) / 2;
     const last5 = t.last5 || [];
-    const hitRate = last5.length ? +(last5.filter(v => v > usual).length / last5.length).toFixed(2) : null;
+    const knownLast5 = last5.filter(isKnownNumber).map(Number);
+    const med = median(knownLast5);
+    const usual = prop === 'anytime_td' ? 0.5 : (med == null ? null : Math.ceil(med * 2) / 2);
+    const hitRate = knownLast5.length && usual != null
+      ? +(knownLast5.filter(v => v > usual).length / knownLast5.length).toFixed(2) : null;
     const P = require('./picks');
-    let chance;
+    let chance = null;
     if (prop === 'anytime_td') chance = pick.tdModel === 'v2' && pick.tdBreakdown ? pick.chance : P.anytimeTdChance(t);
-    else { const raw = P.rawChanceOver(prop, usual, t); chance = P.blendWithTrust(raw, study.propTrust, prop); }
-    out.push({ prop, usual, projection: t.weightedMean, chance: +chance.toFixed(3), label: P.labelFor(chance), last5, last5Mean: t.last5Mean, mean: t.mean, median: t.median, low: t.low, high: t.high, hitRate, n: t.n, trend: t.trend, roleChange: t.roleChange });
+    else if (usual != null) {
+      const raw = P.rawChanceOver(prop, usual, t);
+      chance = P.blendWithTrust(raw, study.propTrust, prop);
+    }
+    out.push({ prop, usual, projection: t.weightedMean, chance: chance == null ? null : +chance.toFixed(3),
+      label: chance == null ? P.labelFor(null) : P.labelFor(chance), last5, last5Mean: t.last5Mean,
+      mean: t.mean, median: t.median, low: t.low, high: t.high, hitRate, n: t.n,
+      last5N: t.last5N ?? knownLast5.length, last5AppearanceN: t.last5AppearanceN ?? last5.length,
+      trend: t.trend, roleChange: t.roleChange });
   }
   return out;
 }
@@ -26,7 +39,7 @@ function buildMatchup({ study, pick, gameId, pbpByGame, ftnByGame, players }) {
   const sp = study.players[pick.player.gsis_id]; if (!sp) return null;
   const tendency = sp.tendencies[pick.prop] || {};
   const opponentTeam = pick.opponentTeam || null;
-  const form = { last5: tendency.last5 || [], last5Mean: tendency.last5Mean, seasonMean: tendency.mean, delta: tendency.mean ? +(((tendency.last5Mean - tendency.mean) / tendency.mean) * 100).toFixed(1) : null, trend: tendency.trend, slope: tendency.slope, roleChange: tendency.roleChange, snapShare: sp.tendencies.snap_share || null, vsBuckets: tendency.vsBuckets || null };
+  const form = { last5: tendency.last5 || [], last5Mean: tendency.last5Mean, seasonMean: tendency.mean, delta: tendency.mean && tendency.last5Mean != null ? +(((tendency.last5Mean - tendency.mean) / tendency.mean) * 100).toFixed(1) : null, trend: tendency.trend, slope: tendency.slope, roleChange: tendency.roleChange, snapShare: sp.tendencies.snap_share || null, vsBuckets: tendency.vsBuckets || null };
   const defenseRank = study.defenseRanks?.[sp.position]?.[pick.prop]?.[opponentTeam];
   const opponent = { team: opponentTeam, allowedRank: defenseRank ? defenseRank.rank : null, allowedPerGame: defenseRank ? defenseRank.allowed : null, last5Allowed: defenseRank ? defenseRank.last5Allowed : null, tdSplit: pick.tdBreakdown ? { rushFactor: pick.tdBreakdown.rushFactor, passFactor: pick.tdBreakdown.passFactor, rzCarryFactor: pick.tdBreakdown.rzCarryFactor, rzTargetFactor: pick.tdBreakdown.rzTargetFactor } : null };
   const gameFtn = (ftnByGame && ftnByGame[gameId]) || [], gamePbp = (pbpByGame && pbpByGame[gameId]) || [];
