@@ -4,6 +4,8 @@
 
 ## Research methodology
 
+- [Free historical sportsbook sample import](docs/ODDS_GAP_SAMPLE.md) — guarded The Odds Gap sample-week importer, source-ID/market mapping, and closing-line grading checks.
+
 - [Holistic research and learning specification](docs/RESEARCH_SPEC.md) — game-by-game context, player/defense matchup evaluation, pregame/postgame separation and continuous learning rules.
 - [Implementation audit](docs/IMPLEMENTATION_AUDIT.md) — current capabilities, correctness gaps and prioritized implementation plan.
 
