@@ -7,6 +7,9 @@ const Adjudication = require('./player-adjudication');
 
 const TEAM_BY_HEADING = Object.fromEntries(Object.entries(Adjudication.TEAM_NAMES)
   .flatMap(([team, names]) => names.map(name => [normalizeName(name), team])));
+const TEAM_ALIASES = { LA: 'LAR', STL: 'LAR', WSH: 'WAS', JAC: 'JAX', OAK: 'LV', SD: 'LAC', ARZ: 'ARI' };
+function canonicalTeam(value) { const team = String(value || '').toUpperCase(); return TEAM_ALIASES[team] || team; }
+
 const POLL_SLOT_MS = 15 * 60 * 1000;
 const SEARCH_LEAD_MS = 105 * 60 * 1000;
 const MIN_INACTIVES_PER_TEAM = 5;
@@ -61,7 +64,7 @@ function parseOfficialInactiveReport({ html, finalUrl, week, homeTeam, awayTeam,
   let pairIndex = -1;
   for (let i = 0; i < headings.length - 1; i++) {
     const pair = new Set([headings[i].team, headings[i + 1].team]);
-    if (pair.size === 2 && pair.has(String(homeTeam).toUpperCase()) && pair.has(String(awayTeam).toUpperCase())) {
+    if (pair.size === 2 && pair.has(canonicalTeam(homeTeam)) && pair.has(canonicalTeam(awayTeam))) {
       pairIndex = i; break;
     }
   }
@@ -94,13 +97,13 @@ function applyOfficialInactiveReport({ audits = [], rosterRows = [], report }) {
   if (!report?.ok || report.complete !== true) return { applied: false, reason: 'no_complete_official_report', confirmedActive: 0, confirmedInactive: 0 };
   let confirmedActive = 0, confirmedInactive = 0;
   for (const audit of audits) {
-    const team = String(audit.team || '').toUpperCase();
+    const team = canonicalTeam(audit.team);
     const inactiveNames = report.inactiveByTeam?.[team];
     if (!inactiveNames) continue;
     const playerName = normalizeName(audit.name);
     const isListedInactive = inactiveNames.includes(playerName);
     const roster = rosterRows.find(row => String(row.gsis_id) === String(audit.gsis_id) &&
-      String(row.team || '').toUpperCase() === team && Number(row.week) === Number(audit.week) &&
+      canonicalTeam(row.team) === team && Number(row.week) === Number(audit.week) &&
       Number(row.season) === 2026);
     const rosterStatus = String(roster?.status || '').toUpperCase();
 
@@ -150,8 +153,8 @@ async function resolveGameDayAvailability({ game, week, audits, rosterRows, kick
     return { searched: false, reason: 'outside_game_day_search_window', confirmedActive: 0, confirmedInactive: 0 };
   }
   const gameId = String(game?.game_id || game?.id || '');
-  const homeTeam = String(game?.home_team || game?.homeTeam || '').toUpperCase();
-  const awayTeam = String(game?.away_team || game?.awayTeam || '').toUpperCase();
+  const homeTeam = canonicalTeam(game?.home_team || game?.homeTeam);
+  const awayTeam = canonicalTeam(game?.away_team || game?.awayTeam);
   const homeName = Adjudication.TEAM_NAMES[homeTeam]?.[0];
   const awayName = Adjudication.TEAM_NAMES[awayTeam]?.[0];
   if (!gameId || !homeName || !awayName) return { searched: false, reason: 'missing_game_identity' };
@@ -199,4 +202,4 @@ async function resolveGameDayAvailability({ game, week, audits, rosterRows, kick
   }
 }
 
-module.exports = { normalizeName, parseOfficialInactiveReport, applyOfficialInactiveReport, resolveGameDayAvailability };
+module.exports = { normalizeName, canonicalTeam, parseOfficialInactiveReport, applyOfficialInactiveReport, resolveGameDayAvailability };
