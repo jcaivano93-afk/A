@@ -171,9 +171,13 @@ async function runPreKickoff(ctx, gameId) {
           rosterRows: ctx.rowsByGame?.[gameId] || [], rosterHistory: ctx.rosterHistory || ctx.rosterRows || [],
           injuriesRows: ctx.injuriesRows || [], playersByGsis: ctx.playersByGsis || {},
           eligiblePlayers: eligible, audits: resolution.audits, pick, matchupSnapshot, refreshEvidence });
-        if (!archived || archived.gameId !== String(gameId) || !archived.sha256 ||
+        if (!archived || archived.gameId !== String(gameId) || !/^[a-f0-9]{64}$/.test(String(archived.sha256 || '')) ||
             !archived.pathname || !Number.isFinite(Number(archived.bytes)) || Number(archived.bytes) <= 0 ||
-            archived.targetKickoffIso !== game.kickoff_iso || !archived.sourceManifestSha256) {
+            archived.targetKickoffIso !== game.kickoff_iso || !/^[a-f0-9]{64}$/.test(String(archived.sourceManifestSha256 || '')) ||
+            !archived.sourceArchive || !/^[a-f0-9]{64}$/.test(String(archived.sourceArchive.sha256 || '')) ||
+            !Number.isFinite(Number(archived.sourceArchive.bytes)) || Number(archived.sourceArchive.bytes) <= 0 ||
+            archived.sourceArchive.pathname !== `gridiron-edge/pregame-source/${archived.sourceArchive.sha256}.tar.gz` ||
+            archived.sourceArchive.sourceManifestSha256 !== archived.sourceManifestSha256) {
           throw new Error('Pregame evidence archive did not return a complete immutable archive reference.');
         }
         return archived;
