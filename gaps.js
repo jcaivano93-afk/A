@@ -23,15 +23,18 @@ function reconcileInjury({ injuriesRows, rosterRows, gsisId, week }) {
   const report = inj && inj.report_status ? String(inj.report_status).trim() : null;
   const game = ros && ros.game_status ? String(ros.game_status).trim() : null;
   const normalize = value => String(value || '').toLowerCase().replace(/[ _-]+/g, ' ').trim();
-  const r = normalize(report), g = normalize(game);
+  const r = normalize(report), g = normalize(game), rosterStatus = normalize(ros?.status);
   const outStatuses = new Set(['out', 'ir', 'injured reserve', 'pup', 'suspended', 'doubtful', 'inactive']);
+  const rosterUnavailableStatuses = new Set(['inactive', 'injured reserve', 'ir', 'pup', 'suspended']);
   const activeStatuses = new Set(['active', 'activated', 'available']);
-  const isOut = outStatuses.has(g) || outStatuses.has(r);
+  const isOut = outStatuses.has(g) || outStatuses.has(r) || rosterUnavailableStatuses.has(rosterStatus);
+  // Weekly-roster status is a roster classification, not a game-day inactive list.
+  // Even 'Active' there cannot establish that the player is active for kickoff.
   const isActive = activeStatuses.has(g) || (!report && activeStatuses.has(r));
   const status = isOut ? 'out' : (isActive ? 'available' : (r === 'questionable' || g === 'questionable' ? 'questionable' : 'unknown'));
   const label = status === 'out' ? (g === 'inactive' ? 'inactive' : (r === 'doubtful' ? 'doubtful' : 'out'))
     : status === 'available' ? 'verified active' : status === 'questionable' ? 'questionable' : 'status unknown';
-  return { playable: status === 'available' ? true : (status === 'out' ? false : null), status, label, report, game,
+  return { playable: status === 'available' ? true : (status === 'out' ? false : null), status, label, report, game, rosterStatus: ros?.status || null,
     source: report ? 'injuries' : (game ? 'weekly_rosters' : 'none'),
     injuryRecordFound: Boolean(inj), rosterRecordFound: Boolean(ros) };
 }
