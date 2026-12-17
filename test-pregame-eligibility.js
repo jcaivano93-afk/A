@@ -100,5 +100,8 @@ assert.equal(audit.reviewRequired, false);
 
 assert.equal(G.KICKOFF_REFRESH_LEAD_MS, 60 * 60 * 1000);
 assert.equal(G.kickoffRefreshAt(kickoffIso), Date.parse(kickoffIso) - 60 * 60 * 1000);
+assert.equal(G.shouldRunKickoffRefresh(kickoffIso, Date.parse(kickoffIso) - 60 * 60 * 1000), true);
+assert.equal(G.shouldRunKickoffRefresh(kickoffIso, Date.parse(kickoffIso) - 61 * 60 * 1000), false);
+assert.equal(G.shouldRunKickoffRefresh(kickoffIso, Date.parse(kickoffIso) + 1), false);
 assert.throws(() => G.kickoffRefreshAt('not-a-date'), /valid kickoff timestamp/);
 console.log('PASS pregame refresh evidence, two-stage availability, and one-hour scheduling tests');
