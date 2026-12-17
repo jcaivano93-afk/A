@@ -129,6 +129,9 @@ function buildMarketValueSourceAudit({ stats = [], pbp = [] } = {}) {
     }
     if (derived != null) combined.derivedKnown++;
   }
+  const legacyRushPlayTypeFallbackRows = (pbp || []).filter(play =>
+    (play.rush_attempt == null || play.rush_attempt === '') && play.play_type === 'run').length;
+  if (playByPlay.longest_rush) playByPlay.longest_rush.legacyPlayTypeFallbackRows = legacyRushPlayTypeFallbackRows;
   const rushAttemptDiagnostics = {
     totalPbpRows: (pbp || []).length,
     rowsWithRushAttemptField: (pbp || []).filter(play => play.rush_attempt != null && play.rush_attempt !== '').length,
@@ -145,7 +148,7 @@ function buildMarketValueSourceAudit({ stats = [], pbp = [] } = {}) {
     playByPlay,
     boxScore,
     samples,
-    interpretation: 'Longest-play values are counted only when play counts reconcile exactly to the official player-game attempts/completions/receptions and every matching play has known yardage. Explicit rush_attempt is authoritative when present. Direct box-score mappings are compared to their raw source columns; rush_rec_yards is compared to the sum of its two components. Missing values are not converted to zero.',
+    interpretation: 'Longest-play values are counted only when play counts reconcile exactly to official player-game attempts/completions/receptions and every matching play has known yardage. QB kneels count toward official carries and are attributed to the passer when no rusher ID exists; no-play rushes are excluded. Explicit rush_attempt is authoritative for other rushing plays. Direct box-score mappings are compared to raw source columns; rush_rec_yards is compared to its two components. Missing values are not converted to zero.',
   };
 }
 
