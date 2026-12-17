@@ -342,7 +342,7 @@ app.get('/api/results/:week', (req, res) => {
   const week = Number(req.params.week);
   const results = [];
   for (const g of Object.values(STATE.SCHEDULE_BY_GAME).filter(x => x.week === week)) {
-    const pick = STATE.PICKS_BY_GAME[g.game_id] || A.frozenPick(g.game_id);
+    const pick = A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id];
     if (!pick || !pick.gradedAt) continue;
     results.push({ gameId: g.game_id, matchup: `${g.away_team} @ ${g.home_team}`, pick: { player: pick.player, prop: pick.prop, usualNumber: pick.usualNumber, projection: pick.projection, actual: pick.actual, hit: pick.hit, missLabel: pick.missLabel, chance: pick.chance } });
   }
@@ -351,7 +351,10 @@ app.get('/api/results/:week', (req, res) => {
 
 app.get('/api/results/all', (req, res) => {
   const out = [];
-  for (const g in STATE.PICKS_BY_GAME) { const p = STATE.PICKS_BY_GAME[g]; if (p.gradedAt) out.push({ week: p.week, hit: p.hit, chance: p.chance }); }
+  for (const game of Object.values(STATE.SCHEDULE_BY_GAME)) {
+    const p = A.frozenPick(game.game_id) || STATE.PICKS_BY_GAME[game.game_id];
+    if (p?.gradedAt) out.push({ week: p.week, hit: p.hit, chance: p.chance });
+  }
   res.json(out);
 });
 
@@ -372,7 +375,7 @@ app.get('/api/audits/:week', (req, res) => {
 
 app.get('/api/matchup/:gameId/:gsisId', (req, res) => {
   const gameId = req.params.gameId, gsisId = req.params.gsisId;
-  const pick = STATE.PICKS_BY_GAME[gameId] || A.frozenPick(gameId);
+  const pick = A.frozenPick(gameId) || STATE.PICKS_BY_GAME[gameId];
   if (!pick || String(pick.player?.gsis_id) !== String(gsisId)) return res.status(404).json({ error: 'not found' });
   try {
     const frozen = A.frozenMatchup(gameId);
@@ -393,7 +396,7 @@ app.get('/api/player/:gameId/:gsisId', (req, res) => {
     const context = targetContextForGame(req.params.gameId);
     const sp = context.study.players[req.params.gsisId];
     if (!sp) return res.status(404).json({ error: 'not found' });
-    const pick = pregamePickView(STATE.PICKS_BY_GAME[req.params.gameId] || A.frozenPick(req.params.gameId) || {});
+    const pick = pregamePickView(A.frozenPick(req.params.gameId) || STATE.PICKS_BY_GAME[req.params.gameId] || {});
     return res.json({ gsis_id: req.params.gsisId, position: sp.position, team: sp.team, nGames: sp.nGames,
       roleChange: sp.roleChange, pregameCutoff: context.study.pregameCutoff,
       props: M.buildAllProps({ player: { gsis_id: req.params.gsisId, position: sp.position }, sp, pick, study: context.study }) });
