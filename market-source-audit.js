@@ -37,10 +37,11 @@ function buildMarketValueSourceAudit({ stats = [], pbp = [] } = {}) {
   for (const play of pbp || []) {
     if (!play?.game_id) continue;
     const yards = play.yards_gained;
-    const runner = play.runner_player_id || play.rusher_player_id;
+    const isKneel = Number(play.qb_kneel) === 1 || play.play_type === 'qb_kneel';
+    const runner = play.runner_player_id || play.rusher_player_id || (isKneel ? play.passer_player_id : null);
     const hasRushFlag = play.rush_attempt != null && play.rush_attempt !== '';
-    const isRush = hasRushFlag ? Number(play.rush_attempt) === 1 : play.play_type === 'run';
-    if (runner && isRush) add('rush', runner, play.game_id, yards);
+    const isRush = isKneel || (hasRushFlag ? Number(play.rush_attempt) === 1 : play.play_type === 'run');
+    if (runner && isRush && Number(play.no_play) !== 1) add('rush', runner, play.game_id, yards);
     if (play.passer_player_id && Number(play.complete_pass) === 1) add('pass', play.passer_player_id, play.game_id, yards);
     const receiver = play.receiver_player_id || play.receiver_id;
     if (receiver && Number(play.complete_pass) === 1) add('reception', receiver, play.game_id, play.receiving_yards);
@@ -128,12 +129,26 @@ function buildMarketValueSourceAudit({ stats = [], pbp = [] } = {}) {
     }
     if (derived != null) combined.derivedKnown++;
   }
+  const legacyRushPlayTypeFallbackRows = (pbp || []).filter(play =>
+    (play.rush_attempt == null || play.rush_attempt === '') && play.play_type === 'run').length;
+  if (playByPlay.longest_rush) playByPlay.longest_rush.legacyPlayTypeFallbackRows = legacyRushPlayTypeFallbackRows;
+  const rushAttemptDiagnostics = {
+    totalPbpRows: (pbp || []).length,
+    rowsWithRushAttemptField: (pbp || []).filter(play => play.rush_attempt != null && play.rush_attempt !== '').length,
+    officialRushAttemptPlays: (pbp || []).filter(play => Number(play.rush_attempt) === 1 && Number(play.no_play) !== 1).length,
+    noPlayRushAttemptRows: (pbp || []).filter(play => Number(play.rush_attempt) === 1 && Number(play.no_play) === 1).length,
+    qbKneelRows: (pbp || []).filter(play => Number(play.qb_kneel) === 1 || play.play_type === 'qb_kneel').length,
+    qbKneelsWithRusherId: (pbp || []).filter(play => (Number(play.qb_kneel) === 1 || play.play_type === 'qb_kneel') && Boolean(play.rusher_player_id || play.runner_player_id)).length,
+    qbKneelsWithPasserIdOnly: (pbp || []).filter(play => (Number(play.qb_kneel) === 1 || play.play_type === 'qb_kneel') && !play.rusher_player_id && !play.runner_player_id && Boolean(play.passer_player_id)).length,
+    qbKneelsWithoutPlayerId: (pbp || []).filter(play => (Number(play.qb_kneel) === 1 || play.play_type === 'qb_kneel') && !play.rusher_player_id && !play.runner_player_id && !play.passer_player_id).length,
+  };
   return {
     scope: 'all_2026_regular_season_player_game_rows_in_validated_source_bundle',
+    rushAttemptDiagnostics,
     playByPlay,
     boxScore,
     samples,
-    interpretation: 'Longest-play values are counted only when play counts reconcile exactly to the official player-game attempts/completions/receptions and every matching play has known yardage. Explicit rush_attempt is authoritative when present. Direct box-score mappings are compared to their raw source columns; rush_rec_yards is compared to the sum of its two components. Missing values are not converted to zero.',
+    interpretation: 'Longest-play values are counted only when play counts reconcile exactly to official player-game attempts/completions/receptions and every matching play has known yardage. QB kneels count toward official carries and are attributed to the passer when no rusher ID exists; no-play rushes are excluded. Explicit rush_attempt is authoritative for other rushing plays. Direct box-score mappings are compared to raw source columns; rush_rec_yards is compared to its two components. Missing values are not converted to zero.',
   };
 }
 

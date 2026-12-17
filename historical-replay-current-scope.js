@@ -96,11 +96,13 @@ function actualValueForProp({ prop, playerId, statRow, pbpRows = [] }) {
         String(play.passer_player_id || '') === String(playerId);
       yards = play.yards_gained;
     } else {
-      const runner = play.runner_player_id || play.rusher_player_id;
+      const isKneel = Number(play.qb_kneel) === 1 || play.play_type === 'qb_kneel';
+      const runner = play.runner_player_id || play.rusher_player_id || (isKneel ? play.passer_player_id : null);
       const hasRushAttemptFlag = play.rush_attempt != null && play.rush_attempt !== '';
-      const isRushAttempt = hasRushAttemptFlag
+      const isRushAttempt = isKneel || (hasRushAttemptFlag
         ? Number(play.rush_attempt) === 1
-        : play.play_type === 'run';
+        : play.play_type === 'run');
+      if (Number(play.no_play) === 1) continue;
       matches = String(runner || '') === String(playerId) && isRushAttempt;
       yards = play.yards_gained;
     }

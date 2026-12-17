@@ -525,14 +525,16 @@ function buildLongestPlayTendencies({ players, pbp, cutoffWeek }) {
   const rushYardCounts = new Map(), completionYardCounts = new Map();
   for (const play of pbp || []) {
     if (!play || Number(play.week) > cutoffWeek || !play.game_id) continue;
-    const runner = play.runner_player_id || play.rusher_player_id;
-    // The explicit nflverse rush_attempt flag is authoritative. Only use
-    // play_type as a compatibility fallback for older source files that do
-    // not contain the field at all.
+    const isKneel = Number(play.qb_kneel) === 1 || play.play_type === 'qb_kneel';
+    const runner = play.runner_player_id || play.rusher_player_id || (isKneel ? play.passer_player_id : null);
+    // Official player-game carries include QB kneels. A kneel can have no
+    // rusher_player_id, so use the passer ID only for a verified kneel event.
+    // Exclude no-play rush events, which are not official carries.
     const hasRushAttemptFlag = play.rush_attempt != null && play.rush_attempt !== '';
-    const isRushAttempt = hasRushAttemptFlag
+    const isRushAttempt = isKneel || (hasRushAttemptFlag
       ? Number(play.rush_attempt) === 1
-      : play.play_type === 'run';
+      : play.play_type === 'run');
+    if (Number(play.no_play) === 1) continue;
     if (runner && isRushAttempt) {
       const key = `${runner}|${play.game_id}`;
       rushCounts.set(key, (rushCounts.get(key) || 0) + 1);
