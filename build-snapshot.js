@@ -13,6 +13,12 @@ function write(rel, value) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, JSON.stringify(value));
 }
+function pregamePickView(pick) {
+  if (!pick) return pick;
+  const clean = JSON.parse(JSON.stringify(pick));
+  for (const key of ['gradedAt','actual','hit','missLabel']) delete clean[key];
+  return clean;
+}
 function phaseFor(w) {
   if (w <= 3) return 'Study only';
   if (w <= 10) return 'Practice';
@@ -44,7 +50,7 @@ function picksForWeek(week) {
   const picks = [];
   for (const g of Object.values(STATE.SCHEDULE_BY_GAME).filter(x => Number(x.week) === week)) {
     const pick = A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id];
-    if (pick) picks.push({ gameId: g.game_id, matchup: `${g.away_team} @ ${g.home_team}`, kickoff: g.kickoff_iso, frozen: Boolean(A.frozenPick(g.game_id)), pick });
+    if (pick) picks.push({ gameId: g.game_id, matchup: `${g.away_team} @ ${g.home_team}`, kickoff: g.kickoff_iso, frozen: Boolean(A.frozenPick(g.game_id)), pick: pregamePickView(pick) });
   }
   return { week, picks };
 }
