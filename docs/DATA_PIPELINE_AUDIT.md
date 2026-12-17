@@ -13,7 +13,7 @@
 
 ### P0 — Snap counts are not joined to canonical player IDs
 
-The nflverse snap-count schema uses `pfr_player_id`, not `gsis_id` or `player_id`. The current `normalizeSnaps()` only copies `player_id` into `gsis_id`; it does not resolve `pfr_player_id` through the players crosswalk (`players.pfr_id -> players.gsis_id`).
+The nflverse snap-count schema uses `pfr_player_id`, while player stats use canonical GSIS IDs. The branch now builds a unique PFR-to-GSIS map from the already-downloaded players dataset (`pfr_id -> gsis_id`), crosswalks unambiguous rows, preserves direct GSIS IDs, and marks unmatched, ambiguous, and conflicting identities without joining them. The official [players loader](https://nflreadr.nflverse.com/reference/load_players.html) defines GSIS as the primary key and includes PFR IDs; the [snap-count dictionary](https://nflreadr.nflverse.com/articles/dictionary_snap_counts.html) documents `pfr_player_id`.
 
 Consequences:
 - snap rows cannot reliably join to player histories by GSIS ID;
@@ -21,7 +21,7 @@ Consequences:
 - snap-only appearances are not added by `buildPlayerTendencies()`;
 - player audit checks may treat a lack of matched snaps as lack of evidence rather than a failed join.
 
-**Decision:** Repair, not replace. Build a validated PFR-to-GSIS crosswalk from the nflverse players table; require unique/one-to-one resolution or explicitly mark ambiguous/unmatched IDs. Report match rate and unmatched examples. Never join by player name alone.
+**Decision / branch implementation:** The PFR-to-GSIS crosswalk is implemented using the existing players file. Conflicting or ambiguous IDs are withheld from joins; unmatched IDs remain unlinked. Ingestion now requires the PFR and GSIS columns, the server exposes total/matched/unmatched counts and per-status counts, and the live audit reports the match rate. Never join by player name alone. Actual live match rate is still unmeasured until the live audit runs.
 
 ### P0 — Regular-season and postseason rows are mixed in player/roster/snap history
 
@@ -95,7 +95,7 @@ The initial defensive aggregation treated absent position/stat rows as zero. The
 
 A player taking one offensive snap is not equivalent to having a meaningful opportunity in every market. A snap-only zero can be valid for a receiving result only if PBP/box-score coverage is confirmed for that game.
 
-**Decision / branch implementation:** Snap-only rows are now retained as appearances with `stats: {}` and `appearanceSource: 'snaps_only_stats_unknown'`; they no longer generate zeroes for every position-appropriate market. Player tendencies preserve a five-appearance array with `null` in unknown positions and report known observation count separately from appearance count. Role-change evidence is withheld when the latest three snap-share observations are incomplete. The PFR-to-GSIS crosswalk remains unresolved, so raw snap rows still may not join to player histories until that separate P0 identity repair is completed.
+**Decision / branch implementation:** Snap-only rows are now retained as appearances with `stats: {}` and `appearanceSource: 'snaps_only_stats_unknown'`; they no longer generate zeroes for every position-appropriate market. Player tendencies preserve a five-appearance array with `null` in unknown positions and report known observation count separately from appearance count. Role-change evidence is withheld when the latest three snap-share observations are incomplete. The crosswalk now resolves unambiguous PFR IDs before these appearances are joined to canonical player histories. Its actual feed match rate remains pending the live source audit.
 
 ### P1 — Longest-reception zeros depend on PBP completeness
 
@@ -119,7 +119,7 @@ The nflverse injury dataset contains injury report/practice designations and tim
 
 nflverse documents that PBP/player stats update after game windows and that stat corrections may arrive later in the week; it recommends a later refresh after corrections. Its docs also state that FTN participation from 2023 onward is only available after postseason completion and does not update during the season. Do not assume every data family is live or equally fresh.
 
-**Decision:** Record each source's actual freshness and availability. Do not use postseason-complete participation as a live weekly input. Use PFR snap counts for in-season snap context, after fixing the player ID crosswalk.
+**Decision:** Record each source's actual freshness and availability. Do not use postseason-complete participation as a live weekly input. PFR snap counts can now join through the players crosswalk; validate the live match rate and season/game coverage before relying on the resulting opportunity history.
 
 ## Source-contract references
 
@@ -134,7 +134,7 @@ nflverse documents that PBP/player stats update after game windows and that stat
 
 ## Implementation order
 
-1. **Identity joins:** PFR snap ID -> GSIS crosswalk; quantify match coverage.
+1. **Identity joins:** [crosswalk implemented] PFR snap ID -> GSIS via players table; run the live audit and quantify match coverage.
 2. **Season-type isolation:** REG/POST explicit filters across player stats, snaps, rosters, PBP and schedule.
 3. **Missing-vs-zero semantics:** [partially implemented on this branch] remove silent zero defaults and add market-specific observation status.
 4. **Game-time cutoff:** per-target-game as-of timestamps; chronological completed-game windows.
@@ -145,7 +145,7 @@ nflverse documents that PBP/player stats update after game windows and that stat
 ## What has not been established
 
 - A fresh full-season 2026 source download was not run during this review.
-- Actual 2026 row counts, PFR-to-GSIS match rate, per-file schema hashes and game coverage have not been measured.
+- Actual 2026 row counts, PFR-to-GSIS match rate, per-file schema hashes and game coverage have not been measured. The server now exposes snap identity counts; the manual live audit has not yet been run.
 - The current source-audit workflow is configured for manual dispatch; no new run was triggered.
 - No claim is made that current player props, probabilities or recommendations are accurate.
 
