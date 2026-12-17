@@ -23,7 +23,7 @@ jobs:
         env:
           NFL_SEASON: '2026'
         run: npm run fetch
-      - name: Audit defensive samples and longest reception logs
+      - name: Audit defensive samples, longest reception logs, and target-game cutoffs
         run: npm run audit:data
       - name: Publish source audit summary
         run: |
