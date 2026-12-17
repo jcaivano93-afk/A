@@ -193,7 +193,7 @@ function normalizeRosters({ rosters, depthCharts, week, kickoffIso }) {
     // 2025+ nflverse depth charts use player_gsis_id/pos_abb/pos_rank
     // and timestamped daily snapshots; older releases use gsis_id/position/depth_team.
     const id = d.gsis_id || d.player_gsis_id;
-    const position = d.position || d.pos_abb;
+    const position = normalizePosition(d.position || d.pos_abb);
     if (t > cutoff || !id || !position) continue;
     const team = String(d.team || d.club_code || '').toUpperCase();
     const key = `${id}|${position}|${team}`;
