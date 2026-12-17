@@ -20,7 +20,7 @@ function resolveDepthChart(dcRows, { week, kickoffIso }) {
 function parseTimestampUtc(value) {
   const raw = String(value || '').trim();
   if (!raw) return NaN;
-  if (/[zZ]$|[+-]\\d{2}:?\\d{2}$/.test(raw)) return Date.parse(raw);
+  if (/[zZ]$|[+-]\d{2}:?\d{2}$/.test(raw)) return Date.parse(raw);
   const normalized = raw.includes('T') ? raw : raw.replace(' ', 'T');
   return Date.parse(normalized + 'Z');
 }
