@@ -32,9 +32,15 @@ function seasonMajoritySide(candidate) {
   return Number(over) > Number(under) ? 'over' : 'under';
 }
 
-function validPregameSnapshot(gameId, game, pick, scheduleByGame) {
+function validPregameSnapshot(gameId, game, pick, frozenAt, scheduleByGame) {
   const cutoff = pick?.pregameCutoff;
   const targetKickoff = Date.parse(game?.kickoff_iso || '');
+  const frozenTime = Date.parse(frozenAt || '');
+  const builtTime = Date.parse(cutoff?.builtAt || '');
+  if (!Number.isFinite(frozenTime) || frozenTime >= targetKickoff ||
+      !Number.isFinite(builtTime) || builtTime >= targetKickoff) {
+    return { ok: false, reason: 'frozen_prediction_not_created_before_kickoff' };
+  }
   if (!cutoff || cutoff.sourceAsOfKickoff !== true ||
       String(cutoff.targetGameId) !== String(gameId) ||
       !Number.isFinite(targetKickoff) ||
@@ -84,7 +90,7 @@ function groupSummaries(records, keyFn, method) {
     .map(([key, rows]) => [key, summarize(rows, method)]));
 }
 
-function evaluateFrozenPredictions({ scheduleByGame = {}, frozenPredictionsByGame = {}, statsByGame = {} } = {}) {
+function evaluateFrozenPredictions({ scheduleByGame = {}, frozenEntriesByGame = {}, statsByGame = {} } = {}) {
   const games = Object.values(scheduleByGame).slice().sort((a, b) =>
     Date.parse(a.kickoff_iso || '') - Date.parse(b.kickoff_iso || '') ||
     String(a.game_id).localeCompare(String(b.game_id)));
@@ -93,7 +99,7 @@ function evaluateFrozenPredictions({ scheduleByGame = {}, frozenPredictionsByGam
     verifiedPregameGames: 0, unverifiedPregameGames: 0, completedGamesWithoutFrozenPrediction: 0,
     frozenGamesWithoutPick: 0, pendingGames: 0, topPickOnlyGames: 0,
     gamesWithCandidates: 0, candidateRecords: 0, invalidCandidateRecords: 0,
-    cutoffLeakageViolations: 0,
+    cutoffLeakageViolations: 0, postKickoffPredictionViolations: 0,
   };
   const records = [];
 
@@ -103,21 +109,24 @@ function evaluateFrozenPredictions({ scheduleByGame = {}, frozenPredictionsByGam
       game.away_score !== null && game.away_score !== undefined;
     if (isFinal) coverage.completedGames++;
 
-    if (!Object.prototype.hasOwnProperty.call(frozenPredictionsByGame, gameId)) {
+    if (!Object.prototype.hasOwnProperty.call(frozenEntriesByGame, gameId)) {
       if (isFinal) coverage.completedGamesWithoutFrozenPrediction++;
       continue;
     }
     coverage.frozenPredictionGames++;
-    const pick = frozenPredictionsByGame[gameId];
+    const frozenEntry = frozenEntriesByGame[gameId];
+    const pick = frozenEntry?.pick || null;
+    const frozenAt = frozenEntry?.frozenAt || null;
     if (!pick) {
       coverage.frozenGamesWithoutPick++;
       continue;
     }
 
-    const validation = validPregameSnapshot(gameId, game, pick, scheduleByGame);
+    const validation = validPregameSnapshot(gameId, game, pick, frozenAt, scheduleByGame);
     if (!validation.ok) {
       coverage.unverifiedPregameGames++;
       if (validation.reason === 'historical_cutoff_contains_future_incomplete_or_non_regular_game') coverage.cutoffLeakageViolations++;
+      if (validation.reason === 'frozen_prediction_not_created_before_kickoff') coverage.postKickoffPredictionViolations++;
       continue;
     }
     coverage.verifiedPregameGames++;
@@ -156,7 +165,7 @@ function evaluateFrozenPredictions({ scheduleByGame = {}, frozenPredictionsByGam
       coverage.candidateRecords++;
       records.push({
         gameId, week: Number(game.week), matchup: `${game.away_team} @ ${game.home_team}`,
-        kickoff: game.kickoff_iso, modelVersion: pick.pregameCutoff?.modelVersion || 'unknown',
+        kickoff: game.kickoff_iso, frozenAt, modelVersion: pick.pregameCutoff?.modelVersion || 'unknown',
         pregameBuiltAt: pick.pregameCutoff?.builtAt || null,
         candidateRank, isTopRanked: candidateRank === 1,
         playerId: playerId || null, player: player.full_name || player.name || player.display_name || playerId || null,
