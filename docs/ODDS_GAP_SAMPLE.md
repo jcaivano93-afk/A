@@ -19,7 +19,7 @@ No API key, paid endpoint, credit balance, or account is used. The sample is a s
 - Supported source markets map to existing internal prop names. Unmapped markets are retained but explicitly marked unsupported; position eligibility remains unverified because this export has no position field.
 - First-seen and closing lines are stored separately. Source results are checked against `actual` and `close_line`; mismatches fail the import. Pushes and voids are preserved. Missing values remain null.
 - American prices and best-book labels are retained as provided. The importer never assumes a sportsbook from a price, and does not treat a consensus or best-price field as a DraftKings quote unless the source explicitly names DraftKings.
-- The dataset is a one-week sample only. It is not sufficient to validate a season-wide ranking system, infer current odds, calculate ROI, or calibrate forward probabilities.
+- The importer writes an audit dataset only. It does not feed candidate generation or ranking. The dataset is a one-week sample only and is not sufficient to validate a season-wide ranking system, infer current odds, calculate ROI, or calibrate forward probabilities.
 
 ## Current sample audit
 
@@ -28,6 +28,6 @@ Verified from the free JSON endpoint:
 - 1,259 graded outcomes: 582 over, 672 under, 5 pushes; 30 voids.
 - All 1,259 graded outcomes had a closing line and actual stat; independently recomputed closing-line results matched the source labels (zero mismatches).
 - 265 rows had no closing price; this does not invalidate the line/result but means price-based evaluation coverage is incomplete.
-- The sample contains 20 external market keys. Only markets with explicit entries in `MARKET_MAP` are mapped into internal prop names; other markets remain in the audit file.
+- The sample contains 20 external market keys. Fifteen keys map to internal stat/market names (970 rows); five keys remain unmapped (319 rows). Mapping is audit-only and does not make a row eligible for candidate generation.
 
 Attribution: The Odds Gap. Sample dataset license: CC BY-NC 4.0. Source documentation: https://theoddsgap.com/api-docs and https://theoddsgap.com/data.
