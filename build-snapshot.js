@@ -37,7 +37,9 @@ function lineup(gameId, team, week) {
     const sp = context.study.players[r.gsis_id];
     return { gsis_id: r.gsis_id, name: r.full_name || r.gsis_id, position: r.position,
       depthRank: r.depth_rank, snapShare: latestSnap?.snap_share ?? null,
-      injury: { label: inj.label, playable: inj.playable, status: inj.status }, nGames: sp?.nGames || 0 };
+      injury: { label: inj.label, playable: inj.playable, status: inj.status },
+      evidenceMode: context.study.pregameCutoff.sourceAsOfKickoff ? 'verified_pregame_source_snapshot' : 'retrospective_reconstruction',
+      nGames: sp?.nGames || 0 };
   });
 }
 
