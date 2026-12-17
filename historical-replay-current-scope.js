@@ -619,8 +619,41 @@ function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes })
           pregameAvailabilityStatus: availability?.status || 'unknown' };
       }).sort((a, b) => String(a.team).localeCompare(String(b.team)) ||
         String(a.position).localeCompare(String(b.position)) || String(a.name).localeCompare(String(b.name))),
+      defensiveSnapRoleWatch: bettingUniverse.defensiveSackResearch.map(player => {
+        const availability = G.reconcileInjury({ injuriesRows: STATE.INJURIES,
+          rosterRows: STATE.ROSTERS, injuryIndex: indexes.injuryIndex, rosterIndex: indexes.rosterIndex,
+          gsisId: player.gsis_id, week: Number(game.week), kickoffIso: game.kickoff_iso });
+        return { gsis_id: player.gsis_id, name: player.full_name || player.player_name || player.name || null,
+          team: player.team || null, position: player.position || null, depth_rank: player.depth_rank ?? null,
+          bettingRole: player.bettingRole, evidence: player.bettingRoleEvidence,
+          priorDefensiveSnaps: player.priorDefensiveSnaps ?? null,
+          pregameAvailabilityStatus: availability.status || 'unknown',
+          teamBelongsToMatchup: [game.home_team, game.away_team].map(x => String(x).toUpperCase())
+            .includes(String(player.team || '').toUpperCase()),
+          marketStatus: 'not_verified_requires_sportsbook_listing' };
+      }).sort((a, b) => String(a.team).localeCompare(String(b.team)) ||
+        String(a.position).localeCompare(String(b.position)) || String(a.name).localeCompare(String(b.name))),
+      startingKickerRoleWatch: bettingUniverse.kickerFieldGoalResearch.map(player => {
+        const availability = G.reconcileInjury({ injuriesRows: STATE.INJURIES,
+          rosterRows: STATE.ROSTERS, injuryIndex: indexes.injuryIndex, rosterIndex: indexes.rosterIndex,
+          gsisId: player.gsis_id, week: Number(game.week), kickoffIso: game.kickoff_iso });
+        return { gsis_id: player.gsis_id, name: player.full_name || player.player_name || player.name || null,
+          team: player.team || null, position: player.position || null, depth_rank: player.depth_rank ?? null,
+          bettingRole: player.bettingRole, evidence: player.bettingRoleEvidence,
+          pregameAvailabilityStatus: availability.status || 'unknown',
+          teamBelongsToMatchup: [game.home_team, game.away_team].map(x => String(x).toUpperCase())
+            .includes(String(player.team || '').toUpperCase()),
+          marketStatus: 'not_verified_requires_sportsbook_listing' };
+      }).sort((a, b) => String(a.team).localeCompare(String(b.team)) ||
+        String(a.position).localeCompare(String(b.position)) || String(a.name).localeCompare(String(b.name))),
       defensiveSnapRoleWatchCount: bettingUniverse.defensiveSackResearch.length,
       startingKickerRoleWatchCount: bettingUniverse.kickerFieldGoalResearch.length,
+      teamAssignmentMismatchCount: [
+        ...bettingUniverse.players,
+        ...bettingUniverse.defensiveSackResearch,
+        ...bettingUniverse.kickerFieldGoalResearch
+      ].filter(player => ![game.home_team, game.away_team].map(x => String(x).toUpperCase())
+        .includes(String(player.team || '').toUpperCase())).length,
       sportsbookMarketAvailabilityVerified: false
     },
     participantCount: participatingIds.size, participationAudit: participationAudit.summary, eligiblePlayerCount: eligible.length,
