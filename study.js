@@ -699,7 +699,7 @@ function buildTargetGameStudy({ targetGame, scheduleByGame, stats, snapsByGame, 
     cutoffWeek, holdoutApplied,
     eligibleGameIds, eligibleGameCount: eligibleGameIds.length,
     excludedSameWeekFutureGames: Object.values(scheduleByGame || {}).filter(game =>
-      Number(game?.week) === targetWeek && Date.parse(game.kickoff_iso || '') >= targetKickoffMs
+      String(game?.game_id) !== String(targetGame.game_id) && Number(game?.week) === targetWeek && Date.parse(game.kickoff_iso || '') >= targetKickoffMs
     ).map(game => String(game.game_id)),
     builtAt: study.builtAt,
   };
