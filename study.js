@@ -43,7 +43,9 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek }) {
       if (!defenderTotals.has(dKey)) defenderTotals.set(dKey, {});
       const dTotals = defenderTotals.get(dKey);
       for (const stat of defenderProps) {
-        const value = Number(row.stats?.[stat]);
+        const rawValue = row.stats?.[stat];
+        if (rawValue == null || rawValue === '') continue;
+        const value = Number(rawValue);
         if (!Number.isFinite(value)) continue;
         dTotals[stat] = (dTotals[stat] || 0) + value;
         (defenderStatNamesByPos[rawPos] ||= new Set()).add(stat);
@@ -183,16 +185,18 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek }) {
       const rows = [];
       for (const [offense, games] of Object.entries(defenderGamesAllowed)) {
         if (!games.length) continue;
-        const values = games.filter(g => g.available).map(g => Number(g.totals[pos]?.[stat] || 0));
+        const hasValue = g => g.totals[pos] != null && g.totals[pos][stat] != null
+          && Number.isFinite(Number(g.totals[pos][stat]));
+        const values = games.filter(hasValue).map(g => Number(g.totals[pos][stat]));
         if (!values.length) continue;
         const recentGames = games.slice(-5);
-        const recentValues = recentGames.filter(g => g.available).map(g => Number(g.totals[pos]?.[stat] || 0));
+        const recentValues = recentGames.filter(hasValue).map(g => Number(g.totals[pos][stat]));
         rows.push({
           team: offense, mean: mean(values), n: values.length, seasonScheduledN: games.length,
           last5Mean: mean(recentValues), last5N: recentValues.length, last5ScheduledN: recentGames.length,
           last5Complete: recentGames.length === 5 && recentValues.length === 5,
           gameLog: games.map(g => ({ game_id: g.game_id, week: g.week, date: g.date, opponent: g.opponent,
-            allowed: g.available ? Number(g.totals[pos]?.[stat] || 0) : null, dataStatus: g.available ? 'verified' : 'missing' })),
+            allowed: hasValue(g) ? Number(g.totals[pos][stat]) : null, dataStatus: hasValue(g) ? 'verified' : 'missing' })),
           missingGames: games.filter(g => !g.available).map(g => ({ game_id: g.game_id, week: g.week, opponent: g.opponent })),
         });
       }
@@ -226,42 +230,35 @@ function buildPlayerTendencies({ stats, snapsByGame, scheduleByGame, cutoffWeek 
     seenPlayerGames.add(`${id}|${s.game_id}`);
   }
 
-  // Player-stat feeds can omit a player-game when the player took offensive
-  // snaps but recorded no box-score statistic. Preserve those real appearances
-  // as zeroes for that player's relevant offensive markets; do not create rows
-  // for players who only appeared on defense or special teams.
-  const zeroStatsByPosition = {
-    QB: ['passing_yards', 'passing_tds', 'completions', 'attempts', 'interceptions', 'sacks_suffered', 'pass_rush_yards', 'rushing_yards', 'rush_attempts', 'rushing_tds', 'anytime_td', 'fumbles_lost', 'longest_pass', 'longest_completion', 'longest_rush'],
-    RB: ['rushing_yards', 'rush_attempts', 'rushing_tds', 'receiving_yards', 'receptions', 'targets', 'receiving_tds', 'anytime_td', 'rush_rec_yards', 'longest_reception', 'longest_rush', 'fumbles_lost', 'kickoff_returns', 'kickoff_return_yards', 'punt_returns', 'punt_return_yards', 'return_attempts', 'return_yards', 'special_teams_tds'],
-    WR: ['receiving_yards', 'receptions', 'targets', 'receiving_tds', 'anytime_td', 'rush_rec_yards', 'longest_reception', 'longest_rush', 'rushing_yards', 'rush_attempts', 'fumbles_lost', 'kickoff_returns', 'kickoff_return_yards', 'punt_returns', 'punt_return_yards', 'return_attempts', 'return_yards', 'special_teams_tds'],
-    TE: ['receiving_yards', 'receptions', 'targets', 'receiving_tds', 'anytime_td', 'rush_rec_yards', 'longest_reception', 'longest_rush', 'fumbles_lost', 'special_teams_tds'],
-    FB: ['rushing_yards', 'rush_attempts', 'rushing_tds', 'receiving_yards', 'receptions', 'targets', 'receiving_tds', 'anytime_td', 'rush_rec_yards', 'longest_reception', 'longest_rush', 'fumbles_lost', 'kickoff_returns', 'kickoff_return_yards', 'punt_returns', 'punt_return_yards', 'return_attempts', 'return_yards', 'special_teams_tds'],
-    DL: ['tackles_combined', 'tackles_solo', 'tackles_assists', 'sacks', 'tackles_for_loss', 'qb_hits', 'forced_fumbles', 'fumble_recoveries', 'defensive_interceptions', 'passes_defended', 'defensive_tds', 'defensive_safeties', 'blocked_punts', 'blocked_extra_points', 'blocked_field_goals'],
-    LB: ['tackles_combined', 'tackles_solo', 'tackles_assists', 'sacks', 'tackles_for_loss', 'qb_hits', 'forced_fumbles', 'fumble_recoveries', 'defensive_interceptions', 'passes_defended', 'defensive_tds', 'defensive_safeties', 'blocked_punts', 'blocked_extra_points', 'blocked_field_goals'],
-    DB: ['tackles_combined', 'tackles_solo', 'tackles_assists', 'defensive_interceptions', 'passes_defended', 'forced_fumbles', 'fumble_recoveries', 'defensive_tds', 'defensive_safeties', 'blocked_punts', 'blocked_extra_points', 'blocked_field_goals', 'kickoff_returns', 'kickoff_return_yards', 'punt_returns', 'punt_return_yards', 'return_attempts', 'return_yards', 'special_teams_tds'],
-    K: ['fg_made', 'fg_attempts', 'fg_long', 'xp_made', 'xp_attempts', 'kicking_points'],
-    P: ['punts', 'punt_yards', 'punt_inside_20', 'punt_touchbacks'],
-  };
+  // Snap records can establish that a player appeared, but they do not prove
+  // that every absent box-score statistic was zero. Keep snap-only appearances
+  // for appearance counts while leaving their market statistics unknown.
+  const appearancePositions = new Set(['QB','RB','WR','TE','FB','DL','LB','DB','K','P']);
+  const numericIfPresent = value => value !== null && value !== undefined && value !== ''
+    && Number.isFinite(Number(value)) ? Number(value) : null;
   for (const [gameId, rows] of Object.entries(snapsByGame || {})) {
     for (const snap of rows || []) {
       const id = snap.gsis_id || snap.player_id;
       const position = String(snap.position || '').toUpperCase();
-      if (!id || !zeroStatsByPosition[position] || Number(snap.week) > cutoffWeek) continue;
-      const offensiveSnaps = Number(snap.offense_snaps ?? snap.offensive_snaps ?? 0);
-      const offensiveShare = Number(snap.offense_pct ?? snap.offense_snap_pct ?? snap.snap_share ?? 0);
-      const defensiveSnaps = Number(snap.defense_snaps ?? snap.def_snaps ?? 0);
-      const specialTeamsSnaps = Number(snap.st_snaps ?? snap.special_teams_snaps ?? 0);
-      const hasRelevantSnaps = ['DL','LB','DB'].includes(position) ? defensiveSnaps > 0 : ['K','P'].includes(position) ? specialTeamsSnaps > 0 : (offensiveSnaps > 0 || offensiveShare > 0);
+      if (!id || !appearancePositions.has(position) || Number(snap.week) > cutoffWeek) continue;
+      const offensiveSnaps = numericIfPresent(snap.offense_snaps ?? snap.offensive_snaps);
+      const offensiveShare = numericIfPresent(snap.offense_pct ?? snap.offense_snap_pct ?? snap.snap_share);
+      const defensiveSnaps = numericIfPresent(snap.defense_snaps ?? snap.def_snaps);
+      const specialTeamsSnaps = numericIfPresent(snap.st_snaps ?? snap.special_teams_snaps);
+      const hasRelevantSnaps = ['DL','LB','DB'].includes(position)
+        ? defensiveSnaps > 0
+        : ['K','P'].includes(position)
+          ? specialTeamsSnaps > 0
+          : (offensiveSnaps > 0 || offensiveShare > 0);
       if (!hasRelevantSnaps) continue;
       const key = `${id}|${gameId}`;
       if (seenPlayerGames.has(key)) continue;
-      const zeroStats = Object.fromEntries(zeroStatsByPosition[position].map(stat => [stat, 0]));
       const game = {
-        gsis_id: id, game_id: gameId, week: Number(snap.week),
+        gsis_id: String(id), game_id: gameId, week: Number(snap.week),
         team: snap.team || snap.recent_team || null, position,
-        stats: zeroStats, appearanceSource: 'offensive_snaps_only',
+        stats: {}, appearanceSource: 'snaps_only_stats_unknown',
       };
-      if (!byPlayer[id]) byPlayer[id] = { gsis_id: id, position, team: game.team, games: [] };
+      if (!byPlayer[id]) byPlayer[id] = { gsis_id: String(id), position, team: game.team, games: [] };
       byPlayer[id].games.push(game);
       seenPlayerGames.add(key);
     }
@@ -273,8 +270,8 @@ function buildPlayerTendencies({ stats, snapsByGame, scheduleByGame, cutoffWeek 
     let roleChange = false, recentSnap = null, earlierSnap = null;
     const snapPairs = p.games.map(g => {
       const arr = snapsByGame[g.game_id] || [];
-      const r = arr.find(x => x.gsis_id === id);
-      return r ? r.snap_share : null;
+      const r = arr.find(x => String(x.gsis_id || x.player_id) === String(id));
+      return r ? numericIfPresent(r.snap_share ?? r.offense_pct ?? r.pct) : null;
     }).filter(x => x != null);
     if (snapPairs.length >= 5) {
       recentSnap = mean(snapPairs.slice(-3));
@@ -413,7 +410,10 @@ function buildSnapShareTendency({ snapsByGame, cutoffWeek }) {
       const id = row.gsis_id || row.player_id;
       if (!id) continue;
       if (!byPlayer[id]) byPlayer[id] = [];
-      byPlayer[id].push({ week: row.week, share: row.snap_share ?? row.offense_pct ?? row.pct ?? 0 });
+      const rawShare = row.snap_share ?? row.offense_pct ?? row.pct;
+      if (rawShare == null || rawShare === '' || !Number.isFinite(Number(rawShare))) continue;
+      if (Number(row.week) > cutoffWeek) continue;
+      byPlayer[id].push({ week: row.week, share: Number(rawShare) });
     }
   }
   const out = {};
