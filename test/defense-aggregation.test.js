@@ -80,6 +80,7 @@ test('defensive prop allowance ranks aggregate opposing defenders by game and of
       stats: { sacks: week % 2, tackles_solo: week + 1, tackles_assists: 1, tackles_combined: week + 2 } });
   }
   const ranks = buildDefenseRanks({ stats, scheduleByGame, cutoffWeek: 5 });
+  assert.ok(ranks.LB?.sacks?.AAA, `missing LB sack allowance: ${JSON.stringify(ranks.LB || {})}`);
   const sackAllowance = ranks.LB.sacks.AAA;
   assert.equal(sackAllowance.n, 5);
   assert.equal(sackAllowance.seasonScheduledN, 5);
