@@ -168,3 +168,21 @@ assert.equal(bundledDepthAudit.join.exactPlayerIdAndPositionMatches, 1,
 assert.equal(bundledDepthAudit.join.exactMatchesWithNumericRank, 1);
 assert.throws(() => H.buildDepthChartLinkageAudit({ weekly_rosters: [] }), /requires raw weekly_rosters, depth_charts, and schedules/);
 console.log('PASS current-scope retrospective replay: market allowlist, grading, cutoff, missing/zero and empty coverage');
+
+
+const groupedDepthAudit = H.auditDepthChartLinkage([
+  { gsis_id: 'ol-1', position: 'OL', team: 'AAA', full_name: 'Guard One' },
+  { gsis_id: 'dl-1', position: 'DL', team: 'AAA', full_name: 'End One' },
+  { gsis_id: 'lb-1', position: 'LB', team: 'AAA', full_name: 'Linebacker One' },
+  { gsis_id: 'k-1', position: 'K', team: 'AAA', full_name: 'Kicker One' },
+], [
+  { gsis_id: 'ol-1', pos_abb: 'LG', pos_rank: 2, team: 'AAA' },
+  { gsis_id: 'dl-1', pos_abb: 'LDE', pos_rank: 1, team: 'AAA' },
+  { gsis_id: 'lb-1', pos_abb: 'WLB', pos_rank: 1, team: 'AAA' },
+  { gsis_id: 'k-1', pos_abb: 'PK', pos_rank: 1, team: 'AAA' },
+]);
+assert.equal(groupedDepthAudit.join.exactPlayerIdAndPositionMatches, 4,
+  'broad weekly roster positions should match equivalent slot-level depth-chart positions');
+assert.equal(groupedDepthAudit.join.exactMatchesWithNumericRank, 4);
+assert.equal(groupedDepthAudit.join.playerIdFoundButPositionMismatch, 0);
+console.log('PASS depth-chart position group equivalence audit');

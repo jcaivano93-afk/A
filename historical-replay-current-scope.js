@@ -369,7 +369,7 @@ function sourceFieldProfile(rows = []) {
 }
 function auditDepthChartLinkage(weeklyRosters = [], depthCharts = []) {
   const idOf = r => String(r?.gsis_id || r?.player_gsis_id || r?.player_id || '').trim();
-  const posOf = r => String(r?.position || r?.pos_abb || '').trim().toUpperCase();
+  const posOf = r => require('./prop-catalog').normalizePosition(r?.position || r?.pos_abb || '');
   const teamOf = r => String(r?.team || r?.club || r?.club_code || '').trim().toUpperCase();
   const rankOf = r => r?.depth_team ?? r?.pos_rank ?? r?.depth_rank ?? r?.rank ?? null;
   const byId = new Map(), byIdPosTeam = new Map();
