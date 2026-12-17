@@ -7,4 +7,10 @@ function pregamePickView(pick) {
   return clean;
 }
 
-module.exports = { pregamePickView };
+function isVerifiedFrozenMatchup(detail) {
+  return Boolean(detail && detail.contextPolicy === 'target-specific-v2' &&
+    detail.pregameCutoff?.sourceAsOfKickoff === true &&
+    detail.pregameCutoff?.targetGameId);
+}
+
+module.exports = { pregamePickView, isVerifiedFrozenMatchup };
