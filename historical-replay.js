@@ -294,7 +294,7 @@ async function main() {
     `- Completed games replayed: **${report.coverage.replayedGames}** / **${report.coverage.scheduledCompletedGames}**`,
     `- Games with candidates: **${report.coverage.gamesWithCandidates}**`,
     `- Candidate records: **${report.coverage.candidateRecords}**`,
-    `- Weeks 11–14 holdout candidates: **${holdoutRows.length}**`,
+    `- Weeks 11–14 restricted-history candidates: **${holdoutRows.length}**`,
     `- Source as-of kickoff: **false (retrospective source vintage)**`,
     '',
     '## Model-recommended side',
@@ -314,7 +314,7 @@ async function main() {
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
   console.log('HISTORICAL_REPLAY_COVERAGE ' + JSON.stringify(report.coverage));
   console.log('HISTORICAL_REPLAY_RESULTS ' + JSON.stringify(report.methods));
-  console.log('HISTORICAL_REPLAY_HOLDOUT ' + JSON.stringify(report.holdout));
+  console.log('HISTORICAL_REPLAY_RESTRICTED_HISTORY ' + JSON.stringify(report.restrictedHistoryCohort));
   console.log(`Historical replay complete: ${report.coverage.replayedGames} games, ${report.coverage.candidateRecords} candidates.`);
 }
 if (require.main === module) {
