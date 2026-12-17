@@ -163,7 +163,32 @@ function initializeHistoricalState() {
   STATE.STUDY = S.buildStudy({ stats, snapsByGame, scheduleByGame, currentWeek: LAST_WEEK + 1,
     cutoffWeek: LAST_WEEK, pbp, playersPos: STATE.PLAYERS_POS });
   STATE.PROP_TRUST = STATE.STUDY.propTrust || {};
-  return { STATE, targetContextForGame, manifest, statsByGame, sourceVintage: {
+
+  // Targets sharing the same week and eligible-game set have identical
+  // historical study inputs. Reuse that expensive study while refreshing
+  // target-specific cutoff metadata for every game.
+  const targetContextCache = new Map();
+  function cachedTargetContextForGame(gameId) {
+    const targetGame = STATE.SCHEDULE_BY_GAME[gameId];
+    if (!targetGame) throw new Error(`Unknown target game ${gameId}`);
+    const selected = S.selectPregameGames({ targetGame, scheduleByGame: STATE.SCHEDULE_BY_GAME });
+    const key = `${Number(targetGame.week)}|${selected.cutoffWeek}|${selected.eligibleGameIds.join(',')}`;
+    let base = targetContextCache.get(key);
+    if (!base) {
+      base = targetContextForGame(gameId);
+      targetContextCache.set(key, base);
+    }
+    const sourceCutoff = G.modelSourceCutoff(manifest, targetGame.kickoff_iso);
+    const pregameCutoff = { ...base.study.pregameCutoff,
+      targetGameId: String(gameId), targetKickoffIso: selected.targetKickoffIso,
+      cutoffWeek: selected.cutoffWeek, holdoutApplied: selected.holdoutApplied,
+      eligibleGameIds: selected.eligibleGameIds, eligibleGameCount: selected.eligibleGameIds.length,
+      excludedSameWeekFutureGames: selected.excludedSameWeekFutureGames,
+      sourceAsOfKickoff: sourceCutoff.sourceAsOfKickoff,
+      postKickoffOrUnverifiedSources: sourceCutoff.postKickoffOrUnverifiedSources };
+    return { ...base, study: { ...base.study, pregameCutoff } };
+  }
+  return { STATE, targetContextForGame: cachedTargetContextForGame, manifest, statsByGame, sourceVintage: {
     sourceManifestFinishedAt: manifest.finishedAt || null,
     sourceFetchedAtByName: Object.fromEntries(Object.entries(manifest.sources || {}).map(([name, source]) => [name, source.fetchedAt || null])),
     sourceAsOfKickoff: false,
@@ -237,8 +262,12 @@ async function main() {
       String(a.game_id).localeCompare(String(b.game_id)));
   if (!games.length) throw new Error('No completed regular-season games found in Weeks 1–14.');
   const replayed = [];
-  for (const game of games) {
+  for (let index = 0; index < games.length; index++) {
+    const game = games[index];
     replayed.push(replayGame({ game, STATE, targetContextForGame, statsByGame }));
+    if ((index + 1) % 10 === 0 || index + 1 === games.length) {
+      console.log('HISTORICAL_REPLAY_PROGRESS ' + JSON.stringify({ completed: index + 1, total: games.length }));
+    }
   }
   const candidates = replayed.flatMap(x => x.candidates);
   const weeks = {};
