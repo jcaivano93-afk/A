@@ -230,9 +230,10 @@ async function buildPicksForWeek(week) {
     if (pick) {
       pick.week = week;
       pick.gameId = g.game_id;
+      pick.pregameCutoff = gameStudy.pregameCutoff;
       pick.opponentTeam = pick.player.team === g.home_team ? g.away_team : g.home_team;
       STATE.PICKS_BY_GAME[g.game_id] = pick;
-      STATE.PROPS_BY_GAME[g.game_id] = (pick.candidateProps || [pick]).map(candidate => ({ ...candidate, week, gameId: g.game_id, opponentTeam: candidate.player.team === g.home_team ? g.away_team : g.home_team }));
+      STATE.PROPS_BY_GAME[g.game_id] = (pick.candidateProps || [pick]).map(candidate => ({ ...candidate, week, gameId: g.game_id, pregameCutoff: gameStudy.pregameCutoff, opponentTeam: candidate.player.team === g.home_team ? g.away_team : g.home_team }));
     }
   }
   diagnostics.rosterForWeekGames = rosterTotal;
