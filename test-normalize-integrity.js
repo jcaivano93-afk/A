@@ -51,10 +51,14 @@ assert.equal(unknown.fumbles_lost, undefined, 'partial fumble-loss components mu
 assert.equal(unknown.defensive_interceptions, undefined, 'missing defensive interceptions must remain unknown');
 
 const snaps = normalizeSnaps([
-  { gsis_id: 'snap-known', offense_pct: 0 },
+  { gsis_id: 'snap-known', position: 'WR', offense_pct: 0 },
   { gsis_id: 'snap-unknown' },
+  { gsis_id: 'defender', position: 'DE', offense_pct: 0.1, defense_pct: 0.75 },
+  { gsis_id: 'kicker', position: 'K', offense_pct: 0, st_pct: 0.4 },
 ]);
 assert.equal(snaps[0].snap_share, 0, 'explicit zero snap share must remain zero');
 assert.equal(snaps[1].snap_share, null, 'missing snap share must remain unknown');
+assert.equal(snaps[2].snap_share, 0.75, 'defenders must use defensive snap share, not offensive share');
+assert.equal(snaps[3].snap_share, 0.4, 'kickers must use special-teams snap share');
 
 console.log('PASS normalization missing-vs-zero tests');
