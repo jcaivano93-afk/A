@@ -17,6 +17,11 @@ test('source schema validation fails fast with named missing columns', () => {
   );
 });
 
+test('source schema validation requires the PFR-to-GSIS crosswalk fields', () => {
+  assert.throws(() => validateSchema('players', [{ gsis_id: '00-0000001' }]), /players source schema is missing required columns: pfr_id/);
+  assert.throws(() => validateSchema('snap_counts', [{ game_id: 'g1', week: 1 }]), /snap_counts source schema is missing required columns:/);
+});
+
 test('PBP compaction retains fields required for longest reception derivation', () => {
   const row = {
     season: 2026, season_type: 'REG', game_id: 'g1', week: 1, play_id: 10,
