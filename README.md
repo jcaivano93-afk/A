@@ -1,5 +1,7 @@
 # Gridiron Edge
 
+> **Current verified status:** See [Project Status](docs/PROJECT_STATUS.md). A live 2026 source audit and full data fetch/build/Blob upload succeeded on main commit `b1d33780` on 2026-12-17. The latest READY Vercel production deployment found predates that commit; current-main deployment and live API behavior remain unverified.
+
 2026 NFL player-prop research app. The selection engine currently chooses one candidate per game from the available nflverse-derived player and matchup evidence. It does **not** yet have a verified live sportsbook prop-line feed, so its candidate output must not be represented as a current priced bet.
 
 ## Research methodology
@@ -48,8 +50,9 @@ No larger runners are used. Monitor GitHub Actions usage and disable schedules i
 
 ## Current limitations / validation still required
 
-- The initial data pipeline has not yet completed a full real-season fetch/build/upload run. Row-level schema compatibility and output sizes still need end-to-end validation.
-- No successful production deployment or live API response has been verified yet.
+- A full 2026 source fetch, live source audit, snapshot build and private Blob upload completed successfully on 2026-12-17; see [the verified project status ledger](docs/PROJECT_STATUS.md) for exact run IDs and coverage.
+- A READY Vercel production deployment exists, but the latest deployment record found predates the current main commit. A deployment of current main and a live API response still need verification.
+- The scheduled pregame-freeze path is merged, but no post-merge scheduled run has yet demonstrated a real game freeze.
 - The pre-kickoff workflow re-evaluates the existing engine using the latest downloaded source data; it is not a substitute for official last-minute inactive reports or a verified prop-market feed.
 
 ## Source files

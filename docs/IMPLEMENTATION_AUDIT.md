@@ -1,5 +1,7 @@
 # Gridiron Edge: Existing-Code Audit Against the Holistic Research Specification
 
+> **Historical static audit:** This document records the 2026-12-16 source-code review and its then-current limitations. Runtime status has since changed: the merged main commit `b1d33780` passed a live 2026 source audit and full fetch/build/Blob upload on 2026-12-17. See [the current verified project status ledger](PROJECT_STATUS.md) for exact results and remaining gaps. The static findings about incomplete holistic matchup intelligence, uncalibrated probabilities and absent sportsbook integration remain relevant unless explicitly superseded.
+
 **Repository inspected:** `jcaivano93-afk/A`  
 **Branch:** `docs/holistic-research-spec`  
 **Audit date:** 2026-12-16  
