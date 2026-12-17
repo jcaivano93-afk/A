@@ -60,7 +60,6 @@ const REQUIRED_FIELDS = {
     "passer_player_id",
     "rush_attempt",
     "qb_kneel",
-    "no_play",
     "receiver_player_id",
     "complete_pass",
     "yards_gained",
