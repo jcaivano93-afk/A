@@ -78,6 +78,14 @@ assert.equal(H.classifyGameParticipation(participant, { snapRows: [], statRow: n
 assert.equal(H.classifyGameParticipation(participant, {
   snapRows: [], statRow: { gsis_id: 'p1', stats: { receptions: 0, receiving_yards: 0 } },
 }).status, 'box_score_record_no_positive_stat');
+assert.equal(H.classifyGameParticipation(participant, {
+  snapRows: [{ gsis_id: 'p1', team: 'BUF', offense_snaps: 30, defense_snaps: 0, st_snaps: 0 }], statRow: null,
+}).status, 'team_identity_mismatch', 'matching player IDs with the wrong team must not confirm participation');
+assert.equal(H.classifyGameParticipation(participant, {
+  snapRows: [], statRow: { gsis_id: 'p1', team: 'BUF', jersey_number: 10, stats: { receptions: 0 } },
+}).status, 'team_identity_mismatch');
+assert.equal(H.hasRecordedBoxScoreProduction({ gsis_id: 'p1', jersey_number: 10, stats: { receptions: 0 } }), false,
+  'numeric metadata must not be mistaken for box-score production');
 const participation = H.auditGameParticipation([
   participant, { ...participant, gsis_id: 'p2', depth_rank: 1 },
 ], { game: [
@@ -88,5 +96,7 @@ assert.equal(participation.summary.confirmedParticipants, 2);
 assert.equal(participation.summary.depthChartRank1, 1);
 assert.equal(participation.summary.depthChartRank2, 1);
 assert.equal(participation.summary.participantDepthRankUnknown, 0);
+assert.equal(participation.summary.snapRowsWithPlayerId, 1);
+assert.equal(participation.summary.boxScoreRowsWithPlayerId, 1);
 
 console.log('PASS current-scope retrospective replay: market allowlist, grading, cutoff, missing/zero and empty coverage');
