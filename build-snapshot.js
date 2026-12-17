@@ -79,7 +79,18 @@ async function main() {
     if (frozen) allPicks[gameId] = frozen;
   }
   const ctx = {
-    fetchScoreboard: async () => (await fetch('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard')).json(),
+    fetchScoreboard: async () => {
+      try {
+        const response = await fetch('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard', {
+          signal: AbortSignal.timeout(12000),
+        });
+        if (!response.ok) throw new Error(`ESPN scoreboard HTTP ${response.status}`);
+        return await response.json();
+      } catch (error) {
+        console.warn('ESPN scoreboard unavailable; skipping live grading for this refresh:', error.message);
+        return { events: [] };
+      }
+    },
     refreshFiles: async () => sourceManifest.sources || {},
     refreshInjuryFiles: async () => ({ injuries: sourceManifest.sources?.injuries || null }),
     scheduleByGame: STATE.SCHEDULE_BY_GAME,
