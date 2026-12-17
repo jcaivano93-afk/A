@@ -1,9 +1,11 @@
 # Gridiron Edge — Data Pipeline Audit
 
+> **Historical audit note:** This document preserves the static review and its findings. Its runtime-status statements are superseded by [the current verified project status ledger](PROJECT_STATUS.md). The merged main commit `b1d33780` passed live source audit run [#49984734127](https://github.com/jcaivano93-afk/A/actions/runs/49984734127) and full refresh/build/upload run [#49984734301](https://github.com/jcaivano93-afk/A/actions/runs/49984734301) on 2026-12-17.
+
 **Reviewed:** 2026-12-17  
 **Branch:** `feature/phase1-data-integrity`  
 **Scope:** Static review of ingestion, normalization, identity joins, player/game history, defensive aggregates, snapshot generation and the available source-audit workflow.  
-**Runtime limitation:** The live `source-audit.yml` workflow is manual-dispatch only. This review did not execute a fresh full-season download or inspect the current raw 2026 CSV files. Findings below distinguish code-confirmed defects from items requiring live-data verification.
+**Historical runtime limitation at the time of the static review:** The live source audit had not yet run when this review was written. A later main-branch audit fetched all nine 2026 datasets and passed the source and cutoff checks; see the status ledger for measured results.
 
 ## Executive decision
 
@@ -144,9 +146,9 @@ nflverse documents that PBP/player stats update after game windows and that stat
 
 ## What has not been established
 
-- A fresh full-season 2026 source download was not run during this review.
-- Actual 2026 row counts, PFR-to-GSIS match rate, per-file schema hashes and game coverage have not been measured. The server now exposes snap identity counts; the manual live audit has not yet been run.
-- The current source-audit workflow is configured for manual dispatch; no new run was triggered.
+- The static review itself did not run a fresh source download; a subsequent 2026 fetch and audit did run successfully on main. Exact measured counts and coverage are recorded in `docs/PROJECT_STATUS.md`.
+- The subsequent live audit measured a 100% PFR-to-GSIS snap identity match rate for the audited source vintage, zero target-game cutoff violations, zero incomplete last-five defensive samples and zero unresolved receiving-yard mismatches.
+- The source-audit workflow supports manual dispatch and a push trigger for audited ingestion changes; run #49984734127 succeeded.
 - No claim is made that current player props, probabilities or recommendations are accurate.
 
 ## Recommendation
@@ -164,7 +166,7 @@ nflverse documents that PBP/player stats update after game windows and that stat
 
 The full-suite test expectations were updated where they encoded the old unsafe behavior (for example, treating snap-only appearances as verified zero production) or conflicted with the approved prop scope (defensive recommendations are sacks-only). The market catalog now includes the supported TD and target markets and kicker field-goal/extra-point markets, while unsupported punting markets are excluded.
 
-The one-time live 2026 source audit step was skipped. These test results validate code behavior against fixtures; they do **not** establish the real feed's PFR-to-GSIS match rate, live data coverage, source freshness, prediction accuracy, or calibrated probabilities.
+The one-time live 2026 source audit was skipped during this static review. It subsequently ran successfully on main commit `b1d33780`; see [run #49984734127](https://github.com/jcaivano93-afk/A/actions/runs/49984734127) and the status ledger for actual match rate, source row counts, cutoff results and coverage. Fixture tests still do **not** establish prediction accuracy or calibrated probabilities.
 1. `test/all-prop-markets.test.js`: expects a broad catalog including punting, tackles, TDs and defensive interceptions; current catalog does not contain all those markets.
 2. `test/defense-aggregation.test.js`: defensive sack-allowance assertion fails because the expected `ranks.LB.sacks.AAA` result is undefined.
 3. `test/prop-scope.test.js`: expects a broad candidate catalog including TDs, tackles, defensive interceptions, kicking/punting and longest-play markets; current catalog does not match those expectations.
