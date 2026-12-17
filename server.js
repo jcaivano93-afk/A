@@ -327,6 +327,15 @@ function buildLineup(gameId, team, week) {
   if (!game) throw new Error(`Unknown game ${gameId}`);
   const context = targetContextForGame(gameId);
   const roster = (STATE.WEEKLY_ROSTER_BY_GAME[gameId] || []).filter(r => r.team === team && !isExcludedPlayer(r));
+  const RoleDiscovery = require('./role-discovery');
+  const injuriesByPlayer = Object.fromEntries(roster.map(r => [String(r.gsis_id),
+    G.reconcileInjury({ injuriesRows: STATE.INJURIES, rosterRows: STATE.ROSTERS,
+      gsisId: r.gsis_id, week, kickoffIso: game.kickoff_iso })]));
+  const roleWatchlist = RoleDiscovery.discoverRoleOpportunities({
+    roster, studyPlayers: context.study.players, snapsByGame: context.snapsByGame,
+    scheduleByGame: context.scheduleByGame, injuriesByPlayer, kickoffIso: game.kickoff_iso,
+  });
+  const roleById = new Map(roleWatchlist.map(row => [row.gsis_id, row]));
   return roster.map(r => {
     const historicalSnaps = Object.entries(context.snapsByGame || {}).flatMap(([priorGameId, rows]) =>
       (rows || []).filter(s => String(s.gsis_id || s.player_id || '') === String(r.gsis_id))
@@ -341,7 +350,8 @@ function buildLineup(gameId, team, week) {
       depthRank: r.depth_rank, snapShare: latestSnap?.snap_share ?? null,
       injury: { label: inj.label, playable: inj.playable, status: inj.status },
       evidenceMode: context.study.pregameCutoff.sourceAsOfKickoff ? 'verified_pregame_source_snapshot' : 'retrospective_reconstruction',
-      nGames: sp?.nGames || 0 };
+      nGames: sp?.nGames || 0,
+      roleDiscovery: roleById.get(String(r.gsis_id)) || null };
   });
 }
 
