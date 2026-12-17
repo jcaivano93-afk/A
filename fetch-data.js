@@ -76,9 +76,9 @@ const REQUIRED_FIELDS = {
 };
 function validateSchema(name, rows) {
   const required = REQUIRED_FIELDS[name];
-  if (!required || !rows.length) return;
+  if (!rows.length) return;
   const columns = new Set(Object.keys(rows[0]));
-  const missing = required.filter(field => !columns.has(field));
+  const missing = (required || []).filter(field => !columns.has(field));
   if (missing.length) throw new Error(`${name} source schema is missing required columns: ${missing.join(', ')}`);
   if (name === 'depth_charts') {
     const hasAny = fields => fields.some(field => columns.has(field));
