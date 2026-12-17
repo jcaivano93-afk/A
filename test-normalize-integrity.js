@@ -32,6 +32,14 @@ const rows = normalizeStats([
   },
 ]);
 
+const nested = normalizeStats([
+  { gsis_id: 'nested-unknown', stats: { rushing_yards: 5, receiving_yards: '' } },
+  { gsis_id: 'nested-zero', stats: { rushing_yards: '0', receiving_yards: 0 } },
+]);
+assert.equal(nested[0].stats.receiving_yards, null, 'empty nested source values must remain unknown');
+assert.equal(nested[0].stats.rush_rec_yards, undefined, 'derived totals must not treat empty nested values as zero');
+assert.equal(nested[1].stats.rush_rec_yards, 0, 'explicit numeric zero nested values must remain zero');
+
 const known = rows[0].stats;
 assert.equal(known.anytime_td, 0);
 assert.equal(known.rush_rec_yards, 0);
