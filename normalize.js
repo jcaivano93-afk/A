@@ -40,7 +40,6 @@ const STAT_MAP = {
   defensive_interceptions: 'def_interceptions',
   passes_defended: 'def_pass_defended',
   defensive_tds: 'def_tds',
-  fumbles_lost: 'fumbles_lost_total',
   fg_attempts: 'fg_att',
   fg_long: 'fg_long',
   xp_attempts: 'pat_att',
