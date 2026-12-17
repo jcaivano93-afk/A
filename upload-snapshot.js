@@ -14,12 +14,13 @@ if (!fs.existsSync(bundle) || !fs.existsSync(path.join(ROOT, 'manifest.json'))) 
 (async () => {
   const rawData = path.join(STATE, 'raw-data.tar.gz');
   if (!fs.existsSync(rawData)) throw new Error('Validated raw-data archive is missing. Run npm run pack:data first.');
-  // Upload content-addressed pregame evidence before the state file that references it.
-  // If any archive is absent or corrupt, fail before persisting frozen state.
+  // Upload the shared immutable source-data archive first, then each game-specific
+  // evidence manifest, and only afterward persist automation state that references them.
   const automationStatePath = path.join(STATE, 'automation-state.json');
   if (fs.existsSync(automationStatePath)) {
     const automationState = JSON.parse(fs.readFileSync(automationStatePath, 'utf8'));
     const archived = new Map();
+    let sharedSourceRef = null;
     for (const [gameId, entry] of Object.entries(automationState.frozen || {})) {
       const ref = entry?.evidenceArchive;
       if (!ref) continue; // Legacy freezes remain readable but are not retroactively verifiable.
@@ -28,6 +29,17 @@ if (!fs.existsSync(bundle) || !fs.existsSync(path.join(ROOT, 'manifest.json'))) 
           ref.pathname !== `gridiron-edge/pregame-evidence/${encodeURIComponent(String(gameId))}/${ref.sha256}.json.gz`) {
         throw new Error(`Invalid immutable evidence reference for frozen game ${gameId}.`);
       }
+      const sourceRef = ref.sourceArchive;
+      if (!sourceRef || !/^[a-f0-9]{64}$/.test(String(sourceRef.sha256 || '')) ||
+          !Number.isFinite(Number(sourceRef.bytes)) || Number(sourceRef.bytes) <= 0 ||
+          sourceRef.pathname !== `gridiron-edge/pregame-source/${sourceRef.sha256}.tar.gz` ||
+          sourceRef.sourceManifestSha256 !== ref.sourceManifestSha256) {
+        throw new Error(`Invalid shared source archive reference for frozen game ${gameId}.`);
+      }
+      if (sharedSourceRef && JSON.stringify(sharedSourceRef) !== JSON.stringify(sourceRef)) {
+        throw new Error('A single snapshot build cannot reference multiple source archive versions.');
+      }
+      sharedSourceRef = sourceRef;
       const file = path.join(STATE, 'pregame-evidence', encodeURIComponent(String(gameId)), ref.sha256 + '.json.gz');
       if (!fs.existsSync(file)) throw new Error(`Staged pregame evidence archive is missing for ${gameId}.`);
       const body = fs.readFileSync(file);
@@ -35,7 +47,21 @@ if (!fs.existsSync(bundle) || !fs.existsSync(path.join(ROOT, 'manifest.json'))) 
       if (digest !== ref.sha256 || body.length !== Number(ref.bytes)) {
         throw new Error(`Staged pregame evidence archive failed integrity validation for ${gameId}.`);
       }
-      archived.set(ref.pathname, { file, body });
+      archived.set(ref.pathname, { body });
+    }
+    if (sharedSourceRef) {
+      const sourceFile = path.join(STATE, 'pregame-source.tar.gz');
+      if (!fs.existsSync(sourceFile)) throw new Error('Staged immutable pregame source archive is missing.');
+      const sourceBody = fs.readFileSync(sourceFile);
+      const sourceDigest = crypto.createHash('sha256').update(sourceBody).digest('hex');
+      if (sourceDigest !== sharedSourceRef.sha256 || sourceBody.length !== Number(sharedSourceRef.bytes)) {
+        throw new Error('Staged immutable pregame source archive failed integrity validation.');
+      }
+      // The pathname is content-addressed: re-uploading it can only write the
+      // exact same bytes after the SHA-256 and byte-count checks above.
+      await put(sharedSourceRef.pathname, sourceBody, { access: 'private', token, addRandomSuffix: false,
+        allowOverwrite: true, contentType: 'application/gzip', cacheControlMaxAge: 60 });
+      console.log(`Uploaded content-addressed source archive ${sharedSourceRef.pathname} (${(sourceBody.length / 1024 / 1024).toFixed(2)} MB).`);
     }
     for (const [pathname, item] of archived) {
       await put(pathname, item.body, { access: 'private', token, addRandomSuffix: false,
