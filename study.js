@@ -301,14 +301,23 @@ function buildPlayerTendencies({ stats, snapsByGame, scheduleByGame, cutoffWeek 
       const wSum = weights.reduce((a, b) => a + b, 0);
       const wMean = wSum ? values.reduce((a, v, i) => a + v * weights[i], 0) / wSum : mean(values);
       const rawMean = mean(values);
-      const last5 = values.slice(-5);
-      const slope = linregSlope(last5);
+      const last5Games = p.games.slice(-5);
+      const last5 = last5Games.map(game => {
+        const value = game.stats[stat];
+        return value != null && value !== '' && Number.isFinite(Number(value)) ? Number(value) : null;
+      });
+      const recentValues = last5.filter(value => value != null);
+      const last5Complete = last5Games.length === 5 && recentValues.length === 5;
+      const recentMean = mean(recentValues);
+      const slope = last5Complete ? linregSlope(recentValues) : null;
       tendencies[stat] = {
         n: values.length, mean: +rawMean.toFixed(2), weightedMean: +wMean.toFixed(2),
         median: +median(values).toFixed(2), low: Math.min(...values), high: Math.max(...values),
-        last5, last5Mean: +mean(last5).toFixed(2),
-        last5vsSeason: rawMean ? +((mean(last5) - rawMean) / rawMean).toFixed(3) : null,
-        trend: trendLabel(slope, rawMean), slope: +slope.toFixed(3),
+        last5, last5N: recentValues.length, last5AppearanceN: last5Games.length,
+        last5Complete, last5Mean: recentMean != null ? +recentMean.toFixed(2) : null,
+        last5vsSeason: rawMean && recentMean != null ? +((recentMean - rawMean) / rawMean).toFixed(3) : null,
+        trend: last5Complete ? trendLabel(slope, rawMean) : 'unknown',
+        slope: slope != null ? +slope.toFixed(3) : null,
         roleChange, recentSnapShare: recentSnap, earlierSnapShare: earlierSnap,
       };
     }
@@ -340,14 +349,20 @@ function buildLongestReceptionTendencies({ players, pbp, cutoffWeek }) {
 
   for (const [id, player] of Object.entries(players || {})) {
     const games = player.fullGames || [];
+    const valueByGame = new Map();
     const observations = games.map(game => {
       const key = `${id}|${game.game_id}`;
       const receptions = game.stats?.receptions;
       const observedCatches = catchesByPlayerGame.get(key) || 0;
       if (receptions == null || receptions === '' || !Number.isFinite(Number(receptions))) return null;
-      if (Number(receptions) === 0 && observedCatches === 0) return { week: Number(game.week), value: 0 };
+      if (Number(receptions) === 0 && observedCatches === 0) {
+        valueByGame.set(game.game_id, 0);
+        return { week: Number(game.week), value: 0 };
+      }
       if (Number(receptions) > 0 && observedCatches === Number(receptions) && longestByPlayerGame.has(key)) {
-        return { week: Number(game.week), value: longestByPlayerGame.get(key) };
+        const value = longestByPlayerGame.get(key);
+        valueByGame.set(game.game_id, value);
+        return { week: Number(game.week), value };
       }
       return null;
     }).filter(Boolean);
@@ -359,15 +374,21 @@ function buildLongestReceptionTendencies({ players, pbp, cutoffWeek }) {
     const weightedMean = weightSum
       ? values.reduce((sum, value, i) => sum + value * weights[i], 0) / weightSum
       : mean(values);
-    const last5 = values.slice(-5);
+    const last5Games = games.slice(-5);
+    const last5 = last5Games.map(game => valueByGame.has(game.game_id) ? valueByGame.get(game.game_id) : null);
+    const recentValues = last5.filter(value => value != null);
+    const last5Complete = last5Games.length === 5 && recentValues.length === 5;
+    const recentMean = mean(recentValues);
     const seasonMean = mean(values);
-    const slope = linregSlope(last5);
+    const slope = last5Complete ? linregSlope(recentValues) : null;
     player.tendencies.longest_reception = {
       n: values.length, mean: +seasonMean.toFixed(2), weightedMean: +weightedMean.toFixed(2),
       median: +median(values).toFixed(2), low: Math.min(...values), high: Math.max(...values),
-      last5, last5Mean: +mean(last5).toFixed(2),
-      last5vsSeason: seasonMean ? +((mean(last5) - seasonMean) / seasonMean).toFixed(3) : null,
-      trend: trendLabel(slope, seasonMean), slope: +slope.toFixed(3),
+      last5, last5N: recentValues.length, last5AppearanceN: last5Games.length, last5Complete,
+      last5Mean: recentMean != null ? +recentMean.toFixed(2) : null,
+      last5vsSeason: seasonMean && recentMean != null ? +((recentMean - seasonMean) / seasonMean).toFixed(3) : null,
+      trend: last5Complete ? trendLabel(slope, seasonMean) : 'unknown',
+      slope: slope != null ? +slope.toFixed(3) : null,
       roleChange: player.roleChange,
       recentSnapShare: player.tendencies.snap_share?.recentMean ?? player.tendencies.snap_share?.weightedMean ?? null,
       earlierSnapShare: player.tendencies.snap_share?.weightedMean ?? null,
@@ -398,13 +419,21 @@ function buildLongestPlayTendencies({ players, pbp, cutoffWeek }) {
   }
 
   const make = (map, counts, games, id, sourceStat) => {
+    const valueByGame = new Map();
     const observations = games.map(game => {
       const key = `${id}|${game.game_id}`;
       const expected = game.stats?.[sourceStat];
       const observed = counts.get(key) || 0;
       if (expected == null || expected === '' || !Number.isFinite(Number(expected))) return null;
-      if (Number(expected) === 0 && observed === 0) return { week: Number(game.week), value: 0 };
-      if (Number(expected) > 0 && observed === Number(expected) && map.has(key)) return { week: Number(game.week), value: map.get(key) };
+      if (Number(expected) === 0 && observed === 0) {
+        valueByGame.set(game.game_id, 0);
+        return { week: Number(game.week), value: 0 };
+      }
+      if (Number(expected) > 0 && observed === Number(expected) && map.has(key)) {
+        const value = map.get(key);
+        valueByGame.set(game.game_id, value);
+        return { week: Number(game.week), value };
+      }
       return null;
     }).filter(Boolean);
     if (!observations.length) return null;
@@ -414,11 +443,19 @@ function buildLongestPlayTendencies({ players, pbp, cutoffWeek }) {
     const total = weights.reduce((a,b) => a+b, 0);
     const avg = mean(series);
     const weighted = total ? series.reduce((a,v,i) => a+v*weights[i],0)/total : avg;
-    const last5 = series.slice(-5), last5Mean = mean(last5), slope = linregSlope(last5);
+    const last5Games = games.slice(-5);
+    const last5 = last5Games.map(game => valueByGame.has(game.game_id) ? valueByGame.get(game.game_id) : null);
+    const recentValues = last5.filter(value => value != null);
+    const last5Complete = last5Games.length === 5 && recentValues.length === 5;
+    const last5Mean = mean(recentValues);
+    const slope = last5Complete ? linregSlope(recentValues) : null;
     return { n: series.length, mean: +avg.toFixed(2), weightedMean: +weighted.toFixed(2),
       median: +median(series).toFixed(2), low: Math.min(...series), high: Math.max(...series),
-      last5, last5Mean: +last5Mean.toFixed(2), last5vsSeason: avg ? +((last5Mean-avg)/avg).toFixed(3) : null,
-      trend: trendLabel(slope, avg), slope: +slope.toFixed(3), roleChange: false };
+      last5, last5N: recentValues.length, last5AppearanceN: last5Games.length, last5Complete,
+      last5Mean: last5Mean != null ? +last5Mean.toFixed(2) : null,
+      last5vsSeason: avg && last5Mean != null ? +((last5Mean-avg)/avg).toFixed(3) : null,
+      trend: last5Complete ? trendLabel(slope, avg) : 'unknown',
+      slope: slope != null ? +slope.toFixed(3) : null, roleChange: false };
   };
 
   for (const [id, player] of Object.entries(players || {})) {
