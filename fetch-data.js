@@ -17,7 +17,7 @@ const URLS = {
   ftn_charting: `https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_${SEASON}.csv`,
   players: 'https://github.com/nflverse/nflverse-data/releases/download/players/players.csv.gz',
 };
-const PBP_FIELDS = ['game_id','season','season_type','week','play_id','posteam','defteam','play_type','touchdown','rush_touchdown','pass_touchdown','runner_player_id','rusher_player_id','receiver_player_id','passer_player_id','pass_attempt','complete_pass','yards_gained','receiving_yards','lateral_reception','lateral_receiver_player_id','lateral_receiving_yards','yardline_100'];
+const PBP_FIELDS = ['game_id','season','season_type','week','play_id','posteam','defteam','play_type','touchdown','rush_touchdown','pass_touchdown','runner_player_id','rusher_player_id','receiver_player_id','passer_player_id','pass_attempt','rush_attempt','complete_pass','yards_gained','receiving_yards','lateral_reception','lateral_receiver_player_id','lateral_receiving_yards','yardline_100'];
 const FTN_FIELDS = ['game_id','season','week','play_id','coverage_scheme','defender_id'];
 const PLAYER_FIELDS = ['gsis_id','espn_id','pfr_id','display_name','short_name','position','latest_team'];
 // 2026 nflverse depth charts are timestamped snapshots (dt), not week-keyed rows.
@@ -43,7 +43,10 @@ const REQUIRED_FIELDS = {
     "rushing_yards",
     "receptions",
     "targets",
-    "receiving_yards"
+    "receiving_yards",
+    "def_sacks",
+    "fg_made",
+    "fg_att"
   ],
   "pbp": [
     "game_id",
@@ -53,6 +56,9 @@ const REQUIRED_FIELDS = {
     "posteam",
     "defteam",
     "play_type",
+    "rusher_player_id",
+    "passer_player_id",
+    "rush_attempt",
     "receiver_player_id",
     "complete_pass",
     "yards_gained",

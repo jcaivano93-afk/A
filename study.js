@@ -520,38 +520,54 @@ function buildLongestReceptionTendencies({ players, pbp, cutoffWeek }) {
 }
 
 function buildLongestPlayTendencies({ players, pbp, cutoffWeek }) {
-  const rush = new Map(), pass = new Map(), rushCounts = new Map(), completionCounts = new Map();
+  const rush = new Map(), pass = new Map();
+  const rushCounts = new Map(), completionCounts = new Map();
+  const rushYardCounts = new Map(), completionYardCounts = new Map();
   for (const play of pbp || []) {
     if (!play || Number(play.week) > cutoffWeek || !play.game_id) continue;
-    if (play.yards_gained == null || play.yards_gained === '') continue;
-    const yards = Number(play.yards_gained);
-    if (!Number.isFinite(yards)) continue;
     const runner = play.runner_player_id || play.rusher_player_id;
-    if (runner && (play.play_type === 'run' || Number(play.rush_attempt) === 1)) {
+    // The explicit nflverse rush_attempt flag is authoritative. Only use
+    // play_type as a compatibility fallback for older source files that do
+    // not contain the field at all.
+    const hasRushAttemptFlag = play.rush_attempt != null && play.rush_attempt !== '';
+    const isRushAttempt = hasRushAttemptFlag
+      ? Number(play.rush_attempt) === 1
+      : play.play_type === 'run';
+    if (runner && isRushAttempt) {
       const key = `${runner}|${play.game_id}`;
       rushCounts.set(key, (rushCounts.get(key) || 0) + 1);
-      rush.set(key, Math.max(rush.get(key) ?? -Infinity, yards));
+      const yards = play.yards_gained;
+      if (yards != null && yards !== '' && Number.isFinite(Number(yards))) {
+        rushYardCounts.set(key, (rushYardCounts.get(key) || 0) + 1);
+        rush.set(key, Math.max(rush.get(key) ?? -Infinity, Number(yards)));
+      }
     }
     const passer = play.passer_player_id;
     if (passer && Number(play.complete_pass) === 1) {
       const key = `${passer}|${play.game_id}`;
       completionCounts.set(key, (completionCounts.get(key) || 0) + 1);
-      pass.set(key, Math.max(pass.get(key) ?? -Infinity, yards));
+      const yards = play.yards_gained;
+      if (yards != null && yards !== '' && Number.isFinite(Number(yards))) {
+        completionYardCounts.set(key, (completionYardCounts.get(key) || 0) + 1);
+        pass.set(key, Math.max(pass.get(key) ?? -Infinity, Number(yards)));
+      }
     }
   }
 
-  const make = (map, counts, games, id, sourceStat) => {
+  const make = (map, counts, yardCounts, games, id, sourceStat) => {
     const valueByGame = new Map();
     const observations = games.map(game => {
       const key = `${id}|${game.game_id}`;
       const expected = game.stats?.[sourceStat];
       const observed = counts.get(key) || 0;
+      const knownYards = yardCounts.get(key) || 0;
       if (expected == null || expected === '' || !Number.isFinite(Number(expected))) return null;
       if (Number(expected) === 0 && observed === 0) {
         valueByGame.set(game.game_id, 0);
         return { week: Number(game.week), value: 0 };
       }
-      if (Number(expected) > 0 && observed === Number(expected) && map.has(key)) {
+      if (Number(expected) > 0 && observed === Number(expected)
+        && knownYards === Number(expected) && map.has(key)) {
         const value = map.get(key);
         valueByGame.set(game.game_id, value);
         return { week: Number(game.week), value };
@@ -584,12 +600,12 @@ function buildLongestPlayTendencies({ players, pbp, cutoffWeek }) {
     const games = player.fullGames || [];
     if (!games.length) continue;
     if (['QB','RB','WR','TE','FB'].includes(player.position)) {
-      const tendency = make(rush, rushCounts, games, id, 'rush_attempts');
+      const tendency = make(rush, rushCounts, rushYardCounts, games, id, 'rush_attempts');
       if (tendency) player.tendencies.longest_rush = tendency;
       else delete player.tendencies.longest_rush;
     }
     if (player.position === 'QB') {
-      const tendency = make(pass, completionCounts, games, id, 'completions');
+      const tendency = make(pass, completionCounts, completionYardCounts, games, id, 'completions');
       if (tendency) {
         player.tendencies.longest_pass = tendency;
         player.tendencies.longest_completion = tendency;
