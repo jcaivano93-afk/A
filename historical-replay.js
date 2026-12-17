@@ -294,7 +294,7 @@ function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes })
     weights: DEFAULT_WEIGHTS,
     gameCtx: { roof: game.roof, spread: game.spread_line, homeTeam: game.home_team, awayTeam: game.away_team },
     tdContext: target.tdContext, pbpByGame: target.pbpByGame, ftnByGame: target.ftnByGame,
-    playersByGsis: STATE.PLAYERS_BY_GSIS }) : null;
+    playersByGsis: STATE.PLAYERS_BY_GSIS, skipGoodUpto: true }) : null;
   const candidates = pick?.candidateProps?.length ? pick.candidateProps : (pick ? [pick] : []);
   const actualByPlayer = new Map((statsByGame[game.game_id] || []).map(row => [String(row.gsis_id || ''), row]));
   const records = candidates.map((candidate, index) => {
@@ -393,6 +393,7 @@ async function main() {
       'All generated thresholds are model reference thresholds, not sportsbook lines. Hit rates are not calibrated probabilities or ROI.',
       'Candidate records from the same game/player are correlated and are not independent betting opportunities.',
       'The current candidate ranker orders by historical-consistency evidence; default matchup-adjustment weights are all zero. This replay does not validate the predictive value of opponent adjustments.',
+      'The optional good-up-to threshold scan is skipped because it does not affect candidate ranking or the recommended side.',
       'Default model weights are used; no tuned weights or post-season fit is loaded.',
     ],
     games: replayed,
