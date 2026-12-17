@@ -12,7 +12,9 @@ function mean(a) { const values = (a || []).filter(isKnownNumber).map(Number); r
 
 function usualNumber(last5, prop) {
   if (!last5 || !last5.length) return null;
-  const threshold = Math.ceil(median(last5) * 2) / 2;
+  const med = median(last5);
+  if (med == null) return null;
+  const threshold = Math.ceil(med * 2) / 2;
   return threshold === 0 && COUNT_PROPS.has(prop) ? 0.5 : threshold;
 }
 
@@ -42,7 +44,7 @@ function computeSd(last5, meanVal, prop) {
 
 function empiricalSideRate(tendency, threshold, side) {
   const values = (tendency.last5 || []).filter(isKnownNumber).map(Number);
-  if (!values.length || !Number.isFinite(Number(threshold))) return 0.5;
+  if (!values.length || !isKnownNumber(threshold)) return 0.5;
   // Pushes are excluded from both sides, matching the grading rules.
   const decisive = values.filter(v => v !== Number(threshold));
   if (!decisive.length) return 0.5;
