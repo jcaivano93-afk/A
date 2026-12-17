@@ -1,0 +1,20 @@
+'use strict';
+const assert = require('node:assert/strict');
+const P = require('./picks');
+
+assert.equal(P.usualNumber([0, 0, 0, 0, 0], 'receiving_yards'), 0,
+  'zero-yard receiving history must not manufacture a positive line');
+assert.equal(P.usualNumber([0, 0, 0, 0, 0], 'pass_tds'), 0.5,
+  'count props use a half-unit line when the median is zero');
+assert.equal(P.rawChanceOver('receiving_yards', 50, { last5: [100, 100, 0, 0, 0] }), 4 / 9,
+  'side rate must be smoothed from actual last-five outcomes');
+assert.equal(P.anytimeTdChance({ last5: [0, 0, 0, 0, 0] }), 2 / 9,
+  'TD probability must not be inferred as near-certain from a faulty mean');
+
+const rejected = P.buildCandidate({
+  player: { position: 'WR', team: 'AAA' },
+  prop: 'receiving_yards',
+  studyPlayer: { tendencies: { receiving_yards: { n: 5, last5: [0, 0, 0, 0, 0] } } },
+});
+assert.equal(rejected, null, 'zero-production players must be rejected');
+console.log('PASS pick-engine regression tests (5)');
