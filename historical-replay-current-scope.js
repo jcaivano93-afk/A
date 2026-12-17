@@ -321,6 +321,14 @@ function initializeHistoricalState() {
   } };
 }
 
+function buildDepthChartLinkageAudit(raw) {
+  if (!raw || !Array.isArray(raw.weekly_rosters) || !Array.isArray(raw.depth_charts)) {
+    throw new Error('Depth-chart linkage audit requires raw weekly_rosters and depth_charts datasets.');
+  }
+  const inScope = rows => rows.filter(row => Number(row.week) >= FIRST_WEEK && Number(row.week) <= LAST_WEEK);
+  return auditDepthChartLinkage(inScope(raw.weekly_rosters), inScope(raw.depth_charts));
+}
+
 function sourceFieldProfile(rows = []) {
   const keys = new Set(), populated = {};
   for (const row of rows) for (const [key,value] of Object.entries(row || {})) {
@@ -501,7 +509,7 @@ function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes })
 
 async function main() {
   const initialized = initializeHistoricalState();
-  const { STATE, targetContextForGame, statsByGame, indexes, manifest, sourceVintage } = initialized;
+  const { STATE, targetContextForGame, statsByGame, indexes, manifest, sourceVintage, raw } = initialized;
   const scheduledGamesInScope = Object.values(STATE.SCHEDULE_BY_GAME).filter(game =>
     Number(game.week) >= FIRST_WEEK && Number(game.week) <= LAST_WEEK);
   const games = scheduledGamesInScope.filter(completed)
@@ -568,7 +576,7 @@ async function main() {
     methods,
     rankingValidation,
     activeMarketScope: require('./prop-catalog').ACTIVE_RESEARCH_PROPS_BY_POS,
-    depthChartLinkageAudit: auditDepthChartLinkage(raw.weekly_rosters.filter(r => Number(r.week) >= FIRST_WEEK && Number(r.week) <= LAST_WEEK), raw.depth_charts.filter(r => Number(r.week) >= FIRST_WEEK && Number(r.week) <= LAST_WEEK)),
+    depthChartLinkageAudit: buildDepthChartLinkageAudit(raw),
     eligibilityGate: 'current production four-usable-appearance gate; no global relaxation',
     bySide: groupedSummaries(candidates, row => row.recommendedSide),
     byPosition: groupedSummaries(candidates, row => row.position),
@@ -663,5 +671,5 @@ if (require.main === module) {
   catch (error) { console.error('Historical replay failed:', error); process.exit(1); }
 }
 
-module.exports = { auditDepthChartLinkage, sourceFieldProfile, completed, gradeCandidate, summarize, aggregate, groupedSummaries, historicalScheduleForTarget, actualValueForProp, assertCutoff, replayGame, filterActiveCandidates, numericSnapTotal, hasRecordedBoxScoreProduction, classifyGameParticipation, auditGameParticipation };
+module.exports = { auditDepthChartLinkage, buildDepthChartLinkageAudit, sourceFieldProfile, completed, gradeCandidate, summarize, aggregate, groupedSummaries, historicalScheduleForTarget, actualValueForProp, assertCutoff, replayGame, filterActiveCandidates, numericSnapTotal, hasRecordedBoxScoreProduction, classifyGameParticipation, auditGameParticipation };
 
