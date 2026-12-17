@@ -19,7 +19,7 @@ const A = require('./automation');
   const futureKickoff = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
   const freshEvidence = { ok: true, validated: true, source: 'nflverse injuries',
     url: 'https://example.test/injuries.csv', fetchedAt: new Date().toISOString(), rows: 100,
-    targetWeek: 15, rosterSource: 'nflverse weekly_rosters', rosterFetchedAt: new Date().toISOString(), rosterRows: 100 };
+    targetWeek: 15, rosterSource: 'nflverse weekly_rosters', rosterUrl: 'https://example.test/rosters.csv', rosterFetchedAt: new Date().toISOString(), rosterRows: 100, targetTeams: ['TB','NO'], teamCoverage: { TB: 50, NO: 50 } };
   await assert.rejects(
     A.runPreKickoff({
       scheduleByGame: { [mismatchId]: { game_id: mismatchId, week: 15, kickoff_iso: '2026-12-20T18:00:00.000Z' } },
