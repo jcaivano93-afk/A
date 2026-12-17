@@ -69,11 +69,12 @@ function gamesForWeek(week) {
 function resultsForWeek(week) {
   const results = [];
   for (const g of Object.values(STATE.SCHEDULE_BY_GAME).filter(x => Number(x.week) === week)) {
-    const pick = A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id];
-    if (!pick || !pick.gradedAt) continue;
+    const pick = A.frozenPick(g.game_id), grade = A.gradeForGame(g.game_id);
+    if (!pick || !grade) continue;
     results.push({ gameId: g.game_id, matchup: `${g.away_team} @ ${g.home_team}`,
       pick: { player: pick.player, prop: pick.prop, usualNumber: pick.usualNumber, projection: pick.projection,
-        actual: pick.actual, hit: pick.hit, missLabel: pick.missLabel, chance: pick.chance } });
+        actual: grade.actual, hit: grade.hit, missLabel: grade.missLabel,
+        historicalSideRate: pick.recommendedSide === 'under' ? pick.chanceUnder : pick.chance } });
   }
   return { week, results };
 }
@@ -168,8 +169,10 @@ async function main() {
       heldForVerification: weekAudits.filter(a => a.reviewRequired).length, audits: weekAudits });
   }
   const allResults = [];
-  for (const [gameId, p] of Object.entries(allPicks)) {
-    if (p.gradedAt) allResults.push({ week: p.week, hit: p.hit, chance: p.chance });
+  for (const game of Object.values(STATE.SCHEDULE_BY_GAME)) {
+    const pick = A.frozenPick(game.game_id), grade = A.gradeForGame(game.game_id);
+    if (pick && grade) allResults.push({ week: pick.week, hit: grade.hit,
+      historicalSideRate: pick.recommendedSide === 'under' ? pick.chanceUnder : pick.chance });
   }
   write('results/all.json', allResults);
   write('state.json', { currentWeek: STATE.CURRENT_WEEK, phase: phaseFor(STATE.CURRENT_WEEK),
