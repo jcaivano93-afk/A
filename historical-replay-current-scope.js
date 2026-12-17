@@ -638,6 +638,16 @@ async function main() {
   const holdoutRows = candidates.filter(row => row.week >= HOLDOUT_START_WEEK && row.week <= HOLDOUT_END_WEEK);
   const methods = aggregate(candidates);
   const restrictedMethods = aggregate(holdoutRows);
+  const bettingUniverseTotals = replayed.reduce((out, game) => {
+    for (const [key, value] of Object.entries(game.bettingUniverse || {})) {
+      if (typeof value === 'number') out[key] = (out[key] || 0) + value;
+      else if (key === 'byPosition' || key === 'excluded') {
+        out[key] ||= {};
+        for (const [subKey, subValue] of Object.entries(value || {})) out[key][subKey] = (out[key][subKey] || 0) + subValue;
+      }
+    }
+    return out;
+  }, {});
   const rankingValidation = {
     allWeeks: {
       rankedCandidates: methods.model_recommended.topRanked.candidates,
@@ -700,6 +710,7 @@ async function main() {
       cutoffFailures: 0,
       totalEligiblePlayers: replayed.reduce((n,x)=>n+x.eligiblePlayerCount,0),
       totalRosterRows: replayed.reduce((n,x)=>n+x.rosterCount,0),
+      bettingUniverse: bettingUniverseTotals,
       totalConfirmedParticipants: replayed.reduce((n,x)=>n+(x.participantCount || 0),0),
       participation: replayed.reduce((out,x)=>{ for(const [k,v] of Object.entries(x.participationAudit || {})) out[k]=(out[k]||0)+v; return out; },{}),
       holds: replayed.reduce((out,x)=>{ for(const [k,v] of Object.entries(x.holds)) out[k]=(out[k]||0)+v; return out; },{}) },
@@ -711,6 +722,8 @@ async function main() {
       'Weeks 11–14 use the repository restricted-history cutoff (history capped at Week 10), but are not an untouched holdout because the implementation was developed after those games and some outcomes were previously examined.',
       'Weeks 1–10 are development replay, not an untouched blind test. Prior development exposure to some season results is known.',
       'Target-game snaps and box-score production are postgame diagnostics only; they do not select or exclude historical pregame candidates. Participation evidence is reported separately to audit weekly-roster coverage.',
+      'The betting research universe is position-aware: one pregame-identified starting QB per team; RB/WR/TE with prior offensive snaps in their last five recorded appearances or pregame depth rank 1; offensive linemen and unrelated roster positions are excluded from prop research.',
+      'Defenders with prior defensive snaps and depth-rank-1 kickers are reported in separate market-watch pools. They are not assumed to have sportsbook markets; an actual sportsbook listing must be verified before researching a sack or field-goal prop.',
       'Depth-chart rank is retained as contextual evidence for participants; it is not used alone to infer actual participation.',
       'A player with no snap or box-score evidence is classified as no participation evidence, not conclusively inactive; incomplete source coverage remains a limitation.',
       'Availability is fail-closed: out, doubtful, questionable and unknown statuses are not treated as healthy; missing injury records remain unknown.',
