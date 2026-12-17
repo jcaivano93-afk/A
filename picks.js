@@ -44,7 +44,7 @@ function computeSd(last5, meanVal, prop) {
 
 function empiricalSideRate(tendency, threshold, side) {
   const values = (tendency.last5 || []).filter(isKnownNumber).map(Number);
-  if (!values.length || !isKnownNumber(threshold)) return 0.5;
+  if (!values.length || !isKnownNumber(threshold)) return null;
   // Pushes are excluded from both sides, matching the grading rules.
   const decisive = values.filter(v => v !== Number(threshold));
   if (!decisive.length) return 0.5;
@@ -60,6 +60,7 @@ function rawChanceUnder(prop, threshold, tendency) {
 }
 
 function blendWithTrust(raw, propTrust, prop) {
+  if (raw == null || !Number.isFinite(Number(raw))) return null;
   const t = (propTrust && propTrust[prop] && propTrust[prop].trust) ?? 0.5;
   const scaled = 0.5 + (raw - 0.5) * (t / 0.5);
   return Math.max(0.02, Math.min(0.98, scaled));
@@ -67,7 +68,7 @@ function blendWithTrust(raw, propTrust, prop) {
 
 function anytimeTdChance(tendency) {
   const values = (tendency.last5 || []).filter(isKnownNumber).map(Number);
-  if (!values.length) return 0.5;
+  if (!values.length) return null;
   const hits = values.filter(v => v > 0).length;
   return (hits + 2) / (values.length + 4);
 }
