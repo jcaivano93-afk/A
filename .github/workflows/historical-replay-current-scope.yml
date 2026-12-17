@@ -6,6 +6,10 @@ on:
     branches: [main]
     paths:
       - 'historical-replay-current-scope.js'
+      - 'prop-catalog.js'
+      - 'normalize.js'
+      - 'test/depth-chart-normalization.test.js'
+      - 'test-historical-replay-current-scope.js'
       - '.github/workflows/historical-replay-current-scope.yml'
   workflow_dispatch:
 
