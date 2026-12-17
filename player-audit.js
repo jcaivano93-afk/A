@@ -3,7 +3,7 @@
 const OUT_STATUSES = new Set(['Out', 'IR', 'PUP', 'Suspended', 'Doubtful', 'Inactive']);
 
 function average(values) {
-  const xs = values.filter(v => Number.isFinite(Number(v))).map(Number);
+  const xs = values.filter(v => v !== null && v !== undefined && v !== '' && Number.isFinite(Number(v))).map(Number);
   return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
 }
 
@@ -32,7 +32,8 @@ function auditPlayer({ player, studyPlayer, snapsByGame = {}, rosterHistory = []
   const currentRoster = rosterHistory.find(r => String(r.gsis_id) === id && Number(r.week) === Number(week)) || player;
   const currentTeam = currentRoster.team || currentRoster.club || player.team || null;
   const currentWeekSnap = snapRows.find(s => Number(s.week) === Number(week)) || null;
-  const currentSnapCount = Number(currentWeekSnap?.offense_snaps ?? currentWeekSnap?.offensive_snaps ?? 0);
+  const currentSnapRaw = currentWeekSnap?.offense_snaps ?? currentWeekSnap?.offensive_snaps;
+  const currentSnapCount = currentSnapRaw == null || currentSnapRaw === '' ? null : Number(currentSnapRaw);
   const flags = [];
 
   if (!studyPlayer || games.length < 3) flags.push({ code: 'short_history', severity: 'review', detail: `Only ${games.length} verified player game appearances are in the study history.` });
