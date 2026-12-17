@@ -167,3 +167,12 @@ async function importFreeSample({ fetchImpl = globalThis.fetch, outputPath = 'da
 }
 
 module.exports = { SAMPLE_START, SAMPLE_END, MARKET_MAP, normalizeOddsGapSample, validateSampleEnvelope, importFreeSample, closeResult };
+
+if (require.main === module) {
+  importFreeSample().then(summary => {
+    process.stdout.write(JSON.stringify(summary, null, 2) + '\n');
+  }).catch(error => {
+    process.stderr.write(`Odds Gap sample import failed: ${error.message}\n`);
+    process.exitCode = 1;
+  });
+}
