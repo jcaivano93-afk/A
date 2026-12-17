@@ -1,6 +1,7 @@
 'use strict';
 
 function phaseFor(week, frozenCount = 0) {
+  if (week == null || String(week).trim() === '') return 'Status unavailable';
   const w = Number(week);
   if (!Number.isFinite(w)) return 'Status unavailable';
   if (w <= 3) return 'Study only';
