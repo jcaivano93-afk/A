@@ -120,6 +120,10 @@ function buildCandidate({ player, prop, studyPlayer, propTrust, injury, defenseR
   const tendency = studyPlayer.tendencies[prop];
   if (!tendency || tendency.n < 4) return null;
   const recent = (tendency.last5 || []).filter(v => Number.isFinite(Number(v))).map(Number);
+  // A sack under at 0.5 is not a useful candidate when the defender has no
+  // sacks in any of his last five appearances: this otherwise dominates the
+  // slate as a trivial 5/5 under despite negligible pass-rush production.
+  if (prop === 'sacks' && recent.filter(v => v > 0).length === 0) return null;
   // Reject thin appearance logs, zero/negative reference lines, and players
   // without repeatable recent involvement. Do not turn a zero median into a pick.
   if (recent.length < 4) return null;
@@ -165,7 +169,7 @@ function buildCandidate({ player, prop, studyPlayer, propTrust, injury, defenseR
   const recommendedSide = chance >= chanceUnder ? 'over' : 'under';
   const bestSideChance = Math.max(chance, chanceUnder);
   const goodUpto = findGoodUpto(prop, tAdj, propTrust);
-  return { player, prop, usualNumber: usual, chance: +chance.toFixed(3), chanceUnder: +chanceUnder.toFixed(3), recommendedSide, bestSideChance: +bestSideChance.toFixed(3), projection: +projection.toFixed(2), goodUpto, label: labelFor(Math.max(chance, 1 - chance)), last5: tendency.last5, seasonMean: tendency.mean, last5Mean: tendency.last5Mean, n: tendency.n, trend: tendency.trend, roleChange: tendency.roleChange, defenseRank, ...helpsAndHurts({ player, tendency, prop, defenseRank, injury, gameCtx }) };
+  return { player, prop, usualNumber: usual, chance: +chance.toFixed(3), chanceUnder: +chanceUnder.toFixed(3), recommendedSide, bestSideChance: +bestSideChance.toFixed(3), projection: +projection.toFixed(2), goodUpto, label: labelFor(bestSideChance), last5: tendency.last5, seasonMean: tendency.mean, last5Mean: tendency.last5Mean, n: tendency.n, trend: tendency.trend, roleChange: tendency.roleChange, defenseRank, ...helpsAndHurts({ player, tendency, prop, defenseRank, injury, gameCtx }) };
 }
 
 function pickGame({ gameId, study, propTrust, eligiblePlayers, gameCtx, tdContext, weights, pbpByGame, ftnByGame, playersByGsis }) {
