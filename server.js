@@ -351,9 +351,13 @@ app.get('/api/results/:week', (req, res) => {
   const week = Number(req.params.week);
   const results = [];
   for (const g of Object.values(STATE.SCHEDULE_BY_GAME).filter(x => x.week === week)) {
-    const pick = A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id];
-    if (!pick || !pick.gradedAt) continue;
-    results.push({ gameId: g.game_id, matchup: `${g.away_team} @ ${g.home_team}`, pick: { player: pick.player, prop: pick.prop, usualNumber: pick.usualNumber, projection: pick.projection, actual: pick.actual, hit: pick.hit, missLabel: pick.missLabel, chance: pick.chance } });
+    const pick = A.frozenPick(g.game_id);
+    const grade = A.gradeForGame(g.game_id);
+    if (!pick || !grade) continue;
+    results.push({ gameId: g.game_id, matchup: `${g.away_team} @ ${g.home_team}`,
+      pick: { player: pick.player, prop: pick.prop, usualNumber: pick.usualNumber,
+        projection: pick.projection, actual: grade.actual, hit: grade.hit, missLabel: grade.missLabel,
+        historicalSideRate: pick.recommendedSide === 'under' ? pick.chanceUnder : pick.chance } });
   }
   res.json({ week, results });
 });
@@ -361,8 +365,9 @@ app.get('/api/results/:week', (req, res) => {
 app.get('/api/results/all', (req, res) => {
   const out = [];
   for (const game of Object.values(STATE.SCHEDULE_BY_GAME)) {
-    const p = A.frozenPick(game.game_id) || STATE.PICKS_BY_GAME[game.game_id];
-    if (p?.gradedAt) out.push({ week: p.week, hit: p.hit, chance: p.chance });
+    const pick = A.frozenPick(game.game_id), grade = A.gradeForGame(game.game_id);
+    if (pick && grade) out.push({ week: pick.week, hit: grade.hit,
+      historicalSideRate: pick.recommendedSide === 'under' ? pick.chanceUnder : pick.chance });
   }
   res.json(out);
 });
