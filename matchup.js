@@ -5,10 +5,12 @@ function isKnownNumber(value) {
 function median(a) { const values = (a || []).filter(isKnownNumber).map(Number); if (!values.length) return null; const s = values.sort((x, y) => x - y); const m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
 function buildAllProps({ player, sp, pick, study }) {
   const PROP_MAP = {
-    QB: ['passing_yards','pass_tds','pass_rush_yards','interceptions','longest_completion','rushing_yards','longest_rush','rush_attempts','anytime_td'],
-    RB: ['rushing_yards','longest_rush','rush_attempts','receiving_yards','rush_rec_yards','anytime_td'],
-    WR: ['receiving_yards','rush_rec_yards','anytime_td'], TE: ['receiving_yards','rush_rec_yards','anytime_td'],
-    K: ['fg_made','kicking_points','xp_made'], EDGE: ['sacks'], DE: ['sacks'], DT: ['sacks'], OLB: ['sacks'], LB: ['sacks'],
+    QB: ['passing_yards','passing_tds','pass_rush_yards','interceptions','longest_pass','rushing_yards','rushing_tds','longest_rush','rush_attempts','anytime_td'],
+    RB: ['rushing_yards','rushing_tds','longest_rush','rush_attempts','receiving_yards','receiving_tds','rush_rec_yards','receptions','targets','longest_reception','anytime_td'],
+    WR: ['receiving_yards','receiving_tds','receptions','targets','longest_reception','anytime_td'],
+    TE: ['receiving_yards','receiving_tds','receptions','targets','longest_reception','anytime_td'],
+    FB: ['rushing_yards','rushing_tds','longest_rush','rush_attempts','receiving_yards','receiving_tds','rush_rec_yards','receptions','targets','longest_reception','anytime_td'],
+    K: ['fg_made','fg_attempts','xp_made','xp_attempts'], DL: ['sacks'], DE: ['sacks'], DT: ['sacks'], OLB: ['sacks'], LB: ['sacks'], DB: ['sacks'],
   };
   const props = PROP_MAP[sp.position] || [];
   const out = [];
