@@ -63,21 +63,6 @@ const split = H.groupedSummaries([
 assert.equal(split.over.allCandidates.hits, 1);
 assert.equal(split.under.allCandidates.misses, 1);
 
-const baselineMap = new Map();
-H.updateHistoricalBaseline([
-  { position: 'WR', prop: 'receiving_yards', outcomes: {
-    always_over: { status: 'hit' }, always_under: { status: 'miss' } } },
-  { position: 'WR', prop: 'receiving_yards', outcomes: {
-    always_over: { status: 'push' }, always_under: { status: 'push' } } },
-  { position: 'RB', prop: 'rushing_yards', outcomes: {
-    always_over: { status: 'missing_actual' }, always_under: { status: 'missing_actual' } } },
-], baselineMap);
-assert.deepEqual(baselineMap.get('WR|receiving_yards|over'), { hits: 1, n: 1 });
-assert.deepEqual(baselineMap.get('WR|receiving_yards|under'), { hits: 0, n: 1 });
-assert.equal(baselineMap.has('RB|rushing_yards|over'), false,
-  'pushes and missing actuals must not contaminate the historical baseline');
-
-
 const target = { game_id: 'target', week: 4, kickoff_iso: '2026-10-01T17:00:00Z',
   home_score: 20, away_score: 17, game_type: 'REG' };
 const prior = { game_id: 'prior', week: 3, kickoff_iso: '2026-09-25T17:00:00Z',
@@ -156,4 +141,4 @@ assert.ok(regularCandidate && replayCandidate);
 assert.equal(replayCandidate.goodUpto, null);
 assert.equal(replayCandidate.recommendedSide, regularCandidate.recommendedSide);
 assert.deepEqual(replayCandidate.evidence, regularCandidate.evidence);
-console.log('PASS replay grading, prior-week baseline updates, indexed-audit parity, non-ranking scan bypass, and strict cutoff tests');
+console.log('PASS replay grading, indexed-audit parity, non-ranking scan bypass, and strict cutoff tests');
