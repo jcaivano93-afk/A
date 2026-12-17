@@ -37,10 +37,11 @@ test('low snap share and depth rank trigger verification rather than automatic e
     player: { gsis_id: id, full_name: 'Steady Receiver', position: 'WR', team: 'AAA' },
     studyPlayer: { position: 'WR', fullGames }, snapsByGame,
     rosterHistory: [{ gsis_id: id, week: 6, team: 'AAA' }],
-    injuriesRows: [], rosterRows: [], week: 6, depthRank: 4,
+    injuriesRows: [{ gsis_id: id, season: 2026, week: 6, report_status: 'Available', date_modified: '2026-12-20T15:00:00.000Z' }], rosterRows: [], week: 6, depthRank: 4, kickoffIso: '2026-12-20T18:00:00.000Z',
   });
-  assert.equal(audit.reviewRequired, true);
-  assert.ok(audit.flags.some(f => f.code === 'low_recent_snap_share'));
+  assert.equal(audit.reviewRequired, false, 'verified availability is not blocked by research-quality warnings');
+  assert.equal(audit.needsIndividualReview, true, 'research warnings remain visible for review');
+  assert.ok(audit.researchFlags.some(f => f.code === 'low_recent_snap_share'));
   assert.ok(audit.flags.some(f => f.code === 'depth_chart_change_or_depth'));
 });
 
@@ -127,4 +128,17 @@ test('official game-day inactive designation is a hard exclusion', () => {
   assert.equal(injury.playable, null);
   assert.equal(injury.status, 'unknown',
     'weekly roster status is not treated as the official game-day inactive list');
+});
+
+test('explicit available designation clears the medical hold while preserving research cautions', () => {
+  const id = 'available-wr';
+  const audit = auditPlayer({ player: { gsis_id: id, full_name: 'Available Receiver', position: 'WR', team: 'AAA' },
+    studyPlayer: { position: 'WR', fullGames: [{ week: 4, team: 'AAA' }] },
+    injuriesRows: [{ gsis_id: id, season: 2026, week: 5, report_status: 'Available', date_modified: '2026-12-20T15:00:00.000Z' }],
+    rosterRows: [], week: 5, kickoffIso: '2026-12-20T18:00:00.000Z' });
+  assert.equal(audit.injury.status, 'available');
+  assert.equal(audit.availabilityHold, false);
+  assert.equal(audit.reviewRequired, false);
+  assert.ok(audit.researchFlags.some(flag => flag.code === 'short_history'));
+  assert.equal(audit.decision, 'eligible_for_candidate_generation_with_research_cautions');
 });
