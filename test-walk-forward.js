@@ -97,5 +97,8 @@ assert.equal(report.candidates.find(row => row.playerId === 'p5').actual, 0,
   'an actual zero is a real outcome, not missing data');
 assert.equal(report.byModelVersion['baseline-v1'].candidates, 5);
 assert.equal(report.byProp.receiving_yards.candidates, 2);
+assert.equal(report.byPropSide['receiving_yards|over'].candidates, 2);
+assert.equal(WF.validPregameSnapshot('target', targetGame, frozen, '2026-09-20T18:00:00.000Z', { prior: priorGame }).reason,
+  'frozen_prediction_not_created_before_kickoff');
 assert.ok(report.notes.some(note => note.includes('not sportsbook lines')));
 console.log('PASS frozen-pregame walk-forward baseline grading, cutoff integrity, and comparator tests');
