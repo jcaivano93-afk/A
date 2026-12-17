@@ -25,13 +25,14 @@ function parseTimestampUtc(value) {
   return Date.parse(normalized + 'Z');
 }
 
-function reconcileInjury({ injuriesRows, rosterRows, gsisId, week, kickoffIso }) {
+function reconcileInjury({ injuriesRows, rosterRows, gsisId, week, kickoffIso, injuryIndex = null, rosterIndex = null }) {
   const kickoff = kickoffIso ? new Date(kickoffIso).getTime() : NaN;
-  // nflverse's 2025+ injury export no longer contains per-row date_modified.
-  // Its maintainers confirm injury reports are week-scoped and always submitted
-  // before that week's game kickoff. Use only the target season/week row; never
-  // invent a timestamp. If a timestamp is supplied, still enforce it strictly.
-  const matching = Number.isFinite(kickoff) ? (injuriesRows || []).filter(row => {
+  const indexKey = `${String(gsisId)}|${Number(week)}|2026`;
+  // Optional indexes preserve the same row-selection rules while avoiding a
+  // full-season scan for every player during multi-game historical replay.
+  const injuryCandidates = injuryIndex instanceof Map
+    ? (injuryIndex.get(indexKey) || []) : (injuriesRows || []);
+  const matching = Number.isFinite(kickoff) ? injuryCandidates.filter(row => {
     if (String(row.gsis_id) !== String(gsisId) || Number(row.week) !== Number(week) ||
         Number(row.season) !== 2026) return false;
     if (row.date_modified == null || String(row.date_modified).trim() === '') return true;
@@ -53,7 +54,9 @@ function reconcileInjury({ injuriesRows, rosterRows, gsisId, week, kickoffIso })
     : status === 'questionable' ? 'questionable' : status === 'available' ? (noGameDesignation ? 'no game designation on official report' : 'available designation') : 'status unknown';
   // Weekly-roster status is not a game-day inactive list. It is retained only
   // as context and never promotes a player to active or clears a medical hold.
-  const ros = (rosterRows || []).find(row => String(row.gsis_id) === String(gsisId) &&
+  const rosterCandidates = rosterIndex instanceof Map
+    ? (rosterIndex.get(indexKey) || []) : (rosterRows || []);
+  const ros = rosterCandidates.find(row => String(row.gsis_id) === String(gsisId) &&
     Number(row.week) === Number(week) && Number(row.season) === 2026) || null;
   return { playable: status === 'out' ? false : status === 'available' ? true : null, status, label, report,
     game: null, rosterStatus: ros?.status || null, source: inj ? 'injuries' : 'none',
