@@ -52,7 +52,8 @@ function peerRateSummary(candidate, studyPlayers, period) {
   const position = String(candidate.player?.position || candidate.position || '').toUpperCase();
   const prop = String(candidate.prop || '');
   const threshold = Number(candidate.usualNumber ?? candidate.referenceThreshold);
-  const side = String(candidate.recommendedSide || '').toLowerCase();
+  const side = String(candidate.recommendedSide || '').toLowerCase() === 'yes'
+    ? 'over' : String(candidate.recommendedSide || '').toLowerCase();
   const rates = [];
   for (const [id, peer] of Object.entries(studyPlayers || {})) {
     if (String(id) === candidateId || String(peer?.position || '').toUpperCase() !== position) continue;
@@ -81,7 +82,8 @@ function peerRelativeLowerEdge(candidateEvidence, peerSummary) {
 // contributes one player-level rate. The candidate is excluded from its cohort.
 function rankAgainstPeerBaseline(candidates, studyPlayers) {
   const scored = (candidates || []).map(candidate => {
-    const side = String(candidate.recommendedSide || '').toLowerCase();
+    const side = String(candidate.recommendedSide || '').toLowerCase() === 'yes'
+      ? 'over' : String(candidate.recommendedSide || '').toLowerCase();
     const evidence = candidate.evidence?.[side] || {};
     const recentPeers = peerRateSummary(candidate, studyPlayers, 'recent');
     const seasonPeers = peerRateSummary(candidate, studyPlayers, 'season');
