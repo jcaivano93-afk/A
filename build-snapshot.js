@@ -6,6 +6,7 @@ const { initialize, STATE, targetContextForGame } = require('./server');
 const G = require('./gaps');
 const A = require('./automation');
 const M = require('./matchup');
+const WF = require('./walk-forward');
 const { pregamePickView, isVerifiedFrozenMatchup } = require('./pregame-view');
 
 const OUT = path.join(__dirname, 'snapshot');
@@ -175,6 +176,15 @@ async function main() {
       historicalSideRate: pick.recommendedSide === 'under' ? pick.chanceUnder : pick.chance });
   }
   write('results/all.json', allResults);
+  const frozenEntriesByGame = {};
+  for (const game of Object.values(STATE.SCHEDULE_BY_GAME)) {
+    const entry = A.frozenEntry(game.game_id);
+    if (entry) frozenEntriesByGame[game.game_id] = entry;
+  }
+  const walkForward = WF.evaluateFrozenPredictions({ scheduleByGame: STATE.SCHEDULE_BY_GAME,
+    frozenEntriesByGame, statsByGame: ctx.statsByGame });
+  write('walk-forward.json', walkForward);
+  console.log('WALK_FORWARD_COVERAGE ' + JSON.stringify(walkForward.coverage));
   write('state.json', { currentWeek: STATE.CURRENT_WEEK, phase: phaseFor(STATE.CURRENT_WEEK),
     lastDaily: A.getLastRuns().daily, frozenCount: A.getLastRuns().frozenCount,
     missedCount: A.getLastRuns().missedCount, generatedAt: new Date().toISOString() });
@@ -216,7 +226,9 @@ async function main() {
   const manifest = { schemaVersion: 1, generatedAt: new Date().toISOString(), season: sourceManifest.season,
     currentWeek: STATE.CURRENT_WEEK, sourceManifest, weeks, counts: { games: Object.keys(STATE.SCHEDULE_BY_GAME).length,
       players: Object.keys(STATE.STUDY.players).length, picks: Object.keys(STATE.PICKS_BY_GAME).length,
-      propCandidates: Object.values(STATE.PROPS_BY_GAME).reduce((n, rows) => n + rows.length, 0), matchups: matchupCount } };
+      propCandidates: Object.values(STATE.PROPS_BY_GAME).reduce((n, rows) => n + rows.length, 0), matchups: matchupCount,
+      walkForwardCandidates: walkForward.coverage.candidateRecords,
+      walkForwardVerifiedGames: walkForward.coverage.verifiedPregameGames } };
   write('manifest.json', manifest);
   const bundle = {};
   const collect = (dir, prefix = '') => {

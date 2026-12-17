@@ -46,6 +46,10 @@ function freeze(gameId, pick, reason, matchupSnapshot = null) {
   const entry = { frozenAt: new Date().toISOString(), reason, pick: clean, matchupSnapshot: matchupSnapshot ? JSON.parse(JSON.stringify(matchupSnapshot)) : null };
   state.frozen[gameId] = entry; saveState(); return entry;
 }
+function frozenEntry(gameId) {
+  const entry = state.frozen[gameId];
+  return entry ? JSON.parse(JSON.stringify(entry)) : null;
+}
 function frozenPick(gameId) {
   const pick = state.frozen[gameId]?.pick;
   return pick ? JSON.parse(JSON.stringify(pick)) : null;
@@ -98,6 +102,11 @@ async function runPreKickoff(ctx, gameId) {
   const run = newRun('prekick', gameId);
   try {
     const game = ctx.scheduleByGame[gameId]; if (!game) throw new Error(`unknown game ${gameId}`);
+    const kickoffMs = Date.parse(game.kickoff_iso || '');
+    if (!Number.isFinite(kickoffMs)) throw new Error('Target game kickoff is missing or invalid; refusing to freeze a pregame prediction.');
+    const remainingMs = kickoffMs - Date.now();
+    if (remainingMs <= 0) throw new Error('Target game has already started; refusing to freeze a pregame prediction.');
+    if (remainingMs > G.KICKOFF_REFRESH_LEAD_MS) throw new Error('Pregame refresh is only allowed inside the one-hour kickoff window.');
     await astep(run, 'refresh', async () => { const evidence = await ctx.refreshInjuryFiles({ bypassCache: true, gameId, kickoffIso: game.kickoff_iso, week: game.week, homeTeam: game.home_team, awayTeam: game.away_team });
       const verified = G.validateRefreshEvidence(evidence, { kickoffIso: game.kickoff_iso, targetWeek: game.week });
       return verified; });
@@ -175,4 +184,4 @@ function armAll(ctx) {
 function getLog(limit) { return state.runs.slice(0, limit || 50); }
 function getMissed() { return state.missed.slice(-50); }
 function getLastRuns() { return { daily: state.lastDaily, prekick: state.lastPreKickoff, frozenCount: Object.keys(state.frozen).length, missedCount: state.missed.length }; }
-module.exports = { runDaily, runPreKickoff, runCatchUp, armAll, freeze, frozenPick, frozenMatchup, gradeForGame, isFrozen, getLog, getMissed, getLastRuns };
+module.exports = { runDaily, runPreKickoff, runCatchUp, armAll, freeze, frozenEntry, frozenPick, frozenMatchup, gradeForGame, isFrozen, getLog, getMissed, getLastRuns };
