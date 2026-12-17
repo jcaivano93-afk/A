@@ -1,0 +1,54 @@
+name: Historical replay (Weeks 1-14)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/historical-blind-replay]
+    paths:
+      - 'historical-replay.js'
+      - 'test-historical-replay.js'
+      - 'package.json'
+      - '.github/workflows/historical-replay.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gridiron-edge-historical-replay
+  cancel-in-progress: false
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Restore validated NFL source datasets
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+        run: npm run restore:data
+      - name: Validate historical replay source bundle
+        run: |
+          test -f data/manifest.json
+          node -e "const m=require('./data/manifest.json'); if(!m.ok || Number(m.season)!==2026) process.exit(1); for(const f of ['stats_player','pbp','snap_counts','schedules','weekly_rosters','depth_charts','injuries','ftn_charting','players']) if(!require('fs').existsSync('data/'+f+'.json')) process.exit(1)"
+      - name: Run historical replay regression tests
+        run: node test-historical-replay.js
+      - name: Reconstruct Weeks 1-14 pregame candidates and grade outcomes
+        env:
+          NFL_SEASON: '2026'
+          GITHUB_SHA: ${{ github.sha }}
+        run: npm run backtest:historical
+      - name: Upload historical replay report
+        uses: actions/upload-artifact@v4
+        with:
+          name: historical-replay-2026-weeks-1-14
+          path: historical-replay/report.json
+          if-no-files-found: error
+          retention-days: 30
