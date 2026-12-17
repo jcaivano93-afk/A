@@ -132,7 +132,9 @@ async function runPreKickoff(ctx, gameId) {
       const universe = buildPregameBettingUniverse({ roster: sourceRoster,
         snapsByGame: targetContext.snapsByGame || ctx.snapsByGame || {},
         scheduleByGame: ctx.scheduleByGame, statsByGame: ctx.statsByGame || {},
-        kickoffIso: game.kickoff_iso, excludePlayer: isExcludedPlayer });
+        kickoffIso: game.kickoff_iso, excludePlayer: isExcludedPlayer,
+        availabilityForPlayer: player => G.reconcileInjury({ injuriesRows: ctx.injuriesRows,
+          rosterRows: ctx.rosterRows, gsisId: player.gsis_id, week: game.week, kickoffIso: game.kickoff_iso }) });
       const roster = universe.players, out = [], audits = [];
       const PlayerAudit = require('./player-audit');
       const NewsSearch = require('./player-news-search');
