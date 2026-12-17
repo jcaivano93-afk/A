@@ -1,7 +1,7 @@
 'use strict';
 
 const assert = require('node:assert/strict');
-const { normalizeStats, normalizeSnaps } = require('./normalize');
+const { loadAll, normalizeStats, normalizeSnaps } = require('./normalize');
 
 const rows = normalizeStats([
   {
@@ -94,5 +94,13 @@ assert.equal(crossed[3].reported_gsis_id, '00-0099999');
 assert.equal(crossed[3].identity_match_status, 'pfr_gsis_conflict');
 assert.equal(crossed[4].gsis_id, '00-0000002');
 assert.equal(crossed[4].identity_match_status, 'direct_gsis_id_confirmed');
+
+const loaded = loadAll({
+  stats_player: [], pbp: [], snap_counts: [{ pfr_player_id: 'PfrOne', position: 'WR', week: 1, offense_snaps: 20 }],
+  schedules: [], weekly_rosters: [], depth_charts: [],
+  players: [{ gsis_id: '00-0000001', pfr_id: 'PfrOne' }], week: 1,
+});
+assert.equal(loaded.snap_counts[0].gsis_id, '00-0000001',
+  'loadAll must pass the downloaded players crosswalk into snap normalization');
 
 console.log('PASS normalization missing-vs-zero tests');
