@@ -1,0 +1,148 @@
+# Gridiron Edge — Data Pipeline Audit
+
+**Reviewed:** 2026-12-17  
+**Branch:** `feature/phase1-data-integrity`  
+**Scope:** Static review of ingestion, normalization, identity joins, player/game history, defensive aggregates, snapshot generation and the available source-audit workflow.  
+**Runtime limitation:** The live `source-audit.yml` workflow is manual-dispatch only. This review did not execute a fresh full-season download or inspect the current raw 2026 CSV files. Findings below distinguish code-confirmed defects from items requiring live-data verification.
+
+## Executive decision
+
+**Keep the existing nflverse-based pipeline, but do not trust its player opportunity and historical samples until the identity, season-type and missing-value defects below are repaired.** A full rewrite is not justified. The current pipeline has useful foundations: canonical GSIS player IDs in player stats/rosters, game schedules, PBP, injuries, depth charts, FTN charting and an existing manifest/snapshot process.
+
+## Confirmed high-severity findings
+
+### P0 — Snap counts are not joined to canonical player IDs
+
+The nflverse snap-count schema uses `pfr_player_id`, not `gsis_id` or `player_id`. The current `normalizeSnaps()` only copies `player_id` into `gsis_id`; it does not resolve `pfr_player_id` through the players crosswalk (`players.pfr_id -> players.gsis_id`).
+
+Consequences:
+- snap rows cannot reliably join to player histories by GSIS ID;
+- snap share, recent role, and role-change evidence can be absent;
+- snap-only appearances are not added by `buildPlayerTendencies()`;
+- player audit checks may treat a lack of matched snaps as lack of evidence rather than a failed join.
+
+**Decision:** Repair, not replace. Build a validated PFR-to-GSIS crosswalk from the nflverse players table; require unique/one-to-one resolution or explicitly mark ambiguous/unmatched IDs. Report match rate and unmatched examples. Never join by player name alone.
+
+### P0 — Regular-season and postseason rows are mixed in player/roster/snap history
+
+The source datasets expose `season_type` or `game_type` values for REG and POST. `fetch-data.js` filters PBP to REG, but does not apply the same filter to player stats, snap counts, weekly rosters or depth charts. `buildPlayerTendencies()` filters by week only, and roster/snap grouping also does not consistently filter game type.
+
+Consequences:
+- postseason week numbers can overlap regular-season week numbers;
+- player histories, last-five samples, role data and weekly rosters can include the wrong game type;
+- PBP and player stats can describe different game populations.
+
+**Decision:** Repair at ingestion/normalization. Keep REG and POST available as explicitly separate datasets/fields, but make every research query declare its season type. The active regular-season research path must use REG only. Add tests where REG and POST have the same week number.
+
+### P0 — Missing source fields are silently converted to zero
+
+`normalizeStats()` uses zero fallbacks for derived values including touchdowns, defensive interceptions, fumble recoveries/lost, combined tackles, return yards/attempts and combined yards. `normalizeSnaps()` defaults missing snap share to zero. Some combined metrics use `|| 0` for their components.
+
+Consequences:
+- unknown becomes indistinguishable from verified zero;
+- incomplete source coverage can create false hit-rate observations and role signals;
+- combined metrics can be understated if one component is absent.
+
+**Decision:** Repair. Preserve null/unknown unless the source contract establishes that a field is a true zero. Derive a sum only when all required components are present, or expose a separate partial/coverage status. Keep actual zero values intact.
+
+### P0 — Pregame cutoffs are week-based, not game-time-based
+
+Study and defensive calculations use `cutoffWeek`; the server sets it using special hard-coded week rules. This does not express the required information cutoff for an individual matchup kickoff. The depth-chart normalizer uses the earliest upcoming kickoff across the entire scoreboard as one global timestamp for every game.
+
+Consequences:
+- a historical reconstruction can include later same-week games;
+- two games in the same week cannot have distinct pregame data cutoffs;
+- later kickoff games may miss valid depth-chart updates published after the first game begins.
+
+**Decision:** Replace the single week cutoff with an explicit `asOf` timestamp / target game cutoff for pregame analysis. Filter completed games by actual kickoff/completion time before the target kickoff. Resolve time-stamped depth-chart records separately for each target game. Keep week as a descriptive field, not the temporal boundary.
+
+### P1 — Defensive allowance aggregation was unsafe for missing positional data
+
+The initial defensive aggregation treated absent position/stat rows as zero. The current branch correction preserves missing position/stat observations as unknown and has a regression test.
+
+**Decision:** Keep the correction, but extend tests for partially missing stat values, team-game incompleteness, byes, postponements, multiple players at a position, and same-week future-game exclusion. A passing fixture is not a full source validation.
+
+## Additional confirmed risks
+
+### P1 — Source manifest can describe a mixed/stale dataset bundle
+
+`fetch-data.js` retains prior source entries when only selected datasets are fetched, but writes a new top-level season and sets `ok` based only on failures in the current request. The manifest does not store a per-source season, schema version/hash, source last-updated value or content hash. Files are written directly to final paths rather than atomically.
+
+**Risk:** a partial refresh can leave files from different seasons or retrieval times while the manifest appears successful.
+
+**Decision:** Repair. Store per-source season, schema fingerprint/version, fetched time, source last-modified/release time where available, row count, file hash and validation status. Mark the bundle usable only when all required sources are present and compatible. Write to temporary files and atomically replace after validation.
+
+### P1 — Source schema validation is too shallow
+
+`validateSchema()` checks only column names from the first parsed row and has no per-dataset distinction between required and optional columns, no value-domain checks, no duplicate-key checks and no minimum coverage checks. `relax_column_count: true` can mask malformed CSV records.
+
+**Decision:** Repair. Use explicit schema contracts per dataset and version, validate key fields/types/domains/duplicates/coverage, and fail loudly on malformed rows. Optional fields must remain optional and produce a visible capability gap rather than a fabricated value.
+
+### P1 — Player appearance semantics need a canonical definition
+
+`buildPlayerTendencies()` combines player-stat rows with snap-only appearances. This is a useful design, but the pipeline needs to define:
+- actual appearance (offensive participation vs any participation);
+- market-specific opportunity (e.g. pass attempt, target, carry);
+- active but zero production;
+- inactive/no appearance;
+- source missing/unavailable.
+
+A player taking one offensive snap is not equivalent to having a meaningful opportunity in every market. A snap-only zero can be valid for a receiving result only if PBP/box-score coverage is confirmed for that game.
+
+**Decision:** Retain the approach but represent appearance, participation and market opportunity separately. Build each market's denominator from verified eligible appearances/opportunities.
+
+### P1 — Longest-reception zeros depend on PBP completeness
+
+`buildLongestReceptionTendencies()` assigns zero when no completed catch was found in PBP. That is valid only if the PBP source for that game is complete and the player's appearance is confirmed. The current audit's expected-log comparison also uses zero when the PBP map has no record, so it can fail to distinguish no catch from missing PBP.
+
+**Decision:** Repair the coverage contract. Store PBP game completeness and derive longest reception only for covered games. Cross-check per-player game receptions and receiving yards against player stats; preserve a missing status when source coverage is incomplete.
+
+### P1 — PBP compaction discards useful football context
+
+The current PBP whitelist keeps a narrow set of fields. It omits many documented fields needed for holistic game context, such as down, distance, quarter/time, score, drive, shotgun/no-huddle, QB dropback/scramble, pressure/sack context, penalties and play description. The exact field list should be chosen from the official data dictionary and feature requirements, not guessed.
+
+**Decision:** Expand selectively after a data contract is written. Keep raw PBP or a reproducible compressed raw copy; normalize the needed fields into reusable play-level facts. Do not discard source columns before we know they are unnecessary.
+
+### P2 — Injury feed is not a final inactive feed
+
+The nflverse injury dataset contains injury report/practice designations and timestamps; it is not a substitute for final official game-day inactive confirmation. The project must not infer that no injury row means a player is healthy or cleared.
+
+**Decision:** Keep it as an injury-report source with timestamp and provenance. Add a separate official inactive source/check at game time. Missing status remains unresolved, not healthy.
+
+### P2 — Data refresh timing matters
+
+nflverse documents that PBP/player stats update after game windows and that stat corrections may arrive later in the week; it recommends a later refresh after corrections. Its docs also state that FTN participation from 2023 onward is only available after postseason completion and does not update during the season. Do not assume every data family is live or equally fresh.
+
+**Decision:** Record each source's actual freshness and availability. Do not use postseason-complete participation as a live weekly input. Use PFR snap counts for in-season snap context, after fixing the player ID crosswalk.
+
+## Source-contract references
+
+- nflverse player stats dictionary: https://nflreadr.nflverse.com/articles/dictionary_player_stats.html
+- nflverse snap-count dictionary: https://nflreadr.nflverse.com/articles/dictionary_snap_counts.html
+- nflverse PBP dictionary: https://nflreadr.nflverse.com/articles/dictionary_pbp.html
+- nflverse players dictionary / canonical identifiers: https://nflreadr.nflverse.com/articles/dictionary_players.html
+- nflverse weekly roster dictionary: https://nflreadr.nflverse.com/articles/dictionary_rosters.html
+- nflverse depth-chart dictionary and 2025+ timestamp change: https://nflreadr.nflverse.com/articles/dictionary_depth_charts.html
+- nflverse injury dictionary: https://nflreadr.nflverse.com/articles/dictionary_injuries.html
+- nflverse data update/availability schedule: https://nflreadr.nflverse.com/articles/nflverse_data_schedule.html
+
+## Implementation order
+
+1. **Identity joins:** PFR snap ID -> GSIS crosswalk; quantify match coverage.
+2. **Season-type isolation:** REG/POST explicit filters across player stats, snaps, rosters, PBP and schedule.
+3. **Missing-vs-zero semantics:** remove silent zero defaults and add market-specific observation status.
+4. **Game-time cutoff:** per-target-game as-of timestamps; chronological completed-game windows.
+5. **Source manifest/schema contracts:** atomic writes, per-source version/freshness/hash, bundle-level validity.
+6. **PBP coverage and longest reception:** verified covered games, separate missing/no-catch outcomes.
+7. **Expand football context fields:** only after field-level source contracts and tests exist.
+
+## What has not been established
+
+- A fresh full-season 2026 source download was not run during this review.
+- Actual 2026 row counts, PFR-to-GSIS match rate, per-file schema hashes and game coverage have not been measured.
+- The current source-audit workflow is configured for manual dispatch; no new run was triggered.
+- No claim is made that current player props, probabilities or recommendations are accurate.
+
+## Recommendation
+
+**Do not rewrite the entire app. Do not add more prediction features yet.** Keep nflverse and the current application shell. Repair the data contracts and joins first, then run the full source audit and publish a measurable coverage report. Replace only a component that fails its tests or cannot support the required temporal/identity semantics.
