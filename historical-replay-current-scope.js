@@ -11,6 +11,7 @@ const P = require('./picks');
 const WF = require('./walk-forward');
 const PlayerAudit = require('./player-audit');
 const { isExcludedPlayer, isAllowedActiveResearchPropForPosition } = require('./prop-catalog');
+const { buildPregameBettingUniverse } = require('./betting-universe');
 const { DEFAULT_WEIGHTS } = require('./tuning');
 const { wilsonLowerBound, rankCandidates } = require('./candidate-ranking');
 
@@ -535,6 +536,9 @@ function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes })
   const target = targetContextForGame(game.game_id);
   const cutoffAudit = assertCutoff(game, game, STATE.SCHEDULE_BY_GAME, target.study?.pregameCutoff);
   const roster = (STATE.WEEKLY_ROSTER_BY_GAME[game.game_id] || []).filter(r => !isExcludedPlayer(r));
+  const bettingUniverse = buildPregameBettingUniverse({ roster,
+    snapsByGame: target.snapsByGame || {}, scheduleByGame: STATE.SCHEDULE_BY_GAME,
+    statsByGame, kickoffIso: game.kickoff_iso, excludePlayer: isExcludedPlayer });
   // Use target-game snap rows for postgame diagnostics. target.snapsByGame contains
   // only eligible prior-game history and must not be mistaken for this game's snaps.
   const participationAudit = auditGameParticipation(roster, STATE.SNAPS_BY_GAME[game.game_id] || [],
@@ -543,7 +547,7 @@ function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes })
     .filter(row => row.status === 'confirmed_participation').map(row => row.gsis_id));
   // Historical candidate selection must not use target-game snaps or box scores:
   // those are post-kickoff facts. Keep the participation audit diagnostic only.
-  const researchRoster = roster;
+  const researchRoster = bettingUniverse.players;
   const audits = PlayerAudit.auditGameRoster({ roster: researchRoster, study: target.study,
     snapsByGame: target.snapsByGame || {}, snapsByPlayer: snapsByPlayerIndex(target.snapsByGame || {}),
     rosterHistory: STATE.ROSTERS, rosterHistoryByPlayer: indexes.rosterHistoryByPlayer,
@@ -598,7 +602,8 @@ function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes })
   const rankedRecords = rankCandidates(records).map((record, index) => ({ ...record, candidateRank: index + 1 }));
   return { game: { gameId: game.game_id, week: Number(game.week),
     matchup: `${game.away_team} @ ${game.home_team}`, kickoff: game.kickoff_iso },
-    cutoffAudit, rosterCount: roster.length, participantCount: participatingIds.size, participationAudit: participationAudit.summary, eligiblePlayerCount: eligible.length,
+    cutoffAudit, rosterCount: roster.length, bettingUniverse: bettingUniverse.summary,
+    participantCount: participatingIds.size, participationAudit: participationAudit.summary, eligiblePlayerCount: eligible.length,
     holds, auditCounts: { total: audits.length, reviewRequired: audits.filter(a => a.reviewRequired).length,
       hardOut: audits.filter(a => a.hardOut).length },
     candidateCount: rankedRecords.length, topCandidate: rankedRecords.find(r => r.candidateRank === 1) || null,
