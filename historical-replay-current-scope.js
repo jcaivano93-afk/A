@@ -321,6 +321,41 @@ function initializeHistoricalState() {
   } };
 }
 
+function sourceFieldProfile(rows = []) {
+  const keys = new Set(), populated = {};
+  for (const row of rows) for (const [key,value] of Object.entries(row || {})) {
+    keys.add(key);
+    if (value !== null && value !== undefined && value !== '') populated[key] = (populated[key] || 0) + 1;
+  }
+  return { rows: rows.length, fields: [...keys].sort(), populatedRowsByField: populated, sampleRows: rows.slice(0,3) };
+}
+function auditDepthChartLinkage(weeklyRosters = [], depthCharts = []) {
+  const idOf = r => String(r?.gsis_id || r?.player_gsis_id || r?.player_id || '').trim();
+  const posOf = r => String(r?.position || r?.pos_abb || '').trim().toUpperCase();
+  const rankOf = r => r?.depth_team ?? r?.pos_rank ?? r?.depth_rank ?? r?.rank ?? null;
+  const byId = new Map(), byIdPos = new Map();
+  for (const d of depthCharts) {
+    const id=idOf(d), pos=posOf(d); if(!id) continue;
+    if(!byId.has(id)) byId.set(id,[]); byId.get(id).push(d);
+    if(pos){const k=id+'|'+pos;if(!byIdPos.has(k))byIdPos.set(k,[]);byIdPos.get(k).push(d);}
+  }
+  let withId=0, exact=0, exactRank=0, idOnly=0, posMismatch=0, missingId=0;
+  const examples=[];
+  for(const r of weeklyRosters){
+    const id=idOf(r),pos=posOf(r);if(!id){missingId++;continue;}withId++;
+    const matches=byIdPos.get(id+'|'+pos)||[], any=byId.get(id)||[];
+    if(matches.length){exact++;if(matches.some(d=>rankOf(d)!=null&&Number.isFinite(Number(rankOf(d)))))exactRank++;}
+    else if(any.length){posMismatch++;if(examples.length<8)examples.push({player:r.full_name||r.player_name||null,id,rosterPosition:pos,depthChartPositions:[...new Set(any.map(posOf))]});}
+    else if(examples.length<8)examples.push({player:r.full_name||r.player_name||null,id,rosterPosition:pos,depthChartPositions:[]});
+    if(any.length)idOnly++;
+  }
+  return {weeklyRoster:sourceFieldProfile(weeklyRosters),depthCharts:sourceFieldProfile(depthCharts),
+    join:{rosterRows:weeklyRosters.length,rosterRowsWithId:withId,missingRosterId:missingId,
+      distinctDepthChartPlayerIds:byId.size,rosterRowsWithPlayerIdFoundInDepthCharts:idOnly,
+      exactPlayerIdAndPositionMatches:exact,exactMatchesWithNumericRank:exactRank,
+      playerIdFoundButPositionMismatch:posMismatch,playerIdNotFound:withId-idOnly,unmatchedExamples:examples},
+    interpretation:'Diagnostics only; depth-chart context does not infer participation or alter pregame eligibility.'};
+}
 function filterActiveCandidates(candidates = []) {
   return candidates.filter(candidate =>
     isAllowedActiveResearchPropForPosition(candidate.player?.position, candidate.prop));
@@ -533,6 +568,7 @@ async function main() {
     methods,
     rankingValidation,
     activeMarketScope: require('./prop-catalog').ACTIVE_RESEARCH_PROPS_BY_POS,
+    depthChartLinkageAudit: auditDepthChartLinkage(raw.weekly_rosters.filter(r => Number(r.week) >= FIRST_WEEK && Number(r.week) <= LAST_WEEK), raw.depth_charts.filter(r => Number(r.week) >= FIRST_WEEK && Number(r.week) <= LAST_WEEK)),
     eligibilityGate: 'current production four-usable-appearance gate; no global relaxation',
     bySide: groupedSummaries(candidates, row => row.recommendedSide),
     byPosition: groupedSummaries(candidates, row => row.position),
@@ -627,5 +663,5 @@ if (require.main === module) {
   catch (error) { console.error('Historical replay failed:', error); process.exit(1); }
 }
 
-module.exports = { completed, gradeCandidate, summarize, aggregate, groupedSummaries, historicalScheduleForTarget, actualValueForProp, assertCutoff, replayGame, filterActiveCandidates, numericSnapTotal, hasRecordedBoxScoreProduction, classifyGameParticipation, auditGameParticipation };
+module.exports = { auditDepthChartLinkage, sourceFieldProfile, completed, gradeCandidate, summarize, aggregate, groupedSummaries, historicalScheduleForTarget, actualValueForProp, assertCutoff, replayGame, filterActiveCandidates, numericSnapTotal, hasRecordedBoxScoreProduction, classifyGameParticipation, auditGameParticipation };
 
