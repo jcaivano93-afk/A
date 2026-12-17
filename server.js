@@ -10,6 +10,7 @@ const { isExcludedPlayer } = require('./prop-catalog');
 const N = require('./normalize');
 const M = require('./matchup');
 const A = require('./automation');
+const { phaseFor } = require('./phase');
 const { cleanActiveCandidate, activePick, pregamePickView, isVerifiedFrozenMatchup } = require('./pregame-view');
 
 const app = express();
@@ -23,13 +24,6 @@ const STATE = {
   PBP_BY_GAME: {}, FTN_BY_GAME: {}, SNAPS_BY_GAME: {}, WEEKLY_ROSTER_BY_GAME: {},
   PICKS_BY_GAME: {}, PROPS_BY_GAME: {}, PLAYER_AUDITS_BY_GAME: {}, STUDY: null, PROP_TRUST: {}, PLAYERS_POS: {}, SNAP_IDENTITY_AUDIT: null, scoreboard: null,
 };
-
-function phaseFor(w) {
-  if (w <= 3) return 'Study only';
-  if (w <= 10) return 'Practice';
-  if (w <= 14) return 'Final exam - method frozen';
-  return 'Real picks';
-}
 
 function loadData() {
   const dataDir = path.join(__dirname, 'data');
@@ -292,7 +286,7 @@ async function buildPicksForWeek(week) {
   console.log(`Built ${Object.keys(STATE.PICKS_BY_GAME).length} picks for week ${week}`);
 }
 
-app.get('/api/state', (req, res) => { res.json({ currentWeek: STATE.CURRENT_WEEK, phase: phaseFor(STATE.CURRENT_WEEK), lastDaily: A.getLastRuns().daily, frozenCount: A.getLastRuns().frozenCount, missedCount: A.getLastRuns().missedCount }); });
+app.get('/api/state', (req, res) => { const runs = A.getLastRuns(); res.json({ currentWeek: STATE.CURRENT_WEEK, phase: phaseFor(STATE.CURRENT_WEEK, runs.frozenCount), lastDaily: runs.daily, frozenCount: runs.frozenCount, missedCount: runs.missedCount }); });
 
 app.get('/api/picks/:week', (req, res) => {
   const week = Number(req.params.week);

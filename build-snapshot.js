@@ -6,6 +6,7 @@ const { initialize, STATE, targetContextForGame } = require('./server');
 const { selectPregameGames } = require('./study');
 const G = require('./gaps');
 const A = require('./automation');
+const { phaseFor } = require('./phase');
 const M = require('./matchup');
 const WF = require('./walk-forward');
 const { pregamePickView, isVerifiedFrozenMatchup } = require('./pregame-view');
@@ -102,12 +103,6 @@ function write(rel, value) {
   const file = path.join(OUT, rel);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, JSON.stringify(value));
-}
-function phaseFor(w) {
-  if (w <= 3) return 'Study only';
-  if (w <= 10) return 'Practice';
-  if (w <= 14) return 'Final exam - method frozen';
-  return 'Real picks';
 }
 function lineup(gameId, team, week, sourceManifest) {
   const game = STATE.SCHEDULE_BY_GAME[gameId];
@@ -300,9 +295,10 @@ async function main() {
     frozenEntriesByGame, statsByGame: ctx.statsByGame });
   write('walk-forward.json', walkForward);
   console.log('WALK_FORWARD_COVERAGE ' + JSON.stringify(walkForward.coverage));
-  write('state.json', { currentWeek: STATE.CURRENT_WEEK, phase: phaseFor(STATE.CURRENT_WEEK),
-    lastDaily: A.getLastRuns().daily, frozenCount: A.getLastRuns().frozenCount,
-    missedCount: A.getLastRuns().missedCount, generatedAt: new Date().toISOString() });
+  const automationStatus = A.getLastRuns();
+  write('state.json', { currentWeek: STATE.CURRENT_WEEK, phase: phaseFor(STATE.CURRENT_WEEK, automationStatus.frozenCount),
+    lastDaily: automationStatus.daily, frozenCount: automationStatus.frozenCount,
+    missedCount: automationStatus.missedCount, generatedAt: new Date().toISOString() });
   const files = {};
   for (const f of ['stats_player','pbp','snap_counts','injuries','weekly_rosters','depth_charts','schedules','ftn_charting','players']) files[f] = G.freshness(f);
   write('data.json', { files, lastRun: A.getLastRuns().daily });
