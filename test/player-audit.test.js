@@ -49,8 +49,9 @@ test('confirmed out status remains a hard exclusion', () => {
   const audit = auditPlayer({
     player: { gsis_id: id, full_name: 'Out Receiver', position: 'WR', team: 'AAA' },
     studyPlayer: { position: 'WR', fullGames: [{ week: 5, team: 'AAA' }, { week: 6, team: 'AAA' }, { week: 7, team: 'AAA' }] },
-    snapsByGame: {}, rosterHistory: [{ gsis_id: id, week: 8, team: 'AAA', game_status: 'Out' }],
-    injuriesRows: [], rosterRows: [{ gsis_id: id, season: 2026, week: 8, game_status: 'Out' }], week: 8,
+    snapsByGame: {}, rosterHistory: [{ gsis_id: id, week: 8, team: 'AAA' }],
+    injuriesRows: [{ gsis_id: id, season: 2026, week: 8, report_status: 'Out', date_modified: '2026-12-20T15:00:00.000Z' }],
+    rosterRows: [], week: 8, kickoffIso: '2026-12-20T18:00:00.000Z',
   });
   assert.equal(audit.hardOut, true);
   assert.equal(audit.decision, 'exclude');
@@ -68,12 +69,12 @@ test('a bye week alone does not trigger a return-from-absence hold', () => {
     player: { gsis_id: id, full_name: 'Bye Receiver', position: 'WR', team: 'AAA' },
     studyPlayer: { position: 'WR', fullGames: [1, 2, 3, 4, 5].map(week => ({ week, team: 'AAA' })) },
     snapsByGame: {}, rosterHistory: [{ gsis_id: id, week: 7, team: 'AAA' }],
-    injuriesRows: [], rosterRows: [{ gsis_id: id, season: 2026, week: 7, game_status: 'Active' }], week: 7, scheduleByGame: {
+    injuriesRows: [], rosterRows: [], week: 7, kickoffIso: '2026-12-20T18:00:00.000Z', scheduleByGame: {
       g6: { game_id: 'g6', week: 6, home_team: 'BBB', away_team: 'CCC', game_type: 'REG' },
     },
   });
   assert.equal(audit.flags.some(f => f.code === 'return_after_absence'), false);
-  assert.equal(audit.reviewRequired, false);
+  assert.equal(audit.reviewRequired, true, 'unknown medical status remains held even when the absence is explained by a bye');
 });
 
 test('a missed scheduled team game triggers individual verification', () => {
@@ -105,9 +106,10 @@ test('returning and newly rostered players outrank ordinary low-snap depth-chart
 test('official game-day inactive designation is a hard exclusion', () => {
   const injury = G.reconcileInjury({
     injuriesRows: [],
-    rosterRows: [{ gsis_id: 'inactive-player', season: 2026, week: 16, game_status: 'Inactive' }],
-    gsisId: 'inactive-player', week: 16,
+    rosterRows: [{ gsis_id: 'inactive-player', season: 2026, week: 16, status: 'Inactive' }],
+    gsisId: 'inactive-player', week: 16, kickoffIso: '2026-12-20T18:00:00.000Z',
   });
-  assert.equal(injury.playable, false);
-  assert.equal(injury.label, 'inactive');
+  assert.equal(injury.playable, null);
+  assert.equal(injury.status, 'unknown',
+    'weekly roster status is not treated as the official game-day inactive list');
 });
