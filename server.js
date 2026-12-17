@@ -211,7 +211,13 @@ async function buildPicksForWeek(week) {
     const roster = (STATE.WEEKLY_ROSTER_BY_GAME[g.game_id] || []).filter(r => !isExcludedPlayer(r));
     const eligible = [];
     const PlayerAudit = require('./player-audit');
-    const targetContext = targetContextForGame(g.game_id);
+    let targetContext;
+    try { targetContext = targetContextForGame(g.game_id); }
+    catch (error) {
+      rejectionCounts.pregame_cutoff_unavailable = (rejectionCounts.pregame_cutoff_unavailable || 0) + 1;
+      console.warn(`Skipping ${g.game_id}: pregame cutoff unavailable — ${error.message}`);
+      continue;
+    }
     const gameStudy = targetContext.study;
     const audits = PlayerAudit.auditGameRoster({ roster, study: gameStudy, snapsByGame: targetContext.snapsByGame,
       rosterHistory: STATE.ROSTERS, injuriesRows: STATE.INJURIES, rosterRows: STATE.ROSTERS, scheduleByGame: STATE.SCHEDULE_BY_GAME, week });
