@@ -29,7 +29,6 @@ const STAT_MAP = {
   air_yards_share: 'air_yards_share',
   wopr: 'wopr',
   fg_made: 'fg_made',
-  kicking_points: 'kicking_points',
   xp_made: 'pat_made',
   sacks: 'def_sacks',
   tackles_solo: 'def_tackles_solo',
@@ -43,19 +42,12 @@ const STAT_MAP = {
   fg_attempts: 'fg_att',
   fg_long: 'fg_long',
   xp_attempts: 'pat_att',
-  punts: 'pt_att',
   punt_returns: 'punt_returns',
   punt_return_yards: 'punt_return_yards',
   kickoff_returns: 'kickoff_returns',
   kickoff_return_yards: 'kickoff_return_yards',
   special_teams_tds: 'special_teams_tds',
   defensive_safeties: 'def_safeties',
-  blocked_punts: 'def_punt_blocks',
-  blocked_extra_points: 'def_pat_blocks',
-  blocked_field_goals: 'def_fg_blocks',
-  punt_yards: 'pt_yards',
-  punt_inside_20: 'pt_inside_20',
-  punt_touchbacks: 'pt_touchback',
 };
 function normalizeStats(rows) {
   return rows.map(r => {
