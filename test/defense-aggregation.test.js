@@ -87,5 +87,5 @@ test('defensive prop allowance ranks aggregate opposing defenders by game and of
   assert.equal(sackAllowance.last5Complete, true);
   assert.equal(sackAllowance.allowed, 0.6);
   assert.deepEqual(sackAllowance.gameLog.map(x => x.allowed), [1,0,1,0,1]);
-  assert.equal(ranks.LB.tackles_combined.AAA.allowed, 5);
+  assert.equal(ranks.LB.tackles_combined, undefined, 'defensive prop research is limited to sacks');
 });
