@@ -52,7 +52,7 @@ function targetContextForGame(gameId) {
   if (!targetGame) throw new Error(`Cannot build target context for unknown game ${gameId}`);
   const built = S.buildTargetGameStudy({
     targetGame, scheduleByGame: STATE.SCHEDULE_BY_GAME, stats: STATE.STATS,
-    snapsByGame: STATE.SNAPS_BY_GAME, pbp: STATE.PBP, playersPos: STATE.PLAYERS_POS,
+    snapsByGame: STATE.SNAPS_BY_GAME, pbp: STATE.PBP,
   });
   const eligible = new Set(built.eligibleGameIds);
   const pbpByGame = Object.fromEntries(Object.entries(STATE.PBP_BY_GAME).filter(([id]) => eligible.has(id)));
@@ -244,7 +244,6 @@ async function buildPicksForWeek(week) {
     if (pick) {
       pick.week = week;
       pick.gameId = g.game_id;
-      pick.pregameCutoff = gameStudy.pregameCutoff;
       pick.pregameCutoff = gameStudy.pregameCutoff;
       pick.opponentTeam = pick.player.team === g.home_team ? g.away_team : g.home_team;
       STATE.PICKS_BY_GAME[g.game_id] = pick;
