@@ -58,6 +58,8 @@ The four receiving-yard differences were reconciled to official NFL gamebook evi
 
 The audit's target-game cutoff check included 32,904 eligible game links, included 771 same-week earlier games where permitted, excluded 2,528 same-week later games, and found zero violations.
 
+The frozen pregame record also carries a code identifier: `server.js` writes `VERCEL_GIT_COMMIT_SHA` or `GITHUB_SHA` into `pregameCutoff.modelVersion`, and `automation.freeze` preserves the pick and its target-specific cutoff. The code path is implemented; a real scheduled freeze is still needed to verify the field in an actual frozen entry.
+
 ### Full refresh, build and upload
 
 GitHub Actions run [#49984734301](https://github.com/jcaivano93-afk/A/actions/runs/49984734301) completed successfully on the source-audit baseline. After PR #17, the corrected build and Blob upload also passed in [run #49996738381](https://github.com/jcaivano93-afk/A/actions/runs/49996738381).
