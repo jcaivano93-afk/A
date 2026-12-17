@@ -35,6 +35,12 @@ function filterSnapshotPayload(key, payload) {
     const props = (payload?.props || []).map(cleanActiveCandidate).filter(Boolean);
     return { ...payload, total: props.length, props };
   }
+  if (key.startsWith('games/')) {
+    const games = (payload?.games || []).map(game => ({
+      ...game, bestPick: cleanActiveCandidate(game.bestPick),
+    }));
+    return { ...payload, games };
+  }
   if (key.startsWith('picks/')) {
     const picks = (payload?.picks || []).map(card => {
       const pick = card?.pick;
@@ -65,3 +71,4 @@ module.exports = async function handler(req, res) {
     return res.status(503).json({ error: 'Unable to read the validated NFL snapshot', code: 'SNAPSHOT_NOT_READY', detail: err.message });
   }
 };
+module.exports.filterSnapshotPayload = filterSnapshotPayload;
