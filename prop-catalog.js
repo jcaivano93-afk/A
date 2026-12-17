@@ -4,15 +4,15 @@
 // provide player-game observations. A catalog entry is not a claim that a
 // sportsbook currently offers that market.
 const PROPS_BY_POS = {
-  QB: ['passing_yards','passing_tds','completions','interceptions','attempts','longest_pass','rushing_yards','longest_rush','rush_attempts'],
-  RB: ['rushing_yards','longest_rush','rush_attempts','receiving_yards','rush_rec_yards','receptions','longest_reception'],
-  WR: ['receiving_yards','receptions','longest_reception'],
-  TE: ['receiving_yards','receptions','longest_reception'],
-  FB: ['rushing_yards','longest_rush','rush_attempts','receiving_yards','rush_rec_yards','receptions','longest_reception'],
+  QB: ['passing_yards','passing_tds','completions','interceptions','attempts','longest_pass','rushing_yards','rushing_tds','longest_rush','rush_attempts','anytime_td'],
+  RB: ['rushing_yards','rushing_tds','longest_rush','rush_attempts','receiving_yards','receiving_tds','rush_rec_yards','receptions','targets','longest_reception','anytime_td'],
+  WR: ['receiving_yards','receiving_tds','receptions','targets','longest_reception','anytime_td'],
+  TE: ['receiving_yards','receiving_tds','receptions','targets','longest_reception','anytime_td'],
+  FB: ['rushing_yards','rushing_tds','longest_rush','rush_attempts','receiving_yards','receiving_tds','rush_rec_yards','receptions','targets','longest_reception','anytime_td'],
   DL: ['sacks'],
   LB: ['sacks'],
   DB: ['sacks'],
-  K: ['fg_made','fg_attempts'],
+  K: ['fg_made','fg_attempts','xp_made','xp_attempts'],
 };
 
 const COUNT_PROPS = new Set([
