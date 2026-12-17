@@ -6,6 +6,18 @@ const Adjudication = require('./player-adjudication');
 
 const kickoffIso = '2026-12-20T18:00:00.000Z';
 const now = Date.parse('2026-12-20T16:00:00.000Z');
+
+const sourceNames = ['stats_player','pbp','snap_counts','schedules','weekly_rosters','depth_charts','injuries','ftn_charting','players'];
+const sourceManifest = { ok: true, sources: Object.fromEntries(sourceNames.map(name => [
+  name, { fetchedAt: '2026-12-20T15:00:00.000Z' }
+])) };
+assert.equal(G.modelSourceCutoff(sourceManifest, kickoffIso).sourceAsOfKickoff, true);
+const lateSourceManifest = { ok: true, sources: { ...sourceManifest.sources,
+  pbp: { fetchedAt: '2026-12-20T19:00:00.000Z' } } };
+const lateCutoff = G.modelSourceCutoff(lateSourceManifest, kickoffIso);
+assert.equal(lateCutoff.sourceAsOfKickoff, false);
+assert.deepEqual(lateCutoff.postKickoffOrUnverifiedSources, ['pbp']);
+
 const evidence = { ok: true, validated: true, source: 'nflverse injuries',
   url: 'https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.csv.gz',
   fetchedAt: '2026-12-20T15:30:00.000Z', rows: 1200, targetWeek: 15, rosterSource: 'nflverse weekly_rosters', rosterUrl: 'https://example.test/rosters.csv', rosterFetchedAt: '2026-12-20T14:00:00.000Z', rosterRows: 1800, targetTeams: ['TB','NO'], teamCoverage: { TB: 90, NO: 90 } };
