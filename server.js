@@ -110,7 +110,7 @@ async function boot() {
   const upcoming = (scoreboard.events || []).map(ev => ({ kickoff: G.kickoffFromEvent(ev) })).filter(x => x.kickoff && new Date(x.kickoff) > new Date()).sort((a, b) => new Date(a.kickoff) - new Date(b.kickoff));
   const firstKickoff = upcoming[0]?.kickoff || new Date().toISOString();
 
-  const normalized = N.loadAll({ stats_player: raw.stats_player, pbp: raw.pbp, snap_counts: raw.snap_counts, schedules: raw.schedules, weekly_rosters: raw.weekly_rosters, depth_charts: raw.depth_charts, players: raw.players, week: STATE.CURRENT_WEEK, kickoffIso: firstKickoff });
+  const normalized = N.loadAll({ stats_player: raw.stats_player, pbp: raw.pbp, snap_counts: raw.snap_counts, schedules: raw.schedules, weekly_rosters: raw.weekly_rosters, depth_charts: [], players: raw.players, week: STATE.CURRENT_WEEK, kickoffIso: firstKickoff });
 
   STATE.STATS = normalized.stats_player;
   STATE.PBP = normalized.pbp;
@@ -135,19 +135,11 @@ async function boot() {
   STATE.PBP_BY_GAME = groupByGame(normalized.pbp);
   STATE.FTN_BY_GAME = groupByGame(raw.ftn_charting);
   STATE.SNAPS_BY_GAME = groupByGame(normalized.snap_counts);
-  STATE.WEEKLY_ROSTER_BY_GAME = {};
-  const rosterByWeekTeam = new Map();
-  for (const r of normalized.weekly_rosters) {
-    if (r.week == null || !r.team) continue;
-    const key = `${Number(r.week)}|${String(r.team).toUpperCase()}`;
-    if (!rosterByWeekTeam.has(key)) rosterByWeekTeam.set(key, []);
-    rosterByWeekTeam.get(key).push(r);
-  }
-  for (const g of Object.values(STATE.SCHEDULE_BY_GAME)) {
-    const home = rosterByWeekTeam.get(`${Number(g.week)}|${String(g.home_team).toUpperCase()}`) || [];
-    const away = rosterByWeekTeam.get(`${Number(g.week)}|${String(g.away_team).toUpperCase()}`) || [];
-    STATE.WEEKLY_ROSTER_BY_GAME[g.game_id] = home.concat(away);
-  }
+  STATE.WEEKLY_ROSTER_BY_GAME = N.normalizeRostersForGames({
+    rosters: normalized.weekly_rosters,
+    depthCharts: raw.depth_charts,
+    schedules: normalized.schedules,
+  });
   STATE.PLAYERS_INDEX = G.buildPlayerIndex(raw.players);
   for (const p of raw.players) if (p.gsis_id) STATE.PLAYERS_BY_GSIS[p.gsis_id] = p;
   STATE.PLAYERS_POS = {};

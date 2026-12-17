@@ -212,7 +212,39 @@ function normalizeRosters({ rosters, depthCharts, week, kickoffIso }) {
     return { ...r, depth_rank: Number.isFinite(rank) ? rank : null };
   });
 }
+function normalizeRostersForGames({ rosters = [], depthCharts = [], schedules = [] }) {
+  // Normalize roster identity/team/position once, then select timestamped
+  // 2026 depth-chart snapshots independently for each game's kickoff.
+  const baseRosters = normalizeRosters({ rosters, depthCharts: [] });
+  const rostersByWeekTeam = new Map();
+  for (const row of baseRosters) {
+    const key = Number(row.week) + '|' + String(row.team || '').toUpperCase();
+    if (!rostersByWeekTeam.has(key)) rostersByWeekTeam.set(key, []);
+    rostersByWeekTeam.get(key).push(row);
+  }
+  const chartsByTeam = new Map();
+  for (const row of depthCharts) {
+    const team = String(row.team || row.club_code || '').toUpperCase();
+    if (!team) continue;
+    if (!chartsByTeam.has(team)) chartsByTeam.set(team, []);
+    chartsByTeam.get(team).push(row);
+  }
+  const byGame = {};
+  for (const game of schedules) {
+    if (!game?.game_id || !game.home_team || !game.away_team) continue;
+    const teams = [String(game.home_team).toUpperCase(), String(game.away_team).toUpperCase()];
+    const gameRosters = teams.flatMap(team =>
+      rostersByWeekTeam.get(Number(game.week) + '|' + team) || []);
+    const gameCharts = teams.flatMap(team => chartsByTeam.get(team) || []);
+    byGame[String(game.game_id)] = normalizeRosters({
+      rosters: gameRosters, depthCharts: gameCharts,
+      week: Number(game.week), kickoffIso: game.kickoff_iso || game.kickoff,
+    });
+  }
+  return byGame;
+}
+
 function loadAll({ stats_player, pbp, snap_counts, schedules, weekly_rosters, depth_charts, players = [], week, kickoffIso }) {
   return { stats_player: normalizeStats(stats_player), pbp: normalizePbp(pbp), snap_counts: normalizeSnaps(snap_counts, players), schedules: normalizeSchedules(schedules), weekly_rosters: normalizeRosters({ rosters: weekly_rosters, depthCharts: depth_charts, week, kickoffIso }) };
 }
-module.exports = { loadAll, normalizeStats, normalizePbp, normalizeSnaps, normalizeSchedules, normalizeRosters, buildPfrToGsis, STAT_MAP };
+module.exports = { loadAll, normalizeStats, normalizePbp, normalizeSnaps, normalizeSchedules, normalizeRosters, normalizeRostersForGames, buildPfrToGsis, STAT_MAP };

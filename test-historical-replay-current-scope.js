@@ -125,6 +125,23 @@ const timestampedRoster = N.normalizeRosters({
 assert.equal(timestampedRoster[0].depth_rank, 1,
   'use the latest same-team depth-chart timestamp before kickoff, excluding later snapshots and other teams');
 
+const perGameDepthRanks = N.normalizeRostersForGames({
+  rosters: [{ gsis_id: 'p1', position: 'WR', team: 'AAA', week: 1 }],
+  depthCharts: [
+    { gsis_id: 'p1', pos_abb: 'WR', pos_rank: 1, team: 'AAA', dt: '2026-09-01T12:00:00Z' },
+    { gsis_id: 'p1', pos_abb: 'WR', pos_rank: 2, team: 'AAA', dt: '2026-09-14T15:00:00Z' },
+    { gsis_id: 'p1', pos_abb: 'WR', pos_rank: 5, team: 'BBB', dt: '2026-09-12T12:00:00Z' },
+  ],
+  schedules: [
+    { game_id: 'early', week: 1, home_team: 'AAA', away_team: 'BBB', kickoff_iso: '2026-09-13T17:00:00Z' },
+    { game_id: 'late', week: 1, home_team: 'AAA', away_team: 'BBB', kickoff_iso: '2026-09-15T17:00:00Z' },
+  ],
+});
+assert.equal(perGameDepthRanks.early[0].depth_rank, 1,
+  'an earlier kickoff must not borrow a later timestamped depth chart');
+assert.equal(perGameDepthRanks.late[0].depth_rank, 2,
+  'a later kickoff may use the newer same-team timestamped depth chart');
+
 const sourceBundle = {
   weekly_rosters: [
     { gsis_id: 'p1', position: 'WR', team: 'AAA', week: 1, full_name: 'Player One' },
