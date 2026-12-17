@@ -78,6 +78,12 @@ function aggregate(records) {
   };
   return result;
 }
+function historicalScheduleForTarget(targetGame, scheduleByGame) {
+  const targetWeek = Number(targetGame?.week);
+  return Object.fromEntries(Object.entries(scheduleByGame || {}).filter(([gameId, game]) =>
+    String(gameId) === String(targetGame?.game_id) || Number(game?.week) < targetWeek));
+}
+
 function assertCutoff(game, target, scheduleByGame, cutoff) {
   const kickoff = Date.parse(target.kickoff_iso || '');
   if (!Number.isFinite(kickoff) || String(cutoff?.targetGameId) !== String(target.game_id) ||
@@ -95,7 +101,8 @@ function assertCutoff(game, target, scheduleByGame, cutoff) {
     }
   }
   return { eligibleGameCount: cutoff.eligibleGameIds.length, cutoffWeek: cutoff.cutoffWeek ?? null,
-    holdoutApplied: Boolean(cutoff.holdoutApplied) };
+    holdoutApplied: Boolean(cutoff.holdoutApplied),
+    sameWeekGamesExcludedForNoVerifiedFinalTime: cutoff.sameWeekGamesExcludedForNoVerifiedFinalTime || [] };
 }
 
 function initializeHistoricalState() {
@@ -171,11 +178,19 @@ function initializeHistoricalState() {
   function cachedTargetContextForGame(gameId) {
     const targetGame = STATE.SCHEDULE_BY_GAME[gameId];
     if (!targetGame) throw new Error(`Unknown target game ${gameId}`);
-    const selected = S.selectPregameGames({ targetGame, scheduleByGame: STATE.SCHEDULE_BY_GAME });
+    const fullSchedule = STATE.SCHEDULE_BY_GAME;
+    const replaySchedule = historicalScheduleForTarget(targetGame, fullSchedule);
+    const selected = S.selectPregameGames({ targetGame, scheduleByGame: replaySchedule });
+    const fullSelection = S.selectPregameGames({ targetGame, scheduleByGame: fullSchedule });
+    const sameWeekGamesExcludedForNoVerifiedFinalTime = Object.values(fullSchedule)
+      .filter(game => Number(game.week) === Number(targetGame.week) && String(game.game_id) !== String(gameId))
+      .map(game => String(game.game_id));
     const key = `${Number(targetGame.week)}|${selected.cutoffWeek}|${selected.eligibleGameIds.join(',')}`;
     let base = targetContextCache.get(key);
     if (!base) {
-      base = targetContextForGame(gameId);
+      STATE.SCHEDULE_BY_GAME = replaySchedule;
+      try { base = targetContextForGame(gameId); }
+      finally { STATE.SCHEDULE_BY_GAME = fullSchedule; }
       targetContextCache.set(key, base);
     }
     const sourceCutoff = G.modelSourceCutoff(manifest, targetGame.kickoff_iso);
@@ -183,7 +198,8 @@ function initializeHistoricalState() {
       targetGameId: String(gameId), targetKickoffIso: selected.targetKickoffIso,
       cutoffWeek: selected.cutoffWeek, holdoutApplied: selected.holdoutApplied,
       eligibleGameIds: selected.eligibleGameIds, eligibleGameCount: selected.eligibleGameIds.length,
-      excludedSameWeekFutureGames: selected.excludedSameWeekFutureGames,
+      excludedSameWeekFutureGames: fullSelection.excludedSameWeekFutureGames,
+      sameWeekGamesExcludedForNoVerifiedFinalTime,
       sourceAsOfKickoff: sourceCutoff.sourceAsOfKickoff,
       postKickoffOrUnverifiedSources: sourceCutoff.postKickoffOrUnverifiedSources };
     return { ...base, study: { ...base.study, pregameCutoff } };
@@ -307,6 +323,7 @@ async function main() {
       'This is a retrospective reconstruction using currently available historical datasets, not an immutable pregame prediction.',
       'The source files were fetched after the target games; sourceAsOfKickoff is false and no contemporaneous source-vintage claim is made.',
       'Target-game statistics, play-by-play and snaps are used only for grading; target and later games are excluded from each target study.',
+      'Same-week games are conservatively excluded from the replay history because the schedule source does not provide a verified final timestamp proving they ended before a later same-day kickoff.',
       'Weeks 11–14 use the repository restricted-history cutoff (history capped at Week 10), but are not an untouched holdout because the implementation was developed after those games and some outcomes were previously examined.',
       'Weeks 1–10 are development replay, not an untouched blind test. Prior development exposure to some season results is known.',
       'Availability is fail-closed: out, doubtful, questionable and unknown statuses are not treated as healthy; missing injury records remain unknown.',
@@ -355,4 +372,4 @@ if (require.main === module) {
   catch (error) { console.error('Historical replay failed:', error); process.exit(1); }
 }
 
-module.exports = { completed, gradeCandidate, summarize, aggregate, assertCutoff, replayGame };
+module.exports = { completed, gradeCandidate, summarize, aggregate, historicalScheduleForTarget, assertCutoff, replayGame };
