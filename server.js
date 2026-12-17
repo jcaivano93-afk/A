@@ -183,7 +183,6 @@ function buildAutomationCtx() {
 
 async function buildPicksForWeek(week) {
   const games = Object.values(STATE.SCHEDULE_BY_GAME).filter(g => g.week === week);
-  const tdContext = STATE.STUDY.tdDefense ? { tdDefense: STATE.STUDY.tdDefense, teamTendency: STATE.STUDY.teamTendency, redZone: STATE.STUDY.redZone, leagueAvg: STATE.STUDY.leagueAvg } : null;
   const weights = (() => { try { return require('./tune').loadWeights(); } catch (e) { return null; } })() || require('./tuning').DEFAULT_WEIGHTS;
 
   const statWeekCounts = STATE.STATS.reduce((out, r) => { const w = Number(r.week); out[w] = (out[w] || 0) + 1; return out; }, {});
@@ -197,7 +196,8 @@ async function buildPicksForWeek(week) {
     const roster = (STATE.WEEKLY_ROSTER_BY_GAME[g.game_id] || []).filter(r => !isExcludedPlayer(r));
     const eligible = [];
     const PlayerAudit = require('./player-audit');
-    const targetContext = targetContextForGame(g.game_id);\n    const gameStudy = targetContext.study;\n    const audits = PlayerAudit.auditGameRoster({ roster, study: gameStudy, snapsByGame: targetContext.snapsByGame,
+    const targetContext = targetContextForGame(g.game_id);
+    const gameStudy = targetContext.study;\n    const audits = PlayerAudit.auditGameRoster({ roster, study: gameStudy, snapsByGame: targetContext.snapsByGame,
       rosterHistory: STATE.ROSTERS, injuriesRows: STATE.INJURIES, rosterRows: STATE.ROSTERS, scheduleByGame: STATE.SCHEDULE_BY_GAME, week });
     // Search only the highest-opportunity flagged players, with a strict free
     // per-game/monthly query budget. Search hits remain review-required until
@@ -230,6 +230,7 @@ async function buildPicksForWeek(week) {
     if (pick) {
       pick.week = week;
       pick.gameId = g.game_id;
+      pick.pregameCutoff = gameStudy.pregameCutoff;
       pick.pregameCutoff = gameStudy.pregameCutoff;
       pick.opponentTeam = pick.player.team === g.home_team ? g.away_team : g.home_team;
       STATE.PICKS_BY_GAME[g.game_id] = pick;
