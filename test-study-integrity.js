@@ -42,6 +42,7 @@ const shares = S.buildSnapShareTendency({
       { gsis_id: 'known-share', week: 1, offense_pct: 0 },
       { gsis_id: 'unknown-share', week: 1 },
     ],
+    g2: [{ gsis_id: 'known-share', week: 2 }],
   },
 });
 assert.equal(shares['known-share'].weightedMean, 0, 'explicit zero snap share remains a zero');
