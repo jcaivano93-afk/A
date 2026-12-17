@@ -40,12 +40,23 @@ if (!stats.length || !pbp.length || !completedGames.length || !cutoffWeek) throw
 
 const study = buildStudy({ stats, snapsByGame, scheduleByGame, currentWeek: cutoffWeek, cutoffWeek, pbp });
 const defense = [];
+const incompleteDefenseRows = [];
 let defenseMissingRows = 0, defenseMetricRows = 0, incompleteLast5 = 0;
 for (const [position, metrics] of Object.entries(study.defenseRanks || {})) {
   for (const [metric, teams] of Object.entries(metrics)) {
     for (const [team, row] of Object.entries(teams)) {
       defenseMetricRows++;
-      if (!row.last5Complete) incompleteLast5++;
+      if (!row.last5Complete) {
+        incompleteLast5++;
+        incompleteDefenseRows.push({
+          position, metric, team,
+          last5N: row.last5N, last5ScheduledN: row.last5ScheduledN,
+          seasonN: row.n, seasonScheduledN: row.seasonScheduledN,
+          missingLast5Games: (row.gameLog || []).filter(g => g.allowed == null)
+            .map(g => ({ game_id: g.game_id, week: g.week, opponent: g.opponent, dataStatus: g.dataStatus })),
+          missingTeamGameRows: row.missingGames || [],
+        });
+      }
       if (row.missingGames?.length) defenseMissingRows += row.missingGames.length;
       if (position === 'RB' && metric === 'rushing_yards') defense.push({
         team, last5Allowed: row.last5Allowed, last5N: row.last5N,
@@ -116,7 +127,16 @@ for (const row of stats) {
       boxScoreReceivingYards, pbpReceiverYards: receiverYardsTotals.get(key) || 0,
       pbpLateralYards: lateralYardsTotals.get(key) || 0,
       pbpCombinedReceivingYards: pbpReceivingYards,
-      boxScoreReceptions: receptions, pbpCompletedPasses: pbpCatches
+      boxScoreReceptions: receptions, pbpCompletedPasses: pbpCatches,
+      plays: pbp.filter(p => p.game_id === row.game_id
+        && (p.receiver_player_id === row.gsis_id || p.lateral_receiver_player_id === row.gsis_id))
+        .map(p => ({
+          play_id: p.play_id, play_type: p.play_type, complete_pass: p.complete_pass,
+          receiver_player_id: p.receiver_player_id, receiving_yards: p.receiving_yards,
+          lateral_receiver_player_id: p.lateral_receiver_player_id,
+          lateral_receiving_yards: p.lateral_receiving_yards,
+          yards_gained: p.yards_gained, desc: p.desc,
+        }))
     });
   }
 }
@@ -135,7 +155,11 @@ for (const [playerId, player] of Object.entries(study.players || {})) {
     if (Number(receptions) > 0 && catches === Number(receptions) && (receiverYardsKnownCounts.get(key) || 0) === catches && longest.has(key)) return longest.get(key);
     return null;
   });
-  const actualLast5 = player.tendencies?.longest_reception?.last5 || [];
+  const storedTendency = player.tendencies?.longest_reception;
+  // No tendency is correct when every appearance is unknown. Treat that as
+  // an all-null window, not as an empty array and a false-positive mismatch.
+  const actualLast5 = storedTendency?.last5
+    || (expectedLast5.every(value => value == null) ? expectedLast5 : []);
   if (JSON.stringify(expectedLast5) !== JSON.stringify(actualLast5)) {
     longestLogMismatches++;
     if (longestLogMismatchExamples.length < 12) longestLogMismatchExamples.push({
@@ -159,6 +183,12 @@ const report = {
   defense: {
     positionMetricTeamRows: defenseMetricRows,
     rowsWithIncompleteLast5: incompleteLast5,
+    incompleteRowsByPositionMetric: Object.entries(incompleteDefenseRows.reduce((acc, row) => {
+      const key = `${row.position}|${row.metric}`;
+      acc[key] = (acc[key] || 0) + 1;
+      return acc;
+    }, {})).map(([key, count]) => ({ positionMetric: key, count })).sort((a,b) => b.count-a.count || a.positionMetric.localeCompare(b.positionMetric)),
+    incompleteRows: incompleteDefenseRows,
     missingOpponentGameRows: defenseMissingRows,
     rbRushingYardsLast5: defense.sort((a,b)=>a.team.localeCompare(b.team))
   },
