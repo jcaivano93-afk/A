@@ -44,11 +44,11 @@ const audits = [
   ], injury: { status: 'unknown', playable: null }, reviewRequired: true, hardOut: false },
 ];
 const rosterRows = [
-  { gsis_id: 'out1', team: 'ATL', season: 2026, week: 15, status: 'ACT' },
-  { gsis_id: 'active1', team: 'ATL', season: 2026, week: 15, status: 'ACT' },
-  { gsis_id: 'questionable1', team: 'TB', season: 2026, week: 15, status: 'ACT' },
-  { gsis_id: 'doubtful1', team: 'TB', season: 2026, week: 15, status: 'ACT' },
-  { gsis_id: 'ina1', team: 'ATL', season: 2026, week: 15, status: 'INA' },
+  { gsis_id: 'out1', team: 'ATL', season: 2026, week: 15, status: 'ACT', full_name: 'Drake London' },
+  { gsis_id: 'active1', team: 'ATL', season: 2026, week: 15, status: 'ACT', full_name: 'Bijan Robinson' },
+  { gsis_id: 'questionable1', team: 'TB', season: 2026, week: 15, status: 'ACT', full_name: 'Mike Evans' },
+  { gsis_id: 'doubtful1', team: 'TB', season: 2026, week: 15, status: 'ACT', full_name: 'Player Doubtful' },
+  { gsis_id: 'ina1', team: 'ATL', season: 2026, week: 15, status: 'INA', full_name: 'Player Inactive Roster' },
 ];
 const applied = Gameday.applyOfficialInactiveReport({ audits, rosterRows, report });
 assert.equal(applied.applied, true);
