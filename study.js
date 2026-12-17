@@ -27,7 +27,7 @@ function chronologicalGameCompare(a, b, scheduleByGame) {
 
 function otherTeam(scheduleByGame, game_id, team) { const g = scheduleByGame[game_id]; if (!g) return null; if (g.home_team === team) return g.away_team; if (g.away_team === team) return g.home_team; return null; }
 
-function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek }) {
+function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek, pbp, playersPos }) {
   // Build game-level offensive totals first. Averaging player rows gives extra
   // weight to games with more participating players and is not a defensive
   // per-game allowance calculation.
@@ -43,12 +43,31 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek }) {
   const defenderStatNamesByPos = {};
   const defenderPositions = ['DL','LB','DB'];
   const defenderProps = new Set(['sacks']);
+  const epaOpportunityTypes = {
+    passing_epa: new Set(['pass', 'qb_spike']),
+    rushing_epa: new Set(['run', 'qb_kneel']),
+    receiving_epa: null,
+  };
+  const playerPositionByGame = new Map();
+  const playerPosition = new Map(Object.entries(playersPos || {}).map(([id, pos]) => [String(id), String(pos || '').toUpperCase()]));
+  const epaOpportunityPlayers = new Map();
+  const epaKnownPlayers = new Map();
+  const epaUnmappedOpportunityGames = new Set();
+  const addSetValue = (map, key, value) => {
+    if (!map.has(key)) map.set(key, new Set());
+    map.get(key).add(String(value));
+  };
 
   for (const row of stats || []) {
     if (!row || !row.game_id || !row.team || !row.position || Number(row.week) > cutoffWeek) continue;
     const rawPos = String(row.position).toUpperCase();
     const team = String(row.team).toUpperCase();
     const gameId = String(row.game_id);
+    const playerId = row.gsis_id != null ? String(row.gsis_id) : null;
+    if (playerId) {
+      playerPositionByGame.set(`${gameId}|${playerId}`, rawPos);
+      playerPosition.set(playerId, rawPos);
+    }
     if (defenderPositions.includes(rawPos)) {
       defenderTeamGameRows.add(`${gameId}|${team}`);
       const dKey = `${gameId}|${team}|${rawPos}`;
@@ -79,7 +98,37 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek }) {
       totals[stat] = (totals[stat] || 0) + value;
       positionStatRows.add(`${gameId}|${team}|${pos}|${stat}`);
       if (!NON_ADDITIVE_DEFENSE_STATS.has(stat)) (statNamesByPos[pos] ||= new Set()).add(stat);
+      if (playerId && ['passing_epa', 'rushing_epa', 'receiving_epa'].includes(stat)) {
+        addSetValue(epaKnownPlayers, `${gameId}|${team}|${pos}|${stat}`, playerId);
+      }
     }
+  }
+
+  // nflfastR creates EPA aggregates only when the corresponding play event
+  // exists. A missing position/game EPA value is a verified zero only when
+  // PBP confirms that the position had no qualifying opportunities.
+  const addEpaOpportunity = (play, metric, id) => {
+    if (!id || !play?.game_id || !play?.posteam) return;
+    const gameId = String(play.game_id);
+    const playerId = String(id);
+    const rawPos = playerPositionByGame.get(`${gameId}|${playerId}`) || playerPosition.get(playerId);
+    if (!rawPos) {
+      epaUnmappedOpportunityGames.add(`${gameId}|${metric}`);
+      return;
+    }
+    const pos = ['FB', 'HB'].includes(String(rawPos).toUpperCase()) ? 'RB' : String(rawPos).toUpperCase();
+    const key = `${gameId}|${String(play.posteam).toUpperCase()}|${pos}|${metric}`;
+    addSetValue(epaOpportunityPlayers, key, playerId);
+  };
+  for (const play of pbp || []) {
+    if (!play?.game_id || Number(play.week) > cutoffWeek) continue;
+    if (epaOpportunityTypes.passing_epa?.has(String(play.play_type))) {
+      addEpaOpportunity(play, 'passing_epa', play.passer_player_id);
+    }
+    if (epaOpportunityTypes.rushing_epa?.has(String(play.play_type))) {
+      addEpaOpportunity(play, 'rushing_epa', play.rusher_player_id);
+    }
+    if (play.receiver_player_id) addEpaOpportunity(play, 'receiving_epa', play.receiver_player_id);
   }
 
   const scheduled = Object.values(scheduleByGame || {})
@@ -109,9 +158,33 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek }) {
       for (const pos of ['QB', 'RB', 'WR', 'TE']) {
         const posKey = `${game.game_id}|${offense}|${pos}`;
         const source = offenseTotals.get(posKey) || {};
-        totals[pos] = available && positionGameRows.has(posKey) ? Object.fromEntries(
-          Object.keys(source).filter(stat => positionStatRows.has(`${posKey}|${stat}`)).map(stat => [stat, source[stat]])
-        ) : null;
+        const positionTotals = {};
+        const candidateStats = new Set([
+          ...Object.keys(source),
+          ...Array.from(statNamesByPos[pos] || []),
+        ]);
+        for (const stat of candidateStats) {
+          const rawValue = source[stat];
+          if (rawValue != null && Number.isFinite(Number(rawValue))) {
+            if (!['passing_epa', 'rushing_epa', 'receiving_epa'].includes(stat)) {
+              positionTotals[stat] = Number(rawValue);
+              continue;
+            }
+            const opportunityKey = `${game.game_id}|${offense}|${pos}|${stat}`;
+            const eventPlayers = epaOpportunityPlayers.get(opportunityKey) || new Set();
+            const knownPlayers = epaKnownPlayers.get(opportunityKey) || new Set();
+            const allEventPlayersKnown = Array.from(eventPlayers).every(id => knownPlayers.has(id));
+            const hasUnmappedEvents = epaUnmappedOpportunityGames.has(`${game.game_id}|${stat}`);
+            if (allEventPlayersKnown && !hasUnmappedEvents) positionTotals[stat] = Number(rawValue);
+            continue;
+          }
+          if (!available || !['passing_epa', 'rushing_epa', 'receiving_epa'].includes(stat)) continue;
+          const opportunityKey = `${game.game_id}|${offense}|${pos}|${stat}`;
+          const eventPlayers = epaOpportunityPlayers.get(opportunityKey) || new Set();
+          const hasUnmappedEvents = epaUnmappedOpportunityGames.has(`${game.game_id}|${stat}`);
+          if (eventPlayers.size === 0 && !hasUnmappedEvents) positionTotals[stat] = 0;
+        }
+        totals[pos] = Object.keys(positionTotals).length ? positionTotals : null;
       }
       (defenseGames[defense] ||= []).push({
         game_id: game.game_id,
@@ -146,11 +219,22 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek }) {
           last5N: recentValues.length,
           last5ScheduledN: recentGames.length,
           last5Complete: recentGames.length === 5 && recentValues.length === 5,
-          gameLog: games.map(g => ({
-            game_id: g.game_id, week: g.week, date: g.date, opponent: g.opponent,
-            allowed: hasValue(g) ? Number(g.totals[pos][stat]) : null,
-            dataStatus: hasValue(g) ? 'verified' : 'missing',
-          })),
+          gameLog: games.map(g => {
+            const allowed = hasValue(g) ? Number(g.totals[pos][stat]) : null;
+            const isEpa = ['passing_epa', 'rushing_epa', 'receiving_epa'].includes(stat);
+            const opportunityKey = `${g.game_id}|${team}|${pos}|${stat}`;
+            const opportunityPlayers = epaOpportunityPlayers.get(opportunityKey) || new Set();
+            const opportunityCount = isEpa ? opportunityPlayers.size : null;
+            const hasUnmappedEvents = isEpa && epaUnmappedOpportunityGames.has(`${g.game_id}|${stat}`);
+            const zeroOpportunity = isEpa && allowed === 0 && opportunityCount === 0 && !hasUnmappedEvents;
+            return {
+              game_id: g.game_id, week: g.week, date: g.date, opponent: g.opponent,
+              allowed, opportunityCount,
+              dataStatus: zeroOpportunity ? 'verified_zero_opportunity'
+                : hasValue(g) ? 'verified'
+                  : hasUnmappedEvents ? 'unmapped_opportunity_player' : 'missing',
+            };
+          }),
           missingGames: (missingGames[team] || []).slice(),
         });
       }
@@ -623,7 +707,7 @@ function updatePropTrust(trust, stat, predictedProb, hit) {
 function buildStudy(input) {
   const { stats, snapsByGame, scheduleByGame, currentWeek, cutoffWeek, pbp, playersPos } = input;
   const cut = cutoffWeek != null ? cutoffWeek : currentWeek;
-  const defenseRanks = buildDefenseRanks({ stats, scheduleByGame, cutoffWeek: cut });
+  const defenseRanks = buildDefenseRanks({ stats, scheduleByGame, cutoffWeek: cut, pbp, playersPos });
   const players = buildPlayerTendencies({ stats, snapsByGame, scheduleByGame, cutoffWeek: cut });
 
   const snapShares = buildSnapShareTendency({ snapsByGame, cutoffWeek: cut, scheduleByGame });
