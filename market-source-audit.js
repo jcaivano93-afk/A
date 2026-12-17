@@ -132,11 +132,17 @@ function buildMarketValueSourceAudit({ stats = [], pbp = [] } = {}) {
   const legacyRushPlayTypeFallbackRows = (pbp || []).filter(play =>
     (play.rush_attempt == null || play.rush_attempt === '') && play.play_type === 'run').length;
   if (playByPlay.longest_rush) playByPlay.longest_rush.legacyPlayTypeFallbackRows = legacyRushPlayTypeFallbackRows;
+  const noPlayFieldAvailable = (pbp || []).some(play => Object.prototype.hasOwnProperty.call(play, 'no_play'));
   const rushAttemptDiagnostics = {
     totalPbpRows: (pbp || []).length,
     rowsWithRushAttemptField: (pbp || []).filter(play => play.rush_attempt != null && play.rush_attempt !== '').length,
+    noPlayFieldAvailable,
+    rushAttemptRowsWithUnknownNoPlayStatus: (pbp || []).filter(play =>
+      Number(play.rush_attempt) === 1 && (play.no_play == null || play.no_play === '')).length,
     officialRushAttemptPlays: (pbp || []).filter(play => Number(play.rush_attempt) === 1 && Number(play.no_play) !== 1).length,
-    noPlayRushAttemptRows: (pbp || []).filter(play => Number(play.rush_attempt) === 1 && Number(play.no_play) === 1).length,
+    noPlayRushAttemptRows: noPlayFieldAvailable
+      ? (pbp || []).filter(play => Number(play.rush_attempt) === 1 && Number(play.no_play) === 1).length
+      : null,
     qbKneelRows: (pbp || []).filter(play => Number(play.qb_kneel) === 1 || play.play_type === 'qb_kneel').length,
     qbKneelsWithRusherId: (pbp || []).filter(play => (Number(play.qb_kneel) === 1 || play.play_type === 'qb_kneel') && Boolean(play.rusher_player_id || play.runner_player_id)).length,
     qbKneelsWithPasserIdOnly: (pbp || []).filter(play => (Number(play.qb_kneel) === 1 || play.play_type === 'qb_kneel') && !play.rusher_player_id && !play.runner_player_id && Boolean(play.passer_player_id)).length,
@@ -148,7 +154,7 @@ function buildMarketValueSourceAudit({ stats = [], pbp = [] } = {}) {
     playByPlay,
     boxScore,
     samples,
-    interpretation: 'Longest-play values are counted only when play counts reconcile exactly to official player-game attempts/completions/receptions and every matching play has known yardage. QB kneels count toward official carries and are attributed to the passer when no rusher ID exists; no-play rushes are excluded. Explicit rush_attempt is authoritative for other rushing plays. Direct box-score mappings are compared to raw source columns; rush_rec_yards is compared to its two components. Missing values are not converted to zero.',
+    interpretation: 'Longest-play values are counted only when play counts reconcile exactly to official player-game attempts/completions/receptions and every matching play has known yardage. QB kneels count toward official carries and are attributed to the passer when no rusher ID exists; rows explicitly marked no_play are excluded. Explicit rush_attempt is authoritative for other rushing plays. If the provider omits no_play, the audit reports that independent no-play verification is unavailable and counts rush-attempt rows with unknown no-play status; it does not represent those rows as independently verified against the no_play flag. Direct box-score mappings are compared to raw source columns; rush_rec_yards is compared to its two components. Missing values are not converted to zero.',
   };
 }
 
