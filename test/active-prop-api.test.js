@@ -13,6 +13,8 @@ test('snapshot recommendation endpoints remove out-of-scope legacy markets', () 
         candidateProps: [
           { player: { gsis_id: 'p1', position: 'RB' }, prop: 'anytime_td' },
           { player: { gsis_id: 'p1', position: 'RB' }, prop: 'rushing_yards' },
+          { player: { gsis_id: 'p1', position: 'RB' }, prop: 'rush_rec_yards' },
+          { player: { gsis_id: 'p1', position: 'RB' }, prop: 'rush_attempts' },
         ],
       } },
       { gameId: 'g2', pick: {
@@ -30,6 +32,10 @@ test('snapshot recommendation endpoints remove out-of-scope legacy markets', () 
       { player: { gsis_id: 'p1', position: 'RB' }, prop: 'anytime_td' },
       { player: { gsis_id: 'p1', position: 'RB' }, prop: 'rushing_yards' },
       { player: { gsis_id: 'p3', position: 'DL' }, prop: 'sacks' },
+      { player: { gsis_id: 'p4', position: 'QB' }, prop: 'interceptions' },
+      { player: { gsis_id: 'p4', position: 'QB' }, prop: 'completions' },
+      { player: { gsis_id: 'p4', position: 'QB' }, prop: 'attempts' },
+      { player: { gsis_id: 'p4', position: 'QB' }, prop: 'rush_attempts' },
     ],
   });
   assert.equal(props.total, 1);
