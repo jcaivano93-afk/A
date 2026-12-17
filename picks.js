@@ -36,14 +36,21 @@ function computeSd(last5, meanVal, prop) {
   return Math.max(sd, floor);
 }
 
-function rawChanceOver(prop, threshold, tendency) {
-  // The model threshold is a historical reference line, not a sportsbook line.
-  // Estimate its hit rate from actual appearances with a Beta(2,2) prior;
-  // this prevents tiny samples or a smoothed mean from creating 95-98% claims.
+function empiricalSideRate(tendency, threshold, side) {
   const values = (tendency.last5 || []).filter(v => Number.isFinite(Number(v))).map(Number);
   if (!values.length || !Number.isFinite(Number(threshold))) return 0.5;
-  const hits = values.filter(v => v > Number(threshold)).length;
-  return (hits + 2) / (values.length + 4);
+  // Pushes are excluded from both sides, matching the grading rules.
+  const decisive = values.filter(v => v !== Number(threshold));
+  if (!decisive.length) return 0.5;
+  const hits = decisive.filter(v => side === 'over' ? v > Number(threshold) : v < Number(threshold)).length;
+  return (hits + 2) / (decisive.length + 4);
+}
+function rawChanceOver(prop, threshold, tendency) {
+  // Historical reference threshold only; this is not a sportsbook-line probability.
+  return empiricalSideRate(tendency, threshold, 'over');
+}
+function rawChanceUnder(prop, threshold, tendency) {
+  return empiricalSideRate(tendency, threshold, 'under');
 }
 
 function blendWithTrust(raw, propTrust, prop) {
@@ -150,9 +157,13 @@ function buildCandidate({ player, prop, studyPlayer, propTrust, injury, defenseR
   if (usual == null || usual <= 0) return null;
   const tAdj = { ...tendency, weightedMean: projection };
   const raw = rawChanceOver(prop, usual, tAdj);
+  const rawUnder = rawChanceUnder(prop, usual, tAdj);
   const chance = blendWithTrust(raw, propTrust, prop);
+  const chanceUnder = blendWithTrust(rawUnder, propTrust, prop);
+  const recommendedSide = chance >= chanceUnder ? 'over' : 'under';
+  const bestSideChance = Math.max(chance, chanceUnder);
   const goodUpto = findGoodUpto(prop, tAdj, propTrust);
-  return { player, prop, usualNumber: usual, chance: +chance.toFixed(3), chanceUnder: +(1 - chance).toFixed(3), recommendedSide: chance >= 0.5 ? 'over' : 'under', bestSideChance: +Math.max(chance, 1 - chance).toFixed(3), projection: +projection.toFixed(2), goodUpto, label: labelFor(Math.max(chance, 1 - chance)), last5: tendency.last5, seasonMean: tendency.mean, last5Mean: tendency.last5Mean, n: tendency.n, trend: tendency.trend, roleChange: tendency.roleChange, defenseRank, ...helpsAndHurts({ player, tendency, prop, defenseRank, injury, gameCtx }) };
+  return { player, prop, usualNumber: usual, chance: +chance.toFixed(3), chanceUnder: +chanceUnder.toFixed(3), recommendedSide, bestSideChance: +bestSideChance.toFixed(3), projection: +projection.toFixed(2), goodUpto, label: labelFor(Math.max(chance, 1 - chance)), last5: tendency.last5, seasonMean: tendency.mean, last5Mean: tendency.last5Mean, n: tendency.n, trend: tendency.trend, roleChange: tendency.roleChange, defenseRank, ...helpsAndHurts({ player, tendency, prop, defenseRank, injury, gameCtx }) };
 }
 
 function pickGame({ gameId, study, propTrust, eligiblePlayers, gameCtx, tdContext, weights, pbpByGame, ftnByGame, playersByGsis }) {
@@ -207,4 +218,4 @@ function gradePick({ pick, actualStat }) {
   return { hit, actual: actualStat, missLabel };
 }
 
-module.exports = { usualNumber, rawChanceOver, blendWithTrust, anytimeTdChance, findGoodUpto, labelFor, helpsAndHurts, buildCandidate, pickGame, gradePick, PROPS_BY_POS, COUNT_PROPS, NO_GOODUPTO, LABELS };
+module.exports = { usualNumber, rawChanceOver, rawChanceUnder, blendWithTrust, anytimeTdChance, findGoodUpto, labelFor, helpsAndHurts, buildCandidate, pickGame, gradePick, PROPS_BY_POS, COUNT_PROPS, NO_GOODUPTO, LABELS };
