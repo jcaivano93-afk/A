@@ -317,6 +317,13 @@ function buildDepthChartLinkageAudit(raw) {
     playerIdFoundButPositionMismatch: 0, playerIdNotFound: 0, gamesAudited: 0,
     gamesWithoutValidKickoff: 0, timestampedSnapshotsSelected: 0 };
   const examples = [], rosterRows = [];
+  const depthChartsByTeam = new Map();
+  for (const row of raw.depth_charts) {
+    const team = String(row.team || row.club_code || '').toUpperCase();
+    if (!team) continue;
+    if (!depthChartsByTeam.has(team)) depthChartsByTeam.set(team, []);
+    depthChartsByTeam.get(team).push(row);
+  }
   for (const game of schedules) {
     const kickoff = Date.parse(game.kickoff_iso || '');
     if (!Number.isFinite(kickoff)) { totals.gamesWithoutValidKickoff++; continue; }
@@ -324,7 +331,8 @@ function buildDepthChartLinkageAudit(raw) {
     const gameRosters = raw.weekly_rosters.filter(row =>
       Number(row.week) === Number(game.week) && teams.has(String(row.team || row.club || '').toUpperCase()));
     const latest = new Map();
-    for (const row of raw.depth_charts) {
+    const gameDepthCharts = [...teams].flatMap(team => depthChartsByTeam.get(team) || []);
+    for (const row of gameDepthCharts) {
       const timestamp = Date.parse(row.dt || '');
       const team = String(row.team || row.club_code || '').toUpperCase();
       const id = String(row.gsis_id || row.player_gsis_id || '').trim();
