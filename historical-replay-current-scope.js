@@ -317,7 +317,9 @@ function buildDepthChartLinkageAudit(raw) {
     playerIdFoundButPositionMismatch: 0, playerIdNotFound: 0, gamesAudited: 0,
     gamesWithoutValidKickoff: 0, timestampedSnapshotsSelected: 0 };
   const examples = [], rosterRows = [];
-  const mismatchByRosterPosition = {}, mismatchByPositionPair = {}, missingByRosterPosition = {};
+  const mismatchByRosterPosition = {}, mismatchByPositionPair = {}, mismatchByDepthPosition = {};
+  const mismatchByRosterDepthPosition = {}, mismatchByRosterNgsPosition = {};
+  const missingByRosterPosition = {}, missingReasonCounts = {};
   const depthChartsByTeam = new Map();
   for (const row of raw.depth_charts) {
     const team = String(row.team || row.club_code || '').toUpperCase();
@@ -354,16 +356,25 @@ function buildDepthChartLinkageAudit(raw) {
       mismatchByRosterPosition[key] = (mismatchByRosterPosition[key] || 0) + count;
     for (const [key, count] of Object.entries(audit.join.mismatchByPositionPair || {}))
       mismatchByPositionPair[key] = (mismatchByPositionPair[key] || 0) + count;
+    for (const [key, count] of Object.entries(audit.join.mismatchByDepthPosition || {}))
+      mismatchByDepthPosition[key] = (mismatchByDepthPosition[key] || 0) + count;
+    for (const [key, count] of Object.entries(audit.join.mismatchByRosterDepthPosition || {}))
+      mismatchByRosterDepthPosition[key] = (mismatchByRosterDepthPosition[key] || 0) + count;
+    for (const [key, count] of Object.entries(audit.join.mismatchByRosterNgsPosition || {}))
+      mismatchByRosterNgsPosition[key] = (mismatchByRosterNgsPosition[key] || 0) + count;
     for (const [key, count] of Object.entries(audit.join.missingByRosterPosition || {}))
       missingByRosterPosition[key] = (missingByRosterPosition[key] || 0) + count;
-    if (examples.length < 20) examples.push(...audit.join.unmatchedExamples.slice(0, 20 - examples.length));
+    for (const [key, count] of Object.entries(audit.join.missingReasonCounts || {}))
+      missingReasonCounts[key] = (missingReasonCounts[key] || 0) + count;
+    if (examples.length < 100) examples.push(...audit.join.unmatchedExamples.slice(0, 100 - examples.length));
     rosterRows.push(...gameRosters);
   }
   return {
     weeklyRoster: sourceFieldProfile(rosterRows),
     depthCharts: sourceFieldProfile(raw.depth_charts),
-    join: { ...totals, mismatchByRosterPosition, mismatchByPositionPair,
-      missingByRosterPosition, unmatchedExamples: examples },
+    join: { ...totals, mismatchByRosterPosition, mismatchByPositionPair, mismatchByDepthPosition,
+      mismatchByRosterDepthPosition, mismatchByRosterNgsPosition, missingByRosterPosition,
+      missingReasonCounts, unmatchedExamples: examples },
     interpretation: '2026 timestamped depth-chart snapshots are selected separately for each game using only records with dt at or before kickoff; joins are diagnostic context, not participation evidence.'
   };
 }

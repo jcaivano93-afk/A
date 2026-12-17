@@ -166,6 +166,13 @@ assert.equal(bundledDepthAudit.join.timestampedSnapshotsSelected, 1,
 assert.equal(bundledDepthAudit.join.exactPlayerIdAndPositionMatches, 1,
   'the game-specific pre-kickoff snapshot joins to the roster by player ID, position, and team');
 assert.equal(bundledDepthAudit.join.exactMatchesWithNumericRank, 1);
+assert.ok(bundledDepthAudit.join.mismatchByDepthPosition);
+assert.ok(bundledDepthAudit.join.mismatchByRosterDepthPosition);
+assert.ok(bundledDepthAudit.join.mismatchByRosterNgsPosition);
+assert.ok(bundledDepthAudit.join.missingReasonCounts,
+  'source-level missing-ID classifications must survive final report aggregation');
+assert.ok(Array.isArray(bundledDepthAudit.join.unmatchedExamples));
+
 assert.throws(() => H.buildDepthChartLinkageAudit({ weekly_rosters: [] }), /requires raw weekly_rosters, depth_charts, and schedules/);
 console.log('PASS current-scope retrospective replay: market allowlist, grading, cutoff, missing/zero and empty coverage');
 
