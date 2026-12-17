@@ -13,6 +13,7 @@ const OUT = path.join(__dirname, 'snapshot');
 
 // A target study is immutable during one snapshot build. Reuse it across both
 // team lineups and matchup-detail generation instead of rebuilding it per player.
+// Keep this cache build-scoped; never persist target contexts across refreshes.
 const TARGET_CONTEXT_CACHE = new Map();
 function cachedTargetData(gameId) {
   if (TARGET_CONTEXT_CACHE.has(gameId)) return TARGET_CONTEXT_CACHE.get(gameId);
