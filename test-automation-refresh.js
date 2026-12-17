@@ -50,5 +50,24 @@ const futureKickoff = new Date(Date.now() + 30 * 60 * 1000).toISOString();
   );
   assert.equal(A.isFrozen(mismatchId), false, 'mismatched target context must never freeze a pick');
 
-  console.log('PASS pregame automation refuses invalid refreshes and mismatched target contexts');
+  const successId = 'test-pregame-freeze-success-2026';
+  const successKickoff = new Date(Date.now() + 30 * 60 * 1000).toISOString();
+  const successEvidence = { ...freshEvidence, fetchedAt: new Date().toISOString(),
+    rosterFetchedAt: new Date().toISOString(), targetWeek: 15 };
+  const successRun = await A.runPreKickoff({
+    scheduleByGame: { [successId]: { game_id: successId, week: 15, kickoff_iso: successKickoff, home_team: 'TB', away_team: 'NO' } },
+    rowsByGame: { [successId]: [] },
+    refreshInjuryFiles: async () => successEvidence,
+    contextForGame: async () => ({ study: { pregameCutoff: {
+      targetGameId: successId, targetKickoffIso: successKickoff,
+      eligibleGameIds: [], sourceAsOfKickoff: true,
+    } }, snapsByGame: {}, tdContext: null }),
+    rosterHistory: [], injuriesRows: [], rosterRows: [], propTrust: {}, playersByGsis: {},
+  }, successId);
+  assert.equal(successRun.ok, true);
+  assert.equal(A.isFrozen(successId), true, 'valid pregame evidence and exact target context must create a durable frozen entry');
+  assert.equal(A.frozenEntry(successId).reason, 'pre-kickoff');
+  assert.equal(A.frozenEntry(successId).pick, null, 'a no-candidate game is frozen explicitly without inventing a pick');
+
+  console.log('PASS pregame automation refuses invalid refreshes, rejects mismatched contexts, and freezes valid target games');
 })().catch(error => { console.error(error); process.exitCode = 1; });

@@ -235,15 +235,42 @@ async function main() {
   };
   // Grade completed games and persist frozen pre-kickoff picks in the durable Blob state.
   await A.runDaily(ctx);
-  const now = Date.now();
+  const freezeScan = {
+    checkedAt: new Date().toISOString(),
+    windowMinutes: G.KICKOFF_REFRESH_LEAD_MS / 60000,
+    gamesInWindow: [],
+    alreadyFrozen: [],
+    attempts: [],
+  };
   for (const game of Object.values(STATE.SCHEDULE_BY_GAME)) {
     const kickoff = new Date(game.kickoff_iso).getTime();
-    if (G.shouldRunKickoffRefresh(game.kickoff_iso, now) && !A.isFrozen(game.game_id)) {
-      await A.runPreKickoff(ctx, game.game_id);
+    const checkedAt = Date.now();
+    const remainingMs = kickoff - checkedAt;
+    if (G.shouldRunKickoffRefresh(game.kickoff_iso, checkedAt)) {
+      freezeScan.gamesInWindow.push({ gameId: game.game_id, kickoffIso: game.kickoff_iso,
+        minutesToKickoff: +(remainingMs / 60000).toFixed(1) });
+      if (A.isFrozen(game.game_id)) {
+        freezeScan.alreadyFrozen.push(game.game_id);
+      } else {
+        try {
+          const run = await A.runPreKickoff(ctx, game.game_id);
+          const frozenEntry = A.frozenEntry(game.game_id);
+          freezeScan.attempts.push({ gameId: game.game_id, ok: run.ok === true,
+            summary: run.summary, frozenAt: frozenEntry?.frozenAt || null,
+            pickSaved: Boolean(frozenEntry?.pick) });
+          console.log('PREKICKOFF_FREEZE_ATTEMPT ' + JSON.stringify(freezeScan.attempts[freezeScan.attempts.length - 1]));
+        } catch (error) {
+          const failure = { gameId: game.game_id, ok: false, error: String(error) };
+          freezeScan.attempts.push(failure);
+          console.error('PREKICKOFF_FREEZE_ATTEMPT ' + JSON.stringify(failure));
+          throw error;
+        }
+      }
     }
     const frozen = A.frozenPick(game.game_id);
     if (frozen) { allPicks[game.game_id] = frozen; STATE.PICKS_BY_GAME[game.game_id] = frozen; }
   }
+  console.log('PREKICKOFF_FREEZE_SCAN ' + JSON.stringify(freezeScan));
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
   const weeks = [...new Set(Object.values(STATE.SCHEDULE_BY_GAME).map(g => Number(g.week)).filter(Number.isFinite))].sort((a,b)=>a-b);
