@@ -45,7 +45,7 @@ Consequences:
 
 **Decision / branch implementation:** The feature branch now removes the zero defaults in `normalizeStats()` and `normalizeSnaps()`. Derived totals are created only when every required component is present. Explicit zero values are retained. Missing source fields remain absent/unknown. Regression coverage was added in `test-normalize-integrity.js`.
 
-The repair also extends downstream: snap-only appearances retain an empty stats object; defensive sack totals require every recorded player row at that position to have a known sack value; snap-share averages exclude missing values; longest catch/rush/pass values are only admitted when play counts reconcile with the player's box-score counts; and pick/matchup/player-audit calculations exclude null values instead of allowing JavaScript's `Number(null) === 0` coercion.
+The repair also extends downstream: snap-only appearances retain an empty stats object; defensive sack totals require every recorded player row at that position to have a known sack value; snap-share averages exclude missing values and use offense, defense, or special-teams percentages according to position; longest catch/rush/pass values are only admitted when play counts reconcile with the player's box-score counts; and pick/matchup/player-audit calculations exclude null values instead of allowing JavaScript's `Number(null) === 0` coercion.
 
 The official player-stats documentation says the feed aims to match official NFL box scores, but it does not define an absent player-game row or absent field as a verified zero. Therefore this implementation does not infer zero from absence. See the [player-stats loader documentation](https://nflreadr.nflverse.com/reference/load_player_stats.html) and [player-stats dictionary](https://nflreadr.nflverse.com/articles/dictionary_player_stats.html).
 
@@ -95,7 +95,7 @@ The initial defensive aggregation treated absent position/stat rows as zero. The
 
 A player taking one offensive snap is not equivalent to having a meaningful opportunity in every market. A snap-only zero can be valid for a receiving result only if PBP/box-score coverage is confirmed for that game.
 
-**Decision / branch implementation:** Snap-only rows are now retained as appearances with `stats: {}` and `appearanceSource: 'snaps_only_stats_unknown'`; they no longer generate zeroes for every position-appropriate market. Player tendencies preserve a five-appearance array with `null` in unknown positions and report known observation count separately from appearance count. The PFR-to-GSIS crosswalk remains unresolved, so raw snap rows still may not join to player histories until that separate P0 identity repair is completed.
+**Decision / branch implementation:** Snap-only rows are now retained as appearances with `stats: {}` and `appearanceSource: 'snaps_only_stats_unknown'`; they no longer generate zeroes for every position-appropriate market. Player tendencies preserve a five-appearance array with `null` in unknown positions and report known observation count separately from appearance count. Role-change evidence is withheld when the latest three snap-share observations are incomplete. The PFR-to-GSIS crosswalk remains unresolved, so raw snap rows still may not join to player histories until that separate P0 identity repair is completed.
 
 ### P1 — Longest-reception zeros depend on PBP completeness
 
@@ -159,7 +159,7 @@ Before the latest missing-value repair, the focused command `npm run test:all` p
 - 6 existing pick-engine regression checks.
 - 1 defensive missing-data regression check.
 
-The branch now adds normalization, player-study, pick-engine, and matchup regression suites to `npm run test:all`. **Those expanded tests have not yet been executed against the latest branch head**: the GitHub connector reports no workflow run or commit status for the latest commits, and a local clone could not be obtained because the execution environment could not resolve GitHub. Do not treat the new tests as passing until an actual run completes.
+The branch now adds normalization, player-study, pick-engine, and matchup regression suites to `npm run test:all` (five focused groups including the defensive-allowance regression). **Those expanded tests have not yet been executed against the latest branch head**: the GitHub connector reports no workflow run or commit status for the latest commits, and a local clone could not be obtained because the execution environment could not resolve GitHub. Do not treat the new tests as passing until an actual run completes.
 
 The previously observed broader repository command `npm test` ran 46 tests and failed 3:
 1. `test/all-prop-markets.test.js`: expects a broad catalog including punting, tackles, TDs and defensive interceptions; current catalog does not contain all those markets.
