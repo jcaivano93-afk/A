@@ -14,12 +14,6 @@ function write(rel, value) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, JSON.stringify(value));
 }
-function pregamePickView(pick) {
-  if (!pick) return pick;
-  const clean = JSON.parse(JSON.stringify(pick));
-  for (const key of ['gradedAt','actual','hit','missLabel']) delete clean[key];
-  return clean;
-}
 function phaseFor(w) {
   if (w <= 3) return 'Study only';
   if (w <= 10) return 'Practice';
