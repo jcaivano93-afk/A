@@ -15,13 +15,14 @@ const PROPS_BY_POS = {
   K: ['fg_made','fg_attempts','xp_made','xp_attempts'],
 };
 
-// Active recommendation markets are intentionally narrower than the full
-// source/stat catalog. Excluded markets remain available for historical research,
-// but cannot enter the current recommendation card.
+// This is the active recommendation scope, not the broader research catalog.
+// Keep it limited to yardage/reception markets the project has approved.
+// TDs, QB counting stats, attempts, combined-yardage, longest-pass/rush,
+// defensive and kicking markets remain research-only.
 const ACTIVE_RESEARCH_PROPS_BY_POS = {
-  QB: ['passing_yards','completions','attempts','interceptions','rushing_yards','rush_attempts'],
-  RB: ['rushing_yards','rush_attempts','receiving_yards','receptions','rush_rec_yards','longest_reception'],
-  FB: ['rushing_yards','rush_attempts','receiving_yards','receptions','rush_rec_yards','longest_reception'],
+  QB: ['passing_yards','rushing_yards'],
+  RB: ['rushing_yards','receiving_yards','longest_reception'],
+  FB: ['rushing_yards','receiving_yards','longest_reception'],
   WR: ['receiving_yards','receptions','longest_reception'],
   TE: ['receiving_yards','receptions','longest_reception'],
 };
@@ -34,16 +35,14 @@ const COUNT_PROPS = new Set([
   'fg_made','fg_attempts','xp_made','xp_attempts','punts','punt_inside_20','punt_touchbacks','special_teams_tds'
 ]);
 
-// Defensive player markets are intentionally limited to sacks. QB
-// interceptions remain an offensive/QB prop; defensive interceptions are not
-// offered as a market. Keep this guard separate from the stat feed, which may
-// still retain defensive statistics for research/context.
+// Defensive player markets are intentionally limited to sacks. This guard
+// applies to research/catalog handling; defensive markets are not active picks.
 const DEFENSIVE_POSITIONS = new Set(['DL', 'LB', 'DB']);
 const ALLOWED_DEFENSIVE_PROPS = new Set(['sacks']);
 
 function isExcludedPlayer(player) {
   if (!player) return false;
-  const name = String(player.full_name || player.display_name || player.name || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+  const name = String(player.full_name || player.display_name || player.name || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\\s+/g, ' ').trim();
   const team = String(player.team || player.club || '').toUpperCase();
   return team === 'NYG' && name === 'jameis winston';
 }
