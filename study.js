@@ -27,6 +27,8 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek }) {
   const positionStatRows = new Set();
   const statNamesByPos = {};
   const defenderTotals = new Map();
+  const defenderRowCounts = new Map();
+  const defenderKnownStatRowCounts = new Map();
   const defenderTeamGameRows = new Set();
   const defenderStatNamesByPos = {};
   const defenderPositions = ['DL','LB','DB'];
@@ -40,6 +42,7 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek }) {
     if (defenderPositions.includes(rawPos)) {
       defenderTeamGameRows.add(`${gameId}|${team}`);
       const dKey = `${gameId}|${team}|${rawPos}`;
+      defenderRowCounts.set(dKey, (defenderRowCounts.get(dKey) || 0) + 1);
       if (!defenderTotals.has(dKey)) defenderTotals.set(dKey, {});
       const dTotals = defenderTotals.get(dKey);
       for (const stat of defenderProps) {
@@ -47,6 +50,7 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek }) {
         if (rawValue == null || rawValue === '') continue;
         const value = Number(rawValue);
         if (!Number.isFinite(value)) continue;
+        defenderKnownStatRowCounts.set(`${dKey}|${stat}`, (defenderKnownStatRowCounts.get(`${dKey}|${stat}`) || 0) + 1);
         dTotals[stat] = (dTotals[stat] || 0) + value;
         (defenderStatNamesByPos[rawPos] ||= new Set()).add(stat);
       }
@@ -176,7 +180,13 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek }) {
     for (const [offense, defense] of [[home, away], [away, home]]) {
       const available = defenderTeamGameRows.has(`${game.game_id}|${defense}`);
       const totals = {};
-      for (const pos of defenderPositions) totals[pos] = available ? (defenderTotals.get(`${game.game_id}|${defense}|${pos}`) || {}) : null;
+      for (const pos of defenderPositions) {
+        const positionKey = `${game.game_id}|${defense}|${pos}`;
+        const expectedRows = defenderRowCounts.get(positionKey) || 0;
+        const knownRows = defenderKnownStatRowCounts.get(`${positionKey}|sacks`) || 0;
+        totals[pos] = available && expectedRows > 0 && knownRows === expectedRows
+          ? (defenderTotals.get(positionKey) || {}) : null;
+      }
       (defenderGamesAllowed[offense] ||= []).push({ game_id: game.game_id, week: Number(game.week), date: game.gameday || game.kickoff_iso || null, opponent: defense, available, totals });
     }
   }
@@ -312,9 +322,10 @@ function buildPlayerTendencies({ stats, snapsByGame, scheduleByGame, cutoffWeek 
 }
 
 function buildLongestReceptionTendencies({ players, pbp, cutoffWeek }) {
-  // A longest catch is a play-level statistic: derive it from completed passes,
-  // not from season receiving yards or an average of player-level box scores.
+  // A longest catch is verified only when the PBP catch count reconciles to the
+  // player's official reception count for that game.
   const longestByPlayerGame = new Map();
+  const catchesByPlayerGame = new Map();
   for (const play of pbp || []) {
     if (!play || Number(play.week) > cutoffWeek || Number(play.complete_pass) !== 1) continue;
     const playerId = play.receiver_player_id || play.receiver_id || null;
@@ -322,17 +333,26 @@ function buildLongestReceptionTendencies({ players, pbp, cutoffWeek }) {
     const yards = Number(play.receiving_yards);
     if (!playerId || !gameId || !Number.isFinite(yards)) continue;
     const key = `${playerId}|${gameId}`;
+    catchesByPlayerGame.set(key, (catchesByPlayerGame.get(key) || 0) + 1);
     longestByPlayerGame.set(key, Math.max(longestByPlayerGame.has(key) ? longestByPlayerGame.get(key) : -Infinity, yards));
   }
 
   for (const [id, player] of Object.entries(players || {})) {
     const games = player.fullGames || [];
-    if (!games.length) continue;
-    const values = games.map(game => {
+    const observations = games.map(game => {
       const key = `${id}|${game.game_id}`;
-      return longestByPlayerGame.has(key) ? longestByPlayerGame.get(key) : 0;
-    });
-    const weeks = games.map(game => Number(game.week));
+      const receptions = game.stats?.receptions;
+      const observedCatches = catchesByPlayerGame.get(key) || 0;
+      if (receptions == null || receptions === '' || !Number.isFinite(Number(receptions))) return null;
+      if (Number(receptions) === 0 && observedCatches === 0) return { week: Number(game.week), value: 0 };
+      if (Number(receptions) > 0 && observedCatches === Number(receptions) && longestByPlayerGame.has(key)) {
+        return { week: Number(game.week), value: longestByPlayerGame.get(key) };
+      }
+      return null;
+    }).filter(Boolean);
+    if (!observations.length) { delete player.tendencies.longest_reception; continue; }
+    const values = observations.map(x => x.value);
+    const weeks = observations.map(x => x.week);
     const weights = weeks.map(week => recencyWeight(week, cutoffWeek, HALF_LIFE));
     const weightSum = weights.reduce((a, b) => a + b, 0);
     const weightedMean = weightSum
@@ -342,17 +362,11 @@ function buildLongestReceptionTendencies({ players, pbp, cutoffWeek }) {
     const seasonMean = mean(values);
     const slope = linregSlope(last5);
     player.tendencies.longest_reception = {
-      n: values.length,
-      mean: +seasonMean.toFixed(2),
-      weightedMean: +weightedMean.toFixed(2),
-      median: +median(values).toFixed(2),
-      low: Math.min(...values),
-      high: Math.max(...values),
-      last5,
-      last5Mean: +mean(last5).toFixed(2),
+      n: values.length, mean: +seasonMean.toFixed(2), weightedMean: +weightedMean.toFixed(2),
+      median: +median(values).toFixed(2), low: Math.min(...values), high: Math.max(...values),
+      last5, last5Mean: +mean(last5).toFixed(2),
       last5vsSeason: seasonMean ? +((mean(last5) - seasonMean) / seasonMean).toFixed(3) : null,
-      trend: trendLabel(slope, seasonMean),
-      slope: +slope.toFixed(3),
+      trend: trendLabel(slope, seasonMean), slope: +slope.toFixed(3),
       roleChange: player.roleChange,
       recentSnapShare: player.tendencies.snap_share?.recentMean ?? player.tendencies.snap_share?.weightedMean ?? null,
       earlierSnapShare: player.tendencies.snap_share?.weightedMean ?? null,
@@ -362,7 +376,7 @@ function buildLongestReceptionTendencies({ players, pbp, cutoffWeek }) {
 }
 
 function buildLongestPlayTendencies({ players, pbp, cutoffWeek }) {
-  const rush = new Map(), pass = new Map();
+  const rush = new Map(), pass = new Map(), rushCounts = new Map(), completionCounts = new Map();
   for (const play of pbp || []) {
     if (!play || Number(play.week) > cutoffWeek || !play.game_id) continue;
     const yards = Number(play.yards_gained);
@@ -370,17 +384,30 @@ function buildLongestPlayTendencies({ players, pbp, cutoffWeek }) {
     const runner = play.runner_player_id || play.rusher_player_id;
     if (runner && (play.play_type === 'run' || Number(play.rush_attempt) === 1)) {
       const key = `${runner}|${play.game_id}`;
+      rushCounts.set(key, (rushCounts.get(key) || 0) + 1);
       rush.set(key, Math.max(rush.get(key) ?? -Infinity, yards));
     }
     const passer = play.passer_player_id;
     if (passer && Number(play.complete_pass) === 1) {
       const key = `${passer}|${play.game_id}`;
+      completionCounts.set(key, (completionCounts.get(key) || 0) + 1);
       pass.set(key, Math.max(pass.get(key) ?? -Infinity, yards));
     }
   }
-  const make = (values, games, id) => {
-    const series = games.map(g => values.get(`${id}|${g.game_id}`) ?? 0);
-    const weeks = games.map(g => Number(g.week));
+
+  const make = (map, counts, games, id, sourceStat) => {
+    const observations = games.map(game => {
+      const key = `${id}|${game.game_id}`;
+      const expected = game.stats?.[sourceStat];
+      const observed = counts.get(key) || 0;
+      if (expected == null || expected === '' || !Number.isFinite(Number(expected))) return null;
+      if (Number(expected) === 0 && observed === 0) return { week: Number(game.week), value: 0 };
+      if (Number(expected) > 0 && observed === Number(expected) && map.has(key)) return { week: Number(game.week), value: map.get(key) };
+      return null;
+    }).filter(Boolean);
+    if (!observations.length) return null;
+    const series = observations.map(x => x.value);
+    const weeks = observations.map(x => x.week);
     const weights = weeks.map(w => recencyWeight(w, cutoffWeek, HALF_LIFE));
     const total = weights.reduce((a,b) => a+b, 0);
     const avg = mean(series);
@@ -391,13 +418,24 @@ function buildLongestPlayTendencies({ players, pbp, cutoffWeek }) {
       last5, last5Mean: +last5Mean.toFixed(2), last5vsSeason: avg ? +((last5Mean-avg)/avg).toFixed(3) : null,
       trend: trendLabel(slope, avg), slope: +slope.toFixed(3), roleChange: false };
   };
+
   for (const [id, player] of Object.entries(players || {})) {
     const games = player.fullGames || [];
     if (!games.length) continue;
-    if (['QB','RB','WR','TE','FB'].includes(player.position)) player.tendencies.longest_rush = make(rush, games, id);
+    if (['QB','RB','WR','TE','FB'].includes(player.position)) {
+      const tendency = make(rush, rushCounts, games, id, 'rush_attempts');
+      if (tendency) player.tendencies.longest_rush = tendency;
+      else delete player.tendencies.longest_rush;
+    }
     if (player.position === 'QB') {
-      player.tendencies.longest_pass = make(pass, games, id);
-      player.tendencies.longest_completion = player.tendencies.longest_pass;
+      const tendency = make(pass, completionCounts, games, id, 'completions');
+      if (tendency) {
+        player.tendencies.longest_pass = tendency;
+        player.tendencies.longest_completion = tendency;
+      } else {
+        delete player.tendencies.longest_pass;
+        delete player.tendencies.longest_completion;
+      }
     }
   }
   return players;
@@ -504,6 +542,7 @@ function buildStudy(input) {
   const snapShares = buildSnapShareTendency({ snapsByGame, cutoffWeek: cut });
   for (const id in players) if (snapShares[id]) players[id].tendencies.snap_share = snapShares[id];
   buildLongestReceptionTendencies({ players, pbp, cutoffWeek: cut });
+  buildLongestPlayTendencies({ players, pbp, cutoffWeek: cut });
 
   const byType = buildPlayerTdByType({ stats, cutoffWeek: cut });
   for (const id in players) {
