@@ -59,7 +59,7 @@ const longestPlayers = {
 };
 S.buildLongestReceptionTendencies({
   players: longestPlayers,
-  cutoffWeek: 2,
+  cutoffWeek: 3,
   pbp: [
     { game_id: 'g1', week: 1, complete_pass: 1, receiver_player_id: 'receiver', receiving_yards: 24 },
   ],
@@ -92,7 +92,7 @@ const rushPlayers = {
 };
 S.buildLongestPlayTendencies({
   players: rushPlayers,
-  cutoffWeek: 2,
+  cutoffWeek: 3,
   pbp: [{ game_id: 'g1', week: 1, play_type: 'run', runner_player_id: 'runner', yards_gained: 8 }],
 });
 assert.deepEqual(rushPlayers.runner.tendencies.longest_rush.last5, [8, 0, null],
