@@ -606,7 +606,7 @@ function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes })
     matchup: `${game.away_team} @ ${game.home_team}`, kickoff: game.kickoff_iso },
     cutoffAudit, rosterCount: roster.length, bettingUniverse: bettingUniverse.summary,
     bettingUniverseAudit: {
-      offensivePlayers: [...bettingUniverse.quarterbacks, ...bettingUniverse.players].map(player => {
+      offensivePlayers: bettingUniverse.players.map(player => {
         // Reuse the injury adjudication already computed for this research player.
         // Re-scanning full season injury and roster datasets here for every player
         // would multiply the same lookup thousands of times per replay.
