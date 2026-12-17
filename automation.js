@@ -154,8 +154,6 @@ async function runPreKickoff(ctx, gameId) {
       const gameDayAvailability = await GameDayAvailability.resolveGameDayAvailability({
         game, week: game.week, audits, rosterRows: ctx.rosterRows, kickoffIso: game.kickoff_iso,
       });
-      if (gameDayAvailability.searched) run.steps.push({ name: 'official-game-day-inactive-check',
-        ok: !gameDayAvailability.error, detail: gameDayAvailability });
       for (let i = 0; i < roster.length; i++) {
         const r = roster[i], audit = audits[i], inj = audit.injury;
         if (!inj.playable || audit.reviewRequired || audit.hardOut) continue;
@@ -163,7 +161,7 @@ async function runPreKickoff(ctx, gameId) {
         if (el.ok) out.push({ ...r, injury: inj, playerAudit: audit });
       }
       return { eligible: out, audits, held: audits.filter(x => x.reviewRequired).length,
-        universeSummary: universe.summary,
+        universeSummary: universe.summary, gameDayAvailability,
         searches: searchQueue.length, searchStatuses: searchQueue.map(x => x.externalSearchStatus) };
     });
     const eligible = resolution.eligible;
