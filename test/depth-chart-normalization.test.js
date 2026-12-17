@@ -20,3 +20,37 @@ test('legacy weekly depth chart schema remains supported', () => {
   });
   assert.equal(row.depth_rank, 2);
 });
+
+
+test('slot-level depth-chart positions normalize to weekly roster position groups', () => {
+  const { normalizePosition } = require('../prop-catalog');
+  const pairs = [
+    ['OL', 'LG'], ['OL', 'C'], ['OL', 'RG'], ['OL', 'RT'],
+    ['DL', 'LDE'], ['DL', 'RDT'], ['LB', 'WLB'], ['LB', 'SLB'],
+    ['DB', 'CB'], ['K', 'PK'],
+  ];
+  for (const [rosterPosition, chartPosition] of pairs) {
+    assert.equal(normalizePosition(chartPosition), rosterPosition,
+      `${chartPosition} should map to weekly roster group ${rosterPosition}`);
+  }
+});
+
+test('slot-level positions receive depth ranks without weakening player/team identity', () => {
+  const { normalizeRosters } = require('../normalize');
+  const rows = normalizeRosters({
+    rosters: [
+      { gsis_id: 'ol-1', position: 'OL', team: 'AAA', week: 16 },
+      { gsis_id: 'lb-1', position: 'LB', team: 'AAA', week: 16 },
+      { gsis_id: 'k-1', position: 'K', team: 'AAA', week: 16 },
+    ],
+    depthCharts: [
+      { gsis_id: 'ol-1', pos_abb: 'LG', pos_rank: 2, team: 'AAA', dt: '2026-12-18T12:00:00Z' },
+      { gsis_id: 'lb-1', pos_abb: 'WLB', pos_rank: 1, team: 'AAA', dt: '2026-12-18T12:00:00Z' },
+      { gsis_id: 'k-1', pos_abb: 'PK', pos_rank: 1, team: 'AAA', dt: '2026-12-18T12:00:00Z' },
+      { gsis_id: 'ol-1', pos_abb: 'LG', pos_rank: 1, team: 'BBB', dt: '2026-12-18T12:00:00Z' },
+    ],
+    week: 16, kickoffIso: '2026-12-20T18:00:00Z',
+  });
+  assert.deepEqual(rows.map(row => row.depth_rank), [2, 1, 1],
+    'rank joins must normalize slot labels but still require the same player ID and team');
+});
