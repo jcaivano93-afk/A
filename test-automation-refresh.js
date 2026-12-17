@@ -8,7 +8,7 @@ const A = require('./automation');
   assert.equal(A.isFrozen(gameId), false);
   await assert.rejects(
     A.runPreKickoff({
-      scheduleByGame: { [gameId]: { game_id: gameId, week: 15, kickoff_iso: '2026-12-20T18:00:00.000Z' } },
+      scheduleByGame: { [gameId]: { game_id: gameId, week: 15, kickoff_iso: futureKickoff } },
       refreshInjuryFiles: async () => ({}),
     }, gameId),
     /not completed and validated/
@@ -16,6 +16,7 @@ const A = require('./automation');
   assert.equal(A.isFrozen(gameId), false, 'failed refresh must never freeze a pregame pick');
 
   const mismatchId = 'test-target-context-mismatch-2026';
+  const futureKickoff = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
   const freshEvidence = { ok: true, validated: true, source: 'nflverse injuries',
     url: 'https://example.test/injuries.csv', fetchedAt: new Date().toISOString(), rows: 100,
     targetWeek: 15, rosterSource: 'nflverse weekly_rosters', rosterFetchedAt: new Date().toISOString(), rosterRows: 100 };
@@ -24,7 +25,7 @@ const A = require('./automation');
       scheduleByGame: { [mismatchId]: { game_id: mismatchId, week: 15, kickoff_iso: '2026-12-20T18:00:00.000Z' } },
       refreshInjuryFiles: async () => freshEvidence,
       contextForGame: async () => ({ study: { pregameCutoff: {
-        targetGameId: 'some-other-game', targetKickoffIso: '2026-12-20T18:00:00.000Z', eligibleGameIds: []
+        targetGameId: 'some-other-game', targetKickoffIso: futureKickoff, eligibleGameIds: []
       } } }),
     }, mismatchId),
     /Target-specific study mismatch/
