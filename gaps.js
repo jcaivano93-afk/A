@@ -82,7 +82,15 @@ function validateRefreshEvidence(result, { kickoffIso, targetWeek, now = Date.no
   const kickoff = kickoffIso ? new Date(kickoffIso).getTime() : NaN;
   if (!Number.isFinite(kickoff)) throw new Error('Target game kickoff is missing or invalid.');
   if (!Number.isInteger(Number(targetWeek)) || Number(result.targetWeek) !== Number(targetWeek)) throw new Error('Refresh evidence does not identify the target game week.');
+  if (!result.rosterSource || !result.rosterUrl) throw new Error('Weekly-roster refresh evidence is missing its source identity.');
   if (!Number.isFinite(Number(result.rosterRows)) || Number(result.rosterRows) <= 0) throw new Error('No weekly roster rows cover the target game week.');
+  const teams = (result.targetTeams || []).map(team => String(team || '').toUpperCase()).filter(Boolean);
+  if (teams.length !== 2 || new Set(teams).size !== 2) throw new Error('Refresh evidence does not identify both target-game teams.');
+  for (const team of teams) {
+    if (!Number.isFinite(Number(result.teamCoverage?.[team])) || Number(result.teamCoverage[team]) <= 0) {
+      throw new Error(`Weekly-roster source has no target-week rows for ${team}.`);
+    }
+  }
   const checkSource = (label, fetchedAt, maxAgeHours) => {
     const fetched = fetchedAt ? new Date(fetchedAt).getTime() : NaN;
     if (!Number.isFinite(fetched)) throw new Error(`${label} source has no valid fetchedAt timestamp.`);
