@@ -82,6 +82,16 @@ function markFetched(file, fetchedAt = null) {
   if (!fetchedAt || !Number.isFinite(new Date(fetchedAt).getTime())) throw new Error(`Cannot mark ${file} fetched without a verified source timestamp.`);
   state.fetchedAt[file] = new Date(fetchedAt).toISOString(); saveState();
 }
+function modelSourceCutoff(sourceManifest, kickoffIso) {
+  const kickoff = kickoffIso ? new Date(kickoffIso).getTime() : NaN;
+  const required = ['stats_player','pbp','snap_counts','schedules','weekly_rosters','depth_charts','injuries','ftn_charting','players'];
+  const sourceTimes = Object.fromEntries(required.map(name => [name,
+    sourceManifest?.sources?.[name]?.fetchedAt ? new Date(sourceManifest.sources[name].fetchedAt).getTime() : NaN]));
+  const postKickoffOrUnverifiedSources = required.filter(name =>
+    !Number.isFinite(sourceTimes[name]) || !Number.isFinite(kickoff) || sourceTimes[name] >= kickoff);
+  return { sourceAsOfKickoff: Boolean(sourceManifest?.ok === true && postKickoffOrUnverifiedSources.length === 0),
+    postKickoffOrUnverifiedSources };
+}
 function validateRefreshEvidence(result, { kickoffIso, targetWeek, now = Date.now() } = {}) {
   if (!result || result.ok !== true || result.validated !== true) throw new Error('Pregame source refresh was not completed and validated.');
   if (!result.source || !result.url) throw new Error('Injury refresh evidence is missing its source identity.');
@@ -149,4 +159,4 @@ function buildPlayerIndex(playersRows) {
   for (const p of playersRows) if (p.gsis_id) idx.set(p.gsis_id, { gsis_id: p.gsis_id, espn_id: p.espn_id || null, pfr_id: p.pfr_id || null, display_name: p.display_name || p.short_name || null, position: p.position || null, team: p.latest_team || null });
   return idx;
 }
-module.exports = { filter2026, filterReg2026, resolveDepthChart, reconcileInjury, detectNextWeek, kickoffFromEvent, canSearch, recordSearch, SEARCH_BUDGET, markFetched, freshness, STALE_HOURS, validateRefreshEvidence, eligible, scheduleKickoffJobs, armDaily, buildPlayerIndex, state, saveState };
+module.exports = { filter2026, filterReg2026, resolveDepthChart, reconcileInjury, detectNextWeek, kickoffFromEvent, canSearch, recordSearch, SEARCH_BUDGET, markFetched, freshness, STALE_HOURS, validateRefreshEvidence, modelSourceCutoff, eligible, scheduleKickoffJobs, armDaily, buildPlayerIndex, state, saveState };
