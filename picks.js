@@ -139,9 +139,9 @@ function buildCandidate({ player, prop, studyPlayer, propTrust, injury, defenseR
   const usage = studyPlayer.tendencies || {};
   const avg = key => mean((usage[key]?.last5 || []).filter(isKnownNumber).map(Number)) || 0;
   if (['passing_yards','passing_tds','interceptions','completions','attempts','longest_pass'].includes(prop) && avg('attempts') < 15) return null;
-  if (['receiving_yards','receptions','longest_reception'].includes(prop) && avg('targets') < 2) return null;
-  if (['rushing_yards','rush_attempts','longest_rush'].includes(prop) && avg('rush_attempts') < 4) return null;
-  if (prop === 'rush_rec_yards' && avg('rush_attempts') < 4 && avg('targets') < 2) return null;
+  if (['receiving_yards','receptions','targets','longest_reception','receiving_tds'].includes(prop) && avg('targets') < 2) return null;
+  if (['rushing_yards','rush_attempts','longest_rush','rushing_tds'].includes(prop) && avg('rush_attempts') < 4) return null;
+  if (['rush_rec_yards','anytime_td'].includes(prop) && avg('rush_attempts') < 4 && avg('targets') < 2) return null;
   const minMean = MIN_RECENT_MEAN[prop];
   if (minMean != null && mean(recent) < minMean) return null;
   if (minMean != null && recent.filter(v => v > 0).length < 3) return null;
