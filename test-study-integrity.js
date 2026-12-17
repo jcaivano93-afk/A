@@ -84,6 +84,7 @@ const ranks = S.buildDefenseRanks({
   cutoffWeek: 2,
   stats: [
     { game_id: 'g1', week: 1, team: 'BBB', position: 'DL', stats: {} },
+    { game_id: 'g1', week: 1, team: 'BBB', position: 'DL', stats: { sacks: 1 } },
     { game_id: 'g1', week: 1, team: 'AAA', position: 'QB', stats: { passing_yards: 100 } },
     { game_id: 'g2', week: 2, team: 'CCC', position: 'DL', stats: { sacks: 0 } },
     { game_id: 'g2', week: 2, team: 'AAA', position: 'QB', stats: { passing_yards: 100 } },
