@@ -31,17 +31,21 @@ assert.equal(rosterListedActive.status, 'unknown',
   'weekly-roster status Active must not be confused with game-day active status');
 
 const active = G.reconcileInjury({ injuriesRows: [], rosterRows: [
-  { gsis_id: 'p1', season: 2026, week: 15, game_status: 'Active' }
-], gsisId: 'p1', week: 15 });
-assert.equal(active.status, 'available');
-assert.equal(active.playable, true);
-assert.equal(G.eligible({ injury: active, team: 'TB', week: 15 }).ok, true);
+  { gsis_id: 'p1', season: 2026, week: 15, status: 'Active' }
+], gsisId: 'p1', week: 15, kickoffIso });
+assert.equal(active.status, 'unknown');
+assert.equal(active.playable, null);
+assert.equal(G.eligible({ injury: active, team: 'TB', week: 15 }).ok, false);
 
 const out = G.reconcileInjury({ injuriesRows: [
-  { gsis_id: 'p1', season: 2026, week: 15, report_status: 'Out' }
-], rosterRows: [], gsisId: 'p1', week: 15 });
+  { gsis_id: 'p1', season: 2026, week: 15, report_status: 'Out', date_modified: '2026-12-20T15:00:00.000Z' }
+], rosterRows: [], gsisId: 'p1', week: 15, kickoffIso });
 assert.equal(out.status, 'out');
 assert.equal(G.eligible({ injury: out, team: 'TB', week: 15 }).ok, false);
+const postKickoffOut = G.reconcileInjury({ injuriesRows: [
+  { gsis_id: 'p1', season: 2026, week: 15, report_status: 'Out', date_modified: '2026-12-20T19:00:00.000Z' }
+], rosterRows: [], gsisId: 'p1', week: 15, kickoffIso });
+assert.equal(postKickoffOut.status, 'unknown', 'post-kickoff injury updates must not affect pregame eligibility');
 
 const player = { gsis_id: 'p1', full_name: 'John Smith', position: 'WR', team: 'TB' };
 const studyPlayer = { position: 'WR', fullGames: [1,2,3,4,5].map(week => ({ week, team: 'TB' })) };
