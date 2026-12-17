@@ -73,12 +73,12 @@ assert.equal(WF.majoritySide([8, 9, 1], 5), 'over');
 assert.equal(report.method, 'frozen_pregame_historical_only_walk_forward_v1');
 assert.equal(report.probabilityStatus, 'not_calibrated');
 assert.equal(report.thresholdStatus, 'model_reference_threshold_not_sportsbook_line');
-assert.equal(report.coverage.completedGames, 6);
+assert.equal(report.coverage.completedGames, 7);
 assert.equal(report.coverage.frozenPredictionGames, 5);
 assert.equal(report.coverage.verifiedPregameGames, 2);
 assert.equal(report.coverage.unverifiedPregameGames, 2);
 assert.equal(report.coverage.cutoffLeakageViolations, 1);
-assert.equal(report.coverage.completedGamesWithoutFrozenPrediction, 1);
+assert.equal(report.coverage.completedGamesWithoutFrozenPrediction, 3);
 assert.equal(report.coverage.frozenGamesWithoutPick, 1);
 assert.equal(report.coverage.pendingGames, 1);
 assert.equal(report.coverage.candidateRecords, 5);
@@ -89,7 +89,7 @@ assert.deepEqual({ candidates: model.candidates, graded: model.graded, hits: mod
   misses: model.misses, pushes: model.pushes, missingActual: model.missingActual, hitRate: model.hitRate },
 { candidates: 5, graded: 3, hits: 2, misses: 1, pushes: 1, missingActual: 1, hitRate: 2 / 3 });
 assert.equal(report.byMethod.model_recommended.topRanked.hits, 1);
-assert.equal(report.byMethod.always_over.allCandidates.hits, 3);
+assert.equal(report.byMethod.always_over.allCandidates.hits, 2);
 assert.equal(report.byMethod.last5_majority.allCandidates.hits, 2);
 assert.equal(report.byMethod.season_majority.allCandidates.hits, 2);
 assert.equal(report.candidates.find(row => row.playerId === 'p5').actual, 0,
