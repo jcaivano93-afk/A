@@ -91,8 +91,16 @@ async function main() {
         return { events: [] };
       }
     },
-    refreshFiles: async () => sourceManifest.sources || {},
-    refreshInjuryFiles: async () => ({ injuries: sourceManifest.sources?.injuries || null }),
+    refreshFiles: async () => {
+      if (sourceManifest.ok !== true) throw new Error('Full source refresh is not validated.');
+      return sourceManifest.sources || {};
+    },
+    refreshInjuryFiles: async () => {
+      const source = sourceManifest.sources?.injuries;
+      if (sourceManifest.ok !== true || !source) throw new Error('Validated injury source is missing from the source manifest.');
+      return { ok: true, validated: true, source: 'nflverse injuries', url: source.url,
+        fetchedAt: source.fetchedAt, rows: source.rows };
+    },
     scheduleByGame: STATE.SCHEDULE_BY_GAME,
     rowsByGame: STATE.WEEKLY_ROSTER_BY_GAME,
     statsByGame: Object.values(STATE.STATS).reduce((out, row) => { (out[row.game_id] ||= []).push(row); return out; }, {}),
@@ -102,7 +110,11 @@ async function main() {
     currentWeek: STATE.CURRENT_WEEK,
     tdContext: STATE.STUDY.tdDefense ? { tdDefense: STATE.STUDY.tdDefense, teamTendency: STATE.STUDY.teamTendency, redZone: STATE.STUDY.redZone, leagueAvg: STATE.STUDY.leagueAvg } : null,
     pbpByGame: STATE.PBP_BY_GAME, ftnByGame: STATE.FTN_BY_GAME, playersByGsis: STATE.PLAYERS_BY_GSIS,
-    buildMatchup: (pick, gameId) => M.buildMatchup({ study: STATE.STUDY, pick, gameId, pbpByGame: STATE.PBP_BY_GAME, ftnByGame: STATE.FTN_BY_GAME, players: STATE.PLAYERS_BY_GSIS })
+    buildMatchup: (pick, gameId, context = {}) => M.buildMatchup({
+      study: context.study || STATE.STUDY, pick, gameId,
+      pbpByGame: context.pbpByGame || STATE.PBP_BY_GAME,
+      ftnByGame: context.ftnByGame || STATE.FTN_BY_GAME, players: STATE.PLAYERS_BY_GSIS
+    })
   };
   // Grade completed games and persist frozen pre-kickoff picks in the durable Blob state.
   await A.runDaily(ctx);
