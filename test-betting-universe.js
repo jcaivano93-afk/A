@@ -46,4 +46,12 @@ assert.equal(result.defensiveSackResearch.length, 2, 'defenders with prior defen
 assert.ok(result.defensiveSackResearch.every(player => player.marketStatus === 'not_verified_requires_sportsbook_listing'));
 assert.equal(result.kickerFieldGoalResearch.length, 1, 'starting kicker is separated for field-goal market review');
 assert.equal(result.summary.marketAvailabilityVerified, false, 'NFL participation data cannot assert sportsbook market availability');
-console.log('PASS position-aware betting universe, QB starter selection, pregame cutoff, and market-watch separation');
+const backupStarts = buildPregameBettingUniverse({
+  roster, snapsByGame, scheduleByGame, kickoffIso,
+  availabilityForPlayer: player => player.gsis_id === 'qb-a1' ? { status: 'out' } : { status: 'available' },
+});
+assert.ok(backupStarts.quarterbacks.some(player => player.gsis_id === 'qb-a2'),
+  'the next QB is selected when the listed starter is confirmed out');
+assert.equal(backupStarts.quarterbacks.filter(player => player.team === 'AAA').length, 1,
+  'a team never contributes more than one starting QB');
+console.log('PASS position-aware betting universe, QB replacement, pregame cutoff, and market-watch separation');
