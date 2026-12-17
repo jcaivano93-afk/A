@@ -33,7 +33,7 @@ test('defensive position aliases normalize without changing player identity', ()
   assert.equal(row.stats.tackles_combined, 8);
   assert.equal(row.stats.forced_fumbles, 1);
   assert.equal(row.stats.defensive_safeties, 1);
-  assert.equal(row.stats.blocked_punts, 1);
+  assert.equal(row.stats.blocked_punts, undefined, 'unsupported punt-block field must remain unknown');
   assert.equal(row.stats.defensive_interceptions, 1);
   assert.equal(row.stats.passes_defended, 4);
 });
