@@ -64,7 +64,7 @@ function blendWithTrust(raw, propTrust, prop) {
 }
 
 function anytimeTdChance(tendency) {
-  const values = (tendency.last5 || []).filter(v => Number.isFinite(Number(v))).map(Number);
+  const values = (tendency.last5 || []).filter(isKnownNumber).map(Number);
   if (!values.length) return 0.5;
   const hits = values.filter(v => v > 0).length;
   return (hits + 2) / (values.length + 4);
