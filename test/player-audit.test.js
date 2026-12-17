@@ -24,7 +24,7 @@ test('returning player with a short recent sample is held for individual verific
   assert.equal(audit.reviewRequired, true);
   assert.ok(audit.flags.some(f => f.code === 'return_after_absence'));
   assert.ok(audit.searchQueries.some(q => q.includes('Example Receiver')));
-  assert.equal(audit.decision, 'hold_from_final_picks_until_verified');
+  assert.equal(audit.decision, 'hold_for_availability_confirmation');
 });
 
 test('low snap share and depth rank trigger verification rather than automatic exclusion', () => {
