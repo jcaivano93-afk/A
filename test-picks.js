@@ -55,6 +55,7 @@ const partialTdModel = P.buildCandidate({
   gameCtx: {},
   opponentTeam: 'BBB',
   tdContext: { tdDefense: {}, teamTendency: {}, redZone: {}, leagueAvg: {} },
+  weights: require('./tuning').DEFAULT_WEIGHTS,
 });
 assert.equal(partialTdModel.tdModel, 'v1-fallback',
   'split TD model must not treat a missing production type as zero');
