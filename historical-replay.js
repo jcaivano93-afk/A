@@ -179,14 +179,26 @@ function initializeHistoricalState() {
   // available before the target kickoff. Do not use a current-week roster view.
   const weeklyRosterByGame = {};
   const rosterHistoryByKey = new Map();
+  const weeklyRostersByWeek = new Map(), depthChartsByWeek = new Map();
+  for (const row of raw.weekly_rosters) {
+    const week = Number(row.week);
+    if (!weeklyRostersByWeek.has(week)) weeklyRostersByWeek.set(week, []);
+    weeklyRostersByWeek.get(week).push(row);
+  }
+  for (const row of raw.depth_charts) {
+    const week = Number(row.week);
+    if (!depthChartsByWeek.has(week)) depthChartsByWeek.set(week, []);
+    depthChartsByWeek.get(week).push(row);
+  }
   for (const game of schedules) {
     const week = Number(game.week);
     // Resolve the depth chart separately for each target kickoff. A later game
     // may legitimately have a newer pregame chart than an earlier game that
-    // same week; never borrow the later chart for the earlier target.
+    // same week; never borrow the later chart for the earlier target. Week
+    // indexes avoid rescanning the entire season's chart for every target.
     const rows = N.normalizeRosters({
-      rosters: raw.weekly_rosters.filter(r => Number(r.week) === week),
-      depthCharts: raw.depth_charts, week, kickoffIso: game.kickoff_iso,
+      rosters: weeklyRostersByWeek.get(week) || [],
+      depthCharts: depthChartsByWeek.get(week) || [], week, kickoffIso: game.kickoff_iso,
     });
     weeklyRosterByGame[game.game_id] = rows.filter(r =>
       String(r.team || '').toUpperCase() === String(game.home_team || '').toUpperCase() ||
