@@ -281,11 +281,19 @@ function buildPlayerTendencies({ stats, snapsByGame, scheduleByGame, cutoffWeek 
     const snapPairs = p.games.map(g => {
       const arr = snapsByGame[g.game_id] || [];
       const r = arr.find(x => String(x.gsis_id || x.player_id) === String(id));
-      return r ? numericIfPresent(r.snap_share ?? r.offense_pct ?? r.pct) : null;
-    }).filter(x => x != null);
-    if (snapPairs.length >= 5) {
-      recentSnap = mean(snapPairs.slice(-3));
-      earlierSnap = mean(snapPairs.slice(0, -3));
+      if (!r) return null;
+      const position = String(r.position || p.position || '').toUpperCase();
+      const rawShare = r.snap_share ?? (
+        ['DL','LB','DB'].includes(position) ? r.defense_pct
+          : ['K','P'].includes(position) ? r.st_pct : r.offense_pct
+      );
+      return numericIfPresent(rawShare ?? r.pct);
+    });
+    const recentSnapValues = snapPairs.slice(-3).filter(value => value != null);
+    const earlierSnapValues = snapPairs.slice(0, -3).filter(value => value != null);
+    if (snapPairs.length >= 5 && recentSnapValues.length === 3 && earlierSnapValues.length >= 2) {
+      recentSnap = mean(recentSnapValues);
+      earlierSnap = mean(earlierSnapValues);
       if (recentSnap != null && earlierSnap != null && Math.abs(recentSnap - earlierSnap) > ROLE_DELTA) roleChange = true;
     }
     const hl = roleChange ? HALF_LIFE_ROLE : HALF_LIFE;
@@ -486,23 +494,43 @@ function buildSnapShareTendency({ snapsByGame, cutoffWeek }) {
     for (const row of snapsByGame[gameId]) {
       const id = row.gsis_id || row.player_id;
       if (!id) continue;
-      if (!byPlayer[id]) byPlayer[id] = [];
-      const rawShare = row.snap_share ?? row.offense_pct ?? row.pct;
-      if (rawShare == null || rawShare === '' || !Number.isFinite(Number(rawShare))) continue;
       if (Number(row.week) > cutoffWeek) continue;
-      byPlayer[id].push({ week: row.week, share: Number(rawShare) });
+      if (!byPlayer[id]) byPlayer[id] = [];
+      const position = String(row.position || '').toUpperCase();
+      const rawShare = row.snap_share ?? (
+        ['DL','LB','DB'].includes(position) ? row.defense_pct
+          : ['K','P'].includes(position) ? row.st_pct : row.offense_pct
+      ) ?? row.pct;
+      const share = rawShare != null && rawShare !== '' && Number.isFinite(Number(rawShare))
+        ? Number(rawShare) : null;
+      byPlayer[id].push({ week: row.week, share });
     }
   }
   const out = {};
   for (const id in byPlayer) {
     const rows = byPlayer[id].sort((a, b) => a.week - b.week);
-    if (!rows.length) continue;
-    const vals = rows.map(r => r.share);
-    const weeks = rows.map(r => r.week);
+    const knownRows = rows.filter(r => r.share != null);
+    if (!knownRows.length) continue;
+    const vals = knownRows.map(r => r.share);
+    const weeks = knownRows.map(r => r.week);
     const ws = weeks.map(w => recencyWeight(w, cutoffWeek, HALF_LIFE));
     const wSum = ws.reduce((a, b) => a + b, 0);
     const wMean = wSum ? vals.reduce((a, v, i) => a + v * ws[i], 0) / wSum : mean(vals);
-    out[id] = { n: vals.length, weightedMean: +wMean.toFixed(3), last5Mean: +mean(vals.slice(-5)).toFixed(3), recentMean: +mean(vals.slice(-3)).toFixed(3) };
+    const last5Rows = rows.slice(-5);
+    const last5 = last5Rows.map(r => r.share);
+    const last5Known = last5.filter(value => value != null);
+    const recentRows = rows.slice(-3);
+    const recentKnown = recentRows.filter(r => r.share != null).map(r => r.share);
+    const earlierKnown = rows.slice(0, -3).filter(r => r.share != null).map(r => r.share);
+    out[id] = {
+      n: vals.length, appearanceN: rows.length, weightedMean: +wMean.toFixed(3),
+      last5, last5N: last5Known.length, last5AppearanceN: last5Rows.length,
+      last5Mean: last5Known.length ? +mean(last5Known).toFixed(3) : null,
+      last5Complete: last5Rows.length === 5 && last5Known.length === 5,
+      recentMean: recentRows.length === 3 && recentKnown.length === 3 ? +mean(recentKnown).toFixed(3) : null,
+      recentN: recentKnown.length, recentAppearanceN: recentRows.length,
+      earlierMean: earlierKnown.length >= 2 ? +mean(earlierKnown).toFixed(3) : null,
+    };
   }
   return out;
 }
