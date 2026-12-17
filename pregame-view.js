@@ -14,7 +14,7 @@ function activePick(pick) {
   const candidateProps = sourceCandidates.map(cleanActiveCandidate).filter(Boolean);
   if (!candidateProps.length) return null;
   const selected = cleanActiveCandidate(pick) || candidateProps[0];
-  return { ...selected, candidateProps, candidateCount: candidateProps.length };
+  return { ...pick, ...selected, candidateProps, candidateCount: candidateProps.length };
 }
 
 function pregamePickView(pick) {
