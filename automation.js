@@ -150,6 +150,12 @@ async function runPreKickoff(ctx, gameId) {
         audit.search = await NewsSearch.searchPlayerNews({ audit, gameId, kickoffIso: game.kickoff_iso, queryIndex: 1 });
         audit.externalSearchStatus = audit.search.status;
       }
+      const GameDayAvailability = require('./game-day-availability');
+      const gameDayAvailability = await GameDayAvailability.resolveGameDayAvailability({
+        game, week: game.week, audits, rosterRows: ctx.rosterRows, kickoffIso: game.kickoff_iso,
+      });
+      if (gameDayAvailability.searched) run.steps.push({ name: 'official-game-day-inactive-check',
+        ok: !gameDayAvailability.error, detail: gameDayAvailability });
       for (let i = 0; i < roster.length; i++) {
         const r = roster[i], audit = audits[i], inj = audit.injury;
         if (!inj.playable || audit.reviewRequired || audit.hardOut) continue;
