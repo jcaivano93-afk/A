@@ -88,4 +88,5 @@ assert.equal(participation.summary.confirmedParticipants, 2);
 assert.equal(participation.summary.depthChartRank1, 1);
 assert.equal(participation.summary.depthChartRank2, 1);
 assert.equal(participation.summary.participantDepthRankUnknown, 0);
-\nconsole.log('PASS current-scope retrospective replay: market allowlist, grading, cutoff, missing/zero and empty coverage');
+
+console.log('PASS current-scope retrospective replay: market allowlist, grading, cutoff, missing/zero and empty coverage');
