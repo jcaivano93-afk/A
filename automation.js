@@ -40,10 +40,11 @@ function finish(run, ok, summary) {
   run.ok = ok; run.summary = summary || (ok ? 'ok' : 'failed'); saveState();
 }
 function isFrozen(gameId) { return Boolean(state.frozen[gameId]); }
-function freeze(gameId, pick, reason, matchupSnapshot = null) {
+function freeze(gameId, pick, reason, matchupSnapshot = null, evidenceArchive = null) {
   if (state.frozen[gameId]) return state.frozen[gameId];
   let clean = null; if (pick) { clean = JSON.parse(JSON.stringify(pick)); delete clean._matchup; }
-  const entry = { frozenAt: new Date().toISOString(), reason, pick: clean, matchupSnapshot: matchupSnapshot ? JSON.parse(JSON.stringify(matchupSnapshot)) : null };
+  const entry = { frozenAt: new Date().toISOString(), reason, pick: clean, matchupSnapshot: matchupSnapshot ? JSON.parse(JSON.stringify(matchupSnapshot)) : null,
+    evidenceArchive: evidenceArchive ? JSON.parse(JSON.stringify(evidenceArchive)) : null };
   state.frozen[gameId] = entry; saveState(); return entry;
 }
 function frozenEntry(gameId) {
@@ -107,7 +108,7 @@ async function runPreKickoff(ctx, gameId) {
     const remainingMs = kickoffMs - Date.now();
     if (remainingMs <= 0) throw new Error('Target game has already started; refusing to freeze a pregame prediction.');
     if (remainingMs > G.KICKOFF_REFRESH_LEAD_MS) throw new Error('Pregame refresh is only allowed inside the one-hour kickoff window.');
-    await astep(run, 'refresh', async () => { const evidence = await ctx.refreshInjuryFiles({ bypassCache: true, gameId, kickoffIso: game.kickoff_iso, week: game.week, homeTeam: game.home_team, awayTeam: game.away_team });
+    const refreshEvidence = await astep(run, 'refresh', async () => { const evidence = await ctx.refreshInjuryFiles({ bypassCache: true, gameId, kickoffIso: game.kickoff_iso, week: game.week, homeTeam: game.home_team, awayTeam: game.away_team });
       const verified = G.validateRefreshEvidence(evidence, { kickoffIso: game.kickoff_iso, targetWeek: game.week });
       return verified; });
     const targetContext = ctx.contextForGame ? await ctx.contextForGame(gameId) : {
@@ -162,7 +163,23 @@ async function runPreKickoff(ctx, gameId) {
     const matchupSnapshot = pick && ctx.buildMatchup ? await astep(run, 'snapshot-matchup', async () => ctx.buildMatchup(pick, gameId, targetContext)) : null;
     if (matchupSnapshot) { matchupSnapshot.pregameCutoff = targetStudy.pregameCutoff; matchupSnapshot.contextPolicy = 'target-specific-v2'; }
     if (pick) pick.pregameCutoff = targetStudy.pregameCutoff;
-    await astep(run, 'freeze', async () => { freeze(gameId, pick, 'pre-kickoff', matchupSnapshot); state.lastPreKickoff[gameId] = new Date().toISOString(); return 'frozen'; });
+    let evidenceArchive = null;
+    if (ctx.requireEvidenceArchive === true) {
+      if (typeof ctx.archivePregameEvidence !== 'function') throw new Error('Immutable pregame evidence archiver is unavailable; refusing to freeze.');
+      evidenceArchive = await astep(run, 'archive-pregame-evidence', async () => {
+        const archived = await ctx.archivePregameEvidence({ gameId, game, targetContext, targetStudy,
+          rosterRows: ctx.rowsByGame?.[gameId] || [], rosterHistory: ctx.rosterHistory || ctx.rosterRows || [],
+          injuriesRows: ctx.injuriesRows || [], playersByGsis: ctx.playersByGsis || {},
+          eligiblePlayers: eligible, audits: resolution.audits, pick, matchupSnapshot, refreshEvidence });
+        if (!archived || archived.gameId !== String(gameId) || !archived.sha256 ||
+            !archived.pathname || !Number.isFinite(Number(archived.bytes)) || Number(archived.bytes) <= 0 ||
+            archived.targetKickoffIso !== game.kickoff_iso || !archived.sourceManifestSha256) {
+          throw new Error('Pregame evidence archive did not return a complete immutable archive reference.');
+        }
+        return archived;
+      });
+    }
+    await astep(run, 'freeze', async () => { freeze(gameId, pick, 'pre-kickoff', matchupSnapshot, evidenceArchive); state.lastPreKickoff[gameId] = new Date().toISOString(); return 'frozen'; });
     finish(run, true, 'frozen'); return run;
   } catch (e) { finish(run, false, String(e)); throw e; }
 }
