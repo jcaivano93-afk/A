@@ -147,6 +147,54 @@ function freshness(file) {
   const hrs = (Date.now() - new Date(t).getTime()) / 36e5, limit = STALE_HOURS[file] || 24;
   return { file, fetchedAt: t, ageHours: +hrs.toFixed(1), stale: hrs > limit, limit };
 }
+
+function summarizeAvailabilityAudits(audits = []) {
+  const summary = {
+    total: audits.length,
+    byStatus: {},
+    unknownReasons: {
+      no_injury_record: 0,
+      injury_record_unrecognized_status: 0,
+      missing_identity: 0,
+      other: 0,
+    },
+    byInjuryRecord: { found: 0, missing: 0 },
+    byRosterRecord: { found: 0, missing: 0 },
+    byTeam: {},
+    byPosition: {},
+    unknownPlayers: [],
+  };
+  const increment = (map, key) => { const k = String(key || 'unknown'); map[k] = (map[k] || 0) + 1; };
+  for (const audit of audits) {
+    const injury = audit.injury || {};
+    const status = String(injury.status || 'unknown');
+    increment(summary.byStatus, status);
+    summary.byInjuryRecord[injury.injuryRecordFound ? 'found' : 'missing']++;
+    summary.byRosterRecord[injury.rosterRecordFound ? 'found' : 'missing']++;
+    increment(summary.byTeam, audit.team);
+    increment(summary.byPosition, audit.position);
+    if (status === 'unknown') {
+      let reason = 'other';
+      if (!audit.gsis_id) reason = 'missing_identity';
+      else if (!injury.injuryRecordFound) reason = 'no_injury_record';
+      else if (injury.injuryRecordFound) reason = 'injury_record_unrecognized_status';
+      summary.unknownReasons[reason]++;
+      summary.unknownPlayers.push({
+        gsis_id: audit.gsis_id || null, name: audit.name || null,
+        team: audit.team || null, position: audit.position || null,
+        reportStatus: injury.report || null,
+        injuryRecordFound: Boolean(injury.injuryRecordFound),
+        rosterRecordFound: Boolean(injury.rosterRecordFound),
+        rosterStatus: injury.rosterStatus || null,
+        reason,
+      });
+    }
+  }
+  summary.unknownPlayers.sort((a, b) => String(a.team).localeCompare(String(b.team)) ||
+    String(a.position).localeCompare(String(b.position)) || String(a.name).localeCompare(String(b.name)));
+  return summary;
+}
+
 function eligible({ injury, team, week }) {
   // Sample size, snap share and depth rank are audit signals, not automatic
   // exclusions. Player-audit.js decides whether individual verification is
@@ -188,4 +236,4 @@ function buildPlayerIndex(playersRows) {
   for (const p of playersRows) if (p.gsis_id) idx.set(p.gsis_id, { gsis_id: p.gsis_id, espn_id: p.espn_id || null, pfr_id: p.pfr_id || null, display_name: p.display_name || p.short_name || null, position: p.position || null, team: p.latest_team || null });
   return idx;
 }
-module.exports = { filter2026, filterReg2026, resolveDepthChart, parseTimestampUtc, reconcileInjury, detectNextWeek, kickoffFromEvent, canSearch, recordSearch, SEARCH_BUDGET, markFetched, freshness, STALE_HOURS, validateRefreshEvidence, modelSourceCutoff, eligible, KICKOFF_REFRESH_LEAD_MS, kickoffRefreshAt, shouldRunKickoffRefresh, scheduleKickoffJobs, armDaily, buildPlayerIndex, state, saveState };
+module.exports = { filter2026, filterReg2026, resolveDepthChart, parseTimestampUtc, reconcileInjury, detectNextWeek, kickoffFromEvent, canSearch, recordSearch, SEARCH_BUDGET, markFetched, freshness, STALE_HOURS, validateRefreshEvidence, modelSourceCutoff, eligible, KICKOFF_REFRESH_LEAD_MS, kickoffRefreshAt, shouldRunKickoffRefresh, scheduleKickoffJobs, armDaily, buildPlayerIndex, summarizeAvailabilityAudits, state, saveState };
