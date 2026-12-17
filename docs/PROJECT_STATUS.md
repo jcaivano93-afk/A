@@ -120,7 +120,7 @@ GitHub documents scheduled events as best-effort and potentially delayed or drop
 
 ### P1 — Production deployment does not yet prove current-main deployment
 
-Vercel has a READY production deployment, but the latest deployment record found was created 2026-12-16 08:29:35 UTC, before the current main merge on 2026-12-17. Its deployment metadata did not expose a commit SHA. The successful Blob upload is not itself a Vercel app deployment. Verify the current-main commit is deployed and test the live app/API response before calling the production path verified.
+Vercel has READY production deployment records, but the latest found was created 2026-12-16 08:29:35.822 UTC, before the current main code changes on 2026-12-17. Its deployment metadata is empty and exposes no commit SHA. The project metadata reports `live: false` and SSO protection enabled for all non-custom domains; the listed domains are Vercel aliases. The successful Blob upload is not itself a Vercel app deployment. Verify the current-main commit is deployed and test the live app/API response before calling the production path verified.
 
 ### P1 — Probabilities and sportsbook value are not validated
 
