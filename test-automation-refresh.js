@@ -62,6 +62,7 @@ const futureKickoff = new Date(Date.now() + 30 * 60 * 1000).toISOString();
     requireEvidenceArchive: true,
     archivePregameEvidence: async () => ({    schemaVersion: 1, gameId: String(successId), targetKickoffIso: successKickoff,
     sourceManifestSha256: 'a'.repeat(64), sha256: 'b'.repeat(64), bytes: 123,
+    sourceArchive: { sha256: 'c'.repeat(64), bytes: 456, pathname: `gridiron-edge/pregame-source/${'c'.repeat(64)}.tar.gz`, sourceManifestSha256: 'a'.repeat(64) },
     pathname: `gridiron-edge/pregame-evidence/${encodeURIComponent(successId)}/${'b'.repeat(64)}.json.gz`,
     contentType: 'application/gzip', archivedAt: new Date().toISOString()}),
     refreshInjuryFiles: async () => successEvidence,
