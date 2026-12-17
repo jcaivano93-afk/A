@@ -25,6 +25,10 @@ function majoritySide(values, threshold) {
   return over === under ? null : over > under ? 'over' : 'under';
 }
 
+function hasFinalScore(game) {
+  return knownNumber(game?.home_score) && knownNumber(game?.away_score);
+}
+
 function seasonMajoritySide(candidate) {
   const over = candidate.evidence?.over?.season?.rate;
   const under = candidate.evidence?.under?.season?.rate;
@@ -105,8 +109,7 @@ function evaluateFrozenPredictions({ scheduleByGame = {}, frozenEntriesByGame = 
 
   for (const game of games) {
     const gameId = String(game.game_id || '');
-    const isFinal = game.home_score !== null && game.home_score !== undefined &&
-      game.away_score !== null && game.away_score !== undefined;
+    const isFinal = hasFinalScore(game);
     if (isFinal) coverage.completedGames++;
 
     if (!Object.prototype.hasOwnProperty.call(frozenEntriesByGame, gameId)) {
@@ -222,4 +225,4 @@ function evaluateFrozenPredictions({ scheduleByGame = {}, frozenEntriesByGame = 
   };
 }
 
-module.exports = { METHODS, gradeSide, majoritySide, validPregameSnapshot, summarize, evaluateFrozenPredictions };
+module.exports = { METHODS, gradeSide, majoritySide, hasFinalScore, validPregameSnapshot, summarize, evaluateFrozenPredictions };
