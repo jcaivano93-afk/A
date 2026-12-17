@@ -17,14 +17,22 @@ function resolveDepthChart(dcRows, { week, kickoffIso }) {
   const snapshotDt = before.length ? new Date(Math.max(...before.map(r => new Date(r.dt).getTime()))).toISOString() : null;
   return { rows: Array.from(latest.values()).map(({ _t, ...r }) => r), snapshotDt, stale: !snapshotDt, reason: snapshotDt ? 'pre-kickoff snapshot used' : 'no pre-kickoff snapshot' };
 }
+function parseTimestampUtc(value) {
+  const raw = String(value || '').trim();
+  if (!raw) return NaN;
+  if (/[zZ]$|[+-]\\d{2}:?\\d{2}$/.test(raw)) return Date.parse(raw);
+  const normalized = raw.includes('T') ? raw : raw.replace(' ', 'T');
+  return Date.parse(normalized + 'Z');
+}
+
 function reconcileInjury({ injuriesRows, rosterRows, gsisId, week, kickoffIso }) {
   const kickoff = kickoffIso ? new Date(kickoffIso).getTime() : NaN;
   const matching = Number.isFinite(kickoff) ? (injuriesRows || []).filter(row =>
     String(row.gsis_id) === String(gsisId) && Number(row.week) === Number(week) &&
     Number(row.season) === 2026 && row.date_modified &&
-    Number.isFinite(new Date(row.date_modified).getTime()) &&
-    new Date(row.date_modified).getTime() < kickoff
-  ).sort((a, b) => new Date(b.date_modified) - new Date(a.date_modified)) : [];
+    Number.isFinite(parseTimestampUtc(row.date_modified)) &&
+    parseTimestampUtc(row.date_modified) < kickoff
+  ).sort((a, b) => parseTimestampUtc(b.date_modified) - parseTimestampUtc(a.date_modified)) : [];
   const inj = matching[0] || null;
   const report = inj?.report_status ? String(inj.report_status).trim() : null;
   const normalize = value => String(value || '').toLowerCase().replace(/[ _-]+/g, ' ').trim();
@@ -159,4 +167,4 @@ function buildPlayerIndex(playersRows) {
   for (const p of playersRows) if (p.gsis_id) idx.set(p.gsis_id, { gsis_id: p.gsis_id, espn_id: p.espn_id || null, pfr_id: p.pfr_id || null, display_name: p.display_name || p.short_name || null, position: p.position || null, team: p.latest_team || null });
   return idx;
 }
-module.exports = { filter2026, filterReg2026, resolveDepthChart, reconcileInjury, detectNextWeek, kickoffFromEvent, canSearch, recordSearch, SEARCH_BUDGET, markFetched, freshness, STALE_HOURS, validateRefreshEvidence, modelSourceCutoff, eligible, scheduleKickoffJobs, armDaily, buildPlayerIndex, state, saveState };
+module.exports = { filter2026, filterReg2026, resolveDepthChart, parseTimestampUtc, reconcileInjury, detectNextWeek, kickoffFromEvent, canSearch, recordSearch, SEARCH_BUDGET, markFetched, freshness, STALE_HOURS, validateRefreshEvidence, modelSourceCutoff, eligible, scheduleKickoffJobs, armDaily, buildPlayerIndex, state, saveState };
