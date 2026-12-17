@@ -115,11 +115,16 @@ async function main() {
     currentWeek: STATE.CURRENT_WEEK,
     tdContext: STATE.STUDY.tdDefense ? { tdDefense: STATE.STUDY.tdDefense, teamTendency: STATE.STUDY.teamTendency, redZone: STATE.STUDY.redZone, leagueAvg: STATE.STUDY.leagueAvg } : null,
     pbpByGame: STATE.PBP_BY_GAME, ftnByGame: STATE.FTN_BY_GAME, playersByGsis: STATE.PLAYERS_BY_GSIS,
-    buildMatchup: (pick, gameId, context = {}) => M.buildMatchup({
-      study: context.study || STATE.STUDY, pick, gameId,
-      pbpByGame: context.pbpByGame || STATE.PBP_BY_GAME,
-      ftnByGame: context.ftnByGame || STATE.FTN_BY_GAME, players: STATE.PLAYERS_BY_GSIS
-    })
+    buildMatchup: (pick, gameId, context = {}) => {
+      const cutoff = context.study?.pregameCutoff;
+      if (!cutoff || String(cutoff.targetGameId) !== String(gameId) ||
+          Date.parse(cutoff.targetKickoffIso || '') !== Date.parse(STATE.SCHEDULE_BY_GAME[gameId]?.kickoff_iso || '')) {
+        throw new Error(`Refusing to build frozen matchup snapshot without exact target context for ${gameId}.`);
+      }
+      return M.buildMatchup({ study: context.study, pick, gameId,
+        pbpByGame: context.pbpByGame || {}, ftnByGame: context.ftnByGame || {},
+        players: STATE.PLAYERS_BY_GSIS });
+    }
   };
   // Grade completed games and persist frozen pre-kickoff picks in the durable Blob state.
   await A.runDaily(ctx);
