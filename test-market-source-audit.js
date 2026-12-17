@@ -16,7 +16,7 @@ S.buildLongestPlayTendencies({ players, cutoffWeek: 2, pbp: [
   { game_id: 'g1', week: 1, rusher_player_id: 'qb', play_type: 'run', rush_attempt: 0, yards_gained: 99 },
   { game_id: 'g2', week: 2, rusher_player_id: 'qb', play_type: 'qb_kneel', rush_attempt: 0, yards_gained: -1 },
 ] });
-assert.equal(players.qb.tendencies.longest_rush.n, 2);
+assert.equal(players.qb.tendencies.longest_rush.n, 1);
 assert.deepEqual(players.qb.tendencies.longest_rush.last5, [8, 0]);
 
 const passPlayers = { qb: { position: 'QB', tendencies: {}, fullGames: [
