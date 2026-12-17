@@ -75,18 +75,28 @@ function markFetched(file, fetchedAt = null) {
   if (!fetchedAt || !Number.isFinite(new Date(fetchedAt).getTime())) throw new Error(`Cannot mark ${file} fetched without a verified source timestamp.`);
   state.fetchedAt[file] = new Date(fetchedAt).toISOString(); saveState();
 }
-function validateRefreshEvidence(result, { kickoffIso, now = Date.now(), maxAgeHours = STALE_HOURS.injuries } = {}) {
-  if (!result || result.ok !== true || result.validated !== true) throw new Error('Injury refresh was not completed and validated.');
+function validateRefreshEvidence(result, { kickoffIso, targetWeek, now = Date.now() } = {}) {
+  if (!result || result.ok !== true || result.validated !== true) throw new Error('Pregame source refresh was not completed and validated.');
   if (!result.source || !result.url) throw new Error('Injury refresh evidence is missing its source identity.');
   if (!Number.isFinite(Number(result.rows)) || Number(result.rows) <= 0) throw new Error('Injury refresh contains no validated rows.');
-  const fetched = result.fetchedAt ? new Date(result.fetchedAt).getTime() : NaN;
-  if (!Number.isFinite(fetched)) throw new Error('Injury refresh evidence has no valid fetchedAt timestamp.');
-  if (fetched > now + 60000) throw new Error('Injury source timestamp is in the future.');
-  if ((now - fetched) > maxAgeHours * 3600000) throw new Error(`Injury source is stale (older than ${maxAgeHours} hours).`);
   const kickoff = kickoffIso ? new Date(kickoffIso).getTime() : NaN;
   if (!Number.isFinite(kickoff)) throw new Error('Target game kickoff is missing or invalid.');
-  if (fetched >= kickoff) throw new Error('Injury source was fetched at or after kickoff; it cannot support a pregame decision.');
-  return { ok: true, source: result.source, url: result.url, fetchedAt: new Date(fetched).toISOString(), rows: Number(result.rows), ageHours: +((now - fetched) / 3600000).toFixed(2) };
+  if (!Number.isInteger(Number(targetWeek)) || Number(result.targetWeek) !== Number(targetWeek)) throw new Error('Refresh evidence does not identify the target game week.');
+  if (!Number.isFinite(Number(result.rosterRows)) || Number(result.rosterRows) <= 0) throw new Error('No weekly roster rows cover the target game week.');
+  const checkSource = (label, fetchedAt, maxAgeHours) => {
+    const fetched = fetchedAt ? new Date(fetchedAt).getTime() : NaN;
+    if (!Number.isFinite(fetched)) throw new Error(`${label} source has no valid fetchedAt timestamp.`);
+    if (fetched > now + 60000) throw new Error(`${label} source timestamp is in the future.`);
+    if ((now - fetched) > maxAgeHours * 3600000) throw new Error(`${label} source is stale (older than ${maxAgeHours} hours).`);
+    if (fetched >= kickoff) throw new Error(`${label} source was fetched at or after kickoff; it cannot support a pregame decision.`);
+    return { fetchedAt: new Date(fetched).toISOString(), ageHours: +((now - fetched) / 3600000).toFixed(2) };
+  };
+  const injuryFreshness = checkSource('Injury', result.fetchedAt, STALE_HOURS.injuries);
+  const rosterFreshness = checkSource('Weekly roster', result.rosterFetchedAt, STALE_HOURS.weekly_rosters);
+  return { ok: true, source: result.source, url: result.url, fetchedAt: injuryFreshness.fetchedAt,
+    rows: Number(result.rows), ageHours: injuryFreshness.ageHours, targetWeek: Number(targetWeek),
+    rosterSource: result.rosterSource || null, rosterFetchedAt: rosterFreshness.fetchedAt,
+    rosterRows: Number(result.rosterRows), rosterAgeHours: rosterFreshness.ageHours };
 }
 function freshness(file) {
   const t = state.fetchedAt[file]; if (!t) return { file, fetchedAt: null, stale: true, reason: 'never fetched' };
