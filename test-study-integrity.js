@@ -151,6 +151,30 @@ assert.equal(sackAllowance.gameLog[0].allowed, null, 'missing defensive sack sta
 assert.equal(sackAllowance.gameLog[1].allowed, 0, 'explicit zero defensive sacks must remain zero');
 
 
+const sameWeekSchedule = {
+  early: { game_id: 'early', week: 15, kickoff_iso: '2026-12-10T18:00:00.000Z' },
+  late: { game_id: 'late', week: 15, kickoff_iso: '2026-12-13T18:00:00.000Z' },
+};
+const sameWeekPlayer = S.buildPlayerTendencies({
+  stats: [
+    { gsis_id: 'ordered', game_id: 'late', week: 15, position: 'WR', team: 'AAA', stats: { receiving_yards: 90 } },
+    { gsis_id: 'ordered', game_id: 'early', week: 15, position: 'WR', team: 'BBB', stats: { receiving_yards: 40 } },
+  ],
+  scheduleByGame: sameWeekSchedule, cutoffWeek: 15, snapsByGame: {},
+});
+assert.deepEqual(sameWeekPlayer.ordered.fullGames.map(g => g.game_id), ['early', 'late'],
+  'player history order must use kickoff time, not week number alone');
+assert.equal(sameWeekPlayer.ordered.team, 'AAA', 'the latest known team must be taken from the latest eligible game');
+const sameWeekShares = S.buildSnapShareTendency({
+  cutoffWeek: 15, scheduleByGame: sameWeekSchedule,
+  snapsByGame: {
+    late: [{ gsis_id: 'ordered', week: 15, offense_pct: 0.9 }],
+    early: [{ gsis_id: 'ordered', week: 15, offense_pct: 0.4 }],
+  },
+});
+assert.deepEqual(sameWeekShares.ordered.last5, [0.4, 0.9],
+  'snap history order must use kickoff time when a player has multiple same-week appearances');
+
 const targetSchedule = {
   priorThu: { game_id: 'priorThu', week: 15, season_type: 'REG', kickoff_iso: '2026-12-10T18:00:00.000Z', home_team: 'AAA', away_team: 'BBB', home_score: 20, away_score: 10 },
   targetSun: { game_id: 'targetSun', week: 15, season_type: 'REG', kickoff_iso: '2026-12-13T18:00:00.000Z', home_team: 'CCC', away_team: 'DDD', home_score: null, away_score: null },
