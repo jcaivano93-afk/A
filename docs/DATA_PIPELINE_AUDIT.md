@@ -170,3 +170,25 @@ The one-time live 2026 source audit step was skipped. These test results validat
 3. `test/prop-scope.test.js`: expects a broad candidate catalog including TDs, tackles, defensive interceptions, kicking/punting and longest-play markets; current catalog does not match those expectations.
 
 These failures expose a test/specification mismatch and a defensive-allowance defect that the focused tests did not cover. The two market-catalog failures also show that the active prop scope is not consistently represented in code and tests. They must be resolved deliberately against the user's latest scope before changing the catalog. The current branch run is the observed failure; a separate clean run on the unmodified main branch was not performed, so this audit does not label these as proven regressions introduced by the current branch.
+
+
+## Live 2026 follow-up: EPA opportunity coverage and multi-lateral receiving yards
+
+The live audit initially flagged 81 incomplete position/metric rows, all involving EPA fields. These are not ordinary box-score measures: nflfastR derives them from play-by-play event groups. Its current implementation calculates:
+- `passing_epa` from `pass` and `qb_spike` plays, grouped by `passer_player_id`;
+- `rushing_epa` from `run` and `qb_kneel` plays, grouped by `rusher_player_id`;
+- `receiving_epa` from plays with a non-null `receiver_player_id`.
+
+The defensive aggregation now uses the corresponding PBP event as an opportunity check. A missing EPA value becomes zero only when the game has PBP coverage and no qualifying event for that position. If a qualifying event exists but one of its players lacks the EPA value, the position/game remains unknown. Unmapped event identities and games without PBP are also kept unknown. This prevents both false missing-data warnings for positions with no opportunities and false zeroes when evidence is incomplete.
+
+The audit's `epaOpportunityAudit` reports status counts and examples, including `verified_zero_opportunity`, `missing_source_stat_for_opportunity`, `unmapped_opportunity_player`, and `missing_pbp_game`.
+
+### Receiving-yard reconciliation: multi-lateral PBP limitation
+
+The four receiving-yard mismatches from the first live audit were checked against the official NFL gamebooks for:
+- 2026 Week 10 San Francisco–Dallas: the final play includes several laterals; Cooper Beebe is credited with -6 lateral yards.
+- 2026 Week 12 Chicago–Detroit: the final play includes several laterals; Jameson Williams receives +9, Jahmyr Gibbs receives -6 and then +11 (net +5), and Jared Goff receives +3.
+
+The nflfastR PBP dictionary explicitly says `lateral_receiver_player_id` identifies only the **last** player to receive a lateral when multiple laterals occur in one play. Therefore the ordinary PBP fields cannot reconcile every player's receiving-yard total on those plays. The official gamebook reconciles the four differences exactly. The verified player/game adjustments and official gamebook URLs are stored in `data/verified-multiple-lateral-reconciliations-2026.json`; the live audit keeps the raw mismatch count visible while separating verified multi-lateral cases from unexplained discrepancies.
+
+This exception file is evidence-backed, not a blanket waiver: any future mismatch without a matching verified player/game adjustment remains unresolved. Longest-reception calculations continue to use completed catches, not lateral yards, so lateral movement is not misrepresented as a catch length.
