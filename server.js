@@ -375,7 +375,7 @@ app.get('/api/matchup/:gameId/:gsisId', (req, res) => {
   if (!pick || String(pick.player?.gsis_id) !== String(gsisId)) return res.status(404).json({ error: 'not found' });
   try {
     const frozen = A.frozenMatchup(gameId);
-    if (frozen) return res.json(frozen);
+    if (frozen?.contextPolicy === 'target-specific-v2') return res.json(frozen);
     const context = targetContextForGame(gameId);
     const cutoff = context.study?.pregameCutoff;
     if (!cutoff || String(cutoff.targetGameId) !== String(gameId) ||
