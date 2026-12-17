@@ -535,7 +535,7 @@ function buildLongestPlayTendencies({ players, pbp, cutoffWeek }) {
     const isRushAttempt = isKneel || (!isTwoPointAttempt && (hasRushAttemptFlag
       ? Number(play.rush_attempt) === 1
       : play.play_type === 'run'));
-    if (Number(play.no_play) === 1) continue;
+    if (Number(play.no_play) === 1 || play.play_type === 'no_play') continue;
     if (runner && isRushAttempt) {
       const key = `${runner}|${play.game_id}`;
       rushCounts.set(key, (rushCounts.get(key) || 0) + 1);
