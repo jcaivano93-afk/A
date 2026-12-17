@@ -57,6 +57,20 @@ function targetContextForGame(gameId) {
   const eligible = new Set(built.eligibleGameIds);
   const pbpByGame = Object.fromEntries(Object.entries(STATE.PBP_BY_GAME).filter(([id]) => eligible.has(id)));
   const ftnByGame = Object.fromEntries(Object.entries(STATE.FTN_BY_GAME).filter(([id]) => eligible.has(id)));
+  const manifestPath = path.join(__dirname, 'data', 'manifest.json');
+  let sourceManifest = null;
+  try {
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    sourceManifest = {
+      season: manifest.season ?? null, finishedAt: manifest.finishedAt ?? null,
+      ok: manifest.ok === true,
+      sources: Object.fromEntries(Object.entries(manifest.sources || {}).map(([name, source]) => [name, {
+        fetchedAt: source.fetchedAt ?? null, rows: source.rows ?? null, bytes: source.bytes ?? null, url: source.url ?? null,
+      }])),
+    };
+  } catch (_) {}
+  built.study.pregameCutoff.modelVersion = process.env.VERCEL_GIT_COMMIT_SHA || process.env.GITHUB_SHA || null;
+  built.study.pregameCutoff.sourceManifest = sourceManifest;
   const tdContext = built.study.tdDefense ? {
     tdDefense: built.study.tdDefense, teamTendency: built.study.teamTendency,
     redZone: built.study.redZone, leagueAvg: built.study.leagueAvg,
