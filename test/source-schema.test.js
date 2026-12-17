@@ -17,9 +17,13 @@ test('source schema validation fails fast with named missing columns', () => {
   );
 });
 
-test('source schema validation requires injury and weekly-roster status fields', () => {
-  assert.throws(() => validateSchema('injuries', [{ season: 2026, week: 1, team: 'AAA', gsis_id: 'p1' }]),
-    /injuries source schema is missing required columns:/);
+test('injury schema requires status fields but permits the absent 2025+ date_modified column', () => {
+  assert.doesNotThrow(() => validateSchema('injuries', [{
+    season: 2026, week: 1, team: 'AAA', gsis_id: 'p1', report_status: 'Out', practice_status: 'DNP'
+  }]));
+  assert.throws(() => validateSchema('injuries', [{
+    season: 2026, week: 1, team: 'AAA', gsis_id: 'p1', practice_status: 'DNP'
+  }]), /injuries source schema is missing required columns: report_status/);
   assert.throws(() => validateSchema('weekly_rosters', [{ season: 2026, week: 1, team: 'AAA', gsis_id: 'p1' }]),
     /weekly_rosters source schema is missing required columns: status/);
 });
