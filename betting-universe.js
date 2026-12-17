@@ -51,7 +51,7 @@ function priorPassingAttempts(player, statsByGame, scheduleByGame, kickoffMs) {
 }
 function buildPregameBettingUniverse({
   roster = [], snapsByGame = {}, scheduleByGame = {}, statsByGame = {},
-  kickoffIso, excludePlayer = () => false,
+  kickoffIso, excludePlayer = () => false, availabilityForPlayer = () => null,
 } = {}) {
   const kickoffMs = Date.parse(kickoffIso || '');
   if (!Number.isFinite(kickoffMs)) throw new Error('Betting-universe construction requires a valid target kickoff.');
@@ -71,14 +71,16 @@ function buildPregameBettingUniverse({
   for (const [team, teamPlayers] of byTeam.entries()) {
     const qbs = teamPlayers.filter(p => String(p.position).toUpperCase() === 'QB');
     if (qbs.length) {
-      const ranked = qbs.map(player => ({
+      const availableQbs = qbs.filter(player => !['out', 'doubtful', 'inactive', 'ir', 'pup', 'suspended']
+        .includes(String(availabilityForPlayer(player)?.status || '').toLowerCase()));
+      const ranked = availableQbs.map(player => ({
         player, rank: rankOf(player),
         attempts: priorPassingAttempts(player, statsByGame, scheduleByGame, kickoffMs),
       })).sort((a, b) => {
         if (a.rank != null || b.rank != null) return (a.rank ?? 999) - (b.rank ?? 999) || b.attempts - a.attempts;
         return b.attempts - a.attempts;
       });
-      const starter = ranked.find(item => item.rank === 1) || ranked.find(item => item.attempts > 0);
+      const starter = ranked.find(item => item.rank === 1) || ranked.find(item => item.attempts > 0) || ranked[0];
       if (starter) {
         quarterbacks.push({ ...starter.player, bettingRole: 'starting_quarterback',
           bettingRoleEvidence: starter.rank === 1 ? 'pregame_depth_chart_rank_1' : 'prior_passing_attempts',
