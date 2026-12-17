@@ -213,4 +213,22 @@ assert.equal(missingSourceAudit.join.playerIdNotFound, 3,
   'crosswalk and post-kickoff diagnostics must not relax the strict pregame GSIS join');
 assert.equal(missingSourceAudit.join.unmatchedExamples.length, 3);
 
-console.log('PASS depth-chart position group equivalence audit');
+const watchAudit = H.auditMarketWatchlist([
+  { gsis_id: 'dl1', full_name: 'Defender One', team: 'AAA', position: 'DL', depth_rank: 2,
+    bettingRole: 'defensive_sack_market_watch', bettingRoleEvidence: 'positive_defensive_snaps_in_prior_five_appearances',
+    priorDefensiveSnaps: 144 },
+  { gsis_id: 'k1', full_name: 'Kicker One', team: 'CCC', position: 'K', depth_rank: 1,
+    bettingRole: 'starting_kicker_market_watch', bettingRoleEvidence: 'pregame_depth_chart_rank_1' },
+], { homeTeam: 'AAA', awayTeam: 'BBB',
+  availabilityForPlayer: player => ({ status: player.gsis_id === 'dl1' ? 'available' : 'out' }) });
+assert.equal(watchAudit.length, 2, 'watchlist audit retains every defensive and kicker entry');
+assert.equal(watchAudit[0].teamBelongsToMatchup, true);
+assert.equal(watchAudit[0].priorDefensiveSnaps, 144);
+assert.equal(watchAudit[0].pregameAvailabilityStatus, 'available');
+assert.equal(watchAudit[0].marketStatus, 'not_verified_requires_sportsbook_listing');
+assert.equal(watchAudit[1].teamBelongsToMatchup, false,
+  'players assigned to teams outside the matchup must be explicitly flagged');
+assert.equal(watchAudit[1].pregameAvailabilityStatus, 'out');
+assert.equal(watchAudit[1].marketStatus, 'not_verified_requires_sportsbook_listing');
+
+console.log('PASS depth-chart position group equivalence and complete market-watchlist audit');
