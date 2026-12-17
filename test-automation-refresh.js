@@ -14,5 +14,22 @@ const A = require('./automation');
     /not completed and validated/
   );
   assert.equal(A.isFrozen(gameId), false, 'failed refresh must never freeze a pregame pick');
-  console.log('PASS pregame automation refuses to freeze when refresh evidence is absent');
+
+  const mismatchId = 'test-target-context-mismatch-2026';
+  const freshEvidence = { ok: true, validated: true, source: 'nflverse injuries',
+    url: 'https://example.test/injuries.csv', fetchedAt: new Date().toISOString(), rows: 100,
+    targetWeek: 15, rosterSource: 'nflverse weekly_rosters', rosterFetchedAt: new Date().toISOString(), rosterRows: 100 };
+  await assert.rejects(
+    A.runPreKickoff({
+      scheduleByGame: { [mismatchId]: { game_id: mismatchId, week: 15, kickoff_iso: '2026-12-20T18:00:00.000Z' } },
+      refreshInjuryFiles: async () => freshEvidence,
+      contextForGame: async () => ({ study: { pregameCutoff: {
+        targetGameId: 'some-other-game', targetKickoffIso: '2026-12-20T18:00:00.000Z', eligibleGameIds: []
+      } } }),
+    }, mismatchId),
+    /Target-specific study mismatch/
+  );
+  assert.equal(A.isFrozen(mismatchId), false, 'mismatched target context must never freeze a pick');
+
+  console.log('PASS pregame automation refuses invalid refreshes and mismatched target contexts');
 })().catch(error => { console.error(error); process.exitCode = 1; });
