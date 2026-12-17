@@ -3,7 +3,7 @@
 **Status date:** 2026-12-17  
 **Repository:** `jcaivano93-afk/A`  
 **Default branch:** `main`  
-**Current main commit:** `8e34dcbe9b21accc2b1f592f1a0c4907ca561fc4`  
+**Code baseline after walk-forward correction:** `8e34dcbe9b21accc2b1f592f1a0c4907ca561fc4`  
 **Source-audit baseline commit:** `b1d33780f713e5ae98c768dbe49d576f6c88cbfe`  
 **Purpose:** Current evidence-backed status ledger. This document supersedes stale runtime-status statements in earlier static audits, while preserving those documents as historical records.
 
