@@ -111,6 +111,8 @@ function applyOfficialInactiveReport({ audits = [], rosterRows = [], report }) {
       source: report.source, sourceUrl: report.url, sourceTitle: report.title,
       sourceFetchedAt: report.fetchedAt, sourceSha256: report.sourceSha256,
       reportWeek: report.week, complete: true, rosterStatus: rosterStatus || null,
+      inactiveListsByTeam: report.inactiveByTeam,
+      inactiveCounts: report.inactiveCounts,
     };
     if (isListedInactive) {
       audit.gameDayAvailability = { ...evidence, status: 'inactive', reason: 'player_named_on_complete_official_inactive_list' };
