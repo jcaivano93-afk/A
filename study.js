@@ -43,6 +43,7 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek, pbp, playersPos 
   const defenderStatNamesByPos = {};
   const defenderPositions = ['DL','LB','DB'];
   const defenderProps = new Set(['sacks']);
+  const pbpGames = new Set((pbp || []).map(play => String(play.game_id)));
   const epaOpportunityTypes = {
     passing_epa: new Set(['pass', 'qb_spike']),
     rushing_epa: new Set(['run', 'qb_kneel']),
@@ -184,7 +185,7 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek, pbp, playersPos 
             if (allEventPlayersKnown && !hasUnmappedEvents) positionTotals[stat] = Number(rawValue);
             continue;
           }
-          if (!available || !['passing_epa', 'rushing_epa', 'receiving_epa'].includes(stat)) continue;
+          if (!available || !pbpGames.has(String(game.game_id)) || !['passing_epa', 'rushing_epa', 'receiving_epa'].includes(stat)) continue;
           const opportunityKey = `${game.game_id}|${offense}|${pos}|${stat}`;
           const eventPlayers = epaOpportunityPlayers.get(opportunityKey) || new Set();
           const hasUnmappedEvents = epaUnmappedOpportunityGames.has(`${game.game_id}|${stat}`);
@@ -232,14 +233,16 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek, pbp, playersPos 
             const opportunityPlayers = epaOpportunityPlayers.get(opportunityKey) || new Set();
             const opportunityCount = isEpa ? (epaOpportunityCounts.get(opportunityKey) || 0) : null;
             const hasUnmappedEvents = isEpa && epaUnmappedOpportunityGames.has(`${g.game_id}|${stat}`);
-            const zeroOpportunity = isEpa && allowed === 0 && opportunityCount === 0 && !hasUnmappedEvents;
+            const hasPbpGame = pbpGames.has(String(g.game_id));
+            const zeroOpportunity = isEpa && hasPbpGame && allowed === 0 && opportunityCount === 0 && !hasUnmappedEvents;
             return {
               game_id: g.game_id, week: g.week, date: g.date, opponent: g.opponent,
               allowed, opportunityCount,
               dataStatus: zeroOpportunity ? 'verified_zero_opportunity'
                 : hasValue(g) ? 'verified'
                   : hasUnmappedEvents ? 'unmapped_opportunity_player'
-                    : isEpa && opportunityCount > 0 ? 'missing_source_stat_for_opportunity' : 'missing',
+                    : isEpa && !hasPbpGame ? 'missing_pbp_game'
+                      : isEpa && opportunityCount > 0 ? 'missing_source_stat_for_opportunity' : 'missing',
             };
           }),
           missingGames: (missingGames[team] || []).slice(),
