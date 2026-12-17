@@ -53,4 +53,4 @@ const partialTdModel = P.buildCandidate({
 assert.equal(partialTdModel.tdModel, 'v1-fallback',
   'split TD model must not treat a missing production type as zero');
 
-console.log('PASS pick-engine regression tests (6)');
+console.log('PASS pick-engine regression tests');
