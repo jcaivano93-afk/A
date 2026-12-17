@@ -58,6 +58,10 @@ const undatedOut = G.reconcileInjury({ injuriesRows: [
   { gsis_id: 'p1', season: 2026, week: 15, report_status: 'Out' }
 ], rosterRows: [], gsisId: 'p1', week: 15, kickoffIso });
 assert.equal(undatedOut.status, 'unknown', 'injury status without a report timestamp cannot be proven pregame');
+const utcTimestampOut = G.reconcileInjury({ injuriesRows: [
+  { gsis_id: 'p1', season: 2026, week: 15, report_status: 'Out', date_modified: '2026-12-20 15:00:00' }
+], rosterRows: [], gsisId: 'p1', week: 15, kickoffIso });
+assert.equal(utcTimestampOut.status, 'out', 'timezone-free nflverse timestamps are interpreted as UTC');
 const questionable = G.reconcileInjury({ injuriesRows: [
   { gsis_id: 'p1', season: 2026, week: 15, report_status: 'Questionable', date_modified: '2026-12-20T15:00:00.000Z' }
 ], rosterRows: [], gsisId: 'p1', week: 15, kickoffIso });
