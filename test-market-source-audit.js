@@ -53,6 +53,7 @@ const sourceAudit = buildMarketValueSourceAudit({
 assert.equal(sourceAudit.playByPlay.longest_rush.reconciled, 1);
 assert.equal(sourceAudit.rushAttemptDiagnostics.rowsWithRushAttemptField, 1);
 assert.equal(sourceAudit.rushAttemptDiagnostics.officialRushAttemptPlays, 1);
+assert.equal(sourceAudit.playByPlay.longest_rush.legacyPlayTypeFallbackRows, 0);
 assert.equal(sourceAudit.playByPlay.longest_pass.reconciled, 1);
 assert.equal(sourceAudit.boxScore.sacks.exactMatches, 1);
 assert.equal(sourceAudit.boxScore.fg_made.exactMatches, 1);
@@ -92,3 +93,13 @@ const kneelActual = actualValueForProp({ prop: 'longest_rush', playerId: 'qb',
       rusher_player_id: 'qb', yards_gained: 99 },
   ] });
 assert.equal(kneelActual, 7);
+
+const kneelSourceAudit = buildMarketValueSourceAudit({ stats: [], pbp: [
+  { game_id: 'kneel', play_type: 'qb_kneel', qb_kneel: 1, rush_attempt: 1,
+    passer_player_id: 'qb', yards_gained: -1 },
+  { game_id: 'kneel', play_type: 'run', rush_attempt: 1, no_play: 1,
+    rusher_player_id: 'rb', yards_gained: 99 },
+] });
+assert.equal(kneelSourceAudit.rushAttemptDiagnostics.qbKneelRows, 1);
+assert.equal(kneelSourceAudit.rushAttemptDiagnostics.qbKneelsWithPasserIdOnly, 1);
+assert.equal(kneelSourceAudit.rushAttemptDiagnostics.noPlayRushAttemptRows, 1);
