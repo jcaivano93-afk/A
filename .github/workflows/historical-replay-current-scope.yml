@@ -1,5 +1,5 @@
 name: Historical Weeks 1–14 retrospective replay
-# Re-run after depth-chart raw-source handoff correction.
+# Re-run after depth-chart position-group normalization (PR #36).
 
 on:
   push:
