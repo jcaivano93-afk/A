@@ -43,15 +43,15 @@ const report = WF.evaluateFrozenPredictions({
     future: { game_id: 'future', kickoff_iso: '2026-09-26T17:00:00.000Z',
       home_team: 'NNN', away_team: 'OOO', home_score: 10, away_score: 7, game_type: 'REG' },
   },
-  frozenPredictionsByGame: {
-    target: frozen,
-    pending: { ...frozen, pregameCutoff: { ...frozen.pregameCutoff, targetGameId: 'pending',
-      targetKickoffIso: '2026-09-22T17:00:00.000Z' } },
-    unverified: { ...frozen, pregameCutoff: { ...frozen.pregameCutoff, sourceAsOfKickoff: false,
-      targetGameId: 'unverified', targetKickoffIso: '2026-09-23T17:00:00.000Z' } },
-    leakage: { ...frozen, pregameCutoff: { ...frozen.pregameCutoff, targetGameId: 'leakage',
-      targetKickoffIso: '2026-09-24T17:00:00.000Z', eligibleGameIds: ['future'] } },
-    empty: null,
+  frozenEntriesByGame: {
+    target: { frozenAt: '2026-09-20T15:10:00.000Z', pick: frozen },
+    pending: { frozenAt: '2026-09-22T15:00:00.000Z', pick: { ...frozen, pregameCutoff: { ...frozen.pregameCutoff, targetGameId: 'pending',
+      targetKickoffIso: '2026-09-22T17:00:00.000Z' } } },
+    unverified: { frozenAt: '2026-09-23T15:00:00.000Z', pick: { ...frozen, pregameCutoff: { ...frozen.pregameCutoff, sourceAsOfKickoff: false,
+      targetGameId: 'unverified', targetKickoffIso: '2026-09-23T17:00:00.000Z' } } },
+    leakage: { frozenAt: '2026-09-24T15:00:00.000Z', pick: { ...frozen, pregameCutoff: { ...frozen.pregameCutoff, targetGameId: 'leakage',
+      targetKickoffIso: '2026-09-24T17:00:00.000Z', eligibleGameIds: ['future'] } } },
+    empty: { frozenAt: '2026-09-25T15:00:00.000Z', pick: null },
   },
   statsByGame: {
     target: [
@@ -78,6 +78,7 @@ assert.equal(report.coverage.frozenPredictionGames, 5);
 assert.equal(report.coverage.verifiedPregameGames, 2);
 assert.equal(report.coverage.unverifiedPregameGames, 2);
 assert.equal(report.coverage.cutoffLeakageViolations, 1);
+assert.equal(report.coverage.postKickoffPredictionViolations, 0);
 assert.equal(report.coverage.completedGamesWithoutFrozenPrediction, 3);
 assert.equal(report.coverage.frozenGamesWithoutPick, 1);
 assert.equal(report.coverage.pendingGames, 1);
