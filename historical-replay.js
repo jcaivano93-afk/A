@@ -32,6 +32,35 @@ function groupByGame(rows) {
   }
   return out;
 }
+
+function indexByPlayer(rows) {
+  const out = new Map();
+  for (const row of rows || []) {
+    const id = String(row.gsis_id || row.player_id || '');
+    if (!id) continue;
+    if (!out.has(id)) out.set(id, []);
+    out.get(id).push(row);
+  }
+  return out;
+}
+function indexByPlayerWeek(rows) {
+  const out = new Map();
+  for (const row of rows || []) {
+    const id = String(row.gsis_id || '');
+    if (!id) continue;
+    const key = `${id}|${Number(row.week)}|${Number(row.season)}`;
+    if (!out.has(key)) out.set(key, []);
+    out.get(key).push(row);
+  }
+  return out;
+}
+const SNAP_PLAYER_INDEX_CACHE = new WeakMap();
+function snapsByPlayerIndex(snapsByGame) {
+  if (snapsByGame && SNAP_PLAYER_INDEX_CACHE.has(snapsByGame)) return SNAP_PLAYER_INDEX_CACHE.get(snapsByGame);
+  const index = indexByPlayer(Object.values(snapsByGame || {}).flat());
+  if (snapsByGame && typeof snapsByGame === 'object') SNAP_PLAYER_INDEX_CACHE.set(snapsByGame, index);
+  return index;
+}
 function completed(game) {
   return game?.home_score != null && game.home_score !== '' &&
     game?.away_score != null && game.away_score !== '';
@@ -168,6 +197,9 @@ function initializeHistoricalState() {
     }
   }
   const rosterHistory = [...rosterHistoryByKey.values()];
+  const rosterHistoryByPlayer = indexByPlayer(rosterHistory);
+  const rosterIndex = indexByPlayerWeek(rosterHistory);
+  const injuryIndex = indexByPlayerWeek(raw.injuries);
 
   STATE.CURRENT_WEEK = LAST_WEEK + 1;
   STATE.SCHEDULE_BY_GAME = scheduleByGame;
@@ -224,7 +256,8 @@ function initializeHistoricalState() {
       postKickoffOrUnverifiedSources: sourceCutoff.postKickoffOrUnverifiedSources };
     return { ...base, study: { ...base.study, pregameCutoff } };
   }
-  return { STATE, targetContextForGame: cachedTargetContextForGame, manifest, statsByGame, sourceVintage: {
+  return { STATE, targetContextForGame: cachedTargetContextForGame, manifest, statsByGame,
+    indexes: { rosterHistoryByPlayer, rosterIndex, injuryIndex }, sourceVintage: {
     sourceManifestFinishedAt: manifest.finishedAt || null,
     sourceFetchedAtByName: Object.fromEntries(Object.entries(manifest.sources || {}).map(([name, source]) => [name, source.fetchedAt || null])),
     sourceAsOfKickoff: false,
@@ -232,20 +265,23 @@ function initializeHistoricalState() {
   } };
 }
 
-function replayGame({ game, STATE, targetContextForGame, statsByGame }) {
+function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes }) {
   const target = targetContextForGame(game.game_id);
   const cutoffAudit = assertCutoff(game, game, STATE.SCHEDULE_BY_GAME, target.study?.pregameCutoff);
   const roster = (STATE.WEEKLY_ROSTER_BY_GAME[game.game_id] || []).filter(r => !isExcludedPlayer(r));
   const audits = PlayerAudit.auditGameRoster({ roster, study: target.study,
-    snapsByGame: target.snapsByGame || {}, rosterHistory: STATE.ROSTERS,
+    snapsByGame: target.snapsByGame || {}, snapsByPlayer: snapsByPlayerIndex(target.snapsByGame || {}),
+    rosterHistory: STATE.ROSTERS, rosterHistoryByPlayer: indexes.rosterHistoryByPlayer,
     injuriesRows: STATE.INJURIES, rosterRows: STATE.ROSTERS,
+    injuryIndex: indexes.injuryIndex, rosterIndex: indexes.rosterIndex,
     scheduleByGame: STATE.SCHEDULE_BY_GAME, week: Number(game.week), kickoffIso: game.kickoff_iso });
   const auditById = new Map(audits.map(a => [String(a.gsis_id), a]));
   const eligible = [], holds = { out: 0, questionable: 0, unknown: 0, researchReview: 0 };
   for (const player of roster) {
     const audit = auditById.get(String(player.gsis_id));
     const injury = audit?.injury || G.reconcileInjury({ injuriesRows: STATE.INJURIES,
-      rosterRows: STATE.ROSTERS, gsisId: player.gsis_id, week: Number(game.week), kickoffIso: game.kickoff_iso });
+      rosterRows: STATE.ROSTERS, injuryIndex: indexes.injuryIndex, rosterIndex: indexes.rosterIndex,
+      gsisId: player.gsis_id, week: Number(game.week), kickoffIso: game.kickoff_iso });
     if (injury.status === 'out') holds.out++;
     else if (injury.status === 'questionable') holds.questionable++;
     else if (injury.status !== 'available') holds.unknown++;
@@ -290,7 +326,7 @@ function replayGame({ game, STATE, targetContextForGame, statsByGame }) {
 
 async function main() {
   const initialized = initializeHistoricalState();
-  const { STATE, targetContextForGame, statsByGame, manifest, sourceVintage } = initialized;
+  const { STATE, targetContextForGame, statsByGame, indexes, manifest, sourceVintage } = initialized;
   const scheduledGamesInScope = Object.values(STATE.SCHEDULE_BY_GAME).filter(game =>
     Number(game.week) >= FIRST_WEEK && Number(game.week) <= LAST_WEEK);
   const games = scheduledGamesInScope.filter(completed)
@@ -300,7 +336,7 @@ async function main() {
   const replayed = [];
   for (let index = 0; index < games.length; index++) {
     const game = games[index];
-    replayed.push(replayGame({ game, STATE, targetContextForGame, statsByGame }));
+    replayed.push(replayGame({ game, STATE, targetContextForGame, statsByGame, indexes }));
     if ((index + 1) % 10 === 0 || index + 1 === games.length) {
       console.log('HISTORICAL_REPLAY_PROGRESS ' + JSON.stringify({ completed: index + 1, total: games.length }));
     }
