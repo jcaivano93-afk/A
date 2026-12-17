@@ -48,7 +48,8 @@ assert.deepEqual(Object.keys(filteredSchedule).sort(), ['prior', 'target'],
 assert.deepEqual(H.assertCutoff(target, target, { prior, target }, {
   targetGameId: 'target', targetKickoffIso: target.kickoff_iso,
   eligibleGameIds: ['prior'], cutoffWeek: 3, holdoutApplied: false,
-}), { eligibleGameCount: 1, cutoffWeek: 3, holdoutApplied: false });
+}), { eligibleGameCount: 1, cutoffWeek: 3, holdoutApplied: false,
+  sameWeekGamesExcludedForNoVerifiedFinalTime: [] });
 assert.throws(() => H.assertCutoff(target, target, { prior, target }, {
   targetGameId: 'target', targetKickoffIso: target.kickoff_iso,
   eligibleGameIds: ['target'],
