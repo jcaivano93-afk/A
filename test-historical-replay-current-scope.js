@@ -99,4 +99,16 @@ assert.equal(participation.summary.participantDepthRankUnknown, 0);
 assert.equal(participation.summary.snapRowsWithPlayerId, 1);
 assert.equal(participation.summary.boxScoreRowsWithPlayerId, 1);
 
+const depthAudit = H.auditDepthChartLinkage([
+  { gsis_id: 'p1', position: 'WR', full_name: 'Player One' },
+  { gsis_id: 'p2', position: 'TE', full_name: 'Player Two' },
+], [
+  { player_gsis_id: 'p1', pos_abb: 'WR', pos_rank: 1, team: 'SF', week: 1 },
+  { player_gsis_id: 'p2', pos_abb: 'RB', pos_rank: 2, team: 'SF', week: 1 },
+]);
+assert.equal(depthAudit.join.exactPlayerIdAndPositionMatches, 1);
+assert.equal(depthAudit.join.exactMatchesWithNumericRank, 1);
+assert.equal(depthAudit.join.playerIdFoundButPositionMismatch, 1);
+assert.equal(depthAudit.join.playerIdNotFound, 0);
+assert.ok(depthAudit.depthCharts.fields.includes('pos_rank'));
 console.log('PASS current-scope retrospective replay: market allowlist, grading, cutoff, missing/zero and empty coverage');
