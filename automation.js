@@ -72,7 +72,7 @@ async function runPreKickoff(ctx, gameId) {
   const run = newRun('prekick', gameId);
   try {
     const game = ctx.scheduleByGame[gameId]; if (!game) throw new Error(`unknown game ${gameId}`);
-    await astep(run, 'refresh', async () => { const evidence = await ctx.refreshInjuryFiles({ bypassCache: true, gameId, kickoffIso: game.kickoff_iso, week: game.week });
+    await astep(run, 'refresh', async () => { const evidence = await ctx.refreshInjuryFiles({ bypassCache: true, gameId, kickoffIso: game.kickoff_iso, week: game.week, homeTeam: game.home_team, awayTeam: game.away_team });
       const verified = G.validateRefreshEvidence(evidence, { kickoffIso: game.kickoff_iso, targetWeek: game.week });
       return verified; });
     const targetContext = ctx.contextForGame ? await ctx.contextForGame(gameId) : {
