@@ -59,10 +59,11 @@ function auditPlayer({ player, studyPlayer, snapsByGame = {}, rosterHistory = []
   if (currentSnapCount > 0 && !games.some(g => Number(g.week) === Number(week))) {
     flags.push({ code: 'current_week_snap_without_stats', severity: 'review', detail: 'Offensive snaps exist without a matching player-stat appearance row.' });
   }
-  if (!injury.source || injury.source === 'none') flags.push({ code: 'no_current_injury_record', severity: 'context', detail: 'No matching current-week injury or game-status row was found.' });
+  if (injury.status === 'unknown') flags.push({ code: 'no_current_injury_record', severity: 'review', detail: 'No verified current-week active/inactive status was found; hold until verified.' });
+  if (injury.status === 'questionable') flags.push({ code: 'questionable_medical_status', severity: 'review', detail: 'Player has a questionable medical designation; hold until game availability is confirmed.' });
   if (!id) flags.push({ code: 'missing_identity', severity: 'block', detail: 'No GSIS player ID; identity cannot be safely reconciled.' });
 
-  const hardOut = !injury.playable;
+  const hardOut = injury.status === 'out' || injury.playable === false;
   const reviewRequired = flags.some(f => f.severity === 'review' || f.severity === 'block');
   const queryName = player.full_name || player.display_name || player.name || id;
   const searchQueries = [
