@@ -326,11 +326,84 @@ function filterActiveCandidates(candidates = []) {
     isAllowedActiveResearchPropForPosition(candidate.player?.position, candidate.prop));
 }
 
+function numericSnapTotal(row = {}) {
+  return ['offense_snaps','offensive_snaps','defense_snaps','def_snaps','st_snaps','special_teams_snaps']
+    .reduce((total, key) => total + (knownNumber(row[key]) ? Number(row[key]) : 0), 0);
+}
+function hasRecordedBoxScoreProduction(row) {
+  if (!row || !row.stats || typeof row.stats !== 'object') return false;
+  // Only normalized statistical fields count; identifiers and metadata never imply participation.
+  return Object.values(row.stats).some(value => knownNumber(value) && Number(value) !== 0);
+}
+function classifyGameParticipation(player, { snapRows = [], statRow = null } = {}) {
+  const samePlayerSnaps = snapRows.filter(row => String(row.gsis_id || row.player_id || '') === String(player.gsis_id || ''));
+  const teamMatches = row => !player.team || !(row.team || row.recent_team) ||
+    String(player.team).toUpperCase() === String(row.team || row.recent_team).toUpperCase();
+  const matchingSnaps = samePlayerSnaps.filter(teamMatches);
+  const hasPositiveSnaps = matchingSnaps.some(row => numericSnapTotal(row) > 0);
+  const hasZeroSnapRecord = matchingSnaps.length > 0 && matchingSnaps.every(row => numericSnapTotal(row) === 0);
+  if (hasPositiveSnaps) return { status: 'confirmed_participation', evidence: 'positive_snap_count', snapCount: matchingSnaps.reduce((n,row)=>n+numericSnapTotal(row),0) };
+  if (statRow && teamMatches(statRow) && hasRecordedBoxScoreProduction(statRow)) return { status: 'confirmed_participation', evidence: 'box_score_stat_production', snapCount: null };
+  if (hasZeroSnapRecord) return { status: 'zero_snap_record', evidence: 'snap_record_with_zero_snaps', snapCount: 0 };
+  if (statRow && teamMatches(statRow)) return { status: 'box_score_record_no_positive_stat', evidence: 'box_score_row_without_positive_stat', snapCount: null };
+  if (samePlayerSnaps.length || statRow) return { status: 'team_identity_mismatch', evidence: 'player_id_matched_but_team_did_not', snapCount: null };
+  return { status: 'no_participation_evidence', evidence: 'no_matching_snap_or_box_score_record', snapCount: null };
+}
+function auditGameParticipation(roster, snapsByGame = {}, statsRows = []) {
+  const snapRows = Object.values(snapsByGame || {}).flat();
+  const statsByPlayer = new Map((statsRows || []).filter(row => row.gsis_id || row.player_id)
+    .map(row => [String(row.gsis_id || row.player_id), row]));
+  const snapRowsWithId = snapRows.filter(row => row.gsis_id || row.player_id);
+  const snapIdentityStatuses = (status) => snapRows.filter(row => row.identity_match_status === status).length;
+  const details = (roster || []).map(player => {
+    const participation = classifyGameParticipation(player, {
+      snapRows, statRow: statsByPlayer.get(String(player.gsis_id || '')) || null,
+    });
+    return { gsis_id: String(player.gsis_id || ''), name: player.full_name || player.player_name || null,
+      position: player.position || null, team: player.team || null,
+      depthRank: knownNumber(player.depth_rank) ? Number(player.depth_rank) : null, ...participation };
+  });
+  const count = status => details.filter(row => row.status === status).length;
+  return { details, summary: {
+    rosteredPlayers: details.length,
+    confirmedParticipants: count('confirmed_participation'),
+    positiveSnapEvidence: details.filter(row => row.evidence === 'positive_snap_count').length,
+    boxScoreStatEvidence: details.filter(row => row.evidence === 'box_score_stat_production').length,
+    zeroSnapRecords: count('zero_snap_record'),
+    boxScoreRowsWithoutPositiveStat: count('box_score_record_no_positive_stat'),
+    teamIdentityMismatches: count('team_identity_mismatch'),
+    noParticipationEvidence: count('no_participation_evidence'),
+    snapRows: snapRows.length,
+    snapRowsWithPlayerId: snapRowsWithId.length,
+    snapRowsWithoutPlayerId: snapRows.length - snapRowsWithId.length,
+    snapIdentityConflicts: snapIdentityStatuses('pfr_gsis_conflict'),
+    snapIdentityAmbiguous: snapRows.filter(row => String(row.identity_match_status || '').includes('ambiguous')).length,
+    snapIdentityUnmatchedPfr: snapIdentityStatuses('unmatched_pfr_id'),
+    boxScoreRows: (statsRows || []).length,
+    boxScoreRowsWithPlayerId: (statsRows || []).filter(row => row.gsis_id || row.player_id).length,
+    boxScoreRowsWithoutPlayerId: (statsRows || []).filter(row => !(row.gsis_id || row.player_id)).length,
+    depthChartRankKnown: details.filter(row => row.depthRank != null).length,
+    depthChartRank1: details.filter(row => row.depthRank === 1).length,
+    depthChartRank2: details.filter(row => row.depthRank === 2).length,
+    depthChartRank3Plus: details.filter(row => row.depthRank >= 3).length,
+    participantDepthRankUnknown: details.filter(row => row.status === 'confirmed_participation' && row.depthRank == null).length,
+  } };
+}
+
 function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes }) {
   const target = targetContextForGame(game.game_id);
   const cutoffAudit = assertCutoff(game, game, STATE.SCHEDULE_BY_GAME, target.study?.pregameCutoff);
   const roster = (STATE.WEEKLY_ROSTER_BY_GAME[game.game_id] || []).filter(r => !isExcludedPlayer(r));
-  const audits = PlayerAudit.auditGameRoster({ roster, study: target.study,
+  // Use target-game snap rows for postgame diagnostics. target.snapsByGame contains
+  // only eligible prior-game history and must not be mistaken for this game's snaps.
+  const participationAudit = auditGameParticipation(roster, STATE.SNAPS_BY_GAME[game.game_id] || [],
+    statsByGame[game.game_id] || []);
+  const participatingIds = new Set(participationAudit.details
+    .filter(row => row.status === 'confirmed_participation').map(row => row.gsis_id));
+  // Historical candidate selection must not use target-game snaps or box scores:
+  // those are post-kickoff facts. Keep the participation audit diagnostic only.
+  const researchRoster = roster;
+  const audits = PlayerAudit.auditGameRoster({ roster: researchRoster, study: target.study,
     snapsByGame: target.snapsByGame || {}, snapsByPlayer: snapsByPlayerIndex(target.snapsByGame || {}),
     rosterHistory: STATE.ROSTERS, rosterHistoryByPlayer: indexes.rosterHistoryByPlayer,
     injuriesRows: STATE.INJURIES, rosterRows: STATE.ROSTERS,
@@ -338,7 +411,7 @@ function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes })
     scheduleByGame: STATE.SCHEDULE_BY_GAME, week: Number(game.week), kickoffIso: game.kickoff_iso });
   const auditById = new Map(audits.map(a => [String(a.gsis_id), a]));
   const eligible = [], holds = { out: 0, questionable: 0, unknown: 0, researchReview: 0 };
-  for (const player of roster) {
+  for (const player of researchRoster) {
     const audit = auditById.get(String(player.gsis_id));
     const injury = audit?.injury || G.reconcileInjury({ injuriesRows: STATE.INJURIES,
       rosterRows: STATE.ROSTERS, injuryIndex: indexes.injuryIndex, rosterIndex: indexes.rosterIndex,
@@ -384,7 +457,7 @@ function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes })
   const rankedRecords = rankCandidates(records).map((record, index) => ({ ...record, candidateRank: index + 1 }));
   return { game: { gameId: game.game_id, week: Number(game.week),
     matchup: `${game.away_team} @ ${game.home_team}`, kickoff: game.kickoff_iso },
-    cutoffAudit, rosterCount: roster.length, eligiblePlayerCount: eligible.length,
+    cutoffAudit, rosterCount: roster.length, participantCount: participatingIds.size, participationAudit: participationAudit.summary, eligiblePlayerCount: eligible.length,
     holds, auditCounts: { total: audits.length, reviewRequired: audits.filter(a => a.reviewRequired).length,
       hardOut: audits.filter(a => a.hardOut).length },
     candidateCount: rankedRecords.length, topCandidate: rankedRecords.find(r => r.candidateRank === 1) || null,
@@ -480,6 +553,8 @@ async function main() {
       cutoffFailures: 0,
       totalEligiblePlayers: replayed.reduce((n,x)=>n+x.eligiblePlayerCount,0),
       totalRosterRows: replayed.reduce((n,x)=>n+x.rosterCount,0),
+      totalConfirmedParticipants: replayed.reduce((n,x)=>n+(x.participantCount || 0),0),
+      participation: replayed.reduce((out,x)=>{ for(const [k,v] of Object.entries(x.participationAudit || {})) out[k]=(out[k]||0)+v; return out; },{}),
       holds: replayed.reduce((out,x)=>{ for(const [k,v] of Object.entries(x.holds)) out[k]=(out[k]||0)+v; return out; },{}) },
     notes: [
       'This is a retrospective reconstruction using currently available historical datasets, not an immutable pregame prediction.',
@@ -488,6 +563,9 @@ async function main() {
       'Same-week games are conservatively excluded from the replay history because the schedule source does not provide a verified final timestamp proving they ended before a later same-day kickoff.',
       'Weeks 11–14 use the repository restricted-history cutoff (history capped at Week 10), but are not an untouched holdout because the implementation was developed after those games and some outcomes were previously examined.',
       'Weeks 1–10 are development replay, not an untouched blind test. Prior development exposure to some season results is known.',
+      'Target-game snaps and box-score production are postgame diagnostics only; they do not select or exclude historical pregame candidates. Participation evidence is reported separately to audit weekly-roster coverage.',
+      'Depth-chart rank is retained as contextual evidence for participants; it is not used alone to infer actual participation.',
+      'A player with no snap or box-score evidence is classified as no participation evidence, not conclusively inactive; incomplete source coverage remains a limitation.',
       'Availability is fail-closed: out, doubtful, questionable and unknown statuses are not treated as healthy; missing injury records remain unknown.',
       'Player audits requiring verification are held; this historical replay does not run retrospective web/news searches.',
       'Only current ACTIVE_RESEARCH_PROPS_BY_POS markets are included; the broader catalog is excluded.',
@@ -549,5 +627,5 @@ if (require.main === module) {
   catch (error) { console.error('Historical replay failed:', error); process.exit(1); }
 }
 
-module.exports = { completed, gradeCandidate, summarize, aggregate, groupedSummaries, historicalScheduleForTarget, actualValueForProp, assertCutoff, replayGame, filterActiveCandidates };
+module.exports = { completed, gradeCandidate, summarize, aggregate, groupedSummaries, historicalScheduleForTarget, actualValueForProp, assertCutoff, replayGame, filterActiveCandidates, numericSnapTotal, hasRecordedBoxScoreProduction, classifyGameParticipation, auditGameParticipation };
 
