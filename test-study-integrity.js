@@ -157,6 +157,7 @@ const targetSchedule = {
   laterSun: { game_id: 'laterSun', week: 15, season_type: 'REG', kickoff_iso: '2026-12-13T21:00:00.000Z', home_team: 'EEE', away_team: 'FFF', home_score: 17, away_score: 14 },
   futureMon: { game_id: 'futureMon', week: 16, season_type: 'REG', kickoff_iso: '2026-12-14T18:00:00.000Z', home_team: 'GGG', away_team: 'HHH', home_score: 21, away_score: 7 },
   unfinished: { game_id: 'unfinished', week: 15, season_type: 'REG', kickoff_iso: '2026-12-12T18:00:00.000Z', home_team: 'III', away_team: 'JJJ', home_score: null, away_score: null },
+  sameTime: { game_id: 'sameTime', week: 15, season_type: 'REG', kickoff_iso: '2026-12-13T18:00:00.000Z', home_team: 'MMM', away_team: 'NNN', home_score: 7, away_score: 3 },
   noTime: { game_id: 'noTime', week: 15, season_type: 'REG', gameday: '2026-12-11', home_team: 'KKK', away_team: 'LLL', home_score: 10, away_score: 7 },
 };
 const targetBuilt = S.buildTargetGameStudy({
@@ -176,8 +177,12 @@ const targetBuilt = S.buildTargetGameStudy({
 assert.deepEqual(targetBuilt.eligibleGameIds, ['priorThu'],
   'a completed Thursday game may inform Sunday, but later, unfinished, undated and future-week games must not');
 assert.deepEqual(targetBuilt.study.players.wr.fullGames.map(g => g.game_id), ['priorThu']);
+assert.deepEqual(Object.keys(targetBuilt.snapsByGame), ['priorThu'], 'snap history must use the same eligible game set');
+assert.deepEqual(targetBuilt.pbp.map(p => p.game_id), ['priorThu'], 'play-by-play history must use the same eligible game set');
+assert.deepEqual(Object.keys(targetBuilt.scheduleByGame), ['priorThu'], 'defensive schedule history must use the same eligible game set');
+assert.equal(targetBuilt.study.players.wr.tendencies.snap_share.last5[0], 0.8);
 assert.equal(targetBuilt.study.pregameCutoff.targetKickoffIso, '2026-12-13T18:00:00.000Z');
-assert.deepEqual(targetBuilt.study.pregameCutoff.excludedSameWeekFutureGames, ['laterSun']);
+assert.deepEqual(targetBuilt.study.pregameCutoff.excludedSameWeekFutureGames, ['laterSun', 'sameTime']);
 
 const holdoutSchedule = {
   week10: { game_id: 'week10', week: 10, season_type: 'REG', kickoff_iso: '2026-11-08T18:00:00.000Z', home_team: 'AAA', away_team: 'BBB', home_score: 20, away_score: 10 },
