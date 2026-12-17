@@ -331,12 +331,9 @@ function numericSnapTotal(row = {}) {
     .reduce((total, key) => total + (knownNumber(row[key]) ? Number(row[key]) : 0), 0);
 }
 function hasRecordedBoxScoreProduction(row) {
-  if (!row) return false;
-  const stats = row.stats || {};
-  const values = Object.values(stats).concat(Object.entries(row)
-    .filter(([key]) => !['stats','gsis_id','player_id','game_id','season','week','team','position','season_type'].includes(key))
-    .map(([, value]) => value));
-  return values.some(value => knownNumber(value) && Number(value) !== 0);
+  if (!row || !row.stats || typeof row.stats !== 'object') return false;
+  // Only normalized statistical fields count; identifiers and metadata never imply participation.
+  return Object.values(row.stats).some(value => knownNumber(value) && Number(value) !== 0);
 }
 function classifyGameParticipation(player, { snapRows = [], statRow = null } = {}) {
   const matchingSnaps = snapRows.filter(row => String(row.gsis_id || row.player_id || '') === String(player.gsis_id || ''));
@@ -380,7 +377,9 @@ function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes })
   const target = targetContextForGame(game.game_id);
   const cutoffAudit = assertCutoff(game, game, STATE.SCHEDULE_BY_GAME, target.study?.pregameCutoff);
   const roster = (STATE.WEEKLY_ROSTER_BY_GAME[game.game_id] || []).filter(r => !isExcludedPlayer(r));
-  const participationAudit = auditGameParticipation(roster, target.snapsByGame || {},
+  // Use target-game snap rows for postgame diagnostics. target.snapsByGame contains
+  // only eligible prior-game history and must not be mistaken for this game's snaps.
+  const participationAudit = auditGameParticipation(roster, STATE.SNAPS_BY_GAME[game.game_id] || [],
     statsByGame[game.game_id] || []);
   const participatingIds = new Set(participationAudit.details
     .filter(row => row.status === 'confirmed_participation').map(row => row.gsis_id));
