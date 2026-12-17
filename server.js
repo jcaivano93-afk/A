@@ -212,7 +212,8 @@ async function buildPicksForWeek(week) {
     const eligible = [];
     const PlayerAudit = require('./player-audit');
     const targetContext = targetContextForGame(g.game_id);
-    const gameStudy = targetContext.study;\n    const audits = PlayerAudit.auditGameRoster({ roster, study: gameStudy, snapsByGame: targetContext.snapsByGame,
+    const gameStudy = targetContext.study;
+    const audits = PlayerAudit.auditGameRoster({ roster, study: gameStudy, snapsByGame: targetContext.snapsByGame,
       rosterHistory: STATE.ROSTERS, injuriesRows: STATE.INJURIES, rosterRows: STATE.ROSTERS, scheduleByGame: STATE.SCHEDULE_BY_GAME, week });
     // Search only the highest-opportunity flagged players, with a strict free
     // per-game/monthly query budget. Search hits remain review-required until
