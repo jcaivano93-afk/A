@@ -8,8 +8,22 @@ try { fs.mkdirSync(path.dirname(STATE_FILE), { recursive: true }); } catch (e) {
 const LOG_CAP = 200, DAILY_STALE_HOURS = 25;
 let state = loadState();
 function loadState() {
-  try { return Object.assign({ runs: [], lastDaily: null, lastPreKickoff: {}, frozen: {}, missed: [] }, JSON.parse(fs.readFileSync(STATE_FILE, 'utf8'))); }
-  catch (e) { return { runs: [], lastDaily: null, lastPreKickoff: {}, frozen: {}, missed: [] }; }
+  let loaded;
+  try { loaded = JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')); } catch (e) { loaded = {}; }
+  const next = Object.assign({ runs: [], lastDaily: null, lastPreKickoff: {}, frozen: {}, grades: {}, missed: [] }, loaded);
+  next.grades ||= {};
+  // One-time migration: preserve old grading metadata, but remove it from the
+  // immutable pregame prediction record.
+  for (const [gameId, entry] of Object.entries(next.frozen || {})) {
+    const pick = entry?.pick;
+    if (!pick) continue;
+    if (pick.gradedAt && !next.grades[gameId]) {
+      next.grades[gameId] = { gradedAt: pick.gradedAt, actual: pick.actual ?? null,
+        hit: pick.hit ?? null, missLabel: pick.missLabel ?? null };
+    }
+    for (const key of ['gradedAt','actual','hit','missLabel']) delete pick[key];
+  }
+  return next;
 }
 function saveState() { state.runs = state.runs.slice(0, LOG_CAP); fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2)); }
 function newRun(type, gameId) {
@@ -32,8 +46,18 @@ function freeze(gameId, pick, reason, matchupSnapshot = null) {
   const entry = { frozenAt: new Date().toISOString(), reason, pick: clean, matchupSnapshot: matchupSnapshot ? JSON.parse(JSON.stringify(matchupSnapshot)) : null };
   state.frozen[gameId] = entry; saveState(); return entry;
 }
-function frozenPick(gameId) { return state.frozen[gameId]?.pick || null; }
-function frozenMatchup(gameId) { return state.frozen[gameId]?.matchupSnapshot || null; }
+function frozenPick(gameId) {
+  const pick = state.frozen[gameId]?.pick;
+  return pick ? JSON.parse(JSON.stringify(pick)) : null;
+}
+function frozenMatchup(gameId) {
+  const snapshot = state.frozen[gameId]?.matchupSnapshot;
+  return snapshot ? JSON.parse(JSON.stringify(snapshot)) : null;
+}
+function gradeForGame(gameId) {
+  const grade = state.grades?.[gameId];
+  return grade ? JSON.parse(JSON.stringify(grade)) : null;
+}
 async function runDaily(ctx) {
   const run = newRun('daily');
   try {
@@ -53,12 +77,15 @@ async function runDaily(ctx) {
           return sameTeams && (!eventDay || !gameDay || dayDelta <= 86400000);
         });
         const gameId = (ev.nflverse_game_id && ctx.scheduleByGame[ev.nflverse_game_id]) ? ev.nflverse_game_id : (matchedSchedule?.game_id || ev.id);
-        const pick = ctx.picksByGame[gameId]; if (!pick || pick.gradedAt) continue;
+        const frozenEntry = state.frozen[gameId];
+        const pick = frozenEntry?.pick;
+        if (!pick || state.grades?.[gameId]) continue;
         const rows = ctx.statsByGame[gameId]; if (!rows) { out.missing++; continue; }
-        const pr = rows.find(r => r.gsis_id === pick.player.gsis_id), actual = pr?.stats?.[pick.prop];
+        const pr = rows.find(r => String(r.gsis_id) === String(pick.player.gsis_id)), actual = pr?.stats?.[pick.prop];
         if (actual == null) { out.missing++; continue; }
-        const P = require('./picks'), g = P.gradePick({ pick, actualStat: actual });
-        pick.gradedAt = new Date().toISOString(); pick.actual = actual; pick.hit = g.hit; pick.missLabel = g.missLabel;
+        const P = require('./picks'), grade = P.gradePick({ pick, actualStat: actual });
+        state.grades[gameId] = { gradedAt: new Date().toISOString(), actual,
+          hit: grade.hit, missLabel: grade.missLabel, push: grade.push || false };
         out.graded++;
       }
       return out;
@@ -148,4 +175,4 @@ function armAll(ctx) {
 function getLog(limit) { return state.runs.slice(0, limit || 50); }
 function getMissed() { return state.missed.slice(-50); }
 function getLastRuns() { return { daily: state.lastDaily, prekick: state.lastPreKickoff, frozenCount: Object.keys(state.frozen).length, missedCount: state.missed.length }; }
-module.exports = { runDaily, runPreKickoff, runCatchUp, armAll, freeze, frozenPick, frozenMatchup, isFrozen, getLog, getMissed, getLastRuns };
+module.exports = { runDaily, runPreKickoff, runCatchUp, armAll, freeze, frozenPick, frozenMatchup, gradeForGame, isFrozen, getLog, getMissed, getLastRuns };
