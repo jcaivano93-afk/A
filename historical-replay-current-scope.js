@@ -344,7 +344,7 @@ function buildDepthChartLinkageAudit(raw) {
       if (!prior || timestamp > prior._timestamp) latest.set(key, { ...row, _timestamp: timestamp });
     }
     const snapshot = [...latest.values()];
-    const audit = auditDepthChartLinkage(gameRosters, snapshot);
+    const audit = auditDepthChartLinkage(gameRosters, snapshot, gameDepthCharts, game.kickoff_iso);
     totals.gamesAudited++;
     totals.timestampedSnapshotsSelected += snapshot.length;
     for (const key of ['rosterRows','rosterRowsWithId','missingRosterId','distinctDepthChartPlayerIds',
@@ -375,46 +375,81 @@ function sourceFieldProfile(rows = []) {
   }
   return { rows: rows.length, fields: [...keys].sort(), populatedRowsByField: populated, sampleRows: rows.slice(0,3) };
 }
-function auditDepthChartLinkage(weeklyRosters = [], depthCharts = []) {
+function auditDepthChartLinkage(weeklyRosters = [], depthCharts = [], fullDepthCharts = depthCharts, kickoffIso = null) {
   const idOf = r => String(r?.gsis_id || r?.player_gsis_id || r?.player_id || '').trim();
+  const espnOf = r => String(r?.espn_id || '').trim();
   const posOf = r => require('./prop-catalog').normalizePosition(r?.position || r?.pos_abb || '');
   const teamOf = r => String(r?.team || r?.club || r?.club_code || '').trim().toUpperCase();
   const rankOf = r => r?.depth_team ?? r?.pos_rank ?? r?.depth_rank ?? r?.rank ?? null;
-  const byId = new Map(), byIdPosTeam = new Map();
-  for (const d of depthCharts) {
-    const id=idOf(d), pos=posOf(d), team=teamOf(d); if(!id) continue;
-    if(!byId.has(id)) byId.set(id,[]); byId.get(id).push(d);
-    if(pos){const k=id+'|'+pos+'|'+team;if(!byIdPosTeam.has(k))byIdPosTeam.set(k,[]);byIdPosTeam.get(k).push(d);}
-  }
+  const index = (rows, keyOf) => {
+    const map = new Map();
+    for (const row of rows || []) { const key = keyOf(row); if (!key) continue;
+      if (!map.has(key)) map.set(key, []); map.get(key).push(row); }
+    return map;
+  };
+  const byId = index(depthCharts, idOf);
+  const byIdTeam = index(depthCharts, d => idOf(d) && teamOf(d) ? idOf(d)+'|'+teamOf(d) : '');
+  const byIdPosTeam = index(depthCharts, d => idOf(d) && posOf(d) && teamOf(d) ? idOf(d)+'|'+posOf(d)+'|'+teamOf(d) : '');
+  const rawByIdTeam = index(fullDepthCharts, d => idOf(d) && teamOf(d) ? idOf(d)+'|'+teamOf(d) : '');
+  const rawByEspnTeam = index(fullDepthCharts, d => espnOf(d) && teamOf(d) ? espnOf(d)+'|'+teamOf(d) : '');
+  const cutoff = Date.parse(kickoffIso || '');
   let withId=0, exact=0, exactRank=0, idOnly=0, posMismatch=0, missingId=0;
-  const examples=[], mismatchByPair={}, mismatchByRosterPosition={}, missingByRosterPosition={};
-  for(const r of weeklyRosters){
-    const id=idOf(r),pos=posOf(r),team=teamOf(r);if(!id){missingId++;continue;}withId++;
+  const examples=[], mismatchByPair={}, mismatchByRosterPosition={}, mismatchByDepthPosition={};
+  const mismatchByRosterDepthPosition={}, mismatchByRosterNgsPosition={};
+  const missingByRosterPosition={}, missingReasonCounts={};
+  for (const r of weeklyRosters) {
+    const id=idOf(r), pos=posOf(r), team=teamOf(r), espn=espnOf(r);
+    if(!id){missingId++;continue;} withId++;
     const matches=byIdPosTeam.get(id+'|'+pos+'|'+team)||[];
-    const any=(byId.get(id)||[]).filter(d => !team || teamOf(d) === team);
-    if(matches.length){exact++;if(matches.some(d=>rankOf(d)!=null&&Number.isFinite(Number(rankOf(d)))))exactRank++;}
-    else if(any.length){
+    const any=(byIdTeam.get(id+'|'+team)||[]);
+    if(matches.length) {
+      exact++; if(matches.some(d=>rankOf(d)!=null&&Number.isFinite(Number(rankOf(d))))) exactRank++;
+    } else if(any.length) {
       posMismatch++;
       const rawRoster=String(r?.position||'').trim().toUpperCase();
+      const rosterDepth=String(r?.depth_chart_position||'').trim().toUpperCase() || '(blank)';
+      const rosterNgs=String(r?.ngs_position||'').trim().toUpperCase() || '(blank)';
       mismatchByRosterPosition[rawRoster]=(mismatchByRosterPosition[rawRoster]||0)+1;
+      mismatchByRosterDepthPosition[rosterDepth]=(mismatchByRosterDepthPosition[rosterDepth]||0)+1;
+      mismatchByRosterNgsPosition[rosterNgs]=(mismatchByRosterNgsPosition[rosterNgs]||0)+1;
       const rawDepth=[...new Set(any.map(d=>String(d?.pos_abb||d?.position||'').trim().toUpperCase()))];
-      for(const dp of rawDepth){const key=rawRoster+' -> '+dp;mismatchByPair[key]=(mismatchByPair[key]||0)+1;}
-      if(examples.length<20)examples.push({player:r.full_name||r.player_name||null,id,team,rosterPosition:rawRoster,depthChartPositions:rawDepth});
-    }
-    else {
+      const groups=[...new Set(any.map(d=>String(d?.pos_grp||'').trim().toUpperCase()).filter(Boolean))];
+      const names=[...new Set(any.map(d=>String(d?.pos_name||'').trim()).filter(Boolean))];
+      for(const dp of rawDepth) {
+        const key=rawRoster+' -> '+dp; mismatchByPair[key]=(mismatchByPair[key]||0)+1;
+        mismatchByDepthPosition[dp]=(mismatchByDepthPosition[dp]||0)+1;
+      }
+      if(examples.length<100) examples.push({classification:'position_mismatch',player:r.full_name||r.player_name||null,id,espnId:espn||null,team,
+        rosterPosition:rawRoster,rosterDepthChartPosition:rosterDepth,rosterNgsPosition:rosterNgs,
+        depthChartPositions:rawDepth,depthChartGroups:groups,depthChartPositionNames:names});
+    } else {
       const rawRoster=String(r?.position||'').trim().toUpperCase();
       missingByRosterPosition[rawRoster]=(missingByRosterPosition[rawRoster]||0)+1;
-      if(examples.length<20)examples.push({player:r.full_name||r.player_name||null,id,team,rosterPosition:rawRoster,depthChartPositions:[]});
+      const rawRows=rawByIdTeam.get(id+'|'+team)||[];
+      const beforeRows=rawRows.filter(d=>Number.isFinite(cutoff)&&Number.isFinite(Date.parse(d.dt||''))&&Date.parse(d.dt)<=cutoff);
+      const afterRows=rawRows.filter(d=>Number.isFinite(cutoff)&&Number.isFinite(Date.parse(d.dt||''))&&Date.parse(d.dt)>cutoff);
+      const espnRows=espn ? (rawByEspnTeam.get(espn+'|'+team)||[]) : [];
+      const reason=rawRows.length ? (beforeRows.length ? 'raw_same_team_id_before_kickoff_not_in_selected_snapshot' :
+        afterRows.length ? 'same_team_id_only_after_kickoff' : 'same_team_id_without_usable_timestamp') :
+        espnRows.length ? 'espn_id_same_team_but_gsis_id_absent' : 'no_same_team_gsis_or_espn_match_in_source';
+      missingReasonCounts[reason]=(missingReasonCounts[reason]||0)+1;
+      if(examples.length<100) examples.push({classification:'missing_pregame_match',reason,player:r.full_name||r.player_name||null,id,
+        espnId:espn||null,team,rosterPosition:rawRoster,
+        rawSameTeamGsisRows:rawRows.length,rawSameTeamBeforeKickoff:beforeRows.length,
+        rawSameTeamAfterKickoff:afterRows.length,sameTeamEspnRows:espnRows.length});
     }
-    if(any.length)idOnly++;
+    if(any.length) idOnly++;
   }
+  const crossTeamIdOnly = weeklyRosters.filter(r => idOf(r) && !byIdTeam.has(idOf(r)+'|'+teamOf(r)) && byId.has(idOf(r))).length;
   return {weeklyRoster:sourceFieldProfile(weeklyRosters),depthCharts:sourceFieldProfile(depthCharts),
     join:{rosterRows:weeklyRosters.length,rosterRowsWithId:withId,missingRosterId:missingId,
       distinctDepthChartPlayerIds:byId.size,rosterRowsWithPlayerIdFoundInDepthCharts:idOnly,
       exactPlayerIdAndPositionMatches:exact,exactMatchesWithNumericRank:exactRank,
-      playerIdFoundButPositionMismatch:posMismatch,playerIdNotFound:withId-idOnly,
-      mismatchByRosterPosition,mismatchByPositionPair:mismatchByPair,missingByRosterPosition,unmatchedExamples:examples},
-    interpretation:'Diagnostics only; depth-chart context does not infer participation or alter pregame eligibility.'};
+      playerIdFoundButPositionMismatch:posMismatch,playerIdNotFound:withId-idOnly,crossTeamIdOnly,
+      mismatchByRosterPosition,mismatchByPositionPair:mismatchByPair,mismatchByDepthPosition,
+      mismatchByRosterDepthPosition,mismatchByRosterNgsPosition,missingByRosterPosition,
+      missingReasonCounts,unmatchedExamples:examples},
+    interpretation:'Position mismatches and missing pregame joins are diagnostic only. Full-source presence checks never replace same-team, pre-kickoff snapshot matching.'};
 }
 function filterActiveCandidates(candidates = []) {
   return candidates.filter(candidate =>
