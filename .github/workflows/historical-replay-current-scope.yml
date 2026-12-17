@@ -51,7 +51,10 @@ jobs:
           for (const name of ['stats_player','pbp','snap_counts','schedules','weekly_rosters','depth_charts','injuries','ftn_charting','players']) {
             if (!m.sources?.[name] || !fs.existsSync(`data/${name}.json`)) throw new Error(`Missing historical source: ${name}`);
           }
-          console.log(JSON.stringify({season:m.season,finishedAt:m.finishedAt,sources:Object.keys(m.sources)},null,2));
+          const pbp = JSON.parse(fs.readFileSync('data/pbp.json', 'utf8'));
+          const hasTwoPointAttempt = pbp.some(row => Object.prototype.hasOwnProperty.call(row, 'two_point_attempt'));
+          if (!hasTwoPointAttempt) throw new Error('Historical PBP bundle is stale or missing two_point_attempt; refresh the validated source bundle before replay.');
+          console.log(JSON.stringify({season:m.season,finishedAt:m.finishedAt,sources:Object.keys(m.sources),twoPointAttemptFieldAvailable:hasTwoPointAttempt},null,2));
           NODE
       - name: Run Weeks 1–14 current-scope retrospective reconstruction
         env:
