@@ -336,18 +336,25 @@ function hasRecordedBoxScoreProduction(row) {
   return Object.values(row.stats).some(value => knownNumber(value) && Number(value) !== 0);
 }
 function classifyGameParticipation(player, { snapRows = [], statRow = null } = {}) {
-  const matchingSnaps = snapRows.filter(row => String(row.gsis_id || row.player_id || '') === String(player.gsis_id || ''));
+  const samePlayerSnaps = snapRows.filter(row => String(row.gsis_id || row.player_id || '') === String(player.gsis_id || ''));
+  const teamMatches = row => !player.team || !(row.team || row.recent_team) ||
+    String(player.team).toUpperCase() === String(row.team || row.recent_team).toUpperCase();
+  const matchingSnaps = samePlayerSnaps.filter(teamMatches);
   const hasPositiveSnaps = matchingSnaps.some(row => numericSnapTotal(row) > 0);
   const hasZeroSnapRecord = matchingSnaps.length > 0 && matchingSnaps.every(row => numericSnapTotal(row) === 0);
   if (hasPositiveSnaps) return { status: 'confirmed_participation', evidence: 'positive_snap_count', snapCount: matchingSnaps.reduce((n,row)=>n+numericSnapTotal(row),0) };
-  if (hasRecordedBoxScoreProduction(statRow)) return { status: 'confirmed_participation', evidence: 'box_score_stat_production', snapCount: null };
+  if (statRow && teamMatches(statRow) && hasRecordedBoxScoreProduction(statRow)) return { status: 'confirmed_participation', evidence: 'box_score_stat_production', snapCount: null };
   if (hasZeroSnapRecord) return { status: 'zero_snap_record', evidence: 'snap_record_with_zero_snaps', snapCount: 0 };
-  if (statRow) return { status: 'box_score_record_no_positive_stat', evidence: 'box_score_row_without_positive_stat', snapCount: null };
+  if (statRow && teamMatches(statRow)) return { status: 'box_score_record_no_positive_stat', evidence: 'box_score_row_without_positive_stat', snapCount: null };
+  if (samePlayerSnaps.length || statRow) return { status: 'team_identity_mismatch', evidence: 'player_id_matched_but_team_did_not', snapCount: null };
   return { status: 'no_participation_evidence', evidence: 'no_matching_snap_or_box_score_record', snapCount: null };
 }
 function auditGameParticipation(roster, snapsByGame = {}, statsRows = []) {
   const snapRows = Object.values(snapsByGame || {}).flat();
-  const statsByPlayer = new Map((statsRows || []).map(row => [String(row.gsis_id || row.player_id || ''), row]));
+  const statsByPlayer = new Map((statsRows || []).filter(row => row.gsis_id || row.player_id)
+    .map(row => [String(row.gsis_id || row.player_id), row]));
+  const snapRowsWithId = snapRows.filter(row => row.gsis_id || row.player_id);
+  const snapIdentityStatuses = (status) => snapRows.filter(row => row.identity_match_status === status).length;
   const details = (roster || []).map(player => {
     const participation = classifyGameParticipation(player, {
       snapRows, statRow: statsByPlayer.get(String(player.gsis_id || '')) || null,
@@ -364,7 +371,17 @@ function auditGameParticipation(roster, snapsByGame = {}, statsRows = []) {
     boxScoreStatEvidence: details.filter(row => row.evidence === 'box_score_stat_production').length,
     zeroSnapRecords: count('zero_snap_record'),
     boxScoreRowsWithoutPositiveStat: count('box_score_record_no_positive_stat'),
+    teamIdentityMismatches: count('team_identity_mismatch'),
     noParticipationEvidence: count('no_participation_evidence'),
+    snapRows: snapRows.length,
+    snapRowsWithPlayerId: snapRowsWithId.length,
+    snapRowsWithoutPlayerId: snapRows.length - snapRowsWithId.length,
+    snapIdentityConflicts: snapIdentityStatuses('pfr_gsis_conflict'),
+    snapIdentityAmbiguous: snapRows.filter(row => String(row.identity_match_status || '').includes('ambiguous')).length,
+    snapIdentityUnmatchedPfr: snapIdentityStatuses('unmatched_pfr_id'),
+    boxScoreRows: (statsRows || []).length,
+    boxScoreRowsWithPlayerId: (statsRows || []).filter(row => row.gsis_id || row.player_id).length,
+    boxScoreRowsWithoutPlayerId: (statsRows || []).filter(row => !(row.gsis_id || row.player_id)).length,
     depthChartRankKnown: details.filter(row => row.depthRank != null).length,
     depthChartRank1: details.filter(row => row.depthRank === 1).length,
     depthChartRank2: details.filter(row => row.depthRank === 2).length,
