@@ -24,6 +24,11 @@ const unknown = G.reconcileInjury({ injuriesRows: [], rosterRows: [], gsisId: 'p
 assert.equal(unknown.status, 'unknown');
 assert.equal(unknown.playable, null);
 assert.equal(G.eligible({ injury: unknown, team: 'TB', week: 15 }).ok, false);
+const rosterListedActive = G.reconcileInjury({ injuriesRows: [], rosterRows: [
+  { gsis_id: 'p1', season: 2026, week: 15, status: 'Active' }
+], gsisId: 'p1', week: 15 });
+assert.equal(rosterListedActive.status, 'unknown',
+  'weekly-roster status Active must not be confused with game-day active status');
 
 const active = G.reconcileInjury({ injuriesRows: [], rosterRows: [
   { gsis_id: 'p1', season: 2026, week: 15, game_status: 'Active' }
