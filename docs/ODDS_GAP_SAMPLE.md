@@ -31,3 +31,9 @@ Verified from the free JSON endpoint:
 - The sample contains 20 external market keys. Fifteen keys map to internal stat/market names (970 rows); five keys remain unmapped (319 rows). Mapping is audit-only and does not make a row eligible for candidate generation.
 
 Attribution: The Odds Gap. Sample dataset license: CC BY-NC 4.0. Source documentation: https://theoddsgap.com/api-docs and https://theoddsgap.com/data.
+
+## Provider usage restrictions
+
+The provider's API documentation permits free personal and AI-assistant use with attribution to theoddsgap.com. It explicitly prohibits commercial use, redistribution/resale, repackaging the feed as another product or API, and sustained high-frequency polling or bulk scraping. This importer is therefore for a one-time, local, non-commercial research audit only. Do not upload the source rows to Vercel Blob, expose them through the Gridiron Edge app/API, redistribute them, or use them in a commercial offering. If the project use changes, stop using this sample unless the provider grants a suitable license.
+
+Source terms: https://theoddsgap.com/api-docs (Usage policy; checked December 17, 2026).
