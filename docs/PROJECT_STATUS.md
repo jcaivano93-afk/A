@@ -58,7 +58,7 @@ The audit's target-game cutoff check included 32,904 eligible game links, includ
 
 ### Full refresh, build and upload
 
-GitHub Actions run [#49984734301](https://github.com/jcaivano93-afk/A/actions/runs/49984734301) completed successfully on the same main commit.
+GitHub Actions run [#49984734301](https://github.com/jcaivano93-afk/A/actions/runs/49984734301) completed successfully on the source-audit baseline. After PR #17, the corrected build and Blob upload also passed in [run #49996738381](https://github.com/jcaivano93-afk/A/actions/runs/49996738381).
 
 Verified in its logs:
 - All nine source datasets fetched and validated.
@@ -75,7 +75,7 @@ This verifies a real fetch/build/upload pipeline run. It does not prove the late
 
 The December 17 pre-fix snapshot reported 272 completed games, while the independent source audit correctly reported 208 completed regular-season games. PR #17 added a shared finite-score check for both target-game completion and historical cutoff completeness, while preserving legitimate 0-0 finals. It added regression fixtures for empty strings, null/missing scores, valid zero scores, and blank-score historical games.
 
-PR #17 was merged as `8e34dcbe9b21accc2b1f592f1a0c4907ca561fc4`. Both the regular test workflow [#49996629201](https://github.com/jcaivano93-afk/A/actions/runs/49996629201) and correctness workflow [#49996629470](https://github.com/jcaivano93-afk/A/actions/runs/49996629470) passed. The post-merge full refresh/build [#49996738381](https://github.com/jcaivano93-afk/A/actions/runs/49996738381) is still running; the corrected 208-game coverage count is not yet verified until its output is inspected.
+PR #17 was merged as `8e34dcbe9b21accc2b1f592f1a0c4907ca561fc4`. Both the regular test workflow [#49996629201](https://github.com/jcaivano93-afk/A/actions/runs/49996629201) and correctness workflow [#49996629470](https://github.com/jcaivano93-afk/A/actions/runs/49996629470) passed. The post-merge full refresh/build/upload [#49996738381](https://github.com/jcaivano93-afk/A/actions/runs/49996738381) also completed successfully. Its live walk-forward output now reports 208 completed games out of 272 scheduled, 208 completed games without frozen predictions, zero cutoff-leakage violations, and zero post-kickoff prediction violations. This verifies the empty-score correction end to end. It also confirms there are currently no frozen historical predictions in the restored automation state; the coverage report does not imply any predictions were graded.
 
 ### P0 — Availability policy blocks players with no injury-report row
 
