@@ -550,6 +550,123 @@ function auditMarketWatchlist(players = [], { homeTeam, awayTeam, availabilityFo
     String(a.position).localeCompare(String(b.position)) || String(a.name).localeCompare(String(b.name)));
 }
 
+
+const MARKET_AUDIT_PROPS_BY_POS = Object.freeze({
+  QB: ['passing_yards','completions','interceptions','attempts','longest_pass','rushing_yards','longest_rush','rush_attempts','passing_tds'],
+  RB: ['rushing_yards','longest_rush','rush_attempts','receiving_yards','rush_rec_yards','receptions','longest_reception'],
+  FB: ['rushing_yards','longest_rush','rush_attempts','receiving_yards','rush_rec_yards','receptions','longest_reception'],
+  WR: ['receiving_yards','receptions','longest_reception'],
+  TE: ['receiving_yards','receptions','longest_reception'],
+  DL: ['sacks'], LB: ['sacks'], DB: ['sacks'],
+  K: ['fg_made','fg_attempts'],
+});
+
+function marketDataSource(prop) {
+  if (['longest_pass','longest_rush','longest_reception'].includes(prop)) return 'play_by_play_reconciled';
+  if (prop === 'rush_rec_yards') return 'derived_from_player_game_rushing_and_receiving_yards';
+  return 'nflverse_player_game_stats';
+}
+
+function buildMarketCoverageAudit({ players = [], studyPlayers = {} } = {}) {
+  const byPosition = {};
+  const playerMarkets = [];
+  for (const player of players || []) {
+    const id = String(player?.gsis_id || player?.player_id || '');
+    if (!id) continue;
+    const position = String(player.position || '').toUpperCase();
+    const props = MARKET_AUDIT_PROPS_BY_POS[position] || [];
+    if (!props.length) continue;
+    const studyPlayer = studyPlayers[id] || null;
+    const fullGames = Array.isArray(studyPlayer?.fullGames) ? studyPlayer.fullGames : [];
+    const markets = {};
+    for (const prop of props) {
+      const tendency = studyPlayer?.tendencies?.[prop] || null;
+      const usableObservations = Number.isFinite(Number(tendency?.n)) ? Number(tendency.n) : 0;
+      const last5Usable = Number.isFinite(Number(tendency?.last5N)) ? Number(tendency.last5N) : 0;
+      const row = markets[prop] = {
+        source: marketDataSource(prop),
+        usableObservations,
+        priorAppearances: fullGames.length,
+        last5Usable,
+        last5AppearanceCount: Number.isFinite(Number(tendency?.last5AppearanceN))
+          ? Number(tendency.last5AppearanceN) : Math.min(5, fullGames.length),
+        fourUsableAppearances: usableObservations >= 4,
+        last5Complete: tendency?.last5Complete === true,
+        status: usableObservations > 0 ? 'historical_observations_available' : 'no_verified_historical_observations',
+      };
+      const posSummary = byPosition[position] ||= {};
+      const summary = posSummary[prop] ||= {
+        playerGameEntries: 0, withAnyHistory: 0, withFourUsableAppearances: 0,
+        withFiveComplete: 0, totalUsableObservations: 0, totalPriorAppearances: 0,
+      };
+      summary.playerGameEntries++;
+      if (usableObservations > 0) summary.withAnyHistory++;
+      if (row.fourUsableAppearances) summary.withFourUsableAppearances++;
+      if (row.last5Complete) summary.withFiveComplete++;
+      summary.totalUsableObservations += usableObservations;
+      summary.totalPriorAppearances += fullGames.length;
+    }
+    playerMarkets.push({
+      gsis_id: id,
+      name: player.full_name || player.player_name || player.name || null,
+      team: player.team || null,
+      position,
+      bettingRole: player.bettingRole || player.bettingRoleEvidence || null,
+      priorAppearances: fullGames.length,
+      markets,
+    });
+  }
+  for (const props of Object.values(byPosition)) {
+    for (const summary of Object.values(props)) {
+      summary.averageUsableObservations = summary.playerGameEntries
+        ? Number((summary.totalUsableObservations / summary.playerGameEntries).toFixed(2)) : 0;
+    }
+  }
+  return {
+    scope: 'pregame_player_game_market_history',
+    researchPlayerGameEntries: playerMarkets.length,
+    marketPlayerRows: Object.values(byPosition).reduce((sum, props) =>
+      sum + Object.values(props).reduce((n, row) => n + row.playerGameEntries, 0), 0),
+    byPosition,
+    players: playerMarkets,
+    interpretation: 'Historical observations are drawn only from the target-specific pregame study. Four usable observations means four known market values, not merely four roster or snap appearances. Sportsbook availability is not verified.',
+  };
+}
+
+function aggregateMarketCoverageAudits(audits = []) {
+  const byPosition = {};
+  let researchPlayerGameEntries = 0;
+  let marketPlayerRows = 0;
+  for (const audit of audits || []) {
+    if (!audit) continue;
+    researchPlayerGameEntries += Number(audit.researchPlayerGameEntries || 0);
+    marketPlayerRows += Number(audit.marketPlayerRows || 0);
+    for (const [position, props] of Object.entries(audit.byPosition || {})) {
+      const targetProps = byPosition[position] ||= {};
+      for (const [prop, values] of Object.entries(props || {})) {
+        const target = targetProps[prop] ||= {
+          playerGameEntries: 0, withAnyHistory: 0, withFourUsableAppearances: 0,
+          withFiveComplete: 0, totalUsableObservations: 0, totalPriorAppearances: 0,
+        };
+        for (const key of Object.keys(target)) target[key] += Number(values[key] || 0);
+      }
+    }
+  }
+  for (const props of Object.values(byPosition)) {
+    for (const summary of Object.values(props)) {
+      summary.averageUsableObservations = summary.playerGameEntries
+        ? Number((summary.totalUsableObservations / summary.playerGameEntries).toFixed(2)) : 0;
+    }
+  }
+  return {
+    scope: 'sum_of_target_game_pregame_player_market_entries_not_unique_people',
+    researchPlayerGameEntries,
+    marketPlayerRows,
+    byPosition,
+    interpretation: 'A player appearing in multiple target games is counted once per target-game pregame cutoff. This preserves the historical information set and is not a unique-player count.',
+  };
+}
+
 function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes }) {
   const target = targetContextForGame(game.game_id);
   const cutoffAudit = assertCutoff(game, game, STATE.SCHEDULE_BY_GAME, target.study?.pregameCutoff);
@@ -598,6 +715,10 @@ function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes })
   // Apply today's approved market scope before ranking or grading. The broad
   // research catalog is deliberately not a prediction eligibility list.
   const candidates = filterActiveCandidates(rawCandidates);
+  const marketCoverageAudit = buildMarketCoverageAudit({
+    players: [...bettingUniverse.players, ...bettingUniverse.defensiveSackResearch, ...bettingUniverse.kickerFieldGoalResearch],
+    studyPlayers: target.study?.players || {},
+  });
   const actualByPlayer = new Map((statsByGame[game.game_id] || []).map(row => [String(row.gsis_id || ''), row]));
   const records = candidates.map((candidate, index) => {
     const playerId = String(candidate.player?.gsis_id || '');
@@ -651,6 +772,7 @@ function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes })
           rosterRows: STATE.ROSTERS, injuryIndex: indexes.injuryIndex, rosterIndex: indexes.rosterIndex,
           gsisId: player.gsis_id, week: Number(game.week), kickoffIso: game.kickoff_iso })
       }).map(player => ({ ...player, priorDefensiveSnaps: null })),
+      marketCoverageAudit,
       defensiveSnapRoleWatchCount: bettingUniverse.defensiveSackResearch.length,
       startingKickerRoleWatchCount: bettingUniverse.kickerFieldGoalResearch.length,
       teamAssignmentMismatchCount: [
@@ -747,6 +869,7 @@ async function main() {
     methods,
     rankingValidation,
     activeMarketScope: require('./prop-catalog').ACTIVE_RESEARCH_PROPS_BY_POS,
+    marketCoverageAudit: aggregateMarketCoverageAudits(replayed.map(game => game.bettingUniverseAudit?.marketCoverageAudit)),
     depthChartLinkageAudit: buildDepthChartLinkageAudit(raw),
     eligibilityGate: 'current production four-usable-appearance gate; no global relaxation',
     bySide: groupedSummaries(candidates, row => row.recommendedSide),
@@ -845,5 +968,5 @@ if (require.main === module) {
   catch (error) { console.error('Historical replay failed:', error); process.exit(1); }
 }
 
-module.exports = { auditMarketWatchlist, auditDepthChartLinkage, buildDepthChartLinkageAudit, sourceFieldProfile, completed, gradeCandidate, summarize, aggregate, groupedSummaries, historicalScheduleForTarget, actualValueForProp, assertCutoff, replayGame, filterActiveCandidates, numericSnapTotal, hasRecordedBoxScoreProduction, classifyGameParticipation, auditGameParticipation };
+module.exports = { MARKET_AUDIT_PROPS_BY_POS, marketDataSource, buildMarketCoverageAudit, aggregateMarketCoverageAudits, auditMarketWatchlist, auditDepthChartLinkage, buildDepthChartLinkageAudit, sourceFieldProfile, completed, gradeCandidate, summarize, aggregate, groupedSummaries, historicalScheduleForTarget, actualValueForProp, assertCutoff, replayGame, filterActiveCandidates, numericSnapTotal, hasRecordedBoxScoreProduction, classifyGameParticipation, auditGameParticipation };
 
