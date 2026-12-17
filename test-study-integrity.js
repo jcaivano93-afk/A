@@ -46,6 +46,12 @@ const shares = S.buildSnapShareTendency({
 });
 assert.equal(shares['known-share'].weightedMean, 0, 'explicit zero snap share remains a zero');
 assert.equal(shares['unknown-share'], undefined, 'missing snap share is excluded, not zero-filled');
+assert.deepEqual(shares['known-share'].last5, [0, null],
+  'snap-share history must retain an unknown snap record in its actual window');
+assert.equal(shares['known-share'].last5N, 1);
+assert.equal(shares['known-share'].last5AppearanceN, 2);
+assert.equal(shares['known-share'].recentMean, null,
+  'incomplete recent snap-share observations must not create a role estimate');
 
 const longestPlayers = {
   receiver: {
