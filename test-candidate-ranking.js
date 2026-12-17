@@ -55,6 +55,23 @@ const noPeers = rankAgainstPeerBaseline([{
 assert.equal(noPeers[0].candidateRank, null);
 assert.equal(noPeers[0].rankingStatus, 'insufficient_peer_evidence');
 
+const tdStudy = { tdTarget: { position: 'RB', fullGames: [], tendencies: {} } };
+for (let i = 0; i < 20; i++) {
+  tdStudy[`td-peer-${i}`] = { position: 'RB',
+    tendencies: { anytime_td: { last5: [0,0,0,0,0] } },
+    fullGames: Array.from({ length: 10 }, () => ({ stats: { anytime_td: 0 } })) };
+}
+const tdYes = rankAgainstPeerBaseline([{
+  player: { gsis_id: 'tdTarget', position: 'RB', full_name: 'TD Yes Candidate' },
+  position: 'RB', prop: 'anytime_td', marketType: 'yes_no', usualNumber: 0.5,
+  recommendedSide: 'yes',
+  evidence: { over: { recent: { n: 5, hits: 5, rate: 1 }, season: { n: 10, hits: 9, rate: 0.9 } } },
+}], tdStudy);
+assert.equal(tdYes[0].rankingGroup, 'RB|anytime_td|yes');
+assert.equal(tdYes[0].candidateRank, 1,
+  'yes-only touchdown scorer signals must use over-side evidence without creating an under market');
+
+
 const lowVolume = P.buildCandidate({
   player: { gsis_id: 'low-volume-qb', full_name: 'Low Volume QB', position: 'QB', team: 'AAA' },
   prop: 'passing_yards',
