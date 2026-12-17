@@ -177,9 +177,14 @@ async function main() {
     console.log('CURRENT_WEEK_PICK ' + JSON.stringify({
       matchup: item.matchup, player: p.player?.full_name || p.player?.name || p.player?.gsis_id,
       team: p.player?.team, position: p.player?.position, prop: p.prop,
-      threshold: p.usualNumber, projection: p.projection, chance: p.chance,
+      threshold: p.usualNumber, projection: p.projection,
+      recommendedSide: p.recommendedSide, chanceOver: p.chanceOver ?? p.chance,
+      chanceUnder: p.chanceUnder, bestSideChance: p.bestSideChance,
       label: p.label, last5: p.last5, last5Mean: p.last5Mean,
       seasonMean: p.seasonMean, n: p.n, trend: p.trend,
+      topOver: p.topOver ? { player: p.topOver.player?.full_name || p.topOver.player?.name || p.topOver.player?.gsis_id, team: p.topOver.player?.team, prop: p.topOver.prop, line: p.topOver.usualNumber, side: p.topOver.recommendedSide, sideChance: p.topOver.chance, last5: p.topOver.last5, label: p.topOver.label } : null,
+      topUnder: p.topUnder ? { player: p.topUnder.player?.full_name || p.topUnder.player?.name || p.topUnder.player?.gsis_id, team: p.topUnder.player?.team, prop: p.topUnder.prop, line: p.topUnder.usualNumber, side: p.topUnder.recommendedSide, sideChance: p.topUnder.chanceUnder, last5: p.topUnder.last5, label: p.topUnder.label } : null,
+      candidateCount: p.candidateCount,
       defenseRank: p.defenseRank, helps: p.helps, hurts: p.hurts
     }));
   }
