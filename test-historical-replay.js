@@ -27,6 +27,31 @@ assert.deepEqual({ candidates: all.candidates, graded: all.graded, hits: all.hit
   misses: all.misses, pushes: all.pushes, missingActual: all.missingActual, hitRate: all.hitRate },
 { candidates: 4, graded: 2, hits: 1, misses: 1, pushes: 1, missingActual: 1, hitRate: 0.5 });
 assert.equal(H.summarize(rows, 'model_recommended', 'top_ranked').candidates, 2);
+const recActual = H.actualValueForProp({ prop: 'longest_reception', playerId: 'p',
+  statRow: { game_id: 'g', stats: { receptions: 2 } },
+  pbpRows: [
+    { game_id: 'g', complete_pass: 1, receiver_player_id: 'p', receiving_yards: 10 },
+    { game_id: 'g', complete_pass: 1, receiver_player_id: 'p', receiving_yards: 30 },
+  ] });
+assert.equal(recActual, 30);
+assert.equal(H.actualValueForProp({ prop: 'longest_reception', playerId: 'p',
+  statRow: { game_id: 'g', stats: { receptions: 2 } },
+  pbpRows: [{ game_id: 'g', complete_pass: 1, receiver_player_id: 'p', receiving_yards: 10 }] }), null);
+assert.equal(H.actualValueForProp({ prop: 'longest_reception', playerId: 'p',
+  statRow: { game_id: 'g', stats: { receptions: 0 } }, pbpRows: [] }), 0);
+assert.equal(H.actualValueForProp({ prop: 'longest_rush', playerId: 'p',
+  statRow: { game_id: 'g', stats: { rush_attempts: 2 } },
+  pbpRows: [
+    { game_id: 'g', rush_attempt: 1, rusher_player_id: 'p', yards_gained: 3 },
+    { game_id: 'g', rush_attempt: 1, rusher_player_id: 'p', yards_gained: 9 },
+  ] }), 9);
+assert.equal(H.actualValueForProp({ prop: 'longest_pass', playerId: 'p',
+  statRow: { game_id: 'g', stats: { completions: 2 } },
+  pbpRows: [
+    { game_id: 'g', complete_pass: 1, passer_player_id: 'p', yards_gained: 5 },
+    { game_id: 'g', complete_pass: 1, passer_player_id: 'p', yards_gained: 25 },
+  ] }), 25);
+
 const split = H.groupedSummaries([
   { recommendedSide: 'over', position: 'WR', prop: 'receiving_yards',
     candidateRank: 1, outcomes: { model_recommended: { status: 'hit' } } },
