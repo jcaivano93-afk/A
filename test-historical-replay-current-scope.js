@@ -174,6 +174,58 @@ assert.ok(bundledDepthAudit.join.missingReasonCounts,
 assert.ok(Array.isArray(bundledDepthAudit.join.unmatchedExamples));
 
 assert.throws(() => H.buildDepthChartLinkageAudit({ weekly_rosters: [] }), /requires raw weekly_rosters, depth_charts, and schedules/);
+
+const marketAudit = H.buildMarketCoverageAudit({
+  players: [
+    { gsis_id: 'qb1', full_name: 'QB One', team: 'AAA', position: 'QB', bettingRole: 'starting_quarterback' },
+    { gsis_id: 'rb1', full_name: 'RB One', team: 'AAA', position: 'RB' },
+    { gsis_id: 'dl1', full_name: 'DL One', team: 'BBB', position: 'DL', bettingRole: 'defensive_sack_market_watch' },
+    { gsis_id: 'k1', full_name: 'K One', team: 'BBB', position: 'K', bettingRole: 'starting_kicker_market_watch' },
+  ],
+  studyPlayers: {
+    qb1: { fullGames: [{}, {}, {}, {}, {}], tendencies: {
+      passing_yards: { n: 5, last5N: 5, last5AppearanceN: 5, last5Complete: true },
+      longest_pass: { n: 3, last5N: 3, last5AppearanceN: 5, last5Complete: false },
+      passing_tds: { n: 1, last5N: 1, last5AppearanceN: 5, last5Complete: false },
+    } },
+    rb1: { fullGames: [{}, {}, {}, {}], tendencies: {
+      rushing_yards: { n: 4, last5N: 4, last5AppearanceN: 4, last5Complete: false },
+      rush_rec_yards: { n: 3, last5N: 3, last5AppearanceN: 4, last5Complete: false },
+      longest_reception: { n: 2, last5N: 2, last5AppearanceN: 4, last5Complete: false },
+    } },
+    dl1: { fullGames: [{}, {}, {}, {}], tendencies: {
+      sacks: { n: 4, last5N: 4, last5AppearanceN: 4, last5Complete: false },
+    } },
+    k1: { fullGames: [{}, {}, {}], tendencies: {
+      fg_made: { n: 2, last5N: 2, last5AppearanceN: 3, last5Complete: false },
+    } },
+  },
+});
+assert.equal(marketAudit.researchPlayerGameEntries, 4);
+assert.equal(marketAudit.players.length, 4);
+assert.equal(marketAudit.byPosition.QB.passing_yards.withFourUsableAppearances, 1);
+assert.equal(marketAudit.byPosition.QB.longest_pass.withFourUsableAppearances, 0,
+  'a longest-play market with only three verified observations must not pass the four-observation gate');
+assert.equal(marketAudit.byPosition.RB.rush_rec_yards.withAnyHistory, 1);
+assert.equal(marketAudit.byPosition.RB.longest_reception.withFourUsableAppearances, 0);
+assert.equal(marketAudit.byPosition.DL.sacks.withFourUsableAppearances, 1);
+assert.equal(marketAudit.byPosition.K.fg_made.withAnyHistory, 1);
+assert.equal(marketAudit.byPosition.K.fg_attempts.withAnyHistory, 0,
+  'a missing kicker market remains explicitly unavailable rather than being assumed zero');
+assert.equal(marketAudit.players[0].markets.longest_pass.source, 'play_by_play_reconciled');
+assert.equal(marketAudit.players[1].markets.rush_rec_yards.source,
+  'derived_from_player_game_rushing_and_receiving_yards');
+assert.equal(marketAudit.players[2].markets.sacks.source, 'nflverse_player_game_stats');
+const aggregatedMarketAudit = H.aggregateMarketCoverageAudits([marketAudit, marketAudit]);
+assert.equal(aggregatedMarketAudit.researchPlayerGameEntries, 8);
+assert.equal(aggregatedMarketAudit.byPosition.QB.passing_yards.playerGameEntries, 2,
+  'global totals count each target-game player entry separately, not unique people');
+assert.equal(aggregatedMarketAudit.byPosition.QB.passing_yards.totalUsableObservations, 10);
+assert.equal(H.MARKET_AUDIT_PROPS_BY_POS.QB.includes('completions'), true);
+assert.equal(H.MARKET_AUDIT_PROPS_BY_POS.RB.includes('longest_rush'), true);
+assert.equal(H.MARKET_AUDIT_PROPS_BY_POS.DL[0], 'sacks');
+assert.equal(H.marketDataSource('longest_reception'), 'play_by_play_reconciled');
+
 console.log('PASS current-scope retrospective replay: market allowlist, grading, cutoff, missing/zero and empty coverage');
 
 
