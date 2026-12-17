@@ -29,6 +29,8 @@ jobs:
           node-version: 20
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Run pick-engine regression tests
+        run: npm run test:picks
       - name: Restore frozen picks and pipeline state from private Blob
         env:
           BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
