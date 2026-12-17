@@ -115,7 +115,8 @@ async function runPreKickoff(ctx, gameId) {
         tdContext: targetContext.tdContext, pbpByGame: targetContext.pbpByGame, ftnByGame: targetContext.ftnByGame, playersByGsis: ctx.playersByGsis });
     });
     const matchupSnapshot = pick && ctx.buildMatchup ? await astep(run, 'snapshot-matchup', async () => ctx.buildMatchup(pick, gameId, targetContext)) : null;
-    if (pick) pick.pregameCutoff = targetStudy.pregameCutoff;\n    await astep(run, 'freeze', async () => { freeze(gameId, pick, 'pre-kickoff', matchupSnapshot); state.lastPreKickoff[gameId] = new Date().toISOString(); return 'frozen'; });
+    if (pick) pick.pregameCutoff = targetStudy.pregameCutoff;
+    await astep(run, 'freeze', async () => { freeze(gameId, pick, 'pre-kickoff', matchupSnapshot); state.lastPreKickoff[gameId] = new Date().toISOString(); return 'frozen'; });
     finish(run, true, 'frozen'); return run;
   } catch (e) { finish(run, false, String(e)); throw e; }
 }
