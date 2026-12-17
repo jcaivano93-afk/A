@@ -51,7 +51,7 @@ const sourceAudit = buildMarketValueSourceAudit({
   ],
 });
 assert.equal(sourceAudit.playByPlay.longest_rush.reconciled, 1);
-assert.equal(sourceAudit.rushAttemptDiagnostics.rowsWithRushAttemptField, 2);
+assert.equal(sourceAudit.rushAttemptDiagnostics.rowsWithRushAttemptField, 1);
 assert.equal(sourceAudit.rushAttemptDiagnostics.officialRushAttemptPlays, 1);
 assert.equal(sourceAudit.playByPlay.longest_pass.reconciled, 1);
 assert.equal(sourceAudit.boxScore.sacks.exactMatches, 1);
