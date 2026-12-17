@@ -191,4 +191,19 @@ assert.equal(groupedDepthAudit.join.exactPlayerIdAndPositionMatches, 7,
   'broad weekly roster positions should match equivalent slot-level depth-chart positions');
 assert.equal(groupedDepthAudit.join.exactMatchesWithNumericRank, 7);
 assert.equal(groupedDepthAudit.join.playerIdFoundButPositionMismatch, 0);
+const missingSourceAudit = H.auditDepthChartLinkage([
+  { gsis_id: 'late-1', espn_id: '101', position: 'WR', team: 'AAA', full_name: 'Late Listed Player' },
+  { gsis_id: 'espn-1', espn_id: '202', position: 'TE', team: 'AAA', full_name: 'ESPN Crosswalk Player' },
+  { gsis_id: 'absent-1', espn_id: '303', position: 'RB', team: 'AAA', full_name: 'Unlisted Player' },
+], [], [
+  { gsis_id: 'late-1', espn_id: '101', pos_abb: 'WR', pos_rank: 1, team: 'AAA', dt: '2026-09-14T18:00:00Z' },
+  { gsis_id: 'espn-other', espn_id: '202', pos_abb: 'TE', pos_rank: 2, team: 'AAA', dt: '2026-09-10T18:00:00Z' },
+], '2026-09-14T17:00:00Z');
+assert.equal(missingSourceAudit.join.missingReasonCounts.same_team_id_only_after_kickoff, 1);
+assert.equal(missingSourceAudit.join.missingReasonCounts.espn_id_same_team_but_gsis_id_absent, 1);
+assert.equal(missingSourceAudit.join.missingReasonCounts.no_same_team_gsis_or_espn_match_in_source, 1);
+assert.equal(missingSourceAudit.join.playerIdNotFound, 3,
+  'crosswalk and post-kickoff diagnostics must not relax the strict pregame GSIS join');
+assert.equal(missingSourceAudit.join.unmatchedExamples.length, 3);
+
 console.log('PASS depth-chart position group equivalence audit');
