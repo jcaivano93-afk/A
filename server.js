@@ -10,6 +10,7 @@ const { isExcludedPlayer } = require('./prop-catalog');
 const N = require('./normalize');
 const M = require('./matchup');
 const A = require('./automation');
+const { pregamePickView } = require('./pregame-view');
 
 const app = express();
 const IS_SERVERLESS = Boolean(process.env.VERCEL);
@@ -281,13 +282,6 @@ async function buildPicksForWeek(week) {
   diagnostics.verificationHoldTotal = verificationHoldTotal;
   console.log('PICK_DIAGNOSTICS ' + JSON.stringify(diagnostics));
   console.log(`Built ${Object.keys(STATE.PICKS_BY_GAME).length} picks for week ${week}`);
-}
-
-function pregamePickView(pick) {
-  if (!pick) return pick;
-  const clean = JSON.parse(JSON.stringify(pick));
-  for (const key of ['gradedAt','actual','hit','missLabel']) delete clean[key];
-  return clean;
 }
 
 app.get('/api/state', (req, res) => { res.json({ currentWeek: STATE.CURRENT_WEEK, phase: phaseFor(STATE.CURRENT_WEEK), lastDaily: A.getLastRuns().daily, frozenCount: A.getLastRuns().frozenCount, missedCount: A.getLastRuns().missedCount }); });
