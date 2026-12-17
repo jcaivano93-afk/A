@@ -330,6 +330,7 @@ function buildLongestReceptionTendencies({ players, pbp, cutoffWeek }) {
     if (!play || Number(play.week) > cutoffWeek || Number(play.complete_pass) !== 1) continue;
     const playerId = play.receiver_player_id || play.receiver_id || null;
     const gameId = play.game_id || null;
+    if (play.receiving_yards == null || play.receiving_yards === '') continue;
     const yards = Number(play.receiving_yards);
     if (!playerId || !gameId || !Number.isFinite(yards)) continue;
     const key = `${playerId}|${gameId}`;
@@ -379,6 +380,7 @@ function buildLongestPlayTendencies({ players, pbp, cutoffWeek }) {
   const rush = new Map(), pass = new Map(), rushCounts = new Map(), completionCounts = new Map();
   for (const play of pbp || []) {
     if (!play || Number(play.week) > cutoffWeek || !play.game_id) continue;
+    if (play.yards_gained == null || play.yards_gained === '') continue;
     const yards = Number(play.yards_gained);
     if (!Number.isFinite(yards)) continue;
     const runner = play.runner_player_id || play.rusher_player_id;
