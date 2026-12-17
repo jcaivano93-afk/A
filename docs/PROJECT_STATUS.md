@@ -77,18 +77,13 @@ The December 17 pre-fix snapshot reported 272 completed games, while the indepen
 
 PR #17 was merged as `8e34dcbe9b21accc2b1f592f1a0c4907ca561fc4`. Both the regular test workflow [#49996629201](https://github.com/jcaivano93-afk/A/actions/runs/49996629201) and correctness workflow [#49996629470](https://github.com/jcaivano93-afk/A/actions/runs/49996629470) passed. The post-merge full refresh/build/upload [#49996738381](https://github.com/jcaivano93-afk/A/actions/runs/49996738381) also completed successfully. Its live walk-forward output now reports 208 completed games out of 272 scheduled, 208 completed games without frozen predictions, zero cutoff-leakage violations, and zero post-kickoff prediction violations. This verifies the empty-score correction end to end. It also confirms there are currently no frozen historical predictions in the restored automation state; the coverage report does not imply any predictions were graded.
 
-### P0 — Availability policy blocks players with no injury-report row
+### P0 — Availability evidence coverage is insufficient; preserve the approved fail-closed rule
 
-The Week 15 snapshot diagnostic reported 2,588 roster/player-game entries, only 56 eligible players, and 2,532 held for unknown status. In `gaps.js`, no matching injury row becomes `status: unknown`; `player-audit.js` then holds that player.
+The Week 15 snapshot diagnostic reported 2,588 roster/player-game entries, only 56 eligible players, and 2,532 held for unknown status. The Weeks 1–14 replay log independently counted 33,995 roster rows, 29,485 unknown injury statuses, 995 out, 977 questionable and 30,462 research-review holds.
 
-Do not convert missing injury data into a confirmed healthy or active designation. But do distinguish:
-- not listed on the injury report / no known injury designation;
-- questionable or otherwise designated;
-- confirmed out/doubtful/inactive;
-- source unavailable or identity unresolved;
-- official game-day active/inactive confirmation.
+The user explicitly approved this safety rule: initial recommendations focus on verified healthy/available players; questionable players remain out of recommendations until the near-kickoff recheck; out/doubtful players are excluded; weekly-roster `ACT` is **not** game-day active confirmation. A missing injury row must remain unknown unless another reliable pregame source resolves it. Do not weaken the gate by treating missing data or roster status as proof of health or active status.
 
-The current gate is operationally too restrictive for initial candidate research. The Weeks 1–14 replay log independently counted 33,995 roster rows, 29,485 unknown injury statuses, 995 out, 977 questionable and 30,462 research-review holds. Reconcile this with the approved policy: a player absent from a fresh weekly injury report but present on the target-week roster should be labeled **not listed on the injury report**, not called confirmed healthy or active; that status can permit initial research while remaining explicitly unconfirmed. Questionable players remain held for the near-kickoff check, out/doubtful/inactive remain excluded, and official inactives must be checked separately. If the injury feed or target-week roster coverage is incomplete, keep the status unknown and hold the player. Preserve uncertainty in the displayed status.
+The issue to solve is source coverage and verification capacity, not the fail-closed policy itself. Improve reliable official status coverage for eligible candidates, then recheck official game-day inactives and late news near kickoff. Preserve distinct states for: unknown/source unavailable, verified healthy/available for initial research, questionable hold, out/doubtful exclusion, and confirmed game-day active/inactive. The current player-news verification queue is capped at six players per game; assess whether that covers the actual leading candidates without exceeding the documented search budget. If status cannot be verified, hold the player and allow a no-pick result.
 
 ### P0 — Active candidate generation exceeds the approved narrowed prop scope
 
