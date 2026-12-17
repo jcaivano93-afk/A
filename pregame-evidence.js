@@ -121,6 +121,7 @@ function buildPregameEvidence({
     pathname: 'gridiron-edge/pregame-evidence/' + safeGameId + '/' + digest + '.json.gz',
     contentType: 'application/gzip',
     archivedAt: capturedAt,
+    workflowRunId: process.env.GITHUB_RUN_ID || null,
   };
 }
 
