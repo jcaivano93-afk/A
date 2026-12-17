@@ -154,7 +154,7 @@ function buildCandidate({ player, prop, studyPlayer, propTrust, injury, defenseR
 
   if (prop === 'anytime_td') {
     const TdCtx = require('./td-context');
-    const canV2 = tdContext && tdContext.tdDefense && tendency.byType && (tendency.byType.rush || tendency.byType.pass);
+    const canV2 = tdContext && tdContext.tdDefense && tendency.byType && tendency.byType.rush && tendency.byType.pass;
     if (!canV2) {
       const raw = anytimeTdChance(tendency);
       const chance = blendWithTrust(raw, propTrust, prop);
