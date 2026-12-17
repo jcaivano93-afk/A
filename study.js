@@ -15,6 +15,16 @@ function mean(a) { return a.length ? a.reduce((x, y) => x + y, 0) / a.length : n
 function median(a) { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y); const m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
 function linregSlope(vals) { const n = vals.length; if (n < 2) return 0; const xm = (n - 1) / 2; const ym = mean(vals); let num = 0, den = 0; for (let i = 0; i < n; i++) { num += (i - xm) * (vals[i] - ym); den += (i - xm) ** 2; } return den ? num / den : 0; }
 function trendLabel(slope, ym) { if (ym == null || ym === 0) return 'steady'; const rel = slope / Math.abs(ym); if (rel > TREND_REL) return 'up'; if (rel < -TREND_REL) return 'down'; return 'steady'; }
+function chronologicalGameCompare(a, b, scheduleByGame) {
+  const timeFor = game => {
+    const scheduled = scheduleByGame?.[game.game_id];
+    const value = Date.parse(scheduled?.kickoff_iso || scheduled?.gameday || '');
+    return Number.isFinite(value) ? value : 0;
+  };
+  return timeFor(a) - timeFor(b) || Number(a.week) - Number(b.week)
+    || String(a.game_id).localeCompare(String(b.game_id));
+}
+
 function otherTeam(scheduleByGame, game_id, team) { const g = scheduleByGame[game_id]; if (!g) return null; if (g.home_team === team) return g.away_team; if (g.away_team === team) return g.home_team; return null; }
 
 function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek }) {
@@ -276,7 +286,10 @@ function buildPlayerTendencies({ stats, snapsByGame, scheduleByGame, cutoffWeek 
   const out = {};
   for (const id in byPlayer) {
     const p = byPlayer[id];
-    p.games.sort((a, b) => a.week - b.week);
+    p.games.sort((a, b) => chronologicalGameCompare(a, b, scheduleByGame));
+    const latestKnownGame = [...p.games].reverse().find(game => game.position || game.team);
+    if (latestKnownGame?.position) p.position = latestKnownGame.position;
+    if (latestKnownGame?.team) p.team = latestKnownGame.team;
     let roleChange = false, recentSnap = null, earlierSnap = null;
     const snapPairs = p.games.map(g => {
       const arr = snapsByGame[g.game_id] || [];
@@ -495,7 +508,7 @@ function buildLongestPlayTendencies({ players, pbp, cutoffWeek }) {
   return players;
 }
 
-function buildSnapShareTendency({ snapsByGame, cutoffWeek }) {
+function buildSnapShareTendency({ snapsByGame, cutoffWeek, scheduleByGame = {} }) {
   const byPlayer = {};
   for (const gameId in snapsByGame) {
     for (const row of snapsByGame[gameId]) {
@@ -515,7 +528,7 @@ function buildSnapShareTendency({ snapsByGame, cutoffWeek }) {
   }
   const out = {};
   for (const id in byPlayer) {
-    const rows = byPlayer[id].sort((a, b) => a.week - b.week);
+    const rows = byPlayer[id].sort((a, b) => chronologicalGameCompare(a, b, scheduleByGame));
     const knownRows = rows.filter(r => r.share != null);
     if (!knownRows.length) continue;
     const vals = knownRows.map(r => r.share);
@@ -542,7 +555,7 @@ function buildSnapShareTendency({ snapsByGame, cutoffWeek }) {
   return out;
 }
 
-function buildPlayerTdByType({ stats, cutoffWeek }) {
+function buildPlayerTdByType({ stats, cutoffWeek, scheduleByGame = {} }) {
   const byPlayer = {};
   for (const s of stats) {
     if (s.week > cutoffWeek) continue;
@@ -551,7 +564,7 @@ function buildPlayerTdByType({ stats, cutoffWeek }) {
   }
   const out = {};
   for (const id in byPlayer) {
-    const g = byPlayer[id].games.sort((a, b) => a.week - b.week);
+    const g = byPlayer[id].games.sort((a, b) => chronologicalGameCompare(a, b, scheduleByGame));
     const build = (key) => {
       const rows = g.filter(r => r.stats[key] != null);
       if (!rows.length) return null;
@@ -613,12 +626,12 @@ function buildStudy(input) {
   const defenseRanks = buildDefenseRanks({ stats, scheduleByGame, cutoffWeek: cut });
   const players = buildPlayerTendencies({ stats, snapsByGame, scheduleByGame, cutoffWeek: cut });
 
-  const snapShares = buildSnapShareTendency({ snapsByGame, cutoffWeek: cut });
+  const snapShares = buildSnapShareTendency({ snapsByGame, cutoffWeek: cut, scheduleByGame });
   for (const id in players) if (snapShares[id]) players[id].tendencies.snap_share = snapShares[id];
   buildLongestReceptionTendencies({ players, pbp, cutoffWeek: cut });
   buildLongestPlayTendencies({ players, pbp, cutoffWeek: cut });
 
-  const byType = buildPlayerTdByType({ stats, cutoffWeek: cut });
+  const byType = buildPlayerTdByType({ stats, cutoffWeek: cut, scheduleByGame });
   for (const id in players) {
     if (players[id].tendencies.anytime_td && byType[id]) players[id].tendencies.anytime_td.byType = byType[id];
   }
