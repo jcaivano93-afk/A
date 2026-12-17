@@ -38,14 +38,15 @@ function reconcileInjury({ injuriesRows, rosterRows, gsisId, week, kickoffIso })
   const normalize = value => String(value || '').toLowerCase().replace(/[ _-]+/g, ' ').trim();
   const r = normalize(report);
   const outStatuses = new Set(['out', 'ir', 'injured reserve', 'pup', 'suspended', 'doubtful', 'inactive']);
-  const status = outStatuses.has(r) ? 'out' : (r === 'questionable' ? 'questionable' : 'unknown');
+  const availableStatuses = new Set(['available', 'active', 'probable']);
+  const status = outStatuses.has(r) ? 'out' : (r === 'questionable' ? 'questionable' : (availableStatuses.has(r) ? 'available' : 'unknown'));
   const label = status === 'out' ? (r === 'doubtful' ? 'doubtful' : 'out')
-    : status === 'questionable' ? 'questionable' : 'status unknown';
+    : status === 'questionable' ? 'questionable' : status === 'available' ? 'available designation' : 'status unknown';
   // Weekly-roster status is not a game-day inactive list. It is retained only
   // as context and never promotes a player to active or clears a medical hold.
   const ros = (rosterRows || []).find(row => String(row.gsis_id) === String(gsisId) &&
     Number(row.week) === Number(week) && Number(row.season) === 2026) || null;
-  return { playable: status === 'out' ? false : null, status, label, report,
+  return { playable: status === 'out' ? false : status === 'available' ? true : null, status, label, report,
     game: null, rosterStatus: ros?.status || null, source: inj ? 'injuries' : 'none',
     injuryRecordFound: Boolean(inj), rosterRecordFound: Boolean(ros),
     dateModified: inj?.date_modified || null };
@@ -144,10 +145,16 @@ function eligible({ injury, team, week }) {
   if (week >= 17 && team) { const risk = require('./tune').restingRisk(team, week); if (risk) return { ok: false, reason: `resting: ${risk.reason}` }; }
   return { ok: true, reason: 'eligible_pending_player_audit' };
 }
+const KICKOFF_REFRESH_LEAD_MS = 60 * 60 * 1000;
+function kickoffRefreshAt(kickoffIso) {
+  const kickoff = new Date(kickoffIso).getTime();
+  if (!Number.isFinite(kickoff)) throw new Error('Cannot schedule game-day refresh without a valid kickoff timestamp.');
+  return kickoff - KICKOFF_REFRESH_LEAD_MS;
+}
 function scheduleKickoffJobs(games) {
   const timers = [];
   for (const g of games) {
-    const k = new Date(g.kickoffIso).getTime(), fireAt = k - 75 * 60 * 1000, delay = fireAt - Date.now(), key = `prekick:${g.id}`;
+    const fireAt = kickoffRefreshAt(g.kickoffIso), delay = fireAt - Date.now(), key = `prekick:${g.id}`;
     if (delay <= 0) { state.lastRuns[key] = { at: new Date().toISOString(), note: 'window passed; catch-up on open' }; saveState(); continue; }
     const t = setTimeout(async () => { try { await g.run(); state.lastRuns[key] = { at: new Date().toISOString(), ok: true }; } catch (e) { state.lastRuns[key] = { at: new Date().toISOString(), ok: false, error: String(e) }; } saveState(); }, delay);
     timers.push(t);
@@ -167,4 +174,4 @@ function buildPlayerIndex(playersRows) {
   for (const p of playersRows) if (p.gsis_id) idx.set(p.gsis_id, { gsis_id: p.gsis_id, espn_id: p.espn_id || null, pfr_id: p.pfr_id || null, display_name: p.display_name || p.short_name || null, position: p.position || null, team: p.latest_team || null });
   return idx;
 }
-module.exports = { filter2026, filterReg2026, resolveDepthChart, parseTimestampUtc, reconcileInjury, detectNextWeek, kickoffFromEvent, canSearch, recordSearch, SEARCH_BUDGET, markFetched, freshness, STALE_HOURS, validateRefreshEvidence, modelSourceCutoff, eligible, scheduleKickoffJobs, armDaily, buildPlayerIndex, state, saveState };
+module.exports = { filter2026, filterReg2026, resolveDepthChart, parseTimestampUtc, reconcileInjury, detectNextWeek, kickoffFromEvent, canSearch, recordSearch, SEARCH_BUDGET, markFetched, freshness, STALE_HOURS, validateRefreshEvidence, modelSourceCutoff, eligible, KICKOFF_REFRESH_LEAD_MS, kickoffRefreshAt, scheduleKickoffJobs, armDaily, buildPlayerIndex, state, saveState };
