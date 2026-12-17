@@ -37,4 +37,37 @@ assert.equal(aaaWr.gameLog[1].allowed, 0, 'an explicit zero-production WR row mu
 assert.equal(aaaWr.gameLog[1].dataStatus, 'verified');
 assert.equal(aaaWr.seasonComplete, false, 'incomplete source coverage must not be labeled complete');
 
-console.log('PASS defensive allowance data-integrity tests (1)');
+
+const epaSchedule = {
+  e1: { game_id: 'e1', week: 1, season_type: 'REG', gameday: '2026-09-10', home_team: 'AAA', away_team: 'BBB', home_score: 20, away_score: 10 },
+  e2: { game_id: 'e2', week: 2, season_type: 'REG', gameday: '2026-09-17', home_team: 'AAA', away_team: 'CCC', home_score: 20, away_score: 10 },
+  e3: { game_id: 'e3', week: 3, season_type: 'REG', gameday: '2026-09-24', home_team: 'AAA', away_team: 'DDD', home_score: 20, away_score: 10 },
+};
+const epaRanks = buildDefenseRanks({
+  scheduleByGame: epaSchedule,
+  cutoffWeek: 3,
+  stats: [
+    { ...row('e1', 'BBB', 'QB', { passing_epa: 2, rushing_epa: 1 }, 1), gsis_id: 'qb1' },
+    { ...row('e1', 'AAA', 'QB', { passing_epa: 0, rushing_epa: 0 }, 1), gsis_id: 'qbA1' },
+    { ...row('e2', 'CCC', 'QB', { passing_yards: 210, passing_epa: 3 }, 2), gsis_id: 'qb2' },
+    { ...row('e2', 'AAA', 'QB', { passing_epa: 0 }, 2), gsis_id: 'qbA2' },
+    { ...row('e3', 'DDD', 'QB', { passing_yards: 180 }, 3), gsis_id: 'qb3' },
+    { ...row('e3', 'AAA', 'QB', { passing_epa: 0 }, 3), gsis_id: 'qbA3' },
+  ],
+  pbp: [
+    { game_id: 'e1', week: 1, play_type: 'pass', posteam: 'BBB', passer_player_id: 'qb1' },
+    { game_id: 'e1', week: 1, play_type: 'run', posteam: 'BBB', rusher_player_id: 'qb1' },
+    { game_id: 'e2', week: 2, play_type: 'pass', posteam: 'CCC', passer_player_id: 'qb2' },
+    { game_id: 'e3', week: 3, play_type: 'pass', posteam: 'DDD', passer_player_id: 'qb3' },
+  ],
+});
+const aaaQbRush = epaRanks.QB.rushing_epa.AAA.gameLog;
+assert.equal(aaaQbRush[1].allowed, 0, 'no QB rush or kneel events is a verified zero rushing EPA allowance');
+assert.equal(aaaQbRush[1].dataStatus, 'verified_zero_opportunity');
+assert.equal(aaaQbRush[1].opportunityCount, 0);
+const aaaQbPass = epaRanks.QB.passing_epa.AAA.gameLog;
+assert.equal(aaaQbPass[2].allowed, null, 'a pass event with missing passer EPA must remain unknown');
+assert.equal(aaaQbPass[2].dataStatus, 'missing');
+assert.equal(aaaQbPass[2].opportunityCount, 1);
+
+console.log('PASS defensive allowance and EPA opportunity integrity tests (2)');
