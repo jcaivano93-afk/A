@@ -20,17 +20,26 @@ function phaseFor(w) {
   return 'Real picks';
 }
 function lineup(gameId, team, week) {
+  const game = STATE.SCHEDULE_BY_GAME[gameId];
+  if (!game) throw new Error(`Unknown game ${gameId}`);
+  const context = targetContextForGame(gameId);
   const roster = (STATE.WEEKLY_ROSTER_BY_GAME[gameId] || []).filter(r => r.team === team);
-  const snaps = STATE.SNAPS_BY_GAME[gameId] || [];
   return roster.map(r => {
-    const snap = snaps.find(s => s.gsis_id === r.gsis_id);
-    const inj = G.reconcileInjury({ injuriesRows: STATE.INJURIES, rosterRows: STATE.ROSTERS, gsisId: r.gsis_id, week });
-    const sp = STATE.STUDY.players[r.gsis_id];
+    const historicalSnaps = Object.entries(context.snapsByGame || {}).flatMap(([priorGameId, rows]) =>
+      (rows || []).filter(s => String(s.gsis_id || s.player_id || '') === String(r.gsis_id))
+        .map(s => ({ ...s, _gameId: priorGameId })))
+      .sort((a, b) => Date.parse(context.scheduleByGame[a._gameId]?.kickoff_iso || '') -
+        Date.parse(context.scheduleByGame[b._gameId]?.kickoff_iso || ''));
+    const latestSnap = historicalSnaps[historicalSnaps.length - 1] || null;
+    const inj = G.reconcileInjury({ injuriesRows: STATE.INJURIES, rosterRows: STATE.ROSTERS,
+      gsisId: r.gsis_id, week, kickoffIso: game.kickoff_iso });
+    const sp = context.study.players[r.gsis_id];
     return { gsis_id: r.gsis_id, name: r.full_name || r.gsis_id, position: r.position,
-      depthRank: r.depth_rank, snapShare: snap ? snap.snap_share : null,
-      injury: { label: inj.label, playable: inj.playable }, nGames: sp?.nGames || 0 };
+      depthRank: r.depth_rank, snapShare: latestSnap?.snap_share ?? null,
+      injury: { label: inj.label, playable: inj.playable, status: inj.status }, nGames: sp?.nGames || 0 };
   });
 }
+
 function picksForWeek(week) {
   const picks = [];
   for (const g of Object.values(STATE.SCHEDULE_BY_GAME).filter(x => Number(x.week) === week)) {
