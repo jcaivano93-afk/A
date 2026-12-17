@@ -20,7 +20,7 @@ const STATE = {
   CURRENT_WEEK: null, SCHEDULE_BY_GAME: {}, STATS: [], PBP: [], SNAPS: [],
   INJURIES: [], ROSTERS: [], PLAYERS_INDEX: new Map(), PLAYERS_BY_GSIS: {},
   PBP_BY_GAME: {}, FTN_BY_GAME: {}, SNAPS_BY_GAME: {}, WEEKLY_ROSTER_BY_GAME: {},
-  PICKS_BY_GAME: {}, PROPS_BY_GAME: {}, PLAYER_AUDITS_BY_GAME: {}, STUDY: null, PROP_TRUST: {}, PLAYERS_POS: {}, scoreboard: null,
+  PICKS_BY_GAME: {}, PROPS_BY_GAME: {}, PLAYER_AUDITS_BY_GAME: {}, STUDY: null, PROP_TRUST: {}, PLAYERS_POS: {}, SNAP_IDENTITY_AUDIT: null, scoreboard: null,
 };
 
 function phaseFor(w) {
@@ -73,10 +73,23 @@ async function boot() {
   const upcoming = (scoreboard.events || []).map(ev => ({ kickoff: G.kickoffFromEvent(ev) })).filter(x => x.kickoff && new Date(x.kickoff) > new Date()).sort((a, b) => new Date(a.kickoff) - new Date(b.kickoff));
   const firstKickoff = upcoming[0]?.kickoff || new Date().toISOString();
 
-  const normalized = N.loadAll({ stats_player: raw.stats_player, pbp: raw.pbp, snap_counts: raw.snap_counts, schedules: raw.schedules, weekly_rosters: raw.weekly_rosters, depth_charts: raw.depth_charts, week: STATE.CURRENT_WEEK, kickoffIso: firstKickoff });
+  const normalized = N.loadAll({ stats_player: raw.stats_player, pbp: raw.pbp, snap_counts: raw.snap_counts, schedules: raw.schedules, weekly_rosters: raw.weekly_rosters, depth_charts: raw.depth_charts, players: raw.players, week: STATE.CURRENT_WEEK, kickoffIso: firstKickoff });
 
   STATE.STATS = normalized.stats_player;
   STATE.PBP = normalized.pbp;
+  const snapIdentityStatus = {};
+  for (const row of normalized.snap_counts) {
+    const status = row.identity_match_status || 'unclassified';
+    snapIdentityStatus[status] = (snapIdentityStatus[status] || 0) + 1;
+  }
+  const snapTotal = normalized.snap_counts.length;
+  const snapMatched = normalized.snap_counts.filter(row => Boolean(row.gsis_id)).length;
+  STATE.SNAP_IDENTITY_AUDIT = {
+    total: snapTotal, matched: snapMatched, unmatched: snapTotal - snapMatched,
+    matchRate: snapTotal ? +(snapMatched / snapTotal).toFixed(4) : null,
+    byStatus: snapIdentityStatus,
+  };
+  console.log(`Snap identity crosswalk: ${snapMatched}/${snapTotal} matched (${STATE.SNAP_IDENTITY_AUDIT.matchRate ?? 'n/a'})`);
   STATE.SNAPS = normalized.snap_counts;
   STATE.INJURIES = raw.injuries;
   STATE.ROSTERS = normalized.weekly_rosters;
@@ -276,7 +289,7 @@ app.get('/api/results/all', (req, res) => {
 app.get('/api/data', (req, res) => {
   const files = {};
   for (const f of ['stats_player','pbp','snap_counts','injuries','weekly_rosters','depth_charts','schedules','ftn_charting','players']) files[f] = G.freshness(f);
-  res.json({ files, lastRun: A.getLastRuns().daily });
+  res.json({ files, lastRun: A.getLastRuns().daily, snapIdentityAudit: STATE.SNAP_IDENTITY_AUDIT });
 });
 
 app.get('/api/automation', (req, res) => { res.json({ lastRuns: A.getLastRuns(), log: A.getLog(50), missed: A.getMissed() }); });
