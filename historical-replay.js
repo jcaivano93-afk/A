@@ -74,6 +74,46 @@ function seasonMajority(candidate) {
   if (!knownNumber(over) || !knownNumber(under) || Number(over) === Number(under)) return null;
   return Number(over) > Number(under) ? 'over' : 'under';
 }
+
+function actualValueForProp({ prop, playerId, statRow, pbpRows = [] }) {
+  const stats = statRow?.stats || {};
+  if (!['longest_reception','longest_rush','longest_pass'].includes(prop)) {
+    const value = stats[prop];
+    return knownNumber(value) ? Number(value) : null;
+  }
+  let expected, observed = 0, knownYards = 0, longest = null;
+  for (const play of pbpRows || []) {
+    if (!play || play.game_id !== statRow?.game_id || play.yards_gained == null && play.receiving_yards == null) continue;
+    let matches = false, yards = null;
+    if (prop === 'longest_reception') {
+      matches = Number(play.complete_pass) === 1 &&
+        String(play.receiver_player_id || play.receiver_id || '') === String(playerId);
+      yards = play.receiving_yards;
+    } else if (prop === 'longest_pass') {
+      matches = Number(play.complete_pass) === 1 &&
+        String(play.passer_player_id || '') === String(playerId);
+      yards = play.yards_gained;
+    } else {
+      const runner = play.runner_player_id || play.rusher_player_id;
+      matches = String(runner || '') === String(playerId) &&
+        (play.play_type === 'run' || Number(play.rush_attempt) === 1);
+      yards = play.yards_gained;
+    }
+    if (!matches) continue;
+    observed++;
+    if (!knownNumber(yards)) continue;
+    knownYards++;
+    longest = longest == null ? Number(yards) : Math.max(longest, Number(yards));
+  }
+  if (prop === 'longest_reception') expected = stats.receptions;
+  else if (prop === 'longest_pass') expected = stats.completions;
+  else expected = stats.rush_attempts;
+  if (!knownNumber(expected)) return null;
+  expected = Number(expected);
+  if (expected === 0 && observed === 0) return 0;
+  if (expected > 0 && observed === expected && knownYards === expected && longest != null) return longest;
+  return null;
+}
 function gradeCandidate(candidate, actual) {
   const threshold = candidate.usualNumber;
   const last5Side = WF.majoritySide(candidate.last5, threshold);
@@ -311,8 +351,9 @@ function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes })
   const actualByPlayer = new Map((statsByGame[game.game_id] || []).map(row => [String(row.gsis_id || ''), row]));
   const records = candidates.map((candidate, index) => {
     const playerId = String(candidate.player?.gsis_id || '');
-    const actualRaw = actualByPlayer.get(playerId)?.stats?.[candidate.prop];
-    const actual = knownNumber(actualRaw) ? Number(actualRaw) : null;
+    const actualRow = actualByPlayer.get(playerId);
+    const actual = actualValueForProp({ prop: candidate.prop, playerId, statRow: actualRow,
+      pbpRows: STATE.PBP_BY_GAME[game.game_id] || [] });
     return { gameId: game.game_id, week: Number(game.week),
       matchup: `${game.away_team} @ ${game.home_team}`, kickoff: game.kickoff_iso,
       evidenceMode: 'retrospective_reconstruction_not_contemporaneous_frozen_prediction',
@@ -457,4 +498,4 @@ if (require.main === module) {
   catch (error) { console.error('Historical replay failed:', error); process.exit(1); }
 }
 
-module.exports = { completed, gradeCandidate, summarize, aggregate, groupedSummaries, historicalScheduleForTarget, assertCutoff, replayGame };
+module.exports = { completed, gradeCandidate, summarize, aggregate, groupedSummaries, historicalScheduleForTarget, actualValueForProp, assertCutoff, replayGame };
