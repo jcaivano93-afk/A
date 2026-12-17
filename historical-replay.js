@@ -230,8 +230,9 @@ function replayGame({ game, STATE, targetContextForGame, statsByGame }) {
 async function main() {
   const initialized = initializeHistoricalState();
   const { STATE, targetContextForGame, statsByGame, manifest, sourceVintage } = initialized;
-  const games = Object.values(STATE.SCHEDULE_BY_GAME).filter(game =>
-    Number(game.week) >= FIRST_WEEK && Number(game.week) <= LAST_WEEK && completed(game))
+  const scheduledGamesInScope = Object.values(STATE.SCHEDULE_BY_GAME).filter(game =>
+    Number(game.week) >= FIRST_WEEK && Number(game.week) <= LAST_WEEK);
+  const games = scheduledGamesInScope.filter(completed)
     .sort((a,b) => Date.parse(a.kickoff_iso || '') - Date.parse(b.kickoff_iso || '') ||
       String(a.game_id).localeCompare(String(b.game_id)));
   if (!games.length) throw new Error('No completed regular-season games found in Weeks 1–14.');
@@ -262,8 +263,9 @@ async function main() {
     restrictedHistoryCohort: { weeks: [HOLDOUT_START_WEEK, HOLDOUT_END_WEEK], candidates: aggregate(holdoutRows),
       status: 'history_cutoff_capped_at_week_10_not_an_untouched_holdout' },
     byWeek: weeks,
-    coverage: { scheduledCompletedGames: games.length, replayedGames: replayed.length,
-      gamesWithCandidates: replayed.filter(x => x.candidateCount > 0).length,
+    coverage: { scheduledGamesInScope: scheduledGamesInScope.length,
+      completedGamesInScope: games.length, incompleteGamesSkipped: scheduledGamesInScope.length - games.length,
+      replayedGames: replayed.length, gamesWithCandidates: replayed.filter(x => x.candidateCount > 0).length,
       candidateRecords: candidates.length,
       topRankedCandidates: candidates.filter(x => x.candidateRank === 1).length,
       gamesWithNoEligiblePlayers: replayed.filter(x => x.eligiblePlayerCount === 0).length,
@@ -291,7 +293,9 @@ async function main() {
   const summary = [
     '# Gridiron Edge historical replay (Weeks 1–14)',
     '',
-    `- Completed games replayed: **${report.coverage.replayedGames}** / **${report.coverage.scheduledCompletedGames}**`,
+    `- Scheduled games in scope: **${report.coverage.scheduledGamesInScope}**`,
+    `- Completed games replayed: **${report.coverage.replayedGames}**`,
+    `- Incomplete games skipped: **${report.coverage.incompleteGamesSkipped}**`,
     `- Games with candidates: **${report.coverage.gamesWithCandidates}**`,
     `- Candidate records: **${report.coverage.candidateRecords}**`,
     `- Weeks 11–14 restricted-history candidates: **${holdoutRows.length}**`,
