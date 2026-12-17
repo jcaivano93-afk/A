@@ -20,7 +20,7 @@ const URLS = {
 const PBP_FIELDS = ['game_id','season','season_type','week','play_id','posteam','defteam','play_type','touchdown','rush_touchdown','pass_touchdown','runner_player_id','rusher_player_id','receiver_player_id','passer_player_id','pass_attempt','complete_pass','yards_gained','receiving_yards','lateral_reception','lateral_receiver_player_id','lateral_receiving_yards','yardline_100'];
 const FTN_FIELDS = ['game_id','season','week','play_id','coverage_scheme','defender_id'];
 const PLAYER_FIELDS = ['gsis_id','espn_id','pfr_id','display_name','short_name','position','latest_team'];
-const DEPTH_FIELDS = ['season','dt','gsis_id','player_gsis_id','position','pos_abb','depth_team','pos_rank','club_code','team'];
+const DEPTH_FIELDS = ['season','week','dt','gsis_id','player_gsis_id','position','pos_abb','depth_team','pos_rank','club_code','team'];
 function selectFields(row, fields) { const out = {}; for (const k of fields) if (row[k] !== undefined) out[k] = row[k]; return out; }
 function seasonRows(rows) { return rows.filter(r => r.season == null || Number(r.season) === SEASON); }
 const REQUIRED_FIELDS = {
@@ -80,6 +80,15 @@ function validateSchema(name, rows) {
   const columns = new Set(Object.keys(rows[0]));
   const missing = required.filter(field => !columns.has(field));
   if (missing.length) throw new Error(`${name} source schema is missing required columns: ${missing.join(', ')}`);
+  if (name === 'depth_charts') {
+    const hasAny = fields => fields.some(field => columns.has(field));
+    const missingGroups = [];
+    if (!columns.has('week')) missingGroups.push('week');
+    if (!hasAny(['player_gsis_id','gsis_id'])) missingGroups.push('player_gsis_id or gsis_id');
+    if (!hasAny(['pos_abb','position'])) missingGroups.push('pos_abb or position');
+    if (!hasAny(['pos_rank','depth_team','depth_rank','rank'])) missingGroups.push('pos_rank/depth_team/depth_rank/rank');
+    if (missingGroups.length) throw new Error(`depth_charts source schema is missing required fields: ${missingGroups.join(', ')}`);
+  }
 }
 function compact(name, rows) {
   let out = seasonRows(rows);
