@@ -108,7 +108,12 @@ function assertCutoff(game, target, scheduleByGame, cutoff) {
   }
   for (const id of cutoff.eligibleGameIds) {
     const prior = scheduleByGame[id];
+    const priorWeek = Number(prior?.week);
+    const targetWeek = Number(target.week);
+    const cutoffWeek = Number(cutoff.cutoffWeek);
     if (!prior || String(id) === String(target.game_id) ||
+        !Number.isFinite(priorWeek) || priorWeek >= targetWeek ||
+        (Number.isFinite(cutoffWeek) && priorWeek > cutoffWeek) ||
         !Number.isFinite(Date.parse(prior.kickoff_iso || '')) ||
         Date.parse(prior.kickoff_iso) >= kickoff || !completed(prior) ||
         String(prior.season_type || prior.game_type || 'REG').toUpperCase() !== 'REG') {
