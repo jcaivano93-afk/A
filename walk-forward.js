@@ -198,7 +198,9 @@ function evaluateFrozenPredictions({ scheduleByGame = {}, frozenEntriesByGame = 
     }]));
   }
   const byProp = groupSummaries(records, row => row.prop, 'model_recommended');
+  const byPropSide = groupSummaries(records, row => row.prop && row.recommendedSide ? `${row.prop}|${row.recommendedSide}` : null, 'model_recommended');
   const byPositionProp = groupSummaries(records, row => row.position && row.prop ? `${row.position}|${row.prop}` : null, 'model_recommended');
+  const byPositionPropSide = groupSummaries(records, row => row.position && row.prop && row.recommendedSide ? `${row.position}|${row.prop}|${row.recommendedSide}` : null, 'model_recommended');
   const byModelVersion = groupSummaries(records, row => row.modelVersion, 'model_recommended');
 
   return {
@@ -206,7 +208,7 @@ function evaluateFrozenPredictions({ scheduleByGame = {}, frozenEntriesByGame = 
     generatedAt: new Date().toISOString(),
     probabilityStatus: 'not_calibrated',
     thresholdStatus: 'model_reference_threshold_not_sportsbook_line',
-    coverage, byMethod, byWeek, byProp, byPositionProp, byModelVersion,
+    coverage, byMethod, byWeek, byProp, byPropSide, byPositionProp, byPositionPropSide, byModelVersion,
     candidates: records,
     notes: [
       'Only immutable frozen predictions with verified target-specific pregame cutoffs are evaluated.',
