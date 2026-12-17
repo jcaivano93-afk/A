@@ -538,7 +538,9 @@ function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes })
   const roster = (STATE.WEEKLY_ROSTER_BY_GAME[game.game_id] || []).filter(r => !isExcludedPlayer(r));
   const bettingUniverse = buildPregameBettingUniverse({ roster,
     snapsByGame: target.snapsByGame || {}, scheduleByGame: STATE.SCHEDULE_BY_GAME,
-    statsByGame, kickoffIso: game.kickoff_iso, excludePlayer: isExcludedPlayer });
+    statsByGame, kickoffIso: game.kickoff_iso, excludePlayer: isExcludedPlayer,
+    availabilityForPlayer: player => G.reconcileInjury({ injuriesRows: STATE.INJURIES,
+      rosterRows: STATE.ROSTERS, gsisId: player.gsis_id, week: Number(game.week), kickoffIso: game.kickoff_iso }) });
   // Use target-game snap rows for postgame diagnostics. target.snapsByGame contains
   // only eligible prior-game history and must not be mistaken for this game's snaps.
   const participationAudit = auditGameParticipation(roster, STATE.SNAPS_BY_GAME[game.game_id] || [],
