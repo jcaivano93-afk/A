@@ -39,9 +39,10 @@ function reconcileInjury({ injuriesRows, rosterRows, gsisId, week, kickoffIso })
   const r = normalize(report);
   const outStatuses = new Set(['out', 'ir', 'injured reserve', 'pup', 'suspended', 'doubtful', 'inactive']);
   const availableStatuses = new Set(['available', 'active', 'probable']);
-  const status = outStatuses.has(r) ? 'out' : (r === 'questionable' ? 'questionable' : (availableStatuses.has(r) ? 'available' : 'unknown'));
+  const noGameDesignation = Boolean(inj) && !report;
+  const status = outStatuses.has(r) ? 'out' : (r === 'questionable' ? 'questionable' : (availableStatuses.has(r) || noGameDesignation ? 'available' : 'unknown'));
   const label = status === 'out' ? (r === 'doubtful' ? 'doubtful' : 'out')
-    : status === 'questionable' ? 'questionable' : status === 'available' ? 'available designation' : 'status unknown';
+    : status === 'questionable' ? 'questionable' : status === 'available' ? (noGameDesignation ? 'no game designation on official report' : 'available designation') : 'status unknown';
   // Weekly-roster status is not a game-day inactive list. It is retained only
   // as context and never promotes a player to active or clears a medical hold.
   const ros = (rosterRows || []).find(row => String(row.gsis_id) === String(gsisId) &&
