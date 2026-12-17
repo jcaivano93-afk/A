@@ -2,6 +2,7 @@
 
 const assert = require('node:assert/strict');
 const S = require('./study');
+const { normalizeSnaps } = require('./normalize');
 
 const schedule = {
   g1: { game_id: 'g1', week: 1, season_type: 'REG', gameday: '2026-09-10', home_team: 'AAA', away_team: 'BBB', home_score: 20, away_score: 10 },
@@ -19,6 +20,17 @@ const players = S.buildPlayerTendencies({
 assert.equal(players['snap-only'].nGames, 1, 'snap record should preserve an appearance');
 assert.deepEqual(players['snap-only'].fullGames[0].stats, {}, 'snap-only appearance must not manufacture zero box-score stats');
 assert.equal(players['snap-only'].tendencies.receptions, undefined, 'unknown receptions must not become a zero tendency');
+
+const crossedSnaps = normalizeSnaps([
+  { pfr_player_id: 'PfrWR', week: 1, position: 'WR', team: 'AAA', offense_snaps: 12, offense_pct: 0.5 },
+], [{ gsis_id: 'canonical-wr', pfr_id: 'PfrWR' }]);
+const crossedStudy = S.buildPlayerTendencies({
+  stats: [], scheduleByGame: schedule, cutoffWeek: 1, snapsByGame: { g1: crossedSnaps },
+});
+assert.equal(crossedStudy['canonical-wr'].nGames, 1,
+  'a PFR snap ID must resolve to the canonical player history');
+assert.equal(crossedStudy['canonical-wr'].fullGames[0].appearanceSource, 'snaps_only_stats_unknown');
+assert.deepEqual(crossedStudy['canonical-wr'].fullGames[0].stats, {});
 
 const partialPlayer = S.buildPlayerTendencies({
   stats: [
