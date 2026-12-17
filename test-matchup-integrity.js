@@ -45,4 +45,23 @@ assert.equal(noRecentData.usual, null, 'no known recent observations must not fa
 assert.equal(noRecentData.chance, null, 'no known recent observations must not produce a recent hit-rate probability');
 assert.equal(noRecentData.hitRate, null);
 
+const noTdData = buildAllProps({
+  player: { gsis_id: 'unknown-td' },
+  sp: {
+    position: 'WR',
+    tendencies: {
+      anytime_td: {
+        last5: [null, null], last5Mean: null, mean: 0.4, weightedMean: 0.4,
+        median: 0, low: 0, high: 1, n: 2, last5N: 0,
+        last5AppearanceN: 2, trend: 'unknown', roleChange: false,
+      },
+    },
+  },
+  pick: {},
+  study: { propTrust: {} },
+});
+const noTdRecent = noTdData.find(p => p.prop === 'anytime_td');
+assert.equal(noTdRecent.chance, null, 'missing TD observations must not be shown as a neutral 50% chance');
+assert.equal(noTdRecent.hitRate, null);
+
 console.log('PASS matchup missing-vs-zero tests');
