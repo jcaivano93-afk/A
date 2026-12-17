@@ -20,11 +20,20 @@ function resolveDepthChart(dcRows, { week, kickoffIso }) {
 function reconcileInjury({ injuriesRows, rosterRows, gsisId, week }) {
   const inj = (injuriesRows || []).find(r => r.gsis_id === gsisId && Number(r.week) === week && Number(r.season) === 2026);
   const ros = (rosterRows || []).find(r => r.gsis_id === gsisId && Number(r.week) === week && Number(r.season) === 2026);
-  const report = inj && inj.report_status ? inj.report_status : null, game = ros && ros.game_status ? ros.game_status : null;
-  const out = ['Out', 'IR', 'PUP', 'Suspended', 'Doubtful', 'Inactive'], playable = !out.includes(game) && !out.includes(report);
-  let label = 'expected to play';
-  if (game === 'Inactive') label = 'inactive'; else if (game === 'Out' || report === 'Out') label = 'out'; else if (report === 'Doubtful') label = 'doubtful'; else if (report === 'Questionable') label = 'questionable';
-  return { playable, label, report, game, source: report ? 'injuries' : (game ? 'weekly_rosters' : 'none') };
+  const report = inj && inj.report_status ? String(inj.report_status).trim() : null;
+  const game = ros && ros.game_status ? String(ros.game_status).trim() : null;
+  const normalize = value => String(value || '').toLowerCase().replace(/[ _-]+/g, ' ').trim();
+  const r = normalize(report), g = normalize(game);
+  const outStatuses = new Set(['out', 'ir', 'injured reserve', 'pup', 'suspended', 'doubtful', 'inactive']);
+  const activeStatuses = new Set(['active', 'activated', 'available']);
+  const isOut = outStatuses.has(g) || outStatuses.has(r);
+  const isActive = activeStatuses.has(g) || (!report && activeStatuses.has(r));
+  const status = isOut ? 'out' : (isActive ? 'available' : (r === 'questionable' || g === 'questionable' ? 'questionable' : 'unknown'));
+  const label = status === 'out' ? (g === 'inactive' ? 'inactive' : (r === 'doubtful' ? 'doubtful' : 'out'))
+    : status === 'available' ? 'verified active' : status === 'questionable' ? 'questionable' : 'status unknown';
+  return { playable: status === 'available' ? true : (status === 'out' ? false : null), status, label, report, game,
+    source: report ? 'injuries' : (game ? 'weekly_rosters' : 'none'),
+    injuryRecordFound: Boolean(inj), rosterRecordFound: Boolean(ros) };
 }
 function detectNextWeek(scoreboardJson) {
   const weeks = new Map();
@@ -72,7 +81,7 @@ function eligible({ injury, team, week }) {
   // Sample size, snap share and depth rank are audit signals, not automatic
   // exclusions. Player-audit.js decides whether individual verification is
   // required before a candidate can reach the final pick list.
-  if (!injury.playable) return { ok: false, reason: injury.label };
+  if (injury.status !== 'available' || injury.playable !== true) return { ok: false, reason: injury.label || 'status unknown' };
   if (week >= 17 && team) { const risk = require('./tune').restingRisk(team, week); if (risk) return { ok: false, reason: `resting: ${risk.reason}` }; }
   return { ok: true, reason: 'eligible_pending_player_audit' };
 }
