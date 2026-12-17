@@ -195,9 +195,10 @@ function normalizeRosters({ rosters, depthCharts, week, kickoffIso }) {
     const id = d.gsis_id || d.player_gsis_id;
     const position = d.position || d.pos_abb;
     if (t > cutoff || !id || !position) continue;
-    const key = `${id}|${position}`;
+    const team = String(d.team || d.club_code || '').toUpperCase();
+    const key = `${id}|${position}|${team}`;
     const prev = byPlayer.get(key);
-    if (!prev || t > prev._t) byPlayer.set(key, { _t: t, ...d, gsis_id: id, position, depth_team: d.depth_team ?? d.pos_rank });
+    if (!prev || t > prev._t) byPlayer.set(key, { _t: t, ...d, gsis_id: id, position, team, depth_team: d.depth_team ?? d.pos_rank });
   }
   return rosters.map(r => {
     if (r.week != null) r.week = Number(r.week);
@@ -206,7 +207,7 @@ function normalizeRosters({ rosters, depthCharts, week, kickoffIso }) {
     if (r.position) r.position = normalizePosition(r.position);
     if (r.full_name == null) r.full_name = r.player_name || r.name || r.gsis_id || null;
     if (r.depth_rank != null) return r;
-    const match = byPlayer.get(`${r.gsis_id}|${r.position}`);
+    const match = byPlayer.get(`${r.gsis_id}|${r.position}|${String(r.team || '').toUpperCase()}`);
     const rank = match ? Number(match.depth_team) : null;
     return { ...r, depth_rank: Number.isFinite(rank) ? rank : null };
   });
