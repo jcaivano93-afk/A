@@ -95,12 +95,12 @@ async function main() {
       if (sourceManifest.ok !== true) throw new Error('Full source refresh is not validated.');
       return sourceManifest.sources || {};
     },
-    refreshInjuryFiles: async () => {
+    refreshInjuryFiles: async (options = {}) => {
       const source = sourceManifest.sources?.injuries;
       if (sourceManifest.ok !== true || !source) throw new Error('Validated injury source is missing from the source manifest.');
       const rosterSource = sourceManifest.sources?.weekly_rosters;
       if (!rosterSource) throw new Error('Validated weekly-roster source is missing from the source manifest.');
-      const targetWeek = Number(arguments[0]?.week);
+      const targetWeek = Number(options.week);
       return { ok: true, validated: true, source: 'nflverse injuries', url: source.url,
         fetchedAt: source.fetchedAt, rows: source.rows, targetWeek,
         rosterSource: 'nflverse weekly_rosters', rosterFetchedAt: rosterSource.fetchedAt,
