@@ -61,4 +61,22 @@ const partialTdModel = P.buildCandidate({
 assert.equal(partialTdModel.tdModel, 'historical-frequency-only',
   'split TD model must not treat a missing production type as zero');
 
+assert.equal(partialTdModel.marketType, 'yes_no');
+assert.equal(partialTdModel.recommendedSide, 'yes',
+  'anytime touchdown must be a yes/no scorer signal, never an under recommendation');
+const noTdSignal = P.buildCandidate({
+  player: { gsis_id: 'no-td-player', position: 'WR', team: 'AAA' },
+  prop: 'anytime_td',
+  studyPlayer: {
+    _study: { defenseRanks: {} },
+    tendencies: { anytime_td: { n: 5, last5: [0,0,0,0,0], mean: 0, weightedMean: 0,
+      byType: { rush: { weightedMean: 0 }, pass: { weightedMean: 0 } } } },
+  },
+  propTrust: {}, injury: {}, gameCtx: {}, opponentTeam: 'BBB', tdContext: null,
+  weights: require('./tuning').DEFAULT_WEIGHTS,
+});
+assert.equal(noTdSignal, null,
+  'a low anytime-TD frequency must not be emitted as an invalid under market');
+
+
 console.log('PASS pick-engine regression tests');
