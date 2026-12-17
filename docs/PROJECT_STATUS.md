@@ -3,7 +3,8 @@
 **Status date:** 2026-12-17  
 **Repository:** `jcaivano93-afk/A`  
 **Default branch:** `main`  
-**Code baseline after walk-forward correction:** `8e34dcbe9b21accc2b1f592f1a0c4907ca561fc4`  
+**Code baseline after active-scope correction:** `8d5dc8c8355777d25a5b0da38a1ec9056dfd7700`  
+**Walk-forward correction commit:** `8e34dcbe9b21accc2b1f592f1a0c4907ca561fc4`  
 **Source-audit baseline commit:** `b1d33780f713e5ae98c768dbe49d576f6c88cbfe`  
 **Purpose:** Current evidence-backed status ledger. This document supersedes stale runtime-status statements in earlier static audits, while preserving those documents as historical records.
 
@@ -22,6 +23,7 @@ Keep the existing application and nflverse/ESPN pipeline. Do not rebuild. The me
 - PR #11/#12: snapshot context caching and lightweight lineup generation.
 - PR #13: scheduled pregame freeze execution path.
 - PR #17: corrected walk-forward final-score validation (merged after the source-audit baseline).
+- PR #18: enforced the approved active prop recommendation allowlist while preserving the broader source-stat catalog.
 
 PR #13 merge commit is the current main baseline: `b1d33780f713e5ae98c768dbe49d576f6c88cbfe`.
 
@@ -85,11 +87,11 @@ The user explicitly approved this safety rule: initial recommendations focus on 
 
 The issue to solve is source coverage and verification capacity, not the fail-closed policy itself. Improve reliable official status coverage for eligible candidates, then recheck official game-day inactives and late news near kickoff. Preserve distinct states for: unknown/source unavailable, verified healthy/available for initial research, questionable hold, out/doubtful exclusion, and confirmed game-day active/inactive. The current player-news verification queue is capped at six players per game; assess whether that covers the actual leading candidates without exceeding the documented search budget. If status cannot be verified, hold the player and allow a no-pick result.
 
-### P0 — Active candidate generation exceeds the approved narrowed prop scope
+### RESOLVED IN MAIN — Active candidate generation now enforces the approved prop scope
 
-The approved `docs/RESEARCH_SPEC.md` says the active narrowed workflow excludes touchdown props, defensive player props, longest completion and longest rush. However, `picks.js` iterates all entries in `PROPS_BY_POS`, and `prop-catalog.js` currently includes touchdown markets, sacks, kicker markets, longest pass and longest rush.
+PR #18 merged as `8d5dc8c8355777d25a5b0da38a1ec9056dfd7700`. It retains the broad source-stat catalog for research but adds a separate active recommendation allowlist. Active candidates are limited to QB passing/rushing, RB/FB rushing/receiving, WR/TE receiving/receptions, and longest reception. Touchdown props, defensive player props, kicker props, targets as standalone picks, longest completion/pass and longest rush are blocked both in `pickGame` and direct `buildCandidate` calls.
 
-The catalog can retain extra data fields for research, but candidate generation must enforce the approved active-market allowlist. Add tests that prove excluded markets cannot enter live candidate recommendations. Do not silently change the approved scope.
+The regular test workflow [#49997715681](https://github.com/jcaivano93-afk/A/actions/runs/49997715681) and correctness workflow [#49997715744](https://github.com/jcaivano93-afk/A/actions/runs/49997715744) passed. The post-merge live refresh/build [#49997807377](https://github.com/jcaivano93-afk/A/actions/runs/49997807377) is running; its snapshot output is still required to complete live verification.
 
 ### P1 — Historical replay is retrospective reconstruction, not a fully timestamped blind live archive
 
