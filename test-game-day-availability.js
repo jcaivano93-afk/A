@@ -67,7 +67,7 @@ assert.equal(audits[4].injury.status, 'unknown', 'ACT complement logic must not 
 const incomplete = html.replace('<li>LB SirVocea Dennis</li><li>S Tykee Smith</li>', '');
 assert.equal(Gameday.parseOfficialInactiveReport({
   html: incomplete, finalUrl: 'https://www.nfl.com/news/week-15-inactives',
-  week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso, fetchedAt,
+  week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso, fetchedAt, publishedAt,
 }).ok, false, 'a short list cannot be treated as a complete official report');
 
 assert.equal(Gameday.parseOfficialInactiveReport({
