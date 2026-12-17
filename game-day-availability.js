@@ -71,6 +71,7 @@ function parseOfficialInactiveReport({ html, finalUrl, week, homeTeam, awayTeam,
   if (pairIndex < 0) return { ok: false, reason: 'target_teams_not_adjacent_in_official_report' };
 
   const inactiveByTeam = {};
+  const inactiveDisplayNamesByTeam = {};
   for (const heading of headings.slice(pairIndex, pairIndex + 2)) {
     const next = source.slice(heading.end);
     const nextHeading = next.search(/<h[1-6]\b/i);
@@ -82,13 +83,14 @@ function parseOfficialInactiveReport({ html, finalUrl, week, homeTeam, awayTeam,
       return { ok: false, reason: 'incomplete_inactive_list', team: heading.team, listedCount: unique.length };
     }
     inactiveByTeam[heading.team] = unique;
+    inactiveDisplayNamesByTeam[heading.team] = uniqueDisplayNames;
   }
   const sourceSha256 = crypto.createHash('sha256').update(source).digest('hex');
   return {
     ok: true, complete: true, source: 'NFL.com official game-day inactive report',
     title, url: finalUrl, fetchedAt: new Date(fetched).toISOString(), sourceSha256,
     week: Number(week), homeTeam: String(homeTeam).toUpperCase(), awayTeam: String(awayTeam).toUpperCase(),
-    inactiveByTeam,
+    inactiveByTeam, inactiveDisplayNamesByTeam,
     inactiveCounts: Object.fromEntries(Object.entries(inactiveByTeam).map(([team, names]) => [team, names.length])),
   };
 }
@@ -101,17 +103,20 @@ function applyOfficialInactiveReport({ audits = [], rosterRows = [], report }) {
     const inactiveNames = report.inactiveByTeam?.[team];
     if (!inactiveNames) continue;
     const playerName = normalizeName(audit.name);
-    const isListedInactive = inactiveNames.includes(playerName);
     const roster = rosterRows.find(row => String(row.gsis_id) === String(audit.gsis_id) &&
       canonicalTeam(row.team) === team && Number(row.week) === Number(audit.week) &&
       Number(row.season) === 2026);
-    const rosterStatus = String(roster?.status || '').toUpperCase();
+    // Require the same player ID, team, week, and displayed name on the source
+    // roster before either an inactive-name match or an active-list complement.
+    if (!audit.gsis_id || !roster || normalizeName(roster.full_name) !== playerName) continue;
+    const isListedInactive = inactiveNames.includes(playerName);
+    const rosterStatus = String(roster.status || '').toUpperCase();
 
     const evidence = {
       source: report.source, sourceUrl: report.url, sourceTitle: report.title,
       sourceFetchedAt: report.fetchedAt, sourceSha256: report.sourceSha256,
       reportWeek: report.week, complete: true, rosterStatus: rosterStatus || null,
-      inactiveListsByTeam: report.inactiveByTeam,
+      inactiveListsByTeam: report.inactiveDisplayNamesByTeam || report.inactiveByTeam,
       inactiveCounts: report.inactiveCounts,
     };
     if (isListedInactive) {
