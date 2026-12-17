@@ -12,6 +12,10 @@ assert.equal(P.rawChanceOver('receiving_yards', 20, { last5: [10, 10, 20, 30, 40
   'pushes must be excluded from both side probabilities');
 assert.equal(P.rawChanceUnder('receiving_yards', 20, { last5: [10, 10, 20, 30, 40] }), 0.5,
   'under probability must exclude pushes rather than count them as wins');
+assert.equal(P.rawChanceOver('receiving_yards', 50, { last5: [null, 100] }), 0.6,
+  'unknown last-five entries must not be converted into zero-production games');
+assert.ok(Math.abs(P.anytimeTdChance({ last5: [null, 0, 0] }) - (1 / 3)) < 1e-12,
+  'unknown touchdown observations must not be counted as zero-touchdown games');
 assert.equal(P.anytimeTdChance({ last5: [0, 0, 0, 0, 0] }), 2 / 9,
   'TD probability must not be inferred as near-certain from a faulty mean');
 
