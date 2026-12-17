@@ -255,7 +255,7 @@ const report = {
             for (const game of row.gameLog || []) {
               const status = game.dataStatus || 'unknown';
               statusCounts[status] = (statusCounts[status] || 0) + 1;
-              if (status === 'missing' || status === 'unmapped_opportunity_player') {
+              if (['missing', 'unmapped_opportunity_player', 'missing_pbp_game', 'missing_source_stat_for_opportunity'].includes(status)) {
                 if (incompleteExamples.length < 40) incompleteExamples.push({
                   position, metric, team, game_id: game.game_id,
                   opportunityCount: game.opportunityCount, dataStatus: status
