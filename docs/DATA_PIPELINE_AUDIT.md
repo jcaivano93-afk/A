@@ -146,3 +146,16 @@ nflverse documents that PBP/player stats update after game windows and that stat
 ## Recommendation
 
 **Do not rewrite the entire app. Do not add more prediction features yet.** Keep nflverse and the current application shell. Repair the data contracts and joins first, then run the full source audit and publish a measurable coverage report. Replace only a component that fails its tests or cannot support the required temporal/identity semantics.
+
+## Test-suite status observed during this audit
+
+The focused command `npm run test:all` passed:
+- 6 existing pick-engine regression checks.
+- 1 new defensive missing-data regression check.
+
+The broader repository command `npm test` ran 46 tests and failed 3:
+1. `test/all-prop-markets.test.js`: expects a broad catalog including punting, tackles, TDs and defensive interceptions; current catalog does not contain all those markets.
+2. `test/defense-aggregation.test.js`: defensive sack-allowance assertion fails because the expected `ranks.LB.sacks.AAA` result is undefined.
+3. `test/prop-scope.test.js`: expects a broad candidate catalog including TDs, tackles, defensive interceptions, kicking/punting and longest-play markets; current catalog does not match those expectations.
+
+These failures expose a test/specification mismatch and a defensive-allowance defect that the focused tests did not cover. The two market-catalog failures also show that the active prop scope is not consistently represented in code and tests. They must be resolved deliberately against the user's latest scope before changing the catalog. The current branch run is the observed failure; a separate clean run on the unmodified main branch was not performed, so this audit does not label these as proven regressions introduced by the current branch.
