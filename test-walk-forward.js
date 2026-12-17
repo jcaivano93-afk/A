@@ -66,6 +66,9 @@ const report = WF.evaluateFrozenPredictions({
 assert.equal(WF.gradeSide(12, 10, 'over').status, 'hit');
 assert.equal(WF.gradeSide(8, 10, 'over').status, 'miss');
 assert.equal(WF.gradeSide(10, 10, 'under').status, 'push');
+assert.equal(WF.gradeSide(1, 0.5, 'yes').status, 'hit',
+  'yes-only anytime touchdown scorer picks must grade as positive scorer events');
+assert.equal(WF.gradeSide(0, 0.5, 'yes').status, 'miss');
 assert.equal(WF.gradeSide(null, 10, 'over').status, 'missing_actual');
 assert.equal(WF.majoritySide([1, 2, 9, 10], 5), null);
 assert.equal(WF.majoritySide([8, 9, 1], 5), 'over');
