@@ -10,6 +10,30 @@ const WF = require('./walk-forward');
 const { pregamePickView, isVerifiedFrozenMatchup } = require('./pregame-view');
 
 const OUT = path.join(__dirname, 'snapshot');
+
+// A target study is immutable during one snapshot build. Reuse it across both
+// team lineups and matchup-detail generation instead of rebuilding it per player.
+const TARGET_CONTEXT_CACHE = new Map();
+function cachedTargetData(gameId) {
+  if (TARGET_CONTEXT_CACHE.has(gameId)) return TARGET_CONTEXT_CACHE.get(gameId);
+  const context = targetContextForGame(gameId);
+  const snapsByPlayer = new Map();
+  for (const [priorGameId, rows] of Object.entries(context.snapsByGame || {})) {
+    for (const snap of rows || []) {
+      const playerId = String(snap.gsis_id || snap.player_id || '');
+      if (!playerId) continue;
+      if (!snapsByPlayer.has(playerId)) snapsByPlayer.set(playerId, []);
+      snapsByPlayer.get(playerId).push({ ...snap, _gameId: priorGameId });
+    }
+  }
+  for (const rows of snapsByPlayer.values()) {
+    rows.sort((a, b) => Date.parse(context.scheduleByGame[a._gameId]?.kickoff_iso || '') -
+      Date.parse(context.scheduleByGame[b._gameId]?.kickoff_iso || ''));
+  }
+  const value = { context, snapsByPlayer };
+  TARGET_CONTEXT_CACHE.set(gameId, value);
+  return value;
+}
 function write(rel, value) {
   const file = path.join(OUT, rel);
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -24,14 +48,10 @@ function phaseFor(w) {
 function lineup(gameId, team, week) {
   const game = STATE.SCHEDULE_BY_GAME[gameId];
   if (!game) throw new Error(`Unknown game ${gameId}`);
-  const context = targetContextForGame(gameId);
+  const { context, snapsByPlayer } = cachedTargetData(gameId);
   const roster = (STATE.WEEKLY_ROSTER_BY_GAME[gameId] || []).filter(r => r.team === team);
   return roster.map(r => {
-    const historicalSnaps = Object.entries(context.snapsByGame || {}).flatMap(([priorGameId, rows]) =>
-      (rows || []).filter(s => String(s.gsis_id || s.player_id || '') === String(r.gsis_id))
-        .map(s => ({ ...s, _gameId: priorGameId })))
-      .sort((a, b) => Date.parse(context.scheduleByGame[a._gameId]?.kickoff_iso || '') -
-        Date.parse(context.scheduleByGame[b._gameId]?.kickoff_iso || ''));
+    const historicalSnaps = snapsByPlayer.get(String(r.gsis_id)) || [];
     const latestSnap = historicalSnaps[historicalSnaps.length - 1] || null;
     const inj = G.reconcileInjury({ injuriesRows: STATE.INJURIES, rosterRows: STATE.ROSTERS,
       gsisId: r.gsis_id, week, kickoffIso: game.kickoff_iso });
@@ -203,7 +223,7 @@ async function main() {
         // corrections may have arrived after the target kickoff. Only create a
         // new detail for an upcoming/current target whose sources are all pregame.
         if (detail || Number(pick.week) !== STATE.CURRENT_WEEK) continue;
-        const targetContext = targetContextForGame(gameId);
+        const targetContext = cachedTargetData(gameId).context;
         const cutoff = targetContext.study?.pregameCutoff;
         if (!cutoff || String(cutoff.targetGameId) !== String(gameId) ||
             cutoff.sourceAsOfKickoff !== true ||
