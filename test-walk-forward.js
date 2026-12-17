@@ -42,6 +42,12 @@ const report = WF.evaluateFrozenPredictions({
       home_team: 'LLL', away_team: 'MMM', home_score: 10, away_score: 7, game_type: 'REG' },
     future: { game_id: 'future', kickoff_iso: '2026-09-26T17:00:00.000Z',
       home_team: 'NNN', away_team: 'OOO', home_score: 10, away_score: 7, game_type: 'REG' },
+    emptyScore: { game_id: 'emptyScore', kickoff_iso: '2026-09-27T17:00:00.000Z',
+      home_team: 'PPP', away_team: 'QQQ', home_score: '', away_score: '', game_type: 'REG' },
+    nullScore: { game_id: 'nullScore', kickoff_iso: '2026-09-28T17:00:00.000Z',
+      home_team: 'RRR', away_team: 'SSS', home_score: null, away_score: 0, game_type: 'REG' },
+    zeroScore: { game_id: 'zeroScore', kickoff_iso: '2026-09-29T17:00:00.000Z',
+      home_team: 'TTT', away_team: 'UUU', home_score: 0, away_score: 0, game_type: 'REG' },
   },
   frozenEntriesByGame: {
     target: { frozenAt: '2026-09-20T15:10:00.000Z', pick: frozen },
@@ -67,19 +73,26 @@ assert.equal(WF.gradeSide(12, 10, 'over').status, 'hit');
 assert.equal(WF.gradeSide(8, 10, 'over').status, 'miss');
 assert.equal(WF.gradeSide(10, 10, 'under').status, 'push');
 assert.equal(WF.gradeSide(null, 10, 'over').status, 'missing_actual');
+assert.equal(WF.hasFinalScore({ home_score: '', away_score: '' }), false,
+  'empty score strings are not final scores');
+assert.equal(WF.hasFinalScore({ home_score: null, away_score: 0 }), false,
+  'one missing score means the game is not final');
+assert.equal(WF.hasFinalScore({ home_score: 0, away_score: 0 }), true,
+  'a real 0-0 final score is valid');
 assert.equal(WF.majoritySide([1, 2, 9, 10], 5), null);
 assert.equal(WF.majoritySide([8, 9, 1], 5), 'over');
 
 assert.equal(report.method, 'frozen_pregame_historical_only_walk_forward_v1');
 assert.equal(report.probabilityStatus, 'not_calibrated');
 assert.equal(report.thresholdStatus, 'model_reference_threshold_not_sportsbook_line');
-assert.equal(report.coverage.completedGames, 7);
+assert.equal(report.coverage.completedGames, 8,
+  'empty and null scores are excluded, while a valid 0-0 final is included');
 assert.equal(report.coverage.frozenPredictionGames, 5);
 assert.equal(report.coverage.verifiedPregameGames, 2);
 assert.equal(report.coverage.unverifiedPregameGames, 2);
 assert.equal(report.coverage.cutoffLeakageViolations, 1);
 assert.equal(report.coverage.postKickoffPredictionViolations, 0);
-assert.equal(report.coverage.completedGamesWithoutFrozenPrediction, 3);
+assert.equal(report.coverage.completedGamesWithoutFrozenPrediction, 4);
 assert.equal(report.coverage.frozenGamesWithoutPick, 1);
 assert.equal(report.coverage.pendingGames, 1);
 assert.equal(report.coverage.candidateRecords, 5);
@@ -101,4 +114,11 @@ assert.equal(report.byPropSide['receiving_yards|over'].candidates, 2);
 assert.equal(WF.validPregameSnapshot('target', targetGame, frozen, '2026-09-20T18:00:00.000Z', { prior: priorGame }).reason,
   'frozen_prediction_not_created_before_kickoff');
 assert.ok(report.notes.some(note => note.includes('not sportsbook lines')));
+const blankHistory = { game_id: 'blankHistory', kickoff_iso: '2026-09-19T17:00:00.000Z',
+  home_score: '', away_score: '', game_type: 'REG' };
+assert.equal(WF.validPregameSnapshot('target', targetGame,
+  { ...frozen, pregameCutoff: { ...frozen.pregameCutoff, eligibleGameIds: ['blankHistory'] } },
+  '2026-09-20T15:10:00.000Z', { prior: priorGame, blankHistory }).reason,
+  'historical_cutoff_contains_future_incomplete_or_non_regular_game',
+  'blank-score historical games cannot enter a verified pregame cutoff');
 console.log('PASS frozen-pregame walk-forward baseline grading, cutoff integrity, and comparator tests');

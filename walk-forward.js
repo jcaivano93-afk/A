@@ -25,6 +25,10 @@ function majoritySide(values, threshold) {
   return over === under ? null : over > under ? 'over' : 'under';
 }
 
+function hasFinalScore(game) {
+  return knownNumber(game?.home_score) && knownNumber(game?.away_score);
+}
+
 function seasonMajoritySide(candidate) {
   const over = candidate.evidence?.over?.season?.rate;
   const under = candidate.evidence?.under?.season?.rate;
@@ -51,8 +55,7 @@ function validPregameSnapshot(gameId, game, pick, frozenAt, scheduleByGame) {
   for (const historicalId of cutoff.eligibleGameIds) {
     const historical = scheduleByGame[historicalId];
     const historicalKickoff = Date.parse(historical?.kickoff_iso || '');
-    const complete = historical?.home_score !== null && historical?.home_score !== undefined &&
-      historical?.away_score !== null && historical?.away_score !== undefined;
+    const complete = hasFinalScore(historical);
     const regularSeason = String(historical?.season_type || historical?.game_type || 'REG').toUpperCase() === 'REG';
     if (String(historicalId) === String(gameId) || !historical || !Number.isFinite(historicalKickoff) ||
         historicalKickoff >= targetKickoff || !complete || !regularSeason) {
@@ -105,8 +108,7 @@ function evaluateFrozenPredictions({ scheduleByGame = {}, frozenEntriesByGame = 
 
   for (const game of games) {
     const gameId = String(game.game_id || '');
-    const isFinal = game.home_score !== null && game.home_score !== undefined &&
-      game.away_score !== null && game.away_score !== undefined;
+    const isFinal = hasFinalScore(game);
     if (isFinal) coverage.completedGames++;
 
     if (!Object.prototype.hasOwnProperty.call(frozenEntriesByGame, gameId)) {
@@ -222,4 +224,4 @@ function evaluateFrozenPredictions({ scheduleByGame = {}, frozenEntriesByGame = 
   };
 }
 
-module.exports = { METHODS, gradeSide, majoritySide, validPregameSnapshot, summarize, evaluateFrozenPredictions };
+module.exports = { METHODS, gradeSide, majoritySide, hasFinalScore, validPregameSnapshot, summarize, evaluateFrozenPredictions };
