@@ -127,7 +127,7 @@ function candidateEvidence({ tendency, studyPlayer, prop, threshold }) {
   };
 }
 
-function buildCandidate({ player, prop, studyPlayer, propTrust, injury, defenseRankByProp, gameCtx, tdContext, opponentTeam, weights }) {
+function buildCandidate({ player, prop, studyPlayer, propTrust, injury, defenseRankByProp, gameCtx, tdContext, opponentTeam, weights, skipGoodUpto = false }) {
   const tendency = studyPlayer.tendencies[prop];
   if (!tendency || tendency.n < 4) return null;
   const recent = (tendency.last5 || []).filter(isKnownNumber).map(Number);
@@ -172,11 +172,11 @@ function buildCandidate({ player, prop, studyPlayer, propTrust, injury, defenseR
   const chanceUnder = rawUnder;
   const recommendedSide = chance >= chanceUnder ? 'over' : 'under';
   const bestSideChance = Math.max(chance, chanceUnder);
-  const goodUpto = findGoodUpto(prop, tAdj, propTrust);
+  const goodUpto = skipGoodUpto ? null : findGoodUpto(prop, tAdj, propTrust);
   return { player, prop, usualNumber: usual, chance: +chance.toFixed(3), chanceUnder: +chanceUnder.toFixed(3), recommendedSide, bestSideChance: +bestSideChance.toFixed(3), projection: +projection.toFixed(2), goodUpto, evidence, label: labelFor(bestSideChance), last5: tendency.last5, seasonMean: tendency.mean, last5Mean: tendency.last5Mean, n: tendency.n, trend: tendency.trend, roleChange: tendency.roleChange, defenseRank, ...helpsAndHurts({ player, tendency, prop, defenseRank, injury, gameCtx }) };
 }
 
-function pickGame({ gameId, study, propTrust, eligiblePlayers, gameCtx, tdContext, weights, pbpByGame, ftnByGame, playersByGsis }) {
+function pickGame({ gameId, study, propTrust, eligiblePlayers, gameCtx, tdContext, weights, pbpByGame, ftnByGame, playersByGsis, skipGoodUpto = false }) {
   const candidates = [];
   for (const e of eligiblePlayers) {
     if (isExcludedPlayer(e)) continue;
@@ -192,7 +192,7 @@ function pickGame({ gameId, study, propTrust, eligiblePlayers, gameCtx, tdContex
         injury: e.injury,
         defenseRankByProp: study.defenseRanks?.[sp.position]?.[prop]?.[opponentTeam] ?? sp.recentGames[0]?.defenseRanks?.[prop] ?? null,
         gameCtx, tdContext, opponentTeam,
-        weights: weights || require('./tuning').DEFAULT_WEIGHTS,
+        weights: weights || require('./tuning').DEFAULT_WEIGHTS, skipGoodUpto,
       });
       if (c) candidates.push(c);
     }
