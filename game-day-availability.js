@@ -172,10 +172,10 @@ async function resolveGameDayAvailability({ game, week, audits, rosterRows, kick
   try {
     const rss = await fetchImpl(rssUrl, { signal: AbortSignal.timeout(12000), headers: { 'User-Agent': 'GridironEdge/1.0 (official game-day availability)' } });
     if (!rss.ok) throw new Error('Google News RSS HTTP ' + rss.status);
-    const results = News.parseRss(await rss.text()).filter(item => {
-      try { const host = new URL(item.url).hostname.toLowerCase().replace(/^www\./, ''); return host === 'nfl.com' || host.endsWith('.nfl.com'); }
-      catch { return false; }
-    }).filter(item => /inactive/i.test(item.title)).slice(0, 6);
+    const results = News.parseRss(await rss.text())
+      .filter(item => /inactive/i.test(item.title))
+      .sort((a, b) => Number(/nfl\\.com/i.test(b.source || '')) - Number(/nfl\\.com/i.test(a.source || '')))
+      .slice(0, 8);
     for (const item of results) {
       const response = await fetchImpl(item.url, { redirect: 'follow', signal: AbortSignal.timeout(12000),
         headers: { 'User-Agent': 'Mozilla/5.0 (compatible; GridironEdge/1.0)' } });
