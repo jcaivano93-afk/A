@@ -101,8 +101,8 @@ assert.equal(participation.summary.snapRowsWithPlayerId, 1);
 assert.equal(participation.summary.boxScoreRowsWithPlayerId, 1);
 
 const depthAudit = H.auditDepthChartLinkage([
-  { gsis_id: 'p1', position: 'WR', full_name: 'Player One' },
-  { gsis_id: 'p2', position: 'TE', full_name: 'Player Two' },
+  { gsis_id: 'p1', position: 'WR', team: 'SF', full_name: 'Player One' },
+  { gsis_id: 'p2', position: 'TE', team: 'SF', full_name: 'Player Two' },
 ], [
   { player_gsis_id: 'p1', pos_abb: 'WR', pos_rank: 1, team: 'SF', week: 1 },
   { player_gsis_id: 'p2', pos_abb: 'RB', pos_rank: 2, team: 'SF', week: 1 },
