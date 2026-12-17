@@ -11,7 +11,7 @@ const TEAM_ALIASES = { LA: 'LAR', STL: 'LAR', WSH: 'WAS', JAC: 'JAX', OAK: 'LV',
 function canonicalTeam(value) { const team = String(value || '').toUpperCase(); return TEAM_ALIASES[team] || team; }
 
 const POLL_SLOT_MS = 15 * 60 * 1000;
-const SEARCH_LEAD_MS = 105 * 60 * 1000;
+const SEARCH_LEAD_MS = 90 * 60 * 1000;
 const MIN_INACTIVES_PER_TEAM = 5;
 
 function normalizeName(value) {
