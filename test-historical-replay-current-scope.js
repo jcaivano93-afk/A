@@ -122,7 +122,7 @@ const sourceBundle = {
   ],
 };
 const bundledDepthAudit = H.buildDepthChartLinkageAudit(sourceBundle);
-assert.equal(bundledDepthAudit.rosters.rows, 1, 'only Weeks 1–14 raw roster rows enter the audit');
+assert.equal(bundledDepthAudit.weeklyRoster.rows, 1, 'only Weeks 1–14 raw roster rows enter the audit');
 assert.equal(bundledDepthAudit.depthCharts.rows, 1, 'only Weeks 1–14 raw depth-chart rows enter the audit');
 assert.equal(bundledDepthAudit.join.exactMatchesWithNumericRank, 1,
   'report audit receives and joins the raw source bundle');
