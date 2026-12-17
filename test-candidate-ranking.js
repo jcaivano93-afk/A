@@ -1,6 +1,6 @@
 'use strict';
 const assert = require('node:assert/strict');
-const { wilsonLowerBound, sideEvidence, rankCandidates, rankWithinComparableGroups } = require('./candidate-ranking');
+const { wilsonLowerBound, wilsonUpperBound, sideEvidence, rankCandidates, rankWithinComparableGroups, rankAgainstHistoricalBaseline } = require('./candidate-ranking');
 const P = require('./picks');
 const T = require('./tuning');
 
@@ -44,6 +44,29 @@ assert.equal(grouped.find(x => x.player.name === 'WR B').rankingGroup, 'WR|recei
 assert.equal(grouped.find(x => x.player.name === 'WR C').rankingGroup, 'WR|longest_reception|over');
 assert.equal(grouped.filter(x => x.historicalEvidenceRank === 1).length, 2,
   'distinct prop markets must not be collapsed into one global winner');
+
+assert.ok(wilsonUpperBound(20, 50) > 20 / 50);
+const baseline = new Map([
+  ['WR|receiving_yards|over', { hits: 20, n: 50 }],
+]);
+const relative = rankAgainstHistoricalBaseline([
+  { player: { name: 'Strong', position: 'WR' }, position: 'WR', prop: 'receiving_yards',
+    recommendedSide: 'over',
+    evidence: { over: { recent: { wilsonLower: 0.72 }, season: { wilsonLower: 0.68 } } } },
+  { player: { name: 'Weak', position: 'WR' }, position: 'WR', prop: 'receiving_yards',
+    recommendedSide: 'over',
+    evidence: { over: { recent: { wilsonLower: 0.42 }, season: { wilsonLower: 0.39 } } } },
+  { player: { name: 'No Baseline', position: 'WR' }, position: 'WR', prop: 'longest_reception',
+    recommendedSide: 'over',
+    evidence: { over: { recent: { wilsonLower: 0.9 }, season: { wilsonLower: 0.9 } } } },
+], baseline);
+assert.equal(relative.find(x => x.player.name === 'Strong').candidateRank, 1);
+assert.ok(relative.find(x => x.player.name === 'Strong').conservativeEdge > 0);
+assert.equal(relative.find(x => x.player.name === 'Weak').candidateRank, null);
+assert.equal(relative.find(x => x.player.name === 'Weak').rankingStatus, 'no_positive_conservative_edge');
+assert.equal(relative.find(x => x.player.name === 'No Baseline').candidateRank, null);
+assert.equal(relative.find(x => x.player.name === 'No Baseline').rankingStatus, 'insufficient_comparable_baseline');
+
 
 const lowVolume = P.buildCandidate({
   player: { gsis_id: 'low-volume-qb', full_name: 'Low Volume QB', position: 'QB', team: 'AAA' },
