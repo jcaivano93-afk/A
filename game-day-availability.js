@@ -159,7 +159,7 @@ async function resolveGameDayAvailability({ game, week, audits, rosterRows, kick
   const awayName = Adjudication.TEAM_NAMES[awayTeam]?.[0];
   if (!gameId || !homeName || !awayName) return { searched: false, reason: 'missing_game_identity' };
 
-  const actualQuery = `site:nfl.com/news "Week ${Number(week)} inactives" "${awayName}" "${homeName}"`;
+  const actualQuery = `site:nfl.com/news inactives "Week ${Number(week)}" "${awayName}" "${homeName}"`;
   const pollSlot = Math.floor(now / POLL_SLOT_MS);
   const queryKey = actualQuery + ' poll-slot:' + pollSlot;
   const cached = G.state.searchLog.find(row => row.gameId === gameId && row.query === queryKey && row.accepted);
