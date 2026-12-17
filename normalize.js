@@ -88,9 +88,65 @@ function normalizeStats(rows) {
 function normalizePbp(rows) {
   return rows.map(p => { if (p.runner_player_id == null && p.rusher_player_id != null) p.runner_player_id = p.rusher_player_id; return p; });
 }
-function normalizeSnaps(rows) {
-  return rows.map(r => {
-    if (r.gsis_id == null && r.player_id != null) r.gsis_id = r.player_id;
+function cleanId(value) {
+  return value == null ? null : String(value).trim() || null;
+}
+
+function buildPfrToGsis(players = []) {
+  const map = new Map();
+  const ambiguous = new Set();
+  for (const player of players || []) {
+    const pfrId = cleanId(player?.pfr_id);
+    const gsisId = cleanId(player?.gsis_id);
+    if (!pfrId || !gsisId || ambiguous.has(pfrId)) continue;
+    const existing = map.get(pfrId);
+    if (existing && existing !== gsisId) {
+      map.delete(pfrId);
+      ambiguous.add(pfrId);
+    } else {
+      map.set(pfrId, gsisId);
+    }
+  }
+  return { map, ambiguous };
+}
+
+function normalizeSnaps(rows, players = []) {
+  const { map: pfrToGsis, ambiguous: ambiguousPfrIds } = buildPfrToGsis(players);
+  return rows.map(source => {
+    const r = { ...source };
+    const pfrId = cleanId(r.pfr_player_id || r.pfr_id);
+    const directGsisId = cleanId(r.gsis_id || r.player_id);
+    let gsisId = directGsisId;
+    let identityMatchStatus = 'missing_player_id';
+
+    if (directGsisId && pfrId) {
+      if (ambiguousPfrIds.has(pfrId)) {
+        identityMatchStatus = 'direct_gsis_id_ambiguous_pfr_reference';
+      } else if (pfrToGsis.has(pfrId) && pfrToGsis.get(pfrId) !== directGsisId) {
+        identityMatchStatus = 'pfr_gsis_conflict';
+        gsisId = null;
+        r.reported_gsis_id = directGsisId;
+      } else if (pfrToGsis.has(pfrId)) {
+        identityMatchStatus = 'direct_gsis_id_confirmed';
+      } else {
+        identityMatchStatus = 'direct_gsis_id_unverified_pfr_reference';
+      }
+    } else if (directGsisId) {
+      identityMatchStatus = 'direct_gsis_id';
+    } else if (pfrId && ambiguousPfrIds.has(pfrId)) {
+      identityMatchStatus = 'ambiguous_pfr_id';
+    } else if (pfrId && pfrToGsis.has(pfrId)) {
+      gsisId = pfrToGsis.get(pfrId);
+      identityMatchStatus = 'crosswalked_pfr_id';
+    } else if (pfrId) {
+      identityMatchStatus = 'unmatched_pfr_id';
+    }
+
+    if (gsisId) r.gsis_id = gsisId;
+    else delete r.gsis_id;
+    if (pfrId) r.pfr_id = pfrId;
+    r.identity_match_status = identityMatchStatus;
+
     if (r.position) r.position = normalizePosition(r.position);
     if (r.snap_share == null) {
       const position = String(r.position || '').toUpperCase();
@@ -155,7 +211,7 @@ function normalizeRosters({ rosters, depthCharts, week, kickoffIso }) {
     return { ...r, depth_rank: Number.isFinite(rank) ? rank : null };
   });
 }
-function loadAll({ stats_player, pbp, snap_counts, schedules, weekly_rosters, depth_charts, week, kickoffIso }) {
-  return { stats_player: normalizeStats(stats_player), pbp: normalizePbp(pbp), snap_counts: normalizeSnaps(snap_counts), schedules: normalizeSchedules(schedules), weekly_rosters: normalizeRosters({ rosters: weekly_rosters, depthCharts: depth_charts, week, kickoffIso }) };
+function loadAll({ stats_player, pbp, snap_counts, schedules, weekly_rosters, depth_charts, players = [], week, kickoffIso }) {
+  return { stats_player: normalizeStats(stats_player), pbp: normalizePbp(pbp), snap_counts: normalizeSnaps(snap_counts, players), schedules: normalizeSchedules(schedules), weekly_rosters: normalizeRosters({ rosters: weekly_rosters, depthCharts: depth_charts, week, kickoffIso }) };
 }
-module.exports = { loadAll, normalizeStats, normalizePbp, normalizeSnaps, normalizeSchedules, normalizeRosters, STAT_MAP };
+module.exports = { loadAll, normalizeStats, normalizePbp, normalizeSnaps, normalizeSchedules, normalizeRosters, buildPfrToGsis, STAT_MAP };
