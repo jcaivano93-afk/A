@@ -231,7 +231,9 @@ async function buildPicksForWeek(week) {
     const gameStudy = targetContext.study;
     const universe = buildPregameBettingUniverse({ roster: sourceRoster,
       snapsByGame: targetContext.snapsByGame, scheduleByGame: STATE.SCHEDULE_BY_GAME,
-      statsByGame, kickoffIso: g.kickoff_iso, excludePlayer: isExcludedPlayer });
+      statsByGame, kickoffIso: g.kickoff_iso, excludePlayer: isExcludedPlayer,
+      availabilityForPlayer: player => G.reconcileInjury({ injuriesRows: STATE.INJURIES,
+        rosterRows: STATE.ROSTERS, gsisId: player.gsis_id, week, kickoffIso: g.kickoff_iso }) });
     const roster = universe.players;
     for (const key of Object.keys(universeDiagnostics)) universeDiagnostics[key] += universe.summary[key] || 0;
     if (gameStudy?.pregameCutoff?.sourceAsOfKickoff !== true) {
