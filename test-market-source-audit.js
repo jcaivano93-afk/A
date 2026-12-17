@@ -32,7 +32,7 @@ assert.equal(passPlayers.qb.tendencies.longest_pass, undefined,
 const actual = actualValueForProp({ prop: 'longest_rush', playerId: 'qb',
   statRow: { game_id: 'g1', stats: { rush_attempts: 1 } },
   pbpRows: [
-    { game_id: 'g1', rusher_player_id: 'qb', play_type: 'run', rush_attempt: 1, yards_gained: 8 },
+    { game_id: 'g1', rusher_player_id: 'qb', play_type: 'run', rush_attempt: 1, no_play: 0, yards_gained: 8 },
     { game_id: 'g1', rusher_player_id: 'qb', play_type: 'run', rush_attempt: 0, yards_gained: 99 },
   ] });
 assert.equal(actual, 8, 'grading must use explicit rush_attempt when available');
@@ -46,11 +46,13 @@ const sourceAudit = buildMarketValueSourceAudit({
     { gsis_id: 'k', game_id: 'g1', week: 1, position: 'K', fg_made: 2, fg_att: 3, stats: { fg_made: 2, fg_attempts: 3 } },
   ],
   pbp: [
-    { game_id: 'g1', rusher_player_id: 'qb', rush_attempt: 1, play_type: 'run', yards_gained: 8 },
+    { game_id: 'g1', rusher_player_id: 'qb', rush_attempt: 1, no_play: 0, play_type: 'run', yards_gained: 8 },
     { game_id: 'g1', passer_player_id: 'qb', complete_pass: 1, yards_gained: 10 },
   ],
 });
 assert.equal(sourceAudit.playByPlay.longest_rush.reconciled, 1);
+assert.equal(sourceAudit.rushAttemptDiagnostics.rowsWithRushAttemptField, 2);
+assert.equal(sourceAudit.rushAttemptDiagnostics.officialRushAttemptPlays, 1);
 assert.equal(sourceAudit.playByPlay.longest_pass.reconciled, 1);
 assert.equal(sourceAudit.boxScore.sacks.exactMatches, 1);
 assert.equal(sourceAudit.boxScore.fg_made.exactMatches, 1);
@@ -63,3 +65,30 @@ const mismatch = buildMarketValueSourceAudit({
 });
 assert.equal(mismatch.playByPlay.longest_rush.countMismatch, 1);
 console.log('PASS market source reconciliation tests');
+
+const kneelPlayers = { qb: { position: 'QB', tendencies: {}, fullGames: [
+  { game_id: 'kneel', week: 1, stats: { rush_attempts: 2 } },
+] } };
+S.buildLongestPlayTendencies({ players: kneelPlayers, cutoffWeek: 1, pbp: [
+  { game_id: 'kneel', week: 1, play_type: 'qb_kneel', qb_kneel: 1,
+    rush_attempt: 1, passer_player_id: 'qb', yards_gained: -1 },
+  { game_id: 'kneel', week: 1, play_type: 'run', rush_attempt: 1,
+    rusher_player_id: 'qb', yards_gained: 7 },
+  { game_id: 'kneel', week: 1, play_type: 'run', rush_attempt: 1,
+    no_play: 1, rusher_player_id: 'qb', yards_gained: 99 },
+] });
+assert.equal(kneelPlayers.qb.tendencies.longest_rush.n, 1);
+assert.equal(kneelPlayers.qb.tendencies.longest_rush.last5[0], 7,
+  'kneels reconcile official carry counts but a no-play rush must not affect longest rush');
+
+const kneelActual = actualValueForProp({ prop: 'longest_rush', playerId: 'qb',
+  statRow: { game_id: 'kneel', stats: { rush_attempts: 2 } },
+  pbpRows: [
+    { game_id: 'kneel', play_type: 'qb_kneel', qb_kneel: 1, rush_attempt: 1,
+      passer_player_id: 'qb', yards_gained: -1 },
+    { game_id: 'kneel', play_type: 'run', rush_attempt: 1, rusher_player_id: 'qb',
+      yards_gained: 7 },
+    { game_id: 'kneel', play_type: 'run', rush_attempt: 1, no_play: 1,
+      rusher_player_id: 'qb', yards_gained: 99 },
+  ] });
+assert.equal(kneelActual, 7);
