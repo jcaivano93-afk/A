@@ -11,6 +11,8 @@ const candidate = (side = 'over') => ({
   evidence: { over: { season: { rate: 0.6 } }, under: { season: { rate: 0.4 } } },
 });
 assert.equal(H.gradeCandidate(candidate('over'), 60).model_recommended.status, 'hit');
+assert.equal(H.gradeCandidate({ ...candidate('over'), recommendedSide: 'yes' }, 1).model_recommended.status, 'hit',
+  'historical replay must grade anytime-TD yes as a scorer event');
 assert.equal(H.gradeCandidate(candidate('over'), 60).always_under.status, 'miss');
 assert.equal(H.gradeCandidate(candidate('over'), 40).always_under.status, 'hit');
 assert.equal(H.gradeCandidate(candidate('under'), 60).model_recommended.status, 'miss');
