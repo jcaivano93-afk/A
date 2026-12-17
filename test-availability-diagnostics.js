@@ -30,7 +30,7 @@ assert.deepEqual(summary.byRosterRecord, { found: 5, missing: 0 });
 assert.deepEqual(summary.byTeam, { TB: 2, NO: 3 });
 assert.deepEqual(summary.byPosition, { WR: 1, RB: 1, QB: 1, TE: 1, DE: 1 });
 assert.equal(summary.unknownPlayers.length, 2);
-assert.equal(summary.unknownPlayers[0].reason, 'no_injury_record');
-assert.equal(summary.unknownPlayers[1].reportStatus, 'Not Submitted');
+assert.equal(summary.unknownPlayers.find(p => p.gsis_id === 'p1').reason, 'no_injury_record');
+assert.equal(summary.unknownPlayers.find(p => p.gsis_id === 'p2').reportStatus, 'Not Submitted');
 
 console.log('PASS reason-level availability diagnostics');
