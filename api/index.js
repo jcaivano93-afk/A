@@ -35,6 +35,9 @@ function filterSnapshotPayload(key, payload) {
     const props = (payload?.props || []).map(cleanActiveCandidate).filter(Boolean);
     return { ...payload, total: props.length, props };
   }
+  if (key.startsWith('matchups/')) {
+    return { ...payload, pick: activePick(payload?.pick) };
+  }
   if (key.startsWith('games/')) {
     const games = (payload?.games || []).map(game => ({
       ...game, bestPick: cleanActiveCandidate(game.bestPick),
