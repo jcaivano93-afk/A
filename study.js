@@ -109,8 +109,12 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek, pbp, playersPos 
   // exists. A missing position/game EPA value is a verified zero only when
   // PBP confirms that the position had no qualifying opportunities.
   const addEpaOpportunity = (play, metric, id) => {
-    if (!id || !play?.game_id || !play?.posteam) return;
+    if (!play?.game_id) return;
     const gameId = String(play.game_id);
+    if (!id || !play.posteam) {
+      epaUnmappedOpportunityGames.add(`${gameId}|${metric}`);
+      return;
+    }
     const playerId = String(id);
     const rawPos = playerPositionByGame.get(`${gameId}|${playerId}`) || playerPosition.get(playerId);
     if (!rawPos) {
@@ -234,7 +238,8 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek, pbp, playersPos 
               allowed, opportunityCount,
               dataStatus: zeroOpportunity ? 'verified_zero_opportunity'
                 : hasValue(g) ? 'verified'
-                  : hasUnmappedEvents ? 'unmapped_opportunity_player' : 'missing',
+                  : hasUnmappedEvents ? 'unmapped_opportunity_player'
+                    : isEpa && opportunityCount > 0 ? 'missing_source_stat_for_opportunity' : 'missing',
             };
           }),
           missingGames: (missingGames[team] || []).slice(),
