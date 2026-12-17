@@ -32,9 +32,9 @@ const split = H.groupedSummaries([
 assert.equal(split.over.allCandidates.hits, 1);
 assert.equal(split.under.allCandidates.misses, 1);
 
-const target = { game_id: 'target', kickoff_iso: '2026-10-01T17:00:00Z',
+const target = { game_id: 'target', week: 4, kickoff_iso: '2026-10-01T17:00:00Z',
   home_score: 20, away_score: 17, game_type: 'REG' };
-const prior = { game_id: 'prior', kickoff_iso: '2026-09-25T17:00:00Z',
+const prior = { game_id: 'prior', week: 3, kickoff_iso: '2026-09-25T17:00:00Z',
   home_score: 14, away_score: 10, game_type: 'REG' };
 const sameWeekEarlier = { game_id: 'sameEarlier', week: 4, kickoff_iso: '2026-10-01T13:00:00Z',
   home_score: 14, away_score: 10, game_type: 'REG' };
@@ -54,6 +54,18 @@ assert.throws(() => H.assertCutoff(target, target, { prior, target }, {
   targetGameId: 'target', targetKickoffIso: target.kickoff_iso,
   eligibleGameIds: ['target'],
 }), /ineligible game/);
+assert.throws(() => H.assertCutoff(target, target, { prior, target, sameEarlier: sameWeekEarlier }, {
+  targetGameId: 'target', targetKickoffIso: target.kickoff_iso,
+  cutoffWeek: 4, eligibleGameIds: ['sameEarlier'],
+}), /ineligible game/);
+const holdoutTarget = { ...target, game_id: 'holdout', week: 11,
+  kickoff_iso: '2026-11-15T18:00:00Z' };
+const holdoutLeak = { ...prior, game_id: 'week11prior', week: 11,
+  kickoff_iso: '2026-11-15T13:00:00Z' };
+assert.throws(() => H.assertCutoff(holdoutTarget, holdoutTarget,
+  { week11prior: holdoutLeak }, { targetGameId: 'holdout',
+    targetKickoffIso: holdoutTarget.kickoff_iso, cutoffWeek: 10,
+    eligibleGameIds: ['week11prior'] }), /ineligible game/);
 assert.throws(() => H.assertCutoff(target, target, { prior, target,
   future: { game_id: 'future', kickoff_iso: '2026-10-02T17:00:00Z', home_score: 1, away_score: 0, game_type: 'REG' } }, {
   targetGameId: 'target', targetKickoffIso: target.kickoff_iso,
