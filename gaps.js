@@ -17,26 +17,30 @@ function resolveDepthChart(dcRows, { week, kickoffIso }) {
   const snapshotDt = before.length ? new Date(Math.max(...before.map(r => new Date(r.dt).getTime()))).toISOString() : null;
   return { rows: Array.from(latest.values()).map(({ _t, ...r }) => r), snapshotDt, stale: !snapshotDt, reason: snapshotDt ? 'pre-kickoff snapshot used' : 'no pre-kickoff snapshot' };
 }
-function reconcileInjury({ injuriesRows, rosterRows, gsisId, week }) {
-  const inj = (injuriesRows || []).find(r => r.gsis_id === gsisId && Number(r.week) === week && Number(r.season) === 2026);
-  const ros = (rosterRows || []).find(r => r.gsis_id === gsisId && Number(r.week) === week && Number(r.season) === 2026);
-  const report = inj && inj.report_status ? String(inj.report_status).trim() : null;
-  const game = ros && ros.game_status ? String(ros.game_status).trim() : null;
+function reconcileInjury({ injuriesRows, rosterRows, gsisId, week, kickoffIso }) {
+  const kickoff = kickoffIso ? new Date(kickoffIso).getTime() : NaN;
+  const matching = Number.isFinite(kickoff) ? (injuriesRows || []).filter(row =>
+    String(row.gsis_id) === String(gsisId) && Number(row.week) === Number(week) &&
+    Number(row.season) === 2026 && row.date_modified &&
+    Number.isFinite(new Date(row.date_modified).getTime()) &&
+    new Date(row.date_modified).getTime() < kickoff
+  ).sort((a, b) => new Date(b.date_modified) - new Date(a.date_modified)) : [];
+  const inj = matching[0] || null;
+  const report = inj?.report_status ? String(inj.report_status).trim() : null;
   const normalize = value => String(value || '').toLowerCase().replace(/[ _-]+/g, ' ').trim();
-  const r = normalize(report), g = normalize(game), rosterStatus = normalize(ros?.status);
+  const r = normalize(report);
   const outStatuses = new Set(['out', 'ir', 'injured reserve', 'pup', 'suspended', 'doubtful', 'inactive']);
-  const rosterUnavailableStatuses = new Set(['inactive', 'injured reserve', 'ir', 'pup', 'suspended']);
-  const activeStatuses = new Set(['active', 'activated', 'available']);
-  const isOut = outStatuses.has(g) || outStatuses.has(r) || rosterUnavailableStatuses.has(rosterStatus);
-  // Weekly-roster status is a roster classification, not a game-day inactive list.
-  // Even 'Active' there cannot establish that the player is active for kickoff.
-  const isActive = activeStatuses.has(g) || (!report && activeStatuses.has(r));
-  const status = isOut ? 'out' : (isActive ? 'available' : (r === 'questionable' || g === 'questionable' ? 'questionable' : 'unknown'));
-  const label = status === 'out' ? (g === 'inactive' ? 'inactive' : (r === 'doubtful' ? 'doubtful' : 'out'))
-    : status === 'available' ? 'verified active' : status === 'questionable' ? 'questionable' : 'status unknown';
-  return { playable: status === 'available' ? true : (status === 'out' ? false : null), status, label, report, game, rosterStatus: ros?.status || null,
-    source: report ? 'injuries' : (game ? 'weekly_rosters' : 'none'),
-    injuryRecordFound: Boolean(inj), rosterRecordFound: Boolean(ros) };
+  const status = outStatuses.has(r) ? 'out' : (r === 'questionable' ? 'questionable' : 'unknown');
+  const label = status === 'out' ? (r === 'doubtful' ? 'doubtful' : 'out')
+    : status === 'questionable' ? 'questionable' : 'status unknown';
+  // Weekly-roster status is not a game-day inactive list. It is retained only
+  // as context and never promotes a player to active or clears a medical hold.
+  const ros = (rosterRows || []).find(row => String(row.gsis_id) === String(gsisId) &&
+    Number(row.week) === Number(week) && Number(row.season) === 2026) || null;
+  return { playable: status === 'out' ? false : null, status, label, report,
+    game: null, rosterStatus: ros?.status || null, source: inj ? 'injuries' : 'none',
+    injuryRecordFound: Boolean(inj), rosterRecordFound: Boolean(ros),
+    dateModified: inj?.date_modified || null };
 }
 function detectNextWeek(scoreboardJson) {
   const weeks = new Map();
