@@ -1,0 +1,549 @@
+'use strict';
+
+// Retrospective reconstruction only. This report is deliberately separate from
+// automation.js and walk-forward.js: it never creates or mutates frozen picks.
+const fs = require('fs');
+const path = require('path');
+const N = require('./normalize');
+const S = require('./study');
+const G = require('./gaps');
+const P = require('./picks');
+const WF = require('./walk-forward');
+const PlayerAudit = require('./player-audit');
+const { isExcludedPlayer, isAllowedActiveResearchPropForPosition } = require('./prop-catalog');
+const { DEFAULT_WEIGHTS } = require('./tuning');
+const { wilsonLowerBound, rankCandidates } = require('./candidate-ranking');
+
+const DATA = path.join(__dirname, 'data');
+const OUT = path.join(__dirname, 'historical-replay');
+const FIRST_WEEK = 1;
+const LAST_WEEK = 14;
+const HOLDOUT_START_WEEK = 11;
+const HOLDOUT_END_WEEK = 14;
+
+function read(name) {
+  return JSON.parse(fs.readFileSync(path.join(DATA, name + '.json'), 'utf8'));
+}
+function groupByGame(rows) {
+  const out = {};
+  for (const row of rows || []) {
+    if (!row.game_id) continue;
+    (out[String(row.game_id)] ||= []).push(row);
+  }
+  return out;
+}
+
+function indexByPlayer(rows) {
+  const out = new Map();
+  for (const row of rows || []) {
+    const id = String(row.gsis_id || row.player_id || '');
+    if (!id) continue;
+    if (!out.has(id)) out.set(id, []);
+    out.get(id).push(row);
+  }
+  return out;
+}
+function indexByPlayerWeek(rows) {
+  const out = new Map();
+  for (const row of rows || []) {
+    const id = String(row.gsis_id || '');
+    if (!id) continue;
+    const key = `${id}|${Number(row.week)}|${Number(row.season)}`;
+    if (!out.has(key)) out.set(key, []);
+    out.get(key).push(row);
+  }
+  return out;
+}
+const SNAP_PLAYER_INDEX_CACHE = new WeakMap();
+function snapsByPlayerIndex(snapsByGame) {
+  if (snapsByGame && SNAP_PLAYER_INDEX_CACHE.has(snapsByGame)) return SNAP_PLAYER_INDEX_CACHE.get(snapsByGame);
+  const index = indexByPlayer(Object.values(snapsByGame || {}).flat());
+  if (snapsByGame && typeof snapsByGame === 'object') SNAP_PLAYER_INDEX_CACHE.set(snapsByGame, index);
+  return index;
+}
+function completed(game) {
+  return game?.home_score != null && game.home_score !== '' &&
+    game?.away_score != null && game.away_score !== '';
+}
+function knownNumber(value) {
+  return value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value));
+}
+function seasonMajority(candidate) {
+  const over = candidate.evidence?.over?.season?.rate;
+  const under = candidate.evidence?.under?.season?.rate;
+  if (!knownNumber(over) || !knownNumber(under) || Number(over) === Number(under)) return null;
+  return Number(over) > Number(under) ? 'over' : 'under';
+}
+
+function actualValueForProp({ prop, playerId, statRow, pbpRows = [] }) {
+  const stats = statRow?.stats || {};
+  if (!['longest_reception','longest_rush','longest_pass'].includes(prop)) {
+    const value = stats[prop];
+    return knownNumber(value) ? Number(value) : null;
+  }
+  let expected, observed = 0, knownYards = 0, longest = null;
+  for (const play of pbpRows || []) {
+    if (!play || play.game_id !== statRow?.game_id) continue;
+    if (prop !== 'longest_reception' && (play.yards_gained == null || play.yards_gained === '')) continue;
+    let matches = false, yards = null;
+    if (prop === 'longest_reception') {
+      matches = Number(play.complete_pass) === 1 &&
+        String(play.receiver_player_id || play.receiver_id || '') === String(playerId);
+      yards = play.receiving_yards;
+    } else if (prop === 'longest_pass') {
+      matches = Number(play.complete_pass) === 1 &&
+        String(play.passer_player_id || '') === String(playerId);
+      yards = play.yards_gained;
+    } else {
+      const runner = play.runner_player_id || play.rusher_player_id;
+      matches = String(runner || '') === String(playerId) &&
+        (play.play_type === 'run' || Number(play.rush_attempt) === 1);
+      yards = play.yards_gained;
+    }
+    if (!matches) continue;
+    observed++;
+    if (!knownNumber(yards)) continue;
+    knownYards++;
+    longest = longest == null ? Number(yards) : Math.max(longest, Number(yards));
+  }
+  if (prop === 'longest_reception') expected = stats.receptions;
+  else if (prop === 'longest_pass') expected = stats.completions;
+  else expected = stats.rush_attempts;
+  if (!knownNumber(expected)) return null;
+  expected = Number(expected);
+  if (expected === 0 && observed === 0) return 0;
+  if (expected > 0 && observed === expected && knownYards === expected && longest != null) return longest;
+  return null;
+}
+function gradeCandidate(candidate, actual) {
+  const threshold = candidate.usualNumber;
+  const last5Side = WF.majoritySide(candidate.last5, threshold);
+  const seasonSide = seasonMajority(candidate);
+  return {
+    model_recommended: WF.gradeSide(actual, threshold,
+      candidate.recommendedSide === 'yes' ? 'over' : candidate.recommendedSide),
+    always_over: WF.gradeSide(actual, threshold, 'over'),
+    always_under: WF.gradeSide(actual, threshold, 'under'),
+    last5_majority: WF.gradeSide(actual, threshold, last5Side),
+    season_majority: WF.gradeSide(actual, threshold, seasonSide),
+  };
+}
+function summarize(rows, method, scope = 'all_candidates') {
+  const selected = scope === 'top_ranked' ? rows.filter(row => row.candidateRank === 1)
+    : scope === 'legacy_top_ranked' ? rows.filter(row => row.legacyGlobalRank === 1) : rows;
+  const outcomes = selected.map(row => row.outcomes[method]);
+  const hits = outcomes.filter(x => x.status === 'hit').length;
+  const misses = outcomes.filter(x => x.status === 'miss').length;
+  const pushes = outcomes.filter(x => x.status === 'push').length;
+  const missingActual = outcomes.filter(x => x.status === 'missing_actual').length;
+  const invalid = outcomes.filter(x => x.status === 'no_valid_side_or_threshold').length;
+  const graded = hits + misses;
+  return { method, scope, candidates: selected.length, graded, hits, misses, pushes,
+    missingActual, invalid, hitRate: graded ? hits / graded : null,
+    wilsonLower95: wilsonLowerBound(hits, graded) };
+}
+function aggregate(records) {
+  const methods = ['model_recommended','always_over','always_under','last5_majority','season_majority'];
+  const result = {};
+  for (const method of methods) result[method] = {
+    allCandidates: summarize(records, method),
+    topRanked: summarize(records, method, 'top_ranked'),
+  };
+  return result;
+}
+
+function groupedSummaries(records, keyFn) {
+  const groups = new Map();
+  for (const row of records) {
+    const key = keyFn(row);
+    if (key == null || key === '') continue;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(row);
+  }
+  return Object.fromEntries([...groups.entries()].sort(([a],[b]) => String(a).localeCompare(String(b)))
+    .map(([key, rows]) => [key, {
+      allCandidates: summarize(rows, 'model_recommended'),
+      topRanked: summarize(rows, 'model_recommended', 'top_ranked'),
+    }]));
+}
+function historicalScheduleForTarget(targetGame, scheduleByGame) {
+  const targetWeek = Number(targetGame?.week);
+  return Object.fromEntries(Object.entries(scheduleByGame || {}).filter(([gameId, game]) =>
+    String(gameId) === String(targetGame?.game_id) || Number(game?.week) < targetWeek));
+}
+
+function assertCutoff(game, target, scheduleByGame, cutoff) {
+  const kickoff = Date.parse(target.kickoff_iso || '');
+  if (!Number.isFinite(kickoff) || String(cutoff?.targetGameId) !== String(target.game_id) ||
+      Date.parse(cutoff?.targetKickoffIso || '') !== kickoff ||
+      !Array.isArray(cutoff?.eligibleGameIds)) {
+    throw new Error(`Invalid target-specific historical cutoff for ${target.game_id}`);
+  }
+  for (const id of cutoff.eligibleGameIds) {
+    const prior = scheduleByGame[id];
+    const priorWeek = Number(prior?.week);
+    const targetWeek = Number(target.week);
+    const cutoffWeek = Number(cutoff.cutoffWeek);
+    if (!prior || String(id) === String(target.game_id) ||
+        !Number.isFinite(priorWeek) || priorWeek >= targetWeek ||
+        (Number.isFinite(cutoffWeek) && priorWeek > cutoffWeek) ||
+        !Number.isFinite(Date.parse(prior.kickoff_iso || '')) ||
+        Date.parse(prior.kickoff_iso) >= kickoff || !completed(prior) ||
+        String(prior.season_type || prior.game_type || 'REG').toUpperCase() !== 'REG') {
+      throw new Error(`Historical cutoff contains an ineligible game: target=${target.game_id}, prior=${id}`);
+    }
+  }
+  return { eligibleGameCount: cutoff.eligibleGameIds.length, cutoffWeek: cutoff.cutoffWeek ?? null,
+    holdoutApplied: Boolean(cutoff.holdoutApplied),
+    sameWeekGamesExcludedForNoVerifiedFinalTime: cutoff.sameWeekGamesExcludedForNoVerifiedFinalTime || [] };
+}
+
+function initializeHistoricalState() {
+  const { STATE, targetContextForGame } = require('./server');
+  const manifest = read('manifest');
+  if (manifest.ok !== true || Number(manifest.season) !== 2026) {
+    throw new Error('Historical replay requires a validated 2026 source manifest.');
+  }
+  const required = ['stats_player','pbp','snap_counts','schedules','weekly_rosters','depth_charts','injuries','ftn_charting','players'];
+  for (const name of required) if (!manifest.sources?.[name]) throw new Error(`Manifest missing source ${name}`);
+
+  const raw = Object.fromEntries(required.map(name => [name, read(name)]));
+  const stats = N.normalizeStats(raw.stats_player).filter(r => String(r.season_type || 'REG').toUpperCase() === 'REG');
+  const pbp = N.normalizePbp(raw.pbp).filter(r => String(r.season_type || 'REG').toUpperCase() === 'REG');
+  const snaps = N.normalizeSnaps(raw.snap_counts, raw.players);
+  const schedules = N.normalizeSchedules(raw.schedules).filter(g =>
+    String(g.season_type || g.game_type || 'REG').toUpperCase() === 'REG');
+  const scheduleByGame = Object.fromEntries(schedules.map(g => [String(g.game_id), g]));
+  const snapsByGame = groupByGame(snaps);
+  const statsByGame = groupByGame(stats);
+  const pbpByGame = groupByGame(pbp);
+  const ftnByGame = groupByGame(raw.ftn_charting);
+
+  // Normalize each week's roster against only that week's depth-chart snapshot
+  // available before the target kickoff. Do not use a current-week roster view.
+  const weeklyRosterByGame = {};
+  const rosterHistoryByKey = new Map();
+  const weeklyRostersByWeek = new Map(), depthChartsByWeek = new Map();
+  for (const row of raw.weekly_rosters) {
+    const week = Number(row.week);
+    if (!weeklyRostersByWeek.has(week)) weeklyRostersByWeek.set(week, []);
+    weeklyRostersByWeek.get(week).push(row);
+  }
+  for (const row of raw.depth_charts) {
+    const week = Number(row.week);
+    if (!depthChartsByWeek.has(week)) depthChartsByWeek.set(week, []);
+    depthChartsByWeek.get(week).push(row);
+  }
+  for (const game of schedules) {
+    const week = Number(game.week);
+    // Resolve the depth chart separately for each target kickoff. A later game
+    // may legitimately have a newer pregame chart than an earlier game that
+    // same week; never borrow the later chart for the earlier target. Week
+    // indexes avoid rescanning the entire season's chart for every target.
+    const rows = N.normalizeRosters({
+      rosters: weeklyRostersByWeek.get(week) || [],
+      depthCharts: depthChartsByWeek.get(week) || [], week, kickoffIso: game.kickoff_iso,
+    });
+    weeklyRosterByGame[game.game_id] = rows.filter(r =>
+      String(r.team || '').toUpperCase() === String(game.home_team || '').toUpperCase() ||
+      String(r.team || '').toUpperCase() === String(game.away_team || '').toUpperCase());
+    for (const row of weeklyRosterByGame[game.game_id]) {
+      const key = `${row.gsis_id}|${row.week}|${String(row.team || '').toUpperCase()}`;
+      if (!rosterHistoryByKey.has(key)) rosterHistoryByKey.set(key, row);
+    }
+  }
+  const rosterHistory = [...rosterHistoryByKey.values()];
+  const rosterHistoryByPlayer = indexByPlayer(rosterHistory);
+  const rosterIndex = indexByPlayerWeek(rosterHistory);
+  const injuryIndex = indexByPlayerWeek(raw.injuries);
+
+  STATE.CURRENT_WEEK = LAST_WEEK + 1;
+  STATE.SCHEDULE_BY_GAME = scheduleByGame;
+  STATE.STATS = stats;
+  STATE.PBP = pbp;
+  STATE.SNAPS = snaps;
+  STATE.INJURIES = raw.injuries;
+  STATE.ROSTERS = rosterHistory;
+  STATE.PLAYERS_INDEX = G.buildPlayerIndex(raw.players);
+  STATE.PLAYERS_BY_GSIS = Object.fromEntries(raw.players.filter(p => p.gsis_id).map(p => [String(p.gsis_id), p]));
+  STATE.PBP_BY_GAME = pbpByGame;
+  STATE.FTN_BY_GAME = ftnByGame;
+  STATE.SNAPS_BY_GAME = snapsByGame;
+  STATE.WEEKLY_ROSTER_BY_GAME = weeklyRosterByGame;
+  STATE.PICKS_BY_GAME = {};
+  STATE.PROPS_BY_GAME = {};
+  STATE.PLAYER_AUDITS_BY_GAME = {};
+  STATE.PLAYERS_POS = {};
+  for (const row of rosterHistory) if (row.gsis_id && row.position) STATE.PLAYERS_POS[String(row.gsis_id)] = row.position;
+  STATE.STUDY = S.buildStudy({ stats, snapsByGame, scheduleByGame, currentWeek: LAST_WEEK + 1,
+    cutoffWeek: LAST_WEEK, pbp, playersPos: STATE.PLAYERS_POS });
+  STATE.PROP_TRUST = STATE.STUDY.propTrust || {};
+
+  // Targets sharing the same week and eligible-game set have identical
+  // historical study inputs. Reuse that expensive study while refreshing
+  // target-specific cutoff metadata for every game.
+  const targetContextCache = new Map();
+  function cachedTargetContextForGame(gameId) {
+    const targetGame = STATE.SCHEDULE_BY_GAME[gameId];
+    if (!targetGame) throw new Error(`Unknown target game ${gameId}`);
+    const fullSchedule = STATE.SCHEDULE_BY_GAME;
+    const replaySchedule = historicalScheduleForTarget(targetGame, fullSchedule);
+    const selected = S.selectPregameGames({ targetGame, scheduleByGame: replaySchedule });
+    const fullSelection = S.selectPregameGames({ targetGame, scheduleByGame: fullSchedule });
+    const sameWeekGamesExcludedForNoVerifiedFinalTime = Object.values(fullSchedule)
+      .filter(game => Number(game.week) === Number(targetGame.week) && String(game.game_id) !== String(gameId))
+      .map(game => String(game.game_id));
+    const key = `${Number(targetGame.week)}|${selected.cutoffWeek}|${selected.eligibleGameIds.join(',')}`;
+    let base = targetContextCache.get(key);
+    if (!base) {
+      STATE.SCHEDULE_BY_GAME = replaySchedule;
+      try { base = targetContextForGame(gameId); }
+      finally { STATE.SCHEDULE_BY_GAME = fullSchedule; }
+      targetContextCache.set(key, base);
+    }
+    const sourceCutoff = G.modelSourceCutoff(manifest, targetGame.kickoff_iso);
+    const pregameCutoff = { ...base.study.pregameCutoff,
+      targetGameId: String(gameId), targetKickoffIso: selected.targetKickoffIso,
+      cutoffWeek: selected.cutoffWeek, holdoutApplied: selected.holdoutApplied,
+      eligibleGameIds: selected.eligibleGameIds, eligibleGameCount: selected.eligibleGameIds.length,
+      excludedSameWeekFutureGames: fullSelection.excludedSameWeekFutureGames,
+      sameWeekGamesExcludedForNoVerifiedFinalTime,
+      sourceAsOfKickoff: sourceCutoff.sourceAsOfKickoff,
+      postKickoffOrUnverifiedSources: sourceCutoff.postKickoffOrUnverifiedSources };
+    return { ...base, study: { ...base.study, pregameCutoff } };
+  }
+  return { STATE, targetContextForGame: cachedTargetContextForGame, manifest, statsByGame,
+    indexes: { rosterHistoryByPlayer, rosterIndex, injuryIndex }, sourceVintage: {
+    sourceManifestFinishedAt: manifest.finishedAt || null,
+    sourceFetchedAtByName: Object.fromEntries(Object.entries(manifest.sources || {}).map(([name, source]) => [name, source.fetchedAt || null])),
+    sourceAsOfKickoff: false,
+    classification: 'retrospective_reconstruction_from_currently_available_historical_datasets',
+  } };
+}
+
+function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes }) {
+  const target = targetContextForGame(game.game_id);
+  const cutoffAudit = assertCutoff(game, game, STATE.SCHEDULE_BY_GAME, target.study?.pregameCutoff);
+  const roster = (STATE.WEEKLY_ROSTER_BY_GAME[game.game_id] || []).filter(r => !isExcludedPlayer(r));
+  const audits = PlayerAudit.auditGameRoster({ roster, study: target.study,
+    snapsByGame: target.snapsByGame || {}, snapsByPlayer: snapsByPlayerIndex(target.snapsByGame || {}),
+    rosterHistory: STATE.ROSTERS, rosterHistoryByPlayer: indexes.rosterHistoryByPlayer,
+    injuriesRows: STATE.INJURIES, rosterRows: STATE.ROSTERS,
+    injuryIndex: indexes.injuryIndex, rosterIndex: indexes.rosterIndex,
+    scheduleByGame: STATE.SCHEDULE_BY_GAME, week: Number(game.week), kickoffIso: game.kickoff_iso });
+  const auditById = new Map(audits.map(a => [String(a.gsis_id), a]));
+  const eligible = [], holds = { out: 0, questionable: 0, unknown: 0, researchReview: 0 };
+  for (const player of roster) {
+    const audit = auditById.get(String(player.gsis_id));
+    const injury = audit?.injury || G.reconcileInjury({ injuriesRows: STATE.INJURIES,
+      rosterRows: STATE.ROSTERS, injuryIndex: indexes.injuryIndex, rosterIndex: indexes.rosterIndex,
+      gsisId: player.gsis_id, week: Number(game.week), kickoffIso: game.kickoff_iso });
+    if (injury.status === 'out') holds.out++;
+    else if (injury.status === 'questionable') holds.questionable++;
+    else if (injury.status !== 'available') holds.unknown++;
+    if (audit?.reviewRequired) holds.researchReview++;
+    const status = G.eligible({ injury, team: player.team, week: Number(game.week) });
+    if (status.ok && audit && !audit.reviewRequired && !audit.hardOut) eligible.push({ ...player, injury, playerAudit: audit });
+  }
+  const pick = eligible.length ? P.pickGame({ gameId: game.game_id, study: target.study,
+    propTrust: target.study.propTrust || {}, eligiblePlayers: eligible,
+    weights: DEFAULT_WEIGHTS,
+    gameCtx: { roof: game.roof, spread: game.spread_line, homeTeam: game.home_team, awayTeam: game.away_team },
+    tdContext: target.tdContext, pbpByGame: target.pbpByGame, ftnByGame: target.ftnByGame,
+    playersByGsis: STATE.PLAYERS_BY_GSIS, skipGoodUpto: true }) : null;
+  const rawCandidates = pick?.candidateProps?.length ? pick.candidateProps : (pick ? [pick] : []);
+  // Apply today's approved market scope before ranking or grading. The broad
+  // research catalog is deliberately not a prediction eligibility list.
+  const candidates = rawCandidates.filter(candidate =>
+    isAllowedActiveResearchPropForPosition(candidate.player?.position, candidate.prop));
+  const actualByPlayer = new Map((statsByGame[game.game_id] || []).map(row => [String(row.gsis_id || ''), row]));
+  const records = candidates.map((candidate, index) => {
+    const playerId = String(candidate.player?.gsis_id || '');
+    const actualRow = actualByPlayer.get(playerId);
+    const actual = actualValueForProp({ prop: candidate.prop, playerId, statRow: actualRow,
+      pbpRows: STATE.PBP_BY_GAME[game.game_id] || [] });
+    return { gameId: game.game_id, week: Number(game.week),
+      matchup: `${game.away_team} @ ${game.home_team}`, kickoff: game.kickoff_iso,
+      evidenceMode: 'retrospective_reconstruction_not_contemporaneous_frozen_prediction',
+      sourceAsOfKickoff: false, cutoffAudit,
+      candidateRank: null,
+      playerId, player: candidate.player?.full_name || candidate.player?.name || playerId,
+      team: candidate.player?.team || null, position: candidate.player?.position || null,
+      prop: candidate.prop, marketType: candidate.marketType || 'over_under',
+      referenceThreshold: candidate.usualNumber,
+      recommendedSide: candidate.recommendedSide, last5: candidate.last5,
+      n: candidate.n, evidence: candidate.evidence, projection: candidate.projection,
+      actual, actualStatus: actual === null ? 'missing_actual' : 'available',
+      outcomes: gradeCandidate(candidate, actual),
+    };
+  });
+  const rankedRecords = rankCandidates(records).map((record, index) => ({ ...record, candidateRank: index + 1 }));
+  return { game: { gameId: game.game_id, week: Number(game.week),
+    matchup: `${game.away_team} @ ${game.home_team}`, kickoff: game.kickoff_iso },
+    cutoffAudit, rosterCount: roster.length, eligiblePlayerCount: eligible.length,
+    holds, auditCounts: { total: audits.length, reviewRequired: audits.filter(a => a.reviewRequired).length,
+      hardOut: audits.filter(a => a.hardOut).length },
+    candidateCount: rankedRecords.length, topCandidate: rankedRecords.find(r => r.candidateRank === 1) || null,
+    candidates: rankedRecords };
+}
+
+async function main() {
+  const initialized = initializeHistoricalState();
+  const { STATE, targetContextForGame, statsByGame, indexes, manifest, sourceVintage } = initialized;
+  const scheduledGamesInScope = Object.values(STATE.SCHEDULE_BY_GAME).filter(game =>
+    Number(game.week) >= FIRST_WEEK && Number(game.week) <= LAST_WEEK);
+  const games = scheduledGamesInScope.filter(completed)
+    .sort((a,b) => Date.parse(a.kickoff_iso || '') - Date.parse(b.kickoff_iso || '') ||
+      String(a.game_id).localeCompare(String(b.game_id)));
+  if (!games.length) throw new Error('No completed regular-season games found in Weeks 1–14.');
+  const replayed = [];
+  for (let index = 0; index < games.length; index++) {
+    const game = games[index];
+    replayed.push(replayGame({ game, STATE, targetContextForGame, statsByGame, indexes }));
+    if ((index + 1) % 10 === 0 || index + 1 === games.length) {
+      console.log('HISTORICAL_REPLAY_PROGRESS ' + JSON.stringify({ completed: index + 1, total: games.length }));
+    }
+  }
+  const candidates = replayed.flatMap(x => x.candidates);
+  const weeks = {};
+  for (let week = FIRST_WEEK; week <= LAST_WEEK; week++) {
+    const rows = candidates.filter(row => row.week === week);
+    weeks[week] = { games: replayed.filter(x => x.game.week === week).length,
+      gamesWithCandidates: replayed.filter(x => x.game.week === week && x.candidateCount > 0).length,
+      candidateRecords: rows.length, candidates: aggregate(rows) };
+  }
+  const holdoutRows = candidates.filter(row => row.week >= HOLDOUT_START_WEEK && row.week <= HOLDOUT_END_WEEK);
+  const methods = aggregate(candidates);
+  const restrictedMethods = aggregate(holdoutRows);
+  const rankingValidation = {
+    allWeeks: {
+      rankedCandidates: methods.model_recommended.topRanked.candidates,
+      graded: methods.model_recommended.topRanked.graded,
+      modelHitRate: methods.model_recommended.topRanked.hitRate,
+      last5MajorityHitRate: methods.last5_majority.topRanked.hitRate,
+      seasonMajorityHitRate: methods.season_majority.topRanked.hitRate,
+      modelMinusLast5: methods.model_recommended.topRanked.hitRate == null || methods.last5_majority.topRanked.hitRate == null
+        ? null : methods.model_recommended.topRanked.hitRate - methods.last5_majority.topRanked.hitRate,
+      modelMinusSeason: methods.model_recommended.topRanked.hitRate == null || methods.season_majority.topRanked.hitRate == null
+        ? null : methods.model_recommended.topRanked.hitRate - methods.season_majority.topRanked.hitRate,
+    },
+    restrictedHistoryWeeks11to14: {
+      rankedCandidates: restrictedMethods.model_recommended.topRanked.candidates,
+      graded: restrictedMethods.model_recommended.topRanked.graded,
+      modelHitRate: restrictedMethods.model_recommended.topRanked.hitRate,
+      last5MajorityHitRate: restrictedMethods.last5_majority.topRanked.hitRate,
+      seasonMajorityHitRate: restrictedMethods.season_majority.topRanked.hitRate,
+      modelMinusLast5: restrictedMethods.model_recommended.topRanked.hitRate == null || restrictedMethods.last5_majority.topRanked.hitRate == null
+        ? null : restrictedMethods.model_recommended.topRanked.hitRate - restrictedMethods.last5_majority.topRanked.hitRate,
+      modelMinusSeason: restrictedMethods.model_recommended.topRanked.hitRate == null || restrictedMethods.season_majority.topRanked.hitRate == null
+        ? null : restrictedMethods.model_recommended.topRanked.hitRate - restrictedMethods.season_majority.topRanked.hitRate,
+    },
+    interpretation: 'The peer-relative filter does not demonstrate lift over the last-five or season-majority baselines on its selected candidates; it is not validated as a predictive improvement.',
+  };
+  const report = {
+    schemaVersion: 1,
+    reportType: 'historical_replay_not_frozen_walk_forward',
+    season: 2026, weeks: [FIRST_WEEK, LAST_WEEK],
+    restrictedHistoryWeeks: [HOLDOUT_START_WEEK, HOLDOUT_END_WEEK],
+    generatedAt: new Date().toISOString(),
+    modelVersion: process.env.GITHUB_SHA || null,
+    sourceVintage,
+    probabilityStatus: 'not_calibrated',
+    rankingPolicy: 'current_candidate_ranking_wilson_lower_bound_v1',
+    rankingInterpretation: 'Candidates are ranked by current production code candidate-ranking.js using the candidate recent and season Wilson lower bounds. This is retrospective reconstruction, not a contemporaneous prediction.'
+    thresholdStatus: 'model_reference_threshold_not_sportsbook_line',
+    blindStatus: 'not_a_fully_blind_test_some_2026_results_were_visible_during_system_development',
+    methods,
+    rankingValidation,
+    activeMarketScope: require('./prop-catalog').ACTIVE_RESEARCH_PROPS_BY_POS,
+    eligibilityGate: 'current production four-usable-appearance gate; no global relaxation',
+    bySide: groupedSummaries(candidates, row => row.recommendedSide),
+    byPosition: groupedSummaries(candidates, row => row.position),
+    byProp: groupedSummaries(candidates, row => row.prop),
+    byPropSide: groupedSummaries(candidates, row => row.prop && row.recommendedSide ? `${row.prop}|${row.recommendedSide}` : null),
+    byPositionPropSide: groupedSummaries(candidates, row => row.position && row.prop && row.recommendedSide
+      ? `${row.position}|${row.prop}|${row.recommendedSide}` : null),
+    restrictedHistoryCohort: { weeks: [HOLDOUT_START_WEEK, HOLDOUT_END_WEEK], candidates: restrictedMethods,
+      status: 'history_cutoff_capped_at_week_10_not_an_untouched_holdout' },
+    byWeek: weeks,
+    coverage: { scheduledGamesInScope: scheduledGamesInScope.length,
+      completedGamesInScope: games.length, incompleteGamesSkipped: scheduledGamesInScope.length - games.length,
+      replayedGames: replayed.length, gamesWithCandidates: replayed.filter(x => x.candidateCount > 0).length,
+      candidateRecords: candidates.length,
+      topRankedCandidates: candidates.filter(x => x.candidateRank === 1).length,
+      gamesWithNoEligiblePlayers: replayed.filter(x => x.eligiblePlayerCount === 0).length,
+      gamesWithNoCandidates: replayed.filter(x => x.candidateCount === 0).length,
+      cutoffFailures: 0,
+      totalEligiblePlayers: replayed.reduce((n,x)=>n+x.eligiblePlayerCount,0),
+      totalRosterRows: replayed.reduce((n,x)=>n+x.rosterCount,0),
+      holds: replayed.reduce((out,x)=>{ for(const [k,v] of Object.entries(x.holds)) out[k]=(out[k]||0)+v; return out; },{}) },
+    notes: [
+      'This is a retrospective reconstruction using currently available historical datasets, not an immutable pregame prediction.',
+      'The source files were fetched after the target games; sourceAsOfKickoff is false and no contemporaneous source-vintage claim is made.',
+      'Target-game statistics, play-by-play and snaps are used only for grading; target and later games are excluded from each target study.',
+      'Same-week games are conservatively excluded from the replay history because the schedule source does not provide a verified final timestamp proving they ended before a later same-day kickoff.',
+      'Weeks 11–14 use the repository restricted-history cutoff (history capped at Week 10), but are not an untouched holdout because the implementation was developed after those games and some outcomes were previously examined.',
+      'Weeks 1–10 are development replay, not an untouched blind test. Prior development exposure to some season results is known.',
+      'Availability is fail-closed: out, doubtful, questionable and unknown statuses are not treated as healthy; missing injury records remain unknown.',
+      'Player audits requiring verification are held; this historical replay does not run retrospective web/news searches.',
+      'Only current ACTIVE_RESEARCH_PROPS_BY_POS markets are included; the broader catalog is excluded.',
+      'The current four-usable-appearance eligibility gate is unchanged. Zero-coverage weeks remain explicit.',
+      'All generated thresholds are model reference thresholds, not sportsbook lines. Hit rates are not calibrated probabilities or ROI.',
+      'Candidate records from the same game/player are correlated and are not independent betting opportunities.',
+      'The selected candidate hit rate is reported against always-over, always-under, last-five-majority and season-majority baselines on the same candidate/threshold set. A matching hit rate is not evidence of incremental predictive lift.',
+      'Anytime touchdown is a yes/no scorer market. It is never emitted as an under; only positive yes signals are eligible for ranking.',
+      'Default matchup-adjustment weights are all zero. This replay does not validate the predictive value of opponent adjustments.',
+      'The optional good-up-to threshold scan is skipped because it does not affect candidate ranking or the recommended side.',
+      'Default model weights are used; no tuned weights or post-season fit is loaded.',
+    ],
+    games: replayed,
+  };
+  fs.mkdirSync(OUT, { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'report.json'), JSON.stringify(report, null, 2));
+  const summary = [
+    '# Gridiron Edge historical replay (Weeks 1–14)',
+    '',
+    `- Scheduled games in scope: **${report.coverage.scheduledGamesInScope}**`,
+    `- Completed games replayed: **${report.coverage.replayedGames}**`,
+    `- Incomplete games skipped: **${report.coverage.incompleteGamesSkipped}**`,
+    `- Games with candidates: **${report.coverage.gamesWithCandidates}**`,
+    `- Candidate records: **${report.coverage.candidateRecords}**`,
+    `- Weeks 11–14 restricted-history candidates: **${holdoutRows.length}**`,
+    `- Source as-of kickoff: **false (retrospective source vintage)**`,
+    '',
+    '## Model-recommended side',
+    '',
+    '| Scope | Candidates | Graded | Hits | Misses | Pushes | Missing | Hit rate |',
+    '|---|---:|---:|---:|---:|---:|---:|---:|',
+    ...[['Weeks 1–14', report.methods.model_recommended.allCandidates],
+      ['Weeks 1–14 new conservative-edge top-ranked', report.methods.model_recommended.topRanked],
+        ['Weeks 11–14 restricted-history cohort', report.restrictedHistoryCohort.candidates.model_recommended.allCandidates],
+      ['Weeks 11–14 new conservative-edge top-ranked', report.restrictedHistoryCohort.candidates.model_recommended.topRanked],
+      ['Weeks 11–14 restricted-history top-ranked', report.restrictedHistoryCohort.candidates.model_recommended.topRanked]]
+      .map(([label, row]) => `| ${label} | ${row.candidates} | ${row.graded} | ${row.hits} | ${row.misses} | ${row.pushes} | ${row.missingActual} | ${row.hitRate == null ? '—' : (row.hitRate*100).toFixed(1)+'%'} |`),
+    '',
+    '## Recommended side split',
+    '',
+    '| Side | Candidates | Graded | Hits | Misses | Pushes | Hit rate |',
+    '|---|---:|---:|---:|---:|---:|---:|',
+    ...['over','under'].map(side => {
+      const row = report.bySide[side]?.allCandidates || summarize([], 'model_recommended');
+      return `| ${side} | ${row.candidates} | ${row.graded} | ${row.hits} | ${row.misses} | ${row.pushes} | ${row.hitRate == null ? '—' : (row.hitRate*100).toFixed(1)+'%'} |`;
+    }),
+    '',
+    '## Important interpretation',
+    '',
+    'This is not a fully blind test or a true walk-forward result. Current historical source files are used to reconstruct each target cutoff; the report is explicitly retrospective. Weeks 11–14 are reported separately because the historical information cutoff is capped at Week 10; this is not an untouched holdout.',
+  ].join('\n');
+  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
+  console.log('HISTORICAL_REPLAY_COVERAGE ' + JSON.stringify(report.coverage));
+  console.log('HISTORICAL_REPLAY_RESULTS ' + JSON.stringify(report.methods));
+  console.log('HISTORICAL_REPLAY_RESTRICTED_HISTORY ' + JSON.stringify(report.restrictedHistoryCohort));
+  console.log(`Historical replay complete: ${report.coverage.replayedGames} games, ${report.coverage.candidateRecords} candidates.`);
+}
+if (require.main === module) {
+  try { main().catch(error => { console.error('Historical replay failed:', error); process.exit(1); }); }
+  catch (error) { console.error('Historical replay failed:', error); process.exit(1); }
+}
+
+module.exports = { completed, gradeCandidate, summarize, aggregate, groupedSummaries, historicalScheduleForTarget, actualValueForProp, assertCutoff, replayGame };
