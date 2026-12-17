@@ -111,4 +111,20 @@ assert.equal(depthAudit.join.exactMatchesWithNumericRank, 1);
 assert.equal(depthAudit.join.playerIdFoundButPositionMismatch, 1);
 assert.equal(depthAudit.join.playerIdNotFound, 0);
 assert.ok(depthAudit.depthCharts.fields.includes('pos_rank'));
+const sourceBundle = {
+  weekly_rosters: [
+    { gsis_id: 'p1', position: 'WR', week: 1 },
+    { gsis_id: 'p2', position: 'TE', week: 15 },
+  ],
+  depth_charts: [
+    { player_gsis_id: 'p1', pos_abb: 'WR', pos_rank: 1, week: 1 },
+    { player_gsis_id: 'p2', pos_abb: 'TE', pos_rank: 1, week: 15 },
+  ],
+};
+const bundledDepthAudit = H.buildDepthChartLinkageAudit(sourceBundle);
+assert.equal(bundledDepthAudit.rosters.rows, 1, 'only Weeks 1–14 raw roster rows enter the audit');
+assert.equal(bundledDepthAudit.depthCharts.rows, 1, 'only Weeks 1–14 raw depth-chart rows enter the audit');
+assert.equal(bundledDepthAudit.join.exactMatchesWithNumericRank, 1,
+  'report audit receives and joins the raw source bundle');
+assert.throws(() => H.buildDepthChartLinkageAudit({ weekly_rosters: [] }), /requires raw weekly_rosters and depth_charts/);
 console.log('PASS current-scope retrospective replay: market allowlist, grading, cutoff, missing/zero and empty coverage');
