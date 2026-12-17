@@ -221,28 +221,17 @@ function initializeHistoricalState() {
 
   // Normalize each week's roster against only that week's depth-chart snapshot
   // available before the target kickoff. Do not use a current-week roster view.
-  const weeklyRosterByGame = {};
+  const weeklyRosterByGame = N.normalizeRostersForGames({
+    rosters: raw.weekly_rosters, depthCharts: raw.depth_charts, schedules,
+  });
   const rosterHistoryByKey = new Map();
-  const weeklyRostersByWeek = new Map();
-  for (const row of raw.weekly_rosters) {
-    const week = Number(row.week);
-    if (!weeklyRostersByWeek.has(week)) weeklyRostersByWeek.set(week, []);
-    weeklyRostersByWeek.get(week).push(row);
-  }
   for (const game of schedules) {
-    const week = Number(game.week);
-    // 2026 depth charts are timestamped daily snapshots, not week-keyed rows.
-    // Pass the full 2026 history; normalizeRosters selects each player's latest
-    // same-team snapshot at or before this game's kickoff.
-    const rows = N.normalizeRosters({
-      rosters: weeklyRostersByWeek.get(week) || [],
-      depthCharts: raw.depth_charts, week, kickoffIso: game.kickoff_iso,
-    });
-    weeklyRosterByGame[game.game_id] = rows.filter(r =>
+    const rows = (weeklyRosterByGame[game.game_id] || []).filter(r =>
       String(r.team || '').toUpperCase() === String(game.home_team || '').toUpperCase() ||
       String(r.team || '').toUpperCase() === String(game.away_team || '').toUpperCase());
-    for (const row of weeklyRosterByGame[game.game_id]) {
-      const key = `${row.gsis_id}|${row.week}|${String(row.team || '').toUpperCase()}`;
+    weeklyRosterByGame[game.game_id] = rows;
+    for (const row of rows) {
+      const key = String(row.gsis_id) + '|' + String(row.week) + '|' + String(row.team || '').toUpperCase();
       if (!rosterHistoryByKey.has(key)) rosterHistoryByKey.set(key, row);
     }
   }
