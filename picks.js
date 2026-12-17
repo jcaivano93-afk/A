@@ -117,12 +117,6 @@ function helpsAndHurts({ player, tendency, prop, defenseRank, injury, gameCtx, t
   return { helps: helps.slice(0, 3), hurts: hurts.slice(0, 3) };
 }
 
-const MIN_RECENT_MEAN = {
-  passing_yards: 100, rushing_yards: 20, receiving_yards: 15, rush_rec_yards: 30,
-  rush_attempts: 5, completions: 10, attempts: 15, receptions: 1,
-  longest_reception: 10, longest_rush: 5, fg_attempts: 1,
-};
-
 function candidateEvidence({ tendency, studyPlayer, prop, threshold }) {
   const recentValues = tendency.last5 || [];
   const seasonValues = (studyPlayer.fullGames || []).map(game => game.stats?.[prop] ?? null);
@@ -146,15 +140,7 @@ function buildCandidate({ player, prop, studyPlayer, propTrust, injury, defenseR
   if (recent.length < 4) return null;
   const usual = prop === 'anytime_td' ? 0.5 : usualNumber(recent, prop);
   if (usual == null || usual <= 0) return null;
-  const usage = studyPlayer.tendencies || {};
-  const avg = key => mean((usage[key]?.last5 || []).filter(isKnownNumber).map(Number)) || 0;
-  if (['passing_yards','passing_tds','interceptions','completions','attempts','longest_pass'].includes(prop) && avg('attempts') < 15) return null;
-  if (['receiving_yards','receptions','targets','longest_reception','receiving_tds'].includes(prop) && avg('targets') < 2) return null;
-  if (['rushing_yards','rush_attempts','longest_rush','rushing_tds'].includes(prop) && avg('rush_attempts') < 4) return null;
-  if (['rush_rec_yards','anytime_td'].includes(prop) && avg('rush_attempts') < 4 && avg('targets') < 2) return null;
-  const minMean = MIN_RECENT_MEAN[prop];
-  if (minMean != null && mean(recent) < minMean) return null;
-  if (minMean != null && recent.filter(v => v > 0).length < 3) return null;
+  // Opportunity and role remain visible evidence; unvalidated volume cutoffs do not silently exclude players.
   const evidence = candidateEvidence({ tendency, studyPlayer, prop, threshold: usual });
   const defenseRank = defenseRankByProp || studyPlayer._study?.defenseRanks?.[player.position]?.[prop]?.[opponentTeam] || null;
 
