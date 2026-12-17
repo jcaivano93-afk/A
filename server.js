@@ -310,19 +310,30 @@ app.get('/api/games/:week', (req, res) => {
   const games = Object.values(STATE.SCHEDULE_BY_GAME).filter(x => x.week === week).map(g => ({
     gameId: g.game_id, away: g.away_team, home: g.home_team, kickoff: g.kickoff_iso, roof: g.roof, spread: g.spread_line,
     lineups: { away: buildLineup(g.game_id, g.away_team, week), home: buildLineup(g.game_id, g.home_team, week) },
-    bestPick: STATE.PICKS_BY_GAME[g.game_id] ? { player: STATE.PICKS_BY_GAME[g.game_id].player, prop: STATE.PICKS_BY_GAME[g.game_id].prop, chance: STATE.PICKS_BY_GAME[g.game_id].chance } : null,
+    bestPick: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]) ? { player: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]).player, prop: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]).prop, chance: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]).chance } : null,
   }));
   res.json({ week, games });
 });
 
 function buildLineup(gameId, team, week) {
+  const game = STATE.SCHEDULE_BY_GAME[gameId];
+  if (!game) throw new Error(`Unknown game ${gameId}`);
+  const context = targetContextForGame(gameId);
   const roster = (STATE.WEEKLY_ROSTER_BY_GAME[gameId] || []).filter(r => r.team === team && !isExcludedPlayer(r));
-  const snaps = STATE.SNAPS_BY_GAME[gameId] || [];
   return roster.map(r => {
-    const snap = snaps.find(s => s.gsis_id === r.gsis_id);
-    const inj = G.reconcileInjury({ injuriesRows: STATE.INJURIES, rosterRows: STATE.ROSTERS, gsisId: r.gsis_id, week });
-    const sp = STATE.STUDY.players[r.gsis_id];
-    return { gsis_id: r.gsis_id, name: r.full_name || r.gsis_id, position: r.position, depthRank: r.depth_rank, snapShare: snap ? snap.snap_share : null, injury: { label: inj.label, playable: inj.playable }, nGames: sp?.nGames || 0 };
+    const historicalSnaps = Object.entries(context.snapsByGame || {}).flatMap(([priorGameId, rows]) =>
+      (rows || []).filter(s => String(s.gsis_id || s.player_id || '') === String(r.gsis_id))
+        .map(s => ({ ...s, _gameId: priorGameId })))
+      .sort((a, b) => Date.parse(context.scheduleByGame[a._gameId]?.kickoff_iso || '') -
+        Date.parse(context.scheduleByGame[b._gameId]?.kickoff_iso || ''));
+    const latestSnap = historicalSnaps[historicalSnaps.length - 1] || null;
+    const inj = G.reconcileInjury({ injuriesRows: STATE.INJURIES, rosterRows: STATE.ROSTERS,
+      gsisId: r.gsis_id, week, kickoffIso: game.kickoff_iso });
+    const sp = context.study.players[r.gsis_id];
+    return { gsis_id: r.gsis_id, name: r.full_name || r.gsis_id, position: r.position,
+      depthRank: r.depth_rank, snapShare: latestSnap?.snap_share ?? null,
+      injury: { label: inj.label, playable: inj.playable, status: inj.status },
+      nGames: sp?.nGames || 0 };
   });
 }
 
@@ -359,18 +370,33 @@ app.get('/api/audits/:week', (req, res) => {
 });
 
 app.get('/api/matchup/:gameId/:gsisId', (req, res) => {
-  const pick = STATE.PICKS_BY_GAME[req.params.gameId];
-  if (!pick || pick.player.gsis_id !== req.params.gsisId) return res.status(404).json({ error: 'not found' });
-  try { res.json(M.buildMatchup({ study: STATE.STUDY, pick, gameId: req.params.gameId, pbpByGame: STATE.PBP_BY_GAME, ftnByGame: STATE.FTN_BY_GAME, players: STATE.PLAYERS_BY_GSIS })); }
-  catch (e) { res.status(500).json({ error: String(e) }); }
+  const gameId = req.params.gameId, gsisId = req.params.gsisId;
+  const pick = STATE.PICKS_BY_GAME[gameId] || A.frozenPick(gameId);
+  if (!pick || String(pick.player?.gsis_id) !== String(gsisId)) return res.status(404).json({ error: 'not found' });
+  try {
+    const frozen = A.frozenMatchup(gameId);
+    if (frozen) return res.json(frozen);
+    const context = targetContextForGame(gameId);
+    const cutoff = context.study?.pregameCutoff;
+    if (!cutoff || String(cutoff.targetGameId) !== String(gameId) ||
+        Date.parse(cutoff.targetKickoffIso || '') !== Date.parse(STATE.SCHEDULE_BY_GAME[gameId]?.kickoff_iso || '')) {
+      throw new Error('Exact target-game context is unavailable; refusing to rebuild matchup detail.');
+    }
+    return res.json(M.buildMatchup({ study: context.study, pick, gameId,
+      pbpByGame: context.pbpByGame, ftnByGame: context.ftnByGame, players: STATE.PLAYERS_BY_GSIS }));
+  } catch (e) { return res.status(503).json({ error: String(e) }); }
 });
 
 app.get('/api/player/:gameId/:gsisId', (req, res) => {
-  const sp = STATE.STUDY.players[req.params.gsisId];
-  if (!sp) return res.status(404).json({ error: 'not found' });
-  const pick = STATE.PICKS_BY_GAME[req.params.gameId] || {};
-  try { res.json({ gsis_id: req.params.gsisId, position: sp.position, team: sp.team, nGames: sp.nGames, roleChange: sp.roleChange, props: M.buildAllProps({ player: { gsis_id: req.params.gsisId, position: sp.position }, sp, pick, study: STATE.STUDY }) }); }
-  catch (e) { res.status(500).json({ error: String(e) }); }
+  try {
+    const context = targetContextForGame(req.params.gameId);
+    const sp = context.study.players[req.params.gsisId];
+    if (!sp) return res.status(404).json({ error: 'not found' });
+    const pick = STATE.PICKS_BY_GAME[req.params.gameId] || A.frozenPick(req.params.gameId) || {};
+    return res.json({ gsis_id: req.params.gsisId, position: sp.position, team: sp.team, nGames: sp.nGames,
+      roleChange: sp.roleChange, pregameCutoff: context.study.pregameCutoff,
+      props: M.buildAllProps({ player: { gsis_id: req.params.gsisId, position: sp.position }, sp, pick, study: context.study }) });
+  } catch (e) { return res.status(503).json({ error: String(e) }); }
 });
 
 app.post('/api/slip/combine', (req, res) => { res.json(M.combineProbabilities(req.body.picks || [])); });
