@@ -151,17 +151,28 @@ function buildCandidate({ player, prop, studyPlayer, propTrust, injury, defenseR
   const projection = T.adjustedProjection({ base: tendency.weightedMean, weights, oppF, acrF, setF });
 
   if (prop === 'anytime_td') {
+    // Anytime touchdown is a yes/no market, not an over/under market.
+    // Only a positive scorer signal is emitted; a low scorer rate is not an
+    // actionable "under" recommendation because that market is not equivalent.
+    const chance = anytimeTdChance(tendency);
+    if (chance == null || chance <= 0.5) return null;
+    let tdBreakdown = null;
     const TdCtx = require('./td-context');
     const canV2 = tdContext && tdContext.tdDefense && tendency.byType && tendency.byType.rush && tendency.byType.pass;
-    if (!canV2) {
-      const raw = anytimeTdChance(tendency);
-      const chance = raw;
-      return { player, prop, usualNumber: 0.5, chance: +chance.toFixed(3), chanceOver: +chance.toFixed(3), chanceUnder: +(1 - chance).toFixed(3), recommendedSide: chance >= 0.5 ? 'over' : 'under', bestSideChance: +Math.max(chance, 1 - chance).toFixed(3), projection: +projection.toFixed(2), goodUpto: null, label: labelFor(Math.max(chance, 1 - chance)), last5: tendency.last5, seasonMean: tendency.mean, last5Mean: tendency.last5Mean, n: tendency.n, trend: tendency.trend, roleChange: tendency.roleChange, defenseRank: defenseRankByProp, tdModel: 'historical-frequency-only', evidence, ...helpsAndHurts({ player, tendency, prop, defenseRank: defenseRankByProp, injury, gameCtx }) };
+    if (canV2) {
+      tdBreakdown = TdCtx.anytimeTdChanceV2({ player, tendency, tdDefense: tdContext.tdDefense,
+        teamTendency: tdContext.teamTendency, redZone: tdContext.redZone, opponentTeam,
+        playerTeam: player.team, leagueAvg: tdContext.leagueAvg }).breakdown;
     }
-    const v2 = TdCtx.anytimeTdChanceV2({ player, tendency, tdDefense: tdContext.tdDefense, teamTendency: tdContext.teamTendency, redZone: tdContext.redZone, opponentTeam, playerTeam: player.team, leagueAvg: tdContext.leagueAvg });
-    const empiricalTdRate = anytimeTdChance(tendency);
-    const chance = empiricalTdRate; // V2 matchup factors are not validated or calibrated; do not let them alter the displayed rate.
-    return { player, prop, usualNumber: 0.5, chance: +chance.toFixed(3), chanceUnder: +(1 - chance).toFixed(3), recommendedSide: chance >= 0.5 ? 'over' : 'under', bestSideChance: +Math.max(chance, 1 - chance).toFixed(3), projection: +tendency.weightedMean.toFixed(2), goodUpto: null, evidence, label: labelFor(Math.max(chance, 1 - chance)), last5: tendency.last5, seasonMean: tendency.mean, last5Mean: tendency.last5Mean, n: tendency.n, trend: tendency.trend, roleChange: tendency.roleChange, defenseRank, tdModel: 'historical-frequency-only', tdBreakdown: v2.breakdown, ...helpsAndHurts({ player, tendency, prop, defenseRank: null, injury, gameCtx, tdBreakdown: v2.breakdown }) };
+    return { player, prop, marketType: 'yes_no', usualNumber: 0.5,
+      chance: +chance.toFixed(3), chanceOver: +chance.toFixed(3), chanceUnder: null,
+      recommendedSide: 'yes', bestSideChance: +chance.toFixed(3),
+      projection: +tendency.weightedMean.toFixed(2), goodUpto: null,
+      label: labelFor(chance), last5: tendency.last5, seasonMean: tendency.mean,
+      last5Mean: tendency.last5Mean, n: tendency.n, trend: tendency.trend,
+      roleChange: tendency.roleChange, defenseRank, tdModel: 'historical-frequency-only',
+      evidence, tdBreakdown,
+      ...helpsAndHurts({ player, tendency, prop, defenseRank, injury, gameCtx, tdBreakdown }) };
   }
 
   if (usual == null || usual <= 0) return null;
