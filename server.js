@@ -70,16 +70,11 @@ function targetContextForGame(gameId) {
       }])),
     };
   } catch (_) {}
-  const targetKickoff = Date.parse(targetGame.kickoff_iso || '');
-  const requiredSources = ['stats_player','pbp','snap_counts','schedules','weekly_rosters','depth_charts','injuries','ftn_charting','players'];
-  const sourceTimes = Object.fromEntries(requiredSources.map(name => [name,
-    sourceManifest?.sources?.[name]?.fetchedAt ? Date.parse(sourceManifest.sources[name].fetchedAt) : NaN]));
-  const postKickoffSources = requiredSources.filter(name =>
-    !Number.isFinite(sourceTimes[name]) || !Number.isFinite(targetKickoff) || sourceTimes[name] >= targetKickoff);
+  const sourceCutoff = G.modelSourceCutoff(sourceManifest, targetGame.kickoff_iso);
   built.study.pregameCutoff.modelVersion = process.env.VERCEL_GIT_COMMIT_SHA || process.env.GITHUB_SHA || null;
   built.study.pregameCutoff.sourceManifest = sourceManifest;
-  built.study.pregameCutoff.sourceAsOfKickoff = Boolean(sourceManifest?.ok && postKickoffSources.length === 0);
-  built.study.pregameCutoff.postKickoffOrUnverifiedSources = postKickoffSources;
+  built.study.pregameCutoff.sourceAsOfKickoff = sourceCutoff.sourceAsOfKickoff;
+  built.study.pregameCutoff.postKickoffOrUnverifiedSources = sourceCutoff.postKickoffOrUnverifiedSources;
   const tdContext = built.study.tdDefense ? {
     tdDefense: built.study.tdDefense, teamTendency: built.study.teamTendency,
     redZone: built.study.redZone, leagueAvg: built.study.leagueAvg,
