@@ -70,8 +70,16 @@ function targetContextForGame(gameId) {
       }])),
     };
   } catch (_) {}
+  const targetKickoff = Date.parse(targetGame.kickoff_iso || '');
+  const requiredSources = ['stats_player','pbp','snap_counts','schedules','weekly_rosters','depth_charts','injuries','ftn_charting','players'];
+  const sourceTimes = Object.fromEntries(requiredSources.map(name => [name,
+    sourceManifest?.sources?.[name]?.fetchedAt ? Date.parse(sourceManifest.sources[name].fetchedAt) : NaN]));
+  const postKickoffSources = requiredSources.filter(name =>
+    !Number.isFinite(sourceTimes[name]) || !Number.isFinite(targetKickoff) || sourceTimes[name] >= targetKickoff);
   built.study.pregameCutoff.modelVersion = process.env.VERCEL_GIT_COMMIT_SHA || process.env.GITHUB_SHA || null;
   built.study.pregameCutoff.sourceManifest = sourceManifest;
+  built.study.pregameCutoff.sourceAsOfKickoff = Boolean(sourceManifest?.ok && postKickoffSources.length === 0);
+  built.study.pregameCutoff.postKickoffOrUnverifiedSources = postKickoffSources;
   const tdContext = built.study.tdDefense ? {
     tdDefense: built.study.tdDefense, teamTendency: built.study.teamTendency,
     redZone: built.study.redZone, leagueAvg: built.study.leagueAvg,
@@ -236,6 +244,11 @@ async function buildPicksForWeek(week) {
       continue;
     }
     const gameStudy = targetContext.study;
+    if (gameStudy?.pregameCutoff?.sourceAsOfKickoff !== true) {
+      rejectionCounts.source_snapshot_not_pregame = (rejectionCounts.source_snapshot_not_pregame || 0) + 1;
+      console.warn(`Skipping ${g.game_id}: one or more model sources were fetched at or after kickoff.`);
+      continue;
+    }
     const audits = PlayerAudit.auditGameRoster({ roster, study: gameStudy, snapsByGame: targetContext.snapsByGame,
       rosterHistory: STATE.ROSTERS, injuriesRows: STATE.INJURIES, rosterRows: STATE.ROSTERS, scheduleByGame: STATE.SCHEDULE_BY_GAME, week, kickoffIso: g.kickoff_iso });
     // Search only the highest-opportunity flagged players, with a strict free
