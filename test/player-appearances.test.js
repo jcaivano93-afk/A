@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { buildPlayerTendencies, buildLongestReceptionTendencies } = require('../study');
 
-test('offensive-snap-only appearances remain in the last-five player history as real zeroes', () => {
+test('offensive-snap-only appearances remain visible without invented zero production', () => {
   const stats = [
     { gsis_id: 'wr-1', game_id: 'g1', week: 1, team: 'AAA', position: 'WR',
       stats: { receiving_yards: 25, receptions: 1, targets: 2, rush_rec_yards: 25 } },
@@ -25,9 +25,10 @@ test('offensive-snap-only appearances remain in the last-five player history as 
 
   const players = buildPlayerTendencies({ stats, snapsByGame, scheduleByGame, cutoffWeek: 3 });
   assert.deepEqual(players['wr-1'].fullGames.map(g => g.week), [1, 2, 3]);
-  assert.equal(players['wr-1'].fullGames[1].appearanceSource, 'offensive_snaps_only');
-  assert.equal(players['wr-1'].fullGames[1].stats.receptions, 0);
-  assert.equal(players['wr-1'].fullGames[1].stats.receiving_yards, 0);
+  assert.equal(players['wr-1'].fullGames[1].appearanceSource, 'snaps_only_stats_unknown');
+  assert.deepEqual(players['wr-1'].fullGames[1].stats, {});
+  assert.deepEqual(players['wr-1'].tendencies.receiving_yards.last5, [25, null, 10]);
+  assert.equal(players['wr-1'].tendencies.receiving_yards.last5N, 2);
   assert.equal(players['wr-special'], undefined);
 
   buildLongestReceptionTendencies({
@@ -38,6 +39,6 @@ test('offensive-snap-only appearances remain in the last-five player history as 
     ],
     cutoffWeek: 3,
   });
-  assert.deepEqual(players['wr-1'].tendencies.longest_reception.last5, [25, 0, 10]);
-  assert.equal(players['wr-1'].tendencies.longest_reception.n, 3);
+  assert.deepEqual(players['wr-1'].tendencies.longest_reception.last5, [25, null, 10]);
+  assert.equal(players['wr-1'].tendencies.longest_reception.n, 2);
 });
