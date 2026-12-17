@@ -113,18 +113,27 @@ assert.equal(depthAudit.join.playerIdNotFound, 0);
 assert.ok(depthAudit.depthCharts.fields.includes('pos_rank'));
 const sourceBundle = {
   weekly_rosters: [
-    { gsis_id: 'p1', position: 'WR', week: 1 },
-    { gsis_id: 'p2', position: 'TE', week: 15 },
+    { gsis_id: 'p1', position: 'WR', team: 'AAA', week: 1, full_name: 'Player One' },
+    { gsis_id: 'p2', position: 'TE', team: 'AAA', week: 15 },
   ],
   depth_charts: [
-    { player_gsis_id: 'p1', pos_abb: 'WR', pos_rank: 1, week: 1 },
-    { player_gsis_id: 'p2', pos_abb: 'TE', pos_rank: 1, week: 15 },
+    { gsis_id: 'p1', pos_abb: 'WR', pos_rank: 2, team: 'AAA', dt: '2026-09-01T12:00:00Z' },
+    { gsis_id: 'p1', pos_abb: 'WR', pos_rank: 1, team: 'AAA', dt: '2026-09-20T18:00:00Z' },
+    { gsis_id: 'p2', pos_abb: 'TE', pos_rank: 1, team: 'AAA', dt: '2026-12-01T12:00:00Z' },
+  ],
+  schedules: [
+    { game_id: 'g1', season: 2026, week: 1, game_type: 'REG', gameday: '2026-09-13', gametime: '13:00',
+      home_team: 'AAA', away_team: 'BBB' },
   ],
 };
 const bundledDepthAudit = H.buildDepthChartLinkageAudit(sourceBundle);
-assert.equal(bundledDepthAudit.weeklyRoster.rows, 1, 'only Weeks 1–14 raw roster rows enter the audit');
-assert.equal(bundledDepthAudit.depthCharts.rows, 1, 'only Weeks 1–14 raw depth-chart rows enter the audit');
-assert.equal(bundledDepthAudit.join.exactMatchesWithNumericRank, 1,
-  'report audit receives and joins the raw source bundle');
-assert.throws(() => H.buildDepthChartLinkageAudit({ weekly_rosters: [] }), /requires raw weekly_rosters and depth_charts/);
+assert.equal(bundledDepthAudit.weeklyRoster.rows, 1, 'only in-scope 2026 weekly roster rows enter the audit');
+assert.equal(bundledDepthAudit.depthCharts.rows, 3, 'the complete timestamped 2026 depth-chart history is profiled');
+assert.equal(bundledDepthAudit.join.gamesAudited, 1);
+assert.equal(bundledDepthAudit.join.timestampedSnapshotsSelected, 1,
+  'only the latest chart snapshot at or before kickoff is selected');
+assert.equal(bundledDepthAudit.join.exactPlayerIdAndPositionMatches, 1,
+  'the game-specific pre-kickoff snapshot joins to the roster by player ID, position, and team');
+assert.equal(bundledDepthAudit.join.exactMatchesWithNumericRank, 1);
+assert.throws(() => H.buildDepthChartLinkageAudit({ weekly_rosters: [] }), /requires raw weekly_rosters, depth_charts, and schedules/);
 console.log('PASS current-scope retrospective replay: market allowlist, grading, cutoff, missing/zero and empty coverage');
