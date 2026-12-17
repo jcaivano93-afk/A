@@ -31,8 +31,13 @@ if (!fs.existsSync(bundle) || !fs.existsSync(path.join(ROOT, 'manifest.json'))) 
       }
       const file = path.join(STATE, 'pregame-evidence', encodeURIComponent(String(gameId)), ref.sha256 + '.json.gz');
       // Evidence archives from prior successful workflow runs are already durable
-      // in Blob; only archives staged in this run need to be uploaded again.
-      if (!fs.existsSync(file)) continue;
+      // in Blob. A reference created by this workflow must still have its staged file.
+      if (!fs.existsSync(file)) {
+        if (ref.workflowRunId && String(ref.workflowRunId) === String(process.env.GITHUB_RUN_ID)) {
+          throw new Error(`Newly frozen evidence archive is missing for ${gameId}.`);
+        }
+        continue;
+      }
       const sourceRef = ref.sourceArchive;
       if (!sourceRef || !/^[a-f0-9]{64}$/.test(String(sourceRef.sha256 || '')) ||
           !Number.isFinite(Number(sourceRef.bytes)) || Number(sourceRef.bytes) <= 0 ||
