@@ -1,0 +1,44 @@
+'use strict';
+const assert = require('node:assert/strict');
+const H = require('./historical-replay');
+
+const candidate = (side = 'over') => ({
+  usualNumber: 50.5, recommendedSide: side, last5: [55, 60, 40, 70, 30],
+  evidence: { over: { season: { rate: 0.6 } }, under: { season: { rate: 0.4 } } },
+});
+assert.equal(H.gradeCandidate(candidate('over'), 60).model_recommended.status, 'hit');
+assert.equal(H.gradeCandidate(candidate('under'), 60).model_recommended.status, 'miss');
+assert.equal(H.gradeCandidate(candidate('over'), 50.5).model_recommended.status, 'push');
+assert.equal(H.gradeCandidate(candidate('over'), null).model_recommended.status, 'missing_actual');
+assert.equal(H.gradeCandidate(candidate('over'), 60).last5_majority.status, 'hit');
+
+const rows = [
+  { candidateRank: 1, outcomes: { model_recommended: { status: 'hit' } } },
+  { candidateRank: 2, outcomes: { model_recommended: { status: 'miss' } } },
+  { candidateRank: 1, outcomes: { model_recommended: { status: 'push' } } },
+  { candidateRank: 3, outcomes: { model_recommended: { status: 'missing_actual' } } },
+];
+const all = H.summarize(rows, 'model_recommended');
+assert.deepEqual({ candidates: all.candidates, graded: all.graded, hits: all.hits,
+  misses: all.misses, pushes: all.pushes, missingActual: all.missingActual, hitRate: all.hitRate },
+{ candidates: 4, graded: 2, hits: 1, misses: 1, pushes: 1, missingActual: 1, hitRate: 0.5 });
+assert.equal(H.summarize(rows, 'model_recommended', 'top_ranked').candidates, 2);
+
+const target = { game_id: 'target', kickoff_iso: '2026-10-01T17:00:00Z',
+  home_score: 20, away_score: 17, game_type: 'REG' };
+const prior = { game_id: 'prior', kickoff_iso: '2026-09-25T17:00:00Z',
+  home_score: 14, away_score: 10, game_type: 'REG' };
+assert.deepEqual(H.assertCutoff(target, target, { prior, target }, {
+  targetGameId: 'target', targetKickoffIso: target.kickoff_iso,
+  eligibleGameIds: ['prior'], cutoffWeek: 3, holdoutApplied: false,
+}), { eligibleGameCount: 1, cutoffWeek: 3, holdoutApplied: false });
+assert.throws(() => H.assertCutoff(target, target, { prior, target }, {
+  targetGameId: 'target', targetKickoffIso: target.kickoff_iso,
+  eligibleGameIds: ['target'],
+}), /ineligible game/);
+assert.throws(() => H.assertCutoff(target, target, { prior, target,
+  future: { game_id: 'future', kickoff_iso: '2026-10-02T17:00:00Z', home_score: 1, away_score: 0, game_type: 'REG' } }, {
+  targetGameId: 'target', targetKickoffIso: target.kickoff_iso,
+  eligibleGameIds: ['future'],
+}), /ineligible game/);
+console.log('PASS retrospective historical replay grading, coverage denominators, and strict cutoff tests');
