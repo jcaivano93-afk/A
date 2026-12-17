@@ -43,4 +43,6 @@ The study-integrity tests cover:
 - The Week 11–14 Week 10 holdout.
 - Kickoff-time ordering for same-week player and snap histories.
 
-These are deterministic code tests. They do not establish prediction accuracy or replace a fresh live-data audit.
+The manual live-data audit also applies the same selector to every scheduled 2026 regular-season target game, checks eligible game links for leakage, and fails if it finds a selection violation. Games with missing target kickoff timestamps are reported separately because no target-specific prediction can be built for them.
+
+These checks validate cutoff integrity, not prediction accuracy.
