@@ -71,6 +71,10 @@ assert.equal(G.eligible({ injury: questionable, team: 'TB', week: 15 }).ok, fals
 const availableDesignation = G.reconcileInjury({ injuriesRows: [{ gsis_id: 'p1', season: 2026, week: 15, report_status: 'Available', date_modified: '2026-12-20T15:00:00.000Z' }], rosterRows: [], gsisId: 'p1', week: 15, kickoffIso });
 assert.equal(availableDesignation.status, 'available');
 assert.equal(availableDesignation.playable, true);
+const noDesignation = G.reconcileInjury({ injuriesRows: [{ gsis_id: 'p2', season: 2026, week: 15, report_status: null, date_modified: '2026-12-20T15:00:00.000Z' }], rosterRows: [], gsisId: 'p2', week: 15, kickoffIso });
+assert.equal(noDesignation.status, 'available', 'a current official report row with no game designation is eligible for initial research');
+assert.match(noDesignation.label, /no game designation/);
+assert.equal(G.eligible({ injury: noDesignation, team: 'TB', week: 15 }).ok, true);
 assert.equal(G.eligible({ injury: availableDesignation, team: 'TB', week: 15 }).ok, true);
 const postKickoffOut = G.reconcileInjury({ injuriesRows: [
   { gsis_id: 'p1', season: 2026, week: 15, report_status: 'Out', date_modified: '2026-12-20T19:00:00.000Z' }
