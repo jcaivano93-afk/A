@@ -8,6 +8,10 @@ assert.equal(P.usualNumber([0, 0, 0, 0, 0], 'passing_tds'), 0.5,
   'count props use a half-unit line when the median is zero');
 assert.equal(P.rawChanceOver('receiving_yards', 50, { last5: [100, 100, 0, 0, 0] }), 4 / 9,
   'side rate must be smoothed from actual last-five outcomes');
+assert.equal(P.rawChanceOver('receiving_yards', 20, { last5: [10, 10, 20, 30, 40] }), 0.5,
+  'pushes must be excluded from both side probabilities');
+assert.equal(P.rawChanceUnder('receiving_yards', 20, { last5: [10, 10, 20, 30, 40] }), 0.5,
+  'under probability must exclude pushes rather than count them as wins');
 assert.equal(P.anytimeTdChance({ last5: [0, 0, 0, 0, 0] }), 2 / 9,
   'TD probability must not be inferred as near-certain from a faulty mean');
 
