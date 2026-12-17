@@ -61,4 +61,31 @@ const empty = H.aggregate([]);
 assert.equal(empty.model_recommended.allCandidates.candidates, 0);
 assert.equal(empty.model_recommended.allCandidates.hitRate, null);
 assert.equal(empty.always_under.allCandidates.graded, 0);
-console.log('PASS current-scope retrospective replay: market allowlist, grading, cutoff, missing/zero and empty coverage');
+
+const participant = { gsis_id: 'p1', full_name: 'Player One', position: 'WR', team: 'SF', depth_rank: 2 };
+assert.deepEqual(H.classifyGameParticipation(participant, {
+  snapRows: [{ gsis_id: 'p1', offense_snaps: 22, defense_snaps: 0, st_snaps: 1 }],
+  statRow: null,
+}), { status: 'confirmed_participation', evidence: 'positive_snap_count', snapCount: 23 });
+assert.deepEqual(H.classifyGameParticipation(participant, {
+  snapRows: [], statRow: { gsis_id: 'p1', stats: { receptions: 2, receiving_yards: 18 } },
+}), { status: 'confirmed_participation', evidence: 'box_score_stat_production', snapCount: null });
+assert.equal(H.classifyGameParticipation(participant, {
+  snapRows: [{ gsis_id: 'p1', offense_snaps: 0, defense_snaps: 0, st_snaps: 0 }], statRow: null,
+}).status, 'zero_snap_record');
+assert.equal(H.classifyGameParticipation(participant, { snapRows: [], statRow: null }).status,
+  'no_participation_evidence');
+assert.equal(H.classifyGameParticipation(participant, {
+  snapRows: [], statRow: { gsis_id: 'p1', stats: { receptions: 0, receiving_yards: 0 } },
+}).status, 'box_score_record_no_positive_stat');
+const participation = H.auditGameParticipation([
+  participant, { ...participant, gsis_id: 'p2', depth_rank: 1 },
+], { game: [
+  { gsis_id: 'p1', offense_snaps: 30, defense_snaps: 0, st_snaps: 0 },
+] }, [{ gsis_id: 'p2', stats: { receptions: 1, receiving_yards: 5 } }]);
+assert.equal(participation.summary.rosteredPlayers, 2);
+assert.equal(participation.summary.confirmedParticipants, 2);
+assert.equal(participation.summary.depthChartRank1, 1);
+assert.equal(participation.summary.depthChartRank2, 1);
+assert.equal(participation.summary.participantDepthRankUnknown, 0);
+\nconsole.log('PASS current-scope retrospective replay: market allowlist, grading, cutoff, missing/zero and empty coverage');
