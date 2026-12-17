@@ -78,6 +78,21 @@ function aggregate(records) {
   };
   return result;
 }
+
+function groupedSummaries(records, keyFn) {
+  const groups = new Map();
+  for (const row of records) {
+    const key = keyFn(row);
+    if (key == null || key === '') continue;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(row);
+  }
+  return Object.fromEntries([...groups.entries()].sort(([a],[b]) => String(a).localeCompare(String(b)))
+    .map(([key, rows]) => [key, {
+      allCandidates: summarize(rows, 'model_recommended'),
+      topRanked: summarize(rows, 'model_recommended', 'top_ranked'),
+    }]));
+}
 function historicalScheduleForTarget(targetGame, scheduleByGame) {
   const targetWeek = Number(targetGame?.week);
   return Object.fromEntries(Object.entries(scheduleByGame || {}).filter(([gameId, game]) =>
@@ -305,6 +320,12 @@ async function main() {
     thresholdStatus: 'model_reference_threshold_not_sportsbook_line',
     blindStatus: 'not_a_fully_blind_test_some_2026_results_were_visible_during_system_development',
     methods: aggregate(candidates),
+    bySide: groupedSummaries(candidates, row => row.recommendedSide),
+    byPosition: groupedSummaries(candidates, row => row.position),
+    byProp: groupedSummaries(candidates, row => row.prop),
+    byPropSide: groupedSummaries(candidates, row => row.prop && row.recommendedSide ? `${row.prop}|${row.recommendedSide}` : null),
+    byPositionPropSide: groupedSummaries(candidates, row => row.position && row.prop && row.recommendedSide
+      ? `${row.position}|${row.prop}|${row.recommendedSide}` : null),
     restrictedHistoryCohort: { weeks: [HOLDOUT_START_WEEK, HOLDOUT_END_WEEK], candidates: aggregate(holdoutRows),
       status: 'history_cutoff_capped_at_week_10_not_an_untouched_holdout' },
     byWeek: weeks,
@@ -330,6 +351,7 @@ async function main() {
       'Player audits requiring verification are held; this historical replay does not run retrospective web/news searches.',
       'All generated thresholds are model reference thresholds, not sportsbook lines. Hit rates are not calibrated probabilities or ROI.',
       'Candidate records from the same game/player are correlated and are not independent betting opportunities.',
+      'The current candidate ranker orders by historical-consistency evidence; default matchup-adjustment weights are all zero. This replay does not validate the predictive value of opponent adjustments.',
       'Default model weights are used; no tuned weights or post-season fit is loaded.',
     ],
     games: replayed,
@@ -357,6 +379,15 @@ async function main() {
       ['Weeks 11–14 top-ranked', report.restrictedHistoryCohort.candidates.model_recommended.topRanked]]
       .map(([label, row]) => `| ${label} | ${row.candidates} | ${row.graded} | ${row.hits} | ${row.misses} | ${row.pushes} | ${row.missingActual} | ${row.hitRate == null ? '—' : (row.hitRate*100).toFixed(1)+'%'} |`),
     '',
+    '## Recommended side split',
+    '',
+    '| Side | Candidates | Graded | Hits | Misses | Pushes | Hit rate |',
+    '|---|---:|---:|---:|---:|---:|---:|',
+    ...['over','under'].map(side => {
+      const row = report.bySide[side]?.allCandidates || summarize([], 'model_recommended');
+      return `| ${side} | ${row.candidates} | ${row.graded} | ${row.hits} | ${row.misses} | ${row.pushes} | ${row.hitRate == null ? '—' : (row.hitRate*100).toFixed(1)+'%'} |`;
+    }),
+    '',
     '## Important interpretation',
     '',
     'This is not a fully blind test or a true walk-forward result. Current historical source files are used to reconstruct each target cutoff; the report is explicitly retrospective. Weeks 11–14 are reported separately because the historical information cutoff is capped at Week 10; this is not an untouched holdout.',
@@ -372,4 +403,4 @@ if (require.main === module) {
   catch (error) { console.error('Historical replay failed:', error); process.exit(1); }
 }
 
-module.exports = { completed, gradeCandidate, summarize, aggregate, historicalScheduleForTarget, assertCutoff, replayGame };
+module.exports = { completed, gradeCandidate, summarize, aggregate, groupedSummaries, historicalScheduleForTarget, assertCutoff, replayGame };
