@@ -87,8 +87,15 @@ function groupByGame(rows, key = 'game_id') {
 async function boot() {
   console.log('Loading data...');
   const raw = loadData();
+  let bootManifest = null;
+  try { bootManifest = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'manifest.json'), 'utf8')); } catch (_) {}
+  if (!bootManifest || bootManifest.ok !== true) throw new Error('Validated source manifest is missing or unsuccessful; refusing to treat local files as freshly fetched.');
   for (const name of ['stats_player','pbp','snap_counts','injuries','weekly_rosters','depth_charts','schedules','ftn_charting','players']) {
-    if (fs.existsSync(path.join(__dirname, 'data', name + '.json'))) G.markFetched(name);
+    const source = bootManifest.sources?.[name];
+    if (!source?.fetchedAt || !fs.existsSync(path.join(__dirname, 'data', name + '.json'))) {
+      throw new Error(`Source ${name} is missing a validated file or source fetch timestamp.`);
+    }
+    G.markFetched(name, source.fetchedAt);
   }
 
   let scoreboard;
@@ -172,8 +179,8 @@ async function boot() {
 function buildAutomationCtx() {
   return {
     fetchScoreboard: async () => (await fetch('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard')).json(),
-    refreshFiles: async () => ({}),
-    refreshInjuryFiles: async () => ({}),
+    refreshFiles: async () => { throw new Error('Runtime data refresh is unavailable in this server context; use the validated scheduled refresh workflow.'); },
+    refreshInjuryFiles: async () => { throw new Error('Runtime injury refresh is unavailable in this server context; current pregame status cannot be verified here.'); },
     scheduleByGame: STATE.SCHEDULE_BY_GAME,
     rowsByGame: STATE.WEEKLY_ROSTER_BY_GAME,
     statsByGame: groupByGame(STATE.STATS),
