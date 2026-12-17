@@ -26,8 +26,8 @@ test('slot-level depth-chart positions normalize to weekly roster position group
   const { normalizePosition } = require('../prop-catalog');
   const pairs = [
     ['OL', 'LG'], ['OL', 'C'], ['OL', 'RG'], ['OL', 'RT'],
-    ['DL', 'LDE'], ['DL', 'RDT'], ['LB', 'WLB'], ['LB', 'SLB'],
-    ['DB', 'CB'], ['K', 'PK'],
+    ['DL', 'LDE'], ['DL', 'RDT'], ['LB', 'WLB'], ['LB', 'SLB'], ['LB', 'RILB'], ['LB', 'LILB'],
+    ['DB', 'CB'], ['DB', 'LCB'], ['DB', 'RCB'], ['K', 'PK'],
   ];
   for (const [rosterPosition, chartPosition] of pairs) {
     assert.equal(normalizePosition(chartPosition), rosterPosition,

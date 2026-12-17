@@ -65,8 +65,8 @@ function normalizePosition(position) {
   // timestamped depth charts use slot-level abbreviations.
   if (['LT','LG','C','RG','RT','OT','OG','T','G','OL'].includes(p)) return 'OL';
   if (['DE','DT','NT','EDGE','ED','LDE','RDE','LDT','RDT'].includes(p)) return 'DL';
-  if (['ILB','OLB','MLB','LOLB','ROLB','WLB','SLB'].includes(p)) return 'LB';
-  if (['CB','S','FS','SS','DB','NB'].includes(p)) return 'DB';
+  if (['ILB','OLB','MLB','LOLB','ROLB','RILB','LILB','WLB','SLB'].includes(p)) return 'LB';
+  if (['CB','LCB','RCB','S','FS','SS','DB','NB'].includes(p)) return 'DB';
   if (p === 'PK') return 'K';
   if (p === 'FB') return 'FB';
   return p;
