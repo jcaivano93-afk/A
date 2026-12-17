@@ -30,9 +30,13 @@ function buildSnapHistoryIndex() {
     statsGamesByPlayer.get(playerId).add(String(row.game_id));
   }
   for (const [gameId, rows] of Object.entries(STATE.SNAPS_BY_GAME || {})) {
+    const seenPlayerGames = new Set();
     for (const snap of rows || []) {
       const playerId = String(snap.gsis_id || snap.player_id || '');
       if (!playerId) continue;
+      const appearanceKey = `${playerId}|${gameId}`;
+      if (seenPlayerGames.has(appearanceKey)) continue;
+      seenPlayerGames.add(appearanceKey);
       if (!byPlayer.has(playerId)) byPlayer.set(playerId, []);
       byPlayer.get(playerId).push({ ...snap, _gameId: String(gameId) });
     }
