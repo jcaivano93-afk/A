@@ -2,7 +2,7 @@
 
 const { PROPS_BY_POS, COUNT_PROPS, isAllowedPropForPosition, isExcludedPlayer } = require('./prop-catalog');
 const NO_GOODUPTO = new Set(['anytime_td']);
-const LABELS = { strong: 'Strong', lean: 'Lean', weak: 'Weak' };
+const LABELS = { strong: 'High historical rate', lean: 'Moderate historical rate', weak: 'Low historical rate' };
 
 function isKnownNumber(value) {
   return value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value));
@@ -59,11 +59,10 @@ function rawChanceUnder(prop, threshold, tendency) {
   return empiricalSideRate(tendency, threshold, 'under');
 }
 
-function blendWithTrust(raw, propTrust, prop) {
-  if (raw == null || !Number.isFinite(Number(raw))) return null;
-  const t = (propTrust && propTrust[prop] && propTrust[prop].trust) ?? 0.5;
-  const scaled = 0.5 + (raw - 0.5) * (t / 0.5);
-  return Math.max(0.02, Math.min(0.98, scaled));
+function blendWithTrust(raw) {
+  // Legacy function name retained for compatibility. A smoothed historical
+  // hit rate is not calibrated by a prop-level hit-rate multiplier.
+  return raw == null || !Number.isFinite(Number(raw)) ? null : Number(raw);
 }
 
 function anytimeTdChance(tendency) {
@@ -81,7 +80,7 @@ function findGoodUpto(prop, tendency, propTrust) {
   let best = null;
   for (let x = start; x >= start - 3 * sd; x -= 0.5) {
     const raw = rawChanceOver(prop, x, tendency);
-    const blended = blendWithTrust(raw, propTrust, prop);
+    const blended = raw;
     if (blended >= 0.60) { best = x; break; }
     if (x < 0) break;
   }
@@ -158,12 +157,12 @@ function buildCandidate({ player, prop, studyPlayer, propTrust, injury, defenseR
     const canV2 = tdContext && tdContext.tdDefense && tendency.byType && tendency.byType.rush && tendency.byType.pass;
     if (!canV2) {
       const raw = anytimeTdChance(tendency);
-      const chance = blendWithTrust(raw, propTrust, prop);
+      const chance = raw;
       return { player, prop, usualNumber: 0.5, chance: +Math.max(chance, 1 - chance).toFixed(3), chanceOver: +chance.toFixed(3), chanceUnder: +(1 - chance).toFixed(3), recommendedSide: chance >= 0.5 ? 'over' : 'under', bestSideChance: +Math.max(chance, 1 - chance).toFixed(3), projection: +projection.toFixed(2), goodUpto: null, label: labelFor(Math.max(chance, 1 - chance)), last5: tendency.last5, seasonMean: tendency.mean, last5Mean: tendency.last5Mean, n: tendency.n, trend: tendency.trend, roleChange: tendency.roleChange, defenseRank: defenseRankByProp, tdModel: 'v1-fallback', ...helpsAndHurts({ player, tendency, prop, defenseRank: defenseRankByProp, injury, gameCtx }) };
     }
     const v2 = TdCtx.anytimeTdChanceV2({ player, tendency, tdDefense: tdContext.tdDefense, teamTendency: tdContext.teamTendency, redZone: tdContext.redZone, opponentTeam, playerTeam: player.team, leagueAvg: tdContext.leagueAvg });
     const empiricalTdRate = anytimeTdChance(tendency);
-    const chance = blendWithTrust((v2.chance * 0.5) + (empiricalTdRate * 0.5), propTrust, prop);
+    const chance = (v2.chance * 0.5) + (empiricalTdRate * 0.5);
     return { player, prop, usualNumber: 0.5, chance: +chance.toFixed(3), chanceUnder: +(1 - chance).toFixed(3), recommendedSide: chance >= 0.5 ? 'over' : 'under', bestSideChance: +Math.max(chance, 1 - chance).toFixed(3), projection: +v2.lambda.toFixed(2), goodUpto: null, label: labelFor(Math.max(chance, 1 - chance)), last5: tendency.last5, seasonMean: tendency.mean, last5Mean: tendency.last5Mean, n: tendency.n, trend: tendency.trend, roleChange: tendency.roleChange, defenseRank, tdModel: 'v2', tdBreakdown: v2.breakdown, ...helpsAndHurts({ player, tendency, prop, defenseRank: null, injury, gameCtx, tdBreakdown: v2.breakdown }) };
   }
 
@@ -171,8 +170,8 @@ function buildCandidate({ player, prop, studyPlayer, propTrust, injury, defenseR
   const tAdj = { ...tendency, weightedMean: projection };
   const raw = rawChanceOver(prop, usual, tAdj);
   const rawUnder = rawChanceUnder(prop, usual, tAdj);
-  const chance = blendWithTrust(raw, propTrust, prop);
-  const chanceUnder = blendWithTrust(rawUnder, propTrust, prop);
+  const chance = raw;
+  const chanceUnder = rawUnder;
   const recommendedSide = chance >= chanceUnder ? 'over' : 'under';
   const bestSideChance = Math.max(chance, chanceUnder);
   const goodUpto = findGoodUpto(prop, tAdj, propTrust);
