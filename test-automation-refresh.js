@@ -78,12 +78,13 @@ const futureKickoff = new Date(Date.now() + 30 * 60 * 1000).toISOString();
   assert.equal(A.frozenEntry(successId).evidenceArchive.sha256, 'b'.repeat(64), 'the immutable evidence reference is stored with the frozen entry');
 
   const missingArchiveId = 'test-required-evidence-archive-2026';
+  const missingArchiveKickoff = new Date(Date.now() + 30 * 60 * 1000).toISOString();
   await assert.rejects(A.runPreKickoff({
-    scheduleByGame: { [missingArchiveId]: { game_id: missingArchiveId, week: 15, kickoff_iso: new Date(Date.now() + 30 * 60 * 1000).toISOString(), home_team: 'TB', away_team: 'NO' } },
+    scheduleByGame: { [missingArchiveId]: { game_id: missingArchiveId, week: 15, kickoff_iso: missingArchiveKickoff, home_team: 'TB', away_team: 'NO' } },
     rowsByGame: { [missingArchiveId]: [] }, requireEvidenceArchive: true,
     refreshInjuryFiles: async () => ({ ...freshEvidence, fetchedAt: new Date().toISOString(), rosterFetchedAt: new Date().toISOString() }),
     contextForGame: async () => ({ study: { pregameCutoff: { targetGameId: missingArchiveId,
-      targetKickoffIso: new Date(Date.now() + 30 * 60 * 1000).toISOString(), eligibleGameIds: [], sourceAsOfKickoff: true } } }),
+      targetKickoffIso: missingArchiveKickoff, eligibleGameIds: [], sourceAsOfKickoff: true } } }),
   }, missingArchiveId), /evidence archiver is unavailable/);
   assert.equal(A.isFrozen(missingArchiveId), false, 'production freeze mode must fail closed without an evidence archiver');
 
