@@ -23,6 +23,8 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek }) {
   // per-game allowance calculation.
   const offenseTotals = new Map();
   const teamGameRows = new Set();
+  const positionGameRows = new Set();
+  const positionStatRows = new Set();
   const statNamesByPos = {};
   const defenderTotals = new Map();
   const defenderTeamGameRows = new Set();
@@ -51,6 +53,7 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek }) {
     if (!['QB', 'RB', 'WR', 'TE'].includes(pos)) continue;
     teamGameRows.add(`${gameId}|${team}`);
     const key = `${gameId}|${team}|${pos}`;
+    positionGameRows.add(key);
     if (!offenseTotals.has(key)) offenseTotals.set(key, {});
     const totals = offenseTotals.get(key);
     for (const [stat, rawValue] of Object.entries(row.stats || {})) {
@@ -58,6 +61,7 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek }) {
       const value = Number(rawValue);
       if (!Number.isFinite(value)) continue;
       totals[stat] = (totals[stat] || 0) + value;
+      positionStatRows.add(`${gameId}|${team}|${pos}|${stat}`);
       if (!NON_ADDITIVE_DEFENSE_STATS.has(stat)) (statNamesByPos[pos] ||= new Set()).add(stat);
     }
   }
@@ -87,7 +91,11 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek }) {
       if (!available) (missingGames[defense] ||= []).push({ game_id: game.game_id, week: Number(game.week), opponent: offense });
       const totals = {};
       for (const pos of ['QB', 'RB', 'WR', 'TE']) {
-        totals[pos] = available ? (offenseTotals.get(`${game.game_id}|${offense}|${pos}`) || {}) : null;
+        const posKey = `${game.game_id}|${offense}|${pos}`;
+        const source = offenseTotals.get(posKey) || {};
+        totals[pos] = available && positionGameRows.has(posKey) ? Object.fromEntries(
+          Object.keys(source).filter(stat => positionStatRows.has(`${posKey}|${stat}`)).map(stat => [stat, source[stat]])
+        ) : null;
       }
       (defenseGames[defense] ||= []).push({
         game_id: game.game_id,
@@ -108,10 +116,11 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek }) {
       const rows = [];
       for (const [team, games] of Object.entries(defenseGames)) {
         if (!games.length) continue;
-        const values = games.filter(g => g.available).map(g => Number(g.totals[pos]?.[stat] || 0));
+        const hasValue = g => g.totals[pos] != null && Number.isFinite(Number(g.totals[pos][stat]));
+        const values = games.filter(hasValue).map(g => Number(g.totals[pos][stat]));
         if (!values.length) continue;
         const recentGames = games.slice(-5);
-        const recentValues = recentGames.filter(g => g.available).map(g => Number(g.totals[pos]?.[stat] || 0));
+        const recentValues = recentGames.filter(hasValue).map(g => Number(g.totals[pos][stat]));
         rows.push({
           team,
           mean: mean(values),
@@ -123,8 +132,8 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek }) {
           last5Complete: recentGames.length === 5 && recentValues.length === 5,
           gameLog: games.map(g => ({
             game_id: g.game_id, week: g.week, date: g.date, opponent: g.opponent,
-            allowed: g.available ? Number(g.totals[pos]?.[stat] || 0) : null,
-            dataStatus: g.available ? 'verified' : 'missing',
+            allowed: hasValue(g) ? Number(g.totals[pos][stat]) : null,
+            dataStatus: hasValue(g) ? 'verified' : 'missing',
           })),
           missingGames: (missingGames[team] || []).slice(),
         });
