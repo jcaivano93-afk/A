@@ -63,7 +63,7 @@ assert.equal(audits[2].injury.status, 'available', 'a questionable player absent
 assert.equal(audits[3].injury.status, 'out', 'the user policy keeps doubtful players out');
 assert.equal(audits[4].injury.status, 'unknown', 'ACT complement logic must not promote non-active-roster status codes');
 
-const incomplete = html.replace('<li>S Tykee Smith</li>', '');
+const incomplete = html.replace('<li>LB SirVocea Dennis</li><li>S Tykee Smith</li>', '');
 assert.equal(Gameday.parseOfficialInactiveReport({
   html: incomplete, finalUrl: 'https://www.nfl.com/news/week-15-inactives',
   week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso, fetchedAt,
