@@ -46,6 +46,24 @@ function loadData() {
   };
 }
 
+
+function targetContextForGame(gameId) {
+  const targetGame = STATE.SCHEDULE_BY_GAME[gameId];
+  if (!targetGame) throw new Error(`Cannot build target context for unknown game ${gameId}`);
+  const built = S.buildTargetGameStudy({
+    targetGame, scheduleByGame: STATE.SCHEDULE_BY_GAME, stats: STATE.STATS,
+    snapsByGame: STATE.SNAPS_BY_GAME, pbp: STATE.PBP, playersPos: STATE.PLAYERS_POS,
+  });
+  const eligible = new Set(built.eligibleGameIds);
+  const pbpByGame = Object.fromEntries(Object.entries(STATE.PBP_BY_GAME).filter(([id]) => eligible.has(id)));
+  const ftnByGame = Object.fromEntries(Object.entries(STATE.FTN_BY_GAME).filter(([id]) => eligible.has(id)));
+  const tdContext = built.study.tdDefense ? {
+    tdDefense: built.study.tdDefense, teamTendency: built.study.teamTendency,
+    redZone: built.study.redZone, leagueAvg: built.study.leagueAvg,
+  } : null;
+  return { ...built, pbpByGame, ftnByGame, tdContext };
+}
+
 function groupByGame(rows, key = 'game_id') {
   const out = {};
   for (const r of rows) { if (!out[r[key]]) out[r[key]] = []; out[r[key]].push(r); }
@@ -159,7 +177,7 @@ function buildAutomationCtx() {
     pbpByGame: STATE.PBP_BY_GAME,
     ftnByGame: STATE.FTN_BY_GAME,
     playersByGsis: STATE.PLAYERS_BY_GSIS,
-    buildMatchup: (pick, gameId) => M.buildMatchup({ study: STATE.STUDY, pick, gameId, pbpByGame: STATE.PBP_BY_GAME, ftnByGame: STATE.FTN_BY_GAME, players: STATE.PLAYERS_BY_GSIS }),
+    contextForGame: targetContextForGame,\n    buildMatchup: (pick, gameId, context = {}) => M.buildMatchup({ study: context.study || STATE.STUDY, pick, gameId, pbpByGame: context.pbpByGame || STATE.PBP_BY_GAME, ftnByGame: context.ftnByGame || STATE.FTN_BY_GAME, players: STATE.PLAYERS_BY_GSIS }),
   };
 }
 
@@ -179,7 +197,7 @@ async function buildPicksForWeek(week) {
     const roster = (STATE.WEEKLY_ROSTER_BY_GAME[g.game_id] || []).filter(r => !isExcludedPlayer(r));
     const eligible = [];
     const PlayerAudit = require('./player-audit');
-    const audits = PlayerAudit.auditGameRoster({ roster, study: STATE.STUDY, snapsByGame: STATE.SNAPS_BY_GAME,
+    const targetContext = targetContextForGame(g.game_id);\n    const gameStudy = targetContext.study;\n    const audits = PlayerAudit.auditGameRoster({ roster, study: gameStudy, snapsByGame: targetContext.snapsByGame,
       rosterHistory: STATE.ROSTERS, injuriesRows: STATE.INJURIES, rosterRows: STATE.ROSTERS, scheduleByGame: STATE.SCHEDULE_BY_GAME, week });
     // Search only the highest-opportunity flagged players, with a strict free
     // per-game/monthly query budget. Search hits remain review-required until
@@ -197,7 +215,7 @@ async function buildPicksForWeek(week) {
     for (const r of roster) {
       const audit = auditById.get(String(r.gsis_id));
       const inj = audit?.injury || G.reconcileInjury({ injuriesRows: STATE.INJURIES, rosterRows: STATE.ROSTERS, gsisId: r.gsis_id, week });
-      const sp = STATE.STUDY.players[r.gsis_id];
+      const sp = gameStudy.players[r.gsis_id];
       const el = G.eligible({ injury: inj, team: r.team, week });
       if (el.ok && audit && !audit.reviewRequired && !audit.hardOut) {
         eligible.push({ ...r, injury: inj, playerAudit: audit }); eligibleTotal++; if (sp) candidatesWithStudy++;
@@ -208,7 +226,7 @@ async function buildPicksForWeek(week) {
       }
     }
     if (!eligible.length) continue;
-    const pick = P.pickGame({ gameId: g.game_id, study: STATE.STUDY, propTrust: STATE.PROP_TRUST, eligiblePlayers: eligible, weights, gameCtx: { roof: g.roof, spread: g.spread_line, homeTeam: g.home_team, awayTeam: g.away_team }, tdContext, pbpByGame: STATE.PBP_BY_GAME, ftnByGame: STATE.FTN_BY_GAME, playersByGsis: STATE.PLAYERS_BY_GSIS });
+    const pick = P.pickGame({ gameId: g.game_id, study: gameStudy, propTrust: gameStudy.propTrust, eligiblePlayers: eligible, weights, gameCtx: { roof: g.roof, spread: g.spread_line, homeTeam: g.home_team, awayTeam: g.away_team }, tdContext: targetContext.tdContext, pbpByGame: targetContext.pbpByGame, ftnByGame: targetContext.ftnByGame, playersByGsis: STATE.PLAYERS_BY_GSIS });
     if (pick) {
       pick.week = week;
       pick.gameId = g.game_id;
