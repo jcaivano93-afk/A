@@ -14,14 +14,26 @@ function add(map, key, value) { if (!map.has(key)) map.set(key, value); }
 const rawStats = read('stats_player');
 const rawPbp = read('pbp');
 const rawSnaps = read('snap_counts');
+const rawPlayers = read('players');
 const rawSchedules = read('schedules');
 const stats = normalizeStats(rawStats).filter(r => String(r.season_type || 'REG').toUpperCase() === 'REG');
 const pbp = normalizePbp(rawPbp).filter(r => String(r.season_type || 'REG').toUpperCase() === 'REG');
-const snaps = normalizeSnaps(rawSnaps);
+const snaps = normalizeSnaps(rawSnaps, rawPlayers);
 const schedules = normalizeSchedules(rawSchedules).filter(g => String(g.season_type || 'REG').toUpperCase() === 'REG');
 const scheduleByGame = Object.fromEntries(schedules.map(g => [g.game_id, g]));
 const snapsByGame = {};
 for (const row of snaps) if (row.game_id) (snapsByGame[row.game_id] ||= []).push(row);
+const snapIdentityStatusCounts = {};
+for (const row of snaps) {
+  const status = row.identity_match_status || 'unclassified';
+  snapIdentityStatusCounts[status] = (snapIdentityStatusCounts[status] || 0) + 1;
+}
+const snapIdentityMatched = snaps.filter(row => Boolean(row.gsis_id)).length;
+const snapIdentityAudit = {
+  total: snaps.length, matched: snapIdentityMatched, unmatched: snaps.length - snapIdentityMatched,
+  matchRate: snaps.length ? +(snapIdentityMatched / snaps.length).toFixed(4) : null,
+  byStatus: snapIdentityStatusCounts,
+};
 const completedGames = schedules.filter(completed);
 const cutoffWeek = completedGames.reduce((max, g) => Math.max(max, Number(g.week) || 0), 0);
 if (!stats.length || !pbp.length || !completedGames.length || !cutoffWeek) throw new Error('Insufficient normalized 2026 regular-season data to audit.');
@@ -46,27 +58,38 @@ for (const [position, metrics] of Object.entries(study.defenseRanks || {})) {
 }
 
 const catchCounts = new Map(), longest = new Map();
-const receiverYardsTotals = new Map(), lateralYardsTotals = new Map();
+const receiverYardsTotals = new Map(), receiverYardsKnownCounts = new Map();
+const lateralYardsTotals = new Map(), lateralYardsMissingCounts = new Map();
 for (const play of pbp) {
   if (Number(play.complete_pass) !== 1 || !play.receiver_player_id || !play.game_id) continue;
   const key = `${play.receiver_player_id}|${play.game_id}`;
   catchCounts.set(key, (catchCounts.get(key) || 0) + 1);
-  const yards = Number(play.receiving_yards);
-  if (Number.isFinite(yards)) {
-    receiverYardsTotals.set(key, (receiverYardsTotals.get(key) || 0) + yards);
-    longest.set(key, Math.max(longest.has(key) ? longest.get(key) : -Infinity, yards));
+  if (play.receiving_yards != null && play.receiving_yards !== '') {
+    const yards = Number(play.receiving_yards);
+    if (Number.isFinite(yards)) {
+      receiverYardsTotals.set(key, (receiverYardsTotals.get(key) || 0) + yards);
+      receiverYardsKnownCounts.set(key, (receiverYardsKnownCounts.get(key) || 0) + 1);
+      longest.set(key, Math.max(longest.has(key) ? longest.get(key) : -Infinity, yards));
+    }
   }
   const lateralId = play.lateral_receiver_player_id;
-  const lateralYards = Number(play.lateral_receiving_yards);
-  if (lateralId && Number.isFinite(lateralYards)) {
+  if (lateralId) {
     const lateralKey = `${lateralId}|${play.game_id}`;
-    lateralYardsTotals.set(lateralKey, (lateralYardsTotals.get(lateralKey) || 0) + lateralYards);
+    if (play.lateral_receiving_yards == null || play.lateral_receiving_yards === '') {
+      lateralYardsMissingCounts.set(lateralKey, (lateralYardsMissingCounts.get(lateralKey) || 0) + 1);
+    } else {
+      const lateralYards = Number(play.lateral_receiving_yards);
+      if (Number.isFinite(lateralYards)) lateralYardsTotals.set(lateralKey, (lateralYardsTotals.get(lateralKey) || 0) + lateralYards);
+      else lateralYardsMissingCounts.set(lateralKey, (lateralYardsMissingCounts.get(lateralKey) || 0) + 1);
+    }
   }
 }
 let receptionStatGames = 0, missingCatchLogs = 0, catchCountMismatches = 0, receivingYardsTotalMismatches = 0;
 const mismatchExamples = [], receivingYardsMismatchExamples = [];
 for (const row of stats) {
-  const receptions = Number(row.stats?.receptions || 0);
+  const rawReceptions = row.stats?.receptions;
+  if (rawReceptions == null || rawReceptions === '' || !Number.isFinite(Number(rawReceptions))) continue;
+  const receptions = Number(rawReceptions);
   const key = `${row.gsis_id}|${row.game_id}`;
   const pbpCatches = catchCounts.get(key) || 0;
   if (receptions > 0) {
@@ -81,8 +104,11 @@ for (const row of stats) {
     }
   }
   const boxScoreReceivingYards = Number(row.stats?.receiving_yards);
-  if (row.stats?.receiving_yards == null || !Number.isFinite(boxScoreReceivingYards)) continue;
-  const pbpReceivingYards = (receiverYardsTotals.get(key) || 0) + (lateralYardsTotals.get(key) || 0);
+  if (row.stats?.receiving_yards == null || row.stats.receiving_yards === '' || !Number.isFinite(boxScoreReceivingYards)) continue;
+  const knownCatchYards = receiverYardsKnownCounts.get(key) || 0;
+  const missingLateralYards = lateralYardsMissingCounts.get(key) || 0;
+  if (knownCatchYards !== pbpCatches || missingLateralYards > 0) continue;
+  const pbpReceivingYards = (receiverYardsTotals.get(key) ?? 0) + (lateralYardsTotals.get(key) ?? 0);
   if (pbpReceivingYards !== boxScoreReceivingYards) {
     receivingYardsTotalMismatches++;
     if (receivingYardsMismatchExamples.length < 20) receivingYardsMismatchExamples.push({
@@ -99,8 +125,16 @@ const longestLogMismatchExamples = [];
 let snapOnlyAppearances = 0;
 for (const [playerId, player] of Object.entries(study.players || {})) {
   const games = player.fullGames || [];
-  snapOnlyAppearances += games.filter(g => g.appearanceSource === 'offensive_snaps_only').length;
-  const expectedLast5 = games.slice(-5).map(game => longest.get(`${playerId}|${game.game_id}`) ?? 0);
+  snapOnlyAppearances += games.filter(g => g.appearanceSource === 'snaps_only_stats_unknown').length;
+  const expectedLast5 = games.slice(-5).map(game => {
+    const key = `${playerId}|${game.game_id}`;
+    const receptions = game.stats?.receptions;
+    const catches = catchCounts.get(key) || 0;
+    if (receptions == null || receptions === '' || !Number.isFinite(Number(receptions))) return null;
+    if (Number(receptions) === 0 && catches === 0) return 0;
+    if (Number(receptions) > 0 && catches === Number(receptions) && longest.has(key)) return longest.get(key);
+    return null;
+  });
   const actualLast5 = player.tendencies?.longest_reception?.last5 || [];
   if (JSON.stringify(expectedLast5) !== JSON.stringify(actualLast5)) {
     longestLogMismatches++;
@@ -114,12 +148,13 @@ const longestAppearanceN = Object.values(study.players || {}).reduce((n, p) => n
 const report = {
   season: 2026, cutoffWeek, sourceRows: {
     stats_player: rawStats.length, pbp: rawPbp.length, snap_counts: rawSnaps.length,
-    schedules: rawSchedules.length
+    schedules: rawSchedules.length, players: rawPlayers.length
   },
   normalized: {
     regularSeasonPlayerGameRows: stats.length, regularSeasonPbpRows: pbp.length,
     completedScheduledGames: completedGames.length,
-    playerRecords: Object.keys(study.players || {}).length
+    playerRecords: Object.keys(study.players || {}).length,
+    snapIdentityAudit
   },
   defense: {
     positionMetricTeamRows: defenseMetricRows,
@@ -154,6 +189,7 @@ const summary = [
   ...Object.entries(report.sourceRows).map(([name, count]) => `| ${name} | ${count.toLocaleString()} |`),
   '',
   `Normalized player-game rows: **${stats.length.toLocaleString()}**; PBP rows: **${pbp.length.toLocaleString()}**; player records: **${report.normalized.playerRecords.toLocaleString()}**.`,
+  `Snap identity crosswalk: **${snapIdentityMatched.toLocaleString()} / ${snaps.length.toLocaleString()}** matched (${snapIdentityAudit.matchRate ?? 'n/a'}); unmatched: **${snapIdentityAudit.unmatched.toLocaleString()}**.`,
   '',
   '## Defensive sample completeness',
   '',
