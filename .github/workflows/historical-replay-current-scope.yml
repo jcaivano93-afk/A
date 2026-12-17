@@ -1,6 +1,11 @@
 name: Historical Weeks 1–14 retrospective replay
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'historical-replay-current-scope.js'
+      - '.github/workflows/historical-replay-current-scope.yml'
   workflow_dispatch:
 
 permissions:
