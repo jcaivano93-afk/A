@@ -49,6 +49,8 @@ The repair also extends downstream: snap-only appearances retain an empty stats 
 
 The official player-stats documentation says the feed aims to match official NFL box scores, but it does not define an absent player-game row or absent field as a verified zero. Therefore this implementation does not infer zero from absence. See the [player-stats loader documentation](https://nflreadr.nflverse.com/reference/load_player_stats.html) and [player-stats dictionary](https://nflreadr.nflverse.com/articles/dictionary_player_stats.html).
 
+A reworded source-schema search also confirmed that the nflverse player-stats dictionary does **not** list `fumbles_lost_total`; it lists the component fields `sack_fumbles_lost`, `rushing_fumbles_lost`, and `receiving_fumbles_lost`. The branch removes the unsupported aggregate-field mapping and derives the total only when all three documented components are present. The dictionary separately documents `def_tackles_solo` and `def_tackle_assists`, which are the two components used for combined tackles.
+
 ### P0 — Pregame cutoffs are week-based, not game-time-based
 
 Study and defensive calculations use `cutoffWeek`; the server sets it using special hard-coded week rules. This does not express the required information cutoff for an individual matchup kickoff. The depth-chart normalizer uses the earliest upcoming kickoff across the entire scoreboard as one global timestamp for every game.
