@@ -236,7 +236,7 @@ async function buildPicksForWeek(week) {
     }
     const gameStudy = targetContext.study;
     const audits = PlayerAudit.auditGameRoster({ roster, study: gameStudy, snapsByGame: targetContext.snapsByGame,
-      rosterHistory: STATE.ROSTERS, injuriesRows: STATE.INJURIES, rosterRows: STATE.ROSTERS, scheduleByGame: STATE.SCHEDULE_BY_GAME, week });
+      rosterHistory: STATE.ROSTERS, injuriesRows: STATE.INJURIES, rosterRows: STATE.ROSTERS, scheduleByGame: STATE.SCHEDULE_BY_GAME, week, kickoffIso: g.kickoff_iso });
     // Search only the highest-opportunity flagged players, with a strict free
     // per-game/monthly query budget. Search hits remain review-required until
     // their content is checked against official roster/injury/snap evidence.
@@ -252,7 +252,7 @@ async function buildPicksForWeek(week) {
     rosterTotal += roster.length;
     for (const r of roster) {
       const audit = auditById.get(String(r.gsis_id));
-      const inj = audit?.injury || G.reconcileInjury({ injuriesRows: STATE.INJURIES, rosterRows: STATE.ROSTERS, gsisId: r.gsis_id, week });
+      const inj = audit?.injury || G.reconcileInjury({ injuriesRows: STATE.INJURIES, rosterRows: STATE.ROSTERS, gsisId: r.gsis_id, week, kickoffIso: g.kickoff_iso });
       const sp = gameStudy.players[r.gsis_id];
       const el = G.eligible({ injury: inj, team: r.team, week });
       if (el.ok && audit && !audit.reviewRequired && !audit.hardOut) {
