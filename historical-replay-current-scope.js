@@ -598,10 +598,8 @@ async function main() {
     '## Important interpretation',
     '',
     'This is not a fully blind test or a true walk-forward result. Current historical source files are used to reconstruct each target cutoff; the report is explicitly retrospective. Weeks 11–14 are reported separately because the historical information cutoff is capped at Week 10; this is not an untouched holdout.',
-  ].join('
-');
-  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '
-');
+  ].join('\\n');
+  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\\n');
   console.log('HISTORICAL_REPLAY_COVERAGE ' + JSON.stringify(report.coverage));
   console.log('HISTORICAL_REPLAY_RESULTS ' + JSON.stringify(report.methods));
   console.log('HISTORICAL_REPLAY_RESTRICTED_HISTORY ' + JSON.stringify(report.restrictedHistoryCohort));
