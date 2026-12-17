@@ -370,4 +370,4 @@ if (require.main === module) {
     .catch(e => { console.error('boot failed:', e); process.exitCode = 1; });
 }
 
-module.exports = { app, initialize, STATE };
+module.exports = { app, initialize, STATE, targetContextForGame };
