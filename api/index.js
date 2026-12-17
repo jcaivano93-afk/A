@@ -1,7 +1,7 @@
 'use strict';
 const { get } = require('@vercel/blob');
 const zlib = require('zlib');
-const { isAllowedPropForPosition, isExcludedPlayer } = require('../prop-catalog');
+const { cleanActiveCandidate, activePick } = require('../pregame-view');
 const { app } = require('../server');
 let snapshotPromise;
 
@@ -30,24 +30,26 @@ async function loadSnapshot() {
   }
   return snapshotPromise;
 }
-function cleanCandidate(candidate) {
-  if (!candidate || !candidate.player || isExcludedPlayer(candidate.player)) return null;
-  return isAllowedPropForPosition(candidate.player.position, candidate.prop) ? candidate : null;
-}
-
 function filterSnapshotPayload(key, payload) {
   if (key.startsWith('props/')) {
-    const props = (payload?.props || []).map(cleanCandidate).filter(Boolean);
+    const props = (payload?.props || []).map(cleanActiveCandidate).filter(Boolean);
     return { ...payload, total: props.length, props };
+  }
+  if (key.startsWith('matchups/')) {
+    return { ...payload, pick: activePick(payload?.pick) };
+  }
+  if (key.startsWith('games/')) {
+    const games = (payload?.games || []).map(game => ({
+      ...game, bestPick: cleanActiveCandidate(game.bestPick),
+    }));
+    return { ...payload, games };
   }
   if (key.startsWith('picks/')) {
     const picks = (payload?.picks || []).map(card => {
       const pick = card?.pick;
       if (!pick) return card;
-      const candidates = (pick.candidateProps || [pick]).map(cleanCandidate).filter(Boolean);
-      if (!candidates.length) return null;
-      const selected = cleanCandidate(pick) || candidates[0];
-      return { ...card, pick: { ...selected, candidateProps: candidates, candidateCount: candidates.length } };
+      const cleaned = activePick(pick);
+      return cleaned ? { ...card, pick: cleaned } : null;
     }).filter(Boolean);
     return { ...payload, picks };
   }
@@ -72,3 +74,4 @@ module.exports = async function handler(req, res) {
     return res.status(503).json({ error: 'Unable to read the validated NFL snapshot', code: 'SNAPSHOT_NOT_READY', detail: err.message });
   }
 };
+module.exports.filterSnapshotPayload = filterSnapshotPayload;

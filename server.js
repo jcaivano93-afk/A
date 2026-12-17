@@ -10,7 +10,7 @@ const { isExcludedPlayer } = require('./prop-catalog');
 const N = require('./normalize');
 const M = require('./matchup');
 const A = require('./automation');
-const { pregamePickView, isVerifiedFrozenMatchup } = require('./pregame-view');
+const { cleanActiveCandidate, activePick, pregamePickView, isVerifiedFrozenMatchup } = require('./pregame-view');
 
 const app = express();
 const IS_SERVERLESS = Boolean(process.env.VERCEL);
@@ -298,9 +298,10 @@ app.get('/api/picks/:week', (req, res) => {
   const week = Number(req.params.week);
   const cards = [];
   for (const g of Object.values(STATE.SCHEDULE_BY_GAME).filter(x => x.week === week)) {
-    const pick = A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id];
+    const rawPick = A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id];
+    const pick = pregamePickView(rawPick);
     if (!pick) continue;
-    cards.push({ gameId: g.game_id, matchup: `${g.away_team} @ ${g.home_team}`, kickoff: g.kickoff_iso, frozen: Boolean(A.frozenPick(g.game_id)), pick: pregamePickView(pick) });
+    cards.push({ gameId: g.game_id, matchup: `${g.away_team} @ ${g.home_team}`, kickoff: g.kickoff_iso, frozen: Boolean(A.frozenPick(g.game_id)), pick });
   }
   res.json({ week, picks: cards });
 });
@@ -308,7 +309,7 @@ app.get('/api/picks/:week', (req, res) => {
 app.get('/api/props/:week', (req, res) => {
   const week = Number(req.params.week);
   const games = Object.values(STATE.SCHEDULE_BY_GAME).filter(g => Number(g.week) === week);
-  const props = games.flatMap(g => (STATE.PROPS_BY_GAME[g.game_id] || []).map(p => ({
+  const props = games.flatMap(g => (STATE.PROPS_BY_GAME[g.game_id] || []).map(cleanActiveCandidate).filter(Boolean).map(p => ({
     gameId: g.game_id, matchup: `${g.away_team} @ ${g.home_team}`, kickoff: g.kickoff_iso, ...p,
   })));
   res.json({ week, total: props.length, props });
@@ -316,11 +317,14 @@ app.get('/api/props/:week', (req, res) => {
 
 app.get('/api/games/:week', (req, res) => {
   const week = Number(req.params.week);
-  const games = Object.values(STATE.SCHEDULE_BY_GAME).filter(x => x.week === week).map(g => ({
-    gameId: g.game_id, away: g.away_team, home: g.home_team, kickoff: g.kickoff_iso, roof: g.roof, spread: g.spread_line,
-    lineups: { away: buildLineup(g.game_id, g.away_team, week), home: buildLineup(g.game_id, g.home_team, week) },
-    bestPick: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]) ? { player: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]).player, prop: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]).prop, chance: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]).chance } : null,
-  }));
+  const games = Object.values(STATE.SCHEDULE_BY_GAME).filter(x => x.week === week).map(g => {
+    const best = activePick(A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]);
+    return {
+      gameId: g.game_id, away: g.away_team, home: g.home_team, kickoff: g.kickoff_iso, roof: g.roof, spread: g.spread_line,
+      lineups: { away: buildLineup(g.game_id, g.away_team, week), home: buildLineup(g.game_id, g.home_team, week) },
+      bestPick: best ? { player: best.player, prop: best.prop, chance: best.chance } : null,
+    };
+  });
   res.json({ week, games });
 });
 
@@ -389,7 +393,7 @@ app.get('/api/audits/:week', (req, res) => {
 
 app.get('/api/matchup/:gameId/:gsisId', (req, res) => {
   const gameId = req.params.gameId, gsisId = req.params.gsisId;
-  const pick = A.frozenPick(gameId) || STATE.PICKS_BY_GAME[gameId];
+  const pick = activePick(A.frozenPick(gameId) || STATE.PICKS_BY_GAME[gameId]);
   if (!pick || String(pick.player?.gsis_id) !== String(gsisId)) return res.status(404).json({ error: 'not found' });
   try {
     const frozen = A.frozenMatchup(gameId);
