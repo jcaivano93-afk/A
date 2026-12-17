@@ -229,7 +229,7 @@ function buildDefenseRanks({ stats, scheduleByGame, cutoffWeek, pbp, playersPos 
           gameLog: games.map(g => {
             const allowed = hasValue(g) ? Number(g.totals[pos][stat]) : null;
             const isEpa = ['passing_epa', 'rushing_epa', 'receiving_epa'].includes(stat);
-            const opportunityKey = `${g.game_id}|${team}|${pos}|${stat}`;
+            const opportunityKey = `${g.game_id}|${g.opponent}|${pos}|${stat}`;
             const opportunityPlayers = epaOpportunityPlayers.get(opportunityKey) || new Set();
             const opportunityCount = isEpa ? (epaOpportunityCounts.get(opportunityKey) || 0) : null;
             const hasUnmappedEvents = isEpa && epaUnmappedOpportunityGames.has(`${g.game_id}|${stat}`);
