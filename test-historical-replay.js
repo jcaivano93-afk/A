@@ -1,6 +1,8 @@
 'use strict';
 const assert = require('node:assert/strict');
 const H = require('./historical-replay');
+const G = require('./gaps');
+const PlayerAudit = require('./player-audit');
 
 const candidate = (side = 'over') => ({
   usualNumber: 50.5, recommendedSide: side, last5: [55, 60, 40, 70, 30],
@@ -67,8 +69,32 @@ assert.throws(() => H.assertCutoff(holdoutTarget, holdoutTarget,
     targetKickoffIso: holdoutTarget.kickoff_iso, cutoffWeek: 10,
     eligibleGameIds: ['week11prior'] }), /ineligible game/);
 assert.throws(() => H.assertCutoff(target, target, { prior, target,
-  future: { game_id: 'future', kickoff_iso: '2026-10-02T17:00:00Z', home_score: 1, away_score: 0, game_type: 'REG' } }, {
+  future: { game_id: 'future', week: 5, kickoff_iso: '2026-10-02T17:00:00Z', home_score: 1, away_score: 0, game_type: 'REG' } }, {
   targetGameId: 'target', targetKickoffIso: target.kickoff_iso,
   eligibleGameIds: ['future'],
 }), /ineligible game/);
-console.log('PASS retrospective historical replay grading, coverage denominators, and strict cutoff tests');
+
+// Indexed historical lookups must preserve the exact non-indexed eligibility/audit result.
+const injuryRow = { gsis_id: 'p', season: 2026, week: 4, report_status: null };
+const rosterRow = { gsis_id: 'p', season: 2026, week: 4, team: 'A', status: 'ACT' };
+const injuryIndex = new Map([['p|4|2026', [injuryRow]]]);
+const rosterIndex = new Map([['p|4|2026', [rosterRow]]]);
+assert.deepEqual(
+  G.reconcileInjury({ injuriesRows: [injuryRow], rosterRows: [rosterRow],
+    gsisId: 'p', week: 4, kickoffIso: target.kickoff_iso }),
+  G.reconcileInjury({ injuriesRows: [injuryRow], rosterRows: [rosterRow],
+    injuryIndex, rosterIndex, gsisId: 'p', week: 4, kickoffIso: target.kickoff_iso }),
+);
+const auditInput = { player: { gsis_id: 'p', position: 'WR', team: 'A', full_name: 'Player P', depth_rank: 1 },
+  studyPlayer: { position: 'WR', fullGames: [{ game_id: 'prior', week: 3, team: 'A', stats: { receptions: 4 } }] },
+  snapsByGame: { prior: [{ gsis_id: 'p', week: 3, position: 'WR', offense_pct: 0.8 }] },
+  rosterHistory: [{ gsis_id: 'p', season: 2026, week: 3, team: 'A', status: 'ACT' }],
+  injuriesRows: [injuryRow], rosterRows: [rosterRow], scheduleByGame: {},
+  week: 4, kickoffIso: target.kickoff_iso };
+const auditPlain = PlayerAudit.auditPlayer(auditInput);
+const auditIndexed = PlayerAudit.auditPlayer({ ...auditInput,
+  snapsByPlayer: new Map([['p', auditInput.snapsByGame.prior]]),
+  rosterHistoryByPlayer: new Map([['p', auditInput.rosterHistory]]),
+  injuryIndex, rosterIndex });
+assert.deepEqual(auditIndexed, auditPlain);
+console.log('PASS retrospective replay grading, indexed-audit parity, and strict cutoff tests');
