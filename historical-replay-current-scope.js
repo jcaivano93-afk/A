@@ -13,6 +13,7 @@ const PlayerAudit = require('./player-audit');
 const { isExcludedPlayer, isAllowedActiveResearchPropForPosition } = require('./prop-catalog');
 const { buildPregameBettingUniverse } = require('./betting-universe');
 const { DEFAULT_WEIGHTS } = require('./tuning');
+const { buildMarketValueSourceAudit } = require('./market-source-audit');
 const { wilsonLowerBound, rankCandidates } = require('./candidate-ranking');
 
 const DATA = path.join(__dirname, 'data');
@@ -85,7 +86,6 @@ function actualValueForProp({ prop, playerId, statRow, pbpRows = [] }) {
   let expected, observed = 0, knownYards = 0, longest = null;
   for (const play of pbpRows || []) {
     if (!play || play.game_id !== statRow?.game_id) continue;
-    if (prop !== 'longest_reception' && (play.yards_gained == null || play.yards_gained === '')) continue;
     let matches = false, yards = null;
     if (prop === 'longest_reception') {
       matches = Number(play.complete_pass) === 1 &&
@@ -97,8 +97,11 @@ function actualValueForProp({ prop, playerId, statRow, pbpRows = [] }) {
       yards = play.yards_gained;
     } else {
       const runner = play.runner_player_id || play.rusher_player_id;
-      matches = String(runner || '') === String(playerId) &&
-        (play.play_type === 'run' || Number(play.rush_attempt) === 1);
+      const hasRushAttemptFlag = play.rush_attempt != null && play.rush_attempt !== '';
+      const isRushAttempt = hasRushAttemptFlag
+        ? Number(play.rush_attempt) === 1
+        : play.play_type === 'run';
+      matches = String(runner || '') === String(playerId) && isRushAttempt;
       yards = play.yards_gained;
     }
     if (!matches) continue;
@@ -116,6 +119,7 @@ function actualValueForProp({ prop, playerId, statRow, pbpRows = [] }) {
   if (expected > 0 && observed === expected && knownYards === expected && longest != null) return longest;
   return null;
 }
+
 function gradeCandidate(candidate, actual) {
   const threshold = candidate.usualNumber;
   const last5Side = WF.majoritySide(candidate.last5, threshold);
@@ -870,6 +874,7 @@ async function main() {
     rankingValidation,
     activeMarketScope: require('./prop-catalog').ACTIVE_RESEARCH_PROPS_BY_POS,
     marketCoverageAudit: aggregateMarketCoverageAudits(replayed.map(game => game.bettingUniverseAudit?.marketCoverageAudit)),
+    marketValueSourceAudit: buildMarketValueSourceAudit({ stats: STATE.STATS, pbp: STATE.PBP }),
     depthChartLinkageAudit: buildDepthChartLinkageAudit(raw),
     eligibilityGate: 'current production four-usable-appearance gate; no global relaxation',
     bySide: groupedSummaries(candidates, row => row.recommendedSide),
