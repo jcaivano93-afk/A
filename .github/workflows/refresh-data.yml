@@ -13,6 +13,8 @@ on:
     # every 15 minutes, refresh injury/roster feeds, then run the snapshot freezer.
     # UTC daytime windows cover Saturday/Sunday kickoffs (including international games).
     - cron: '*/15 12-23 * * 0,6'
+    # Cover Sunday early international kickoffs (for example, 9:30 UTC games).
+    - cron: '*/15 7-11 * * 0'
     # UTC overnight windows cover late Saturday/Sunday, Thursday and Monday games.
     - cron: '*/15 0-2 * * 0,1,2,5'
 
