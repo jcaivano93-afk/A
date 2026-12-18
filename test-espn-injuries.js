@@ -33,6 +33,7 @@ assert.equal(ESPN.findPlayerInjury({ feed, team: 'SF', name: 'Mike Evans', espnI
 assert.equal(ESPN.findPlayerInjury({ feed, team: 'SF', name: 'Tre Test' }).injury.statusCategory, 'out');
 assert.equal(ESPN.findPlayerInjury({ feed, team: 'SF', name: 'Not Listed' }).status, 'not_listed');
 assert.equal(ESPN.findPlayerInjury({ feed, team: 'LAC', name: 'Not Listed' }).status, 'not_listed');
+assert.equal(ESPN.findPlayerInjury({ feed, team: 'SF', name: 'Mike Evans', espnId: '4241389', kickoffIso: '2026-12-17T23:45:00Z' }).status, 'post_kickoff_feed', 'post-kickoff ESPN data cannot be used as pregame evidence');
 const PlayerAudit = require('./player-audit');
 const audit = PlayerAudit.auditPlayer({ player: { gsis_id: 'gsis-mike', full_name: 'Mike Evans', team: 'SF', position: 'WR' },
   studyPlayer: null, injuriesRows: [], rosterRows: [], week: 15, kickoffIso: '2026-12-18T01:00:00Z',
