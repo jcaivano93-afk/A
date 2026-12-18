@@ -141,7 +141,8 @@ async function runPreKickoff(ctx, gameId) {
       for (const r of roster) {
         const audit = PlayerAudit.auditPlayer({ player: r, studyPlayer: targetStudy.players[r.gsis_id],
           snapsByGame: targetContext.snapsByGame || ctx.snapsByGame || {}, rosterHistory: ctx.rosterHistory || ctx.rosterRows, scheduleByGame: ctx.scheduleByGame,
-          injuriesRows: ctx.injuriesRows, rosterRows: ctx.rosterRows, week: game.week, kickoffIso: game.kickoff_iso, depthRank: r.depth_rank });
+          injuriesRows: ctx.injuriesRows, rosterRows: ctx.rosterRows, week: game.week, kickoffIso: game.kickoff_iso, depthRank: r.depth_rank,
+          espnInjuriesFeed: ctx.espnInjuriesFeed, playersByGsis: ctx.playersByGsis || {} });
         audits.push(audit);
       }
       const searchQueue = audits.filter(x => x.needsIndividualReview && !x.hardOut)
