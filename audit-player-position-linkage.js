@@ -54,6 +54,7 @@ function buildAudit({weekly_rosters=[],depth_charts=[],schedules=[],players=[]}=
         let status='no_pregame_identity_match',matched=null,matchBy=null;
         if(gm.length>1||em.length>1) status='ambiguous_identity_match';
         else if(gm.length===1&&em.length===1&&gsisOf(gm[0])!==gsisOf(em[0])) status='gsis_espn_identity_conflict';
+        else if(gm.length===1&&rEspn&&espnOf(gm[0])&&espnOf(gm[0])!==rEspn) status='gsis_espn_identity_conflict';
         else if(gm.length===1){matched=gm[0];matchBy='gsis_id';status=recovery?'identity_recovered_and_matched':'gsis_identity_match';}
         else if(em.length===1){matched=em[0];matchBy='espn_id';status=canonical&&gsisOf(em[0])!==canonical?'gsis_espn_identity_conflict':'espn_identity_match';if(!canonical)recovery='espn_id_unique_same_team';}
         const dPos=matched?clean(matched.pos_abb||matched.position).toUpperCase():'';
