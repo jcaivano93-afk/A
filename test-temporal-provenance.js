@@ -2,7 +2,7 @@
 const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
 const G = require('./gaps');
-const { resolveUpstreamProvenance } = require('./fetch-data');
+const { URLS, resolveUpstreamProvenance } = require('./fetch-data');
 
 const kickoff = '2026-12-20T18:00:00.000Z';
 const before = '2026-12-20T14:00:00.000Z';
@@ -14,6 +14,22 @@ const originalFetch = global.fetch;
 
 (async () => {
   try {
+
+    // Every required production source currently uses the same GitHub release-asset adapter.
+    const expectedReleaseTags = {
+      stats_player: 'stats_player', pbp: 'pbp', snap_counts: 'snap_counts',
+      schedules: 'schedules', weekly_rosters: 'weekly_rosters',
+      depth_charts: 'depth_charts', injuries: 'injuries',
+      ftn_charting: 'ftn_charting', players: 'players',
+    };
+    assert.deepEqual(Object.keys(URLS).sort(), Object.keys(expectedReleaseTags).sort());
+    for (const [sourceName, sourceUrl] of Object.entries(URLS)) {
+      const match = sourceUrl.match(/^https:\/\/github\.com\/nflverse\/nflverse-data\/releases\/download\/([^/]+)\/(.+)$/);
+      assert.ok(match, `${sourceName} must use the verified GitHub release-asset adapter`);
+      assert.equal(match[1], expectedReleaseTags[sourceName], `${sourceName} release tag`);
+      assert.equal(decodeURIComponent(match[2]), new URL(sourceUrl).pathname.split('/').pop(), `${sourceName} asset filename`);
+    }
+
     global.fetch = async () => ({
       ok: true,
       json: async () => ({
