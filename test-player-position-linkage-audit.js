@@ -90,8 +90,8 @@ test('leaves a role mismatch unresolved when neither roster role field corrobora
 
 test('flags an exact player identifier found on another team without auto-reassigning it',()=>{
  const report=buildAudit({schedules:[{game_id:'g',week:1,season_type:'REG',kickoff_iso:'2026-09-10T00:00:00Z',home_team:'AAA',away_team:'CCC'}],
- weeklyRosters:[{week:1,team:'AAA',position:'WR',full_name:'Moved Player',gsis_id:'g1',espn_id:'e1'}],
- depthCharts:[{team:'BBB',dt:'2026-09-09T00:00:00Z',player_name:'Moved Player',gsis_id:'g1',espn_id:'e1',pos_abb:'WR',pos_rank:1}],
+ weekly_rosters:[{week:1,team:'AAA',position:'WR',full_name:'Moved Player',gsis_id:'g1',espn_id:'e1'}],
+ depth_charts:[{team:'BBB',dt:'2026-09-09T00:00:00Z',player_name:'Moved Player',gsis_id:'g1',espn_id:'e1',pos_abb:'WR',pos_rank:1}],
  players:[{gsis_id:'g1',espn_id:'e1',display_name:'Moved Player',position:'WR'}]});
  assert.equal(report.records[0].status,'no_pregame_identity_match');
  assert.equal(report.records[0].missingReason,'identity_in_other_team_depth_chart');
@@ -99,8 +99,8 @@ test('flags an exact player identifier found on another team without auto-reassi
 });
 test('does not use a same-name depth-chart row published only after kickoff',()=>{
  const report=buildAudit({schedules:[{game_id:'g',week:1,season_type:'REG',kickoff_iso:'2026-09-10T00:00:00Z',home_team:'AAA',away_team:'BBB'}],
- weeklyRosters:[{week:1,team:'AAA',position:'WR',full_name:'Future Name',gsis_id:'g1'}],
- depthCharts:[{team:'AAA',dt:'2026-09-11T00:00:00Z',player_name:'Future Name',gsis_id:'g1',pos_abb:'WR',pos_rank:1}],
+ weekly_rosters:[{week:1,team:'AAA',position:'WR',full_name:'Future Name',gsis_id:'g1'}],
+ depth_charts:[{team:'AAA',dt:'2026-09-11T00:00:00Z',player_name:'Future Name',gsis_id:'g1',pos_abb:'WR',pos_rank:1}],
  players:[{gsis_id:'g1',display_name:'Future Name',position:'WR'}]});
  assert.equal(report.records[0].missingReason,'only_present_after_kickoff');
  assert.deepEqual(report.records[0].nameCandidateRows,[]);
@@ -108,8 +108,8 @@ test('does not use a same-name depth-chart row published only after kickoff',()=
 
 test('records current player-master role support as a hint, not a historical roster correction',()=>{
  const report=buildAudit({schedules:[{game_id:'g',week:1,season_type:'REG',kickoff_iso:'2026-09-10T00:00:00Z',home_team:'AAA',away_team:'BBB'}],
- weeklyRosters:[{week:1,team:'AAA',position:'LB',depth_chart_position:'OLB',full_name:'Safety Hybrid',gsis_id:'g1'}],
- depthCharts:[{team:'AAA',dt:'2026-09-09T00:00:00Z',player_name:'Safety Hybrid',gsis_id:'g1',pos_abb:'SS',pos_rank:1}],
+ weekly_rosters:[{week:1,team:'AAA',position:'LB',depth_chart_position:'OLB',full_name:'Safety Hybrid',gsis_id:'g1'}],
+ depth_charts:[{team:'AAA',dt:'2026-09-09T00:00:00Z',player_name:'Safety Hybrid',gsis_id:'g1',pos_abb:'SS',pos_rank:1}],
  players:[{gsis_id:'g1',display_name:'Safety Hybrid',position:'SAF'}]});
  assert.equal(report.records[0].roleReconciliationClass,'current_player_master_role_hint');
  assert.equal(report.records[0].masterRoleCorroboratesChart,true);
