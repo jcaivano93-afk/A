@@ -68,3 +68,22 @@ test('multiple depth-chart slots for one GSIS ID are one identity, not ambiguous
  assert.equal(report.records[0].positionClass,'normalized_label_equivalent');
  assert.equal(report.totals.ambiguousMatches,0);
 });
+
+test('corroborates edge-role variants without rewriting the roster position',()=>{
+ const report=buildAudit({schedules:[{game_id:'g',week:1,season_type:'REG',kickoff_iso:'2026-09-10T00:00:00Z',home_team:'AAA',away_team:'BBB'}],
+ weekly_rosters:[{week:1,team:'AAA',position:'LB',depth_chart_position:'OLB',ngs_position:'EDGE',full_name:'Edge Defender',gsis_id:'g1',espn_id:'e1'}],
+ depth_charts:[{team:'AAA',dt:'2026-09-09T00:00:00Z',player_name:'Edge Defender',gsis_id:'g1',espn_id:'e1',pos_abb:'LDE',pos_rank:1}],
+ players:[{gsis_id:'g1',espn_id:'e1',display_name:'Edge Defender',position:'LB'}]});
+ assert.equal(report.records[0].rosterPosition,'LB');
+ assert.equal(report.records[0].positionClass,'position_role_difference');
+ assert.equal(report.records[0].roleReconciliationClass,'corroborated_roster_or_scheme_role');
+ assert.equal(report.totals.unresolvedPositionRoleDifferences||0,0);
+});
+test('leaves a role mismatch unresolved when neither roster role field corroborates it',()=>{
+ const report=buildAudit({schedules:[{game_id:'g',week:1,season_type:'REG',kickoff_iso:'2026-09-10T00:00:00Z',home_team:'AAA',away_team:'BBB'}],
+ weekly_rosters:[{week:1,team:'AAA',position:'RB',depth_chart_position:'FB',ngs_position:'FB',full_name:'Hybrid Player',gsis_id:'g1',espn_id:'e1'}],
+ depth_charts:[{team:'AAA',dt:'2026-09-09T00:00:00Z',player_name:'Hybrid Player',gsis_id:'g1',espn_id:'e1',pos_abb:'TE',pos_rank:1}],
+ players:[{gsis_id:'g1',espn_id:'e1',display_name:'Hybrid Player',position:'RB'}]});
+ assert.equal(report.records[0].roleReconciliationClass,'unresolved_role_difference');
+ assert.equal(report.totals.unresolvedPositionRoleDifferences,1);
+});
