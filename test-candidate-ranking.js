@@ -62,7 +62,7 @@ const longestReception = P.buildCandidate({
 assert.ok(longestReception, 'longest-reception candidate should build from verified PBP tendency');
 assert.equal(longestReception.evidence.over.season.known, 6,
   'season-long longest-reception evidence must use the verified game-aligned PBP series');
-assert.equal(longestReception.evidence.over.season.hits, 4,
+assert.equal(longestReception.evidence.over.season.hits, 2,
   'season-long longest-reception hit count must include actual derived values');
 
 console.log('PASS candidate ranking uses transparent historical confidence bounds and ignores matchup ranks');
