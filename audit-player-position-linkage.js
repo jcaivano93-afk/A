@@ -35,17 +35,36 @@ function auditRoleFamily(value){
  if(['LS','FLS','PLS'].includes(p))return 'LS';
  return null;
 }
-function selectTeamSnapshot(charts, team, kickoffMs) {
-  const rows=(charts||[]).filter(r=>teamOf(r)===team && Number.isFinite(Date.parse(r.dt||'')) && Date.parse(r.dt)<=kickoffMs);
-  if(!rows.length) return {rows:[],snapshotDt:null};
-  const latest=Math.max(...rows.map(r=>Date.parse(r.dt)));
-  return {rows:rows.filter(r=>Date.parse(r.dt)===latest),snapshotDt:new Date(latest).toISOString()};
+function buildTeamSnapshotHistory(rows){
+  const byTimestamp=new Map();
+  for(const row of rows||[]){
+    const ms=Date.parse(row.dt||'');
+    if(!Number.isFinite(ms))continue;
+    if(!byTimestamp.has(ms))byTimestamp.set(ms,[]);
+    byTimestamp.get(ms).push(row);
+  }
+  return {byTimestamp,timestamps:[...byTimestamp.keys()].sort((a,b)=>a-b)};
+}
+function selectSnapshotAt(history,kickoffMs){
+  const times=history?.timestamps||[];
+  let low=0,high=times.length-1,best=-1;
+  while(low<=high){
+    const mid=(low+high)>>1;
+    if(times[mid]<=kickoffMs){best=mid;low=mid+1;}else high=mid-1;
+  }
+  if(best<0)return {rows:[],snapshotDt:null};
+  const ms=times[best];
+  return {rows:history.byTimestamp.get(ms)||[],snapshotDt:new Date(ms).toISOString()};
+}
+function selectTeamSnapshot(charts,team,kickoffMs){
+  return selectSnapshotAt(buildTeamSnapshotHistory((charts||[]).filter(r=>teamOf(r)===team)),kickoffMs);
 }
 function buildAudit({weekly_rosters=[],depth_charts=[],schedules=[],players=[]}={}) {
   const games=N.normalizeSchedules(schedules).filter(g=>Number(g.week)>=1 && Number(g.week)<=LAST_WEEK && String(g.season_type||g.game_type||'REG').toUpperCase()==='REG');
   const rosterIndex=index(weekly_rosters,r=>Number(r.week)+'|'+teamOf(r));
   const chartIndex=index(depth_charts,teamOf);
   const fullIndexesByTeam=new Map([...chartIndex.entries()].map(([team,rows])=>[team,{byGsis:index(rows,gsisOf),byEspn:index(rows,espnOf),byName:index(rows,row=>nameKey(row.player_name))}]));
+  const snapshotHistoryByTeam=new Map([...chartIndex.entries()].map(([team,rows])=>[team,buildTeamSnapshotHistory(rows)]));
   const rosterByIt=index(weekly_rosters,r=>clean(r.gsis_it_id));
   const playersByGsis=index(players,gsisOf);
   const records=[];
@@ -53,10 +72,15 @@ function buildAudit({weekly_rosters=[],depth_charts=[],schedules=[],players=[]}=
   const byRosterPosition={},byStatus={},byMismatchPair={},byNormalizedMismatchPair={},byMissingReason={},byPositionStatus={},byRoleReconciliationClass={},byUnresolvedRolePair={},byPositionRoleReconciliation={},byPositionMissingReason={};
   for(const game of games){
     const kickoff=Date.parse(game.kickoff_iso||''); if(!Number.isFinite(kickoff)) continue;
+    const latestSnapshotsByTeam=new Map();
+    for(const [snapshotTeam,history] of snapshotHistoryByTeam.entries()){
+      const snapshot=selectSnapshotAt(history,kickoff);
+      latestSnapshotsByTeam.set(snapshotTeam,{...snapshot,byGsis:index(snapshot.rows,gsisOf),byEspn:index(snapshot.rows,espnOf)});
+    }
     for(const team of [clean(game.home_team).toUpperCase(),clean(game.away_team).toUpperCase()]){
       const roster=rosterIndex.get(Number(game.week)+'|'+team)||[];
-      const snap=selectTeamSnapshot(chartIndex.get(team)||[],team,kickoff);
-      const byGsis=index(snap.rows,gsisOf),byEspn=index(snap.rows,espnOf);
+      const snap=latestSnapshotsByTeam.get(team)||{rows:[],snapshotDt:null,byGsis:new Map(),byEspn:new Map()};
+      const byGsis=snap.byGsis,byEspn=snap.byEspn;
       const full=chartIndex.get(team)||[];
       const fullIndexes=fullIndexesByTeam.get(team)||{byGsis:new Map(),byEspn:new Map(),byName:new Map()};
       const fullGsis=fullIndexes.byGsis,fullEspn=fullIndexes.byEspn;
@@ -134,11 +158,11 @@ function buildAudit({weekly_rosters=[],depth_charts=[],schedules=[],players=[]}=
           }));
           const nameRowsAfter=nameRows.filter(x=>Date.parse(x.dt||'')>kickoff);
           const otherByKey=new Map();
-          for(const [otherTeam,otherIndexes] of fullIndexesByTeam.entries()){
+          for(const [otherTeam,otherIndexes] of latestSnapshotsByTeam.entries()){
             if(otherTeam===team)continue;
             const candidates=[
-              ...(canonical?(otherIndexes.byGsis.get(canonical)||[]).filter(x=>Date.parse(x.dt||'')<=kickoff).map(x=>({row:x,basis:'gsis_id'})):[]),
-              ...(rEspn?(otherIndexes.byEspn.get(rEspn)||[]).filter(x=>Date.parse(x.dt||'')<=kickoff).map(x=>({row:x,basis:'espn_id'})):[])
+              ...(canonical?(otherIndexes.byGsis.get(canonical)||[]).map(x=>({row:x,basis:'gsis_id'})):[]),
+              ...(rEspn?(otherIndexes.byEspn.get(rEspn)||[]).map(x=>({row:x,basis:'espn_id'})):[])
             ];
             for(const candidate of candidates){
               const x=candidate.row;
@@ -150,7 +174,7 @@ function buildAudit({weekly_rosters=[],depth_charts=[],schedules=[],players=[]}=
           otherTeamCandidates=[...otherByKey.values()];
           missingReason=['gsis_it_id_prior_week_ambiguous','gsis_it_id_player_master_ambiguous','gsis_it_id_player_master_name_conflict'].includes(recovery)?'gsis_it_id_recovery_conflict':
             beforeG.length||beforeE.length?'present_before_kickoff_not_in_latest_snapshot':
-            otherTeamCandidates.length?'identity_in_other_team_depth_chart':
+            otherTeamCandidates.length?'identity_in_other_team_latest_snapshot':
             afterG.length||afterE.length?'only_present_after_kickoff':
             nameCandidateRows.length?'name_team_candidate_manual_review':
             nameRowsAfter.length?'name_candidate_only_after_kickoff':
@@ -202,8 +226,8 @@ function buildAudit({weekly_rosters=[],depth_charts=[],schedules=[],players=[]}=
     }
   }
   return {metadata:{season:2026,lastWeek:LAST_WEEK,generatedAt:new Date().toISOString(),
-    snapshotRule:'Latest complete team snapshot with dt at or before target kickoff.',
-    identityRule:'GSIS primary; ESPN corroborates; missing GSIS can be recovered only from a unique prior-week weekly-roster gsis_it_id plus exact normalized name confirmed by the canonical players master. No future-week crosswalk evidence is used. Same-team identity misses are separately checked against cross-team pre-kickoff snapshots and name-only candidates are restricted to pre-kickoff rows. Conflicts and ambiguous matches remain unresolved.',
+    snapshotRule:'Latest complete team snapshot with dt at or before target kickoff; cross-team identity checks use each other team\'s latest complete snapshot at that same cutoff.'
+    identityRule:'GSIS primary; ESPN corroborates; missing GSIS can be recovered only from a unique prior-week weekly-roster gsis_it_id plus exact normalized name confirmed by the canonical players master. No future-week crosswalk evidence is used. Same-team identity misses are separately checked against each other team's latest complete snapshot at target kickoff; name-only candidates are restricted to pre-kickoff rows. Conflicts and ambiguous matches remain unresolved.',
     positionRule:'Keep roster position and depth-chart role separate. Role differences are corroborated when the weekly roster depth_chart_position or NGS role agrees with the depth-chart role family (including edge-role variants). The current canonical player-master position is reported only as a separate audit-time hint, not historical pregame evidence or a production position remap.',
     identityMasterVintage:'Canonical players master is fetched at audit time and is used only as an audit-time identity/role hint; it is not treated as historically available pregame information or fed into predictions.',
     predictionLogicChanged:false},totals,byRosterPosition,byStatus,byPositionStatus,byMismatchPair,byNormalizedMismatchPair,byMissingReason,byRoleReconciliationClass,byUnresolvedRolePair,byPositionRoleReconciliation,byPositionMissingReason,records};
