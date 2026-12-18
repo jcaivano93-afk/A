@@ -8,15 +8,31 @@ const kickoffIso = '2026-12-20T18:00:00.000Z';
 const now = Date.parse('2026-12-20T16:00:00.000Z');
 
 const sourceNames = ['stats_player','pbp','snap_counts','schedules','weekly_rosters','depth_charts','injuries','ftn_charting','players'];
+const verifiedSource = {
+  fetchedAt: '2026-12-20T15:00:00.000Z',
+  upstreamAvailableAt: '2026-12-20T14:00:00.000Z',
+  contentSha256: 'a'.repeat(64),
+  upstreamEvidence: { status: 'verified', digestMatches: true, provider: 'github_release_asset' },
+};
 const sourceManifest = { ok: true, sources: Object.fromEntries(sourceNames.map(name => [
-  name, { fetchedAt: '2026-12-20T15:00:00.000Z' }
+  name, { ...verifiedSource }
 ])) };
 assert.equal(G.modelSourceCutoff(sourceManifest, kickoffIso).sourceAsOfKickoff, true);
 const lateSourceManifest = { ok: true, sources: { ...sourceManifest.sources,
-  pbp: { fetchedAt: '2026-12-20T19:00:00.000Z' } } };
+  pbp: { ...verifiedSource, upstreamAvailableAt: '2026-12-20T19:00:00.000Z' } } };
 const lateCutoff = G.modelSourceCutoff(lateSourceManifest, kickoffIso);
 assert.equal(lateCutoff.sourceAsOfKickoff, false);
 assert.deepEqual(lateCutoff.postKickoffOrUnverifiedSources, ['pbp']);
+assert.ok(lateCutoff.sourceEvidenceByName.pbp.reasons.includes('upstream_version_published_at_or_after_kickoff'));
+const unknownPublicationManifest = { ok: true, sources: { ...sourceManifest.sources,
+  schedules: { ...verifiedSource, upstreamAvailableAt: null, upstreamEvidence: { status: 'unverified', digestMatches: false, provider: 'github_raw_file' } } } };
+const unknownPublicationCutoff = G.modelSourceCutoff(unknownPublicationManifest, kickoffIso);
+assert.equal(unknownPublicationCutoff.sourceAsOfKickoff, false);
+assert.deepEqual(unknownPublicationCutoff.postKickoffOrUnverifiedSources, ['schedules']);
+assert.ok(unknownPublicationCutoff.sourceEvidenceByName.schedules.reasons.includes('upstream_publication_time_unverified'));
+const digestMismatchManifest = { ok: true, sources: { ...sourceManifest.sources,
+  pbp: { ...verifiedSource, upstreamEvidence: { status: 'unverified', digestMatches: false } } } };
+assert.equal(G.modelSourceCutoff(digestMismatchManifest, kickoffIso).sourceAsOfKickoff, false);
 
 const evidence = { ok: true, validated: true, source: 'nflverse injuries',
   url: 'https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.csv.gz',
