@@ -3,7 +3,18 @@ const { get } = require('@vercel/blob');
 const zlib = require('zlib');
 const { cleanActiveCandidate, activePick } = require('../pregame-view');
 const { app } = require('../server');
-let snapshotPromise;
+const { createSnapshotLoader } = require('../snapshot-cache');
+
+// Workflow refreshes replace this Blob object without redeploying the API.
+// Deduplicate concurrent reads, but let warm instances observe newly published
+// snapshots shortly after upload instead of pinning the first read indefinitely.
+const loadSnapshot = createSnapshotLoader({ ttlMs: 15_000, load: async () => {
+  if (!process.env.BLOB_READ_WRITE_TOKEN) throw new Error('BLOB_READ_WRITE_TOKEN is not configured.');
+  const result = await get('gridiron-edge/snapshot.json.gz', { access: 'private', useCache: false });
+  if (!result || result.statusCode !== 200 || !result.stream) throw new Error('No published snapshot exists yet.');
+  const compressed = Buffer.from(await new Response(result.stream).arrayBuffer());
+  return JSON.parse(zlib.gunzipSync(compressed).toString('utf8'));
+} });
 
 function snapshotKey(url) {
   const u = new URL(url, 'https://gridiron-edge.invalid');
@@ -17,18 +28,6 @@ function snapshotKey(url) {
   m = p.match(/^\/api\/matchup\/([^/]+)\/([^/]+)$/);
   if (m) return `matchups/${encodeURIComponent(decodeURIComponent(m[1]))}/${encodeURIComponent(decodeURIComponent(m[2]))}.json`;
   return null;
-}
-async function loadSnapshot() {
-  if (!snapshotPromise) {
-    snapshotPromise = (async () => {
-      if (!process.env.BLOB_READ_WRITE_TOKEN) throw new Error('BLOB_READ_WRITE_TOKEN is not configured.');
-      const result = await get('gridiron-edge/snapshot.json.gz', { access: 'private', useCache: false });
-      if (!result || result.statusCode !== 200 || !result.stream) throw new Error('No published snapshot exists yet.');
-      const compressed = Buffer.from(await new Response(result.stream).arrayBuffer());
-      return JSON.parse(zlib.gunzipSync(compressed).toString('utf8'));
-    })().catch(err => { snapshotPromise = null; throw err; });
-  }
-  return snapshotPromise;
 }
 function filterSnapshotPayload(key, payload) {
   if (key.startsWith('props/')) {
