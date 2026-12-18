@@ -131,6 +131,8 @@ function main(){
     if(!manifest.sources?.[name])throw new Error('Manifest missing '+name);
     raw[name]=JSON.parse(fs.readFileSync(path.join(DATA,name+'.json'),'utf8'));
   }
+  if(raw.players.length&&!Object.prototype.hasOwnProperty.call(raw.players[0],'gsis_it_id'))
+    throw new Error('Re-fetch the players source with the updated fetch-data.js first: node fetch-data.js players');
   const report=buildAudit(raw),output=writeOutputs(report);
   console.log(JSON.stringify({output,totals:report.totals,byRosterPosition:report.byRosterPosition,byStatus:report.byStatus,
     byPositionStatus:report.byPositionStatus,byMismatchPair:report.byMismatchPair,byMissingReason:report.byMissingReason},null,2));
