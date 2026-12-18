@@ -12,6 +12,7 @@ const WF = require('./walk-forward');
 const { pregamePickView, isVerifiedFrozenMatchup } = require('./pregame-view');
 const { buildPregameEvidence, buildSourceArchiveReference } = require('./pregame-evidence');
 const RoleDiscovery = require('./role-discovery');
+const { classifyGameStatus } = require('./game-lifecycle');
 
 const OUT = path.join(__dirname, 'snapshot');
 
@@ -148,7 +149,7 @@ function picksForWeek(week) {
   const picks = [];
   for (const g of Object.values(STATE.SCHEDULE_BY_GAME).filter(x => Number(x.week) === week)) {
     const pick = A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id];
-    if (pick) picks.push({ gameId: g.game_id, matchup: `${g.away_team} @ ${g.home_team}`, kickoff: g.kickoff_iso, frozen: Boolean(A.frozenPick(g.game_id)), pick: pregamePickView(pick) });
+    if (pick) { const lifecycle = classifyGameStatus(g, { scoreboard: STATE.scoreboard }); picks.push({ gameId: g.game_id, matchup: `${g.away_team} @ ${g.home_team}`, kickoff: g.kickoff_iso, frozen: Boolean(A.frozenPick(g.game_id)), gameStatus: lifecycle.status, gameStatusLabel: lifecycle.label, statusSource: lifecycle.source, pick: pregamePickView(pick) }); }
   }
   return { week, picks };
 }
@@ -160,11 +161,14 @@ function propsForWeek(week) {
   return { week, total: props.length, props };
 }
 function gamesForWeek(week, sourceManifest) {
-  const games = Object.values(STATE.SCHEDULE_BY_GAME).filter(x => Number(x.week) === week).map(g => ({
-    gameId: g.game_id, away: g.away_team, home: g.home_team, kickoff: g.kickoff_iso, roof: g.roof, spread: g.spread_line,
+  const games = Object.values(STATE.SCHEDULE_BY_GAME).filter(x => Number(x.week) === week).map(g => {
+    const lifecycle = classifyGameStatus(g, { scoreboard: STATE.scoreboard });
+    return {
+    gameId: g.game_id, away: g.away_team, home: g.home_team, kickoff: g.kickoff_iso, gameStatus: lifecycle.status, gameStatusLabel: lifecycle.label, statusSource: lifecycle.source, roof: g.roof, spread: g.spread_line,
     lineups: { away: lineup(g.game_id, g.away_team, week, sourceManifest), home: lineup(g.game_id, g.home_team, week, sourceManifest) },
     bestPick: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]) ? { player: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]).player, prop: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]).prop, chance: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]).chance } : null
-  }));
+  };
+  });
   return { week, games };
 }
 function resultsForWeek(week) {
