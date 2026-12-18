@@ -105,3 +105,14 @@ test('does not use a same-name depth-chart row published only after kickoff',()=
  assert.equal(report.records[0].missingReason,'only_present_after_kickoff');
  assert.deepEqual(report.records[0].nameCandidateRows,[]);
 });
+
+test('records current player-master role support as a hint, not a historical roster correction',()=>{
+ const report=buildAudit({schedules:[{game_id:'g',week:1,season_type:'REG',kickoff_iso:'2026-09-10T00:00:00Z',home_team:'AAA',away_team:'BBB'}],
+ weeklyRosters:[{week:1,team:'AAA',position:'LB',depth_chart_position:'OLB',full_name:'Safety Hybrid',gsis_id:'g1'}],
+ depthCharts:[{team:'AAA',dt:'2026-09-09T00:00:00Z',player_name:'Safety Hybrid',gsis_id:'g1',pos_abb:'SS',pos_rank:1}],
+ players:[{gsis_id:'g1',display_name:'Safety Hybrid',position:'SAF'}]});
+ assert.equal(report.records[0].roleReconciliationClass,'current_player_master_role_hint');
+ assert.equal(report.records[0].masterRoleCorroboratesChart,true);
+ assert.equal(report.records[0].rosterPosition,'LB');
+ assert.equal(report.totals.currentMasterRoleHintDifferences,1);
+});
