@@ -207,4 +207,4 @@ if (require.main === module) {
   main().catch(error => { console.error('Data fetch failed:', error); process.exitCode = 1; });
 }
 
-module.exports = { validateSchema, REQUIRED_FIELDS, compact, PBP_FIELDS, resolveUpstreamProvenance };
+module.exports = { validateSchema, REQUIRED_FIELDS, compact, PBP_FIELDS, URLS, resolveUpstreamProvenance };
