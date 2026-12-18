@@ -19,7 +19,7 @@ const URLS = {
 };
 const PBP_FIELDS = ['game_id','season','season_type','week','play_id','posteam','defteam','play_type','touchdown','rush_touchdown','pass_touchdown','runner_player_id','rusher_player_id','receiver_player_id','passer_player_id','pass_attempt','rush_attempt','qb_kneel','no_play','two_point_attempt','complete_pass','yards_gained','receiving_yards','lateral_reception','lateral_receiver_player_id','lateral_receiving_yards','yardline_100'];
 const FTN_FIELDS = ['game_id','season','week','play_id','coverage_scheme','defender_id'];
-const PLAYER_FIELDS = ['gsis_id','gsis_it_id','espn_id','pfr_id','display_name','short_name','position','latest_team'];
+const PLAYER_FIELDS = ['gsis_id','espn_id','pfr_id','display_name','short_name','position','latest_team'];
 // 2026 nflverse depth charts are timestamped snapshots (dt), not week-keyed rows.
 const DEPTH_FIELDS = ['dt','team','player_name','espn_id','gsis_id','pos_grp_id','pos_grp','pos_id','pos_name','pos_abb','pos_slot','pos_rank'];
 function selectFields(row, fields) { const out = {}; for (const k of fields) if (row[k] !== undefined) out[k] = row[k]; return out; }
