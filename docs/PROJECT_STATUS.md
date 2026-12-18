@@ -167,3 +167,10 @@ Earlier `README.md`, `docs/DATA_PIPELINE_AUDIT.md`, and `docs/IMPLEMENTATION_AUD
 - Replaced the mutable raw schedule URL with the `nflverse/nflverse-data` `schedules` release asset (`games.csv.gz`). The release tag is mutable, so provenance is based on the exact GitHub asset ID, its creation/update timestamps, and a SHA-256 match. A later asset update remains ineligible for earlier kickoffs. This resolves the schedule-specific raw-branch blocker for newly fetched manifests; it does not solve historical backfill or unsupported provenance for other providers.
 - Added regression coverage for later-published versions, unknown publication time, digest mismatch, and retrieval after kickoff.
 - Changes are isolated on `fix/temporal-source-provenance`; not merged or deployed. Automated CI has not been run because opening a PR may trigger a Vercel preview deployment, which remains unapproved.
+
+
+### Historical source archive integrity follow-up
+- The existing freeze pipeline already creates deterministic, content-addressed archives of the exact source JSON bundle and stores them in private Blob storage; frozen game evidence references the shared archive hash.
+- Fixed source-manifest canonicalization so the hash created from the full fetch manifest matches the projected manifest embedded in each target-game pregame cutoff. The earlier projection omitted upstream provenance fields, which could prevent evidence archival from matching.
+- Added a regression fixture containing source publication time, digest evidence, data period, and resolved URL to ensure the canonical manifest retains those fields.
+- This protects future freezes. Earlier games without archived pregame source bundles remain retrospective and cannot be certified by this change.
