@@ -62,6 +62,8 @@ function targetContextForGame(gameId) {
       ok: manifest.ok === true,
       sources: Object.fromEntries(Object.entries(manifest.sources || {}).map(([name, source]) => [name, {
         fetchedAt: source.fetchedAt ?? null, rows: source.rows ?? null, bytes: source.bytes ?? null, url: source.url ?? null,
+        contentSha256: source.contentSha256 ?? null, upstreamAvailableAt: source.upstreamAvailableAt ?? null,
+        upstreamEvidence: source.upstreamEvidence ?? null, resolvedUrl: source.resolvedUrl ?? null,
       }])),
     };
   } catch (_) {}
@@ -70,6 +72,7 @@ function targetContextForGame(gameId) {
   built.study.pregameCutoff.sourceManifest = sourceManifest;
   built.study.pregameCutoff.sourceAsOfKickoff = sourceCutoff.sourceAsOfKickoff;
   built.study.pregameCutoff.postKickoffOrUnverifiedSources = sourceCutoff.postKickoffOrUnverifiedSources;
+  built.study.pregameCutoff.sourceEvidenceByName = sourceCutoff.sourceEvidenceByName;
   const tdContext = built.study.tdDefense ? {
     tdDefense: built.study.tdDefense, teamTendency: built.study.teamTendency,
     redZone: built.study.redZone, leagueAvg: built.study.leagueAvg,
