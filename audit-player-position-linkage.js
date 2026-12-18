@@ -121,6 +121,7 @@ function buildAudit({weekly_rosters=[],depth_charts=[],schedules=[],players=[]}=
     snapshotRule:'Latest complete team snapshot with dt at or before target kickoff.',
     identityRule:'GSIS primary; ESPN corroborates; missing GSIS can be recovered only from a unique prior-week weekly-roster gsis_it_id plus exact normalized name confirmed by the canonical players master. No future-week crosswalk evidence is used. Conflicts and ambiguous matches remain unresolved.',
     positionRule:'Keep roster position and depth-chart role separate; report exact, normalized-label-equivalent and role/group differences separately.',
+    identityMasterVintage:'Canonical players master is fetched at audit time and is used only to corroborate identity; it is not treated as historically available pregame information or fed into predictions.',
     predictionLogicChanged:false},totals,byRosterPosition,byStatus,byPositionStatus,byMismatchPair,byNormalizedMismatchPair,byMissingReason,records};
 }
 function csvEscape(v){const s=v==null?'':typeof v==='object'?JSON.stringify(v):String(v);return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
