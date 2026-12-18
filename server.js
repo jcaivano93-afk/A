@@ -402,7 +402,15 @@ app.get('/api/results/all', (req, res) => {
 
 app.get('/api/data', (req, res) => {
   const files = {};
-  for (const f of ['stats_player','pbp','snap_counts','injuries','espn_injuries','weekly_rosters','depth_charts','schedules','ftn_charting','players']) files[f] = G.freshness(f);
+  for (const f of ['stats_player','pbp','snap_counts','injuries','weekly_rosters','depth_charts','schedules','ftn_charting','players']) files[f] = G.freshness(f);
+  const espnFetchedAt = STATE.ESPN_INJURIES?.fetchedAt || null;
+  const espnFeedTimestamp = STATE.ESPN_INJURIES?.feedTimestamp || null;
+  const espnFetchAge = espnFetchedAt ? (Date.now() - Date.parse(espnFetchedAt)) / 3600000 : Infinity;
+  const espnSourceAge = espnFeedTimestamp ? (Date.now() - Date.parse(espnFeedTimestamp)) / 3600000 : Infinity;
+  files.espn_injuries = { file: 'espn_injuries', fetchedAt: espnFetchedAt, feedTimestamp: espnFeedTimestamp,
+    ageHours: Number.isFinite(espnFetchAge) ? +espnFetchAge.toFixed(1) : null,
+    sourceAgeHours: Number.isFinite(espnSourceAge) ? +espnSourceAge.toFixed(1) : null,
+    stale: !Number.isFinite(espnFetchAge) || !Number.isFinite(espnSourceAge) || espnFetchAge > 24 || espnSourceAge > 24, limit: 24 };
   res.json({ files, lastRun: A.getLastRuns().daily, snapIdentityAudit: STATE.SNAP_IDENTITY_AUDIT });
 });
 
