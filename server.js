@@ -21,7 +21,7 @@ app.use(express.static(__dirname));
 
 const STATE = {
   CURRENT_WEEK: null, SCHEDULE_BY_GAME: {}, STATS: [], PBP: [], SNAPS: [],
-  INJURIES: [], ROSTERS: [], PLAYERS_INDEX: new Map(), PLAYERS_BY_GSIS: {},
+  INJURIES: [], ESPN_INJURIES: null, ROSTERS: [], PLAYERS_INDEX: new Map(), PLAYERS_BY_GSIS: {},
   PBP_BY_GAME: {}, FTN_BY_GAME: {}, SNAPS_BY_GAME: {}, WEEKLY_ROSTER_BY_GAME: {},
   PICKS_BY_GAME: {}, PROPS_BY_GAME: {}, PLAYER_AUDITS_BY_GAME: {}, STUDY: null, PROP_TRUST: {}, PLAYERS_POS: {}, SNAP_IDENTITY_AUDIT: null, scoreboard: null,
 };
@@ -38,7 +38,7 @@ function loadData() {
     stats_player: read('stats_player'), pbp: read('pbp'), snap_counts: read('snap_counts'),
     schedules: read('schedules'), weekly_rosters: read('weekly_rosters'),
     depth_charts: read('depth_charts'), injuries: read('injuries'),
-    players: read('players'), ftn_charting: read('ftn_charting'),
+    players: read('players'), ftn_charting: read('ftn_charting'), espn_injuries: read('espn_injuries'),
   };
 }
 
@@ -130,6 +130,7 @@ async function boot() {
   console.log(`Snap identity crosswalk: ${snapMatched}/${snapTotal} matched (${STATE.SNAP_IDENTITY_AUDIT.matchRate ?? 'n/a'})`);
   STATE.SNAPS = normalized.snap_counts;
   STATE.INJURIES = raw.injuries;
+  STATE.ESPN_INJURIES = raw.espn_injuries;
   STATE.ROSTERS = normalized.weekly_rosters;
   STATE.SCHEDULE_BY_GAME = {};
   for (const g of normalized.schedules) STATE.SCHEDULE_BY_GAME[g.game_id] = g;
@@ -178,6 +179,7 @@ function buildAutomationCtx() {
     snapsByGame: STATE.SNAPS_BY_GAME,
     rosterHistory: STATE.ROSTERS,
     injuriesRows: STATE.INJURIES,
+    espnInjuriesFeed: STATE.ESPN_INJURIES,
     rosterRows: STATE.ROSTERS,
     playersIndex: STATE.PLAYERS_INDEX,
     propTrust: STATE.PROP_TRUST,
@@ -242,7 +244,8 @@ async function buildPicksForWeek(week) {
       continue;
     }
     const audits = PlayerAudit.auditGameRoster({ roster, study: gameStudy, snapsByGame: targetContext.snapsByGame,
-      rosterHistory: STATE.ROSTERS, injuriesRows: STATE.INJURIES, rosterRows: STATE.ROSTERS, scheduleByGame: STATE.SCHEDULE_BY_GAME, week, kickoffIso: g.kickoff_iso });
+      rosterHistory: STATE.ROSTERS, injuriesRows: STATE.INJURIES, rosterRows: STATE.ROSTERS, scheduleByGame: STATE.SCHEDULE_BY_GAME,
+      week, kickoffIso: g.kickoff_iso, espnInjuriesFeed: STATE.ESPN_INJURIES, playersByGsis: STATE.PLAYERS_BY_GSIS });
     // Search only the highest-opportunity flagged players, with a strict free
     // per-game/monthly query budget. Search hits remain review-required until
     // their content is checked against official roster/injury/snap evidence.
@@ -327,6 +330,10 @@ app.get('/api/games/:week', (req, res) => {
     return {
       gameId: g.game_id, away: g.away_team, home: g.home_team, kickoff: g.kickoff_iso, roof: g.roof, spread: g.spread_line,
       lineups: { away: buildLineup(g.game_id, g.away_team, week), home: buildLineup(g.game_id, g.home_team, week) },
+      espnInjuries: { source: STATE.ESPN_INJURIES?.source || 'ESPN', feedTimestamp: STATE.ESPN_INJURIES?.feedTimestamp || null,
+        fetchedAt: STATE.ESPN_INJURIES?.fetchedAt || null,
+        away: (STATE.ESPN_INJURIES?.teams || []).find(t => t.abbreviation === g.away_team) || null,
+        home: (STATE.ESPN_INJURIES?.teams || []).find(t => t.abbreviation === g.home_team) || null },
       bestPick: best ? { player: best.player, prop: best.prop, chance: best.chance } : null,
     };
   });
@@ -360,6 +367,8 @@ function buildLineup(gameId, team, week) {
     return { gsis_id: r.gsis_id, name: r.full_name || r.gsis_id, position: r.position,
       depthRank: r.depth_rank, snapShare: latestSnap?.snap_share ?? null,
       injury: { label: inj.label, playable: inj.playable, status: inj.status },
+      espnInjury: require('./espn-injuries').findPlayerInjury({ feed: STATE.ESPN_INJURIES, team,
+        name: r.full_name || r.gsis_id, espnId: STATE.PLAYERS_BY_GSIS[String(r.gsis_id)]?.espn_id }),
       evidenceMode: context.study.pregameCutoff.sourceAsOfKickoff ? 'verified_pregame_source_snapshot' : 'retrospective_reconstruction',
       nGames: sp?.nGames || 0,
       roleDiscovery: roleById.get(String(r.gsis_id)) || null };
@@ -393,7 +402,7 @@ app.get('/api/results/all', (req, res) => {
 
 app.get('/api/data', (req, res) => {
   const files = {};
-  for (const f of ['stats_player','pbp','snap_counts','injuries','weekly_rosters','depth_charts','schedules','ftn_charting','players']) files[f] = G.freshness(f);
+  for (const f of ['stats_player','pbp','snap_counts','injuries','espn_injuries','weekly_rosters','depth_charts','schedules','ftn_charting','players']) files[f] = G.freshness(f);
   res.json({ files, lastRun: A.getLastRuns().daily, snapIdentityAudit: STATE.SNAP_IDENTITY_AUDIT });
 });
 
