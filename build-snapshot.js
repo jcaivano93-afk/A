@@ -12,6 +12,7 @@ const WF = require('./walk-forward');
 const { pregamePickView, isVerifiedFrozenMatchup } = require('./pregame-view');
 const { buildPregameEvidence, buildSourceArchiveReference } = require('./pregame-evidence');
 const RoleDiscovery = require('./role-discovery');
+const { classifyGameStatus } = require('./game-lifecycle');
 
 const OUT = path.join(__dirname, 'snapshot');
 
@@ -148,7 +149,7 @@ function picksForWeek(week) {
   const picks = [];
   for (const g of Object.values(STATE.SCHEDULE_BY_GAME).filter(x => Number(x.week) === week)) {
     const pick = A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id];
-    if (pick) picks.push({ gameId: g.game_id, matchup: `${g.away_team} @ ${g.home_team}`, kickoff: g.kickoff_iso, frozen: Boolean(A.frozenPick(g.game_id)), pick: pregamePickView(pick) });
+    if (pick) { const lifecycle = classifyGameStatus(g, { scoreboard: STATE.scoreboard }); picks.push({ gameId: g.game_id, matchup: `${g.away_team} @ ${g.home_team}`, kickoff: g.kickoff_iso, frozen: Boolean(A.frozenPick(g.game_id)), gameStatus: lifecycle.status, gameStatusLabel: lifecycle.label, statusSource: lifecycle.source, pick: pregamePickView(pick) }); }
   }
   return { week, picks };
 }
@@ -160,11 +161,14 @@ function propsForWeek(week) {
   return { week, total: props.length, props };
 }
 function gamesForWeek(week, sourceManifest) {
-  const games = Object.values(STATE.SCHEDULE_BY_GAME).filter(x => Number(x.week) === week).map(g => ({
-    gameId: g.game_id, away: g.away_team, home: g.home_team, kickoff: g.kickoff_iso, roof: g.roof, spread: g.spread_line,
+  const games = Object.values(STATE.SCHEDULE_BY_GAME).filter(x => Number(x.week) === week).map(g => {
+    const lifecycle = classifyGameStatus(g, { scoreboard: STATE.scoreboard });
+    return {
+    gameId: g.game_id, away: g.away_team, home: g.home_team, kickoff: g.kickoff_iso, gameStatus: lifecycle.status, gameStatusLabel: lifecycle.label, statusSource: lifecycle.source, roof: g.roof, spread: g.spread_line,
     lineups: { away: lineup(g.game_id, g.away_team, week, sourceManifest), home: lineup(g.game_id, g.home_team, week, sourceManifest) },
     bestPick: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]) ? { player: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]).player, prop: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]).prop, chance: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]).chance } : null
-  }));
+  };
+  });
   return { week, games };
 }
 function resultsForWeek(week) {
@@ -285,7 +289,8 @@ async function main() {
           const failure = { gameId: game.game_id, ok: false, error: String(error) };
           freezeScan.attempts.push(failure);
           console.error('PREKICKOFF_FREEZE_ATTEMPT ' + JSON.stringify(failure));
-          throw error;
+          // Preserve the failed attempt and publish the refreshed diagnostic snapshot.
+          // A failed freeze is never represented as a successful frozen pick.
         }
       }
     }
@@ -293,6 +298,9 @@ async function main() {
     if (frozen) { allPicks[game.game_id] = frozen; STATE.PICKS_BY_GAME[game.game_id] = frozen; }
   }
   console.log('PREKICKOFF_FREEZE_SCAN ' + JSON.stringify(freezeScan));
+  const freezeMonitoring = A.recordFreezeScan({ checkedAt: freezeScan.checkedAt,
+    games: Object.values(STATE.SCHEDULE_BY_GAME), attempts: freezeScan.attempts });
+  console.log('PREGAME_FREEZE_MONITORING ' + JSON.stringify(freezeMonitoring));
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
   const weeks = [...new Set(Object.values(STATE.SCHEDULE_BY_GAME).map(g => Number(g.week)).filter(Number.isFinite))].sort((a,b)=>a-b);

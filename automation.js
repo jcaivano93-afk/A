@@ -11,7 +11,12 @@ let state = loadState();
 function loadState() {
   let loaded;
   try { loaded = JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')); } catch (e) { loaded = {}; }
-  const next = Object.assign({ runs: [], lastDaily: null, lastPreKickoff: {}, frozen: {}, grades: {}, missed: [] }, loaded);
+  const next = Object.assign({ runs: [], lastDaily: null, lastPreKickoff: {}, frozen: {}, grades: {}, missed: [], freezeMonitoring: { games: {}, attempts: [], missed: [], scans: [] } }, loaded);
+  next.freezeMonitoring ||= { games: {}, attempts: [], missed: [], scans: [] };
+  next.freezeMonitoring.games ||= {};
+  next.freezeMonitoring.attempts ||= [];
+  next.freezeMonitoring.missed ||= [];
+  next.freezeMonitoring.scans ||= [];
   next.grades ||= {};
   // One-time migration: preserve old grading metadata, but remove it from the
   // immutable pregame prediction record.
@@ -216,7 +221,45 @@ function armAll(ctx) {
   setImmediate(() => { runCatchUp(ctx).catch(e => console.error('[catchup]', e)); });
   return { cancel: sched.cancel, prekickScheduled: sched.scheduled };
 }
+function recordFreezeScan({ checkedAt = new Date().toISOString(), games = [], attempts = [] } = {}) {
+  const checkedMs = Date.parse(checkedAt);
+  if (!Number.isFinite(checkedMs)) throw new Error('Freeze scan requires a valid checkedAt timestamp.');
+  const monitor = state.freezeMonitoring;
+  for (const game of games) {
+    const gameId = String(game?.game_id || game?.id || '');
+    const kickoffMs = Date.parse(game?.kickoff_iso || game?.kickoffIso || '');
+    if (!gameId || !Number.isFinite(kickoffMs)) continue;
+    const entry = monitor.games[gameId] ||= { gameId, kickoffIso: new Date(kickoffMs).toISOString(),
+      firstObservedAt: null, lastObservedAt: null, lastAttemptAt: null, lastAttemptOk: null, missedAt: null };
+    entry.lastObservedAt = checkedAt;
+    if (kickoffMs > checkedMs && !entry.firstObservedAt) entry.firstObservedAt = checkedAt;
+    if (kickoffMs <= checkedMs && entry.firstObservedAt && kickoffMs > Date.parse(entry.firstObservedAt) &&
+        !isFrozen(gameId) && !entry.missedAt) {
+      entry.missedAt = checkedAt;
+      entry.missedReason = 'Kickoff passed without a verified pregame freeze.';
+      monitor.missed.unshift({ gameId, kickoffIso: entry.kickoffIso, firstObservedAt: entry.firstObservedAt,
+        missedAt: checkedAt, reason: entry.missedReason });
+    }
+  }
+  for (const attempt of attempts) {
+    const gameId = String(attempt?.gameId || '');
+    if (gameId && monitor.games[gameId]) {
+      monitor.games[gameId].lastAttemptAt = checkedAt;
+      monitor.games[gameId].lastAttemptOk = attempt.ok === true;
+    }
+    monitor.attempts.unshift({ ...attempt, attemptedAt: checkedAt });
+  }
+  monitor.attempts = monitor.attempts.slice(0, 200);
+  monitor.missed = monitor.missed.slice(0, 200);
+  monitor.scans.unshift({ checkedAt, gamesObserved: games.length, attempts: attempts.length,
+    missedCount: monitor.missed.length });
+  monitor.scans = monitor.scans.slice(0, 100);
+  monitor.lastScanAt = checkedAt;
+  saveState();
+  return { lastScanAt: monitor.lastScanAt, monitoredGameCount: Object.keys(monitor.games).length,
+    missedCount: monitor.missed.length, attemptCount: monitor.attempts.length };
+}
 function getLog(limit) { return state.runs.slice(0, limit || 50); }
 function getMissed() { return state.missed.slice(-50); }
-function getLastRuns() { return { daily: state.lastDaily, prekick: state.lastPreKickoff, frozenCount: Object.keys(state.frozen).length, missedCount: state.missed.length }; }
-module.exports = { runDaily, runPreKickoff, runCatchUp, armAll, freeze, frozenEntry, frozenPick, frozenMatchup, gradeForGame, isFrozen, getLog, getMissed, getLastRuns };
+function getLastRuns() { const monitor = state.freezeMonitoring || {}; return { daily: state.lastDaily, prekick: state.lastPreKickoff, frozenCount: Object.keys(state.frozen).length, missedCount: (monitor.missed || []).length, freezeMonitoringEnabled: Boolean(monitor.lastScanAt), lastFreezeScanAt: monitor.lastScanAt || null, monitoredGameCount: Object.keys(monitor.games || {}).length, freezeAttemptCount: (monitor.attempts || []).length }; }
+module.exports = { runDaily, runPreKickoff, runCatchUp, armAll, freeze, frozenEntry, frozenPick, frozenMatchup, gradeForGame, isFrozen, recordFreezeScan, getLog, getMissed, getLastRuns };
