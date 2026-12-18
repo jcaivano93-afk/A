@@ -1,0 +1,34 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {buildAudit,selectTeamSnapshot}=require('./audit-player-position-linkage');
+
+test('selects only the latest complete team snapshot before kickoff',()=>{
+ const rows=[{team:'AAA',dt:'2026-09-01T10:00:00Z',gsis_id:'p1',pos_abb:'RB'},
+ {team:'AAA',dt:'2026-09-02T10:00:00Z',gsis_id:'p1',pos_abb:'FB'},
+ {team:'AAA',dt:'2026-09-03T10:00:00Z',gsis_id:'p2',pos_abb:'WR'}];
+ const got=selectTeamSnapshot(rows,'AAA',Date.parse('2026-09-02T12:00:00Z'));
+ assert.equal(got.snapshotDt,'2026-09-02T10:00:00.000Z');assert.deepEqual(got.rows.map(x=>x.gsis_id),['p1']);
+});
+test('does not silently trust conflicting GSIS and ESPN identifiers',()=>{
+ const report=buildAudit({schedules:[{game_id:'g',week:1,season_type:'REG',kickoff_iso:'2026-09-10T00:00:00Z',home_team:'AAA',away_team:'BBB'}],
+ weekly_rosters:[{week:1,team:'AAA',position:'CB',full_name:'Casey Example',gsis_id:'g1',espn_id:'e1'}],
+ depth_charts:[{team:'AAA',dt:'2026-09-09T00:00:00Z',player_name:'Casey Example',gsis_id:'g1',espn_id:'e2',pos_abb:'CB'},
+ {team:'AAA',dt:'2026-09-09T00:00:00Z',player_name:'Other Person',gsis_id:'g2',espn_id:'e1',pos_abb:'CB'}]});
+ assert.equal(report.records[0].status,'gsis_espn_identity_conflict');assert.equal(report.totals.gsisEspnConflicts,1);
+});
+test('recovers missing GSIS only with unique gsis_it_id and exact normalized name',()=>{
+ const report=buildAudit({schedules:[{game_id:'g',week:1,season_type:'REG',kickoff_iso:'2026-09-10T00:00:00Z',home_team:'AAA',away_team:'BBB'}],
+ weekly_rosters:[{week:1,team:'AAA',position:'RB',full_name:'Jordan Sample',gsis_it_id:'it1'}],
+ depth_charts:[{team:'AAA',dt:'2026-09-09T00:00:00Z',player_name:'Jordan Sample',gsis_id:'g1',pos_abb:'RB',pos_rank:1}],
+ players:[{gsis_id:'g1',gsis_it_id:'it1',display_name:'Jordan Sample',position:'RB'}]});
+ assert.equal(report.records[0].status,'identity_recovered_and_matched');assert.equal(report.totals.recoveredByGsisItId,1);
+});
+test('distinguishes normalized label equivalence from a real role difference',()=>{
+ const report=buildAudit({schedules:[{game_id:'g',week:1,season_type:'REG',kickoff_iso:'2026-09-10T00:00:00Z',home_team:'AAA',away_team:'BBB'}],
+ weekly_rosters:[{week:1,team:'AAA',position:'DL',full_name:'Defender One',gsis_id:'g1'},{week:1,team:'AAA',position:'RB',full_name:'Runner Two',gsis_id:'g2'}],
+ depth_charts:[{team:'AAA',dt:'2026-09-09T00:00:00Z',player_name:'Defender One',gsis_id:'g1',pos_abb:'DE'},
+ {team:'AAA',dt:'2026-09-09T00:00:00Z',player_name:'Runner Two',gsis_id:'g2',pos_abb:'FB'}]});
+ assert.equal(report.records[0].positionClass,'normalized_label_equivalent');
+ assert.equal(report.records[1].positionClass,'position_role_difference');
+});
