@@ -7,8 +7,17 @@ const zlib = require('node:zlib');
 const { buildPregameEvidence, sha256 } = require('./pregame-evidence');
 
 const game = { game_id: 'test-game', week: 15, kickoff_iso: '2026-12-20T18:00:00.000Z' };
-const sourceManifest = { season: 2026, ok: true, sources: { stats_player: { fetchedAt: '2026-12-20T15:00:00.000Z' } } };
+const sourceManifest = { season: 2026, finishedAt: '2026-12-20T15:01:00.000Z', ok: true, sources: {
+  stats_player: { fetchedAt: '2026-12-20T15:00:00.000Z', rows: 1, bytes: 100, url: 'https://example.test/stats.csv',
+    dataPeriod: { season: 2026, weeks: [1, 2] }, contentSha256: 'b'.repeat(64),
+    upstreamAvailableAt: '2026-12-20T14:59:00.000Z',
+    upstreamEvidence: { status: 'verified', digestMatches: true }, resolvedUrl: 'https://example.test/stats.csv' }
+} };
 const manifestHash = sha256(Buffer.from(JSON.stringify(sourceManifest)));
+
+const { normalizeSourceManifest } = require('./pregame-evidence');
+assert.deepEqual(normalizeSourceManifest({ ...sourceManifest, startedAt: 'ignored', failures: [] }), sourceManifest);
+
 const sourceHash = 'a'.repeat(64);
 const sourceArchiveRef = { sha256: sourceHash, bytes: 123,
   pathname: `gridiron-edge/pregame-source/${sourceHash}.tar.gz`,
