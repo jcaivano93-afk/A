@@ -1,13 +1,14 @@
 'use strict';
 
 const OUT_STATUSES = new Set(['Out', 'IR', 'PUP', 'Suspended', 'Doubtful', 'Inactive']);
+const ESPNInjuries = require('./espn-injuries');
 
 function average(values) {
   const xs = values.filter(v => v !== null && v !== undefined && v !== '' && Number.isFinite(Number(v))).map(Number);
   return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
 }
 
-function auditPlayer({ player, studyPlayer, snapsByGame = {}, rosterHistory = [], injuriesRows = [], rosterRows = [], scheduleByGame = null, week, depthRank, kickoffIso }) {
+function auditPlayer({ player, studyPlayer, snapsByGame = {}, rosterHistory = [], injuriesRows = [], rosterRows = [], scheduleByGame = null, week, depthRank, kickoffIso, espnInjuriesFeed = null, playersByGsis = {} }) {
   const id = String(player.gsis_id || '');
   const games = (studyPlayer?.fullGames || []).slice().sort((a, b) => Number(a.week) - Number(b.week));
   const snapRows = Object.values(snapsByGame).flat().filter(s => String(s.gsis_id || s.player_id || '') === id)
@@ -41,6 +42,12 @@ function auditPlayer({ player, studyPlayer, snapsByGame = {}, rosterHistory = []
   const injury = require('./gaps').reconcileInjury({ injuriesRows, rosterRows, gsisId: id, week, kickoffIso });
   const currentRoster = player;
   const currentTeam = currentRoster.team || currentRoster.club || player.team || null;
+  // ESPN is retained as a separate cross-check; it does not override the NFL.com inactive decision.
+  const espnMatch = ESPNInjuries.findPlayerInjury({ feed: espnInjuriesFeed, team: currentTeam,
+    name: currentRoster.full_name || currentRoster.display_name || currentRoster.name || id,
+    espnId: currentRoster.espn_id || playersByGsis[id]?.espn_id });
+  const espnInjury = { source: 'ESPN', feedTimestamp: espnInjuriesFeed?.feedTimestamp || null,
+    fetchedAt: espnInjuriesFeed?.fetchedAt || null, ...espnMatch };
   const currentWeekSnap = snapRows.find(s => Number(s.week) === Number(week)) || null;
   const currentPosition = String(player.position || studyPlayer?.position || '').toUpperCase();
   const defensivePosition = ['DL','LB','DB','DE','DT','NT','EDGE','ED','ILB','OLB','MLB','LOLB','ROLB','CB','S','FS','SS'].includes(currentPosition);
@@ -84,7 +91,7 @@ function auditPlayer({ player, studyPlayer, snapsByGame = {}, rosterHistory = []
     lastAppearanceWeek: priorWeek, appearanceGapWeeks: gap,
     recentSnapShare: recentShare, earlierSnapShare: earlierShare,
     depthRank: depthRank == null ? null : Number(depthRank),
-    injury, flags, researchFlags, hardOut, availabilityHold, reviewRequired, needsIndividualReview,
+    injury, espnInjury, flags, researchFlags, hardOut, availabilityHold, reviewRequired, needsIndividualReview,
     status: hardOut ? 'ineligible_medical_status' : (reviewRequired ? 'needs_individual_verification' : researchFlags.length ? 'eligible_with_research_cautions' : 'data_reconciled'),
     externalSearchStatus: needsIndividualReview ? 'pending' : 'not_required',
     searchQueries: needsIndividualReview ? searchQueries : [],
@@ -106,11 +113,12 @@ function verificationPriority(audit) {
   return score;
 }
 
-function auditGameRoster({ roster, study, snapsByGame, rosterHistory, injuriesRows, rosterRows, scheduleByGame, week, kickoffIso }) {
+function auditGameRoster({ roster, study, snapsByGame, rosterHistory, injuriesRows, rosterRows, scheduleByGame, week, kickoffIso, espnInjuriesFeed = null, playersByGsis = {} }) {
   return (roster || []).map(player => auditPlayer({
     player, studyPlayer: study?.players?.[player.gsis_id], snapsByGame,
     rosterHistory: rosterHistory || [], injuriesRows: injuriesRows || [],
     rosterRows: rosterRows || [], scheduleByGame: scheduleByGame || null, week, kickoffIso, depthRank: player.depth_rank,
+    espnInjuriesFeed, playersByGsis,
   }));
 }
 
