@@ -61,15 +61,36 @@ function buildAudit({weekly_rosters=[],depth_charts=[],schedules=[],players=[]}=
           } else recovery=ids.length>1?'gsis_it_id_prior_week_ambiguous':'no_prior_week_gsis_it_id_match';
         }
         const gm=canonical?(byGsis.get(canonical)||[]):[],em=rEspn?(byEspn.get(rEspn)||[]):[];
-        let status='no_pregame_identity_match',matched=null,matchBy=null;
-        if(gm.length>1||em.length>1) status='ambiguous_identity_match';
-        else if(gm.length===1&&em.length===1&&gsisOf(gm[0])!==gsisOf(em[0])) status='gsis_espn_identity_conflict';
-        else if(gm.length===1&&rEspn&&espnOf(gm[0])&&espnOf(gm[0])!==rEspn) status='gsis_espn_identity_conflict';
-        else if(gm.length===1){matched=gm[0];matchBy='gsis_id';status=recovery?'identity_recovered_and_matched':'gsis_identity_match';}
-        else if(em.length===1){matched=em[0];matchBy='espn_id';status=canonical&&gsisOf(em[0])!==canonical?'gsis_espn_identity_conflict':'espn_identity_match';if(!canonical)recovery='espn_id_unique_same_team';}
-        const dPos=matched?clean(matched.pos_abb||matched.position).toUpperCase():'';
-        const rNorm=rPos?normalizePosition(rPos):'',dNorm=dPos?normalizePosition(dPos):'';
-        const positionClass=!matched?'not_assessed':rPos===dPos?'exact_raw_position':rNorm===dNorm?'normalized_label_equivalent':'position_role_difference';
+        const uniqueGsis=rows=>[...new Set(rows.map(gsisOf).filter(Boolean))];
+        const gsisIds=uniqueGsis(gm),espnGsisIds=uniqueGsis(em);
+        let status='no_pregame_identity_match',matchedRows=[],matchBy=null;
+        if(gsisIds.length>1||espnGsisIds.length>1) status='ambiguous_identity_match';
+        else if(gsisIds.length===1&&espnGsisIds.length===1&&gsisIds[0]!==espnGsisIds[0]) status='gsis_espn_identity_conflict';
+        else if(gsisIds.length===1){
+          matchedRows=gm.filter(x=>gsisOf(x)===gsisIds[0]);matchBy='gsis_id';
+          const chartEspnIds=[...new Set(matchedRows.map(espnOf).filter(Boolean))];
+          if(rEspn&&chartEspnIds.length&&!chartEspnIds.includes(rEspn)) status='gsis_espn_identity_conflict';
+          else status=recovery?'identity_recovered_and_matched':'gsis_identity_match';
+        } else if(espnGsisIds.length===1){
+          matchedRows=em.filter(x=>gsisOf(x)===espnGsisIds[0]);matchBy='espn_id';
+          status=canonical&&espnGsisIds[0]!==canonical?'gsis_espn_identity_conflict':'espn_identity_match';
+          if(!canonical) recovery='espn_id_unique_same_team';
+        }
+        const dPositions=[...new Set(matchedRows.map(x=>clean(x.pos_abb||x.position).toUpperCase()).filter(Boolean))];
+        const rNorm=rPos?normalizePosition(rPos):'';
+        const rawPositionMatch=matchedRows.some(x=>clean(x.pos_abb||x.position).toUpperCase()===rPos);
+        const normalizedPositionMatch=matchedRows.some(x=>normalizePosition(clean(x.pos_abb||x.position))===rNorm);
+        const positionClass=!matchedRows.length?'not_assessed':rawPositionMatch?'exact_raw_position':
+          normalizedPositionMatch?'normalized_label_equivalent':'position_role_difference';
+        const relevantRankRows=matchedRows.filter(x=>{
+          const p=clean(x.pos_abb||x.position).toUpperCase();
+          return p===rPos||normalizePosition(p)===rNorm;
+        });
+        const relevantRanks=relevantRankRows.map(rankOf).filter(x=>x!=null);
+        const dNames=[...new Set(matchedRows.map(x=>clean(x.pos_name)).filter(Boolean))];
+        const dGroups=[...new Set(matchedRows.map(x=>clean(x.pos_grp)).filter(Boolean))];
+        const dSlots=[...new Set(matchedRows.map(x=>clean(x.pos_slot)).filter(Boolean))];
+        const dRanks=[...new Set(matchedRows.map(rankOf).filter(x=>x!=null))];
         let missingReason=null;
         if(!matched){
           const beforeG=canonical?(fullGsis.get(canonical)||[]).filter(x=>Date.parse(x.dt||'')<=kickoff):[];
@@ -85,21 +106,23 @@ function buildAudit({weekly_rosters=[],depth_charts=[],schedules=[],players=[]}=
             !rGsis&&!rEspn&&!canonical?'no_gsis_espn_or_recovered_id':'no_same_team_identity_in_source';
         }
         const master=canonical&&(playersByGsis.get(canonical)||[]).length===1?playersByGsis.get(canonical)[0]:null;
-        const chartGsis=matched?gsisOf(matched):'';
+        const chartGsis=matchedRows.length?gsisOf(matchedRows[0]):'';
         const chartMaster=chartGsis&&(playersByGsis.get(chartGsis)||[]).length===1?playersByGsis.get(chartGsis)[0]:null;
         const chartMasterEspn=chartMaster?espnOf(chartMaster):'';
-        const chartEspn=matched?espnOf(matched):'';
-        const chartMasterConflict=Boolean(matched&&chartEspn&&chartMasterEspn&&chartEspn!==chartMasterEspn);
+        const chartEspnIds=[...new Set(matchedRows.map(espnOf).filter(Boolean))];
+        const chartMasterConflict=Boolean(chartMasterEspn&&chartEspnIds.some(id=>id!==chartMasterEspn));
         const row={gameId:String(game.game_id),week:Number(game.week),kickoffIso:game.kickoff_iso,team,snapshotDt:snap.snapshotDt,
           playerName:rName,rosterGsisId:rGsis||null,rosterEspnId:rEspn||null,rosterGsisItId:it||null,
           identityRecoveryEvidenceWeeks:recoveryEvidenceWeeks,
           canonicalGsisId:canonical||null,identitySource,identityRecovery:recovery,identityMatchBy:matchBy,status,missingReason,
           rosterPosition:rPos||null,rosterDepthChartPosition:clean(r.depth_chart_position)||null,rosterNgsPosition:clean(r.ngs_position)||null,
-          depthChartPosition:dPos||null,depthChartPositionName:matched?clean(matched.pos_name)||null:null,
-          depthChartGroup:matched?clean(matched.pos_grp)||null:null,depthChartSlot:matched?(matched.pos_slot??null):null,
-          depthChartRank:matched?rankOf(matched):null,positionClass,rosterNormalizedPosition:rNorm||null,depthNormalizedPosition:dNorm||null,
+          depthChartPosition:dPositions.join(';')||null,depthChartPositions:dPositions,
+          depthChartPositionName:dNames.join(';')||null,depthChartPositionNames:dNames,
+          depthChartGroup:dGroups.join(';')||null,depthChartGroups:dGroups,depthChartSlot:dSlots.join(';')||null,depthChartSlots:dSlots,
+          depthChartRank:relevantRanks.length?Math.min(...relevantRanks):null,depthChartRanks:dRanks,depthChartRows:matchedRows.length,
+          positionClass,rosterNormalizedPosition:rNorm||null,depthNormalizedPositions:[...new Set(dPositions.map(normalizePosition))],
           depthChartMasterName:chartMaster?clean(chartMaster.display_name||chartMaster.full_name)||null:null,
-          depthChartMasterEspnId:chartMasterEspn||null,depthChartEspnId:chartEspn||null,depthChartGsisEspnMasterConflict:chartMasterConflict,
+          depthChartMasterEspnId:chartMasterEspn||null,depthChartEspnIds:chartEspnIds,depthChartGsisEspnMasterConflict:chartMasterConflict,
           playerMasterName:master?clean(master.display_name||master.full_name)||null:null,playerMasterPosition:master?clean(master.position)||null:null};
         records.push(row);totals.rosterRows++;count(byRosterPosition,rPos);count(byStatus,status);
         if(rGsis)totals.rosterRowsWithGsisId++;else totals.missingRosterGsisId++;
@@ -113,7 +136,7 @@ function buildAudit({weekly_rosters=[],depth_charts=[],schedules=[],players=[]}=
         if(status==='no_pregame_identity_match')totals.noPregameMatch++;
         if(positionClass==='exact_raw_position')totals.positionExactRaw++;
         if(positionClass==='normalized_label_equivalent')totals.positionNormalizedEquivalent++;
-        if(positionClass==='position_role_difference'){totals.positionRoleDifferences++;count(byMismatchPair,rPos+' -> '+dPos);count(byNormalizedMismatchPair,rNorm+' -> '+dNorm);}
+        if(positionClass==='position_role_difference'){totals.positionRoleDifferences++;for(const dPos of dPositions){count(byMismatchPair,rPos+' -> '+dPos);count(byNormalizedMismatchPair,rNorm+' -> '+normalizePosition(dPos));}}
         if(missingReason)count(byMissingReason,missingReason);
         if(!byPositionStatus[rPos])byPositionStatus[rPos]={};count(byPositionStatus[rPos],status);
       }
