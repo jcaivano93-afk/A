@@ -122,6 +122,7 @@ function modelSourceCutoff(sourceManifest, kickoffIso) {
       eligible: reasons.length === 0,
       fetchedAt: source.fetchedAt || null,
       upstreamAvailableAt: source.upstreamAvailableAt || null,
+      dataPeriod: source.dataPeriod || null,
       contentSha256: source.contentSha256 || null,
       upstreamEvidence: source.upstreamEvidence || null,
       reasons,
