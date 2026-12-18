@@ -49,7 +49,7 @@ function normalizeInjuriesPayload(payload, { fetchedAt = new Date().toISOString(
     const injuries = rawInjuries.map(row => {
       const athlete = row.athlete || {};
       const status = String(row.status || row.status?.name || '').trim();
-      const athleteId = athlete.id ?? row.athleteId ?? row.id;
+      const athleteId = athlete.id ?? row.athleteId;
       return {
         athleteId: athleteId == null ? null : String(athleteId),
         name: athlete.displayName || [athlete.firstName, athlete.lastName].filter(Boolean).join(' ') || null,
