@@ -29,7 +29,8 @@ Missing or incomplete metadata is **unverified**, never treated as zero or silen
 ## Provider coverage and limitations
 
 - **GitHub release assets:** the fetcher queries the release-by-tag API, matches the exact asset name, records release and asset timestamps, and verifies GitHub's asset digest against the downloaded bytes. A later release/asset timestamp makes the version ineligible for an earlier kickoff.
-- **GitHub raw branch files:** currently unverified. A branch URL is mutable, and a commit author/committer timestamp is not proof of when that commit became available on the branch. The current schedule source (`nfldata/master/data/games.csv`) therefore remains fail-closed until an immutable commit/ref with independently defensible availability evidence is captured.
+- **GitHub raw branch files:** unverified. A branch URL is mutable, and a commit author/committer timestamp is not proof of when that commit became available on the branch.
+- **NFL schedule source:** uses the `nflverse/nflverse-data` `schedules` release asset `games.csv.gz`, not the mutable `nfldata/master` URL. The release tag itself is mutable (`immutable: false`), so eligibility relies on the exact asset ID, GitHub asset `created_at`/`updated_at`, and matching SHA-256 digest. The latest asset update time is used as the availability bound. If a later asset version replaces it, the later timestamp makes that version ineligible for an earlier kickoff.
 - **Other providers:** unverified until a provider-specific version/publication adapter exists.
 - **2026 participation/routes:** postseason-only release; excluded from all 2026 pregame features. It may be used for clearly labeled postgame diagnosis only.
 
@@ -43,4 +44,4 @@ A current download cannot retroactively prove which version was available at a p
 
 ## Operational consequence
 
-With the currently configured raw-branch schedule source, strict pregame source status is expected to remain unverified until that source is pinned and its historical availability is evidenced. This is intentional: do not weaken the cutoff merely to make the app produce picks. Replace the source or add a verified provider adapter before treating those predictions as temporally validated.
+The schedule source now has a verifiable release-asset identity and publication/update bound. This resolves the specific raw-branch schedule blocker for newly fetched manifests when the digest matches and the asset update is pre-kickoff. It does not establish historical availability for old snapshots, nor does it solve unsupported provenance for other providers. Do not weaken the cutoff to increase candidate volume.
