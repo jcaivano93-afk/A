@@ -144,7 +144,7 @@ function buildAudit({weekly_rosters=[],depth_charts=[],schedules=[],players=[]}=
             }
           }
           otherTeamCandidates=[...otherByKey.values()];
-          missingReason=recovery==='gsis_it_id_ambiguous'||recovery==='gsis_it_id_name_conflict'?'gsis_it_id_recovery_conflict':
+          missingReason=['gsis_it_id_prior_week_ambiguous','gsis_it_id_player_master_ambiguous','gsis_it_id_player_master_name_conflict'].includes(recovery)?'gsis_it_id_recovery_conflict':
             beforeG.length||beforeE.length?'present_before_kickoff_not_in_latest_snapshot':
             otherTeamCandidates.length?'identity_in_other_team_depth_chart':
             afterG.length||afterE.length?'only_present_after_kickoff':
