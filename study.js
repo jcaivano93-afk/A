@@ -507,6 +507,7 @@ function buildLongestReceptionTendencies({ players, pbp, cutoffWeek }) {
       n: values.length, mean: +seasonMean.toFixed(2), weightedMean: +weightedMean.toFixed(2),
       median: +median(values).toFixed(2), low: Math.min(...values), high: Math.max(...values),
       last5, last5N: recentValues.length, last5AppearanceN: last5Games.length, last5Complete,
+      fullGameValues: games.map(game => valueByGame.has(game.game_id) ? valueByGame.get(game.game_id) : null),
       last5Mean: recentMean != null ? +recentMean.toFixed(2) : null,
       last5vsSeason: seasonMean && recentMean != null ? +((recentMean - seasonMean) / seasonMean).toFixed(3) : null,
       trend: last5Complete ? trendLabel(slope, seasonMean) : 'unknown',
