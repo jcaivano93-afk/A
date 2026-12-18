@@ -33,6 +33,14 @@ assert.equal(ESPN.findPlayerInjury({ feed, team: 'SF', name: 'Mike Evans', espnI
 assert.equal(ESPN.findPlayerInjury({ feed, team: 'SF', name: 'Tre Test' }).injury.statusCategory, 'out');
 assert.equal(ESPN.findPlayerInjury({ feed, team: 'SF', name: 'Not Listed' }).status, 'not_listed');
 assert.equal(ESPN.findPlayerInjury({ feed, team: 'LAC', name: 'Not Listed' }).status, 'not_listed');
+const PlayerAudit = require('./player-audit');
+const audit = PlayerAudit.auditPlayer({ player: { gsis_id: 'gsis-mike', full_name: 'Mike Evans', team: 'SF', position: 'WR' },
+  studyPlayer: null, injuriesRows: [], rosterRows: [], week: 15, kickoffIso: '2026-12-18T01:00:00Z',
+  espnInjuriesFeed: feed, playersByGsis: { 'gsis-mike': { espn_id: '4241389' } } });
+assert.equal(audit.espnInjury.status, 'matched');
+assert.equal(audit.espnInjury.match, 'espn_id');
+assert.equal(audit.espnInjury.injury.status, 'Active');
+assert.equal(audit.injury.status, 'unknown', 'ESPN evidence must not silently replace the existing official injury adjudication');
 assert.throws(() => ESPN.normalizeInjuriesPayload(payload, { season: 2025 }), /season mismatch/);
 assert.throws(() => ESPN.normalizeInjuriesPayload({ season: { year: 2026 }, injuries: [] }), /timestamp/);
 console.log('PASS ESPN NFL injury feed normalization, identity matching, and season guards');
