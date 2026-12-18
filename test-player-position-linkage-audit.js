@@ -53,3 +53,18 @@ test('does not use a future weekly-roster identifier to repair an earlier target
  assert.equal(report.records[0].status,'no_pregame_identity_match');
  assert.equal(report.records[0].missingReason,'name_team_candidate_manual_review');
 });
+
+test('multiple depth-chart slots for one GSIS ID are one identity, not ambiguous',()=>{
+ const report=buildAudit({schedules:[{game_id:'g',week:1,season_type:'REG',kickoff_iso:'2026-09-10T00:00:00Z',home_team:'AAA',away_team:'BBB'}],
+ weekly_rosters:[{week:1,team:'AAA',position:'OL',full_name:'Linemen One',gsis_id:'g1',espn_id:'e1'}],
+ depth_charts:[
+ {team:'AAA',dt:'2026-09-09T00:00:00Z',player_name:'Linemen One',gsis_id:'g1',espn_id:'e1',pos_abb:'LT',pos_slot:'LT',pos_rank:1},
+ {team:'AAA',dt:'2026-09-09T00:00:00Z',player_name:'Linemen One',gsis_id:'g1',espn_id:'e1',pos_abb:'LG',pos_slot:'LG',pos_rank:2},
+ ],
+ players:[{gsis_id:'g1',espn_id:'e1',display_name:'Linemen One',position:'OL'}]});
+ assert.equal(report.records[0].status,'gsis_identity_match');
+ assert.equal(report.records[0].depthChartRows,2);
+ assert.deepEqual(report.records[0].depthChartPositions,['LT','LG']);
+ assert.equal(report.records[0].positionClass,'normalized_label_equivalent');
+ assert.equal(report.totals.ambiguousMatches,0);
+});
