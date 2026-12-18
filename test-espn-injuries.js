@@ -1,0 +1,34 @@
+'use strict';
+const assert = require('node:assert/strict');
+const ESPN = require('./espn-injuries');
+
+const payload = {
+  timestamp: '2026-12-17T23:50:00Z',
+  season: { year: 2026 },
+  injuries: [
+    { id: '25', displayName: 'San Francisco 49ers', injuries: [
+      { id: '999', status: 'Active', date: '2026-12-17T23:49Z',
+        athlete: { id: '4241389', displayName: 'Mike Evans', position: { abbreviation: 'WR' },
+          team: { abbreviation: 'SF' }, links: [{ rel: ['playercard'], href: 'https://www.espn.com/nfl/player/_/id/4241389' }] },
+        shortComment: 'Active for Thursday.', longComment: 'Long source note.' },
+      { id: '998', status: 'Out', date: '2026-12-17T23:50Z',
+        athlete: { id: '555', displayName: 'Tre Test', position: { abbreviation: 'WR' }, team: { abbreviation: 'SF' } },
+        type: { description: 'Back' }, details: { type: 'Back' }, shortComment: 'Inactive.' },
+    ] },
+    ...ESPN.TEAM_ABBREVIATIONS.filter(team => team !== 'SF').map((team, index) => ({
+      id: String(index + 1), abbreviation: team, displayName: team, injuries: [],
+    })),
+  ],
+};
+const feed = ESPN.normalizeInjuriesPayload(payload, { fetchedAt: '2026-12-17T23:55:00Z', season: 2026 });
+assert.equal(feed.teamCount, 32);
+assert.equal(feed.injuryCount, 2);
+assert.equal(feed.feedTimestamp, '2026-12-17T23:50:00.000Z');
+assert.equal(ESPN.findPlayerInjury({ feed, team: 'SF', name: 'Mike Evans', espnId: '4241389' }).match, 'espn_id');
+assert.equal(ESPN.findPlayerInjury({ feed, team: 'SF', name: 'Mike Evans', espnId: '4241389' }).injury.statusCategory, 'active');
+assert.equal(ESPN.findPlayerInjury({ feed, team: 'SF', name: 'Tre Test' }).injury.statusCategory, 'out');
+assert.equal(ESPN.findPlayerInjury({ feed, team: 'SF', name: 'Not Listed' }).status, 'not_listed');
+assert.equal(ESPN.findPlayerInjury({ feed, team: 'LAC', name: 'Not Listed' }).status, 'not_listed');
+assert.throws(() => ESPN.normalizeInjuriesPayload(payload, { season: 2025 }), /season mismatch/);
+assert.throws(() => ESPN.normalizeInjuriesPayload({ season: { year: 2026 }, injuries: [] }), /timestamp/);
+console.log('PASS ESPN NFL injury feed normalization, identity matching, and season guards');
