@@ -179,9 +179,9 @@ function buildAudit({weekly_rosters=[],depth_charts=[],schedules=[],players=[]}=
           }
           otherTeamCandidates=[...otherByKey.values()];
           missingReason=['gsis_it_id_prior_week_ambiguous','gsis_it_id_player_master_ambiguous','gsis_it_id_player_master_name_conflict'].includes(recovery)?'gsis_it_id_recovery_conflict':
-            beforeG.length||beforeE.length?'present_before_kickoff_not_in_latest_snapshot':
+            otherTeamCandidates.some(x=>x.teamHistoryClass!=='former_team_in_prior_roster_history')?'identity_in_other_team_latest_snapshot':
             otherTeamCandidates.length&&otherTeamCandidates.every(x=>x.teamHistoryClass==='former_team_in_prior_roster_history')?'former_team_depth_chart_history':
-            otherTeamCandidates.length?'identity_in_other_team_latest_snapshot':
+            beforeG.length||beforeE.length?'present_before_kickoff_not_in_latest_snapshot':
             afterG.length||afterE.length?'only_present_after_kickoff':
             nameCandidateRows.length?'name_team_candidate_manual_review':
             nameRowsAfter.length?'name_candidate_only_after_kickoff':
