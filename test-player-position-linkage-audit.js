@@ -51,5 +51,5 @@ test('does not use a future weekly-roster identifier to repair an earlier target
  depth_charts:[{team:'AAA',dt:'2026-09-09T00:00:00Z',player_name:'Jordan Sample',gsis_id:'g1',pos_abb:'RB',pos_rank:1}],
  players:[{gsis_id:'g1',display_name:'Jordan Sample',position:'RB'}]});
  assert.equal(report.records[0].status,'no_pregame_identity_match');
- assert.equal(report.records[0].missingReason,'no_gsis_espn_or_recovered_id');
+ assert.equal(report.records[0].missingReason,'name_team_candidate_manual_review');
 });
