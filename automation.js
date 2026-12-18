@@ -261,5 +261,5 @@ function recordFreezeScan({ checkedAt = new Date().toISOString(), games = [], at
 }
 function getLog(limit) { return state.runs.slice(0, limit || 50); }
 function getMissed() { return state.missed.slice(-50); }
-function getLastRuns() { const monitor = state.freezeMonitoring || {}; return { daily: state.lastDaily, prekick: state.lastPreKickoff, frozenCount: Object.keys(state.frozen).length, missedCount: (monitor.missed || []).length, freezeMonitoringEnabled: true, lastFreezeScanAt: monitor.lastScanAt || null, monitoredGameCount: Object.keys(monitor.games || {}).length, freezeAttemptCount: (monitor.attempts || []).length }; }
+function getLastRuns() { const monitor = state.freezeMonitoring || {}; return { daily: state.lastDaily, prekick: state.lastPreKickoff, frozenCount: Object.keys(state.frozen).length, missedCount: (monitor.missed || []).length, freezeMonitoringEnabled: Boolean(monitor.lastScanAt), lastFreezeScanAt: monitor.lastScanAt || null, monitoredGameCount: Object.keys(monitor.games || {}).length, freezeAttemptCount: (monitor.attempts || []).length }; }
 module.exports = { runDaily, runPreKickoff, runCatchUp, armAll, freeze, frozenEntry, frozenPick, frozenMatchup, gradeForGame, isFrozen, recordFreezeScan, getLog, getMissed, getLastRuns };
