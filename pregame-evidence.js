@@ -29,6 +29,9 @@ function normalizeSourceManifest(manifest) {
     sources: Object.fromEntries(Object.entries(manifest?.sources || {}).map(([name, source]) => [name, {
       fetchedAt: source.fetchedAt ?? null, rows: source.rows ?? null,
       bytes: source.bytes ?? null, url: source.url ?? null,
+      dataPeriod: source.dataPeriod ?? null, contentSha256: source.contentSha256 ?? null,
+      upstreamAvailableAt: source.upstreamAvailableAt ?? null,
+      upstreamEvidence: source.upstreamEvidence ?? null, resolvedUrl: source.resolvedUrl ?? null,
     }])),
   };
 }
