@@ -92,7 +92,12 @@ function normalizeInjuriesPayload(payload, { fetchedAt = new Date().toISOString(
     teams,
   };
 }
-function findPlayerInjury({ feed, team, name, espnId } = {}) {
+function findPlayerInjury({ feed, team, name, espnId, kickoffIso } = {}) {
+  const feedAt = Date.parse(feed?.feedTimestamp || '');
+  const kickoffAt = Date.parse(kickoffIso || '');
+  if (Number.isFinite(feedAt) && Number.isFinite(kickoffAt) && feedAt >= kickoffAt) {
+    return { status: 'post_kickoff_feed', match: 'none', injury: null };
+  }
   const teamCode = canonicalTeam(team);
   const teamRow = (feed?.teams || []).find(row => canonicalTeam(row.abbreviation) === teamCode);
   if (!teamRow) return { status: 'not_covered', match: 'none', injury: null };
