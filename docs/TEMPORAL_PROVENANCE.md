@@ -38,6 +38,27 @@ GitHub's release API exposes release publication timestamps and asset metadata i
 - https://docs.github.com/en/rest/releases/releases
 - https://docs.github.com/en/rest/releases/assets
 
+
+### Audit of all required production sources (December 18, 2026)
+
+All nine entries in `fetch-data.js` were checked against the GitHub release-by-tag API. They all use the same `nflverse/nflverse-data` release-asset adapter; no separate provider adapter is needed for the current required-source set. For each asset, the API returned an exact filename, asset ID, `created_at`, `updated_at`, and SHA-256 digest.
+
+| Required source | Release tag | Asset | Asset updated (UTC) |
+|---|---|---|---|
+| stats_player | stats_player | stats_player_week_2026.csv.gz | 2026-12-18 10:02:40 |
+| pbp | pbp | play_by_play_2026.csv.gz | 2026-12-18 10:01:43 |
+| snap_counts | snap_counts | snap_counts_2026.csv.gz | 2026-12-18 12:01:04 |
+| schedules | schedules | games.csv.gz | 2026-12-18 16:16:58 |
+| weekly_rosters | weekly_rosters | roster_weekly_2026.csv.gz | 2026-12-18 07:04:24 |
+| depth_charts | depth_charts | depth_charts_2026.csv.gz | 2026-12-18 07:01:40 |
+| injuries | injuries | injuries_2026.csv.gz | 2026-12-18 07:01:26 |
+| ftn_charting | ftn_charting | ftn_charting_2026.csv | 2026-12-17 14:49:41 |
+| players | players | players.csv.gz | 2026-12-18 08:05:32 |
+
+These are current API observations, not proof of what versions existed before earlier kickoffs. The runtime adapter still verifies the downloaded bytes against the matching asset digest on every fetch and applies the asset's latest update timestamp to the target kickoff. If any future required source moves to a non-GitHub-release provider, it must remain fail-closed until a dedicated provider adapter establishes equivalent identity, digest, and publication evidence.
+
+The release tags are not immutable. A matching asset digest identifies the exact bytes returned by the API at fetch time, and the asset update timestamp is the conservative availability bound; historical versions are not reconstructed by this process.
+
 ## Historical data and corrections
 
 A current download cannot retroactively prove which version was available at a past kickoff. Historical replay using today's source bundle remains retrospective unless an archived pre-kickoff manifest and exact source bytes/version can be verified. Later stat corrections may be used for postgame grading/diagnosis, but must not replace the source version attached to an earlier frozen prediction.
