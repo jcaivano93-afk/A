@@ -32,3 +32,12 @@ test('distinguishes normalized label equivalence from a real role difference',()
  assert.equal(report.records[0].positionClass,'normalized_label_equivalent');
  assert.equal(report.records[1].positionClass,'position_role_difference');
 });
+
+test('flags a depth-chart GSIS/ESPN pair that conflicts with the canonical players master',()=>{
+ const report=buildAudit({schedules:[{game_id:'g',week:1,season_type:'REG',kickoff_iso:'2026-09-10T00:00:00Z',home_team:'AAA',away_team:'BBB'}],
+ weekly_rosters:[{week:1,team:'AAA',position:'DT',full_name:'Jordan New Player',gsis_id:'old-id'}],
+ depth_charts:[{team:'AAA',dt:'2026-09-09T00:00:00Z',player_name:'Jordan New Player',gsis_id:'old-id',espn_id:'new-espn',pos_abb:'DT'}],
+ players:[{gsis_id:'old-id',espn_id:'old-espn',display_name:'Jordan Veteran',position:'DT'}]});
+ assert.equal(report.records[0].depthChartGsisEspnMasterConflict,true);
+ assert.equal(report.totals.depthChartMasterConflicts,1);
+});
