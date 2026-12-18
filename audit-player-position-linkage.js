@@ -192,6 +192,7 @@ function buildAudit({weekly_rosters=[],depth_charts=[],schedules=[],players=[]}=
         if(roleReconciliationClass==='corroborated_roster_or_scheme_role')totals.roleCorroboratedPositionDifferences=(totals.roleCorroboratedPositionDifferences||0)+1;
         if(roleReconciliationClass==='unresolved_role_difference'){totals.unresolvedPositionRoleDifferences=(totals.unresolvedPositionRoleDifferences||0)+1;for(const dPos of dPositions)count(byUnresolvedRolePair,rPos+' -> '+dPos);}
         if(missingReason){count(byMissingReason,missingReason);if(!byPositionMissingReason[rPos])byPositionMissingReason[rPos]={};count(byPositionMissingReason[rPos],missingReason);}
+        if(otherTeamCandidates.length)totals.otherTeamIdentityCandidates=(totals.otherTeamIdentityCandidates||0)+1;
         if(!byPositionStatus[rPos])byPositionStatus[rPos]={};count(byPositionStatus[rPos],status);
       }
     }
