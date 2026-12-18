@@ -17,6 +17,12 @@ function classifyGameStatus(game, { scoreboard = null, now = Date.now() } = {}) 
   if (state === 'post') return { status: 'completed', label: 'Final', source: 'ESPN scoreboard' };
   if (state === 'in') return { status: 'in_progress', label: 'In progress', source: 'ESPN scoreboard' };
   if (state === 'pre') return { status: 'upcoming', label: 'Upcoming', source: 'ESPN scoreboard' };
+  // The nflverse schedule feed carries final scores for completed games.
+  // Use it for historical weeks that are not present in ESPN's current scoreboard.
+  const hasScore = value => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value));
+  if (hasScore(game.home_score) && hasScore(game.away_score)) {
+    return { status: 'completed', label: 'Final', source: 'NFLverse schedule scores' };
+  }
   if (kickoffMs > now) return { status: 'upcoming', label: 'Upcoming', source: 'scheduled kickoff' };
   return { status: 'past_kickoff', label: 'Past kickoff · status unavailable', source: 'scheduled kickoff only' };
 }
