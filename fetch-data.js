@@ -177,6 +177,7 @@ async function fetchOne(name, url) {
       console.log(`  OK ${kept.length} rows, ${(stat.size / 1024 / 1024).toFixed(2)} MB; upstream provenance ${upstreamEvidence.status}`);
       return {
         rows: kept.length, bytes: stat.size, url, fetchedAt: retrievedAt,
+        dataPeriod: { season: SEASON, weeks: Array.from(new Set(kept.map(row => Number(row.week)).filter(Number.isFinite))).sort((a, b) => a - b) },
         contentSha256, upstreamAvailableAt: upstreamEvidence.upstreamAvailableAt,
         upstreamEvidence, resolvedUrl: resp.url || url,
       };
