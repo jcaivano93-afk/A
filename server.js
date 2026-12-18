@@ -330,10 +330,12 @@ app.get('/api/games/:week', (req, res) => {
     return {
       gameId: g.game_id, away: g.away_team, home: g.home_team, kickoff: g.kickoff_iso, roof: g.roof, spread: g.spread_line,
       lineups: { away: buildLineup(g.game_id, g.away_team, week), home: buildLineup(g.game_id, g.home_team, week) },
-      espnInjuries: { source: STATE.ESPN_INJURIES?.source || 'ESPN', feedTimestamp: STATE.ESPN_INJURIES?.feedTimestamp || null,
-        fetchedAt: STATE.ESPN_INJURIES?.fetchedAt || null,
-        away: (STATE.ESPN_INJURIES?.teams || []).find(t => t.abbreviation === g.away_team) || null,
-        home: (STATE.ESPN_INJURIES?.teams || []).find(t => t.abbreviation === g.home_team) || null },
+      espnInjuries: Date.parse(g.kickoff_iso || '') > Date.now() && STATE.ESPN_INJURIES ? {
+        source: STATE.ESPN_INJURIES.source, feedTimestamp: STATE.ESPN_INJURIES.feedTimestamp,
+        fetchedAt: STATE.ESPN_INJURIES.fetchedAt,
+        away: (STATE.ESPN_INJURIES.teams || []).find(t => t.abbreviation === g.away_team) || null,
+        home: (STATE.ESPN_INJURIES.teams || []).find(t => t.abbreviation === g.home_team) || null,
+      } : null,
       bestPick: best ? { player: best.player, prop: best.prop, chance: best.chance } : null,
     };
   });
@@ -368,7 +370,8 @@ function buildLineup(gameId, team, week) {
       depthRank: r.depth_rank, snapShare: latestSnap?.snap_share ?? null,
       injury: { label: inj.label, playable: inj.playable, status: inj.status },
       espnInjury: require('./espn-injuries').findPlayerInjury({ feed: STATE.ESPN_INJURIES, team,
-        name: r.full_name || r.gsis_id, espnId: STATE.PLAYERS_BY_GSIS[String(r.gsis_id)]?.espn_id }),
+        name: r.full_name || r.gsis_id, espnId: STATE.PLAYERS_BY_GSIS[String(r.gsis_id)]?.espn_id,
+        kickoffIso: game.kickoff_iso }),
       evidenceMode: context.study.pregameCutoff.sourceAsOfKickoff ? 'verified_pregame_source_snapshot' : 'retrospective_reconstruction',
       nGames: sp?.nGames || 0,
       roleDiscovery: roleById.get(String(r.gsis_id)) || null };
