@@ -9,6 +9,18 @@ function sha256(buffer) {
   return crypto.createHash('sha256').update(buffer).digest('hex');
 }
 
+function evidenceClone(value, label) {
+  // Study players carry an internal back-reference to the parent study via
+  // _study. It is useful at runtime but creates a cycle in immutable evidence.
+  // Omit only that implementation detail; retain all player/stat evidence.
+  try {
+    return JSON.parse(JSON.stringify(value, (key, item) =>
+      key === '_study' ? undefined : item));
+  } catch (error) {
+    throw new Error(`Cannot serialize ${label} for immutable pregame evidence: ${error.message}`);
+  }
+}
+
 function normalizeSourceManifest(manifest) {
   return {
     season: manifest?.season ?? null,
@@ -96,7 +108,7 @@ function buildPregameEvidence({
       playerIdentity: JSON.parse(JSON.stringify(relevantPlayers)),
     },
     decision: {
-      targetStudy: JSON.parse(JSON.stringify(study)),
+      targetStudy: evidenceClone(study, 'target study'),
       refreshEvidence: JSON.parse(JSON.stringify(refreshEvidence)),
       eligiblePlayers: JSON.parse(JSON.stringify(eligiblePlayers)),
       playerAudits: JSON.parse(JSON.stringify(audits)),
