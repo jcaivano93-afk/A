@@ -6,4 +6,5 @@ function formatLastFive(values) {
     ? '?' : String(value)).join(' / ');
 }
 
-module.exports = { formatLastFive };
+if (typeof module !== 'undefined' && module.exports) module.exports = { formatLastFive };
+if (typeof window !== 'undefined') window.GridironDisplayFormat = { formatLastFive };
