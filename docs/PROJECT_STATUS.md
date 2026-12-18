@@ -158,3 +158,12 @@ Earlier `README.md`, `docs/DATA_PIPELINE_AUDIT.md`, and `docs/IMPLEMENTATION_AUD
 - No arbitrary weights, forced picks, unsupported probabilities or sportsbook attribution.
 - Every material change needs a reason, regression test, reproducible run and measurable result.
 - Passing tests and green workflows prove only what those tests and workflows actually cover.
+
+## Temporal provenance audit — Dec 18, 2026
+
+- Added upstream-version provenance to fetched source manifests: exact downloaded-byte SHA-256, GitHub release/asset identity, release publication time, asset creation/update times, and a separate data-period descriptor.
+- Pregame source eligibility now requires retrieval time, upstream availability time, verified upstream identity, and matching content digest to all be strictly pre-kickoff. Per-source failure reasons are retained in the frozen cutoff record.
+- GitHub release assets can be verified against release/asset metadata. Mutable raw GitHub branch files and unsupported providers remain explicitly unverified.
+- The current schedule source is `nfldata/master/data/games.csv` (raw branch URL), so the strict cutoff is expected to hold pregame eligibility until that source is pinned or replaced with a source that provides defensible publication/version evidence. Do not weaken the cutoff to restore candidate volume.
+- Added regression coverage for later-published versions, unknown publication time, digest mismatch, and retrieval after kickoff.
+- Changes are isolated on `fix/temporal-source-provenance`; not merged or deployed. Automated CI has not been run because opening a PR may trigger a Vercel preview deployment, which remains unapproved.
