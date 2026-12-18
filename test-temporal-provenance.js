@@ -9,6 +9,7 @@ const before = '2026-12-20T14:00:00.000Z';
 const bytes = Buffer.from('release asset bytes');
 const digest = crypto.createHash('sha256').update(bytes).digest('hex');
 const releaseUrl = 'https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv.gz';
+const scheduleReleaseUrl = 'https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv.gz';
 const originalFetch = global.fetch;
 
 (async () => {
@@ -65,6 +66,28 @@ const originalFetch = global.fetch;
     assert.equal(missingRelease.status, 'unverified');
     assert.equal(missingRelease.upstreamAvailableAt, null);
 
+
+    global.fetch = async () => ({
+      ok: true,
+      json: async () => ({
+        html_url: 'https://github.com/nflverse/nflverse-data/releases/tag/schedules',
+        tag_name: 'schedules',
+        published_at: '2025-10-01T11:19:34.000Z',
+        immutable: false,
+        assets: [{
+          id: 901917996, name: 'games.csv.gz',
+          created_at: '2026-12-18T16:16:57.000Z',
+          updated_at: '2026-12-18T16:16:58.000Z',
+          digest: `sha256:${digest}`,
+        }],
+      }),
+    });
+    const scheduleAsset = await resolveUpstreamProvenance(scheduleReleaseUrl, 'games.csv.gz', digest);
+    assert.equal(scheduleAsset.status, 'verified');
+    assert.equal(scheduleAsset.assetId, 901917996);
+    assert.equal(scheduleAsset.upstreamAvailableAt, '2026-12-18T16:16:58.000Z');
+    assert.equal(scheduleAsset.digestMatches, true);
+
     const rawFile = await resolveUpstreamProvenance('https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv', 'games.csv', digest);
     assert.equal(rawFile.status, 'unverified');
     assert.equal(rawFile.upstreamAvailableAt, null);
@@ -97,7 +120,7 @@ const originalFetch = global.fetch;
     noDigest.sources.pbp.upstreamEvidence.digestMatches = null;
     assert.equal(G.modelSourceCutoff(noDigest, kickoff).sourceAsOfKickoff, false);
 
-    console.log('PASS temporal provenance, immutable identity, digest, and fail-closed cutoff tests');
+    console.log('PASS temporal provenance, release asset identity, digest, and fail-closed cutoff tests');
   } finally {
     global.fetch = originalFetch;
   }
