@@ -2,6 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
+const crypto = require('crypto');
 const { parse } = require('csv-parse/sync');
 const SEASON = Number(process.env.NFL_SEASON || 2026);
 const DATA_DIR = path.join(__dirname, 'data');
@@ -111,6 +112,48 @@ function compact(name, rows) {
   if (name === 'depth_charts') out = out.map(r => selectFields(r, DEPTH_FIELDS));
   return out;
 }
+async function resolveUpstreamProvenance(url, assetName, contentSha256) {
+  const releaseMatch = url.match(/^https:\/\/github\.com\/([^/]+)\/([^/]+)\/releases\/download\/([^/]+)\/(.+)$/);
+  if (releaseMatch) {
+    const [, owner, repository, rawTag, rawName] = releaseMatch;
+    const tag = decodeURIComponent(rawTag), filename = decodeURIComponent(rawName);
+    try {
+      const apiUrl = `https://api.github.com/repos/${owner}/${repository}/releases/tags/${encodeURIComponent(tag)}`;
+      const response = await fetch(apiUrl, {
+        headers: { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'Gridiron-Edge-temporal-provenance' },
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!response.ok) throw new Error(`release metadata HTTP ${response.status}`);
+      const release = await response.json();
+      const asset = (release.assets || []).find(item => item.name === filename);
+      if (!asset) throw new Error(`release asset ${filename} not found`);
+      const digest = String(asset.digest || '').replace(/^sha256:/i, '').toLowerCase();
+      const digestMatches = Boolean(digest) && digest === contentSha256;
+      const timestamps = [release.published_at, asset.created_at, asset.updated_at].map(value => value ? Date.parse(value) : NaN);
+      const timestampsValid = timestamps.every(Number.isFinite);
+      const upstreamAvailableAt = timestampsValid ? new Date(Math.max(...timestamps)).toISOString() : null;
+      return {
+        provider: 'github_release_asset', status: timestampsValid && digestMatches ? 'verified' : 'unverified',
+        releaseUrl: release.html_url || null, releaseTag: release.tag_name || tag,
+        releasePublishedAt: release.published_at || null, releaseImmutable: release.immutable === true,
+        assetId: asset.id || null, assetName: asset.name, assetCreatedAt: asset.created_at || null,
+        assetUpdatedAt: asset.updated_at || null, assetDigest: asset.digest || null,
+        digestMatches, upstreamAvailableAt,
+        reason: !timestampsValid ? 'release or asset publication timestamps are incomplete'
+          : !digestMatches ? 'GitHub asset SHA-256 digest is missing or does not match downloaded bytes' : null,
+      };
+    } catch (error) {
+      return { provider: 'github_release_asset', status: 'unverified', digestMatches: false,
+        upstreamAvailableAt: null, reason: String(error.message || error) };
+    }
+  }
+  if (/^https:\/\/raw\.githubusercontent\.com\//.test(url)) {
+    return { provider: 'github_raw_file', status: 'unverified', digestMatches: false,
+      upstreamAvailableAt: null, reason: 'raw branch URL has no immutable historical publication timestamp; commit date alone is not proof of branch availability' };
+  }
+  return { provider: 'unknown', status: 'unverified', digestMatches: false,
+    upstreamAvailableAt: null, reason: 'provider-specific upstream version and publication evidence is not implemented' };
+}
 async function fetchOne(name, url) {
   console.log(`Fetching ${name} from ${url}`);
   let lastError;
@@ -118,7 +161,11 @@ async function fetchOne(name, url) {
     try {
       const resp = await fetch(url, { signal: AbortSignal.timeout(120000) });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      let buf = Buffer.from(await resp.arrayBuffer());
+      const retrievedAt = new Date().toISOString();
+      const downloaded = Buffer.from(await resp.arrayBuffer());
+      const contentSha256 = crypto.createHash('sha256').update(downloaded).digest('hex');
+      const upstreamEvidence = await resolveUpstreamProvenance(url, path.basename(url), contentSha256);
+      let buf = downloaded;
       if (url.endsWith('.gz')) buf = zlib.gunzipSync(buf);
       const rows = parse(buf.toString('utf8'), { columns: true, skip_empty_lines: true, relax_quoted_strings: true, bom: true, relax_column_count: true });
       validateSchema(name, rows);
@@ -127,8 +174,12 @@ async function fetchOne(name, url) {
       const file = path.join(DATA_DIR, name + '.json');
       fs.writeFileSync(file, JSON.stringify(kept));
       const stat = fs.statSync(file);
-      console.log(`  OK ${kept.length} rows, ${(stat.size / 1024 / 1024).toFixed(2)} MB`);
-      return { rows: kept.length, bytes: stat.size, url, fetchedAt: new Date().toISOString() };
+      console.log(`  OK ${kept.length} rows, ${(stat.size / 1024 / 1024).toFixed(2)} MB; upstream provenance ${upstreamEvidence.status}`);
+      return {
+        rows: kept.length, bytes: stat.size, url, fetchedAt: retrievedAt,
+        contentSha256, upstreamAvailableAt: upstreamEvidence.upstreamAvailableAt,
+        upstreamEvidence, resolvedUrl: resp.url || url,
+      };
     } catch (e) {
       lastError = e; console.error(`  attempt ${attempt}/3 failed: ${e.message}`);
       if (attempt < 3) await new Promise(r => setTimeout(r, attempt * 1500));
@@ -155,4 +206,4 @@ if (require.main === module) {
   main().catch(error => { console.error('Data fetch failed:', error); process.exitCode = 1; });
 }
 
-module.exports = { validateSchema, REQUIRED_FIELDS, compact, PBP_FIELDS };
+module.exports = { validateSchema, REQUIRED_FIELDS, compact, PBP_FIELDS, resolveUpstreamProvenance };
