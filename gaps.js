@@ -105,12 +105,34 @@ function markFetched(file, fetchedAt = null) {
 function modelSourceCutoff(sourceManifest, kickoffIso) {
   const kickoff = kickoffIso ? new Date(kickoffIso).getTime() : NaN;
   const required = ['stats_player','pbp','snap_counts','schedules','weekly_rosters','depth_charts','injuries','ftn_charting','players'];
-  const sourceTimes = Object.fromEntries(required.map(name => [name,
-    sourceManifest?.sources?.[name]?.fetchedAt ? new Date(sourceManifest.sources[name].fetchedAt).getTime() : NaN]));
-  const postKickoffOrUnverifiedSources = required.filter(name =>
-    !Number.isFinite(sourceTimes[name]) || !Number.isFinite(kickoff) || sourceTimes[name] >= kickoff);
-  return { sourceAsOfKickoff: Boolean(sourceManifest?.ok === true && postKickoffOrUnverifiedSources.length === 0),
-    postKickoffOrUnverifiedSources };
+  const sourceEvidenceByName = {};
+  for (const name of required) {
+    const source = sourceManifest?.sources?.[name] || {};
+    const fetched = source.fetchedAt ? new Date(source.fetchedAt).getTime() : NaN;
+    const available = source.upstreamAvailableAt ? new Date(source.upstreamAvailableAt).getTime() : NaN;
+    const reasons = [];
+    if (!Number.isFinite(kickoff)) reasons.push('invalid_target_kickoff');
+    if (!Number.isFinite(fetched)) reasons.push('retrieval_timestamp_missing_or_invalid');
+    else if (Number.isFinite(kickoff) && fetched >= kickoff) reasons.push('retrieved_at_or_after_kickoff');
+    if (!Number.isFinite(available)) reasons.push('upstream_publication_time_unverified');
+    else if (Number.isFinite(kickoff) && available >= kickoff) reasons.push('upstream_version_published_at_or_after_kickoff');
+    if (source.upstreamEvidence?.status !== 'verified') reasons.push('upstream_version_identity_unverified');
+    if (source.upstreamEvidence?.digestMatches !== true) reasons.push('upstream_content_digest_not_verified');
+    sourceEvidenceByName[name] = {
+      eligible: reasons.length === 0,
+      fetchedAt: source.fetchedAt || null,
+      upstreamAvailableAt: source.upstreamAvailableAt || null,
+      contentSha256: source.contentSha256 || null,
+      upstreamEvidence: source.upstreamEvidence || null,
+      reasons,
+    };
+  }
+  const postKickoffOrUnverifiedSources = required.filter(name => !sourceEvidenceByName[name].eligible);
+  return {
+    sourceAsOfKickoff: Boolean(sourceManifest?.ok === true && Number.isFinite(kickoff) && postKickoffOrUnverifiedSources.length === 0),
+    postKickoffOrUnverifiedSources,
+    sourceEvidenceByName,
+  };
 }
 function validateRefreshEvidence(result, { kickoffIso, targetWeek, now = Date.now() } = {}) {
   if (!result || result.ok !== true || result.validated !== true) throw new Error('Pregame source refresh was not completed and validated.');
