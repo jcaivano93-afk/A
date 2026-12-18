@@ -285,7 +285,8 @@ async function main() {
           const failure = { gameId: game.game_id, ok: false, error: String(error) };
           freezeScan.attempts.push(failure);
           console.error('PREKICKOFF_FREEZE_ATTEMPT ' + JSON.stringify(failure));
-          throw error;
+          // Preserve the failed attempt and publish the refreshed diagnostic snapshot.
+          // A failed freeze is never represented as a successful frozen pick.
         }
       }
     }
@@ -293,6 +294,9 @@ async function main() {
     if (frozen) { allPicks[game.game_id] = frozen; STATE.PICKS_BY_GAME[game.game_id] = frozen; }
   }
   console.log('PREKICKOFF_FREEZE_SCAN ' + JSON.stringify(freezeScan));
+  const freezeMonitoring = A.recordFreezeScan({ checkedAt: freezeScan.checkedAt,
+    games: Object.values(STATE.SCHEDULE_BY_GAME), attempts: freezeScan.attempts });
+  console.log('PREGAME_FREEZE_MONITORING ' + JSON.stringify(freezeMonitoring));
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
   const weeks = [...new Set(Object.values(STATE.SCHEDULE_BY_GAME).map(g => Number(g.week)).filter(Number.isFinite))].sort((a,b)=>a-b);
