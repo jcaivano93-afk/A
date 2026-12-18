@@ -18,11 +18,13 @@ test('does not silently trust conflicting GSIS and ESPN identifiers',()=>{
  assert.equal(report.records[0].status,'gsis_espn_identity_conflict');assert.equal(report.totals.gsisEspnConflicts,1);
 });
 test('recovers missing GSIS only with unique gsis_it_id and exact normalized name',()=>{
- const report=buildAudit({schedules:[{game_id:'g',week:1,season_type:'REG',kickoff_iso:'2026-09-10T00:00:00Z',home_team:'AAA',away_team:'BBB'}],
- weekly_rosters:[{week:1,team:'AAA',position:'RB',full_name:'Jordan Sample',gsis_it_id:'it1'}],
- depth_charts:[{team:'AAA',dt:'2026-09-09T00:00:00Z',player_name:'Jordan Sample',gsis_id:'g1',pos_abb:'RB',pos_rank:1}],
- players:[{gsis_id:'g1',gsis_it_id:'it1',display_name:'Jordan Sample',position:'RB'}]});
+ const report=buildAudit({schedules:[{game_id:'g',week:2,season_type:'REG',kickoff_iso:'2026-09-17T00:00:00Z',home_team:'AAA',away_team:'BBB'}],
+ weekly_rosters:[{week:1,team:'AAA',position:'RB',full_name:'Jordan Sample',gsis_id:'g1',gsis_it_id:'it1'},
+ {week:2,team:'AAA',position:'RB',full_name:'Jordan Sample',gsis_it_id:'it1'}],
+ depth_charts:[{team:'AAA',dt:'2026-09-16T00:00:00Z',player_name:'Jordan Sample',gsis_id:'g1',pos_abb:'RB',pos_rank:1}],
+ players:[{gsis_id:'g1',display_name:'Jordan Sample',position:'RB'}]});
  assert.equal(report.records[0].status,'identity_recovered_and_matched');assert.equal(report.totals.recoveredByGsisItId,1);
+ assert.deepEqual(report.records[0].identityRecoveryEvidenceWeeks,[1]);
 });
 test('distinguishes normalized label equivalence from a real role difference',()=>{
  const report=buildAudit({schedules:[{game_id:'g',week:1,season_type:'REG',kickoff_iso:'2026-09-10T00:00:00Z',home_team:'AAA',away_team:'BBB'}],
@@ -40,4 +42,14 @@ test('flags a depth-chart GSIS/ESPN pair that conflicts with the canonical playe
  players:[{gsis_id:'old-id',espn_id:'old-espn',display_name:'Jordan Veteran',position:'DT'}]});
  assert.equal(report.records[0].depthChartGsisEspnMasterConflict,true);
  assert.equal(report.totals.depthChartMasterConflicts,1);
+});
+
+test('does not use a future weekly-roster identifier to repair an earlier target week',()=>{
+ const report=buildAudit({schedules:[{game_id:'g',week:1,season_type:'REG',kickoff_iso:'2026-09-10T00:00:00Z',home_team:'AAA',away_team:'BBB'}],
+ weekly_rosters:[{week:1,team:'AAA',position:'RB',full_name:'Jordan Sample',gsis_it_id:'it1'},
+ {week:2,team:'AAA',position:'RB',full_name:'Jordan Sample',gsis_id:'g1',gsis_it_id:'it1'}],
+ depth_charts:[{team:'AAA',dt:'2026-09-09T00:00:00Z',player_name:'Jordan Sample',gsis_id:'g1',pos_abb:'RB',pos_rank:1}],
+ players:[{gsis_id:'g1',display_name:'Jordan Sample',position:'RB'}]});
+ assert.equal(report.records[0].status,'no_pregame_identity_match');
+ assert.equal(report.records[0].missingReason,'no_gsis_espn_or_recovered_id');
 });
