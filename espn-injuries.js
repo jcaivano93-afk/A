@@ -41,7 +41,7 @@ function normalizeInjuriesPayload(payload, { fetchedAt = new Date().toISOString(
   if (feedSeason !== Number(season)) throw new Error(`ESPN injury feed season mismatch: expected ${season}, received ${feedSeason || 'unknown'}.`);
   const feedTimestamp = payload.timestamp || null;
   if (!feedTimestamp || !Number.isFinite(Date.parse(feedTimestamp))) throw new Error('ESPN injury feed has no valid source timestamp.');
-  const teams = payload.injuries.map(teamRow => {
+  const listedTeams = payload.injuries.map(teamRow => {
     const rawInjuries = Array.isArray(teamRow.injuries) ? teamRow.injuries : [];
     const firstTeam = rawInjuries.find(row => row.athlete?.team?.abbreviation)?.athlete?.team;
     const abbreviation = canonicalTeam(teamRow.abbreviation || firstTeam?.abbreviation || TEAM_ID_TO_ABBR[String(teamRow.id)] || '');
@@ -70,14 +70,20 @@ function normalizeInjuriesPayload(payload, { fetchedAt = new Date().toISOString(
       displayName: teamRow.displayName || teamRow.name || abbreviation,
       count: injuries.length,
       injuries,
+      coverageStatus: injuries.length ? 'injury_entries_reported' : 'no_reported_injury_entries',
     };
   });
-  const requestedTeams = new Set(TEAM_ABBREVIATIONS);
-  const missing = [...requestedTeams].filter(team => !teams.some(row => row.abbreviation === team));
-  if (missing.length) throw new Error('ESPN injury feed did not return requested team coverage: ' + missing.join(', '));
+  const byAbbreviation = new Map(listedTeams.map(row => [row.abbreviation, row]));
+  const unknownTeams = listedTeams.filter(row => !TEAM_ABBREVIATIONS.includes(row.abbreviation));
+  if (unknownTeams.length) throw new Error('ESPN injury feed returned unknown NFL team abbreviations: ' + unknownTeams.map(row => row.abbreviation).join(', '));
+  const teams = TEAM_ABBREVIATIONS.map(abbreviation => byAbbreviation.get(abbreviation) || ({
+    teamId: Object.keys(TEAM_ID_TO_ABBR).find(id => TEAM_ID_TO_ABBR[id] === abbreviation) || '',
+    abbreviation, displayName: abbreviation, count: 0, injuries: [],
+    coverageStatus: 'no_reported_injury_entries',
+  }));
   return {
     source: 'ESPN NFL injuries API',
-    sourceUrl: SOURCE_URL + '?team=' + TEAM_ABBREVIATIONS.join(','),
+    sourceUrl: SOURCE_URL,
     season: feedSeason,
     feedTimestamp: new Date(feedTimestamp).toISOString(),
     fetchedAt: new Date(fetchedAt).toISOString(),
@@ -104,7 +110,7 @@ function findPlayerInjury({ feed, team, name, espnId } = {}) {
   return { status: 'not_listed', match: 'none', injury: null };
 }
 async function fetchFeed({ fetchImpl = fetch, now = () => new Date(), season = Number(process.env.NFL_SEASON || 2026) } = {}) {
-  const url = SOURCE_URL + '?team=' + TEAM_ABBREVIATIONS.join(',');
+  const url = SOURCE_URL;
   const response = await fetchImpl(url, {
     signal: AbortSignal.timeout(20000),
     headers: { 'User-Agent': 'GridironEdge/1.0 (ESPN injury source ingestion)', Accept: 'application/json' },
