@@ -116,3 +116,24 @@ test('records current player-master role support as a hint, not a historical ros
  assert.equal(report.records[0].rosterPosition,'LB');
  assert.equal(report.totals.currentMasterRoleHintDifferences,1);
 });
+
+test('classifies a prior-team depth-chart row as former-team history, not a current identity conflict',()=>{
+ const report=buildAudit({schedules:[{game_id:'g',week:1,season_type:'REG',kickoff_iso:'2026-09-10T00:00:00Z',home_team:'AAA',away_team:'CCC'}],
+ weekly_rosters:[{week:0,team:'BBB',position:'WR',full_name:'Moved Player',gsis_id:'g1',espn_id:'e1'},
+ {week:1,team:'AAA',position:'WR',full_name:'Moved Player',gsis_id:'g1',espn_id:'e1'}],
+ depth_charts:[{team:'BBB',dt:'2026-09-09T00:00:00Z',player_name:'Moved Player',gsis_id:'g1',espn_id:'e1',pos_abb:'WR',pos_rank:1}],
+ players:[{gsis_id:'g1',espn_id:'e1',display_name:'Moved Player',position:'WR'}]});
+ assert.equal(report.records[0].missingReason,'former_team_depth_chart_history');
+ assert.equal(report.records[0].otherTeamCandidates[0].teamHistoryClass,'former_team_in_prior_roster_history');
+});
+test('does not use a former-team depth-chart row after it disappears from that team latest snapshot',()=>{
+ const report=buildAudit({schedules:[{game_id:'g',week:1,season_type:'REG',kickoff_iso:'2026-09-10T00:00:00Z',home_team:'AAA',away_team:'CCC'}],
+ weekly_rosters:[{week:1,team:'AAA',position:'WR',full_name:'Moved Player',gsis_id:'g1',espn_id:'e1'}],
+ depth_charts:[
+ {team:'BBB',dt:'2026-09-08T00:00:00Z',player_name:'Moved Player',gsis_id:'g1',espn_id:'e1',pos_abb:'WR',pos_rank:1},
+ {team:'BBB',dt:'2026-09-09T00:00:00Z',player_name:'Different Player',gsis_id:'g2',espn_id:'e2',pos_abb:'WR',pos_rank:1}
+ ],
+ players:[{gsis_id:'g1',espn_id:'e1',display_name:'Moved Player',position:'WR'}]});
+ assert.equal(report.records[0].otherTeamCandidates.length,0);
+ assert.notEqual(report.records[0].missingReason,'identity_in_other_team_latest_snapshot');
+});
