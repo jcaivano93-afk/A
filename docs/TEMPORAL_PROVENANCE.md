@@ -57,11 +57,11 @@ All nine entries in `fetch-data.js` were checked against the GitHub release-by-t
 
 These are current API observations, not proof of what versions existed before earlier kickoffs. The runtime adapter still verifies the downloaded bytes against the matching asset digest on every fetch and applies the asset's latest update timestamp to the target kickoff. If any future required source moves to a non-GitHub-release provider, it must remain fail-closed until a dedicated provider adapter establishes equivalent identity, digest, and publication evidence.
 
-The release tags are not immutable. A matching asset digest identifies the exact bytes returned by the API at fetch time, and the asset update timestamp is the conservative availability bound; historical versions are not reconstructed by this process.
+The release tags are not immutable. A matching asset digest identifies the exact bytes returned by the API at fetch time, and the asset update timestamp is the conservative availability bound. The separate Gridiron Edge source archive preserves those exact fetched bytes for future freezes.
 
 ## Historical data and corrections
 
-A current download cannot retroactively prove which version was available at a past kickoff. Historical replay using today's source bundle remains retrospective unless an archived pre-kickoff manifest and exact source bytes/version can be verified. Later stat corrections may be used for postgame grading/diagnosis, but must not replace the source version attached to an earlier frozen prediction.
+A current download cannot retroactively prove which version was available at a past kickoff. Historical replay using today's source bundle remains retrospective unless an archived pre-kickoff manifest and exact source bytes/version can be verified. Gridiron Edge's freeze pipeline packs the exact source JSON files into a deterministic, content-addressed tarball and uploads it to private Blob storage; each frozen game's evidence points to that archive hash. This preserves future game-time versions even after upstream releases are overwritten. It cannot recreate snapshots for games frozen before this archive mechanism was active. Later stat corrections may be used for postgame grading/diagnosis, but must not replace the source version attached to an earlier frozen prediction.
 
 ## Operational consequence
 
