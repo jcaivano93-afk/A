@@ -29,7 +29,7 @@
  const propName=p=>(p||'').replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase());
  const esc=s=>String(s??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const fmtPct=x=>x==null?'—':(Number(x)*100).toFixed(1)+'%';
- const formatLastFive=values=>Array.isArray(values)&&values.length?values.map(v=>v==null||(typeof v==='string'&&!v.trim())?'?':String(v)).join(' / '):'—';
+ const { formatLastFive } = require('./display-format');
  // Legacy chance fields now contain smoothed historical side rates, not probabilities.
  const sideRate=p=>p?.recommendedSide==='under'
   ? (p.chanceUnder!=null?Number(p.chanceUnder):(p.chance!=null?1-Number(p.chance):null))
