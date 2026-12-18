@@ -22,6 +22,7 @@
 <section id="data" class="screen" hidden><h2>Data and automation health</h2><p class="sub">Source freshness and refresh history; freshness timestamps do not imply official inactive confirmation.</p><div class="spacer"></div><div id="dataFiles" class="card"></div><div class="spacer"></div><div id="automation" class="card"></div></section>
 <section id="slip" class="screen" hidden><h2>Research slip</h2><p class="sub">Save picks for review. Combined probability is disabled until forward probabilities are calibrated and independently validated.</p><div class="spacer"></div><div id="slipContent"></div></section>
 </main>
+<script src="/display-format.js"></script>
 <script>
 (() => {
  const $=id=>document.getElementById(id), state={week:null,phase:null,slip:JSON.parse(localStorage.getItem('ge-slip')||'[]')};
@@ -29,7 +30,7 @@
  const propName=p=>(p||'').replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase());
  const esc=s=>String(s??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const fmtPct=x=>x==null?'—':(Number(x)*100).toFixed(1)+'%';
- const { formatLastFive } = require('./display-format');
+ const { formatLastFive } = window.GridironDisplayFormat;
  // Legacy chance fields now contain smoothed historical side rates, not probabilities.
  const sideRate=p=>p?.recommendedSide==='under'
   ? (p.chanceUnder!=null?Number(p.chanceUnder):(p.chance!=null?1-Number(p.chance):null))
