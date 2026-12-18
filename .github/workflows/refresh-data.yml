@@ -63,6 +63,8 @@ jobs:
             npm run fetch -- injuries weekly_rosters
           fi
       - name: Refresh ESPN NFL injury feed
+        env:
+          NFL_SEASON: '2026'
         run: npm run fetch:espn-injuries
       - name: Validate complete source bundle
         run: test -f data/manifest.json && node -e "const m=require('./data/manifest.json'); if(!m.ok) process.exit(1); for(const f of ['stats_player','pbp','snap_counts','schedules','weekly_rosters','depth_charts','injuries','espn_injuries','ftn_charting','players']) if(!require('fs').existsSync('data/'+f+'.json')) process.exit(1)"
