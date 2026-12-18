@@ -92,7 +92,7 @@ function buildAudit({weekly_rosters=[],depth_charts=[],schedules=[],players=[]}=
         const dSlots=[...new Set(matchedRows.map(x=>clean(x.pos_slot)).filter(Boolean))];
         const dRanks=[...new Set(matchedRows.map(rankOf).filter(x=>x!=null))];
         let missingReason=null;
-        if(!matched){
+        if(!matchedRows.length){
           const beforeG=canonical?(fullGsis.get(canonical)||[]).filter(x=>Date.parse(x.dt||'')<=kickoff):[];
           const afterG=canonical?(fullGsis.get(canonical)||[]).filter(x=>Date.parse(x.dt||'')>kickoff):[];
           const beforeE=rEspn?(fullEspn.get(rEspn)||[]).filter(x=>Date.parse(x.dt||'')<=kickoff):[];
