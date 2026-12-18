@@ -1,16 +1,18 @@
 # Gridiron Edge — Verified Project Status
 
-**Status date:** 2026-12-17  
+**Status date:** 2026-12-18  
 **Repository:** `jcaivano93-afk/A`  
 **Default branch:** `main`  
-**Code baseline after active-scope correction:** `8d5dc8c8355777d25a5b0da38a1ec9056dfd7700`  
+**Current main code baseline:** `aa1b8b29c24a82cd6049a3378f4678803aba21c9` (PR #61)  
+**Previous main baseline after recommendation API-scope correction:** `a9752d2fa40bc8b398b593102b73ee1680fef518`  
+**Candidate-generation scope correction:** `8d5dc8c8355777d25a5b0da38a1ec9056dfd7700`  
 **Walk-forward correction commit:** `8e34dcbe9b21accc2b1f592f1a0c4907ca561fc4`  
 **Source-audit baseline commit:** `b1d33780f713e5ae98c768dbe49d576f6c88cbfe`  
 **Purpose:** Current evidence-backed status ledger. This document supersedes stale runtime-status statements in earlier static audits, while preserving those documents as historical records.
 
 ## Executive decision
 
-Keep the existing application and nflverse/ESPN pipeline. Do not rebuild. The merged data-integrity work has now passed a live 2026 source audit, and a complete refresh/build/Blob upload has succeeded. The system is not yet a validated prediction product: active prop scope, availability policy, walk-forward diagnostics, matchup intelligence, calibrated probabilities, sportsbook lines, and post-merge scheduled execution still need work.
+Keep the existing application and nflverse/ESPN pipeline. Do not rebuild. The December 17 live 2026 source audit and refresh/build/Blob upload succeeded on their then-current baseline. Since then, the active market scope, API filtering, target-specific pregame evidence, official inactive verification, ESPN injury evidence, role discovery, and historical source audits have received additional merged work. The system is still not a validated prediction product: calibrated forward probabilities, verified sportsbook lines/prices, full matchup intelligence, and a real post-merge scheduled freeze remain unproven.
 
 ## Verified completed work
 
@@ -24,8 +26,21 @@ Keep the existing application and nflverse/ESPN pipeline. Do not rebuild. The me
 - PR #13: scheduled pregame freeze execution path.
 - PR #17: corrected walk-forward final-score validation (merged after the source-audit baseline).
 - PR #18: enforced the approved active prop recommendation allowlist while preserving the broader source-stat catalog.
+- PR #19: applied the active allowlist to local and Vercel recommendation API views without rewriting frozen records or historical grades.
+- PR #21: corrected the live-validation phase so it does not imply real picks before a pregame freeze exists.
+- PR #22: tightened the active market allowlist by position and added regression coverage for excluded markets.
+- PR #23: made scheduled pregame freezes target-specific and evidence-reproducible, with content-addressed source archives and per-game evidence packages.
+- PRs #24–25: added emerging-player role discovery and included role-discovery data in production snapshots.
+- PRs #27–54: expanded historical replay and betting-universe audits; filtered players using participation evidence; repaired timestamped depth-chart ingestion and identity matching; audited market/source coverage; reconciled longest-rush and two-point-conversion source handling; and added matched-denominator comparisons against simple baselines.
+- PR #55: added reason-level availability diagnostics.
+- PR #56: added official NFL game-day inactive-report verification before eligibility and freeze.
+- PR #57: required current-season inactive evidence published before target kickoff.
+- PR #58: fixed cyclic study references in pregame evidence archives.
+- PR #59: added the ESPN NFL injury feed as supplemental, timestamped evidence; it does not replace official game-day inactive verification or independently clear a player.
+- PR #60: repaired season-long longest-reception evidence using game-aligned, reconciled play-by-play observations.
+- PR #61: added incremental targets, receptions, and carries workload signals for research-only role discovery; it does not alter candidate ranking, recommendations, availability, or frozen picks.
 
-PR #13 merge commit is the current main baseline: `b1d33780f713e5ae98c768dbe49d576f6c88cbfe`.
+PR #13 merge commit `b1d33780f713e5ae98c768dbe49d576f6c88cbfe` is the historical baseline for the original source-audit work, not the current main head. The current `main` head is PR #61 merge commit `aa1b8b29c24a82cd6049a3378f4678803aba21c9`; PR #60 was merged immediately before it as `92e0f20af1710a12b38cd12202122664c9a3fad3`.
 
 ### Live source audit
 
@@ -73,6 +88,18 @@ Verified in its logs:
 
 This verifies a real fetch/build/upload pipeline run. It does not prove the latest main commit is deployed to the public application or that recommendations are accurate.
 
+## Post-audit main updates (December 17–18)
+
+The December 17 source-audit measurements above remain valid for the exact historical commit and source bundle audited; they are not a fresh audit of the December 18 main head. Subsequent merged work includes:
+
+- **Pregame evidence:** PR #23 adds target-specific context and immutable source/evidence archive references. PR #58 fixes cyclic study references in archive serialization. This improves reproducibility in code, but does not by itself prove a real scheduled production freeze or durable archive upload for an actual game.
+- **Availability:** PRs #55–57 add reason-level diagnostics and official, current-season, pre-kickoff inactive-report checks. PR #59 adds a timestamped ESPN feed as a separate supplemental source. Do not conflate ESPN injury-list status with official NFL game-day active/inactive confirmation.
+- **Role discovery:** PRs #24–25 surface emerging-player roles in snapshots. PR #61 adds last-three-versus-prior-three workload changes for targets, receptions, and carries, preserving known/appearance denominators. These are research leads only; no probability, candidate ranking, or availability change is claimed.
+- **Historical/source audits:** PRs #27–54 extend participant filtering, depth-chart linkage and temporal diagnostics, market coverage audits, longest-rush/PBP reconciliation, and matched-denominator comparisons. PR #60 repairs season-long longest-reception evidence using the reconciled game-aligned PBP series. These fixes improve evidence completeness; they do not establish predictive lift or calibrated probability.
+- **Active market scope:** PR #22 tightens position-by-position enforcement. The approved active set remains QB passing/rushing yards; RB/FB rushing/receiving yards and longest reception; WR/TE receiving yards, receptions, and longest reception. Other markets remain research-only.
+
+No new post-merge source audit, current eligibility-count report, live sportsbook feed verification, calibrated probability validation, or real scheduled pregame freeze is asserted by the December 17 audit results above.
+
 ## Confirmed defects and operational gaps
 
 ### RESOLVED IN MAIN — Walk-forward completion logic counted empty score strings as completed
@@ -83,17 +110,17 @@ PR #17 was merged as `8e34dcbe9b21accc2b1f592f1a0c4907ca561fc4`. Both the regula
 
 ### P0 — Availability evidence coverage is insufficient; preserve the approved fail-closed rule
 
-The Week 15 snapshot diagnostic reported 2,588 roster/player-game entries, only 56 eligible players, and 2,532 held for unknown status. The Weeks 1–14 replay log independently counted 33,995 roster rows, 29,485 unknown injury statuses, 995 out, 977 questionable and 30,462 research-review holds.
+The earlier Week 15 snapshot diagnostic reported 2,588 roster/player-game entries, 56 eligible players, and 2,532 held for unknown status. The Weeks 1–14 replay log counted 33,995 roster rows, 29,485 unknown injury statuses, 995 out, 977 questionable and 30,462 research-review holds. These are historical counts from the pre-PR #55–59 pipeline and must not be presented as current post-merge eligibility totals.
 
 The user explicitly approved this safety rule: initial recommendations focus on verified healthy/available players; questionable players remain out of recommendations until the near-kickoff recheck; out/doubtful players are excluded; weekly-roster `ACT` is **not** game-day active confirmation. A missing injury row must remain unknown unless another reliable pregame source resolves it. Do not weaken the gate by treating missing data or roster status as proof of health or active status.
 
-The issue to solve is source coverage and verification capacity, not the fail-closed policy itself. The consecutive refresh logs explain a large eligibility swing: the injury source grew from 4,567 to 4,789 rows between the 07:00 and 07:07 UTC refreshes (+222); the Week 15 diagnostic changed from 56 eligible to 268 eligible (+212), with 7 questionable and 3 out. The current counts reconcile exactly across 2,614 roster entries: 268 eligible + 2,336 unknown + 7 questionable + 3 out. This is a source-data update, not evidence that the eligibility gate changed. Improve reliable official status coverage for eligible candidates, then recheck official game-day inactives and late news near kickoff. Preserve distinct states for: unknown/source unavailable, verified healthy/available for initial research, questionable hold, out/doubtful exclusion, and confirmed game-day active/inactive. The current player-news verification queue is capped at six players per game; assess whether that covers the actual leading candidates without exceeding the documented search budget. If status cannot be verified, hold the player and allow a no-pick result.
+The evidence pipeline has since been strengthened: PR #55 adds reason-level diagnostics; PR #56 checks official NFL game-day inactive reports; PR #57 requires current-season evidence published before the target kickoff; and PR #59 ingests the timestamped ESPN injury feed as supplemental evidence. ESPN is not authoritative game-day inactive confirmation and must not independently clear a player. The prior numerical counts have not been re-run here against the current main snapshot, so current eligibility totals remain unverified in this ledger. Preserve distinct states for unknown/source unavailable, verified available for initial research, questionable hold, out/doubtful exclusion, and confirmed game-day active/inactive. Weekly-roster `ACT` and an ESPN `active` injury status are not substitutes for official game-day inactive verification. If status cannot be verified, hold the player and allow a no-pick result.
 
 ### RESOLVED IN MAIN — Active candidate generation now enforces the approved prop scope
 
-PR #18 merged as `8d5dc8c8355777d25a5b0da38a1ec9056dfd7700`. It retains the broad source-stat catalog for research but adds a separate active recommendation allowlist. Active candidates are limited to QB passing/rushing, RB/FB rushing/receiving, WR/TE receiving/receptions, and longest reception. Touchdown props, defensive player props, kicker props, targets as standalone picks, longest completion/pass and longest rush are blocked both in `pickGame` and direct `buildCandidate` calls.
+PR #18 merged as `8d5dc8c8355777d25a5b0da38a1ec9056dfd7700`. It retains the broad source-stat catalog for research but adds a separate active recommendation allowlist. Active candidates are limited to QB passing/rushing, RB/FB rushing/receiving, WR/TE receiving/receptions, and longest reception. Touchdown props, defensive player props, kicker props, targets as standalone picks, longest completion/pass and longest rush are blocked in `pickGame` and direct `buildCandidate` calls. PR #19 also applies the same filter to local and Vercel picks, props, games, and selected matchup recommendation views. Older frozen records and historical graded results are preserved unchanged; only recommendation presentation is filtered.
 
-The regular test workflow [#49997715681](https://github.com/jcaivano93-afk/A/actions/runs/49997715681) and correctness workflow [#49997715744](https://github.com/jcaivano93-afk/A/actions/runs/49997715744) passed. The post-merge live refresh/build/upload [#49997807377](https://github.com/jcaivano93-afk/A/actions/runs/49997807377) also passed. It generated 15 current-week picks across 16 games and 15 matchup details, then uploaded the 1.33 MB compressed snapshot and durable state. The generator uses the active allowlist; the workflow log does not yet emit a per-market candidate histogram, so the allowlist is verified by code and regression tests rather than a separate runtime market-count report.
+The regular test workflow [#49997715681](https://github.com/jcaivano93-afk/A/actions/runs/49997715681) and correctness workflow [#49997715744](https://github.com/jcaivano93-afk/A/actions/runs/49997715744) passed. PR #19's regular test workflow [#49998905309](https://github.com/jcaivano93-afk/A/actions/runs/49998905309) and correctness workflow [#49998905264](https://github.com/jcaivano93-afk/A/actions/runs/49998905264) also passed. The post-merge live refresh/build/upload [#49997807377](https://github.com/jcaivano93-afk/A/actions/runs/49997807377) also passed. It generated 15 current-week picks across 16 games and 15 matchup details, then uploaded the 1.33 MB compressed snapshot and durable state. The generator uses the active allowlist; the workflow log does not yet emit a per-market candidate histogram, so the allowlist is verified by code and regression tests rather than a separate runtime market-count report.
 
 ### P1 — Historical replay is retrospective reconstruction, not a fully timestamped blind live archive
 
