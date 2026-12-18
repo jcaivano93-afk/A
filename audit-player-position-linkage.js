@@ -28,7 +28,7 @@ function buildAudit({weekly_rosters=[],depth_charts=[],schedules=[],players=[]}=
   const games=N.normalizeSchedules(schedules).filter(g=>Number(g.week)>=1 && Number(g.week)<=LAST_WEEK && String(g.season_type||g.game_type||'REG').toUpperCase()==='REG');
   const rosterIndex=index(weekly_rosters,r=>Number(r.week)+'|'+teamOf(r));
   const chartIndex=index(depth_charts,teamOf);
-  const playersByIt=index(players,r=>clean(r.gsis_it_id));
+  const rosterByIt=index(weekly_rosters,r=>clean(r.gsis_it_id));
   const playersByGsis=index(players,gsisOf);
   const records=[];
   const totals={rosterRows:0,rosterRowsWithGsisId:0,missingRosterGsisId:0,recoveredByGsisItId:0,recoveredByEspnOnly:0,gsisMatches:0,espnMatches:0,gsisEspnConflicts:0,ambiguousMatches:0,noPregameMatch:0,positionExactRaw:0,positionNormalizedEquivalent:0,positionRoleDifferences:0};
@@ -44,11 +44,19 @@ function buildAudit({weekly_rosters=[],depth_charts=[],schedules=[],players=[]}=
       for(const r of roster){
         const rGsis=gsisOf(r),rEspn=espnOf(r),it=clean(r.gsis_it_id),rName=nameOf(r),rPos=clean(r.position).toUpperCase();
         let canonical=rGsis,identitySource=rGsis?'weekly_roster_gsis_id':'missing',recovery=null;
+        let recoveryEvidenceWeeks=[];
         if(!canonical&&it){
-          const c=playersByIt.get(it)||[];
-          const n=c.filter(p=>nameKey(p.display_name||p.full_name||p.name)===nameKey(rName));
-          if(c.length===1&&n.length===1){canonical=gsisOf(c[0]);identitySource='players_gsis_it_id_plus_name';recovery='gsis_it_id_and_name_unique';}
-          else recovery=c.length>1?'gsis_it_id_ambiguous':c.length===1?'gsis_it_id_name_conflict':'gsis_it_id_not_in_players_master';
+          const prior=(rosterByIt.get(it)||[]).filter(x=>Number(x.week)<Number(game.week)&&gsisOf(x)&&nameKey(nameOf(x))===nameKey(rName));
+          const ids=[...new Set(prior.map(gsisOf))];
+          if(ids.length===1){
+            const masterRows=playersByGsis.get(ids[0])||[];
+            const master=masterRows.length===1?masterRows[0]:null;
+            if(master&&nameKey(master.display_name||master.full_name||master.name)===nameKey(rName)){
+              canonical=ids[0];identitySource='prior_week_roster_gsis_it_id_plus_name_and_player_master';
+              recovery='gsis_it_id_prior_week_name_player_master_verified';
+              recoveryEvidenceWeeks=[...new Set(prior.filter(x=>gsisOf(x)===canonical).map(x=>Number(x.week)))].sort((a,b)=>a-b);
+            } else recovery=masterRows.length>1?'gsis_it_id_player_master_ambiguous':'gsis_it_id_player_master_name_conflict';
+          } else recovery=ids.length>1?'gsis_it_id_prior_week_ambiguous':'no_prior_week_gsis_it_id_match';
         }
         const gm=canonical?(byGsis.get(canonical)||[]):[],em=rEspn?(byEspn.get(rEspn)||[]):[];
         let status='no_pregame_identity_match',matched=null,matchBy=null;
@@ -82,6 +90,7 @@ function buildAudit({weekly_rosters=[],depth_charts=[],schedules=[],players=[]}=
         const chartMasterConflict=Boolean(matched&&chartEspn&&chartMasterEspn&&chartEspn!==chartMasterEspn);
         const row={gameId:String(game.game_id),week:Number(game.week),kickoffIso:game.kickoff_iso,team,snapshotDt:snap.snapshotDt,
           playerName:rName,rosterGsisId:rGsis||null,rosterEspnId:rEspn||null,rosterGsisItId:it||null,
+          identityRecoveryEvidenceWeeks:recoveryEvidenceWeeks,
           canonicalGsisId:canonical||null,identitySource,identityRecovery:recovery,identityMatchBy:matchBy,status,missingReason,
           rosterPosition:rPos||null,rosterDepthChartPosition:clean(r.depth_chart_position)||null,rosterNgsPosition:clean(r.ngs_position)||null,
           depthChartPosition:dPos||null,depthChartPositionName:matched?clean(matched.pos_name)||null:null,
@@ -92,7 +101,7 @@ function buildAudit({weekly_rosters=[],depth_charts=[],schedules=[],players=[]}=
           playerMasterName:master?clean(master.display_name||master.full_name)||null:null,playerMasterPosition:master?clean(master.position)||null:null};
         records.push(row);totals.rosterRows++;count(byRosterPosition,rPos);count(byStatus,status);
         if(rGsis)totals.rosterRowsWithGsisId++;else totals.missingRosterGsisId++;
-        if(recovery==='gsis_it_id_and_name_unique')totals.recoveredByGsisItId++;
+        if(recovery==='gsis_it_id_prior_week_name_player_master_verified')totals.recoveredByGsisItId++;
         if(recovery==='espn_id_unique_same_team')totals.recoveredByEspnOnly++;
         if(status==='gsis_identity_match'||status==='identity_recovered_and_matched')totals.gsisMatches++;
         if(status==='espn_identity_match')totals.espnMatches++;
@@ -110,7 +119,7 @@ function buildAudit({weekly_rosters=[],depth_charts=[],schedules=[],players=[]}=
   }
   return {metadata:{season:2026,lastWeek:LAST_WEEK,generatedAt:new Date().toISOString(),
     snapshotRule:'Latest complete team snapshot with dt at or before target kickoff.',
-    identityRule:'GSIS primary; ESPN corroborates; missing GSIS can be recovered only by unique gsis_it_id plus exact normalized name. Conflicts and ambiguous matches remain unresolved.',
+    identityRule:'GSIS primary; ESPN corroborates; missing GSIS can be recovered only from a unique prior-week weekly-roster gsis_it_id plus exact normalized name confirmed by the canonical players master. No future-week crosswalk evidence is used. Conflicts and ambiguous matches remain unresolved.',
     positionRule:'Keep roster position and depth-chart role separate; report exact, normalized-label-equivalent and role/group differences separately.',
     predictionLogicChanged:false},totals,byRosterPosition,byStatus,byPositionStatus,byMismatchPair,byNormalizedMismatchPair,byMissingReason,records};
 }
@@ -131,8 +140,8 @@ function main(){
     if(!manifest.sources?.[name])throw new Error('Manifest missing '+name);
     raw[name]=JSON.parse(fs.readFileSync(path.join(DATA,name+'.json'),'utf8'));
   }
-  if(raw.players.length&&!Object.prototype.hasOwnProperty.call(raw.players[0],'gsis_it_id'))
-    throw new Error('Re-fetch the players source with the updated fetch-data.js first: node fetch-data.js players');
+  if(raw.weekly_rosters.length&&!Object.prototype.hasOwnProperty.call(raw.weekly_rosters[0],'gsis_it_id'))
+    throw new Error('Weekly roster source is missing gsis_it_id, which is required for identity reconciliation.');
   const report=buildAudit(raw),output=writeOutputs(report);
   console.log(JSON.stringify({output,totals:report.totals,byRosterPosition:report.byRosterPosition,byStatus:report.byStatus,
     byPositionStatus:report.byPositionStatus,byMismatchPair:report.byMismatchPair,byMissingReason:report.byMissingReason},null,2));
