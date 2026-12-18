@@ -94,7 +94,7 @@ test('flags an exact player identifier found on another team without auto-reassi
  depth_charts:[{team:'BBB',dt:'2026-09-09T00:00:00Z',player_name:'Moved Player',gsis_id:'g1',espn_id:'e1',pos_abb:'WR',pos_rank:1}],
  players:[{gsis_id:'g1',espn_id:'e1',display_name:'Moved Player',position:'WR'}]});
  assert.equal(report.records[0].status,'no_pregame_identity_match');
- assert.equal(report.records[0].missingReason,'identity_in_other_team_depth_chart');
+ assert.equal(report.records[0].missingReason,'identity_in_other_team_latest_snapshot');
  assert.equal(report.records[0].otherTeamCandidates[0].team,'BBB');
 });
 test('does not use a same-name depth-chart row published only after kickoff',()=>{
