@@ -22,3 +22,19 @@ jobs:
         run: node --check historical-replay-current-scope.js
       - name: Run complete regression suite
         run: npm run test:all
+      - name: Fetch 2026 player identity and roster sources
+        env:
+          NFL_SEASON: '2026'
+        run: node fetch-data.js players weekly_rosters depth_charts schedules
+      - name: Generate complete player identity and position audit
+        env:
+          NFL_SEASON: '2026'
+          NFL_LAST_WEEK: '14'
+        run: node audit-player-position-linkage.js
+      - name: Upload player identity and position audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: player-position-linkage-audit-2026
+          path: data/player-position-linkage-audit/
+          if-no-files-found: error
+          retention-days: 14
