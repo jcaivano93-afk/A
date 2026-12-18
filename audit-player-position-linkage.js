@@ -28,6 +28,7 @@ function buildAudit({weekly_rosters=[],depth_charts=[],schedules=[],players=[]}=
   const games=N.normalizeSchedules(schedules).filter(g=>Number(g.week)>=1 && Number(g.week)<=LAST_WEEK && String(g.season_type||g.game_type||'REG').toUpperCase()==='REG');
   const rosterIndex=index(weekly_rosters,r=>Number(r.week)+'|'+teamOf(r));
   const chartIndex=index(depth_charts,teamOf);
+  const fullIndexesByTeam=new Map([...chartIndex.entries()].map(([team,rows])=>[team,{byGsis:index(rows,gsisOf),byEspn:index(rows,espnOf),byName:index(rows,row=>nameKey(row.player_name))}]));
   const rosterByIt=index(weekly_rosters,r=>clean(r.gsis_it_id));
   const playersByGsis=index(players,gsisOf);
   const records=[];
@@ -40,7 +41,8 @@ function buildAudit({weekly_rosters=[],depth_charts=[],schedules=[],players=[]}=
       const snap=selectTeamSnapshot(chartIndex.get(team)||[],team,kickoff);
       const byGsis=index(snap.rows,gsisOf),byEspn=index(snap.rows,espnOf);
       const full=chartIndex.get(team)||[];
-      const fullGsis=index(full,gsisOf),fullEspn=index(full,espnOf);
+      const fullIndexes=fullIndexesByTeam.get(team)||{byGsis:new Map(),byEspn:new Map(),byName:new Map()};
+      const fullGsis=fullIndexes.byGsis,fullEspn=fullIndexes.byEspn;
       for(const r of roster){
         const rGsis=gsisOf(r),rEspn=espnOf(r),it=clean(r.gsis_it_id),rName=nameOf(r),rPos=clean(r.position).toUpperCase();
         let canonical=rGsis,identitySource=rGsis?'weekly_roster_gsis_id':'missing',recovery=null;
@@ -74,7 +76,7 @@ function buildAudit({weekly_rosters=[],depth_charts=[],schedules=[],players=[]}=
           const afterG=canonical?(fullGsis.get(canonical)||[]).filter(x=>Date.parse(x.dt||'')>kickoff):[];
           const beforeE=rEspn?(fullEspn.get(rEspn)||[]).filter(x=>Date.parse(x.dt||'')<=kickoff):[];
           const afterE=rEspn?(fullEspn.get(rEspn)||[]).filter(x=>Date.parse(x.dt||'')>kickoff):[];
-          const nameHits=full.filter(x=>nameKey(x.player_name)===nameKey(rName));
+          const nameHits=fullIndexes.byName.get(nameKey(rName))||[];
           missingReason=!snap.rows.length?'no_team_snapshot_before_kickoff':
             recovery==='gsis_it_id_ambiguous'||recovery==='gsis_it_id_name_conflict'?recovery:
             beforeG.length||beforeE.length?'present_before_kickoff_not_in_latest_snapshot':
