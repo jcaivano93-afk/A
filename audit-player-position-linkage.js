@@ -144,13 +144,13 @@ function buildAudit({weekly_rosters=[],depth_charts=[],schedules=[],players=[]}=
             }
           }
           otherTeamCandidates=[...otherByKey.values()];
-          missingReason=!snap.rows.length?'no_team_snapshot_before_kickoff':
-            recovery==='gsis_it_id_ambiguous'||recovery==='gsis_it_id_name_conflict'?'gsis_it_id_recovery_conflict':
+          missingReason=recovery==='gsis_it_id_ambiguous'||recovery==='gsis_it_id_name_conflict'?'gsis_it_id_recovery_conflict':
             beforeG.length||beforeE.length?'present_before_kickoff_not_in_latest_snapshot':
-            afterG.length||afterE.length?'only_present_after_kickoff':
             otherTeamCandidates.length?'identity_in_other_team_depth_chart':
+            afterG.length||afterE.length?'only_present_after_kickoff':
             nameCandidateRows.length?'name_team_candidate_manual_review':
             nameRowsAfter.length?'name_candidate_only_after_kickoff':
+            !snap.rows.length?'no_team_snapshot_before_kickoff':
             !rGsis&&!rEspn&&!canonical?'no_gsis_espn_or_recovered_id':'no_same_team_identity_in_source';
         }
         const master=canonical&&(playersByGsis.get(canonical)||[]).length===1?playersByGsis.get(canonical)[0]:null;
