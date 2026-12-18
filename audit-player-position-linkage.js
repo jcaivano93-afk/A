@@ -23,7 +23,7 @@ function auditRoleFamily(value){
  if(['OLB','WLB','SLB','ROLB','LOLB','EDGE','ED','DE','LDE','RDE'].includes(p))return 'EDGE';
  if(['DL','DT','NT','LDT','RDT','INTERIOR_LINE'].includes(p))return 'DL_INTERIOR';
  if(['ILB','MLB','RILB','LILB','LB'].includes(p))return 'LB_INTERIOR';
- if(['CB','LCB','RCB','S','FS','SS','DB','NB','SAFETY','SLOT_CB'].includes(p))return 'DB';
+ if(['CB','LCB','RCB','S','FS','SS','DB','NB','SAF','SAFETY','SLOT_CB'].includes(p))return 'DB';
  if(['RB'].includes(p))return 'RB';
  if(['FB'].includes(p))return 'FB';
  if(['TE'].includes(p))return 'TE';
