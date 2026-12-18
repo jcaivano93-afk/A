@@ -117,18 +117,40 @@ function buildAudit({weekly_rosters=[],depth_charts=[],schedules=[],players=[]}=
           roleCorroboratedByDepthChartPosition||roleCorroboratedByNgs?'corroborated_roster_or_scheme_role':'unresolved_role_difference';
         const dSlots=[...new Set(matchedRows.map(x=>clean(x.pos_slot)).filter(Boolean))];
         const dRanks=[...new Set(matchedRows.map(rankOf).filter(x=>x!=null))];
-        let missingReason=null;
+        let missingReason=null,nameCandidateRows=[],otherTeamCandidates=[];
         if(!matchedRows.length){
           const beforeG=canonical?(fullGsis.get(canonical)||[]).filter(x=>Date.parse(x.dt||'')<=kickoff):[];
           const afterG=canonical?(fullGsis.get(canonical)||[]).filter(x=>Date.parse(x.dt||'')>kickoff):[];
           const beforeE=rEspn?(fullEspn.get(rEspn)||[]).filter(x=>Date.parse(x.dt||'')<=kickoff):[];
           const afterE=rEspn?(fullEspn.get(rEspn)||[]).filter(x=>Date.parse(x.dt||'')>kickoff):[];
-          const nameHits=fullIndexes.byName.get(nameKey(rName))||[];
+          const nameRows=fullIndexes.byName.get(nameKey(rName))||[];
+          nameCandidateRows=nameRows.filter(x=>Date.parse(x.dt||'')<=kickoff).map(x=>({
+            playerName:clean(x.player_name),team:teamOf(x),gsisId:gsisOf(x)||null,espnId:espnOf(x)||null,
+            position:clean(x.pos_abb||x.position)||null,rank:rankOf(x),dt:clean(x.dt)||null
+          }));
+          const nameRowsAfter=nameRows.filter(x=>Date.parse(x.dt||'')>kickoff);
+          const otherByKey=new Map();
+          for(const [otherTeam,otherIndexes] of fullIndexesByTeam.entries()){
+            if(otherTeam===team)continue;
+            const candidates=[
+              ...(canonical?(otherIndexes.byGsis.get(canonical)||[]).filter(x=>Date.parse(x.dt||'')<=kickoff).map(x=>({row:x,basis:'gsis_id'})):[]),
+              ...(rEspn?(otherIndexes.byEspn.get(rEspn)||[]).filter(x=>Date.parse(x.dt||'')<=kickoff).map(x=>({row:x,basis:'espn_id'})):[])
+            ];
+            for(const candidate of candidates){
+              const x=candidate.row;
+              const key=[teamOf(x),gsisOf(x),espnOf(x),clean(x.dt),clean(x.pos_abb||x.position)].join('|');
+              if(!otherByKey.has(key))otherByKey.set(key,{matchBasis:candidate.basis,playerName:clean(x.player_name),team:teamOf(x),
+                gsisId:gsisOf(x)||null,espnId:espnOf(x)||null,position:clean(x.pos_abb||x.position)||null,rank:rankOf(x),dt:clean(x.dt)||null});
+            }
+          }
+          otherTeamCandidates=[...otherByKey.values()];
           missingReason=!snap.rows.length?'no_team_snapshot_before_kickoff':
-            recovery==='gsis_it_id_ambiguous'||recovery==='gsis_it_id_name_conflict'?recovery:
+            recovery==='gsis_it_id_ambiguous'||recovery==='gsis_it_id_name_conflict'?'gsis_it_id_recovery_conflict':
             beforeG.length||beforeE.length?'present_before_kickoff_not_in_latest_snapshot':
             afterG.length||afterE.length?'only_present_after_kickoff':
-            nameHits.length?'name_team_candidate_manual_review':
+            otherTeamCandidates.length?'identity_in_other_team_depth_chart':
+            nameCandidateRows.length?'name_team_candidate_manual_review':
+            nameRowsAfter.length?'name_candidate_only_after_kickoff':
             !rGsis&&!rEspn&&!canonical?'no_gsis_espn_or_recovered_id':'no_same_team_identity_in_source';
         }
         const master=canonical&&(playersByGsis.get(canonical)||[]).length===1?playersByGsis.get(canonical)[0]:null;
@@ -139,7 +161,7 @@ function buildAudit({weekly_rosters=[],depth_charts=[],schedules=[],players=[]}=
         const chartMasterConflict=Boolean(chartMasterEspn&&chartEspnIds.some(id=>id!==chartMasterEspn));
         const row={gameId:String(game.game_id),week:Number(game.week),kickoffIso:game.kickoff_iso,team,snapshotDt:snap.snapshotDt,
           playerName:rName,rosterGsisId:rGsis||null,rosterEspnId:rEspn||null,rosterGsisItId:it||null,
-          identityRecoveryEvidenceWeeks:recoveryEvidenceWeeks,
+          identityRecoveryEvidenceWeeks:recoveryEvidenceWeeks,nameCandidateRows,otherTeamCandidates,
           canonicalGsisId:canonical||null,identitySource,identityRecovery:recovery,identityMatchBy:matchBy,status,missingReason,
           rosterPosition:rPos||null,rosterDepthChartPosition:clean(r.depth_chart_position)||null,rosterNgsPosition:clean(r.ngs_position)||null,
           depthChartPosition:dPositions.join(';')||null,depthChartPositions:dPositions,
@@ -176,7 +198,7 @@ function buildAudit({weekly_rosters=[],depth_charts=[],schedules=[],players=[]}=
   }
   return {metadata:{season:2026,lastWeek:LAST_WEEK,generatedAt:new Date().toISOString(),
     snapshotRule:'Latest complete team snapshot with dt at or before target kickoff.',
-    identityRule:'GSIS primary; ESPN corroborates; missing GSIS can be recovered only from a unique prior-week weekly-roster gsis_it_id plus exact normalized name confirmed by the canonical players master. No future-week crosswalk evidence is used. Conflicts and ambiguous matches remain unresolved.',
+    identityRule:'GSIS primary; ESPN corroborates; missing GSIS can be recovered only from a unique prior-week weekly-roster gsis_it_id plus exact normalized name confirmed by the canonical players master. No future-week crosswalk evidence is used. Same-team identity misses are separately checked against other teams' pre-kickoff snapshots and name-only candidates are restricted to pre-kickoff rows. Conflicts and ambiguous matches remain unresolved.',
     positionRule:'Keep roster position and depth-chart role separate. Role differences are corroborated only when the weekly roster depth_chart_position or NGS role independently agrees with the depth-chart role family (including edge-role variants); this is audit classification only, not a production position remap.',
     identityMasterVintage:'Canonical players master is fetched at audit time and is used only to corroborate identity; it is not treated as historically available pregame information or fed into predictions.',
     predictionLogicChanged:false},totals,byRosterPosition,byStatus,byPositionStatus,byMismatchPair,byNormalizedMismatchPair,byMissingReason,byRoleReconciliationClass,byUnresolvedRolePair,byPositionRoleReconciliation,byPositionMissingReason,records};
