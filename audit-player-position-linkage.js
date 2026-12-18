@@ -174,7 +174,7 @@ function buildAudit({weekly_rosters=[],depth_charts=[],schedules=[],players=[]}=
               const key=[teamOf(x),gsisOf(x),espnOf(x),clean(x.dt),clean(x.pos_abb||x.position)].join('|');
               if(!otherByKey.has(key))otherByKey.set(key,{matchBasis:candidate.basis,playerName:clean(x.player_name),team:teamOf(x),
                 gsisId:gsisOf(x)||null,espnId:espnOf(x)||null,position:clean(x.pos_abb||x.position)||null,rank:rankOf(x),dt:clean(x.dt)||null,
-                teamHistoryClass:priorRosterTeams.has(otherTeam)?'former_team_in_prior_roster_history':sameWeekRosterTeams.has(otherTeam)?'same_week_roster_other_team':'no_prior_roster_history_for_other_team'});
+                teamHistoryClass:sameWeekRosterTeams.has(otherTeam)?'same_week_roster_other_team':priorRosterTeams.has(otherTeam)?'former_team_in_prior_roster_history':'no_prior_roster_history_for_other_team'});
             }
           }
           otherTeamCandidates=[...otherByKey.values()];
