@@ -50,7 +50,7 @@ function buildAudit({weekly_rosters=[],depth_charts=[],schedules=[],players=[]}=
   const playersByGsis=index(players,gsisOf);
   const records=[];
   const totals={rosterRows:0,rosterRowsWithGsisId:0,missingRosterGsisId:0,recoveredByGsisItId:0,recoveredByEspnOnly:0,gsisMatches:0,espnMatches:0,gsisEspnConflicts:0,ambiguousMatches:0,noPregameMatch:0,positionExactRaw:0,positionNormalizedEquivalent:0,positionRoleDifferences:0};
-  const byRosterPosition={},byStatus={},byMismatchPair={},byNormalizedMismatchPair={},byMissingReason={},byPositionStatus={},byRoleReconciliationClass={},byUnresolvedRolePair={};
+  const byRosterPosition={},byStatus={},byMismatchPair={},byNormalizedMismatchPair={},byMissingReason={},byPositionStatus={},byRoleReconciliationClass={},byUnresolvedRolePair={},byPositionRoleReconciliation={},byPositionMissingReason={};
   for(const game of games){
     const kickoff=Date.parse(game.kickoff_iso||''); if(!Number.isFinite(kickoff)) continue;
     for(const team of [clean(game.home_team).toUpperCase(),clean(game.away_team).toUpperCase()]){
@@ -166,9 +166,10 @@ function buildAudit({weekly_rosters=[],depth_charts=[],schedules=[],players=[]}=
         if(positionClass==='normalized_label_equivalent')totals.positionNormalizedEquivalent++;
         if(positionClass==='position_role_difference'){totals.positionRoleDifferences++;for(const dPos of dPositions){count(byMismatchPair,rPos+' -> '+dPos);count(byNormalizedMismatchPair,rNorm+' -> '+normalizePosition(dPos));}}
         count(byRoleReconciliationClass,roleReconciliationClass);
+        if(!byPositionRoleReconciliation[rPos])byPositionRoleReconciliation[rPos]={};count(byPositionRoleReconciliation[rPos],roleReconciliationClass);
         if(roleReconciliationClass==='corroborated_roster_or_scheme_role')totals.roleCorroboratedPositionDifferences=(totals.roleCorroboratedPositionDifferences||0)+1;
         if(roleReconciliationClass==='unresolved_role_difference'){totals.unresolvedPositionRoleDifferences=(totals.unresolvedPositionRoleDifferences||0)+1;for(const dPos of dPositions)count(byUnresolvedRolePair,rPos+' -> '+dPos);}
-        if(missingReason)count(byMissingReason,missingReason);
+        if(missingReason){count(byMissingReason,missingReason);if(!byPositionMissingReason[rPos])byPositionMissingReason[rPos]={};count(byPositionMissingReason[rPos],missingReason);}
         if(!byPositionStatus[rPos])byPositionStatus[rPos]={};count(byPositionStatus[rPos],status);
       }
     }
@@ -178,7 +179,7 @@ function buildAudit({weekly_rosters=[],depth_charts=[],schedules=[],players=[]}=
     identityRule:'GSIS primary; ESPN corroborates; missing GSIS can be recovered only from a unique prior-week weekly-roster gsis_it_id plus exact normalized name confirmed by the canonical players master. No future-week crosswalk evidence is used. Conflicts and ambiguous matches remain unresolved.',
     positionRule:'Keep roster position and depth-chart role separate. Role differences are corroborated only when the weekly roster depth_chart_position or NGS role independently agrees with the depth-chart role family (including edge-role variants); this is audit classification only, not a production position remap.',
     identityMasterVintage:'Canonical players master is fetched at audit time and is used only to corroborate identity; it is not treated as historically available pregame information or fed into predictions.',
-    predictionLogicChanged:false},totals,byRosterPosition,byStatus,byPositionStatus,byMismatchPair,byNormalizedMismatchPair,byMissingReason,byRoleReconciliationClass,byUnresolvedRolePair,records};
+    predictionLogicChanged:false},totals,byRosterPosition,byStatus,byPositionStatus,byMismatchPair,byNormalizedMismatchPair,byMissingReason,byRoleReconciliationClass,byUnresolvedRolePair,byPositionRoleReconciliation,byPositionMissingReason,records};
 }
 function csvEscape(v){const s=v==null?'':typeof v==='object'?JSON.stringify(v):String(v);return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
 function writeOutputs(report,outDir=path.join(DATA,'player-position-linkage-audit')){
