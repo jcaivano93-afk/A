@@ -25,7 +25,24 @@ jobs:
       - name: Fetch 2026 player identity and roster sources
         env:
           NFL_SEASON: '2026'
-        run: node fetch-data.js players weekly_rosters depth_charts schedules
+        shell: bash
+        run: |
+          set -e
+          for source in players weekly_rosters schedules depth_charts; do
+            fetched=0
+            for attempt in 1 2 3 4 5; do
+              if node fetch-data.js "$source"; then
+                fetched=1
+                break
+              fi
+              echo "Retrying $source after transient source/network failure ($attempt/5)"
+              sleep 10
+            done
+            if [ "$fetched" -ne 1 ]; then
+              echo "Unable to fetch required 2026 source: $source"
+              exit 1
+            fi
+          done
       - name: Generate complete player identity and position audit
         env:
           NFL_SEASON: '2026'
