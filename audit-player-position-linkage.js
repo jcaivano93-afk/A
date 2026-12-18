@@ -1,0 +1,130 @@
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const N = require('./normalize');
+const { normalizePosition } = require('./prop-catalog');
+const DATA = path.join(__dirname, 'data');
+const LAST_WEEK = Number(process.env.NFL_LAST_WEEK || 14);
+const clean = v => v == null ? '' : String(v).trim();
+const teamOf = r => clean(r && (r.team || r.club || r.club_code || r.team_abbr)).toUpperCase();
+const gsisOf = r => clean(r && (r.gsis_id || r.player_gsis_id || r.player_id));
+const espnOf = r => clean(r && r.espn_id);
+const nameOf = r => clean(r && (r.full_name || r.player_name || r.name));
+const nameKey = s => clean(s).toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\b(jr|sr|ii|iii|iv|v)\b/g,' ').replace(/\s+/g,' ').trim();
+const index = (rows, keyFn) => {
+  const out = new Map();
+  for (const row of rows || []) { const key=keyFn(row); if (!key) continue; if(!out.has(key)) out.set(key,[]); out.get(key).push(row); }
+  return out;
+};
+const count = (obj,key) => { const k=key || '(blank)'; obj[k]=(obj[k]||0)+1; };
+const rankOf = r => { const v=r && (r.pos_rank ?? r.depth_team ?? r.depth_rank ?? r.rank); return v==null || v==='' || !Number.isFinite(Number(v)) ? null : Number(v); };
+function selectTeamSnapshot(charts, team, kickoffMs) {
+  const rows=(charts||[]).filter(r=>teamOf(r)===team && Number.isFinite(Date.parse(r.dt||'')) && Date.parse(r.dt)<=kickoffMs);
+  if(!rows.length) return {rows:[],snapshotDt:null};
+  const latest=Math.max(...rows.map(r=>Date.parse(r.dt)));
+  return {rows:rows.filter(r=>Date.parse(r.dt)===latest),snapshotDt:new Date(latest).toISOString()};
+}
+function buildAudit({weekly_rosters=[],depth_charts=[],schedules=[],players=[]}={}) {
+  const games=N.normalizeSchedules(schedules).filter(g=>Number(g.week)>=1 && Number(g.week)<=LAST_WEEK && String(g.season_type||g.game_type||'REG').toUpperCase()==='REG');
+  const rosterIndex=index(weekly_rosters,r=>Number(r.week)+'|'+teamOf(r));
+  const chartIndex=index(depth_charts,teamOf);
+  const playersByIt=index(players,r=>clean(r.gsis_it_id));
+  const playersByGsis=index(players,gsisOf);
+  const records=[];
+  const totals={rosterRows:0,rosterRowsWithGsisId:0,missingRosterGsisId:0,recoveredByGsisItId:0,recoveredByEspnOnly:0,gsisMatches:0,espnMatches:0,gsisEspnConflicts:0,ambiguousMatches:0,noPregameMatch:0,positionExactRaw:0,positionNormalizedEquivalent:0,positionRoleDifferences:0};
+  const byRosterPosition={},byStatus={},byMismatchPair={},byNormalizedMismatchPair={},byMissingReason={},byPositionStatus={};
+  for(const game of games){
+    const kickoff=Date.parse(game.kickoff_iso||''); if(!Number.isFinite(kickoff)) continue;
+    for(const team of [clean(game.home_team).toUpperCase(),clean(game.away_team).toUpperCase()]){
+      const roster=rosterIndex.get(Number(game.week)+'|'+team)||[];
+      const snap=selectTeamSnapshot(chartIndex.get(team)||[],team,kickoff);
+      const byGsis=index(snap.rows,gsisOf),byEspn=index(snap.rows,espnOf);
+      const full=chartIndex.get(team)||[];
+      const fullGsis=index(full,gsisOf),fullEspn=index(full,espnOf);
+      for(const r of roster){
+        const rGsis=gsisOf(r),rEspn=espnOf(r),it=clean(r.gsis_it_id),rName=nameOf(r),rPos=clean(r.position).toUpperCase();
+        let canonical=rGsis,identitySource=rGsis?'weekly_roster_gsis_id':'missing',recovery=null;
+        if(!canonical&&it){
+          const c=playersByIt.get(it)||[];
+          const n=c.filter(p=>nameKey(p.display_name||p.full_name||p.name)===nameKey(rName));
+          if(c.length===1&&n.length===1){canonical=gsisOf(c[0]);identitySource='players_gsis_it_id_plus_name';recovery='gsis_it_id_and_name_unique';}
+          else recovery=c.length>1?'gsis_it_id_ambiguous':c.length===1?'gsis_it_id_name_conflict':'gsis_it_id_not_in_players_master';
+        }
+        const gm=canonical?(byGsis.get(canonical)||[]):[],em=rEspn?(byEspn.get(rEspn)||[]):[];
+        let status='no_pregame_identity_match',matched=null,matchBy=null;
+        if(gm.length>1||em.length>1) status='ambiguous_identity_match';
+        else if(gm.length===1&&em.length===1&&gsisOf(gm[0])!==gsisOf(em[0])) status='gsis_espn_identity_conflict';
+        else if(gm.length===1){matched=gm[0];matchBy='gsis_id';status=recovery?'identity_recovered_and_matched':'gsis_identity_match';}
+        else if(em.length===1){matched=em[0];matchBy='espn_id';status=canonical&&gsisOf(em[0])!==canonical?'gsis_espn_identity_conflict':'espn_identity_match';if(!canonical)recovery='espn_id_unique_same_team';}
+        const dPos=matched?clean(matched.pos_abb||matched.position).toUpperCase():'';
+        const rNorm=rPos?normalizePosition(rPos):'',dNorm=dPos?normalizePosition(dPos):'';
+        const positionClass=!matched?'not_assessed':rPos===dPos?'exact_raw_position':rNorm===dNorm?'normalized_label_equivalent':'position_role_difference';
+        let missingReason=null;
+        if(!matched){
+          const beforeG=canonical?(fullGsis.get(canonical)||[]).filter(x=>Date.parse(x.dt||'')<=kickoff):[];
+          const afterG=canonical?(fullGsis.get(canonical)||[]).filter(x=>Date.parse(x.dt||'')>kickoff):[];
+          const beforeE=rEspn?(fullEspn.get(rEspn)||[]).filter(x=>Date.parse(x.dt||'')<=kickoff):[];
+          const afterE=rEspn?(fullEspn.get(rEspn)||[]).filter(x=>Date.parse(x.dt||'')>kickoff):[];
+          const nameHits=full.filter(x=>nameKey(x.player_name)===nameKey(rName));
+          missingReason=!snap.rows.length?'no_team_snapshot_before_kickoff':
+            recovery==='gsis_it_id_ambiguous'||recovery==='gsis_it_id_name_conflict'?recovery:
+            beforeG.length||beforeE.length?'present_before_kickoff_not_in_latest_snapshot':
+            afterG.length||afterE.length?'only_present_after_kickoff':
+            nameHits.length?'name_team_candidate_manual_review':
+            !rGsis&&!rEspn&&!canonical?'no_gsis_espn_or_recovered_id':'no_same_team_identity_in_source';
+        }
+        const master=canonical&&(playersByGsis.get(canonical)||[]).length===1?playersByGsis.get(canonical)[0]:null;
+        const row={gameId:String(game.game_id),week:Number(game.week),kickoffIso:game.kickoff_iso,team,snapshotDt:snap.snapshotDt,
+          playerName:rName,rosterGsisId:rGsis||null,rosterEspnId:rEspn||null,rosterGsisItId:it||null,
+          canonicalGsisId:canonical||null,identitySource,identityRecovery:recovery,identityMatchBy:matchBy,status,missingReason,
+          rosterPosition:rPos||null,rosterDepthChartPosition:clean(r.depth_chart_position)||null,rosterNgsPosition:clean(r.ngs_position)||null,
+          depthChartPosition:dPos||null,depthChartPositionName:matched?clean(matched.pos_name)||null:null,
+          depthChartGroup:matched?clean(matched.pos_grp)||null:null,depthChartSlot:matched?(matched.pos_slot??null):null,
+          depthChartRank:matched?rankOf(matched):null,positionClass,rosterNormalizedPosition:rNorm||null,depthNormalizedPosition:dNorm||null,
+          playerMasterName:master?clean(master.display_name||master.full_name)||null:null,playerMasterPosition:master?clean(master.position)||null:null};
+        records.push(row);totals.rosterRows++;count(byRosterPosition,rPos);count(byStatus,status);
+        if(rGsis)totals.rosterRowsWithGsisId++;else totals.missingRosterGsisId++;
+        if(recovery==='gsis_it_id_and_name_unique')totals.recoveredByGsisItId++;
+        if(recovery==='espn_id_unique_same_team')totals.recoveredByEspnOnly++;
+        if(status==='gsis_identity_match'||status==='identity_recovered_and_matched')totals.gsisMatches++;
+        if(status==='espn_identity_match')totals.espnMatches++;
+        if(status==='gsis_espn_identity_conflict')totals.gsisEspnConflicts++;
+        if(status==='ambiguous_identity_match')totals.ambiguousMatches++;
+        if(status==='no_pregame_identity_match')totals.noPregameMatch++;
+        if(positionClass==='exact_raw_position')totals.positionExactRaw++;
+        if(positionClass==='normalized_label_equivalent')totals.positionNormalizedEquivalent++;
+        if(positionClass==='position_role_difference'){totals.positionRoleDifferences++;count(byMismatchPair,rPos+' -> '+dPos);count(byNormalizedMismatchPair,rNorm+' -> '+dNorm);}
+        if(missingReason)count(byMissingReason,missingReason);
+        if(!byPositionStatus[rPos])byPositionStatus[rPos]={};count(byPositionStatus[rPos],status);
+      }
+    }
+  }
+  return {metadata:{season:2026,lastWeek:LAST_WEEK,generatedAt:new Date().toISOString(),
+    snapshotRule:'Latest complete team snapshot with dt at or before target kickoff.',
+    identityRule:'GSIS primary; ESPN corroborates; missing GSIS can be recovered only by unique gsis_it_id plus exact normalized name. Conflicts and ambiguous matches remain unresolved.',
+    positionRule:'Keep roster position and depth-chart role separate; report exact, normalized-label-equivalent and role/group differences separately.',
+    predictionLogicChanged:false},totals,byRosterPosition,byStatus,byPositionStatus,byMismatchPair,byNormalizedMismatchPair,byMissingReason,records};
+}
+function csvEscape(v){const s=v==null?'':typeof v==='object'?JSON.stringify(v):String(v);return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+function writeOutputs(report,outDir=path.join(DATA,'player-position-linkage-audit')){
+  fs.mkdirSync(outDir,{recursive:true});
+  const jsonPath=path.join(outDir,'report.json'),csvPath=path.join(outDir,'all-player-rows.csv');
+  fs.writeFileSync(jsonPath,JSON.stringify(report,null,2));
+  const cols=Object.keys(report.records[0]||{});
+  fs.writeFileSync(csvPath,[cols.join(','),...report.records.map(r=>cols.map(k=>csvEscape(r[k])).join(','))].join('\n'));
+  return {jsonPath,csvPath,rows:report.records.length};
+}
+function main(){
+  const manifest=JSON.parse(fs.readFileSync(path.join(DATA,'manifest.json'),'utf8'));
+  if(manifest.ok!==true||Number(manifest.season)!==2026)throw new Error('Requires validated 2026 data manifest.');
+  const raw={};
+  for(const name of ['weekly_rosters','depth_charts','schedules','players']){
+    if(!manifest.sources?.[name])throw new Error('Manifest missing '+name);
+    raw[name]=JSON.parse(fs.readFileSync(path.join(DATA,name+'.json'),'utf8'));
+  }
+  const report=buildAudit(raw),output=writeOutputs(report);
+  console.log(JSON.stringify({output,totals:report.totals,byRosterPosition:report.byRosterPosition,byStatus:report.byStatus,
+    byPositionStatus:report.byPositionStatus,byMismatchPair:report.byMismatchPair,byMissingReason:report.byMissingReason},null,2));
+}
+if(require.main===module)main();
+module.exports={buildAudit,selectTeamSnapshot,normalizeName:nameKey,writeOutputs};
