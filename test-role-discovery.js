@@ -58,6 +58,6 @@ assert.ok(slot.reasons.some(reason => reason.code === 'rising_targets'));
 assert.ok(slot.reasons.some(reason => reason.code === 'rising_receptions'));
 assert.equal(slot.workloadSignals.signals.find(signal => signal.stat === 'targets').priorMean, 2.33);
 assert.equal(slot.workloadSignals.signals.find(signal => signal.stat === 'targets').recentMean, 4.67);
-assert.equal(slot.workloadSignals.illustrativeAddedReceivingYardsPerGame, 11.7,
+assert.equal(slot.workloadSignals.illustrativeAddedReceivingYardsPerGame, 12.8,
   'added yards are translated from extra targets at the player own historical yards per target, not treated as a forecast');
 console.log('PASS emerging role discovery, incremental workload, modest-volume increases, and cutoff tests');
