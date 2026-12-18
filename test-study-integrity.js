@@ -88,6 +88,8 @@ assert.deepEqual(longestPlayers.receiver.tendencies.longest_reception.last5, [24
   'last-five appearance window must retain a missing PBP result as null');
 assert.equal(longestPlayers.receiver.tendencies.longest_reception.last5N, 2);
 assert.equal(longestPlayers.receiver.tendencies.longest_reception.last5Complete, false);
+assert.deepEqual(longestPlayers.receiver.tendencies.longest_reception.fullGameValues, [24, 0, null],
+  'season-long longest-reception observations must align to every player appearance and preserve unknown games');
 
 const incompletePbpPlayer = {
   receiver: {

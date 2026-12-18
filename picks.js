@@ -119,7 +119,11 @@ function helpsAndHurts({ player, tendency, prop, defenseRank, injury, gameCtx, t
 
 function candidateEvidence({ tendency, studyPlayer, prop, threshold }) {
   const recentValues = tendency.last5 || [];
-  const seasonValues = (studyPlayer.fullGames || []).map(game => game.stats?.[prop] ?? null);
+  // Longest reception is derived from reconciled play-by-play, not a raw box-score stat field.
+  // Use its verified game-aligned series so season evidence is not silently all-missing.
+  const seasonValues = prop === 'longest_reception' && Array.isArray(tendency.fullGameValues)
+    ? tendency.fullGameValues
+    : (studyPlayer.fullGames || []).map(game => game.stats?.[prop] ?? null);
   return {
     over: { recent: sideEvidence(recentValues, threshold, 'over'), season: sideEvidence(seasonValues, threshold, 'over') },
     under: { recent: sideEvidence(recentValues, threshold, 'under'), season: sideEvidence(seasonValues, threshold, 'under') },

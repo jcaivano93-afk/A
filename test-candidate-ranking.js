@@ -42,4 +42,27 @@ const lowVolume = P.buildCandidate({
 });
 assert.ok(lowVolume, 'candidate generation must not silently exclude a player solely for an unvalidated attempts/mean cutoff');
 
+const longestReception = P.buildCandidate({
+  player: { gsis_id: 'wr-longest', full_name: 'WR Longest', position: 'WR', team: 'AAA' },
+  prop: 'longest_reception',
+  studyPlayer: {
+    _study: { defenseRanks: {} }, position: 'WR',
+    // Raw fullGames do not carry longest_reception: it is derived from reconciled PBP.
+    fullGames: Array.from({ length: 6 }, (_, i) => ({ week: i + 1, stats: { receptions: 2 } })),
+    tendencies: {
+      longest_reception: {
+        n: 6, last5: [18, 24, 12, 30, 21], fullGameValues: [15, 18, 24, 12, 30, 21],
+        mean: 20, weightedMean: 21, last5Mean: 21, trend: 'steady', roleChange: false,
+      },
+    },
+  },
+  propTrust: {}, injury: {}, defenseRankByProp: null, gameCtx: {}, tdContext: null,
+  opponentTeam: 'BBB', weights: T.DEFAULT_WEIGHTS,
+});
+assert.ok(longestReception, 'longest-reception candidate should build from verified PBP tendency');
+assert.equal(longestReception.evidence.over.season.known, 6,
+  'season-long longest-reception evidence must use the verified game-aligned PBP series');
+assert.equal(longestReception.evidence.over.season.hits, 2,
+  'season-long longest-reception hit count must include actual derived values');
+
 console.log('PASS candidate ranking uses transparent historical confidence bounds and ignores matchup ranks');
