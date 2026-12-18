@@ -11,7 +11,7 @@ const URLS = {
   stats_player: `https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_${SEASON}.csv.gz`,
   pbp: `https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_${SEASON}.csv.gz`,
   snap_counts: `https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_${SEASON}.csv.gz`,
-  schedules: 'https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv',
+  schedules: 'https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv.gz',
   weekly_rosters: `https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_${SEASON}.csv.gz`,
   depth_charts: `https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_${SEASON}.csv.gz`,
   injuries: `https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_${SEASON}.csv.gz`,
