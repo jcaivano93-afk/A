@@ -76,6 +76,7 @@ function buildMarketValueSourceAudit({ stats = [], pbp = [] } = {}) {
       rows: 0, reconciled: 0, countMismatch: 0, missingYardage: 0,
       missingPbpGame: 0, missingPlayerId: 0, unknownExpectedCount: 0,
       legacyPlayTypeFallbackRows: 0,
+      fullyVerified: 0, unverifiedNoPlayStatus: 0,
     };
     for (const row of stats || []) {
       const position = String(row.position || '').toUpperCase();
@@ -89,6 +90,9 @@ function buildMarketValueSourceAudit({ stats = [], pbp = [] } = {}) {
       const actual = playsByPlayerGame.get(key(id, row.game_id)) || {};
       const observed = Number(actual[config.countField] || 0);
       const knownYards = Number(actual[config.yardField] || 0);
+      const rushNoPlayVerified = prop !== 'longest_rush'
+        || (actual.rushPlays || []).every(play => play.noPlay === 0 || play.noPlay === 1);
+      if (prop === 'longest_rush' && !rushNoPlayVerified) summary.unverifiedNoPlayStatus++;
       if (observed !== expected) {
         summary.countMismatch++;
         if (samples.length < 40) samples.push({ prop, playerId: String(id), name: row.player_name || row.player_display_name || null,
@@ -100,7 +104,10 @@ function buildMarketValueSourceAudit({ stats = [], pbp = [] } = {}) {
         if (samples.length < 40) samples.push({ prop, playerId: String(id), name: row.player_name || row.player_display_name || null,
           gameId: String(row.game_id), week: Number(row.week), position, expected, observed, knownYards,
           reason: 'one_or_more_matching_plays_missing_yardage' });
-      } else summary.reconciled++;
+      } else {
+        summary.reconciled++;
+        if (rushNoPlayVerified) summary.fullyVerified++;
+      }
     }
   }
 
