@@ -43,7 +43,7 @@ function normalizeInjuriesPayload(payload, { fetchedAt = new Date().toISOString(
   const feedSeason = Number(payload.season?.year);
   if (feedSeason !== Number(season)) throw new Error(`ESPN injury feed season mismatch: expected ${season}, received ${feedSeason || 'unknown'}.`);
   const feedTimestamp = payload.timestamp || null;
-  if (!feedTimestamp || !Number.isFinite(Date.parse(feedTimestamp))) throw new Error('ESPN injury feed has no valid source timestamp.');
+  if (!Number.isFinite(SourceRegistry.parseIsoTimestamp(feedTimestamp))) throw new Error('ESPN injury feed has no valid source timestamp.');
   if (contentFetched !== true || !SourceRegistry.validHash(sourceContentSha256)) {
     throw new Error('ESPN injury feed has no verified original-source content artifact.');
   }
@@ -104,12 +104,12 @@ function findPlayerInjury({ feed, team, name, espnId, kickoffIso } = {}) {
   if (feed?.contentFetched !== true || !SourceRegistry.validHash(feed?.contentSha256)) {
     return { status: 'unverified_source_content', match: 'none', injury: null };
   }
-  const feedAt = Date.parse(feed?.feedTimestamp || '');
+  const feedAt = SourceRegistry.parseIsoTimestamp(feed?.feedTimestamp);
   if (!Number.isFinite(feedAt)) {
     return { status: 'unverified_feed_timestamp', match: 'none', injury: null };
   }
   const hasKickoff = kickoffIso !== undefined && kickoffIso !== null && String(kickoffIso).trim() !== '';
-  const kickoffAt = hasKickoff ? Date.parse(kickoffIso) : NaN;
+  const kickoffAt = hasKickoff ? SourceRegistry.parseIsoTimestamp(kickoffIso) : NaN;
   if (hasKickoff && !Number.isFinite(kickoffAt)) {
     return { status: 'unverified_kickoff', match: 'none', injury: null };
   }
