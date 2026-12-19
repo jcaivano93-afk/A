@@ -30,9 +30,9 @@ const DISCOVERY_PROVIDERS = Object.freeze(['google_search', 'google_news_rss']);
 
 const SOURCE_POLICIES = Object.freeze({
   player_identity: {
-    primarySources: ['espn'],
-    corroboratingSources: ['nfl_official', 'team_official'],
-    fallbackSources: ['nfl_official', 'team_official'],
+    primarySources: ['espn', 'nfl_official', 'team_official'],
+    corroboratingSources: [],
+    fallbackSources: [],
     discoveryProviders: DISCOVERY_PROVIDERS,
     minimumIndependentSources: 1,
   },
