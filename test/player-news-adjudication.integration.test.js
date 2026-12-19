@@ -15,7 +15,7 @@ test('player search fetches original article and applies official source adjudic
   const fetchImpl = async url => {
     calls.push(String(url));
     if (String(url).includes('news.google.com')) return new Response(xml, { status: 200 });
-    return new Response('<html><head><title>Buffalo Bills report</title></head><body><article><p>The Buffalo Bills confirmed Example Receiver will play Sunday.</p></article></body></html>', { status: 200 });
+    return new Response('<html><head><meta property="article:published_time" content="2026-12-19T15:55:00.000Z"><title>Buffalo Bills report</title></head><body><article><p>The Buffalo Bills confirmed Example Receiver will play Sunday.</p></article></body></html>', { status: 200 });
   };
   const audit = {
     gsis_id: 'integration-unique-player', name: 'Example Receiver', team: 'BUF', gamesInStudy: 4,
