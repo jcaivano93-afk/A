@@ -137,6 +137,33 @@ test('official team evidence must match the target team, not merely any official
   assert.equal(wrongTeam.pregameEligible, false);
 });
 
+test('legacy data-fetch manifest URLs are classified as untrusted nflverse sources', () => {
+  const sourceNames = [
+    'stats_player', 'pbp', 'snap_counts', 'schedules', 'weekly_rosters',
+    'depth_charts', 'injuries', 'ftn_charting', 'players',
+  ];
+  const manifest = normalizeSourceManifest({
+    season: 2026,
+    ok: true,
+    sources: Object.fromEntries(sourceNames.map(name => [name, {
+      url: name === 'schedules'
+        ? 'https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv'
+        : 'https://github.com/nflverse/nflverse-data/releases/download/' + name + '/dataset.csv.gz',
+      fetchedAt: pregameIso,
+      rows: 100,
+      bytes: 4096,
+    }])),
+  });
+  for (const name of sourceNames) {
+    const source = manifest.sources[name];
+    assert.equal(source.sourceId, 'nflverse', name + ' must derive provider identity from its URL');
+    assert.equal(source.trustStatus, 'excluded', name + ' must not become trusted from fetchedAt alone');
+    assert.equal(source.pregameEligible, false, name + ' cannot be pregame evidence from an excluded provider');
+    assert.equal(source.sourceTimestamp, null, name + ' must not relabel retrieval time as source time');
+    assert.equal(source.retrievedAt, pregameIso);
+  }
+});
+
 test('normalized source manifests preserve category, role, domain, discovery and verification provenance', () => {
   const manifest = normalizeSourceManifest({
     season: 2026, ok: true,
