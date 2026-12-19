@@ -60,6 +60,22 @@ test('source policies are explicit and differ by evidence category', () => {
   assert.equal(market.directProviderRequired, true);
   assert.notDeepEqual(identity.primarySources, availability.primarySources,
     'one provider must not be treated as the primary source for every category');
+
+  for (const category of ['player_identity', 'availability', 'schedule', 'player_stats',
+    'play_by_play', 'defense_allowance', 'weather', 'market']) {
+    const policy = api.getSourcePolicy(category);
+    assert.ok(Array.isArray(policy.primarySources) && policy.primarySources.length > 0,
+      category + ' must declare at least one category-approved primary source');
+    assert.ok(Array.isArray(policy.corroboratingSources),
+      category + ' must declare its corroboration policy explicitly');
+    assert.ok(Array.isArray(policy.fallbackSources),
+      category + ' must declare its fallback policy explicitly');
+    assert.ok(Array.isArray(policy.discoveryProviders),
+      category + ' must declare discovery providers separately from factual sources');
+    assert.equal(policy.primarySources.includes('google_search'), false);
+    assert.equal(policy.corroboratingSources.includes('google_search'), false);
+    assert.equal(policy.fallbackSources.includes('google_search'), false);
+  }
 });
 
 test('Google search is discovery-only and never a trusted factual source', () => {
