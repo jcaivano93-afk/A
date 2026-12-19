@@ -276,6 +276,8 @@ function normalizeEvidenceRecord(record, context = {}) {
       : sourceMs >= kickoffMs ? 'retrospective' : 'pre_kickoff';
   const availableAtCutoff = Number.isFinite(retrievalMs) &&
     Number.isFinite(kickoffMs) && retrievalMs < kickoffMs;
+  const sourcePrecedesRetrieval = Number.isFinite(sourceMs) &&
+    Number.isFinite(retrievalMs) && sourceMs <= retrievalMs;
   const operator = input.operator || null;
   const sourceTrusted = sourceRoleValid && isTrustedSource(category, sourceId, sourceUrl, {
     ...context, operator,
@@ -316,6 +318,7 @@ function normalizeEvidenceRecord(record, context = {}) {
     sourceTrusted &&
     sourceTimingStatus === 'pre_kickoff' &&
     availableAtCutoff &&
+    sourcePrecedesRetrieval &&
     contentFetched &&
     validHash(contentSha256) &&
     scopeStatus !== 'mismatch' &&
@@ -338,6 +341,7 @@ function normalizeEvidenceRecord(record, context = {}) {
     retrievedAt: retrievedAt || null,
     sourceTimingStatus,
     availableAtCutoff,
+    sourcePrecedesRetrieval,
     trustStatus,
     verificationStatus,
     contentFetched,
