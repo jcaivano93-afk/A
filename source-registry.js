@@ -86,6 +86,14 @@ const SOURCE_POLICIES = Object.freeze({
   },
 });
 
+for (const policy of Object.values(SOURCE_POLICIES)) {
+  Object.freeze(policy.primarySources);
+  Object.freeze(policy.corroboratingSources);
+  Object.freeze(policy.fallbackSources);
+  Object.freeze(policy.discoveryProviders);
+  Object.freeze(policy);
+}
+
 const MANIFEST_CATEGORIES = Object.freeze({
   stats_player: 'player_stats',
   pbp: 'play_by_play',
