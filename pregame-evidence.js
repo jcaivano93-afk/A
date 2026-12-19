@@ -27,8 +27,8 @@ function normalizeSourceManifest(manifest) {
     finishedAt: manifest?.finishedAt ?? null,
     ok: manifest?.ok === true,
     sources: Object.fromEntries(Object.entries(manifest?.sources || {}).map(([name, source]) => [name, {
-      fetchedAt: source.fetchedAt ?? null, rows: source.rows ?? null,
-      bytes: source.bytes ?? null, url: source.url ?? null,
+      fetchedAt: source.fetchedAt ?? null, feedTimestamp: source.feedTimestamp ?? null,
+      rows: source.rows ?? null, bytes: source.bytes ?? null, url: source.url ?? null,
     }])),
   };
 }
@@ -73,7 +73,7 @@ function buildPregameEvidence({
       !targetContext.snapsByGame) {
     throw new Error('Target-specific source inputs are incomplete; refusing to create an evidence archive.');
   }
-  const sourceManifest = cutoff.sourceManifest || null;
+  const sourceManifest = cutoff.sourceManifest ? normalizeSourceManifest(cutoff.sourceManifest) : null;
   const expectedManifestHash = sourceManifest ? sha256(Buffer.from(JSON.stringify(sourceManifest))) : null;
   if (!sourceManifest || sourceManifest.ok !== true || !sourceArchiveRef ||
       !/^[a-f0-9]{64}$/.test(String(sourceArchiveRef.sha256 || '')) ||
