@@ -59,7 +59,9 @@ function targetContextForGame(gameId) {
     const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
     sourceManifest = normalizeSourceManifest(manifest, { kickoffIso: targetGame.kickoff_iso });
   } catch (_) {}
-  const ftnTrusted = sourceManifest?.sources?.ftn_charting?.pregameEligible === true;
+  const ftnTrusted = G.isSourcePregameEligible(sourceManifest?.sources?.ftn_charting, {
+    category: 'defense_allowance', kickoffIso: targetGame.kickoff_iso,
+  });
   const ftnByGame = ftnTrusted
     ? Object.fromEntries(Object.entries(STATE.FTN_BY_GAME).filter(([id]) => eligible.has(id)))
     : {};
@@ -69,6 +71,7 @@ function targetContextForGame(gameId) {
   built.study.pregameCutoff.sourceAsOfKickoff = sourceCutoff.sourceAsOfKickoff;
   built.study.pregameCutoff.postKickoffOrUnverifiedSources = sourceCutoff.postKickoffOrUnverifiedSources;
   built.study.pregameCutoff.excludedSources = sourceCutoff.excludedSources;
+  built.study.pregameCutoff.optionalUntrustedSources = sourceCutoff.optionalUntrustedSources;
 
   const tdContext = built.study.tdDefense ? {
     tdDefense: built.study.tdDefense, teamTendency: built.study.teamTendency,
