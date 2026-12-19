@@ -11,8 +11,17 @@ const hash = 'a'.repeat(64);
 
 function registry() {
   let api;
-  try { api = require('./source-registry'); } catch (_) {}
-  assert.ok(api, 'source-registry.js must implement the unified evidence registry contract');
+  try {
+    api = require('./source-registry');
+  } catch (error) {
+    if (error && error.code === 'MODULE_NOT_FOUND' &&
+        String(error.message).includes('./source-registry')) {
+      assert.fail('source-registry.js must implement the unified evidence registry contract');
+    }
+    throw error;
+  }
+  assert.ok(api && typeof api === 'object',
+    'source-registry.js must export the unified evidence registry API');
   return api;
 }
 
