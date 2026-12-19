@@ -104,12 +104,24 @@ const noEspnIdentity = validateEspnFinalAvailability({ feed: validFeed, manifest
 assert.equal(noEspnIdentity.status, 'unknown', 'missing ESPN athlete ID cannot establish independent player identity');
 assert.equal(noEspnIdentity.eligible, false);
 
+const independentIdentity = {
+  status: 'verified', eligible: true, gsisId: 'GSIS-1', espnId: 'ESPN-101',
+  name: 'test player', dateOfBirth: '2000-01-02', team: 'TB',
+  matchedBy: 'exact_normalized_name_date_of_birth_and_team',
+  sources: {
+    nfl: { url: 'https://www.nfl.com/players/test-player/', fetchedAt: '2026-12-19T17:44:00.000Z' },
+    espn: { url: 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/27/roster?limit=500',
+      fetchedAt: '2026-12-19T17:45:00.000Z', sourceTimestamp: '2026-12-19T17:40:00.000Z', espnId: 'ESPN-101' },
+    gsis: { provenance: { url: 'https://github.com/nflverse/nflverse-data/releases/download/players/players.csv',
+      fetchedAt: '2026-12-19T17:30:00.000Z' } },
+  },
+};
 const verifiedRosterActive = { status: 'active', evidenceStatus: 'verified_official_not_listed',
   rosterSource: { source: 'ESPN NFL team roster API',
     sourceUrl: 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/27/roster?limit=500',
     sourceTimestamp: '2026-12-19T17:40:00.000Z', fetchedAt: '2026-12-19T17:45:00.000Z',
-    espnId: 'ESPN-101', team: 'TB', teamId: '27',
-    identityMappingStatus: 'unique_registry_crosswalk' } };
+    espnId: 'ESPN-101', gsisId: 'GSIS-1', dateOfBirth: '2000-01-02', team: 'TB', teamId: '27',
+    identityMappingStatus: 'verified_independent_name_dob_team', identityEvidence: independentIdentity } };
 const clearedActive = adjudicateFinalAvailability({
   espnDecision: active, existingInjury: { status: 'available', playable: true },
   existingReviewRequired: false, existingHardOut: false, officialInactive: verifiedRosterActive,
@@ -132,6 +144,16 @@ const forgedRosterSource = adjudicateFinalAvailability({
 });
 assert.equal(forgedRosterSource.status, 'unknown',
   'a forged or non-ESPN roster URL cannot establish independent player identity');
+
+const circularRegistryRoster = adjudicateFinalAvailability({
+  espnDecision: active, existingInjury: { status: 'available', playable: true },
+  existingReviewRequired: false, existingHardOut: false,
+  officialInactive: { ...verifiedRosterActive, rosterSource: {
+    ...verifiedRosterActive.rosterSource, identityMappingStatus: 'unique_registry_crosswalk',
+    identityEvidence: null } },
+});
+assert.equal(circularRegistryRoster.status, 'unknown',
+  'the old registry ESPN-ID crosswalk must never establish final availability');
 
 const noOfficialRoster = adjudicateFinalAvailability({
   espnDecision: active, existingInjury: { status: 'available', playable: true },
