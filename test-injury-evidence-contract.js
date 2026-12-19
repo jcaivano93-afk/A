@@ -2,6 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
@@ -42,6 +43,21 @@ test('ESPN injury payload normalization requires and retains the fetched content
   });
   assert.equal(normalized.contentFetched, true);
   assert.equal(normalized.contentSha256, 'd'.repeat(64));
+});
+
+test('ESPN fetch hashes the exact original response bytes, not a decoded text re-encoding', async () => {
+  const payload = { season: { year: 2026 }, timestamp: baseFeed.feedTimestamp, injuries: [] };
+  const rawBytes = Buffer.from(JSON.stringify(payload) + '\\n', 'utf8');
+  const exactArrayBuffer = rawBytes.buffer.slice(
+    rawBytes.byteOffset, rawBytes.byteOffset + rawBytes.byteLength,
+  );
+  const feed = await ESPN.fetchFeed({
+    fetchImpl: async () => ({ ok: true, arrayBuffer: async () => exactArrayBuffer }),
+    now: () => new Date(baseFeed.fetchedAt),
+    season: 2026,
+  });
+  assert.equal(feed.contentSha256, crypto.createHash('sha256').update(rawBytes).digest('hex'));
+  assert.equal(feed.contentFetched, true);
 });
 
 test('ESPN injury evidence fetched after kickoff cannot be treated as pregame', () => {
