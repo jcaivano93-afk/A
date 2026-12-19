@@ -148,6 +148,14 @@ function validateRefreshEvidence(result, { kickoffIso, targetWeek, now = Date.no
   if (!SourceRegistry.isTrustedSource('player_identity', rosterSourceId, result.rosterUrl)) {
     throw new Error('Weekly roster refresh uses an untrusted or excluded source.');
   }
+  const injuryContentSha256 = result.sourceContentSha256 || result.contentSha256 || null;
+  const rosterContentSha256 = result.rosterContentSha256 || result.rosterSha256 || null;
+  if (result.contentFetched !== true || !SourceRegistry.validHash(injuryContentSha256)) {
+    throw new Error('Injury refresh has no verified original-source content artifact.');
+  }
+  if (result.rosterContentFetched !== true || !SourceRegistry.validHash(rosterContentSha256)) {
+    throw new Error('Weekly roster refresh has no verified original-source content artifact.');
+  }
   const teams = (result.targetTeams || []).map(team => String(team || '').toUpperCase()).filter(Boolean);
   if (teams.length !== 2 || new Set(teams).size !== 2) throw new Error('Refresh evidence does not identify both target-game teams.');
   for (const team of teams) {
@@ -181,6 +189,8 @@ function validateRefreshEvidence(result, { kickoffIso, targetWeek, now = Date.no
     url: result.url,
     sourceTimestamp: injuryFreshness.sourceTimestamp,
     fetchedAt: injuryFreshness.fetchedAt,
+    contentFetched: true,
+    sourceContentSha256: injuryContentSha256,
     rows: Number(result.rows),
     ageHours: injuryFreshness.ageHours,
     targetWeek: Number(targetWeek),
@@ -189,6 +199,8 @@ function validateRefreshEvidence(result, { kickoffIso, targetWeek, now = Date.no
     rosterUrl: result.rosterUrl,
     rosterSourceTimestamp: rosterFreshness.sourceTimestamp,
     rosterFetchedAt: rosterFreshness.fetchedAt,
+    rosterContentFetched: true,
+    rosterContentSha256,
     rosterRows: Number(result.rosterRows),
     rosterAgeHours: rosterFreshness.ageHours,
   };
