@@ -23,4 +23,4 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Run correctness tests
-        run: npm run test:all && node --test test-official-inactive-evidence-contract.js
+        run: npm run test:all && node --test test-official-inactive-evidence-contract.js && node test-game-day-availability.js
