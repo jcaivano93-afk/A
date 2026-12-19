@@ -215,12 +215,12 @@ function reconcileOfficialInactiveReport({ report, game, player, rosterRows = []
   if (computeOfficialInactiveReportSha256(report) !== String(report.reportSha256).toLowerCase()) {
     return unknown('invalid_source_integrity', { reviewRequired: true });
   }
-  if (!report.sourceTimestamp || report.sourceTimestamp !== report.publishedAt ||
-      !Number.isFinite(SourceRegistry.parseIsoTimestamp(report.sourceTimestamp)) ||
-      !Number.isFinite(SourceRegistry.parseIsoTimestamp(report.fetchedAt)) ||
-      !Number.isFinite(SourceRegistry.parseIsoTimestamp(report.retrievedAt || report.fetchedAt)) ||
-      SourceRegistry.parseIsoTimestamp(report.sourceTimestamp) >
-        SourceRegistry.parseIsoTimestamp(report.retrievedAt || report.fetchedAt)) {
+  const sourceTimestampMs = SourceRegistry.parseIsoTimestamp(report.sourceTimestamp);
+  const fetchedAtMs = SourceRegistry.parseIsoTimestamp(report.fetchedAt);
+  const retrievedAtMs = SourceRegistry.parseIsoTimestamp(report.retrievedAt || report.fetchedAt);
+  if (!Number.isFinite(sourceTimestampMs) || report.sourceTimestamp !== report.publishedAt ||
+      !Number.isFinite(fetchedAtMs) || !Number.isFinite(retrievedAtMs) ||
+      retrievedAtMs !== fetchedAtMs || sourceTimestampMs > fetchedAtMs) {
     return unknown('invalid_source_timestamp', { reviewRequired: true });
   }
 
@@ -229,7 +229,7 @@ function reconcileOfficialInactiveReport({ report, game, player, rosterRows = []
     ...report,
     sourceUrl: report.url,
     sourceTimestamp: report.sourceTimestamp,
-    retrievedAt: report.retrievedAt || report.fetchedAt,
+    retrievedAt: report.fetchedAt,
     contentFetched: true,
     contentSha256: report.sourceSha256,
     rawValue: {
@@ -243,6 +243,10 @@ function reconcileOfficialInactiveReport({ report, game, player, rosterRows = []
       trustStatus: normalizedEvidence.trustStatus,
     });
   }
+  if (normalizedEvidence.sourceTimingStatus === 'unverified' ||
+      !normalizedEvidence.sourcePrecedesRetrieval) {
+    return unknown('invalid_source_timestamp', { reviewRequired: true });
+  }
   if (normalizedEvidence.sourceTimingStatus !== 'pre_kickoff' ||
       !normalizedEvidence.availableAtCutoff) {
     return unknown('not_pregame_evidence', {
@@ -250,13 +254,10 @@ function reconcileOfficialInactiveReport({ report, game, player, rosterRows = []
       sourceTimingStatus: normalizedEvidence.sourceTimingStatus,
     });
   }
-  if (!normalizedEvidence.sourcePrecedesRetrieval) {
-    return unknown('invalid_source_timestamp', { reviewRequired: true });
-  }
   const kickoff = SourceRegistry.parseIsoTimestamp(kickoffIso);
-  const published = SourceRegistry.parseIsoTimestamp(report.sourceTimestamp);
-  const fetched = SourceRegistry.parseIsoTimestamp(report.fetchedAt);
-  if (!Number.isFinite(kickoff) || !Number.isFinite(published) || !Number.isFinite(fetched)) {
+  const published = sourceTimestampMs;
+  const fetched = fetchedAtMs;
+  if (!Number.isFinite(kickoff)) {
     return unknown('invalid_source_timestamp', { reviewRequired: true });
   }
   if (new Date(published).getUTCFullYear() !== 2026 ||
