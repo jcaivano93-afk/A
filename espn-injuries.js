@@ -94,8 +94,14 @@ function normalizeInjuriesPayload(payload, { fetchedAt = new Date().toISOString(
 }
 function findPlayerInjury({ feed, team, name, espnId, kickoffIso } = {}) {
   const feedAt = Date.parse(feed?.feedTimestamp || '');
+  if (!Number.isFinite(feedAt)) {
+    return { status: 'unverified_feed_timestamp', match: 'none', injury: null };
+  }
   const kickoffAt = Date.parse(kickoffIso || '');
-  if (Number.isFinite(feedAt) && Number.isFinite(kickoffAt) && feedAt >= kickoffAt) {
+  if (!Number.isFinite(kickoffAt)) {
+    return { status: 'unverified_kickoff', match: 'none', injury: null };
+  }
+  if (feedAt >= kickoffAt) {
     return { status: 'post_kickoff_feed', match: 'none', injury: null };
   }
   const teamCode = canonicalTeam(team);
