@@ -13,6 +13,8 @@ const { pregamePickView, isVerifiedFrozenMatchup } = require('./pregame-view');
 const { buildPregameEvidence, buildSourceArchiveReference } = require('./pregame-evidence');
 const RoleDiscovery = require('./role-discovery');
 const { classifyGameStatus } = require('./game-lifecycle');
+const ESPNInjuries = require('./espn-injuries');
+const ESPNTeamRosters = require('./espn-rosters');
 
 const OUT = path.join(__dirname, 'snapshot');
 
@@ -149,7 +151,7 @@ function picksForWeek(week) {
   const picks = [];
   for (const g of Object.values(STATE.SCHEDULE_BY_GAME).filter(x => Number(x.week) === week)) {
     const pick = A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id];
-    if (pick) { const lifecycle = classifyGameStatus(g, { scoreboard: STATE.scoreboard }); picks.push({ gameId: g.game_id, matchup: `${g.away_team} @ ${g.home_team}`, kickoff: g.kickoff_iso, frozen: Boolean(A.frozenPick(g.game_id)), gameStatus: lifecycle.status, gameStatusLabel: lifecycle.label, statusSource: lifecycle.source, pick: pregamePickView(pick) }); }
+    if (pick) { const lifecycle = classifyGameStatus(g, { scoreboard: STATE.scoreboard }); picks.push({ gameId: g.game_id, matchup: `${g.away_team} @ ${g.home_team}`, kickoff: g.kickoff_iso, frozen: Boolean(A.frozenPick(g.game_id)), gameStatus: lifecycle.status, gameStatusLabel: lifecycle.label, statusSource: lifecycle.source, pick: pregamePickView(pick), finalAvailability: A.finalAvailabilityForGame(g.game_id) }); }
   }
   return { week, picks };
 }
@@ -166,7 +168,7 @@ function gamesForWeek(week, sourceManifest) {
     return {
     gameId: g.game_id, away: g.away_team, home: g.home_team, kickoff: g.kickoff_iso, gameStatus: lifecycle.status, gameStatusLabel: lifecycle.label, statusSource: lifecycle.source, roof: g.roof, spread: g.spread_line,
     lineups: { away: lineup(g.game_id, g.away_team, week, sourceManifest), home: lineup(g.game_id, g.home_team, week, sourceManifest) },
-    bestPick: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]) ? { player: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]).player, prop: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]).prop, chance: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]).chance } : null
+    bestPick: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]) ? { player: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]).player, prop: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]).prop, chance: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]).chance, finalAvailability: A.finalAvailabilityForGame(g.game_id) } : null
   };
   });
   return { week, games };
@@ -248,6 +250,70 @@ async function main() {
     currentWeek: STATE.CURRENT_WEEK,
     tdContext: STATE.STUDY.tdDefense ? { tdDefense: STATE.STUDY.tdDefense, teamTendency: STATE.STUDY.teamTendency, redZone: STATE.STUDY.redZone, leagueAvg: STATE.STUDY.leagueAvg } : null,
     pbpByGame: STATE.PBP_BY_GAME, ftnByGame: STATE.FTN_BY_GAME, playersByGsis: STATE.PLAYERS_BY_GSIS,
+    adjudicateFinalAvailability: async ({ game, gameId, frozenEntry }) => {
+      const pick = frozenEntry?.pick;
+      if (!pick?.player?.gsis_id) throw new Error('Frozen prediction has no verified player identity for final availability adjudication.');
+      const espnFeed = STATE.ESPN_INJURIES;
+      const espnSource = sourceManifest.sources?.espn_injuries;
+      if (!espnSource || espnSource.url !== ESPNInjuries.SOURCE_URL ||
+          espnSource.url !== espnFeed?.sourceUrl ||
+          String(espnSource.fetchedAt || '') !== String(espnFeed?.fetchedAt || '') ||
+          String(espnSource.feedTimestamp || '') !== String(espnFeed?.feedTimestamp || '') ||
+          Number(espnSource.teams) !== ESPNInjuries.TEAM_ABBREVIATIONS.length ||
+          Number(espnSource.rows) !== Number(espnFeed?.injuryCount)) {
+        throw new Error('Final availability ESPN feed does not match its independently recorded source-manifest identity and timestamps.');
+      }
+      const sourceRefresh = ESPNInjuries.validateFinalAvailabilityFeed(espnFeed, {
+        targetWeek: Number(game.week), kickoffIso: game.kickoff_iso, now: Date.now(), maxAgeHours: 1,
+      });
+      sourceRefresh.manifest = { url: espnSource.url, fetchedAt: espnSource.fetchedAt,
+        feedTimestamp: espnSource.feedTimestamp, teams: Number(espnSource.teams), rows: Number(espnSource.rows) };
+      const player = pick.player;
+      const rosterEvidence = await ESPNTeamRosters.fetchGameRosters({
+        game: { ...game, season: Number(game.season || sourceManifest.season) },
+        playersByGsis: STATE.PLAYERS_BY_GSIS || {},
+        targetPlayer: player,
+        gsisSource: sourceManifest.sources?.players || null,
+      });
+      sourceRefresh.independentRoster = rosterEvidence.sourceRefresh;
+      const context = cachedTargetData(gameId).context;
+      const PlayerAudit = require('./player-audit');
+      const GameDayAvailability = require('./game-day-availability');
+      const FinalAvailabilitySource = require('./final-availability-source-contract');
+      const audit = PlayerAudit.auditPlayer({ player, studyPlayer: context.study?.players?.[player.gsis_id],
+        snapsByGame: context.snapsByGame || {}, rosterHistory: STATE.ROSTERS,
+        scheduleByGame: STATE.SCHEDULE_BY_GAME, injuriesRows: STATE.INJURIES,
+        rosterRows: STATE.ROSTERS, week: game.week, kickoffIso: game.kickoff_iso,
+        depthRank: player.depth_rank, espnInjuriesFeed: espnFeed,
+        playersByGsis: STATE.PLAYERS_BY_GSIS || {} });
+      const identityEvidence = rosterEvidence.identityEvidence || { status: 'unresolved', reason: 'independent_identity_evidence_missing' };
+      audit.espn_id = identityEvidence.status === 'verified' ? identityEvidence.espnId : null;
+      const espnDecision = FinalAvailabilitySource.validateEspnFinalAvailability({
+        feed: espnFeed, manifestSource: espnSource,
+        player: { ...player, name: player.full_name || player.name || audit.name,
+          team: player.team || audit.team,
+          espn_id: identityEvidence.status === 'verified' ? identityEvidence.espnId : null },
+        game: { ...game, season: Number(game.season || sourceManifest.season) }, now: Date.now(),
+      });
+      const gameDayAvailability = await GameDayAvailability.resolveGameDayAvailability({
+        game, week: game.week, audits: [audit], rosterRows: rosterEvidence.rows, kickoffIso: game.kickoff_iso,
+        identityEvidenceByGsis: { [String(player.gsis_id)]: identityEvidence },
+      });
+      const finalDecision = FinalAvailabilitySource.adjudicateFinalAvailability({
+        espnDecision, existingInjury: audit.injury,
+        existingReviewRequired: audit.reviewRequired, existingHardOut: audit.hardOut,
+        officialInactive: audit.gameDayAvailability || null,
+      });
+      const status = finalDecision.status;
+      const eligible = finalDecision.eligible;
+      const reason = finalDecision.reason;
+      return { checkedAt: new Date().toISOString(), sourceRefresh,
+        players: [{ gsisId: String(player.gsis_id), status, eligible, reason,
+          espnDecision, existingInjuryAudit: audit.injury,
+          existingReviewRequired: audit.reviewRequired, existingHardOut: audit.hardOut,
+          officialInactive: audit.gameDayAvailability || null,
+          gameDaySearch: gameDayAvailability }] };
+    },
     buildMatchup: (pick, gameId, context = {}) => {
       const cutoff = context.study?.pregameCutoff;
       if (!cutoff || String(cutoff.targetGameId) !== String(gameId) ||
@@ -275,23 +341,25 @@ async function main() {
     if (G.shouldRunKickoffRefresh(game.kickoff_iso, checkedAt)) {
       freezeScan.gamesInWindow.push({ gameId: game.game_id, kickoffIso: game.kickoff_iso,
         minutesToKickoff: +(remainingMs / 60000).toFixed(1) });
-      if (A.isFrozen(game.game_id)) {
-        freezeScan.alreadyFrozen.push(game.game_id);
-      } else {
-        try {
-          const run = await A.runPreKickoff(ctx, game.game_id);
-          const frozenEntry = A.frozenEntry(game.game_id);
-          freezeScan.attempts.push({ gameId: game.game_id, ok: run.ok === true,
-            summary: run.summary, frozenAt: frozenEntry?.frozenAt || null,
-            pickSaved: Boolean(frozenEntry?.pick) });
-          console.log('PREKICKOFF_FREEZE_ATTEMPT ' + JSON.stringify(freezeScan.attempts[freezeScan.attempts.length - 1]));
-        } catch (error) {
-          const failure = { gameId: game.game_id, ok: false, error: String(error) };
-          freezeScan.attempts.push(failure);
-          console.error('PREKICKOFF_FREEZE_ATTEMPT ' + JSON.stringify(failure));
-          // Preserve the failed attempt and publish the refreshed diagnostic snapshot.
-          // A failed freeze is never represented as a successful frozen pick.
-        }
+      const wasFrozen = A.isFrozen(game.game_id);
+      if (wasFrozen) freezeScan.alreadyFrozen.push(game.game_id);
+      try {
+        // The same scheduled scan that creates the initial freeze must revisit frozen
+        // games in the final 30-minute window for separate availability adjudication.
+        const run = await A.runPreKickoff(ctx, game.game_id);
+        const frozenEntry = A.frozenEntry(game.game_id);
+        freezeScan.attempts.push({ gameId: game.game_id, type: wasFrozen ? 'final-availability' : 'pre-kickoff-freeze',
+          ok: run.ok === true, summary: run.summary, frozenAt: frozenEntry?.frozenAt || null,
+          pickSaved: Boolean(frozenEntry?.pick),
+          finalAvailabilityStatus: A.finalAvailabilityForGame(game.game_id)?.status || null });
+        console.log('PREKICKOFF_FREEZE_ATTEMPT ' + JSON.stringify(freezeScan.attempts[freezeScan.attempts.length - 1]));
+      } catch (error) {
+        const failure = { gameId: game.game_id, type: wasFrozen ? 'final-availability' : 'pre-kickoff-freeze',
+          ok: false, error: String(error) };
+        freezeScan.attempts.push(failure);
+        console.error('PREKICKOFF_FREEZE_ATTEMPT ' + JSON.stringify(failure));
+        // Preserve the failed attempt and publish diagnostics. A failed freeze or
+        // final availability check is never represented as a successful decision.
       }
     }
     const frozen = A.frozenPick(game.game_id);
@@ -344,6 +412,7 @@ async function main() {
   for (const f of ['stats_player','pbp','snap_counts','injuries','weekly_rosters','depth_charts','schedules','ftn_charting','players']) files[f] = G.freshness(f);
   write('data.json', { files, lastRun: A.getLastRuns().daily });
   write('automation.json', { lastRuns: A.getLastRuns(), log: A.getLog(50), missed: A.getMissed() });
+  write('final-availability.json', { generatedAt: new Date().toISOString(), games: Object.fromEntries(Object.keys(STATE.SCHEDULE_BY_GAME).map(gameId => [gameId, A.finalAvailabilityForGame(gameId)]).filter(([, record]) => record)) });
   let matchupCount = 0;
   for (const [gameId, pick] of Object.entries(allPicks)) {
     try {

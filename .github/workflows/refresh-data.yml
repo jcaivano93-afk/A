@@ -50,6 +50,11 @@ jobs:
         env:
           BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
         run: npm run restore:data
+      - name: Restore and validate prior compressed snapshot
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+          REQUIRE_SNAPSHOT_RESTORE: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+        run: npm run restore:snapshot
       - name: Full daily refresh
         if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event.schedule == '15 11 * * *'
         env:
@@ -70,6 +75,11 @@ jobs:
         env:
           NFL_SEASON: '2026'
         run: npm run fetch:espn-injuries
+      - name: Live independent player identity verification
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          NFL_SEASON: '2026'
+        run: npm run verify:live-identity
       - name: Validate complete source bundle
         run: test -f data/manifest.json && node -e "const m=require('./data/manifest.json'); if(!m.ok) process.exit(1); for(const f of ['stats_player','pbp','snap_counts','schedules','weekly_rosters','depth_charts','injuries','espn_injuries','ftn_charting','players']) if(!require('fs').existsSync('data/'+f+'.json')) process.exit(1)"
       - name: Persist validated raw source bundle

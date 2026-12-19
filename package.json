@@ -16,8 +16,10 @@
     "audit:data": "node audit-live-data.js",
     "test:picks": "node test-picks.js",
     "test:defense": "node test-defense-allowance.js",
-    "test:all": "node --check server.js && node --check automation.js && node --check audit-live-data.js && node --check build-snapshot.js && npm run test:picks && npm run test:defense && node test-normalize-integrity.js && node --test test-no-play-evidence-contract.js && node test-study-integrity.js && node test-matchup-integrity.js && node test-player-audit-integrity.js && node test-pregame-eligibility.js && node test-automation-refresh.js && node test-pregame-view.js && node test-display-format.js && node test-freeze-monitor.js && node test-game-lifecycle.js && node test-snapshot-cache.js && node test-probability-integrity.js && node test-candidate-ranking.js && node test-automation-grade-immutability.js && node --test test/player-audit.test.js && node test-walk-forward.js",
-    "fetch:espn-injuries": "node espn-injuries.js"
+    "test:all": "node --check server.js && node --check automation.js && node --check audit-live-data.js && node --check build-snapshot.js && npm run test:picks && npm run test:defense && node test-normalize-integrity.js && node --test test-no-play-evidence-contract.js && node test-study-integrity.js && node test-matchup-integrity.js && node test-player-audit-integrity.js && node test-espn-injuries.js && node test-espn-rosters.js && node --test test-independent-player-identity.js test-nfl-player-profiles.js && node test-pregame-eligibility.js && node test-automation-refresh.js && node test-pregame-view.js && node test-display-format.js && node test-freeze-monitor.js && node test-game-lifecycle.js && node test-final-availability-lifecycle.js && node test-final-availability-source-contract.js && node test-snapshot-cache.js && node test-probability-integrity.js && node test-candidate-ranking.js && node test-automation-grade-immutability.js && node --test test/player-audit.test.js && node test-walk-forward.js && node --check restore-snapshot.js && node --check live-identity-check.js && node --check snapshot-blob-integrity.js && node --test test-snapshot-blob-integrity.js",
+    "fetch:espn-injuries": "node espn-injuries.js",
+    "restore:snapshot": "node restore-snapshot.js",
+    "verify:live-identity": "node live-identity-check.js"
   },
   "dependencies": {
     "express": "^4.18.0",

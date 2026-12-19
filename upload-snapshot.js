@@ -2,7 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const { put } = require('@vercel/blob');
+const { put, get } = require('@vercel/blob');
 const ROOT = path.join(__dirname, 'snapshot');
 const STATE = '/tmp/gridiron-edge';
 const token = process.env.BLOB_READ_WRITE_TOKEN;
@@ -16,6 +16,14 @@ if (!fs.existsSync(bundle) || !fs.existsSync(path.join(ROOT, 'manifest.json'))) 
   if (!fs.existsSync(rawData)) throw new Error('Validated raw-data archive is missing. Run npm run pack:data first.');
   // Upload the shared immutable source-data archive first, then each game-specific
   // evidence manifest, and only afterward persist automation state that references them.
+  // Upload the exact NFL publisher HTML before uploading evidence packages that reference it.
+  const { uploadReferencedOfficialSourceArtifacts } = require('./game-day-source-artifacts');
+  const artifactUpload = await uploadReferencedOfficialSourceArtifacts({
+    gapsStatePath: path.join(STATE, 'gaps-state.json'),
+    artifactDir: path.join(STATE, 'game-day-source'),
+    putImpl: put, getImpl: get, token, workflowRunId: process.env.GITHUB_RUN_ID || null,
+  });
+  console.log(`Uploaded ${artifactUpload.uploaded} immutable NFL source artifacts; independently verified ${artifactUpload.reused} existing private Blob artifacts.`);
   const automationStatePath = path.join(STATE, 'automation-state.json');
   if (fs.existsSync(automationStatePath)) {
     const automationState = JSON.parse(fs.readFileSync(automationStatePath, 'utf8'));
@@ -86,7 +94,8 @@ if (!fs.existsSync(bundle) || !fs.existsSync(path.join(ROOT, 'manifest.json'))) 
     const body = fs.readFileSync(file);
     await put(pathname, body, { access: 'private', token, addRandomSuffix: false,
       allowOverwrite: true, contentType, cacheControlMaxAge: 60 });
-    console.log(`Uploaded ${pathname} (${(body.length / 1024 / 1024).toFixed(2)} MB).`);
+    const sha256 = crypto.createHash('sha256').update(body).digest('hex');
+    console.log(`Uploaded ${pathname} (${body.length} bytes; ${(body.length / 1024 / 1024).toFixed(2)} MB; sha256 ${sha256}).`);
   }
   console.log(`Uploaded ${files.length} objects (one compressed snapshot plus durable state).`);
 })().catch(err => { console.error(err); process.exit(1); });

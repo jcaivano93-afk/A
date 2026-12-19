@@ -370,8 +370,7 @@ function buildLineup(gameId, team, week) {
       depthRank: r.depth_rank, snapShare: latestSnap?.snap_share ?? null,
       injury: { label: inj.label, playable: inj.playable, status: inj.status },
       espnInjury: require('./espn-injuries').findPlayerInjury({ feed: STATE.ESPN_INJURIES, team,
-        name: r.full_name || r.gsis_id, espnId: STATE.PLAYERS_BY_GSIS[String(r.gsis_id)]?.espn_id,
-        kickoffIso: game.kickoff_iso }),
+        name: r.full_name || r.gsis_id, espnId: null, kickoffIso: game.kickoff_iso }),
       evidenceMode: context.study.pregameCutoff.sourceAsOfKickoff ? 'verified_pregame_source_snapshot' : 'retrospective_reconstruction',
       nGames: sp?.nGames || 0,
       roleDiscovery: roleById.get(String(r.gsis_id)) || null };
