@@ -260,7 +260,7 @@ async function runPreKickoff(ctx, gameId) {
     finish(run, true, 'frozen');
     // If the first successful freeze occurs inside the final 30-minute window,
     // adjudicate availability immediately rather than waiting for another poll.
-    return remainingMs <= FINAL_AVAILABILITY_LEAD_MS
+    return remainingMs <= FINAL_AVAILABILITY_LEAD_MS && frozenEntry(gameId)?.pick?.player?.gsis_id
       ? runFinalAvailability(ctx, gameId, game) : run;
   } catch (e) { finish(run, false, String(e)); throw e; }
 }
