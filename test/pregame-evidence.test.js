@@ -25,8 +25,10 @@ test('pregame evidence archive is target-specific, content-addressed, and contai
     };
     const sourceManifest = normalizeSourceManifest({ ok: true, season: 2026, sources: {
       ...Object.fromEntries(Object.entries(sourceDefinitions).map(([name, source]) => [name, {
-        ...source, sourceTimestamp: '2026-12-20T15:00:00.000Z',
-        fetchedAt: '2026-12-20T15:00:00.000Z', contentFetched: true,
+        ...source,
+        sourceTimestamp: name === 'injuries' ? '2026-12-20T17:15:00.000Z' : '2026-12-20T15:00:00.000Z',
+        fetchedAt: name === 'injuries' ? '2026-12-20T17:30:00.000Z' : '2026-12-20T15:00:00.000Z',
+        contentFetched: true,
         contentSha256: 'a'.repeat(64), rows: 20,
       }])),
       ftn_charting: {
