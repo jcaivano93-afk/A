@@ -125,6 +125,8 @@ function hasValidatedIndependentRosterSource(sourceRefresh, game, kickoffMs) {
     const nflFetchedAt = Date.parse(identity.sources?.nfl?.fetchedAt || '');
     const espnFetchedAt = Date.parse(identity.sources?.espn?.fetchedAt || '');
     const gsisFetchedAt = Date.parse(identity.sources?.gsis?.provenance?.fetchedAt || '');
+    const nflRosterUrl = (() => { try { return new URL(identity.sources?.nfl?.rosterUrl || ''); } catch { return null; } })();
+    const nflRosterFetchedAt = Date.parse(identity.sources?.nfl?.rosterFetchedAt || '');
     if (identity.matchedBy !== 'exact_normalized_name_date_of_birth_and_team' ||
         !identity.gsisId || !identity.espnId || !/^\\d{4}-\\d{2}-\\d{2}$/.test(String(identity.dateOfBirth || '')) ||
         !expectedTeams.includes(String(identity.team || '').toUpperCase()) ||
@@ -135,6 +137,14 @@ function hasValidatedIndependentRosterSource(sourceRefresh, game, kickoffMs) {
         !Number.isFinite(nflFetchedAt) || !Number.isFinite(espnFetchedAt) || !Number.isFinite(gsisFetchedAt) ||
         nflFetchedAt >= kickoffMs || espnFetchedAt >= kickoffMs ||
         kickoffMs - nflFetchedAt > 90 * 60 * 1000 || kickoffMs - espnFetchedAt > 90 * 60 * 1000 ||
+        nflRosterUrl?.protocol !== 'https:' || !['nfl.com','www.nfl.com'].includes(nflRosterUrl.hostname) ||
+        !/^\\/teams\\/[a-z0-9-]+\\/roster$/i.test(nflRosterUrl.pathname) ||
+        !Number.isFinite(nflRosterFetchedAt) || nflRosterFetchedAt >= kickoffMs ||
+        kickoffMs - nflRosterFetchedAt > 90 * 60 * 1000 ||
+        !/^[a-f0-9]{64}$/i.test(String(identity.sources?.nfl?.sha256 || '')) ||
+        !Number.isInteger(Number(identity.sources?.nfl?.bytes)) || Number(identity.sources.nfl.bytes) <= 0 ||
+        !/^[a-f0-9]{64}$/i.test(String(identity.sources?.nfl?.rosterSha256 || '')) ||
+        !Number.isInteger(Number(identity.sources?.nfl?.rosterBytes)) || Number(identity.sources.nfl.rosterBytes) <= 0 ||
         espnUrl.toString() !== String(roster.teamSources?.find(x => String(x.team).toUpperCase() === String(identity.team).toUpperCase())?.url || '')) return false;
   }
   if (roster?.source !== 'ESPN NFL team roster API' || roster.ok !== true ||
