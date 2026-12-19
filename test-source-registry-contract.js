@@ -40,8 +40,8 @@ function evidence(sourceId, category, rawValue, overrides = {}) {
   return { ...defaults, ...overrides };
 }
 
-function normalize(api, record, kickoff = kickoffIso) {
-  return api.normalizeEvidenceRecord(record, { kickoffIso: kickoff });
+function normalize(api, record, kickoff = kickoffIso, context = {}) {
+  return api.normalizeEvidenceRecord(record, { kickoffIso: kickoff, ...context });
 }
 
 test('source policies are explicit and differ by evidence category', () => {
@@ -98,6 +98,18 @@ test('official team evidence must use the verified domain for the claimed club',
     'https://www.buccaneers.com/news/player-availability'), true);
   assert.equal(api.isTrustedSource('availability', 'team_official',
     'https://www.buccaneers.com.evil.example/news/player-availability'), false);
+});
+
+test('official team evidence must match the target team, not merely any official team domain', () => {
+  const api = registry();
+  const wrongTeam = normalize(api, evidence('team_official', 'availability', {
+    status: 'active',
+  }, {
+    sourceUrl: 'https://www.packers.com/news/player-availability',
+    teamCode: 'GB',
+  }), kickoffIso, { targetTeamCode: 'TB' });
+  assert.equal(wrongTeam.scopeStatus, 'mismatch');
+  assert.equal(wrongTeam.pregameEligible, false);
 });
 
 test('normalized source manifests preserve category, role, domain, discovery and verification provenance', () => {
@@ -287,6 +299,19 @@ test('an approved fallback is explicit and records why the primary source was un
   assert.equal(result.fallbackUsed, true);
   assert.equal(result.fallbackReason, 'primary_feed_unavailable');
   assert.equal(result.selectedSource.sourceId, 'espn');
+});
+
+test('an unapproved source cannot be promoted as a fallback when the primary is unavailable', () => {
+  const api = registry();
+  const result = api.reconcileEvidence({
+    category: 'availability',
+    kickoffIso,
+    unavailableSources: [{ sourceId: 'nfl_official', reason: 'primary_feed_unavailable' }],
+    records: [normalize(api, evidence('nflverse', 'availability', { status: 'active' }))],
+  });
+  assert.equal(result.status, 'insufficient_evidence');
+  assert.equal(result.value, null);
+  assert.equal(result.reviewRequired, true);
 });
 
 test('no reliable source produces insufficient evidence rather than a guessed value', () => {
