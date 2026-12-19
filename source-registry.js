@@ -305,8 +305,15 @@ function normalizeEvidenceRecord(record, context = {}) {
   const sourceRole = input.sourceRole || inferredRole;
   const fallbackReason = String(input.fallbackReason || '').trim();
   const unavailablePrimarySourceId = String(input.unavailablePrimarySourceId || '').trim();
+  const unavailablePrimarySourceIds = Array.isArray(input.unavailablePrimarySourceIds)
+    ? input.unavailablePrimarySourceIds.map(value => String(value || '').trim()).filter(Boolean)
+    : (unavailablePrimarySourceId ? [unavailablePrimarySourceId] : []);
+  const targetTeamCode = context.targetTeamCode || input.teamCode || input.team || null;
+  const applicablePrimarySources = (policy?.primarySources || []).filter(sourceId =>
+    sourceId !== 'team_official' || Boolean(targetTeamCode));
   const fallbackContextValid = sourceRole !== 'fallback' ||
-    (Boolean(fallbackReason) && Boolean(policy?.primarySources?.includes(unavailablePrimarySourceId)));
+    (Boolean(fallbackReason) && applicablePrimarySources.length > 0 &&
+      applicablePrimarySources.every(sourceId => unavailablePrimarySourceIds.includes(sourceId)));
   const sourceRoleValid = roleAllowed(category, sourceId, sourceRole) && fallbackContextValid;
   const sourceTimestamp = input.sourceTimestamp != null && input.sourceTimestamp !== ''
     ? input.sourceTimestamp
@@ -554,19 +561,27 @@ function reconcileEvidence({
 
   const unavailable = new Map((Array.isArray(unavailableSources) ? unavailableSources : [])
     .map(item => [item.sourceId, item.reason || 'primary_unavailable']));
-  const fallback = trusted.find(record => policy?.fallbackSources.includes(record.sourceId) &&
-    policy.primarySources.some(sourceId => unavailable.has(sourceId)));
-  if (fallback) {
-    const unavailablePrimary = policy.primarySources.find(sourceId => unavailable.has(sourceId));
-    const fallbackReason = unavailable.get(unavailablePrimary);
+  const applicablePrimarySources = policy.primarySources.filter(sourceId =>
+    sourceId !== 'team_official' || Boolean(targetTeamCode));
+  const unavailablePrimarySources = applicablePrimarySources
+    .filter(sourceId => unavailable.has(sourceId))
+    .map(sourceId => ({ sourceId, reason: unavailable.get(sourceId) }));
+  const allPrimaryUnavailable = applicablePrimarySources.length > 0 &&
+    unavailablePrimarySources.length === applicablePrimarySources.length;
+  const fallback = trusted.find(record => policy?.fallbackSources.includes(record.sourceId));
+  if (fallback && allPrimaryUnavailable) {
+    const fallbackReason = unavailablePrimarySources[0]?.reason || null;
+    const unavailablePrimarySourceIds = unavailablePrimarySources.map(item => item.sourceId);
     const selectedSource = {
       ...fallback, sourceRole: 'fallback', fallbackReason,
-      unavailablePrimarySourceId: unavailablePrimary,
+      unavailablePrimarySourceId: unavailablePrimarySourceIds[0] || null,
+      unavailablePrimarySourceIds, fallbackReasons: unavailablePrimarySources,
     };
     return {
       status: 'fallback_used', value: fallback.rawValue, selectedSource,
       records: normalized, conflicts: [], independentSourceCount,
       reviewRequired: false, fallbackUsed: true, fallbackReason,
+      fallbackReasons: unavailablePrimarySources,
     };
   }
 
