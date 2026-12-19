@@ -4,6 +4,7 @@ const crypto = require('crypto');
 const G = require('./gaps');
 const News = require('./player-news-search');
 const Adjudication = require('./player-adjudication');
+const SourceRegistry = require('./source-registry');
 
 const TEAM_BY_HEADING = Object.fromEntries(Object.entries(Adjudication.TEAM_NAMES)
   .flatMap(([team, names]) => names.map(name => [normalizeName(name), team])));
@@ -41,6 +42,10 @@ function officialInactiveIntegrityPayload(report) {
   return JSON.stringify({
     source: report.source, url: report.url, title: report.title,
     sourceSha256: report.sourceSha256,
+    discoveryProvider: report.discoveryProvider || null,
+    discoveryQuery: report.discoveryQuery || null,
+    discoveredAt: report.discoveredAt || null,
+    discoveryPublishedAt: report.discoveryPublishedAt || null,
     week: Number(report.week), homeTeam: teams[0], awayTeam: teams[1],
     publishedAt: report.publishedAt, fetchedAt: report.fetchedAt,
     inactiveByTeam, inactiveCounts,
@@ -58,7 +63,39 @@ function parseListItem(value) {
   return item;
 }
 
-function parseOfficialInactiveReport({ html, finalUrl, week, homeTeam, awayTeam, kickoffIso, fetchedAt, publishedAt }) {
+function extractPublisherPublishedAt(html) {
+  const raw = String(html || '');
+  const readAttribute = (tag, name) => {
+    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const match = tag.match(new RegExp('\\b' + escaped + '\\s*=\\s*["\\']([^"\\']+)["\\']', 'i'));
+    return match ? match[1].trim() : null;
+  };
+  for (const match of raw.matchAll(/<meta\\b[^>]*>/gi)) {
+    const tag = match[0];
+    const key = (readAttribute(tag, 'property') || readAttribute(tag, 'name') ||
+      readAttribute(tag, 'itemprop') || '').toLowerCase();
+    if (!['article:published_time', 'datepublished', 'date_published', 'pubdate', 'publishdate'].includes(key)) continue;
+    const value = readAttribute(tag, 'content');
+    const parsed = SourceRegistry.parseIsoTimestamp(value);
+    if (Number.isFinite(parsed)) return new Date(parsed).toISOString();
+  }
+  for (const match of raw.matchAll(/<time\\b[^>]*>/gi)) {
+    const value = readAttribute(match[0], 'datetime');
+    const parsed = SourceRegistry.parseIsoTimestamp(value);
+    if (Number.isFinite(parsed)) return new Date(parsed).toISOString();
+  }
+  const jsonLd = raw.match(/"datePublished"\\s*:\\s*"([^"]+)"/i);
+  if (jsonLd) {
+    const parsed = SourceRegistry.parseIsoTimestamp(jsonLd[1]);
+    if (Number.isFinite(parsed)) return new Date(parsed).toISOString();
+  }
+  return null;
+}
+
+function parseOfficialInactiveReport({
+  html, finalUrl, week, homeTeam, awayTeam, kickoffIso, fetchedAt,
+  discoveryPublishedAt, discoveryProvider = 'google_news_rss', discoveryQuery = null, discoveredAt = null,
+}) {
   const host = (() => { try { return new URL(finalUrl).hostname.toLowerCase().replace(/^www\./, ''); } catch { return ''; } })();
   if (host !== 'nfl.com' && !host.endsWith('.nfl.com')) return { ok: false, reason: 'not_official_nfl_host' };
   const source = String(html || '').replace(/<script[\s\S]*?<\/script>/gi, ' ')
@@ -70,13 +107,20 @@ function parseOfficialInactiveReport({ html, finalUrl, week, homeTeam, awayTeam,
   if (!new RegExp('\\bweek\\s+' + Number(week) + '\\b', 'i').test(title + ' ' + plain.slice(0, 12000))) {
     return { ok: false, reason: 'wrong_or_unverified_week' };
   }
-  const kickoff = Date.parse(kickoffIso || '');
-  const fetched = Date.parse(fetchedAt || '');
-  const published = Date.parse(publishedAt || '');
+  const kickoff = SourceRegistry.parseIsoTimestamp(kickoffIso);
+  const fetched = SourceRegistry.parseIsoTimestamp(fetchedAt);
+  const publisherPublishedAt = extractPublisherPublishedAt(html);
+  const published = SourceRegistry.parseIsoTimestamp(publisherPublishedAt);
   if (!Number.isFinite(kickoff) || !Number.isFinite(fetched) || fetched >= kickoff) {
     return { ok: false, reason: 'not_fetched_before_kickoff' };
   }
-  if (!Number.isFinite(published) || new Date(published).getUTCFullYear() !== 2026 || published >= kickoff) {
+  if (!Number.isFinite(published)) {
+    return { ok: false, reason: 'missing_or_invalid_publisher_timestamp' };
+  }
+  if (published > fetched) {
+    return { ok: false, reason: 'publisher_timestamp_after_retrieval' };
+  }
+  if (new Date(published).getUTCFullYear() !== 2026 || published >= kickoff) {
     return { ok: false, reason: 'not_a_2026_published_before_kickoff_report' };
   }
 
@@ -111,10 +155,18 @@ function parseOfficialInactiveReport({ html, finalUrl, week, homeTeam, awayTeam,
     inactiveByTeam[heading.team] = unique;
     inactiveDisplayNamesByTeam[heading.team] = uniqueDisplayNames;
   }
-  const sourceSha256 = crypto.createHash('sha256').update(source).digest('hex');
+  const sourceSha256 = crypto.createHash('sha256').update(String(html || '')).digest('hex');
+  const discoveryPublished = SourceRegistry.parseIsoTimestamp(discoveryPublishedAt);
   const report = {
     ok: true, complete: true, source: 'NFL.com official game-day inactive report',
-    title, url: finalUrl, publishedAt: new Date(published).toISOString(), fetchedAt: new Date(fetched).toISOString(), sourceSha256,
+    sourceId: 'nfl_official', category: 'availability', sourceRole: 'primary',
+    title, url: finalUrl, sourceUrl: finalUrl,
+    sourceTimestamp: new Date(published).toISOString(),
+    publishedAt: new Date(published).toISOString(),
+    fetchedAt: new Date(fetched).toISOString(), retrievedAt: new Date(fetched).toISOString(),
+    discoveryProvider, discoveryQuery, discoveredAt,
+    discoveryPublishedAt: Number.isFinite(discoveryPublished) ? new Date(discoveryPublished).toISOString() : null,
+    sourceSha256, contentSha256: sourceSha256, contentFetched: true,
     week: Number(week), homeTeam: String(homeTeam).toUpperCase(), awayTeam: String(awayTeam).toUpperCase(),
     inactiveByTeam, inactiveDisplayNamesByTeam,
     inactiveCounts: Object.fromEntries(Object.entries(inactiveByTeam).map(([team, names]) => [team, names.length])),
