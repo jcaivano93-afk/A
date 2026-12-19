@@ -526,12 +526,29 @@ test('a manifest cannot label a source as fallback without a reason and unavaila
   assert.equal(explicitFallback.pregameEligible, true);
 });
 
+test('fallback is not used while another applicable primary source remains unverified', () => {
+  const api = registry();
+  const result = api.reconcileEvidence({
+    category: 'availability', kickoffIso, targetTeamCode: 'TB',
+    unavailableSources: [{ sourceId: 'nfl_official', reason: 'league_report_unavailable' }],
+    records: [normalize(api, evidence('espn', 'availability', { status: 'questionable' }))],
+  });
+  assert.equal(result.status, 'insufficient_evidence');
+  assert.equal(result.value, null);
+  assert.equal(result.fallbackUsed, false);
+  assert.equal(result.reviewRequired, true);
+});
+
 test('an approved fallback is explicit and records why the primary source was unavailable', () => {
   const api = registry();
   const result = api.reconcileEvidence({
     category: 'availability',
     kickoffIso,
-    unavailableSources: [{ sourceId: 'nfl_official', reason: 'primary_feed_unavailable' }],
+    targetTeamCode: 'TB',
+    unavailableSources: [
+      { sourceId: 'nfl_official', reason: 'primary_feed_unavailable' },
+      { sourceId: 'team_official', reason: 'team_report_unavailable' },
+    ],
     records: [normalize(api, evidence('espn', 'availability', { status: 'questionable' }))],
   });
   assert.equal(result.status, 'fallback_used');
@@ -541,6 +558,11 @@ test('an approved fallback is explicit and records why the primary source was un
   assert.equal(result.selectedSource.sourceRole, 'fallback');
   assert.equal(result.selectedSource.fallbackReason, 'primary_feed_unavailable');
   assert.equal(result.selectedSource.unavailablePrimarySourceId, 'nfl_official');
+  assert.deepEqual(result.selectedSource.unavailablePrimarySourceIds, ['nfl_official', 'team_official']);
+  assert.deepEqual(result.selectedSource.fallbackReasons, [
+    { sourceId: 'nfl_official', reason: 'primary_feed_unavailable' },
+    { sourceId: 'team_official', reason: 'team_report_unavailable' },
+  ]);
 });
 
 test('an unapproved source cannot be promoted as a fallback when the primary is unavailable', () => {
