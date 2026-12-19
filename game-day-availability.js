@@ -435,13 +435,21 @@ async function resolveGameDayAvailability({ game, week, audits, rosterRows, kick
         discoveryQuery: actualQuery, discoveredAt: new Date(now).toISOString() });
       if (!report.ok) continue;
       G.recordSearch({ gameId, query: queryKey, gsisId: null, resultUrl: report.url,
-        sources: [{ kind: 'official_game_day_inactives', report }], publishedAt: item.publishedAt,
+        sources: [{ kind: 'official_game_day_inactives', report }],
+        publishedAt: report.publishedAt,
+        discoveryProvider: report.discoveryProvider,
+        discoveryQuery: report.discoveryQuery,
+        discoveredAt: report.discoveredAt,
+        discoveryPublishedAt: report.discoveryPublishedAt,
         kickoffIso, accepted: true });
       return { searched: true, cached: false, ...applyOfficialInactiveReport({ audits, rosterRows, report, game, kickoffIso }) };
     }
     G.recordSearch({ gameId, query: queryKey, resultUrl: results[0]?.url || null,
-      sources: results.map(item => ({ title: item.title, url: item.url, publishedAt: item.publishedAt })),
-      publishedAt: results[0]?.publishedAt || null, kickoffIso, accepted: false,
+      sources: results.map(item => ({ title: item.title, url: item.url, discoveryPublishedAt: item.publishedAt })),
+      publishedAt: null, discoveryProvider: 'google_news_rss',
+      discoveryQuery: actualQuery, discoveredAt: new Date(now).toISOString(),
+      discoveryPublishedAt: results[0]?.publishedAt || null,
+      kickoffIso, accepted: false,
       rejectReason: results.length ? 'no_complete_official_pre_kickoff_inactive_report' : 'no_official_nfl_inactives_article_found' });
     return { searched: true, cached: false, confirmedActive: 0, confirmedInactive: 0,
       reason: results.length ? 'no_complete_official_report' : 'no_official_article_found' };
