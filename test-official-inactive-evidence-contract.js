@@ -44,10 +44,18 @@ const baseReport = {
 };
 baseReport.reportSha256 = GameDay.computeOfficialInactiveReportSha256(baseReport);
 const game = { gameId: 'game-1', week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso };
-const player = { gsis_id: 'gsis-10', name: 'Drake London', team: 'ATL' };
-const rosterRows = [
-  { gsis_id: 'gsis-10', full_name: 'Drake London', team: 'ATL', season: 2026, week: 15, status: 'ACT' },
-];
+function espnRosterRow({ gsis_id, espn_id, full_name, team = 'ATL', status = 'ACT' }) {
+  const teamId = team === 'ATL' ? '1' : '27';
+  return { gsis_id, espn_id, full_name, team, season: 2026, week: 15, status,
+    rosterGroup: status === 'ACT' ? 'offense' : 'injuredReserveOrOut',
+    identityMappingStatus: 'unique_registry_crosswalk',
+    source: 'ESPN NFL team roster API',
+    sourceUrl: `https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/${teamId}/roster?limit=500`,
+    sourceTimestamp: '2026-12-20T16:59:00.000Z', fetchedAt: '2026-12-20T17:00:00.000Z',
+    sourceTeamId: teamId, sourceTeam: team };
+}
+const player = { gsis_id: 'gsis-10', espn_id: 'espn-10', name: 'Drake London', team: 'ATL' };
+const rosterRows = [espnRosterRow({ gsis_id: 'gsis-10', espn_id: 'espn-10', full_name: 'Drake London' })];
 
 test('explicit official inactive listing is verified out evidence matched through the weekly roster identity', () => {
   const result = reconcile({ report: baseReport, game, player, rosterRows });
@@ -121,10 +129,10 @@ test('report for a different week or team pairing cannot be applied to the playe
 
 test('ambiguous weekly-roster name match without a unique GSIS identity requires review', () => {
   const result = reconcile({
-    report: baseReport, game, player: { name: 'Drake London', team: 'ATL' },
+    report: baseReport, game, player: { gsis_id: 'gsis-10', espn_id: 'espn-10', name: 'Drake London', team: 'ATL' },
     rosterRows: [
       ...rosterRows,
-      { gsis_id: 'gsis-11', full_name: 'Drake London', team: 'ATL', season: 2026, week: 15, status: 'ACT' },
+      espnRosterRow({ gsis_id: 'gsis-11', espn_id: 'espn-11', full_name: 'Drake London' }),
     ],
   });
   assert.equal(result.status, 'unknown');
@@ -220,11 +228,11 @@ test('reconciliation independently rejects forged complete reports with undersiz
 test('a name-only inactive listing cannot mark duplicate-name roster identities out even with GSIS IDs', () => {
   const duplicateRoster = [
     ...rosterRows,
-    { gsis_id: 'gsis-11', full_name: 'Drake London', team: 'ATL', season: 2026, week: 15, status: 'ACT' },
+    espnRosterRow({ gsis_id: 'gsis-11', espn_id: 'espn-11', full_name: 'Drake London' }),
   ];
   for (const id of ['gsis-10', 'gsis-11']) {
     const result = reconcile({ report: baseReport, game,
-      player: { gsis_id: id, name: 'Drake London', team: 'ATL' }, rosterRows: duplicateRoster });
+      player: { gsis_id: id, espn_id: id === 'gsis-10' ? 'espn-10' : 'espn-11', name: 'Drake London', team: 'ATL' }, rosterRows: duplicateRoster });
     assert.equal(result.status, 'unknown');
     assert.equal(result.evidenceStatus, 'ambiguous_player_match');
     assert.equal(result.reviewRequired, true);
