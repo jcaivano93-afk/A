@@ -61,7 +61,7 @@ test('explicit official inactive listing is verified out evidence matched throug
   const result = reconcile({ report: baseReport, game, player, rosterRows });
   assert.equal(result.status, 'out');
   assert.equal(result.evidenceStatus, 'verified_official_inactive');
-  assert.equal(result.matchedBy, 'gsis_roster_name');
+  assert.equal(result.matchedBy, 'espn_athlete_id_name_and_team_crosschecked_to_gsis');
   assert.equal(result.sourceUrl, baseReport.url);
   assert.equal(result.sourceSha256, baseReport.sourceSha256);
 });
@@ -127,7 +127,7 @@ test('report for a different week or team pairing cannot be applied to the playe
   }
 });
 
-test('ambiguous weekly-roster name match without a unique GSIS identity requires review', () => {
+test('ambiguous ESPN roster name match without a unique player identity requires review', () => {
   const result = reconcile({
     report: baseReport, game, player: { gsis_id: 'gsis-10', espn_id: 'espn-10', name: 'Drake London', team: 'ATL' },
     rosterRows: [
@@ -138,6 +138,34 @@ test('ambiguous weekly-roster name match without a unique GSIS identity requires
   assert.equal(result.status, 'unknown');
   assert.equal(result.reviewRequired, true);
   assert.equal(result.evidenceStatus, 'ambiguous_player_match');
+});
+
+test('weekly nflverse roster rows cannot establish official inactive identity without fresh ESPN roster provenance', () => {
+  const legacyRows = [{ gsis_id: 'gsis-10', espn_id: 'espn-10', full_name: 'Drake London',
+    team: 'ATL', season: 2026, week: 15, status: 'ACT' }];
+  const result = reconcile({ report: baseReport, game, player, rosterRows: legacyRows });
+  assert.equal(result.status, 'unknown');
+  assert.equal(result.evidenceStatus, 'invalid_or_stale_independent_roster_source');
+});
+
+test('stale ESPN roster evidence cannot confirm either inactive identity or active-list omission', () => {
+  const staleRows = [espnRosterRow({ gsis_id: 'gsis-10', espn_id: 'espn-10', full_name: 'Drake London' })]
+    .map(row => ({ ...row, sourceTimestamp: '2026-12-20T16:00:00.000Z',
+      fetchedAt: '2026-12-20T16:05:00.000Z' }));
+  const result = reconcile({ report: baseReport, game, player, rosterRows: staleRows });
+  assert.equal(result.status, 'unknown');
+  assert.equal(result.evidenceStatus, 'invalid_or_stale_independent_roster_source');
+});
+
+test('conflicting ESPN athlete ID or ambiguous registry crosswalk cannot be resolved by name alone', () => {
+  for (const row of [
+    { ...rosterRows[0], espn_id: 'different-espn-id' },
+    { ...rosterRows[0], identityMappingStatus: 'ambiguous_registry_crosswalk' },
+  ]) {
+    const result = reconcile({ report: baseReport, game, player, rosterRows: [row] });
+    assert.equal(result.status, 'unknown');
+    assert.equal(result.evidenceStatus, 'roster_identity_mismatch');
+  }
 });
 
 test('official omission cannot silently erase conflicting primary injury out status', () => {
