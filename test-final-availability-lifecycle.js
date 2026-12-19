@@ -3,6 +3,25 @@ const assert = require('node:assert/strict');
 process.env.VERCEL = '1';
 const A = require('./automation');
 
+function validSourceRefresh(kickoffIso) {
+  const fetchedAt = new Date().toISOString();
+  const sourceTimestamp = new Date(Date.parse(fetchedAt) - 30000).toISOString();
+  const teamSource = (team, teamId) => ({
+    source: 'ESPN NFL team roster API', team, teamId,
+    url: `https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/${teamId}/roster?limit=500`,
+    sourceTimestamp, fetchedAt, season: 2026, rosterCount: 60, activeRosterCount: 50,
+    sha256: 'a'.repeat(64), bytes: 120000,
+  });
+  return { ok: true, validated: true, fetchedAt,
+    independentRoster: { ok: true, validated: true, source: 'ESPN NFL team roster API',
+      teamsUrl: 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams',
+      directoryFetchedAt: fetchedAt, directorySha256: 'b'.repeat(64), directoryBytes: 12000,
+      season: 2026, teamCount: 32, targetTeams: ['TB','NO'],
+      teamSources: [teamSource('TB','27'), teamSource('NO','18')],
+      rosterCount: 120, freshnessWindowMinutes: 90 },
+  };
+}
+
 (async () => {
   const gameId = 'test-final-availability-after-freeze-2026';
   const kickoffIso = new Date(Date.now() + 20 * 60 * 1000).toISOString();
@@ -12,7 +31,7 @@ const A = require('./automation');
   const frozenBefore = A.frozenEntry(gameId);
   let adjudications = 0;
   const result = await A.runPreKickoff({
-    scheduleByGame: { [gameId]: { game_id: gameId, week: 15, kickoff_iso: kickoffIso,
+    scheduleByGame: { [gameId]: { game_id: gameId, week: 15, season: 2026, kickoff_iso: kickoffIso,
       home_team: 'TB', away_team: 'NO' } },
     adjudicateFinalAvailability: async ({ game, gameId: targetId }) => {
       adjudications++;
@@ -20,7 +39,7 @@ const A = require('./automation');
       assert.equal(game.kickoff_iso, kickoffIso);
       return {
         checkedAt: new Date().toISOString(),
-        sourceRefresh: { ok: true, validated: true, fetchedAt: new Date().toISOString() },
+        sourceRefresh: validSourceRefresh(kickoffIso),
         players: [{ gsisId: 'player-final-1', status: 'questionable', eligible: false,
           reason: 'unresolved_questionable' }],
       };
@@ -61,9 +80,10 @@ const A = require('./automation');
   const invalidKickoff = new Date(Date.now() + 20 * 60 * 1000).toISOString();
   A.freeze(invalidId, originalPick, 'pre-kickoff');
   await assert.rejects(A.runPreKickoff({
-    scheduleByGame: { [invalidId]: { game_id: invalidId, week: 15, kickoff_iso: invalidKickoff } },
+    scheduleByGame: { [invalidId]: { game_id: invalidId, week: 15, kickoff_iso: invalidKickoff,
+      home_team: 'TB', away_team: 'NO' } },
     adjudicateFinalAvailability: async () => ({ checkedAt: new Date().toISOString(),
-      sourceRefresh: { ok: true, validated: false }, players: [] }),
+      sourceRefresh: { ok: true, validated: true }, players: [] }),
   }, invalidId), /lacks a fresh, validated pre-kickoff source refresh/);
   assert.equal(A.finalAvailabilityForGame(invalidId), null,
     'invalid or stale source refresh must never create a completed final availability record');
@@ -73,13 +93,14 @@ const A = require('./automation');
   A.freeze(retryId, originalPick, 'pre-kickoff');
   let retryCalls = 0;
   const retryContext = {
-    scheduleByGame: { [retryId]: { game_id: retryId, week: 15, kickoff_iso: retryKickoff } },
+    scheduleByGame: { [retryId]: { game_id: retryId, week: 15, season: 2026, kickoff_iso: retryKickoff,
+      home_team: 'TB', away_team: 'NO' } },
     adjudicateFinalAvailability: async () => {
       retryCalls++;
       if (retryCalls === 1) return { checkedAt: new Date().toISOString(),
         sourceRefresh: { ok: true, validated: false }, players: [] };
       return { checkedAt: new Date().toISOString(),
-        sourceRefresh: { ok: true, validated: true },
+        sourceRefresh: validSourceRefresh(retryKickoff),
         players: [{ gsisId: 'player-final-1', status: 'out', eligible: false, reason: 'confirmed_out' }] };
     },
   };
