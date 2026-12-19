@@ -118,6 +118,12 @@ test('doubtful status remains an exclusion even when an official article says th
   assert.equal(result.cleared, false);
   assert.equal(result.status, 'confirmed_out');
   assert.equal(result.decision, 'exclude');
+  const applied = A.applyAdjudication({ ...doubtfulAudit }, result);
+  assert.equal(applied.hardOut, true);
+  assert.equal(applied.injury.status, 'doubtful',
+    'the original doubtful designation remains visible rather than being rewritten as an official OUT report');
+  assert.equal(applied.injury.playable, false);
+  assert.equal(applied.decision, 'exclude');
 });
 
 test('official out report overrides a positive eligibility record', () => {
