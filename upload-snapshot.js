@@ -16,6 +16,42 @@ if (!fs.existsSync(bundle) || !fs.existsSync(path.join(ROOT, 'manifest.json'))) 
   if (!fs.existsSync(rawData)) throw new Error('Validated raw-data archive is missing. Run npm run pack:data first.');
   // Upload the shared immutable source-data archive first, then each game-specific
   // evidence manifest, and only afterward persist automation state that references them.
+  // Preserve exact NFL publisher HTML as a separate private, immutable, content-addressed object.
+  // The cached search log stores only its reference; the per-game evidence archive stores that reference.
+  const gapsStatePath = path.join(STATE, 'gaps-state.json');
+  if (fs.existsSync(gapsStatePath)) {
+    const gapsState = JSON.parse(fs.readFileSync(gapsStatePath, 'utf8'));
+    const sourceRefs = new Map();
+    for (const row of gapsState.searchLog || []) {
+      for (const source of row.sources || []) {
+        const report = source.kind === 'official_game_day_inactives' ? source.report : null;
+        const ref = report?.sourceArtifact;
+        if (!ref) continue;
+        if (ref.schemaVersion !== 1 || !/^[a-f0-9]{64}$/.test(String(ref.sha256 || '')) ||
+            !Number.isInteger(Number(ref.bytes)) || Number(ref.bytes) <= 0 ||
+            ref.pathname !== `gridiron-edge/game-day-source/${ref.sha256}.html` ||
+            report.sourceSha256 !== ref.sha256) {
+          throw new Error(`Invalid immutable NFL source artifact reference for ${row.gameId || 'unknown game'}.`);
+        }
+        sourceRefs.set(ref.pathname, ref);
+      }
+    }
+    for (const ref of sourceRefs.values()) {
+      const file = path.join(STATE, 'game-day-source', ref.sha256 + '.html');
+      if (!fs.existsSync(file)) {
+        if (ref.workflowRunId && String(ref.workflowRunId) === String(process.env.GITHUB_RUN_ID))
+          throw new Error(`New NFL source artifact is missing for ${ref.sha256}.`);
+        continue; // An older content-addressed object is already durable in private Blob.
+      }
+      const body = fs.readFileSync(file);
+      const digest = crypto.createHash('sha256').update(body).digest('hex');
+      if (body.length !== Number(ref.bytes) || digest !== ref.sha256)
+        throw new Error(`Staged NFL source artifact failed independent digest verification: ${ref.pathname}`);
+      await put(ref.pathname, body, { access: 'private', token, addRandomSuffix: false,
+        allowOverwrite: false, contentType: ref.contentType || 'text/html; charset=utf-8', cacheControlMaxAge: 60 });
+      console.log(`Uploaded immutable NFL source artifact ${ref.pathname} (${body.length} bytes).`);
+    }
+  }
   const automationStatePath = path.join(STATE, 'automation-state.json');
   if (fs.existsSync(automationStatePath)) {
     const automationState = JSON.parse(fs.readFileSync(automationStatePath, 'utf8'));
@@ -72,42 +108,6 @@ if (!fs.existsSync(bundle) || !fs.existsSync(path.join(ROOT, 'manifest.json'))) 
       await put(pathname, item.body, { access: 'private', token, addRandomSuffix: false,
         allowOverwrite: false, contentType: 'application/gzip', cacheControlMaxAge: 60 });
       console.log(`Uploaded immutable pregame evidence ${pathname} (${(item.body.length / 1024).toFixed(1)} KB).`);
-    }
-  }
-  // Preserve exact NFL publisher HTML as a separate private, immutable, content-addressed object.
-  // The cached search log stores only its reference; the per-game evidence archive stores that reference.
-  const gapsStatePath = path.join(STATE, 'gaps-state.json');
-  if (fs.existsSync(gapsStatePath)) {
-    const gapsState = JSON.parse(fs.readFileSync(gapsStatePath, 'utf8'));
-    const sourceRefs = new Map();
-    for (const row of gapsState.searchLog || []) {
-      for (const source of row.sources || []) {
-        const report = source.kind === 'official_game_day_inactives' ? source.report : null;
-        const ref = report?.sourceArtifact;
-        if (!ref) continue;
-        if (ref.schemaVersion !== 1 || !/^[a-f0-9]{64}$/.test(String(ref.sha256 || '')) ||
-            !Number.isInteger(Number(ref.bytes)) || Number(ref.bytes) <= 0 ||
-            ref.pathname !== `gridiron-edge/game-day-source/${ref.sha256}.html` ||
-            report.sourceSha256 !== ref.sha256) {
-          throw new Error(`Invalid immutable NFL source artifact reference for ${row.gameId || 'unknown game'}.`);
-        }
-        sourceRefs.set(ref.pathname, ref);
-      }
-    }
-    for (const ref of sourceRefs.values()) {
-      const file = path.join(STATE, 'game-day-source', ref.sha256 + '.html');
-      if (!fs.existsSync(file)) {
-        if (ref.workflowRunId && String(ref.workflowRunId) === String(process.env.GITHUB_RUN_ID))
-          throw new Error(`New NFL source artifact is missing for ${ref.sha256}.`);
-        continue; // An older content-addressed object is already durable in private Blob.
-      }
-      const body = fs.readFileSync(file);
-      const digest = crypto.createHash('sha256').update(body).digest('hex');
-      if (body.length !== Number(ref.bytes) || digest !== ref.sha256)
-        throw new Error(`Staged NFL source artifact failed independent digest verification: ${ref.pathname}`);
-      await put(ref.pathname, body, { access: 'private', token, addRandomSuffix: false,
-        allowOverwrite: false, contentType: ref.contentType || 'text/html; charset=utf-8', cacheControlMaxAge: 60 });
-      console.log(`Uploaded immutable NFL source artifact ${ref.pathname} (${body.length} bytes).`);
     }
   }
   const files = [
