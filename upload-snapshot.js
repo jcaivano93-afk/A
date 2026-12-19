@@ -94,7 +94,8 @@ if (!fs.existsSync(bundle) || !fs.existsSync(path.join(ROOT, 'manifest.json'))) 
     const body = fs.readFileSync(file);
     await put(pathname, body, { access: 'private', token, addRandomSuffix: false,
       allowOverwrite: true, contentType, cacheControlMaxAge: 60 });
-    console.log(`Uploaded ${pathname} (${(body.length / 1024 / 1024).toFixed(2)} MB).`);
+    const sha256 = crypto.createHash('sha256').update(body).digest('hex');
+    console.log(`Uploaded ${pathname} (${body.length} bytes; ${(body.length / 1024 / 1024).toFixed(2)} MB; sha256 ${sha256}).`);
   }
   console.log(`Uploaded ${files.length} objects (one compressed snapshot plus durable state).`);
 })().catch(err => { console.error(err); process.exit(1); });
