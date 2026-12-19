@@ -87,7 +87,8 @@ function auditPlayer({ player, studyPlayer, snapsByGame = {}, rosterHistory = []
 
   return {
     gsis_id: id, name: queryName, position: player.position || studyPlayer?.position || null,
-    team: currentTeam, week: Number(week), gamesInStudy: games.length,
+    team: currentTeam, espn_id: String(currentRoster.espn_id || playersByGsis[id]?.espn_id || '') || null,
+    week: Number(week), gamesInStudy: games.length,
     lastAppearanceWeek: priorWeek, appearanceGapWeeks: gap,
     recentSnapShare: recentShare, earlierSnapShare: earlierShare,
     depthRank: depthRank == null ? null : Number(depthRank),
