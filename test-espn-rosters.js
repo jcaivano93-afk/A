@@ -33,7 +33,7 @@ function roster(team = 'TB', teamId = '27', athletes = null, overrides = {}) {
   };
 }
 function playersByGsis() {
-  return { 'gsis-123': { espn_id: '12345', full_name: 'Test Player', team: 'TB' } };
+  return { 'gsis-123': { espn_id: '12345', display_name: 'Test Player', latest_team: 'TB' } };
 }
 
 test('ESPN team directory requires exactly one identity for every NFL team', () => {
@@ -103,6 +103,23 @@ test('ambiguous or missing GSIS-to-ESPN mappings remain explicitly unresolved', 
   });
   assert.equal(missing[0].gsis_id, null);
   assert.equal(missing[0].identityMappingStatus, 'missing_registry_crosswalk');
+});
+
+test('GSIS crosswalk is withheld when ESPN roster name or current team conflicts with the player registry', () => {
+  const wrongTeam = Rosters.normalizeTeamRoster(roster(), {
+    team: 'TB', teamId: '27', season: 2026, week: 16, kickoffIso, fetchedAt,
+    playersByGsis: { 'gsis-123': { espn_id: '12345', display_name: 'Test Player', latest_team: 'ATL' } },
+    sourceUrl: 'https://example.test/roster',
+  });
+  assert.equal(wrongTeam[0].gsis_id, null);
+  assert.equal(wrongTeam[0].identityMappingStatus, 'registry_team_mismatch');
+  const wrongName = Rosters.normalizeTeamRoster(roster(), {
+    team: 'TB', teamId: '27', season: 2026, week: 16, kickoffIso, fetchedAt,
+    playersByGsis: { 'gsis-123': { espn_id: '12345', display_name: 'Different Player', latest_team: 'TB' } },
+    sourceUrl: 'https://example.test/roster',
+  });
+  assert.equal(wrongName[0].gsis_id, null);
+  assert.equal(wrongName[0].identityMappingStatus, 'registry_name_mismatch');
 });
 
 test('live roster fetch resolves target teams from a complete ESPN directory and retains per-team source digests', async () => {
