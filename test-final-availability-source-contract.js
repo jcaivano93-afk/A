@@ -1,7 +1,7 @@
 'use strict';
 
 const assert = require('node:assert/strict');
-const { validateEspnFinalAvailability } = require('./final-availability-source-contract');
+const { validateEspnFinalAvailability, adjudicateFinalAvailability } = require('./final-availability-source-contract');
 
 const now = Date.parse('2026-12-19T18:00:00.000Z');
 const kickoffIso = '2026-12-19T18:30:00.000Z';
@@ -103,5 +103,54 @@ const noEspnIdentity = validateEspnFinalAvailability({ feed: validFeed, manifest
   game: { week: 16, season: 2026, home_team: 'TB', away_team: 'NO', kickoff_iso: kickoffIso }, now });
 assert.equal(noEspnIdentity.status, 'unknown', 'missing ESPN athlete ID cannot establish independent player identity');
 assert.equal(noEspnIdentity.eligible, false);
+
+const clearedActive = adjudicateFinalAvailability({
+  espnDecision: active, existingInjury: { status: 'available', playable: true },
+  existingReviewRequired: false, existingHardOut: false,
+});
+assert.deepEqual(clearedActive, { status: 'available', eligible: true,
+  reason: 'fresh_espn_active_and_existing_holds_cleared' });
+
+const activeWithHold = adjudicateFinalAvailability({
+  espnDecision: active, existingInjury: { status: 'available', playable: true },
+  existingReviewRequired: true, existingHardOut: false,
+});
+assert.equal(activeWithHold.status, 'unknown', 'fresh ESPN active cannot clear an existing verification hold');
+assert.equal(activeWithHold.eligible, false);
+
+const doubtfulDecision = validateEspnFinalAvailability({
+  feed: feed({ entries: [entry('ESPN-101', 'Doubtful')] }),
+  manifestSource: manifest(feed({ entries: [entry('ESPN-101', 'Doubtful')] })), player,
+  game: { week: 16, season: 2026, home_team: 'TB', away_team: 'NO', kickoff_iso: kickoffIso }, now,
+});
+assert.equal(adjudicateFinalAvailability({ espnDecision: doubtfulDecision,
+  existingInjury: { status: 'out', report: 'Doubtful', playable: false },
+  existingReviewRequired: false, existingHardOut: true }).status, 'unknown',
+'doubtful remains unresolved even when the legacy audit represented it as hard-out');
+
+const conflictingOut = adjudicateFinalAvailability({
+  espnDecision: { status: 'out', eligible: false, reason: 'espn_reports_out' },
+  existingInjury: { status: 'out', report: 'Out', playable: false },
+  existingReviewRequired: true, existingHardOut: true,
+  officialInactive: { status: 'unknown', reason: 'source_conflict',
+    conflicts: [{ source: 'nflverse', status: 'out', officialStatus: 'not_listed_on_inactive_report' }] },
+});
+assert.equal(conflictingOut.status, 'unknown', 'conflicting source evidence must remain unresolved');
+assert.equal(conflictingOut.eligible, false);
+
+const officialInactiveDecision = adjudicateFinalAvailability({
+  espnDecision: active, existingInjury: { status: 'questionable', playable: null },
+  existingReviewRequired: true, existingHardOut: false,
+  officialInactive: { status: 'out', evidenceStatus: 'verified_official_inactive' },
+});
+assert.equal(officialInactiveDecision.status, 'out',
+  'verified official NFL inactive evidence remains the strongest game-day exclusion');
+assert.equal(officialInactiveDecision.eligible, false);
+
+const primaryOutDecision = adjudicateFinalAvailability({
+  espnDecision: absent, existingInjury: { status: 'out', report: 'Out', playable: false },
+  existingReviewRequired: false, existingHardOut: true,
+});
+assert.equal(primaryOutDecision.status, 'out');
 
 console.log('PASS final ESPN availability source contract fail-closed cases');
