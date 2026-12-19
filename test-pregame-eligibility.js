@@ -52,7 +52,7 @@ const evidence = { ok: true, validated: true, source: 'NFL.com official injury r
   targetTeams: ['TB','NO'], teamCoverage: { TB: 90, NO: 90 } };
 assert.equal(G.validateRefreshEvidence(evidence, { kickoffIso, targetWeek: 15, now }).ok, true);
 assert.throws(() => G.validateRefreshEvidence(null, { kickoffIso, targetWeek: 15, now }), /not completed and validated/);
-assert.throws(() => G.validateRefreshEvidence({ ...evidence, fetchedAt: '2026-12-20T14:00:00.000Z' }, { kickoffIso, targetWeek: 15, now }), /stale/);
+assert.throws(() => G.validateRefreshEvidence({ ...evidence, sourceTimestamp: '2026-12-20T14:00:00.000Z', fetchedAt: '2026-12-20T14:00:00.000Z' }, { kickoffIso, targetWeek: 15, now }), /stale/);
 assert.throws(() => G.validateRefreshEvidence({ ...evidence, fetchedAt: '2026-12-20T18:01:00.000Z' }, { kickoffIso, targetWeek: 15, now }), /future/);
 assert.throws(() => G.validateRefreshEvidence({ ...evidence, fetchedAt: kickoffIso }, { kickoffIso, targetWeek: 15, now: Date.parse('2026-12-20T18:01:00.000Z') }), /at or after kickoff/);
 assert.throws(() => G.validateRefreshEvidence({ ...evidence, rows: 0 }, { kickoffIso, targetWeek: 15, now }), /no validated rows/);
