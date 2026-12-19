@@ -51,12 +51,12 @@ const rosterRows = [
   { gsis_id: 'doubtful1', team: 'TB', season: 2026, week: 15, status: 'ACT', full_name: 'Player Doubtful' },
   { gsis_id: 'ina1', team: 'ATL', season: 2026, week: 15, status: 'INA', full_name: 'Player Inactive Roster' },
 ];
-const applied = Gameday.applyOfficialInactiveReport({ audits, rosterRows, report });
+const applied = Gameday.applyOfficialInactiveReport({ audits, rosterRows, report,\n  game: { week: 15, homeTeam: 'TB', awayTeam: 'ATL' }, kickoffIso });
 assert.equal(applied.applied, true);
 assert.equal(applied.confirmedInactive, 1);
 assert.equal(applied.confirmedActive, 2);
 assert.equal(audits[0].injury.status, 'out');
-assert.equal(audits[0].gameDayAvailability.status, 'inactive');
+assert.equal(audits[0].gameDayAvailability.status, 'out');
 assert.equal(audits[1].injury.status, 'available');
 assert.equal(audits[1].reviewRequired, false);
 assert.equal(audits[1].gameDayAvailability.status, 'active');
