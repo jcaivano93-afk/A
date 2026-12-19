@@ -263,6 +263,16 @@ test('source timestamp and retrieval timestamp remain distinct and are never sub
   assert.equal(record.availableAtCutoff, false);
   assert.equal(record.pregameEligible, false,
     'a page first retrieved after kickoff cannot be used in a blind prospective decision');
+
+  const impossibleOrdering = normalize(api, evidence('espn', 'player_identity', { name: 'Player A' }, {
+    sourceTimestamp: '2026-12-20T17:58:00.000Z',
+    retrievedAt: pregameIso,
+  }));
+  assert.equal(impossibleOrdering.sourceTimingStatus, 'pre_kickoff');
+  assert.equal(impossibleOrdering.availableAtCutoff, true);
+  assert.equal(impossibleOrdering.sourcePrecedesRetrieval, false);
+  assert.equal(impossibleOrdering.pregameEligible, false,
+    'a source cannot be published after the retrieval that supposedly obtained it');
 });
 
 test('provider-specific ESPN feed timestamps map to source time without replacing retrieval time', () => {
