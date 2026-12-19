@@ -148,6 +148,27 @@ test('official team evidence must match the target team, not merely any official
   assert.equal(wrongTeam.pregameEligible, false);
 });
 
+test('team-official evidence cannot pass reconciliation without matching target-team scope', () => {
+  const api = registry();
+  const wrongTeam = api.reconcileEvidence({
+    category: 'availability', kickoffIso, targetTeamCode: 'TB',
+    records: [evidence('team_official', 'availability', { status: 'active' }, {
+      sourceUrl: 'https://www.packers.com/news/player-availability',
+      teamCode: 'GB',
+    })],
+  });
+  assert.equal(wrongTeam.status, 'insufficient_evidence');
+  assert.equal(wrongTeam.records[0].scopeStatus, 'mismatch');
+  assert.equal(wrongTeam.records[0].pregameEligible, false);
+
+  const missingTeam = normalize(api, evidence('team_official', 'availability', { status: 'active' }, {
+    sourceUrl: 'https://www.buccaneers.com/news/player-availability',
+  }));
+  assert.equal(missingTeam.scopeStatus, 'mismatch');
+  assert.equal(missingTeam.trustStatus, 'untrusted');
+  assert.equal(missingTeam.pregameEligible, false);
+});
+
 test('legacy data-fetch manifest URLs are classified as untrusted nflverse sources', () => {
   const sourceNames = [
     'stats_player', 'pbp', 'snap_counts', 'schedules', 'weekly_rosters',
