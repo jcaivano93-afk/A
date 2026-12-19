@@ -25,8 +25,8 @@ function feed({ feedTimestamp = '2026-12-19T17:40:00.000Z',
 }
 function manifest(value) { return { url: value.sourceUrl, fetchedAt: value.fetchedAt,
   feedTimestamp: value.feedTimestamp, teams: value.teamCount, rows: value.injuryCount }; }
-function entry(athleteId, status) {
-  return { athleteId, name: 'Test Player', status, statusCategory: require('./espn-injuries').classifyStatus(status) };
+function entry(athleteId, status, team = 'TB') {
+  return { athleteId, team, name: 'Test Player', status, statusCategory: require('./espn-injuries').classifyStatus(status) };
 }
 
 const validFeed = feed({ entries: [entry('ESPN-101', 'Questionable')] });
@@ -37,6 +37,18 @@ assert.equal(questionable.eligible, false);
 assert.equal(questionable.source.source, 'ESPN NFL injuries API');
 assert.equal(questionable.source.feedTimestamp, validFeed.feedTimestamp);
 assert.equal(questionable.source.fetchedAt, validFeed.fetchedAt);
+
+const activeFeed = feed({ entries: [entry('ESPN-101', 'Active')] });
+const active = validateEspnFinalAvailability({ feed: activeFeed, manifestSource: manifest(activeFeed), player,
+  game: { week: 16, season: 2026, home_team: 'TB', away_team: 'NO', kickoff_iso: kickoffIso }, now });
+assert.equal(active.status, 'available', 'only an explicit ESPN active entry with exact athlete identity can support availability');
+assert.equal(active.eligible, true);
+
+const wrongTeamFeed = feed({ entries: [entry('ESPN-101', 'Active', 'NO')] });
+const wrongTeam = validateEspnFinalAvailability({ feed: wrongTeamFeed, manifestSource: manifest(wrongTeamFeed), player,
+  game: { week: 16, season: 2026, home_team: 'TB', away_team: 'NO', kickoff_iso: kickoffIso }, now });
+assert.equal(wrongTeam.status, 'unknown', 'an ESPN athlete whose own team conflicts with the feed team must remain unresolved');
+assert.equal(wrongTeam.eligible, false);
 
 const mismatchedManifest = validateEspnFinalAvailability({ feed: validFeed,
   manifestSource: { ...manifest(validFeed), fetchedAt: '2026-12-19T17:44:00.000Z' }, player,
