@@ -2,7 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const { put } = require('@vercel/blob');
+const { put, get } = require('@vercel/blob');
 const ROOT = path.join(__dirname, 'snapshot');
 const STATE = '/tmp/gridiron-edge';
 const token = process.env.BLOB_READ_WRITE_TOKEN;
@@ -21,7 +21,7 @@ if (!fs.existsSync(bundle) || !fs.existsSync(path.join(ROOT, 'manifest.json'))) 
   const artifactUpload = await uploadReferencedOfficialSourceArtifacts({
     gapsStatePath: path.join(STATE, 'gaps-state.json'),
     artifactDir: path.join(STATE, 'game-day-source'),
-    putImpl: put, token, workflowRunId: process.env.GITHUB_RUN_ID || null,
+    putImpl: put, getImpl: get, token, workflowRunId: process.env.GITHUB_RUN_ID || null,
   });
   console.log(`Verified and uploaded ${artifactUpload.uploaded} immutable NFL source artifacts (${artifactUpload.skipped} older references already durable).`);
   const automationStatePath = path.join(STATE, 'automation-state.json');
