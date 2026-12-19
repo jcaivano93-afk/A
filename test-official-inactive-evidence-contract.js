@@ -19,7 +19,8 @@ const baseReport = {
   week: 15,
   homeTeam: 'TB',
   awayTeam: 'ATL',
-  publishedAt: '2026-12-20T16:45:00.000Z',
+  publisherPublishedAt: '2026-12-20T16:45:00.000Z',
+  discoveredAt: '2026-12-20T16:50:00.000Z',
   fetchedAt: '2026-12-20T17:00:00.000Z',
   sourceSha256: 'a'.repeat(64),
   inactiveByTeam: {
@@ -87,8 +88,8 @@ test('missing completeness metadata is unknown rather than assumed complete', ()
 
 test('post-kickoff and stale reports cannot establish pregame active status', () => {
   for (const report of [
-    { ...baseReport, publishedAt: kickoffIso, fetchedAt: '2026-12-20T18:01:00.000Z' },
-    { ...baseReport, publishedAt: '2026-12-20T16:20:00.000Z', fetchedAt: '2026-12-20T16:29:00.000Z' },
+    { ...baseReport, publisherPublishedAt: kickoffIso, fetchedAt: '2026-12-20T18:01:00.000Z' },
+    { ...baseReport, publisherPublishedAt: '2026-12-20T16:20:00.000Z', fetchedAt: '2026-12-20T16:29:00.000Z' },
   ]) {
     report.reportSha256 = GameDay.computeOfficialInactiveReportSha256(report);
     const result = reconcile({ report, game, player, rosterRows });
@@ -145,7 +146,7 @@ test('explicit official inactive status wins over conflicting active designation
 
 test('invalid or missing timestamps fail closed and retain official source provenance', () => {
   for (const report of [
-    { ...baseReport, publishedAt: 'not-a-date' },
+    { ...baseReport, publisherPublishedAt: 'not-a-date' },
     { ...baseReport, fetchedAt: null },
   ]) {
     report.reportSha256 = GameDay.computeOfficialInactiveReportSha256(report);
@@ -165,6 +166,17 @@ test('doubtful designation remains out even when omitted from the official inact
     primaryAvailability: { status: 'doubtful', source: 'primary_injury_adjudication' } });
   assert.equal(result.status, 'out');
   assert.equal(result.evidenceStatus, 'primary_doubtful');
+});
+
+
+test('Google News discovery time cannot substitute for the NFL publisher publication timestamp', () => {
+  const { publisherPublishedAt, ...rssOnly } = baseReport;
+  rssOnly.publishedAt = rssOnly.discoveredAt;
+  rssOnly.reportSha256 = GameDay.computeOfficialInactiveReportSha256(rssOnly);
+  const result = reconcile({ report: rssOnly, game, player, rosterRows });
+  assert.equal(result.status, 'unknown');
+  assert.equal(result.evidenceStatus, 'invalid_source_timestamp');
+  assert.equal(result.reviewRequired, true);
 });
 
 test('source transport and SHA-256 provenance must be verifiable', () => {
