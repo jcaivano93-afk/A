@@ -204,16 +204,24 @@ function reconcileOfficialInactiveReport({ report, game, player, rosterRows = []
   }
 
   if (report.sourceId !== 'nfl_official' || report.category !== 'availability' ||
-      report.sourceRole !== 'primary' || report.sourceTimestamp !== report.publishedAt ||
-      report.contentSha256 !== report.sourceSha256) {
+      report.sourceRole !== 'primary') {
     return unknown('unverified_source_provenance', { reviewRequired: true });
   }
   if (!/^[a-f0-9]{64}$/i.test(String(report.sourceSha256 || '')) ||
-      !/^[a-f0-9]{64}$/i.test(String(report.reportSha256 || ''))) {
+      !/^[a-f0-9]{64}$/i.test(String(report.reportSha256 || '')) ||
+      report.contentSha256 !== report.sourceSha256) {
     return unknown('invalid_source_integrity', { reviewRequired: true });
   }
   if (computeOfficialInactiveReportSha256(report) !== String(report.reportSha256).toLowerCase()) {
     return unknown('invalid_source_integrity', { reviewRequired: true });
+  }
+  if (!report.sourceTimestamp || report.sourceTimestamp !== report.publishedAt ||
+      !Number.isFinite(SourceRegistry.parseIsoTimestamp(report.sourceTimestamp)) ||
+      !Number.isFinite(SourceRegistry.parseIsoTimestamp(report.fetchedAt)) ||
+      !Number.isFinite(SourceRegistry.parseIsoTimestamp(report.retrievedAt || report.fetchedAt)) ||
+      SourceRegistry.parseIsoTimestamp(report.sourceTimestamp) >
+        SourceRegistry.parseIsoTimestamp(report.retrievedAt || report.fetchedAt)) {
+    return unknown('invalid_source_timestamp', { reviewRequired: true });
   }
 
   const kickoffIso = game?.kickoffIso || game?.kickoff_iso || null;
@@ -229,18 +237,26 @@ function reconcileOfficialInactiveReport({ report, game, player, rosterRows = []
       inactiveCounts: report.inactiveCounts,
     },
   }, { kickoffIso });
-  if (!normalizedEvidence.pregameEligible) {
-    return unknown('unverified_source_timing_or_trust', {
+  if (normalizedEvidence.trustStatus !== 'trusted') {
+    return unknown('unverified_official_source', {
       reviewRequired: true,
-      sourceTimingStatus: normalizedEvidence.sourceTimingStatus,
       trustStatus: normalizedEvidence.trustStatus,
     });
+  }
+  if (normalizedEvidence.sourceTimingStatus !== 'pre_kickoff' ||
+      !normalizedEvidence.availableAtCutoff) {
+    return unknown('not_pregame_evidence', {
+      reviewRequired: true,
+      sourceTimingStatus: normalizedEvidence.sourceTimingStatus,
+    });
+  }
+  if (!normalizedEvidence.sourcePrecedesRetrieval) {
+    return unknown('invalid_source_timestamp', { reviewRequired: true });
   }
   const kickoff = SourceRegistry.parseIsoTimestamp(kickoffIso);
   const published = SourceRegistry.parseIsoTimestamp(report.sourceTimestamp);
   const fetched = SourceRegistry.parseIsoTimestamp(report.fetchedAt);
-  if (!Number.isFinite(kickoff) || !Number.isFinite(published) || !Number.isFinite(fetched) ||
-      fetched < published) {
+  if (!Number.isFinite(kickoff) || !Number.isFinite(published) || !Number.isFinite(fetched)) {
     return unknown('invalid_source_timestamp', { reviewRequired: true });
   }
   if (new Date(published).getUTCFullYear() !== 2026 ||
