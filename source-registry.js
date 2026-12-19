@@ -402,12 +402,15 @@ function normalizeSourceManifest(manifest, options = {}) {
     const sourceDomain = normalizedRecord.sourceDomain;
     return [name, {
       ...source,
+      reportedSourceId: source.reportedSourceId || source.sourceId || null,
+      reportedSourceRole: source.reportedSourceRole || source.sourceRole || null,
+      reportedDomain: source.reportedDomain || source.domain || null,
       sourceId,
       category,
       sourceRole: normalizedRecord.sourceRole,
       sourceUrl,
       sourceDomain,
-      domain: source.domain || sourceDomain,
+      domain: sourceDomain,
       sourceTimestamp: normalizedRecord.sourceTimestamp,
       feedTimestamp: source.feedTimestamp ?? null,
       retrievedAt: normalizedRecord.retrievedAt,
