@@ -15,10 +15,33 @@ const baseFeed = {
   season: 2026,
   feedTimestamp: '2026-12-20T17:59:00.000Z',
   fetchedAt: '2026-12-20T17:59:30.000Z',
+  contentFetched: true,
+  contentSha256: 'c'.repeat(64),
   teams: [{ abbreviation: 'TB', injuries: [{
     athleteId: '123', name: 'Test Player', status: 'Active', statusCategory: 'active',
   }] }],
 };
+
+test('ESPN injury matching fails closed without an original-source content artifact', () => {
+  const result = ESPN.findPlayerInjury({
+    feed: { ...baseFeed, contentFetched: false, contentSha256: null },
+    team: 'TB', name: 'Test Player', espnId: '123', kickoffIso,
+  });
+  assert.equal(result.status, 'unverified_source_content');
+  assert.equal(result.injury, null);
+});
+
+test('ESPN injury payload normalization requires and retains the fetched content hash', () => {
+  const payload = { season: { year: 2026 }, injuries: [] };
+  assert.throws(() => ESPN.normalizeInjuriesPayload(payload, {
+    fetchedAt: baseFeed.fetchedAt, contentFetched: true,
+  }), /original-source content artifact/);
+  const normalized = ESPN.normalizeInjuriesPayload(payload, {
+    fetchedAt: baseFeed.fetchedAt, contentFetched: true, sourceContentSha256: 'd'.repeat(64),
+  });
+  assert.equal(normalized.contentFetched, true);
+  assert.equal(normalized.contentSha256, 'd'.repeat(64));
+});
 
 test('ESPN evidence strictly before kickoff can be matched', () => {
   const result = ESPN.findPlayerInjury({
