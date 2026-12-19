@@ -68,35 +68,6 @@ function parseListItem(value) {
   return item;
 }
 
-function extractPublisherPublishedAt(html) {
-  const raw = String(html || '');
-  const readAttribute = (tag, name) => {
-    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const match = tag.match(new RegExp("\\b" + escaped + "\\s*=\\s*[\"']([^\"']+)[\"']", "i"));
-    return match ? match[1].trim() : null;
-  };
-  for (const match of raw.matchAll(/<meta\b[^>]*>/gi)) {
-    const tag = match[0];
-    const key = (readAttribute(tag, 'property') || readAttribute(tag, 'name') ||
-      readAttribute(tag, 'itemprop') || '').toLowerCase();
-    if (!['article:published_time', 'datepublished', 'date_published', 'pubdate', 'publishdate'].includes(key)) continue;
-    const value = readAttribute(tag, 'content');
-    const parsed = SourceRegistry.parseIsoTimestamp(value);
-    if (Number.isFinite(parsed)) return new Date(parsed).toISOString();
-  }
-  for (const match of raw.matchAll(/<time\b[^>]*>/gi)) {
-    const value = readAttribute(match[0], 'datetime');
-    const parsed = SourceRegistry.parseIsoTimestamp(value);
-    if (Number.isFinite(parsed)) return new Date(parsed).toISOString();
-  }
-  const jsonLd = raw.match(/"datePublished"\s*:\s*"([^"]+)"/i);
-  if (jsonLd) {
-    const parsed = SourceRegistry.parseIsoTimestamp(jsonLd[1]);
-    if (Number.isFinite(parsed)) return new Date(parsed).toISOString();
-  }
-  return null;
-}
-
 function parseOfficialInactiveReport({
   html, finalUrl, week, homeTeam, awayTeam, kickoffIso, fetchedAt,
   discoveryPublishedAt, discoveryProvider = 'google_news_rss', discoveryQuery = null, discoveredAt = null,
@@ -114,7 +85,7 @@ function parseOfficialInactiveReport({
   }
   const kickoff = SourceRegistry.parseIsoTimestamp(kickoffIso);
   const fetched = SourceRegistry.parseIsoTimestamp(fetchedAt);
-  const publisherPublishedAt = extractPublisherPublishedAt(html);
+  const publisherPublishedAt = SourceRegistry.extractPublisherTimestamp(html);
   const published = SourceRegistry.parseIsoTimestamp(publisherPublishedAt);
   if (!Number.isFinite(kickoff) || !Number.isFinite(fetched) || fetched >= kickoff) {
     return { ok: false, reason: 'not_fetched_before_kickoff' };
