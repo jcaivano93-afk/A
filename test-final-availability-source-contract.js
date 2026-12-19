@@ -138,6 +138,15 @@ const conflictingOut = adjudicateFinalAvailability({
 assert.equal(conflictingOut.status, 'unknown', 'conflicting source evidence must remain unresolved');
 assert.equal(conflictingOut.eligible, false);
 
+const rosterConflict = adjudicateFinalAvailability({
+  espnDecision: { status: 'out', eligible: false, reason: 'espn_reports_out' },
+  existingInjury: { status: 'out', report: 'Out', playable: false },
+  existingReviewRequired: true, existingHardOut: true,
+  officialInactive: { status: 'unknown', reason: 'roster_status_conflict' },
+});
+assert.equal(rosterConflict.status, 'unknown',
+  'roster or source conflicts must not be converted into a confident availability decision');
+
 const officialInactiveDecision = adjudicateFinalAvailability({
   espnDecision: active, existingInjury: { status: 'questionable', playable: null },
   existingReviewRequired: true, existingHardOut: false,
