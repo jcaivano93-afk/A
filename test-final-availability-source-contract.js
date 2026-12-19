@@ -38,6 +38,12 @@ assert.equal(questionable.source.source, 'ESPN NFL injuries API');
 assert.equal(questionable.source.feedTimestamp, validFeed.feedTimestamp);
 assert.equal(questionable.source.fetchedAt, validFeed.fetchedAt);
 
+const mismatchedManifest = validateEspnFinalAvailability({ feed: validFeed,
+  manifestSource: { ...manifest(validFeed), fetchedAt: '2026-12-19T17:44:00.000Z' }, player,
+  game: { week: 16, season: 2026, home_team: 'TB', away_team: 'NO', kickoff_iso: kickoffIso }, now });
+assert.equal(mismatchedManifest.status, 'unknown', 'manifest timestamps must match the exact persisted ESPN feed');
+assert.equal(mismatchedManifest.eligible, false);
+
 const absent = validateEspnFinalAvailability({ feed: feed(), manifestSource: manifest(feed()), player,
   game: { week: 16, season: 2026, home_team: 'TB', away_team: 'NO', kickoff_iso: kickoffIso }, now });
 assert.equal(absent.status, 'unknown', 'absence from an injury feed is not proof of availability');
