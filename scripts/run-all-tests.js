@@ -12,6 +12,8 @@ const steps = [
   ['npm', ['run', 'test:defense']],
   ['node', ['test-normalize-integrity.js']],
   ['node', ['--test', 'test-injury-evidence-contract.js']],
+  ['node', ['--test', 'test-official-inactive-evidence-contract.js']],
+  ['node', ['test-game-day-availability.js']],
   ['node', ['--test', 'test-no-play-evidence-contract.js']],
   ['node', ['--test', 'test-no-play-compatibility-edge-cases.js']],
   ['node', ['test-study-integrity.js']],
