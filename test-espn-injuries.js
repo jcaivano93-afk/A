@@ -24,9 +24,10 @@ const feed = ESPN.normalizeInjuriesPayload(payload, { fetchedAt: '2026-12-17T23:
 assert.equal(feed.teamCount, 32);
 assert.equal(feed.injuryCount, 2);
 assert.equal(feed.feedTimestamp, '2026-12-17T23:50:00.000Z');
-const sparseFeed = ESPN.normalizeInjuriesPayload({ timestamp: payload.timestamp, season: payload.season, injuries: [payload.injuries[0]] }, { fetchedAt: '2026-12-17T23:55:00Z', season: 2026 });
-assert.equal(sparseFeed.teamCount, 32, 'the league-wide ESPN feed is expanded to explicit team coverage');
-assert.equal(sparseFeed.teams.find(team => team.abbreviation === 'LAC').coverageStatus, 'no_reported_injury_entries');
+assert.throws(() => ESPN.normalizeInjuriesPayload({
+  timestamp: payload.timestamp, season: payload.season, injuries: [payload.injuries[0]],
+}, { fetchedAt: '2026-12-17T23:55:00Z', season: 2026 }), /missing one or more NFL team coverage records/,
+'incomplete ESPN team coverage must not be filled with synthetic no-injury rows');
 assert.equal(sparseFeed.sourceUrl, ESPN.SOURCE_URL);
 assert.equal(ESPN.findPlayerInjury({ feed, team: 'SF', name: 'Mike Evans', espnId: '4241389' }).match, 'espn_id');
 assert.equal(ESPN.findPlayerInjury({ feed, team: 'SF', name: 'Mike Evans', espnId: '4241389' }).injury.statusCategory, 'active');
