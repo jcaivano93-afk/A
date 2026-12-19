@@ -18,7 +18,8 @@ function validSourceRefresh(kickoffIso) {
       directoryFetchedAt: fetchedAt, directorySha256: 'b'.repeat(64), directoryBytes: 12000,
       season: 2026, teamCount: 32, targetTeams: ['TB','NO'],
       teamSources: [teamSource('TB','27'), teamSource('NO','18')],
-      rosterCount: 120, freshnessWindowMinutes: 90 },
+      rosterCount: 120, freshnessWindowMinutes: 90,
+      independentIdentity: { status: 'unresolved', eligible: false, reason: 'test_identity_not_supplied' } },
   };
 }
 
