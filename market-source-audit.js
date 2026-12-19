@@ -1,5 +1,7 @@
 'use strict';
 
+const { normalizeNoPlayStatus } = require('./no-play-evidence');
+
 function numberOrNull(value) {
   return value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value))
     ? Number(value) : null;
@@ -43,7 +45,8 @@ function buildMarketValueSourceAudit({ stats = [], pbp = [] } = {}) {
     const isTwoPointAttempt = Number(play.two_point_attempt) === 1;
     const isRush = isKneel || (!isTwoPointAttempt
       && (hasRushFlag ? Number(play.rush_attempt) === 1 : play.play_type === 'run'));
-    if (runner && isRush && Number(play.no_play) !== 1 && play.play_type !== 'no_play') {
+    const noPlayStatus = normalizeNoPlayStatus(play.no_play);
+    if (runner && isRush && noPlayStatus !== 1 && play.play_type !== 'no_play') {
       add('rush', runner, play.game_id, yards);
       const record = playsByPlayerGame.get(key(runner, play.game_id));
       record.rushPlays.push({
@@ -91,7 +94,7 @@ function buildMarketValueSourceAudit({ stats = [], pbp = [] } = {}) {
       const observed = Number(actual[config.countField] || 0);
       const knownYards = Number(actual[config.yardField] || 0);
       const rushNoPlayVerified = prop !== 'longest_rush'
-        || (actual.rushPlays || []).every(play => play.noPlay === 0 || play.noPlay === 1);
+        || (actual.rushPlays || []).every(play => normalizeNoPlayStatus(play.noPlay) != null);
       if (prop === 'longest_rush' && !rushNoPlayVerified) summary.unverifiedNoPlayStatus++;
       if (observed !== expected) {
         summary.countMismatch++;
@@ -167,13 +170,13 @@ function buildMarketValueSourceAudit({ stats = [], pbp = [] } = {}) {
     noPlayFieldAvailable,
     rushAttemptRowsWithUnknownNoPlayStatus: (pbp || []).filter(play =>
       Number(play.rush_attempt) === 1 && Number(play.two_point_attempt) !== 1
-      && play.play_type !== 'no_play' && (play.no_play == null || play.no_play === '')).length,
+      && play.play_type !== 'no_play' && normalizeNoPlayStatus(play.no_play) == null).length,
     officialRushAttemptPlays: (pbp || []).filter(play => Number(play.rush_attempt) === 1
-      && Number(play.no_play) !== 1 && play.play_type !== 'no_play'
+      && normalizeNoPlayStatus(play.no_play) !== 1 && play.play_type !== 'no_play'
       && Number(play.two_point_attempt) !== 1).length,
     noPlayRushAttemptRows: noPlayFieldAvailable
       ? (pbp || []).filter(play => Number(play.rush_attempt) === 1
-        && Number(play.two_point_attempt) !== 1 && Number(play.no_play) === 1).length
+        && Number(play.two_point_attempt) !== 1 && normalizeNoPlayStatus(play.no_play) === 1).length
       : null,
     qbKneelRows: (pbp || []).filter(play => Number(play.qb_kneel) === 1 || play.play_type === 'qb_kneel').length,
     qbKneelsWithRusherId: (pbp || []).filter(play => (Number(play.qb_kneel) === 1 || play.play_type === 'qb_kneel') && Boolean(play.rusher_player_id || play.runner_player_id)).length,
