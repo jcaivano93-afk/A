@@ -324,10 +324,11 @@ function normalizeEvidenceRecord(record, context = {}) {
 
   return {
     ...input,
-    reportedSourceId: input.sourceId || null,
+    reportedSourceId: input.reportedSourceId || input.sourceId || null,
+    reportedSourceRole: input.reportedSourceRole || input.sourceRole || null,
     sourceId,
     category,
-    sourceRole,
+    sourceRole: sourceRoleValid ? sourceRole : 'unapproved',
     sourceUrl,
     sourceDomain,
     sourceGroup: sourceGroupFor(sourceId, sourceDomain, {
@@ -361,6 +362,7 @@ function normalizeSourceManifest(manifest, options = {}) {
     const normalizedRecord = normalizeEvidenceRecord({
       ...source,
       reportedSourceId: source.sourceId || null,
+      reportedSourceRole: source.sourceRole || null,
       sourceId,
       category,
       sourceUrl,
@@ -372,7 +374,7 @@ function normalizeSourceManifest(manifest, options = {}) {
       ...source,
       sourceId,
       category,
-      sourceRole: source.sourceRole || normalizedRecord.sourceRole,
+      sourceRole: normalizedRecord.sourceRole,
       sourceUrl,
       sourceDomain,
       domain: source.domain || sourceDomain,
