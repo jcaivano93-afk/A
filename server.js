@@ -53,16 +53,16 @@ function targetContextForGame(gameId) {
   });
   const eligible = new Set(built.eligibleGameIds);
   const pbpByGame = Object.fromEntries(Object.entries(STATE.PBP_BY_GAME).filter(([id]) => eligible.has(id)));
-  const ftnTrusted = sourceManifest?.sources?.ftn_charting?.pregameEligible === true;
-  const ftnByGame = ftnTrusted
-    ? Object.fromEntries(Object.entries(STATE.FTN_BY_GAME).filter(([id]) => eligible.has(id)))
-    : {};
   const manifestPath = path.join(__dirname, 'data', 'manifest.json');
   let sourceManifest = null;
   try {
     const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
     sourceManifest = normalizeSourceManifest(manifest, { kickoffIso: targetGame.kickoff_iso });
   } catch (_) {}
+  const ftnTrusted = sourceManifest?.sources?.ftn_charting?.pregameEligible === true;
+  const ftnByGame = ftnTrusted
+    ? Object.fromEntries(Object.entries(STATE.FTN_BY_GAME).filter(([id]) => eligible.has(id)))
+    : {};
   const sourceCutoff = G.modelSourceCutoff(sourceManifest, targetGame.kickoff_iso);
   built.study.pregameCutoff.modelVersion = process.env.VERCEL_GIT_COMMIT_SHA || process.env.GITHUB_SHA || null;
   built.study.pregameCutoff.sourceManifest = sourceManifest;
