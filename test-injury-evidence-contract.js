@@ -26,6 +26,14 @@ test('ESPN evidence strictly before kickoff can be matched', () => {
   assert.equal(result.status, 'matched');
 });
 
+test('ESPN lookups without a kickoff remain available but are explicitly timing-unverified', () => {
+  const result = ESPN.findPlayerInjury({
+    feed: baseFeed, team: 'TB', name: 'Test Player', espnId: '123',
+  });
+  assert.equal(result.status, 'matched');
+  assert.equal(result.timingStatus, 'unverified_kickoff');
+});
+
 test('ESPN evidence exactly at kickoff is retrospective, not pregame', () => {
   const result = ESPN.findPlayerInjury({
     feed: { ...baseFeed, feedTimestamp: kickoffIso },
