@@ -267,7 +267,7 @@ test('normalized source manifests preserve category, role, domain, discovery and
         sourceTimestamp: pregameIso, feedTimestamp: pregameIso,
         fetchedAt: postKickoffIso, retrievedAt: postKickoffIso,
         discoveryProvider: 'google_search', discoveryQuery: 'NFL injury report',
-        discoveredAt: pregameIso, verificationStatus: 'verified',
+        discoveredAt: pregameIso, verificationStatus: 'verified', contentFetched: true,
         contentSha256: hash, sourceGroup: 'espn',
         corroboration: [{ sourceId: 'nfl_official', sourceUrl: 'https://www.nfl.com/news/injury-report' }],
         conflicts: [{ sourceId: 'team_official', value: 'out' }],
