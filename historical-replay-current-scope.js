@@ -14,6 +14,7 @@ const { isExcludedPlayer, isAllowedActiveResearchPropForPosition } = require('./
 const { buildPregameBettingUniverse } = require('./betting-universe');
 const { DEFAULT_WEIGHTS } = require('./tuning');
 const { buildMarketValueSourceAudit } = require('./market-source-audit');
+const { normalizeNoPlayStatus } = require('./no-play-evidence');
 const { wilsonLowerBound, rankCandidates } = require('./candidate-ranking');
 
 const DATA = path.join(__dirname, 'data');
@@ -83,7 +84,9 @@ function actualValueForProp({ prop, playerId, statRow, pbpRows = [] }) {
     const value = stats[prop];
     return knownNumber(value) ? Number(value) : null;
   }
-  let expected, observed = 0, knownYards = 0, longest = null;
+  if (prop === 'longest_rush' && !(pbpRows || []).some(play =>
+    play?.game_id != null && String(play.game_id) === String(statRow?.game_id))) return null;
+  let expected, observed = 0, knownYards = 0, longest = null, unknownNoPlayStatus = false;
   for (const play of pbpRows || []) {
     if (!play || play.game_id !== statRow?.game_id) continue;
     let matches = false, yards = null;
@@ -103,8 +106,10 @@ function actualValueForProp({ prop, playerId, statRow, pbpRows = [] }) {
       const isRushAttempt = isKneel || (!isTwoPointAttempt && (hasRushAttemptFlag
         ? Number(play.rush_attempt) === 1
         : play.play_type === 'run'));
-      if (Number(play.no_play) === 1 || play.play_type === 'no_play') continue;
+      const noPlayStatus = normalizeNoPlayStatus(play.no_play);
+      if (noPlayStatus === 1 || play.play_type === 'no_play') continue;
       matches = String(runner || '') === String(playerId) && isRushAttempt;
+      if (matches && noPlayStatus == null) unknownNoPlayStatus = true;
       yards = play.yards_gained;
     }
     if (!matches) continue;
@@ -117,6 +122,7 @@ function actualValueForProp({ prop, playerId, statRow, pbpRows = [] }) {
   else if (prop === 'longest_pass') expected = stats.completions;
   else expected = stats.rush_attempts;
   if (!knownNumber(expected)) return null;
+  if (prop === 'longest_rush' && unknownNoPlayStatus) return null;
   expected = Number(expected);
   if (expected === 0 && observed === 0) return 0;
   if (expected > 0 && observed === expected && knownYards === expected && longest != null) return longest;
