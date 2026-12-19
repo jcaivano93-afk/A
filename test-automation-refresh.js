@@ -35,9 +35,17 @@ const futureKickoff = new Date(Date.now() + 30 * 60 * 1000).toISOString();
   assert.equal(A.isFrozen(lateId), false);
 
   const mismatchId = 'test-target-context-mismatch-2026';
-  const freshEvidence = { ok: true, validated: true, source: 'nflverse injuries',
-    url: 'https://example.test/injuries.csv', fetchedAt: new Date().toISOString(), rows: 100,
-    targetWeek: 15, rosterSource: 'nflverse weekly_rosters', rosterUrl: 'https://example.test/rosters.csv', rosterFetchedAt: new Date().toISOString(), rosterRows: 100, targetTeams: ['TB','NO'], teamCoverage: { TB: 50, NO: 50 } };
+  const freshEvidence = { ok: true, validated: true, source: 'NFL.com official injury report',
+    url: 'https://www.nfl.com/news/injury-report',
+    sourceTimestamp: new Date(Date.now() - 60_000).toISOString(),
+    fetchedAt: new Date().toISOString(), contentFetched: true,
+    sourceContentSha256: 'a'.repeat(64), rows: 100,
+    targetWeek: 15, rosterSource: 'NFL.com official weekly roster',
+    rosterUrl: 'https://www.nfl.com/teams/tampa-bay-buccaneers/roster',
+    rosterSourceTimestamp: new Date(Date.now() - 120_000).toISOString(),
+    rosterFetchedAt: new Date().toISOString(), rosterContentFetched: true,
+    rosterContentSha256: 'b'.repeat(64), rosterRows: 100,
+    targetTeams: ['TB','NO'], teamCoverage: { TB: 50, NO: 50 } };
   await assert.rejects(
     A.runPreKickoff({
       scheduleByGame: { [mismatchId]: { game_id: mismatchId, week: 15, kickoff_iso: futureKickoff } },

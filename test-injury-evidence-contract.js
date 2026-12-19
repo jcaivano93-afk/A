@@ -7,6 +7,7 @@ const os = require('node:os');
 const path = require('node:path');
 const zlib = require('node:zlib');
 const ESPN = require('./espn-injuries');
+const G = require('./gaps');
 const { normalizeSourceManifest, buildPregameEvidence, sha256 } = require('./pregame-evidence');
 
 const kickoffIso = '2026-12-20T18:00:00.000Z';
@@ -14,10 +15,33 @@ const baseFeed = {
   season: 2026,
   feedTimestamp: '2026-12-20T17:59:00.000Z',
   fetchedAt: '2026-12-20T17:59:30.000Z',
+  contentFetched: true,
+  contentSha256: 'c'.repeat(64),
   teams: [{ abbreviation: 'TB', injuries: [{
     athleteId: '123', name: 'Test Player', status: 'Active', statusCategory: 'active',
   }] }],
 };
+
+test('ESPN injury matching fails closed without an original-source content artifact', () => {
+  const result = ESPN.findPlayerInjury({
+    feed: { ...baseFeed, contentFetched: false, contentSha256: null },
+    team: 'TB', name: 'Test Player', espnId: '123', kickoffIso,
+  });
+  assert.equal(result.status, 'unverified_source_content');
+  assert.equal(result.injury, null);
+});
+
+test('ESPN injury payload normalization requires and retains the fetched content hash', () => {
+  const payload = { season: { year: 2026 }, timestamp: baseFeed.feedTimestamp, injuries: [] };
+  assert.throws(() => ESPN.normalizeInjuriesPayload(payload, {
+    fetchedAt: baseFeed.fetchedAt, contentFetched: true,
+  }), /original-source content artifact/);
+  const normalized = ESPN.normalizeInjuriesPayload(payload, {
+    fetchedAt: baseFeed.fetchedAt, contentFetched: true, sourceContentSha256: 'd'.repeat(64),
+  });
+  assert.equal(normalized.contentFetched, true);
+  assert.equal(normalized.contentSha256, 'd'.repeat(64));
+});
 
 test('ESPN evidence strictly before kickoff can be matched', () => {
   const result = ESPN.findPlayerInjury({
@@ -107,14 +131,42 @@ test('frozen evidence retains both primary and ESPN source decisions for later r
   const sourceManifest = {
     season: 2026, ok: true,
     sources: {
-      stats_player: { fetchedAt: '2026-12-20T17:00:00.000Z' },
+      stats_player: { sourceId: 'espn', category: 'player_stats', url: 'https://www.espn.com/nfl/stats/player',
+        sourceTimestamp: '2026-12-20T16:59:00.000Z', fetchedAt: '2026-12-20T17:00:00.000Z',
+        contentFetched: true, contentSha256: 'a'.repeat(64), rows: 100 },
+      pbp: { sourceId: 'nfl_official', category: 'play_by_play', url: 'https://www.nfl.com/stats/player-stats/passing',
+        sourceTimestamp: '2026-12-20T16:59:00.000Z', fetchedAt: '2026-12-20T17:00:00.000Z',
+        contentFetched: true, contentSha256: 'a'.repeat(64), rows: 100 },
+      snap_counts: { sourceId: 'nfl_official', category: 'player_stats', url: 'https://www.nfl.com/stats/player-stats/snap-counts',
+        sourceTimestamp: '2026-12-20T16:59:00.000Z', fetchedAt: '2026-12-20T17:00:00.000Z',
+        contentFetched: true, contentSha256: 'a'.repeat(64), rows: 100 },
+      schedules: { sourceId: 'nfl_official', category: 'schedule', url: 'https://www.nfl.com/schedules',
+        sourceTimestamp: '2026-12-20T16:59:00.000Z', fetchedAt: '2026-12-20T17:00:00.000Z',
+        contentFetched: true, contentSha256: 'a'.repeat(64), rows: 100 },
+      weekly_rosters: { sourceId: 'nfl_official', category: 'player_identity', url: 'https://www.nfl.com/teams/tampa-bay-buccaneers/roster',
+        sourceTimestamp: '2026-12-20T16:59:00.000Z', fetchedAt: '2026-12-20T17:00:00.000Z',
+        contentFetched: true, contentSha256: 'a'.repeat(64), rows: 100 },
+      depth_charts: { sourceId: 'nfl_official', category: 'player_identity', url: 'https://www.nfl.com/teams/tampa-bay-buccaneers/depth-chart',
+        sourceTimestamp: '2026-12-20T16:59:00.000Z', fetchedAt: '2026-12-20T17:00:00.000Z',
+        contentFetched: true, contentSha256: 'a'.repeat(64), rows: 100 },
+      injuries: { sourceId: 'nfl_official', category: 'availability', url: 'https://www.nfl.com/injuries',
+        sourceTimestamp: '2026-12-20T16:59:00.000Z', fetchedAt: '2026-12-20T17:00:00.000Z',
+        contentFetched: true, contentSha256: 'a'.repeat(64), rows: 100 },
+      players: { sourceId: 'espn', category: 'player_identity', url: 'https://www.espn.com/nfl/players',
+        sourceTimestamp: '2026-12-20T16:59:00.000Z', fetchedAt: '2026-12-20T17:00:00.000Z',
+        contentFetched: true, contentSha256: 'a'.repeat(64), rows: 100 },
       espn_injuries: {
-        fetchedAt: '2026-12-20T17:59:30.000Z',
+        sourceId: 'espn', category: 'availability', sourceRole: 'corroboration',
+        fetchedAt: '2026-12-20T17:59:30.000Z', retrievedAt: '2026-12-20T17:59:30.000Z',
         feedTimestamp: '2026-12-20T17:59:00.000Z',
-        rows: 1, bytes: 100, url: ESPN.SOURCE_URL,
+        rows: 1, bytes: 100, url: ESPN.SOURCE_URL, contentFetched: true, contentSha256: 'b'.repeat(64),
       },
     },
   };
+  const cutoffAudit = G.modelSourceCutoff(sourceManifest, kickoffIso);
+  assert.equal(cutoffAudit.sourceAsOfKickoff, true,
+    'all required primary source fixtures must independently satisfy the pregame cutoff: ' +
+      JSON.stringify(cutoffAudit));
   const manifestHash = sha256(Buffer.from(JSON.stringify(normalizeSourceManifest(sourceManifest))));
   const sourceHash = 'b'.repeat(64);
   const sourceArchiveRef = {
