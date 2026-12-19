@@ -141,6 +141,15 @@ assert.equal(Gameday.parseOfficialInactiveReport({
   week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso, fetchedAt, discoveryPublishedAt,
 }).reason, 'missing_or_invalid_publisher_timestamp');
 
+const eventTimeOnlyHtml = html
+  .replace('<meta property="article:published_time" content="' + publisherPublishedAt + '">', '')
+  .replace('</head>', '<time datetime="' + publisherPublishedAt + '">Game day</time></head>');
+assert.equal(Gameday.parseOfficialInactiveReport({
+  html: eventTimeOnlyHtml, finalUrl: 'https://www.nfl.com/news/week-15-inactives',
+  week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso, fetchedAt, discoveryPublishedAt,
+}).reason, 'missing_or_invalid_publisher_timestamp',
+'generic event time must not be mistaken for the publisher publication timestamp');
+
 assert.equal(Gameday.canonicalTeam('LA'), 'LAR');
 assert.equal(Gameday.canonicalTeam('JAC'), 'JAX');
 
