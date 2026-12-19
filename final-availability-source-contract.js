@@ -129,14 +129,22 @@ function adjudicateFinalAvailability({ espnDecision, existingInjury = {}, existi
   const sourceConflict = /conflict/i.test(String(officialInactive?.reason || '')) ||
     (Array.isArray(officialInactive?.conflicts) && officialInactive.conflicts.length > 0);
   const rosterSource = officialInactive?.rosterSource;
+  let rosterUrl = null;
+  try { rosterUrl = new URL(rosterSource?.sourceUrl || ''); } catch {}
+  const rosterSourceAt = Date.parse(rosterSource?.sourceTimestamp || '');
+  const rosterFetchedAt = Date.parse(rosterSource?.fetchedAt || '');
+  const rosterTeamId = String(rosterSource?.teamId || '');
   const officialRosterConfirmedActive = officialInactive?.status === 'active' &&
     officialInactive?.evidenceStatus === 'verified_official_not_listed' &&
     rosterSource?.source === 'ESPN NFL team roster API' &&
     rosterSource?.identityMappingStatus === 'unique_registry_crosswalk' &&
     String(rosterSource?.espnId || '').trim() !== '' &&
-    String(rosterSource?.team || '').trim() !== '' &&
-    Number.isFinite(Date.parse(rosterSource?.sourceTimestamp || '')) &&
-    Number.isFinite(Date.parse(rosterSource?.fetchedAt || '')); 
+    String(rosterSource?.team || '').trim() !== '' && rosterTeamId !== '' &&
+    rosterUrl?.protocol === 'https:' && rosterUrl?.hostname === 'site.api.espn.com' &&
+    rosterUrl?.pathname === `/apis/site/v2/sports/football/nfl/teams/${rosterTeamId}/roster` &&
+    rosterUrl?.searchParams.get('limit') === '500' &&
+    Number.isFinite(rosterSourceAt) && Number.isFinite(rosterFetchedAt) &&
+    rosterSourceAt <= rosterFetchedAt + 60000; 
   const espnRosterConflict = officialRosterConfirmedActive && espnDecision?.status === 'out';
   const primaryReportStatus = String(existingInjury.report || '').toLowerCase().replace(/[ _-]+/g, ' ').trim();
   const doubtfulHold = primaryReportStatus === 'doubtful' ||
