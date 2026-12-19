@@ -163,7 +163,7 @@ test('weekly nflverse roster rows cannot establish official inactive identity wi
     team: 'ATL', season: 2026, week: 15, status: 'ACT' }];
   const result = reconcile({ report: baseReport, game, player, rosterRows: legacyRows });
   assert.equal(result.status, 'unknown');
-  assert.equal(result.evidenceStatus, 'invalid_or_stale_independent_roster_source');
+  assert.equal(result.evidenceStatus, 'independent_player_identity_unverified');
 });
 
 test('stale ESPN roster evidence cannot confirm either inactive identity or active-list omission', () => {
@@ -384,7 +384,8 @@ test('legacy accepted cache entry is returned as unknown and held, never as acti
 
 test('source artifact bytes are independently re-hashed before inactive evidence is accepted', () => {
   const wrongBytes = Buffer.from('<html>different bytes</html>');
-  const result = GameDay.reconcileOfficialInactiveReport({ report: baseReport, game, player, rosterRows, sourceArtifactBytes: wrongBytes });
+  const result = GameDay.reconcileOfficialInactiveReport({ report: baseReport, game, player, rosterRows,
+    identityEvidence: identityEvidenceFor(player, rosterRows[0]), sourceArtifactBytes: wrongBytes });
   assert.equal(result.status, 'unknown');
   assert.equal(result.evidenceStatus, 'invalid_source_integrity');
   assert.equal(result.reviewRequired, true);
@@ -414,6 +415,7 @@ test('valid cached report is applied only after its durable source artifact is i
     const valid = await GameDay.resolveGameDayAvailability({
       game: { game_id: gameId, week: 15, home_team: 'TB', away_team: 'ATL', kickoff_iso: kickoffIso },
       week: 15, audits: validAudits, rosterRows, kickoffIso, now,
+      identityEvidenceByGsis: { [player.gsis_id]: identityEvidenceFor(player, rosterRows[0]) },
       fetchImpl: async () => { throw new Error('verified cache hit must not fetch'); },
       readArtifactImpl: async ref => { assert.equal(ref.sha256, SOURCE_SHA256); return SOURCE_BYTES; },
     });
@@ -423,6 +425,7 @@ test('valid cached report is applied only after its durable source artifact is i
     const tampered = await GameDay.resolveGameDayAvailability({
       game: { game_id: gameId, week: 15, home_team: 'TB', away_team: 'ATL', kickoff_iso: kickoffIso },
       week: 15, audits: tamperedAudits, rosterRows, kickoffIso, now,
+      identityEvidenceByGsis: { [player.gsis_id]: identityEvidenceFor(player, rosterRows[0]) },
       fetchImpl: async () => { throw new Error('tampered cache hit must not fetch'); },
       readArtifactImpl: async () => Buffer.from('<html>tampered</html>'),
     });
