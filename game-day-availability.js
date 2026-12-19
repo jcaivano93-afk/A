@@ -55,7 +55,7 @@ function computeOfficialInactiveReportSha256(report) {
 function extractOfficialPublisherPublishedAt(html) {
   const source = String(html || '');
   const readAttribute = (tag, name) => {
-    const match = tag.match(new RegExp('\\b' + name + '\\s*=\\s*(?:"([^"]*)"|\\'([^\\']*)\\')', 'i'));
+    const match = tag.match(new RegExp("\\b" + name + "\\s*=\\s*(['\"])(.*?)\\1", "i"));
     return match?.[1] || match?.[2] || '';
   };
   for (const tagMatch of source.matchAll(/<meta\b[^>]*>/gi)) {
@@ -104,7 +104,9 @@ function parseOfficialInactiveReport({ html, finalUrl, week, homeTeam, awayTeam,
   }
   const kickoff = Date.parse(kickoffIso || '');
   const fetched = Date.parse(fetchedAt || '');
-  const publisherPublishedAt = extractOfficialPublisherPublishedAt(source);\n  const published = Date.parse(publisherPublishedAt || '');
+  const publisherPublishedAt = extractOfficialPublisherPublishedAt(html);
+  if (!publisherPublishedAt) return { ok: false, reason: 'missing_nfl_publisher_publication_timestamp' };
+  const published = Date.parse(publisherPublishedAt);
   if (!Number.isFinite(kickoff) || !Number.isFinite(fetched) || fetched >= kickoff) {
     return { ok: false, reason: 'not_fetched_before_kickoff' };
   }
