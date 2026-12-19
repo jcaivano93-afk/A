@@ -144,6 +144,15 @@ function extractOfficialPublisherPublishedAt(html, finalUrl) {
     } catch {}
   }
 
+  const canonicalMatches = [...source.matchAll(/<(?:link|meta)\b[^>]*>/gi)].some(match => {
+    const tag = match[0];
+    const rel = readAttribute(tag, 'rel').toLowerCase().split(/\s+/);
+    const property = (readAttribute(tag, 'property') || readAttribute(tag, 'name')).toLowerCase();
+    const candidate = rel.includes('canonical') ? readAttribute(tag, 'href')
+      : property === 'og:url' ? readAttribute(tag, 'content') : '';
+    return candidate && normalizeArticleUrl(candidate) === expectedUrl;
+  });
+  if (!canonicalMatches) return null;
   for (const tagMatch of source.matchAll(/<meta\b[^>]*>/gi)) {
     const tag = tagMatch[0];
     const key = (readAttribute(tag, 'property') || readAttribute(tag, 'name') ||
