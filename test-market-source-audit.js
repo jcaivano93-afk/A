@@ -2,6 +2,7 @@
 const assert = require('node:assert/strict');
 const { buildMarketValueSourceAudit } = require('./market-source-audit');
 const S = require('./study');
+const P = require('./picks');
 const { actualValueForProp } = require('./historical-replay-current-scope');
 const { validateSchema, REQUIRED_FIELDS, PBP_FIELDS } = require('./fetch-data');
 
@@ -157,8 +158,8 @@ assert.equal(twoPointAudit.rushAttemptDiagnostics.twoPointAttemptFieldAvailable,
 assert.equal(twoPointAudit.rushAttemptDiagnostics.twoPointAttemptRows, 1);
 assert.equal(twoPointAudit.rushAttemptDiagnostics.rushAttemptTwoPointRows, 1);
 
-// Missing no_play is an ingestion-compatible but unverified condition. It must
-// never become a candidate-grade longest-rush observation or a historical grade.
+// Missing no_play remains visible as a raw research observation, but it is
+// explicitly unverified and cannot count toward candidate eligibility.
 const missingNoPlayPbp = [{
   game_id: 'missing-no-play', week: 1, play_type: 'run', rush_attempt: 1,
   two_point_attempt: 0, rusher_player_id: 'rb', yards_gained: 12,
@@ -167,8 +168,29 @@ const missingNoPlayPlayers = { rb: { position: 'RB', tendencies: {}, fullGames: 
   { game_id: 'missing-no-play', week: 1, stats: { rush_attempts: 1 } },
 ] } };
 S.buildLongestPlayTendencies({ players: missingNoPlayPlayers, cutoffWeek: 1, pbp: missingNoPlayPbp });
-assert.equal(missingNoPlayPlayers.rb.tendencies.longest_rush, undefined,
-  'a count-matched rush with unknown no_play status must not enter candidate tendency evidence');
+const missingNoPlayTendency = missingNoPlayPlayers.rb.tendencies.longest_rush;
+assert.equal(missingNoPlayTendency.n, 1,
+  'raw count-matched rush observation must remain available for research');
+assert.equal(missingNoPlayTendency.mean, 12,
+  'raw research distribution must preserve the observed rush yards');
+assert.equal(missingNoPlayTendency.verifiedN, 0,
+  'a rush with unknown no_play status must not enter verified tendency evidence');
+assert.equal(missingNoPlayTendency.unverifiedNoPlayN, 1,
+  'the tendency must expose the count of rush observations with unknown no_play status');
+assert.deepEqual(missingNoPlayTendency.verifiedLast5, [],
+  'unverified rushes must not enter the verified recent-game series');
+
+const candidateFromUnverifiedRushOnly = P.buildCandidate({
+  player: { id: 'rb', position: 'RB', team: 'AAA' },
+  prop: 'longest_rush',
+  studyPlayer: { tendencies: { longest_rush: {
+    n: 4, verifiedN: 0, last5: [12, 9, 8, 7], verifiedLast5: [],
+    mean: 9, weightedMean: 9, last5Mean: 9, trend: 'unknown', roleChange: false,
+  } }, recentGames: [] },
+  propTrust: {}, injury: null, gameCtx: {}, opponentTeam: 'BBB',
+});
+assert.equal(candidateFromUnverifiedRushOnly, null,
+  'candidate selection must fail closed when apparent longest-rush observations are unverified');
 
 assert.equal(actualValueForProp({ prop: 'longest_rush', playerId: 'rb',
   statRow: { game_id: 'missing-no-play', stats: { rush_attempts: 1 } },
