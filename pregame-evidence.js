@@ -61,14 +61,14 @@ function buildPregameEvidence({
       cutoff.sourceAsOfKickoff !== true) {
     throw new Error('Cannot archive pregame evidence without an exact, verified target-game cutoff.');
   }
+  const verifiedSourceCutoff = G.modelSourceCutoff(cutoff.sourceManifest, cutoff.targetKickoffIso);
+  if (!verifiedSourceCutoff.sourceAsOfKickoff) {
+    throw new Error('Cannot archive pregame evidence without an exact, verified target-game cutoff; the source registry rejected one or more required feeds.');
+  }
   if (!Array.isArray(cutoff.eligibleGameIds) || !targetContext?.scheduleByGame ||
       !Array.isArray(targetContext.stats) || !Array.isArray(targetContext.pbp) ||
       !targetContext.snapsByGame) {
     throw new Error('Target-specific source inputs are incomplete; refusing to create an evidence archive.');
-  }
-  const verifiedSourceCutoff = G.modelSourceCutoff(cutoff.sourceManifest, cutoff.targetKickoffIso);
-  if (!verifiedSourceCutoff.sourceAsOfKickoff) {
-    throw new Error('Cannot archive pregame evidence without an exact, verified target-game cutoff; the source registry rejected one or more required feeds.');
   }
   const sourceManifest = cutoff.sourceManifest ? normalizeSourceManifest(cutoff.sourceManifest) : null;
   const ftnChartingTrusted = G.isSourcePregameEligible(sourceManifest?.sources?.ftn_charting, {
