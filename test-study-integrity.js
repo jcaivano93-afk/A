@@ -132,7 +132,7 @@ S.buildLongestPlayTendencies({
   cutoffWeek: 3,
   pbp: [{ game_id: 'g1', week: 1, play_type: 'run', runner_player_id: 'runner', yards_gained: 8 }],
 });
-assert.deepEqual(rushPlayers.runner.tendencies.longest_rush.last5, [8, 0, null],
+assert.deepEqual(rushPlayers.runner.tendencies.longest_rush.last5, [8, null, null],
   'longest-rush history must not invent a zero when a play is missing');
 assert.equal(rushPlayers.runner.tendencies.longest_rush.last5Complete, false);
 
