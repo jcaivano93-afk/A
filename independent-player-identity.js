@@ -20,8 +20,11 @@ function resolveIndependentPlayerIdentity({gsisId,nflProfiles=[],espnRosterRows=
  if(espnMatches.length!==1)return unresolved(espnMatches.length?'ambiguous_espn_roster_identity':'espn_roster_identity_mismatch_or_missing',{candidateCount:espnMatches.length});
  const espnId=String(espnMatches[0]?.espn_id||espnMatches[0]?.espnId||espnMatches[0]?.id||'').trim();
  const nflUrl=String(nflMatches[0]?.sourceUrl||nflMatches[0]?.url||'').trim(),espnUrl=String(espnMatches[0]?.sourceUrl||espnMatches[0]?.source_url||'').trim();
+ const gsisProvenance=gsisMatches[0]?.source||gsisMatches[0]?.source_provenance||null;
+ let gsisUrl=null;try{gsisUrl=new URL(gsisProvenance?.url||'');}catch{}
  if(!espnId)return unresolved('missing_espn_athlete_id');
- if(!/^https:\/\/(?:www\.)?nfl\.com\/players\//i.test(nflUrl)||!/^https:\/\/site\.api\.espn\.com\/apis\/site\/v2\/sports\/football\/nfl\/teams\/\d+\/roster\?limit=500$/i.test(espnUrl))return unresolved('identity_source_provenance_missing_or_invalid');
+ if(!/^https:\/\/(?:www\.)?nfl\.com\/players\//i.test(nflUrl)||!/^https:\/\/site\.api\.espn\.com\/apis\/site\/v2\/sports\/football\/nfl\/teams\/\d+\/roster\?limit=500$/i.test(espnUrl)||
+    gsisUrl?.protocol!=='https:'||!Number.isFinite(Date.parse(gsisProvenance?.fetchedAt||'')))return unresolved('identity_source_provenance_missing_or_invalid');
  return{status:'verified',eligible:true,reason:'unique_name_dob_team_match_across_nfl_espn_and_gsis',gsisId:id,espnId,name:gsis.name,dateOfBirth:gsis.dob,team:gsis.team,matchedBy:'exact_normalized_name_date_of_birth_and_team',sources:{
   nfl:{source:'NFL.com player profile',url:nflUrl,fetchedAt:nflMatches[0]?.fetchedAt||null,sha256:nflMatches[0]?.profileSha256||null,bytes:nflMatches[0]?.profileBytes||null,rosterUrl:nflMatches[0]?.rosterUrl||null,rosterFetchedAt:nflMatches[0]?.rosterFetchedAt||null,rosterSha256:nflMatches[0]?.rosterSha256||null,rosterBytes:nflMatches[0]?.rosterBytes||null},
   espn:{source:'ESPN NFL team roster API',url:espnUrl,fetchedAt:espnMatches[0]?.fetchedAt||null,sourceTimestamp:espnMatches[0]?.sourceTimestamp||null,espnId},
