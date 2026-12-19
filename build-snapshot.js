@@ -258,17 +258,19 @@ async function main() {
           espnSource.url !== espnFeed?.sourceUrl ||
           String(espnSource.fetchedAt || '') !== String(espnFeed?.fetchedAt || '') ||
           String(espnSource.feedTimestamp || '') !== String(espnFeed?.feedTimestamp || '') ||
-          Number(espnSource.teams) !== ESPNInjuries.TEAM_ABBREVIATIONS.length) {
+          Number(espnSource.teams) !== ESPNInjuries.TEAM_ABBREVIATIONS.length ||
+          Number(espnSource.rows) !== Number(espnFeed?.injuryCount)) {
         throw new Error('Final availability ESPN feed does not match its independently recorded source-manifest identity and timestamps.');
       }
       const sourceRefresh = ESPNInjuries.validateFinalAvailabilityFeed(espnFeed, {
         targetWeek: Number(game.week), kickoffIso: game.kickoff_iso, now: Date.now(), maxAgeHours: 1,
       });
       sourceRefresh.manifest = { url: espnSource.url, fetchedAt: espnSource.fetchedAt,
-        feedTimestamp: espnSource.feedTimestamp, teams: Number(espnSource.teams) };
+        feedTimestamp: espnSource.feedTimestamp, teams: Number(espnSource.teams), rows: Number(espnSource.rows) };
       const context = cachedTargetData(gameId).context;
       const PlayerAudit = require('./player-audit');
       const GameDayAvailability = require('./game-day-availability');
+      const FinalAvailabilitySource = require('./final-availability-source-contract');
       const player = pick.player;
       const audit = PlayerAudit.auditPlayer({ player, studyPlayer: context.study?.players?.[player.gsis_id],
         snapsByGame: context.snapsByGame || {}, rosterHistory: STATE.ROSTERS,
@@ -276,44 +278,39 @@ async function main() {
         rosterRows: STATE.ROSTERS, week: game.week, kickoffIso: game.kickoff_iso,
         depthRank: player.depth_rank, espnInjuriesFeed: espnFeed,
         playersByGsis: STATE.PLAYERS_BY_GSIS || {} });
-      const identity = ESPNInjuries.verifyFinalPlayerIdentity({
-        player: { ...player, team: player.team || audit.team, full_name: player.full_name || audit.name },
-        espnMatch: audit.espnInjury, playersByGsis: STATE.PLAYERS_BY_GSIS || {},
+      const espnDecision = FinalAvailabilitySource.validateEspnFinalAvailability({
+        feed: espnFeed, manifestSource: espnSource,
+        player: { ...player, name: player.full_name || player.name || audit.name,
+          team: player.team || audit.team,
+          espn_id: player.espn_id || STATE.PLAYERS_BY_GSIS?.[player.gsis_id]?.espn_id || null },
+        game: { ...game, season: Number(game.season || sourceManifest.season) }, now: Date.now(),
       });
       const gameDayAvailability = await GameDayAvailability.resolveGameDayAvailability({
         game, week: game.week, audits: [audit], rosterRows: STATE.ROSTERS, kickoffIso: game.kickoff_iso,
       });
-      const espnStatus = audit.espnInjury?.injury?.statusCategory || 'unknown';
-      const officialStatus = audit.gameDayAvailability?.status || 'unknown';
-      const officialInactive = officialStatus === 'out' &&
+      const officialInactive = audit.gameDayAvailability?.status === 'out' &&
         audit.gameDayAvailability?.evidenceStatus === 'verified_official_inactive';
       const primaryReportStatus = String(audit.injury?.report || '').toLowerCase().replace(/[ _-]+/g, ' ').trim();
-      const doubtfulHold = primaryReportStatus === 'doubtful' || espnStatus === 'doubtful';
+      const doubtfulHold = primaryReportStatus === 'doubtful' ||
+        espnDecision.reason === 'espn_reports_doubtful_unresolved';
       const confirmedPrimaryOut = audit.hardOut && !doubtfulHold;
-      const status = officialInactive || confirmedPrimaryOut ||
-          ['out', 'injured_reserve'].includes(espnStatus) ? 'out'
-        : doubtfulHold || espnStatus === 'questionable' ? 'questionable'
-        : espnStatus === 'active' && identity.verified &&
-          audit.injury?.status === 'available' && audit.injury?.playable === true &&
-          !audit.reviewRequired && !audit.hardOut ? 'available'
+      const status = officialInactive || confirmedPrimaryOut || espnDecision.status === 'out' ? 'out'
+        : doubtfulHold || espnDecision.status === 'questionable' ? 'questionable'
+        : espnDecision.status === 'available' && audit.injury?.status === 'available' &&
+          audit.injury?.playable === true && !audit.reviewRequired && !audit.hardOut ? 'available'
         : 'unknown';
-      const eligible = status === 'available' && identity.verified &&
+      const eligible = status === 'available' && espnDecision.eligible === true &&
         audit.injury?.playable === true && !audit.reviewRequired && !audit.hardOut;
       const reason = officialInactive ? 'verified_official_nfl_inactive'
         : confirmedPrimaryOut ? 'existing_confirmed_out_hold'
-        : ['out', 'injured_reserve'].includes(espnStatus) ? 'espn_confirmed_out'
         : doubtfulHold ? 'doubtful_status_unresolved'
-        : espnStatus === 'questionable' ? 'espn_questionable_unresolved'
-        : !identity.verified ? identity.reason
-        : espnStatus !== 'active' ? 'espn_has_no_positive_active_confirmation'
-        : audit.reviewRequired ? 'existing_verification_hold'
-        : status === 'available' ? 'fresh_espn_active_and_existing_holds_cleared'
-        : 'unresolved_status';
+        : espnDecision.reason || (audit.reviewRequired ? 'existing_verification_hold'
+          : status === 'available' ? 'fresh_espn_active_and_existing_holds_cleared' : 'unresolved_status');
       return { checkedAt: new Date().toISOString(), sourceRefresh,
         players: [{ gsisId: String(player.gsis_id), status, eligible, reason,
-          identity, espnInjury: audit.espnInjury, existingInjuryAudit: audit.injury,
+          espnDecision, existingInjuryAudit: audit.injury,
           existingReviewRequired: audit.reviewRequired, existingHardOut: audit.hardOut,
-          gameDayAvailability: audit.gameDayAvailability || null,
+          officialInactive: audit.gameDayAvailability || null,
           gameDaySearch: gameDayAvailability }] };
     },
     buildMatchup: (pick, gameId, context = {}) => {
