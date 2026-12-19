@@ -359,8 +359,9 @@ function reconcileOfficialInactiveReport({ report, game, player, rosterRows = []
   const candidates = namedRows;
   const listedInactiveForTeam = Array.isArray(report.inactiveByTeam[team]) &&
     report.inactiveByTeam[team].some(value => normalizeName(value) === name);
-  // NFL.com lists names, not GSIS IDs. A supplied player ID cannot disambiguate
-  // a name-only inactive entry when that name belongs to multiple roster players.
+  // NFL.com lists names, not player IDs. The fresh ESPN roster cross-check
+  // validates the registry's GSIS-to-ESPN mapping, but cannot disambiguate a
+  // name-only inactive listing when that name belongs to multiple team players.
   if (listedInactiveForTeam && candidates.length > 1) {
     return unknown('ambiguous_player_match', { reviewRequired: true });
   }
