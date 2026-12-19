@@ -57,13 +57,22 @@ const audits = [
 ];
 function rosterRow({ gsis_id, espn_id, full_name, team = 'ATL', status = 'ACT' }) {
   const teamId = team === 'ATL' ? '1' : '27';
-  return { gsis_id, espn_id, full_name, team, season: 2026, week: 15, status,
+  const row = { gsis_id, espn_id, full_name, team, season: 2026, week: 15, status,
     rosterGroup: status === 'ACT' ? 'offense' : 'injuredReserveOrOut',
-    identityMappingStatus: 'unique_registry_crosswalk',
+    identityMappingStatus: 'verified_independent_name_dob_team',
     source: 'ESPN NFL team roster API',
     sourceUrl: `https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/${teamId}/roster?limit=500`,
     sourceTimestamp: '2026-12-17T21:50:00.000Z', fetchedAt: '2026-12-17T21:55:00.000Z',
     sourceTeamId: teamId, sourceTeam: team };
+  const slug = full_name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  row.identityEvidence = { status: 'verified', eligible: true, gsisId: gsis_id, espnId: espn_id,
+    name: full_name.toLowerCase(), dateOfBirth: '1999-05-01', team,
+    matchedBy: 'exact_normalized_name_date_of_birth_and_team',
+    sources: { nfl: { url: `https://www.nfl.com/players/${slug}/`, fetchedAt: '2026-12-17T21:54:00.000Z' },
+      espn: { url: row.sourceUrl, fetchedAt: row.fetchedAt, sourceTimestamp: row.sourceTimestamp, espnId: espn_id },
+      gsis: { provenance: { url: 'https://github.com/nflverse/nflverse-data/releases/download/players/players.csv',
+        fetchedAt: '2026-12-17T20:00:00.000Z' } } } };
+  return row;
 }
 const rosterRows = [
   rosterRow({ gsis_id: 'out1', espn_id: '100', full_name: 'Drake London' }),
@@ -74,7 +83,8 @@ const rosterRows = [
   rosterRow({ gsis_id: 'ina1', espn_id: '105', full_name: 'Player Inactive Roster', status: 'INA' }),
 ];
 const applied = Gameday.applyOfficialInactiveReport({ audits, rosterRows, report,
-  game: { week: 15, homeTeam: 'TB', awayTeam: 'ATL' }, kickoffIso, sourceArtifactBytes: Buffer.from(html) });
+  game: { week: 15, homeTeam: 'TB', awayTeam: 'ATL' }, kickoffIso, sourceArtifactBytes: Buffer.from(html),
+  identityEvidenceByGsis: Object.fromEntries(rosterRows.map(row => [row.gsis_id, row.identityEvidence])) });
 assert.equal(applied.applied, true);
 assert.equal(applied.confirmedInactive, 1);
 assert.equal(applied.confirmedActive, 3);
