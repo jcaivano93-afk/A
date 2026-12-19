@@ -1,0 +1,129 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const ESPN = require('./espn-injuries');
+const Rosters = require('./espn-rosters');
+
+const kickoffIso = '2026-12-20T18:00:00.000Z';
+const fetchedAt = '2026-12-20T17:30:00.000Z';
+const timestamp = '2026-12-20T17:29:00.000Z';
+const teams = ESPN.TEAM_ABBREVIATIONS.map((abbreviation, index) => ({
+  team: { id: String(index + 1), abbreviation, displayName: abbreviation },
+}));
+function directory(overrides = {}) {
+  return { sports: [{ id: '20', leagues: [{ abbreviation: 'NFL',
+    season: { year: 2026 }, teams, ...overrides }] }] };
+}
+function roster(team = 'TB', teamId = '27', athletes = null, overrides = {}) {
+  return {
+    status: 'success', timestamp, season: { year: 2026, type: 2 },
+    team: { id: teamId, abbreviation: team },
+    athletes: athletes || [
+      { position: 'offense', items: [{ id: '12345', fullName: 'Test Player',
+        position: { abbreviation: 'WR' }, status: { name: 'Active', type: 'active' } }] },
+      { position: 'practiceSquad', items: [{ id: '67890', fullName: 'Practice Player',
+        position: { abbreviation: 'WR' }, status: { name: 'Practice Squad', type: 'practice-squad' } }] },
+    ],
+    ...overrides,
+  };
+}
+function playersByGsis() {
+  return { 'gsis-123': { espn_id: '12345', full_name: 'Test Player', team: 'TB' } };
+}
+
+test('ESPN team directory requires exactly one identity for every NFL team', () => {
+  const result = Rosters.normalizeTeamDirectory(directory(), { season: 2026 });
+  assert.equal(result.teams.length, 32);
+  assert.equal(result.teams.find(team => team.abbreviation === 'TB').id, '27');
+  assert.throws(() => Rosters.normalizeTeamDirectory(directory({ teams: teams.slice(0, 31) }),
+    { season: 2026 }), /exactly 32/);
+  assert.throws(() => Rosters.normalizeTeamDirectory(directory({ season: { year: 2025 } }),
+    { season: 2026 }), /wrong NFL season/);
+});
+
+test('ESPN roster normalization preserves source identity and validates the GSIS crosswalk against ESPN athlete ID', () => {
+  const rows = Rosters.normalizeTeamRoster(roster(), {
+    team: 'TB', teamId: '27', season: 2026, week: 16, kickoffIso, fetchedAt,
+    playersByGsis: playersByGsis(), sourceUrl: 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/27/roster?limit=500',
+  });
+  assert.equal(rows.length, 2);
+  assert.deepEqual(rows[0], {
+    season: 2026, week: 16, team: 'TB', gsis_id: 'gsis-123', espn_id: '12345',
+    full_name: 'Test Player', position: 'WR', status: 'ACT', rosterGroup: 'offense',
+    identityMappingStatus: 'unique_registry_crosswalk', source: Rosters.SOURCE,
+    sourceUrl: 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/27/roster?limit=500',
+    sourceTimestamp: timestamp, fetchedAt, sourceTeamId: '27', sourceTeam: 'TB',
+  });
+  assert.equal(rows[1].status, 'PRA');
+});
+
+test('ESPN roster refuses stale, future, post-kickoff, wrong-season and wrong-team payloads', () => {
+  const args = { team: 'TB', teamId: '27', season: 2026, week: 16, kickoffIso, fetchedAt,
+    playersByGsis: playersByGsis(), sourceUrl: 'https://example.test/roster' };
+  assert.throws(() => Rosters.normalizeTeamRoster(roster('TB','27',null,
+    { timestamp: '2026-12-20T16:00:00.000Z' }), args), /stale/);
+  assert.throws(() => Rosters.normalizeTeamRoster(roster('TB','27',null,
+    { timestamp: '2026-12-20T18:01:00.000Z' }), args), /timestamps/);
+  assert.throws(() => Rosters.normalizeTeamRoster(roster('TB','27',null,
+    { season: { year: 2025 } }), args), /season/);
+  assert.throws(() => Rosters.normalizeTeamRoster(roster('NO','18'), args), /identity/);
+  assert.throws(() => Rosters.normalizeTeamRoster(roster('TB','27'), { ...args,
+    fetchedAt: '2026-12-20T18:01:00.000Z' }), /timestamps/);
+});
+
+test('duplicate ESPN athlete IDs in a team roster are rejected rather than arbitrarily selected', () => {
+  const duplicate = roster('TB', '27', [
+    { position: 'offense', items: [
+      { id: '12345', fullName: 'Test Player', position: { abbreviation: 'WR' }, status: { type: 'active' } },
+      { id: '12345', fullName: 'Other Player', position: { abbreviation: 'WR' }, status: { type: 'active' } },
+    ] },
+  ]);
+  assert.throws(() => Rosters.normalizeTeamRoster(duplicate, {
+    team: 'TB', teamId: '27', season: 2026, week: 16, kickoffIso, fetchedAt,
+    playersByGsis: playersByGsis(), sourceUrl: 'https://example.test/roster',
+  }), /duplicate athlete identity/);
+});
+
+test('ambiguous or missing GSIS-to-ESPN mappings remain explicitly unresolved', () => {
+  const ambiguous = { 'gsis-1': { espn_id: '12345' }, 'gsis-2': { espn_id: '12345' } };
+  const rows = Rosters.normalizeTeamRoster(roster(), {
+    team: 'TB', teamId: '27', season: 2026, week: 16, kickoffIso, fetchedAt,
+    playersByGsis: ambiguous, sourceUrl: 'https://example.test/roster',
+  });
+  assert.equal(rows[0].gsis_id, null);
+  assert.equal(rows[0].identityMappingStatus, 'ambiguous_registry_crosswalk');
+  const missing = Rosters.normalizeTeamRoster(roster(), {
+    team: 'TB', teamId: '27', season: 2026, week: 16, kickoffIso, fetchedAt,
+    playersByGsis: {}, sourceUrl: 'https://example.test/roster',
+  });
+  assert.equal(missing[0].gsis_id, null);
+  assert.equal(missing[0].identityMappingStatus, 'missing_registry_crosswalk');
+});
+
+test('live roster fetch resolves target teams from a complete ESPN directory and retains per-team source digests', async () => {
+  const payloads = [
+    directory(),
+    roster('TB', '27'),
+    roster('ATL', '2'),
+  ];
+  const calls = [];
+  const fetchImpl = async url => {
+    calls.push(url);
+    const payload = payloads.shift();
+    return { ok: true, arrayBuffer: async () => Buffer.from(JSON.stringify(payload)) };
+  };
+  const times = [new Date(fetchedAt), new Date(fetchedAt), new Date(fetchedAt)];
+  const result = await Rosters.fetchGameRosters({
+    game: { season: 2026, week: 16, home_team: 'TB', away_team: 'ATL', kickoff_iso: kickoffIso },
+    fetchImpl, now: () => times.shift(), playersByGsis: playersByGsis(),
+  });
+  assert.equal(calls.length, 3);
+  assert.equal(result.sourceRefresh.validated, true);
+  assert.deepEqual(result.sourceRefresh.targetTeams, ['TB', 'ATL']);
+  assert.equal(result.sourceRefresh.teamSources.length, 2);
+  assert.match(result.sourceRefresh.teamSources[0].sha256, /^[a-f0-9]{64}$/);
+  assert.equal(result.rows.length, 4);
+});
+
+console.log('PASS independent ESPN roster source contract tests');
