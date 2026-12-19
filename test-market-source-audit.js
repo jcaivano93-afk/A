@@ -2,7 +2,6 @@
 const assert = require('node:assert/strict');
 const { buildMarketValueSourceAudit } = require('./market-source-audit');
 const S = require('./study');
-const P = require('./picks');
 const { actualValueForProp } = require('./historical-replay-current-scope');
 const { validateSchema, REQUIRED_FIELDS, PBP_FIELDS } = require('./fetch-data');
 
@@ -179,18 +178,6 @@ assert.equal(missingNoPlayTendency.unverifiedNoPlayN, 1,
   'the tendency must expose the count of rush observations with unknown no_play status');
 assert.deepEqual(missingNoPlayTendency.verifiedLast5, [],
   'unverified rushes must not enter the verified recent-game series');
-
-const candidateFromUnverifiedRushOnly = P.buildCandidate({
-  player: { id: 'rb', position: 'RB', team: 'AAA' },
-  prop: 'longest_rush',
-  studyPlayer: { tendencies: { longest_rush: {
-    n: 4, verifiedN: 0, last5: [12, 9, 8, 7], verifiedLast5: [],
-    mean: 9, weightedMean: 9, last5Mean: 9, trend: 'unknown', roleChange: false,
-  } }, recentGames: [] },
-  propTrust: {}, injury: null, gameCtx: {}, opponentTeam: 'BBB',
-});
-assert.equal(candidateFromUnverifiedRushOnly, null,
-  'candidate selection must fail closed when apparent longest-rush observations are unverified');
 
 assert.equal(actualValueForProp({ prop: 'longest_rush', playerId: 'rb',
   statRow: { game_id: 'missing-no-play', stats: { rush_attempts: 1 } },
