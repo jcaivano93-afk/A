@@ -2,6 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const SourceRegistry = require('./source-registry');
 const STATE_FILE = process.env.VERCEL ? '/tmp/gridiron-edge/gaps-state.json' : path.join(__dirname, 'gaps-state.json');
 try { fs.mkdirSync(path.dirname(STATE_FILE), { recursive: true }); } catch (e) {}
 let state = { searchLog: [], lastRuns: {}, budget: { used: 0, resetAt: null }, fetchedAt: {} };
@@ -99,28 +100,46 @@ function recordSearch({ gameId, gsisId, query, resultUrl, sources, publishedAt, 
 }
 const STALE_HOURS = { stats_player: 24, stats_team: 24, pbp: 24, snap_counts: 24, injuries: 1, weekly_rosters: 12, depth_charts: 12, schedules: 24, ftn_charting: 24, pfr_advstats: 24, players: 168 };
 function markFetched(file, fetchedAt = null) {
-  if (!fetchedAt || !Number.isFinite(new Date(fetchedAt).getTime())) throw new Error(`Cannot mark ${file} fetched without a verified source timestamp.`);
+  if (!fetchedAt || !Number.isFinite(new Date(fetchedAt).getTime())) throw new Error(`Cannot mark ${file} fetched without a valid retrieval timestamp.`);
   state.fetchedAt[file] = new Date(fetchedAt).toISOString(); saveState();
 }
 function modelSourceCutoff(sourceManifest, kickoffIso) {
-  const kickoff = kickoffIso ? new Date(kickoffIso).getTime() : NaN;
-  const required = ['stats_player','pbp','snap_counts','schedules','weekly_rosters','depth_charts','injuries','ftn_charting','players'];
-  const sourceTimes = Object.fromEntries(required.map(name => [name,
-    sourceManifest?.sources?.[name]?.fetchedAt ? new Date(sourceManifest.sources[name].fetchedAt).getTime() : NaN]));
+  const required = [
+    'stats_player', 'pbp', 'snap_counts', 'schedules',
+    'weekly_rosters', 'depth_charts', 'injuries', 'players',
+  ];
+  const optional = ['ftn_charting'];
+  const normalized = SourceRegistry.normalizeSourceManifest(sourceManifest, { kickoffIso });
   const postKickoffOrUnverifiedSources = required.filter(name =>
-    !Number.isFinite(sourceTimes[name]) || !Number.isFinite(kickoff) || sourceTimes[name] >= kickoff);
-  return { sourceAsOfKickoff: Boolean(sourceManifest?.ok === true && postKickoffOrUnverifiedSources.length === 0),
-    postKickoffOrUnverifiedSources };
+    normalized.sources?.[name]?.pregameEligible !== true);
+  const excludedSources = required.filter(name =>
+    normalized.sources?.[name]?.trustStatus === 'excluded');
+  const optionalUntrustedSources = optional.filter(name =>
+    normalized.sources?.[name] && normalized.sources[name].trustStatus !== 'trusted');
+  return {
+    sourceAsOfKickoff: Boolean(normalized.ok === true && postKickoffOrUnverifiedSources.length === 0),
+    postKickoffOrUnverifiedSources,
+    excludedSources,
+    optionalUntrustedSources,
+  };
 }
 function validateRefreshEvidence(result, { kickoffIso, targetWeek, now = Date.now() } = {}) {
   if (!result || result.ok !== true || result.validated !== true) throw new Error('Pregame source refresh was not completed and validated.');
   if (!result.source || !result.url) throw new Error('Injury refresh evidence is missing its source identity.');
   if (!Number.isFinite(Number(result.rows)) || Number(result.rows) <= 0) throw new Error('Injury refresh contains no validated rows.');
-  const kickoff = kickoffIso ? new Date(kickoffIso).getTime() : NaN;
+  const kickoff = SourceRegistry.parseIsoTimestamp(kickoffIso);
   if (!Number.isFinite(kickoff)) throw new Error('Target game kickoff is missing or invalid.');
   if (!Number.isInteger(Number(targetWeek)) || Number(result.targetWeek) !== Number(targetWeek)) throw new Error('Refresh evidence does not identify the target game week.');
   if (!result.rosterSource || !result.rosterUrl) throw new Error('Weekly-roster refresh evidence is missing its source identity.');
   if (!Number.isFinite(Number(result.rosterRows)) || Number(result.rosterRows) <= 0) throw new Error('No weekly roster rows cover the target game week.');
+  const injurySourceId = SourceRegistry.inferSourceIdFromUrl(result.url);
+  if (!SourceRegistry.isTrustedSource('availability', injurySourceId, result.url)) {
+    throw new Error('Injury refresh uses an untrusted or excluded source.');
+  }
+  const rosterSourceId = SourceRegistry.inferSourceIdFromUrl(result.rosterUrl);
+  if (!SourceRegistry.isTrustedSource('player_identity', rosterSourceId, result.rosterUrl)) {
+    throw new Error('Weekly roster refresh uses an untrusted or excluded source.');
+  }
   const teams = (result.targetTeams || []).map(team => String(team || '').toUpperCase()).filter(Boolean);
   if (teams.length !== 2 || new Set(teams).size !== 2) throw new Error('Refresh evidence does not identify both target-game teams.');
   for (const team of teams) {
@@ -128,20 +147,42 @@ function validateRefreshEvidence(result, { kickoffIso, targetWeek, now = Date.no
       throw new Error(`Weekly-roster source has no target-week rows for ${team}.`);
     }
   }
-  const checkSource = (label, fetchedAt, maxAgeHours) => {
-    const fetched = fetchedAt ? new Date(fetchedAt).getTime() : NaN;
-    if (!Number.isFinite(fetched)) throw new Error(`${label} source has no valid fetchedAt timestamp.`);
-    if (fetched > now + 60000) throw new Error(`${label} source timestamp is in the future.`);
+  const checkSource = (label, sourceTimestamp, fetchedAt, maxAgeHours) => {
+    const sourceTime = SourceRegistry.parseIsoTimestamp(sourceTimestamp);
+    const fetched = SourceRegistry.parseIsoTimestamp(fetchedAt);
+    if (!Number.isFinite(sourceTime)) throw new Error(`${label} source has no valid publication/feed timestamp.`);
+    if (!Number.isFinite(fetched)) throw new Error(`${label} source has no valid retrieval timestamp.`);
+    if (fetched > now + 60000) throw new Error(`${label} source retrieval timestamp is in the future.`);
     if ((now - fetched) > maxAgeHours * 3600000) throw new Error(`${label} source is stale (older than ${maxAgeHours} hours).`);
-    if (fetched >= kickoff) throw new Error(`${label} source was fetched at or after kickoff; it cannot support a pregame decision.`);
-    return { fetchedAt: new Date(fetched).toISOString(), ageHours: +((now - fetched) / 3600000).toFixed(2) };
+    if (sourceTime >= kickoff || fetched >= kickoff) {
+      throw new Error(`${label} source timestamp or retrieval is at or after kickoff; it cannot support a pregame decision.`);
+    }
+    return {
+      sourceTimestamp: new Date(sourceTime).toISOString(),
+      fetchedAt: new Date(fetched).toISOString(),
+      ageHours: +((now - fetched) / 3600000).toFixed(2),
+    };
   };
-  const injuryFreshness = checkSource('Injury', result.fetchedAt, STALE_HOURS.injuries);
-  const rosterFreshness = checkSource('Weekly roster', result.rosterFetchedAt, STALE_HOURS.weekly_rosters);
-  return { ok: true, source: result.source, url: result.url, fetchedAt: injuryFreshness.fetchedAt,
-    rows: Number(result.rows), ageHours: injuryFreshness.ageHours, targetWeek: Number(targetWeek),
-    rosterSource: result.rosterSource || null, rosterFetchedAt: rosterFreshness.fetchedAt,
-    rosterRows: Number(result.rosterRows), rosterAgeHours: rosterFreshness.ageHours };
+  const injuryFreshness = checkSource('Injury', result.sourceTimestamp, result.fetchedAt, STALE_HOURS.injuries);
+  const rosterFreshness = checkSource('Weekly roster', result.rosterSourceTimestamp, result.rosterFetchedAt, STALE_HOURS.weekly_rosters);
+  return {
+    ok: true,
+    source: result.source,
+    sourceId: injurySourceId,
+    url: result.url,
+    sourceTimestamp: injuryFreshness.sourceTimestamp,
+    fetchedAt: injuryFreshness.fetchedAt,
+    rows: Number(result.rows),
+    ageHours: injuryFreshness.ageHours,
+    targetWeek: Number(targetWeek),
+    rosterSource: result.rosterSource || null,
+    rosterSourceId,
+    rosterUrl: result.rosterUrl,
+    rosterSourceTimestamp: rosterFreshness.sourceTimestamp,
+    rosterFetchedAt: rosterFreshness.fetchedAt,
+    rosterRows: Number(result.rosterRows),
+    rosterAgeHours: rosterFreshness.ageHours,
+  };
 }
 function freshness(file) {
   const t = state.fetchedAt[file]; if (!t) return { file, fetchedAt: null, stale: true, reason: 'never fetched' };
