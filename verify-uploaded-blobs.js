@@ -56,7 +56,7 @@ async function readPrivateBlob(pathname) {
   const archivePath = path.join(dir, 'raw-data.tar.gz');
   fs.writeFileSync(archivePath, downloaded.get('gridiron-edge/raw-data.tar.gz'));
   const entries = execFileSync('tar', ['-tzf', archivePath], { encoding: 'utf8' })
-    .split(/\\r?\\n/).filter(Boolean);
+    .split(String.fromCharCode(10)).filter(Boolean);
   if (entries.some(name => name.startsWith('/') || name.split('/').includes('..'))) {
     throw new Error('Raw NFL archive contains an unsafe path.');
   }
