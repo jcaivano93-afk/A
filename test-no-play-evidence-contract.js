@@ -107,6 +107,14 @@ test('zero rush attempts are not graded as a verified zero when game play-by-pla
     statRow: { game_id: 'no-pbp-game', stats: { rush_attempts: 0 } },
     pbpRows: unrelatedPbp,
   }), null, 'absence of game PBP is unknown, not a verified zero');
+  const audit = buildMarketValueSourceAudit({
+    stats: [{ gsis_id: 'rb', game_id: 'no-pbp-game', week: 2, position: 'RB',
+      stats: { rush_attempts: 0 } }],
+    pbp: unrelatedPbp,
+  });
+  assert.equal(audit.playByPlay.longest_rush.missingPbpGame, 1,
+    'source audit must flag the missing target-game PBP rather than reconcile a zero');
+  assert.equal(audit.playByPlay.longest_rush.reconciled, 0);
   const players = { rb: { position: 'RB', tendencies: {}, fullGames: [
     { game_id: 'prior-game', week: 1, stats: { rush_attempts: 1 } },
     { game_id: 'no-pbp-game', week: 2, stats: { rush_attempts: 0 } },
