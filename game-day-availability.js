@@ -240,6 +240,7 @@ function reconcileOfficialInactiveReport({ report, game, player, rosterRows = []
     sourcePublishedAt: report?.publisherPublishedAt || null,
     sourceFetchedAt: report?.fetchedAt || null,
     sourceSha256: report?.sourceSha256 || null,
+    sourceArtifact: report?.sourceArtifact || null,
   };
   const unknown = (evidenceStatus, extra = {}) => ({
     status: 'unknown', evidenceStatus, reviewRequired: evidenceStatus !== 'incomplete_report',
