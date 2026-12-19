@@ -2,6 +2,8 @@ name: Verify Gridiron Edge Blob read-back
 
 on:
   workflow_dispatch:
+  push:
+    branches: [fix/official-inactive-evidence-reconciliation]
 
 permissions:
   contents: read
