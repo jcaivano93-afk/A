@@ -270,7 +270,9 @@ function reconcileOfficialInactiveReport({ report, game, player, rosterRows = []
   }
   return {
     status: 'active', evidenceStatus: 'verified_official_not_listed',
-    reviewRequired: false, conflicts,
+    // Official roster presence does not resolve missing or questionable medical
+    // evidence. Keep those states held for individual verification.
+    reviewRequired: ['unknown', 'questionable'].includes(primaryStatus), conflicts,
     matchedBy: player?.gsis_id ? 'gsis_roster_name' : 'unique_roster_name',
     rosterStatus, ...provenance,
   };
