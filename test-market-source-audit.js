@@ -156,5 +156,3 @@ assert.equal(twoPointAudit.playByPlay.longest_rush.reconciled, 1);
 assert.equal(twoPointAudit.rushAttemptDiagnostics.twoPointAttemptFieldAvailable, true);
 assert.equal(twoPointAudit.rushAttemptDiagnostics.twoPointAttemptRows, 1);
 assert.equal(twoPointAudit.rushAttemptDiagnostics.rushAttemptTwoPointRows, 1);
-
-
