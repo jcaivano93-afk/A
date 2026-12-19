@@ -1,5 +1,8 @@
 'use strict';
 
+const crypto = require('crypto');
+const SourceRegistry = require('./source-registry');
+
 const TEAM_NAMES = {
   ARI: ['arizona cardinals', 'cardinals'], ATL: ['atlanta falcons', 'falcons'],
   BAL: ['baltimore ravens', 'ravens'], BUF: ['buffalo bills', 'bills'],
@@ -19,16 +22,7 @@ const TEAM_NAMES = {
   TEN: ['tennessee titans', 'titans'], WAS: ['washington commanders', 'commanders'],
 };
 
-const OFFICIAL_HOSTS = new Set([
-  'nfl.com', 'chiefs.com', 'chargers.com', 'raiders.com', 'broncos.com',
-  'cowboys.com', 'giants.com', 'philadelphiaeagles.com', 'commanders.com',
-  'ravens.com', 'bengals.com', 'clevelandbrowns.com', 'steelers.com',
-  'texans.com', 'colts.com', 'jaguars.com', 'titansonline.com',
-  'buffalobills.com', 'miamidolphins.com', 'patriots.com', 'newyorkjets.com',
-  'atlantafalcons.com', 'carolinapanthers.com', 'chicagobears.com',
-  'detroitlions.com', 'packers.com', 'vikings.com', 'saints.com',
-  'buccaneers.com', 'therams.com', 'seahawks.com', '49ers.com', 'azcardinals.com', 'tennesseetitans.com',
-]);
+
 
 function cleanText(value) {
   return String(value || '').replace(/<script[\s\S]*?<\/script>/gi, ' ')
@@ -54,8 +48,9 @@ function hostOf(url) {
 }
 
 function isOfficialHost(host) {
-  return OFFICIAL_HOSTS.has(host) || host.endsWith('.nfl.com') ||
-    [...OFFICIAL_HOSTS].some(domain => host.endsWith('.' + domain));
+  const url = 'https://' + String(host || '').replace(/^https?:\\/\\//i, '');
+  return SourceRegistry.isTrustedSource('availability', 'nfl_official', url) ||
+    SourceRegistry.isTrustedSource('availability', 'team_official', url);
 }
 
 function containsPhrase(text, phrases) {
@@ -66,19 +61,31 @@ function adjudicateSources({ audit, sources, kickoffIso }) {
   const name = String(audit.name || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
   const team = String(audit.team || '').toUpperCase();
   const teamNames = TEAM_NAMES[team] || [];
-  const kickoff = kickoffIso ? new Date(kickoffIso).getTime() : Infinity;
   const evidence = [];
   for (const source of sources || []) {
     const pageFetched = Boolean(source.fullText) && (!source.fetchStatus || source.fetchStatus === 'fetched');
     const text = cleanText(pageFetched ? source.fullText : '').toLowerCase();
-    const published = source.publishedAt ? new Date(source.publishedAt).getTime() : NaN;
-    const beforeKickoff = Number.isFinite(published) && published < kickoff;
+    const url = source.finalUrl || source.url || null;
+    const host = hostOf(url);
+    const normalizedEvidence = SourceRegistry.normalizeEvidenceRecord({
+      sourceId: SourceRegistry.inferSourceIdFromUrl(url),
+      category: 'availability',
+      sourceUrl: url,
+      sourceTimestamp: source.sourceTimestamp || null,
+      retrievedAt: source.retrievedAt || source.fetchedAt || null,
+      contentFetched: pageFetched,
+      contentSha256: source.contentSha256 || null,
+      teamCode: team,
+      sourceRole: source.sourceRole || null,
+      rawValue: { title: source.title || null, text: source.fullText || null },
+    }, { kickoffIso, targetTeamCode: team });
+    const beforeKickoff = normalizedEvidence.pregameEligible === true;
+    const official = normalizedEvidence.trustStatus === 'trusted' &&
+      ['nfl_official', 'team_official'].includes(normalizedEvidence.sourceId);
     const nameIndex = name.length >= 5 ? text.indexOf(name) : -1;
     const nameMatch = nameIndex >= 0;
     const context = nameMatch ? text.split(/(?<=[.!?])\s+/).filter(sentence => sentence.includes(name)).join(' ') : '';
     const teamMatch = teamNames.some(t => text.includes(t)) || text.includes(team.toLowerCase());
-    const host = hostOf(source.finalUrl || source.url);
-    const official = isOfficialHost(host);
     const outSignal = containsPhrase(context, ['ruled out', 'will not play', 'inactive for', 'placed on injured reserve', 'placed on ir', 'season ending injured reserve', 'suspended for']);
     const activeSignal = containsPhrase(context, ['will play', 'expected to play', 'active for sunday', 'active for monday', 'active for thursday', 'active for saturday', 'active for the game', 'will be active', 'cleared to play', 'activated from injured reserve', 'elevated to the active roster', 'elevated from the practice squad']) || (context.includes('elevated') && (context.includes('practice squad') || context.includes('active roster'))) || (context.includes('activated') && context.includes('injured reserve'));
     const roleSignal = containsPhrase(context, ['will start', 'expected to start', 'named the starter', 'will serve as the starter', 'starting running back', 'starting wide receiver', 'starting tight end']);
@@ -90,10 +97,22 @@ function adjudicateSources({ audit, sources, kickoffIso }) {
     else if (identityAndTime && official && roleSignal) finding = 'official_role_confirmation';
     else if (identityAndTime && official && practiceSignal) finding = 'official_practice_update_only';
     evidence.push({
-      title: source.title || null, url: source.finalUrl || source.url || null,
-      host, source: source.source || host, publishedAt: source.publishedAt || null,
+      title: source.title || null, url,
+      host, source: source.source || host,
+      sourceId: normalizedEvidence.sourceId, sourceRole: normalizedEvidence.sourceRole,
+      sourceTimestamp: normalizedEvidence.sourceTimestamp,
+      publishedAt: normalizedEvidence.sourceTimestamp,
+      retrievedAt: normalizedEvidence.retrievedAt,
+      discoveryProvider: source.discoveryProvider || null,
+      discoveryQuery: source.discoveryQuery || null,
+      discoveredAt: source.discoveredAt || null,
+      discoveryPublishedAt: source.discoveryPublishedAt || null,
+      trustStatus: normalizedEvidence.trustStatus,
+      verificationStatus: normalizedEvidence.verificationStatus,
+      contentSha256: source.contentSha256 || null,
+      pregameEligible: normalizedEvidence.pregameEligible,
       official, pageFetched, nameMatch, teamMatch, beforeKickoff, finding,
-      excerpt: String(source.fullText || source.snippet || '').slice(0, 700),
+      excerpt: String(source.fullText || '').slice(0, 700),
     });
   }
 
@@ -167,7 +186,7 @@ function applyAdjudication(audit, adjudication) {
   return audit;
 }
 
-async function fetchArticle(source, { fetchImpl = fetch } = {}) {
+async function fetchArticle(source, { fetchImpl = fetch, kickoffIso = null } = {}) {
   try {
     const response = await fetchImpl(source.url, {
       redirect: 'follow', signal: AbortSignal.timeout(12000),
@@ -175,7 +194,31 @@ async function fetchArticle(source, { fetchImpl = fetch } = {}) {
     });
     if (!response.ok) return { ...source, fetchStatus: 'http_' + response.status };
     const html = await response.text();
-    return { ...source, finalUrl: response.url || source.url, fullText: extractArticleText(html), fetchStatus: 'fetched' };
+    const finalUrl = response.url || source.url;
+    const fetchedAt = new Date().toISOString();
+    const sourceTimestamp = SourceRegistry.extractPublisherTimestamp(html);
+    const contentSha256 = crypto.createHash('sha256').update(String(html)).digest('hex');
+    const sourceId = SourceRegistry.inferSourceIdFromUrl(finalUrl);
+    const normalizedEvidence = SourceRegistry.normalizeEvidenceRecord({
+      sourceId, category: 'availability', sourceUrl: finalUrl,
+      sourceTimestamp, retrievedAt: fetchedAt, contentFetched: true, contentSha256,
+      teamCode: source.teamCode || null,
+      rawValue: { title: source.title || null },
+    }, { kickoffIso, targetTeamCode: source.teamCode || null });
+    return {
+      ...source, finalUrl, fullText: extractArticleText(html), fetchStatus: 'fetched',
+      sourceId: normalizedEvidence.sourceId, sourceRole: normalizedEvidence.sourceRole,
+      category: 'availability', sourceTimestamp: normalizedEvidence.sourceTimestamp,
+      publishedAt: normalizedEvidence.sourceTimestamp, fetchedAt, retrievedAt: fetchedAt,
+      discoveryProvider: source.discoveryProvider || 'google_news_rss',
+      discoveryQuery: source.discoveryQuery || null,
+      discoveredAt: source.discoveredAt || null,
+      discoveryPublishedAt: source.discoveryPublishedAt || source.publishedAt || null,
+      contentFetched: true, contentSha256,
+      trustStatus: normalizedEvidence.trustStatus,
+      verificationStatus: normalizedEvidence.verificationStatus,
+      pregameEligible: normalizedEvidence.pregameEligible,
+    };
   } catch (error) {
     return { ...source, fetchStatus: 'fetch_failed', fetchError: String(error) };
   }
