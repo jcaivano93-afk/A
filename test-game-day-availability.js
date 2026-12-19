@@ -36,32 +36,42 @@ assert.equal(report.discoveredAt, '2026-12-17T21:35:00.000Z', 'RSS discovery tim
 assert.equal(report.reportSha256, Gameday.computeOfficialInactiveReportSha256(report));
 
 const audits = [
-  { gsis_id: 'out1', name: 'Drake London', team: 'ATL', week: 15, flags: [],
+  { gsis_id: 'out1', espn_id: '100', name: 'Drake London', team: 'ATL', week: 15, flags: [],
     injury: { status: 'unknown', playable: null }, reviewRequired: true, hardOut: false },
-  { gsis_id: 'active1', name: 'Bijan Robinson', team: 'ATL', week: 15, flags: [
+  { gsis_id: 'active1', espn_id: '101', name: 'Bijan Robinson', team: 'ATL', week: 15, flags: [
     { code: 'no_current_injury_record', severity: 'review' },
   ], injury: { status: 'unknown', playable: null }, reviewRequired: true, availabilityHold: true, hardOut: false,
     externalSearchStatus: 'pending' },
-  { gsis_id: 'questionable1', name: 'Mike Evans', team: 'TB', week: 15, flags: [
+  { gsis_id: 'questionable1', espn_id: '102', name: 'Mike Evans', team: 'TB', week: 15, flags: [
     { code: 'questionable_medical_status', severity: 'review' },
   ], injury: { status: 'questionable', playable: null }, reviewRequired: true, availabilityHold: true, hardOut: false },
-  { gsis_id: 'review1', name: 'Review Hold Player', team: 'ATL', week: 15, flags: [
+  { gsis_id: 'review1', espn_id: '103', name: 'Review Hold Player', team: 'ATL', week: 15, flags: [
     { code: 'unrelated_source_verification_hold', severity: 'review' },
   ], injury: { status: 'available', playable: true }, reviewRequired: true, availabilityHold: true,
     hardOut: false, externalSearchStatus: 'pending' },
-  { gsis_id: 'doubtful1', name: 'Player Doubtful', team: 'TB', week: 15, flags: [],
+  { gsis_id: 'doubtful1', espn_id: '104', name: 'Player Doubtful', team: 'TB', week: 15, flags: [],
     injury: { status: 'out', playable: false }, reviewRequired: false, hardOut: true },
-  { gsis_id: 'ina1', name: 'Player Inactive Roster', team: 'ATL', week: 15, flags: [
+  { gsis_id: 'ina1', espn_id: '105', name: 'Player Inactive Roster', team: 'ATL', week: 15, flags: [
     { code: 'no_current_injury_record', severity: 'review' },
   ], injury: { status: 'unknown', playable: null }, reviewRequired: true, hardOut: false },
 ];
+function rosterRow({ gsis_id, espn_id, full_name, team = 'ATL', status = 'ACT' }) {
+  const teamId = team === 'ATL' ? '1' : '27';
+  return { gsis_id, espn_id, full_name, team, season: 2026, week: 15, status,
+    rosterGroup: status === 'ACT' ? 'offense' : 'injuredReserveOrOut',
+    identityMappingStatus: 'unique_registry_crosswalk',
+    source: 'ESPN NFL team roster API',
+    sourceUrl: `https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/${teamId}/roster?limit=500`,
+    sourceTimestamp: '2026-12-17T21:50:00.000Z', fetchedAt: '2026-12-17T21:55:00.000Z',
+    sourceTeamId: teamId, sourceTeam: team };
+}
 const rosterRows = [
-  { gsis_id: 'out1', team: 'ATL', season: 2026, week: 15, status: 'ACT', full_name: 'Drake London' },
-  { gsis_id: 'active1', team: 'ATL', season: 2026, week: 15, status: 'ACT', full_name: 'Bijan Robinson' },
-  { gsis_id: 'questionable1', team: 'TB', season: 2026, week: 15, status: 'ACT', full_name: 'Mike Evans' },
-  { gsis_id: 'review1', team: 'ATL', season: 2026, week: 15, status: 'ACT', full_name: 'Review Hold Player' },
-  { gsis_id: 'doubtful1', team: 'TB', season: 2026, week: 15, status: 'ACT', full_name: 'Player Doubtful' },
-  { gsis_id: 'ina1', team: 'ATL', season: 2026, week: 15, status: 'INA', full_name: 'Player Inactive Roster' },
+  rosterRow({ gsis_id: 'out1', espn_id: '100', full_name: 'Drake London' }),
+  rosterRow({ gsis_id: 'active1', espn_id: '101', full_name: 'Bijan Robinson' }),
+  rosterRow({ gsis_id: 'questionable1', espn_id: '102', full_name: 'Mike Evans', team: 'TB' }),
+  rosterRow({ gsis_id: 'review1', espn_id: '103', full_name: 'Review Hold Player' }),
+  rosterRow({ gsis_id: 'doubtful1', espn_id: '104', full_name: 'Player Doubtful', team: 'TB' }),
+  rosterRow({ gsis_id: 'ina1', espn_id: '105', full_name: 'Player Inactive Roster', status: 'INA' }),
 ];
 const applied = Gameday.applyOfficialInactiveReport({ audits, rosterRows, report,
   game: { week: 15, homeTeam: 'TB', awayTeam: 'ATL' }, kickoffIso, sourceArtifactBytes: Buffer.from(html) });
