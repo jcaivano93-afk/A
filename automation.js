@@ -158,6 +158,11 @@ async function runPreKickoff(ctx, gameId) {
   if (isFrozen(gameId)) {
     const game = ctx.scheduleByGame?.[gameId];
     if (!game) throw new Error('unknown game ' + gameId);
+    if (!frozenEntry(gameId)?.pick) {
+      const r = newRun('final-availability', gameId);
+      finish(r, true, 'no frozen player pick requires final availability adjudication');
+      return r;
+    }
     return runFinalAvailability(ctx, gameId, game);
   }
   const run = newRun('prekick', gameId);
