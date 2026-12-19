@@ -27,7 +27,9 @@ assert.equal(report.ok, true);
 assert.equal(report.complete, true);
 assert.equal(report.inactiveByTeam.ATL.length, 6);
 assert.equal(report.inactiveByTeam.TB.length, 6);
-assert.ok(report.sourceSha256);
+assert.match(report.sourceSha256, /^[a-f0-9]{64}$/);
+assert.match(report.reportSha256, /^[a-f0-9]{64}$/);
+assert.equal(report.reportSha256, Gameday.computeOfficialInactiveReportSha256(report));
 
 const audits = [
   { gsis_id: 'out1', name: 'Drake London', team: 'ATL', week: 15, flags: [],
