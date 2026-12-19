@@ -117,6 +117,17 @@ test('provider identity must match the actual source URL domain', () => {
     'https://not-nfl.com/inactives'), false);
 });
 
+test('a claimed provider label cannot override the actual publisher URL', () => {
+  const api = registry();
+  const record = normalize(api, evidence('espn', 'player_identity', { name: 'Player A' }, {
+    sourceUrl: 'https://github.com/nflverse/nflverse-data/releases/download/players/players.csv.gz',
+  }));
+  assert.equal(record.reportedSourceId, 'espn');
+  assert.equal(record.sourceId, 'nflverse');
+  assert.equal(record.trustStatus, 'excluded');
+  assert.equal(record.pregameEligible, false);
+});
+
 test('official team evidence must use the verified domain for the claimed club', () => {
   const api = registry();
   assert.equal(api.isTrustedSource('availability', 'team_official',
