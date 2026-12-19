@@ -238,6 +238,32 @@ function sourceGroupFor(sourceId, sourceDomain, context = {}) {
   return sourceId + ':' + (sourceDomain || 'unknown');
 }
 
+function extractPublisherTimestamp(html) {
+  const raw = String(html || '');
+  const readAttribute = (tag, name) => {
+    const match = tag.match(new RegExp("\\b" + name + "\\s*=\\s*[\"']([^\"']+)[\"']", "i"));
+    return match ? match[1].trim() : null;
+  };
+  for (const match of raw.matchAll(/<meta\b[^>]*>/gi)) {
+    const tag = match[0];
+    const key = (readAttribute(tag, 'property') || readAttribute(tag, 'name') ||
+      readAttribute(tag, 'itemprop') || '').toLowerCase();
+    if (!['article:published_time', 'datepublished', 'date_published', 'pubdate', 'publishdate'].includes(key)) continue;
+    const parsed = parseIsoTimestamp(readAttribute(tag, 'content'));
+    if (Number.isFinite(parsed)) return new Date(parsed).toISOString();
+  }
+  for (const match of raw.matchAll(/<time\b[^>]*>/gi)) {
+    const parsed = parseIsoTimestamp(readAttribute(match[0], 'datetime'));
+    if (Number.isFinite(parsed)) return new Date(parsed).toISOString();
+  }
+  const jsonLd = raw.match(/"datePublished"\s*:\s*"([^"]+)"/i);
+  if (jsonLd) {
+    const parsed = parseIsoTimestamp(jsonLd[1]);
+    if (Number.isFinite(parsed)) return new Date(parsed).toISOString();
+  }
+  return null;
+}
+
 function categoryForManifestName(name) {
   return MANIFEST_CATEGORIES[name] || null;
 }
@@ -529,5 +555,6 @@ module.exports = {
   normalizeSearchDiscovery,
   reconcileEvidence,
   parseIsoTimestamp,
+  extractPublisherTimestamp,
   validHash,
 };
