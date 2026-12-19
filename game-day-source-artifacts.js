@@ -68,7 +68,8 @@ async function uploadReferencedOfficialSourceArtifacts({
       contentType: ref.contentType || 'text/html; charset=utf-8', cacheControlMaxAge: 60,
     });
     uploaded++;
-  }  return { uploaded, reused, skipped, references: refs.size };
+  }
+  return { uploaded, reused, skipped, references: refs.size };
 }
 
 module.exports = { uploadReferencedOfficialSourceArtifacts };
