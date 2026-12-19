@@ -166,10 +166,11 @@ test('legacy data-fetch manifest URLs are classified as untrusted nflverse sourc
 
 test('model cutoff rejects legacy nflverse feeds even when their retrievals predate kickoff', () => {
   const G = require('./gaps');
-  const sourceNames = [
-    'stats_player', 'pbp', 'snap_counts', 'schedules', 'weekly_rosters',
-    'depth_charts', 'injuries', 'ftn_charting', 'players',
+  const requiredSourceNames = [
+    'stats_player', 'pbp', 'snap_counts', 'schedules',
+    'weekly_rosters', 'depth_charts', 'injuries', 'players',
   ];
+  const sourceNames = [...requiredSourceNames, 'ftn_charting'];
   const manifest = {
     ok: true,
     sources: Object.fromEntries(sourceNames.map(name => [name, {
@@ -184,7 +185,12 @@ test('model cutoff rejects legacy nflverse feeds even when their retrievals pred
   const cutoff = G.modelSourceCutoff(manifest, kickoffIso);
   assert.equal(cutoff.sourceAsOfKickoff, false,
     'a pre-kickoff retrieval timestamp cannot make an excluded provider trusted');
-  assert.deepEqual(cutoff.postKickoffOrUnverifiedSources, sourceNames);
+  assert.deepEqual(cutoff.postKickoffOrUnverifiedSources, requiredSourceNames);
+  assert.deepEqual(cutoff.excludedSources, requiredSourceNames);
+  assert.deepEqual(cutoff.optionalUntrustedSources, ['ftn_charting']);
+  assert.equal(G.isSourcePregameEligible(manifest.sources.ftn_charting, {
+    category: 'defense_allowance', kickoffIso,
+  }), false, 'untrusted optional charting rows must not enter matchup analysis');
 });
 
 test('injury refresh validation rejects excluded nflverse evidence before accepting its freshness', () => {
