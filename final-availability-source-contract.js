@@ -122,4 +122,38 @@ function validateEspnFinalAvailability({ feed, manifestSource, player, game, now
   return { status: 'unknown', eligible: false, reason: 'espn_status_not_decisive', source };
 }
 
-module.exports = { DEFAULT_MAX_AGE_MS, validateEspnFinalAvailability };
+function adjudicateFinalAvailability({ espnDecision, existingInjury = {}, existingReviewRequired = false,
+  existingHardOut = false, officialInactive = null } = {}) {
+  const officialConfirmedInactive = officialInactive?.status === 'out' &&
+    officialInactive?.evidenceStatus === 'verified_official_inactive';
+  const sourceConflict = officialInactive?.reason === 'source_conflict' ||
+    (Array.isArray(officialInactive?.conflicts) && officialInactive.conflicts.length > 0);
+  const primaryReportStatus = String(existingInjury.report || '').toLowerCase().replace(/[ _-]+/g, ' ').trim();
+  const doubtfulHold = primaryReportStatus === 'doubtful' ||
+    espnDecision?.reason === 'espn_reports_doubtful_unresolved';
+  const confirmedPrimaryOut = Boolean(existingHardOut && !doubtfulHold && !sourceConflict);
+  let status = 'unknown', reason = 'unresolved_status';
+  if (officialConfirmedInactive) {
+    status = 'out'; reason = 'verified_official_nfl_inactive';
+  } else if (sourceConflict) {
+    status = 'unknown'; reason = 'conflicting_status_evidence_unresolved';
+  } else if (doubtfulHold) {
+    status = 'unknown'; reason = 'doubtful_status_unresolved';
+  } else if (confirmedPrimaryOut) {
+    status = 'out'; reason = 'existing_confirmed_out_hold';
+  } else if (espnDecision?.status === 'out') {
+    status = 'out'; reason = espnDecision.reason || 'espn_confirmed_out';
+  } else if (espnDecision?.status === 'questionable') {
+    status = 'questionable'; reason = espnDecision.reason || 'espn_questionable_unresolved';
+  } else if (espnDecision?.status === 'available' && existingInjury.status === 'available' &&
+      existingInjury.playable === true && !existingReviewRequired && !existingHardOut) {
+    status = 'available'; reason = 'fresh_espn_active_and_existing_holds_cleared';
+  } else {
+    reason = espnDecision?.reason || (existingReviewRequired ? 'existing_verification_hold' : 'unresolved_status');
+  }
+  const eligible = status === 'available' && espnDecision?.eligible === true &&
+    existingInjury.playable === true && !existingReviewRequired && !existingHardOut;
+  return { status, eligible, reason };
+}
+
+module.exports = { DEFAULT_MAX_AGE_MS, validateEspnFinalAvailability, adjudicateFinalAvailability };
