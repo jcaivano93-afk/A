@@ -1,6 +1,7 @@
 'use strict';
 
 const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
 const Gameday = require('./game-day-availability');
 const Gaps = require('./gaps');
 
@@ -165,12 +166,14 @@ async function verifyGameDaySearchLogSeparatesPublisherAndDiscoveryTimes() {
     <pubDate>${new Date(discoveryTime).toUTCString()}</pubDate>
     <source>nfl.com</source>
   </item></channel></rss>`;
-  const dynamicHtml = html.replace(publisherPublishedAt, publisherTime);
+  const dynamicHtml = '\\uFEFF' + html.replace(publisherPublishedAt, publisherTime);
+  const dynamicBytes = Buffer.from(dynamicHtml, 'utf8');
+  const exactArrayBuffer = dynamicBytes.buffer.slice(dynamicBytes.byteOffset, dynamicBytes.byteOffset + dynamicBytes.byteLength);
   let fetchCount = 0;
   const fetchImpl = async url => {
     fetchCount += 1;
     if (fetchCount === 1) return { ok: true, text: async () => rss };
-    return { ok: true, url: 'https://www.nfl.com/news/week-15-inactives', text: async () => dynamicHtml };
+    return { ok: true, url: 'https://www.nfl.com/news/week-15-inactives', arrayBuffer: async () => exactArrayBuffer };
   };
   const gameId = 'game-day-search-log-provenance-' + now;
   const result = await Gameday.resolveGameDayAvailability({
@@ -181,6 +184,8 @@ async function verifyGameDaySearchLogSeparatesPublisherAndDiscoveryTimes() {
   assert.equal(result.cached, false);
   const log = Gaps.state.searchLog.find(row => row.gameId === gameId && row.accepted);
   assert.ok(log);
+  assert.equal(log.sources[0].report.sourceSha256, crypto.createHash('sha256').update(dynamicBytes).digest('hex'),
+    'the archived source digest must cover the exact original HTML response bytes, including a UTF-8 BOM');
   assert.equal(log.publishedAt, publisherTime,
     'the search log publisher timestamp must come from the fetched NFL.com page');
   assert.equal(log.discoveryProvider, 'google_news_rss');
