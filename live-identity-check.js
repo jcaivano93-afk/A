@@ -1,6 +1,9 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+// This one-shot CI verifier must not arm the server's long-lived automation timers.
+// Set VERCEL before importing server.js (and automation.js), which read it at module load.
+process.env.VERCEL = process.env.VERCEL || '1';
 const Identity = require('./independent-player-identity');
 const Rosters = require('./espn-rosters');
 const { initialize, STATE } = require('./server');
