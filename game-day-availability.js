@@ -128,8 +128,11 @@ function reconcileOfficialInactiveReport({ report, game, player, rosterRows = []
   const published = Date.parse(report.publishedAt || '');
   const fetched = Date.parse(report.fetchedAt || '');
   if (!Number.isFinite(kickoff) || !Number.isFinite(published) || !Number.isFinite(fetched) ||
-      published >= kickoff || fetched >= kickoff || fetched < published) {
+      fetched < published) {
     return unknown('invalid_source_timestamp', { reviewRequired: true });
+  }
+  if (published >= kickoff || fetched >= kickoff) {
+    return unknown('not_pregame_evidence', { reviewRequired: true });
   }
   if (new Date(published).getUTCFullYear() !== 2026 ||
       new Date(fetched).getUTCFullYear() !== 2026) {
