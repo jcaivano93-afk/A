@@ -368,6 +368,7 @@ function normalizeEvidenceRecord(record, context = {}) {
     sourcePrecedesRetrieval &&
     contentFetched &&
     validHash(contentSha256) &&
+    verificationStatus === 'verified' &&
     scopeStatus !== 'mismatch' &&
     marketEvidenceValid
   );
