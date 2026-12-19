@@ -3,7 +3,6 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
-const { gunzipSync } = require('zlib');
 const { get } = require('@vercel/blob');
 const { validateSnapshotBuffer } = require('./snapshot-blob-integrity');
 
