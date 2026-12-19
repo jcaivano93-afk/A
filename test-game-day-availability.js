@@ -28,7 +28,9 @@ assert.equal(report.complete, true);
 assert.equal(report.inactiveByTeam.ATL.length, 6);
 assert.equal(report.inactiveByTeam.TB.length, 6);
 assert.match(report.sourceSha256, /^[a-f0-9]{64}$/);
-assert.match(report.reportSha256, /^[a-f0-9]{64}$/);\nassert.equal(report.publisherPublishedAt, publishedAt);\nassert.equal(report.discoveredAt, null, 'RSS discovery time is stored separately from publisher publication time');
+assert.match(report.reportSha256, /^[a-f0-9]{64}$/);
+assert.equal(report.publisherPublishedAt, publishedAt);
+assert.equal(report.discoveredAt, '2026-12-17T21:35:00.000Z', 'RSS discovery time is stored separately from publisher publication time');
 assert.equal(report.reportSha256, Gameday.computeOfficialInactiveReportSha256(report));
 
 const audits = [
@@ -85,7 +87,7 @@ assert.equal(audits[5].injury.status, 'unknown', 'ACT complement logic must not 
 const incomplete = html.replace('<li>LB SirVocea Dennis</li><li>S Tykee Smith</li>', '');
 assert.equal(Gameday.parseOfficialInactiveReport({
   html: incomplete, finalUrl: 'https://www.nfl.com/news/week-15-inactives',
-  week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso, fetchedAt, publishedAt,
+  week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso, fetchedAt, discoveredAt: '2026-12-17T21:35:00.000Z',
 }).ok, false, 'a short list cannot be treated as a complete official report');
 
 assert.equal(Gameday.parseOfficialInactiveReport({
@@ -95,20 +97,20 @@ assert.equal(Gameday.parseOfficialInactiveReport({
 
 assert.equal(Gameday.parseOfficialInactiveReport({
   html, finalUrl: 'https://www.nfl.com/news/week-15-inactives',
-  week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso, publishedAt,
+  week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso,
   fetchedAt: '2026-12-17T23:16:00.000Z',
 }).reason, 'not_fetched_before_kickoff');
 
 assert.equal(Gameday.parseOfficialInactiveReport({
-  html, finalUrl: 'https://www.nfl.com/news/week-15-inactives',
+  html: html.replace('2026-12-17T21:30:00.000Z', '2025-12-17T21:30:00.000Z'),
+  finalUrl: 'https://www.nfl.com/news/week-15-inactives',
   week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso, fetchedAt,
-  publishedAt: '2025-12-17T21:30:00.000Z',
 }).reason, 'not_a_2026_published_before_kickoff_report');
 
 assert.equal(Gameday.parseOfficialInactiveReport({
-  html, finalUrl: 'https://www.nfl.com/news/week-15-inactives',
+  html: html.replace('2026-12-17T21:30:00.000Z', '2026-12-17T23:16:00.000Z'),
+  finalUrl: 'https://www.nfl.com/news/week-15-inactives',
   week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso, fetchedAt,
-  publishedAt: '2026-12-17T23:16:00.000Z',
 }).reason, 'not_a_2026_published_before_kickoff_report');
 
 
