@@ -260,7 +260,14 @@ function extractPublisherTimestamp(html) {
     if (Number.isFinite(parsed)) return new Date(parsed).toISOString();
   }
   for (const match of raw.matchAll(/<time\b[^>]*>/gi)) {
-    const parsed = parseIsoTimestamp(readAttribute(match[0], 'datetime'));
+    const tag = match[0];
+    const itemprop = (readAttribute(tag, 'itemprop') || '').toLowerCase();
+    const className = (readAttribute(tag, 'class') || '').toLowerCase();
+    const semanticPublished = itemprop === 'datepublished' ||
+      className.split(/\s+/).some(token =>
+        ['published', 'published-at', 'publish-date', 'article-date', 'post-date', 'date-published'].includes(token));
+    if (!semanticPublished) continue;
+    const parsed = parseIsoTimestamp(readAttribute(tag, 'datetime'));
     if (Number.isFinite(parsed)) return new Date(parsed).toISOString();
   }
   const jsonLd = raw.match(/"datePublished"\s*:\s*"([^"]+)"/i);
