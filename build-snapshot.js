@@ -295,7 +295,8 @@ async function main() {
         espnDecision.reason === 'espn_reports_doubtful_unresolved';
       const confirmedPrimaryOut = audit.hardOut && !doubtfulHold;
       const status = officialInactive || confirmedPrimaryOut || espnDecision.status === 'out' ? 'out'
-        : doubtfulHold || espnDecision.status === 'questionable' ? 'questionable'
+        : doubtfulHold ? 'unknown'
+        : espnDecision.status === 'questionable' ? 'questionable'
         : espnDecision.status === 'available' && audit.injury?.status === 'available' &&
           audit.injury?.playable === true && !audit.reviewRequired && !audit.hardOut ? 'available'
         : 'unknown';
