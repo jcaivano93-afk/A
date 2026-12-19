@@ -189,7 +189,7 @@ test('Google discovery preserves the actual publisher URL but remains unverified
   const candidate = result.candidates[0];
   assert.equal(candidate.discoveryProvider, 'google_search');
   assert.equal(candidate.sourceUrl, 'https://www.buccaneers.com/news/player-availability-update');
-  assert.equal(candidate.sourceDomain, 'www.buccaneers.com');
+  assert.equal(candidate.sourceDomain, 'buccaneers.com');
   assert.equal(candidate.verificationStatus, 'discovered_only');
   assert.equal(candidate.pregameEligible, false);
 });
