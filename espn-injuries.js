@@ -142,12 +142,12 @@ function validateFinalAvailabilityFeed(feed, { targetWeek, kickoffIso, now = Dat
 }
 
 function findPlayerInjury({ feed, team, name, espnId, kickoffIso } = {}) {
+  const teamCode = canonicalTeam(team);
   const feedAt = Date.parse(feed?.feedTimestamp || '');
   const kickoffAt = Date.parse(kickoffIso || '');
   if (Number.isFinite(feedAt) && Number.isFinite(kickoffAt) && feedAt >= kickoffAt) {
     return { status: 'post_kickoff_feed', match: 'none', team: teamCode, injury: null };
   }
-  const teamCode = canonicalTeam(team);
   const teamRow = (feed?.teams || []).find(row => canonicalTeam(row.abbreviation) === teamCode);
   if (!teamRow) return { status: 'not_covered', match: 'none', team: teamCode, injury: null };
   const rows = teamRow.injuries || [];
