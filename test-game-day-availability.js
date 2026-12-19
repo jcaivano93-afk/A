@@ -2,6 +2,7 @@
 
 const assert = require('node:assert/strict');
 const Gameday = require('./game-day-availability');
+const Gaps = require('./gaps');
 
 const kickoffIso = '2026-12-17T23:15:00.000Z';
 const fetchedAt = '2026-12-17T21:45:00.000Z';
@@ -153,4 +154,42 @@ assert.equal(Gameday.parseOfficialInactiveReport({
 assert.equal(Gameday.canonicalTeam('LA'), 'LAR');
 assert.equal(Gameday.canonicalTeam('JAC'), 'JAX');
 
-console.log('PASS official NFL game-day inactive verification and active-roster complement tests');
+async function verifyGameDaySearchLogSeparatesPublisherAndDiscoveryTimes() {
+  const now = Date.now();
+  const kickoff = new Date(now + 30 * 60 * 1000).toISOString();
+  const publisherTime = new Date(now - 10 * 60 * 1000).toISOString();
+  const discoveryTime = new Date(now - 5 * 60 * 1000).toISOString();
+  const rss = `<rss><channel><item>
+    <title>Falcons vs. Buccaneers Week 15 inactives</title>
+    <link>https://www.nfl.com/news/week-15-inactives</link>
+    <pubDate>${new Date(discoveryTime).toUTCString()}</pubDate>
+    <source>nfl.com</source>
+  </item></channel></rss>`;
+  const dynamicHtml = html.replace(publisherPublishedAt, publisherTime);
+  let fetchCount = 0;
+  const fetchImpl = async url => {
+    fetchCount += 1;
+    if (fetchCount === 1) return { ok: true, text: async () => rss };
+    return { ok: true, url: 'https://www.nfl.com/news/week-15-inactives', text: async () => dynamicHtml };
+  };
+  const gameId = 'game-day-search-log-provenance-' + now;
+  const result = await Gameday.resolveGameDayAvailability({
+    game: { game_id: gameId, home_team: 'TB', away_team: 'ATL' },
+    week: 15, audits: [], rosterRows: [], kickoffIso: kickoff, now, fetchImpl,
+  });
+  assert.equal(result.searched, true);
+  assert.equal(result.cached, false);
+  const log = Gaps.state.searchLog.find(row => row.gameId === gameId && row.accepted);
+  assert.ok(log);
+  assert.equal(log.publishedAt, publisherTime,
+    'the search log publisher timestamp must come from the fetched NFL.com page');
+  assert.equal(log.discoveryProvider, 'google_news_rss');
+  assert.equal(log.discoveryQuery, log.query);
+  assert.equal(log.discoveredAt, new Date(now).toISOString());
+  assert.equal(log.discoveryPublishedAt, discoveryTime,
+    'the Google News RSS publication timestamp must remain separate');
+}
+
+verifyGameDaySearchLogSeparatesPublisherAndDiscoveryTimes()
+  .then(() => console.log('PASS official NFL game-day inactive verification and active-roster complement tests'))
+  .catch(error => { console.error(error); process.exitCode = 1; });
