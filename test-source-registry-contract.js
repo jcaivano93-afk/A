@@ -59,6 +59,8 @@ test('source policies are explicit and differ by evidence category', () => {
   const availability = api.getSourcePolicy('availability');
   const weather = api.getSourcePolicy('weather');
   const market = api.getSourcePolicy('market');
+  assert.equal(api.SOURCE_REGISTRY_VERSION, 1);
+  assert.equal(identity.policyVersion, api.SOURCE_POLICY_VERSION);
 
   assert.ok(identity.primarySources.includes('espn'));
   assert.ok(availability.primarySources.includes('nfl_official'));
@@ -275,6 +277,7 @@ test('normalized source manifests preserve category, role, domain, discovery and
     },
   });
   const source = manifest.sources.espn_injuries;
+  assert.equal(manifest.registryVersion, api.SOURCE_REGISTRY_VERSION);
   assert.equal(source.sourceId, 'espn');
   assert.equal(source.category, 'availability');
   assert.equal(source.sourceRole, 'corroboration');
