@@ -303,7 +303,11 @@ function normalizeEvidenceRecord(record, context = {}) {
   const policy = SOURCE_POLICIES[category];
   const inferredRole = sourceRoleFor(category, sourceId);
   const sourceRole = input.sourceRole || inferredRole;
-  const sourceRoleValid = roleAllowed(category, sourceId, sourceRole);
+  const fallbackReason = String(input.fallbackReason || '').trim();
+  const unavailablePrimarySourceId = String(input.unavailablePrimarySourceId || '').trim();
+  const fallbackContextValid = sourceRole !== 'fallback' ||
+    (Boolean(fallbackReason) && Boolean(policy?.primarySources?.includes(unavailablePrimarySourceId)));
+  const sourceRoleValid = roleAllowed(category, sourceId, sourceRole) && fallbackContextValid;
   const sourceTimestamp = input.sourceTimestamp != null && input.sourceTimestamp !== ''
     ? input.sourceTimestamp
     : (sourceId === 'espn' ? (input.feedTimestamp || null) : null);
@@ -554,7 +558,10 @@ function reconcileEvidence({
   if (fallback) {
     const unavailablePrimary = policy.primarySources.find(sourceId => unavailable.has(sourceId));
     const fallbackReason = unavailable.get(unavailablePrimary);
-    const selectedSource = { ...fallback, sourceRole: 'fallback' };
+    const selectedSource = {
+      ...fallback, sourceRole: 'fallback', fallbackReason,
+      unavailablePrimarySourceId: unavailablePrimary,
+    };
     return {
       status: 'fallback_used', value: fallback.rawValue, selectedSource,
       records: normalized, conflicts: [], independentSourceCount,
