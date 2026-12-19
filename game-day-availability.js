@@ -148,10 +148,9 @@ function parseOfficialInactiveReport({ html, finalUrl, week, homeTeam, awayTeam,
   const sourceSha256 = crypto.createHash('sha256').update(source).digest('hex');
   const report = {
     ok: true, complete: true, source: 'NFL.com official game-day inactive report',
-    title, url: finalUrl, publisherPublishedAt: new Date(published).toISOString(),\n    discoveredAt: Number.isFinite(Date.parse(discoveredAt || '')) ? new Date(discoveredAt).toISOString() : null,\n    fetchedAt: new Date(fetched).toISOString(), sourceSha256,
-    week: Number(week), homeTeam: String(homeTeam).toUpperCase(), awayTeam: String(awayTeam).toUpperCase(),
-    inactiveByTeam, inactiveDisplayNamesByTeam,
-    inactiveCounts: Object.fromEntries(Object.entries(inactiveByTeam).map(([team, names]) => [team, names.length])),
+    title, url: finalUrl, publisherPublishedAt: new Date(published).toISOString(),
+    discoveredAt: Number.isFinite(Date.parse(discoveredAt || '')) ? new Date(discoveredAt).toISOString() : null,
+    fetchedAt: new Date(fetched).toISOString(), sourceSha256,
   };
   report.reportSha256 = computeOfficialInactiveReportSha256(report);
   return report;
