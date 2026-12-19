@@ -18,9 +18,15 @@ const lateCutoff = G.modelSourceCutoff(lateSourceManifest, kickoffIso);
 assert.equal(lateCutoff.sourceAsOfKickoff, false);
 assert.deepEqual(lateCutoff.postKickoffOrUnverifiedSources, ['pbp']);
 
-const evidence = { ok: true, validated: true, source: 'nflverse injuries',
-  url: 'https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.csv.gz',
-  fetchedAt: '2026-12-20T15:30:00.000Z', rows: 1200, targetWeek: 15, rosterSource: 'nflverse weekly_rosters', rosterUrl: 'https://example.test/rosters.csv', rosterFetchedAt: '2026-12-20T14:00:00.000Z', rosterRows: 1800, targetTeams: ['TB','NO'], teamCoverage: { TB: 90, NO: 90 } };
+const evidence = { ok: true, validated: true, source: 'NFL.com official injury report',
+  url: 'https://www.nfl.com/news/injury-report-week-15',
+  sourceTimestamp: '2026-12-20T15:15:00.000Z',
+  fetchedAt: '2026-12-20T15:30:00.000Z', rows: 1200, targetWeek: 15,
+  rosterSource: 'NFL.com official weekly roster',
+  rosterUrl: 'https://www.nfl.com/teams/tampa-bay-buccaneers/roster',
+  rosterSourceTimestamp: '2026-12-20T13:30:00.000Z',
+  rosterFetchedAt: '2026-12-20T14:00:00.000Z', rosterRows: 1800,
+  targetTeams: ['TB','NO'], teamCoverage: { TB: 90, NO: 90 } };
 assert.equal(G.validateRefreshEvidence(evidence, { kickoffIso, targetWeek: 15, now }).ok, true);
 assert.throws(() => G.validateRefreshEvidence(null, { kickoffIso, targetWeek: 15, now }), /not completed and validated/);
 assert.throws(() => G.validateRefreshEvidence({ ...evidence, fetchedAt: '2026-12-20T14:00:00.000Z' }, { kickoffIso, targetWeek: 15, now }), /stale/);
