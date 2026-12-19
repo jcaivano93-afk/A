@@ -40,8 +40,13 @@ function officialInactiveIntegrityPayload(report) {
     inactiveCounts[team] = report.inactiveCounts?.[team];
   }
   return JSON.stringify({
-    source: report.source, url: report.url, title: report.title,
+    source: report.source, sourceId: report.sourceId || null,
+    category: report.category || null, sourceRole: report.sourceRole || null,
+    url: report.url, title: report.title,
     sourceSha256: report.sourceSha256,
+    contentSha256: report.contentSha256 || null,
+    sourceTimestamp: report.sourceTimestamp || null,
+    retrievedAt: report.retrievedAt || null,
     discoveryProvider: report.discoveryProvider || null,
     discoveryQuery: report.discoveryQuery || null,
     discoveredAt: report.discoveredAt || null,
