@@ -184,7 +184,7 @@ async function verifyGameDaySearchLogSeparatesPublisherAndDiscoveryTimes() {
   assert.equal(log.publishedAt, publisherTime,
     'the search log publisher timestamp must come from the fetched NFL.com page');
   assert.equal(log.discoveryProvider, 'google_news_rss');
-  assert.equal(log.discoveryQuery, log.query);
+  assert.equal(log.discoveryQuery, log.query.split(' poll-slot:')[0]);
   assert.equal(log.discoveredAt, new Date(now).toISOString());
   assert.equal(log.discoveryPublishedAt, discoveryTime,
     'the Google News RSS publication timestamp must remain separate');
