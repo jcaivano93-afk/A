@@ -124,6 +124,15 @@ const activeWithHold = adjudicateFinalAvailability({
 assert.equal(activeWithHold.status, 'unknown', 'fresh ESPN active cannot clear an existing verification hold');
 assert.equal(activeWithHold.eligible, false);
 
+const forgedRosterSource = adjudicateFinalAvailability({
+  espnDecision: active, existingInjury: { status: 'available', playable: true },
+  existingReviewRequired: false, existingHardOut: false,
+  officialInactive: { ...verifiedRosterActive, rosterSource: {
+    ...verifiedRosterActive.rosterSource, sourceUrl: 'https://example.com/fake-roster' } },
+});
+assert.equal(forgedRosterSource.status, 'unknown',
+  'a forged or non-ESPN roster URL cannot establish independent player identity');
+
 const noOfficialRoster = adjudicateFinalAvailability({
   espnDecision: active, existingInjury: { status: 'available', playable: true },
   existingReviewRequired: false, existingHardOut: false,
