@@ -293,7 +293,9 @@ function normalizeEvidenceRecord(record, context = {}) {
   let marketEvidenceValid = true;
   if (category === 'market') {
     const raw = input.rawValue && typeof input.rawValue === 'object' ? input.rawValue : {};
-    const line = Number(raw.line);
+    const hasLine = raw.line !== null && raw.line !== undefined &&
+      String(raw.line).trim() !== '';
+    const line = hasLine ? Number(raw.line) : NaN;
     const price = String(raw.price ?? '').trim();
     marketEvidenceValid = sourceId === 'sportsbook_direct' && Boolean(operator) &&
       Boolean(String(raw.market || '').trim()) && Number.isFinite(line) &&
@@ -439,7 +441,11 @@ function reconcileEvidence({ category, kickoffIso, records = [], unavailableSour
   if (distinctValues.size > 1) {
     const conflicts = trusted.map(record => ({
       sourceId: record.sourceId, sourceUrl: record.sourceUrl,
-      sourceGroup: record.sourceGroup || record.sourceId, value: record.rawValue,
+      sourceGroup: record.sourceGroup || record.sourceId,
+      value: record.rawValue && typeof record.rawValue === 'object' &&
+        Object.prototype.hasOwnProperty.call(record.rawValue, 'status')
+        ? record.rawValue.status : record.rawValue,
+      rawValue: record.rawValue,
     }));
     return {
       status: 'conflict', value: null, selectedSource: null,
