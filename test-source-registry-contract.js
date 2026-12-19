@@ -69,6 +69,9 @@ test('source policies are explicit and differ by evidence category', () => {
   assert.equal(market.directProviderRequired, true);
   assert.notDeepEqual(identity.primarySources, availability.primarySources,
     'one provider must not be treated as the primary source for every category');
+  assert.equal(Object.isFrozen(api.SOURCE_POLICIES.availability), true);
+  assert.equal(Object.isFrozen(api.SOURCE_POLICIES.availability.primarySources), true,
+    'callers must not be able to mutate the trust policy at runtime');
 
   for (const category of ['player_identity', 'availability', 'schedule', 'player_stats',
     'play_by_play', 'defense_allowance', 'weather', 'market']) {
