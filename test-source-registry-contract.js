@@ -373,10 +373,10 @@ test('same publisher family cannot count as independent corroboration', () => {
     kickoffIso,
     records: [
       normalize(api, evidence('espn', 'defense_allowance', { allowed: 120 }, {
-        sourceGroup: 'espn', sourceUrl: 'https://www.espn.com/nfl/stats/team/_/view/defense',
+        sourceGroup: 'spoofed-independent-provider-a', sourceUrl: 'https://www.espn.com/nfl/stats/team/_/view/defense',
       })),
       normalize(api, evidence('espn', 'defense_allowance', { allowed: 120 }, {
-        sourceGroup: 'espn', sourceUrl: 'https://www.espn.com/nfl/stats/team/_/view/another-page',
+        sourceGroup: 'spoofed-independent-provider-b', sourceUrl: 'https://www.espn.com/nfl/stats/team/_/view/another-page',
       })),
     ],
   });
