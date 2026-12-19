@@ -2,6 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 const TdCtx = require('./td-context');
+const { normalizeNoPlayStatus } = require('./no-play-evidence');
 
 const STATE_FILE = path.join(__dirname, 'study-state.json');
 const HALF_LIFE = 6, HALF_LIFE_ROLE = 3, SHRINK_K = 5, ROLE_DELTA = 0.20, TRUST_PRIOR = 0.5, TRUST_STRENGTH = 4, TREND_REL = 0.05;
@@ -524,22 +525,24 @@ function buildLongestPlayTendencies({ players, pbp, cutoffWeek }) {
   const rush = new Map(), pass = new Map();
   const rushCounts = new Map(), completionCounts = new Map();
   const rushYardCounts = new Map(), completionYardCounts = new Map();
+  const rushUnknownNoPlayCounts = new Map();
+  const pbpGameIds = new Set((pbp || []).map(play => String(play?.game_id || '')).filter(Boolean));
   for (const play of pbp || []) {
     if (!play || Number(play.week) > cutoffWeek || !play.game_id) continue;
     const isKneel = Number(play.qb_kneel) === 1 || play.play_type === 'qb_kneel';
     const runner = play.runner_player_id || play.rusher_player_id || (isKneel ? play.passer_player_id : null);
-    // Official player-game carries include QB kneels. A kneel can have no
-    // rusher_player_id, so use the passer ID only for a verified kneel event.
-    // Exclude no-play rush events, which are not official carries.
     const hasRushAttemptFlag = play.rush_attempt != null && play.rush_attempt !== '';
     const isTwoPointAttempt = Number(play.two_point_attempt) === 1;
     const isRushAttempt = isKneel || (!isTwoPointAttempt && (hasRushAttemptFlag
-      ? Number(play.rush_attempt) === 1
-      : play.play_type === 'run'));
-    if (Number(play.no_play) === 1 || play.play_type === 'no_play') continue;
+      ? Number(play.rush_attempt) === 1 : play.play_type === 'run'));
+    const noPlayStatus = normalizeNoPlayStatus(play.no_play);
+    if (noPlayStatus === 1 || play.play_type === 'no_play') continue;
     if (runner && isRushAttempt) {
       const key = `${runner}|${play.game_id}`;
       rushCounts.set(key, (rushCounts.get(key) || 0) + 1);
+      if (noPlayStatus == null) {
+        rushUnknownNoPlayCounts.set(key, (rushUnknownNoPlayCounts.get(key) || 0) + 1);
+      }
       const yards = play.yards_gained;
       if (yards != null && yards !== '' && Number.isFinite(Number(yards))) {
         rushYardCounts.set(key, (rushYardCounts.get(key) || 0) + 1);
@@ -558,8 +561,8 @@ function buildLongestPlayTendencies({ players, pbp, cutoffWeek }) {
     }
   }
 
-  const make = (map, counts, yardCounts, games, id, sourceStat) => {
-    const valueByGame = new Map();
+  const make = (map, counts, yardCounts, games, id, sourceStat, unknownNoPlayCounts = null) => {
+    const valueByGame = new Map(), verifiedValueByGame = new Map();
     const observations = games.map(game => {
       const key = `${id}|${game.game_id}`;
       const expected = game.stats?.[sourceStat];
@@ -567,13 +570,17 @@ function buildLongestPlayTendencies({ players, pbp, cutoffWeek }) {
       const knownYards = yardCounts.get(key) || 0;
       if (expected == null || expected === '' || !Number.isFinite(Number(expected))) return null;
       if (Number(expected) === 0 && observed === 0) {
+        if (!pbpGameIds.has(String(game.game_id))) return null;
         valueByGame.set(game.game_id, 0);
+        verifiedValueByGame.set(game.game_id, 0);
         return { week: Number(game.week), value: 0 };
       }
-      if (Number(expected) > 0 && observed === Number(expected)
-        && knownYards === Number(expected) && map.has(key)) {
+      if (Number(expected) > 0 && observed === Number(expected) && knownYards === Number(expected) && map.has(key)) {
         const value = map.get(key);
         valueByGame.set(game.game_id, value);
+        if (!unknownNoPlayCounts || (unknownNoPlayCounts.get(key) || 0) === 0) {
+          verifiedValueByGame.set(game.game_id, value);
+        }
         return { week: Number(game.week), value };
       }
       return null;
@@ -587,24 +594,37 @@ function buildLongestPlayTendencies({ players, pbp, cutoffWeek }) {
     const weighted = total ? series.reduce((a,v,i) => a+v*weights[i],0)/total : avg;
     const last5Games = games.slice(-5);
     const last5 = last5Games.map(game => valueByGame.has(game.game_id) ? valueByGame.get(game.game_id) : null);
+    const verifiedLast5 = last5Games
+      .map(game => verifiedValueByGame.has(game.game_id) ? verifiedValueByGame.get(game.game_id) : null)
+      .filter(value => value != null);
     const recentValues = last5.filter(value => value != null);
     const last5Complete = last5Games.length === 5 && recentValues.length === 5;
     const last5Mean = mean(recentValues);
     const slope = last5Complete ? linregSlope(recentValues) : null;
+    const unverifiedNoPlayN = unknownNoPlayCounts
+      ? games.filter(game => {
+        const key = `${id}|${game.game_id}`;
+        const expected = game.stats?.[sourceStat];
+        return Number.isFinite(Number(expected)) && Number(expected) > 0
+          && (counts.get(key) || 0) === Number(expected)
+          && (yardCounts.get(key) || 0) === Number(expected)
+          && (unknownNoPlayCounts.get(key) || 0) > 0;
+      }).length : 0;
     return { n: series.length, mean: +avg.toFixed(2), weightedMean: +weighted.toFixed(2),
       median: +median(series).toFixed(2), low: Math.min(...series), high: Math.max(...series),
       last5, last5N: recentValues.length, last5AppearanceN: last5Games.length, last5Complete,
       last5Mean: last5Mean != null ? +last5Mean.toFixed(2) : null,
       last5vsSeason: avg && last5Mean != null ? +((last5Mean-avg)/avg).toFixed(3) : null,
       trend: last5Complete ? trendLabel(slope, avg) : 'unknown',
-      slope: slope != null ? +slope.toFixed(3) : null, roleChange: false };
+      slope: slope != null ? +slope.toFixed(3) : null, roleChange: false,
+      verifiedN: verifiedValueByGame.size, unverifiedNoPlayN, verifiedLast5 };
   };
 
   for (const [id, player] of Object.entries(players || {})) {
     const games = player.fullGames || [];
     if (!games.length) continue;
     if (['QB','RB','WR','TE','FB'].includes(player.position)) {
-      const tendency = make(rush, rushCounts, rushYardCounts, games, id, 'rush_attempts');
+      const tendency = make(rush, rushCounts, rushYardCounts, games, id, 'rush_attempts', rushUnknownNoPlayCounts);
       if (tendency) player.tendencies.longest_rush = tendency;
       else delete player.tendencies.longest_rush;
     }
