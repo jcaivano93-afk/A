@@ -103,20 +103,32 @@ function markFetched(file, fetchedAt = null) {
   if (!fetchedAt || !Number.isFinite(new Date(fetchedAt).getTime())) throw new Error(`Cannot mark ${file} fetched without a valid retrieval timestamp.`);
   state.fetchedAt[file] = new Date(fetchedAt).toISOString(); saveState();
 }
+function isSourcePregameEligible(sourceRecord, { category, kickoffIso, targetTeamCode } = {}) {
+  if (!sourceRecord || typeof sourceRecord !== 'object') return false;
+  const normalized = SourceRegistry.normalizeEvidenceRecord({
+    ...sourceRecord,
+    category: category || sourceRecord.category,
+  }, { kickoffIso, targetTeamCode });
+  return normalized.pregameEligible === true;
+}
 function modelSourceCutoff(sourceManifest, kickoffIso) {
   const required = [
     'stats_player', 'pbp', 'snap_counts', 'schedules',
-    'weekly_rosters', 'depth_charts', 'injuries', 'ftn_charting', 'players',
+    'weekly_rosters', 'depth_charts', 'injuries', 'players',
   ];
+  const optional = ['ftn_charting'];
   const normalized = SourceRegistry.normalizeSourceManifest(sourceManifest, { kickoffIso });
   const postKickoffOrUnverifiedSources = required.filter(name =>
     normalized.sources?.[name]?.pregameEligible !== true);
   const excludedSources = required.filter(name =>
     normalized.sources?.[name]?.trustStatus === 'excluded');
+  const optionalUntrustedSources = optional.filter(name =>
+    normalized.sources?.[name] && normalized.sources[name].pregameEligible !== true);
   return {
     sourceAsOfKickoff: Boolean(normalized.ok === true && postKickoffOrUnverifiedSources.length === 0),
     postKickoffOrUnverifiedSources,
     excludedSources,
+    optionalUntrustedSources,
   };
 }
 function validateRefreshEvidence(result, { kickoffIso, targetWeek, now = Date.now() } = {}) {
@@ -274,4 +286,4 @@ function buildPlayerIndex(playersRows) {
   for (const p of playersRows) if (p.gsis_id) idx.set(p.gsis_id, { gsis_id: p.gsis_id, espn_id: p.espn_id || null, pfr_id: p.pfr_id || null, display_name: p.display_name || p.short_name || null, position: p.position || null, team: p.latest_team || null });
   return idx;
 }
-module.exports = { filter2026, filterReg2026, resolveDepthChart, parseTimestampUtc, reconcileInjury, detectNextWeek, kickoffFromEvent, canSearch, recordSearch, SEARCH_BUDGET, markFetched, freshness, STALE_HOURS, validateRefreshEvidence, modelSourceCutoff, eligible, KICKOFF_REFRESH_LEAD_MS, kickoffRefreshAt, shouldRunKickoffRefresh, scheduleKickoffJobs, armDaily, buildPlayerIndex, summarizeAvailabilityAudits, state, saveState };
+module.exports = { filter2026, filterReg2026, resolveDepthChart, parseTimestampUtc, reconcileInjury, detectNextWeek, kickoffFromEvent, canSearch, recordSearch, SEARCH_BUDGET, markFetched, freshness, STALE_HOURS, validateRefreshEvidence, modelSourceCutoff, isSourcePregameEligible, eligible, KICKOFF_REFRESH_LEAD_MS, kickoffRefreshAt, shouldRunKickoffRefresh, scheduleKickoffJobs, armDaily, buildPlayerIndex, summarizeAvailabilityAudits, state, saveState };
