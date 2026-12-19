@@ -332,8 +332,7 @@ function normalizeEvidenceRecord(record, context = {}) {
   const discoveryProvider = String(input.discoveryProvider || '').trim() || null;
   const discoveryQuery = String(input.discoveryQuery || '').trim() || null;
   const discoveredAt = input.discoveredAt || null;
-  const discoveryPublishedAt = input.discoveryPublishedAt ||
-    (discoveryProvider ? input.publishedAt || null : null);
+  const discoveryPublishedAt = input.discoveryPublishedAt || null;
   const discoveryMs = parseIsoTimestamp(discoveredAt);
   const discoveryPublishedMs = parseIsoTimestamp(discoveryPublishedAt);
   const hasDiscoveryMetadata = Boolean(discoveryProvider || discoveryQuery || discoveredAt || discoveryPublishedAt);
