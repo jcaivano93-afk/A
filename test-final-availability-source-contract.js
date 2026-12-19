@@ -104,19 +104,41 @@ const noEspnIdentity = validateEspnFinalAvailability({ feed: validFeed, manifest
 assert.equal(noEspnIdentity.status, 'unknown', 'missing ESPN athlete ID cannot establish independent player identity');
 assert.equal(noEspnIdentity.eligible, false);
 
+const verifiedRosterActive = { status: 'active', evidenceStatus: 'verified_official_not_listed',
+  rosterSource: { source: 'ESPN NFL team roster API',
+    sourceUrl: 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/27/roster?limit=500',
+    sourceTimestamp: '2026-12-19T17:40:00.000Z', fetchedAt: '2026-12-19T17:45:00.000Z',
+    espnId: 'ESPN-101', team: 'TB', teamId: '27',
+    identityMappingStatus: 'unique_registry_crosswalk' } };
 const clearedActive = adjudicateFinalAvailability({
   espnDecision: active, existingInjury: { status: 'available', playable: true },
-  existingReviewRequired: false, existingHardOut: false,
+  existingReviewRequired: false, existingHardOut: false, officialInactive: verifiedRosterActive,
 });
 assert.deepEqual(clearedActive, { status: 'available', eligible: true,
   reason: 'fresh_espn_active_and_existing_holds_cleared' });
 
 const activeWithHold = adjudicateFinalAvailability({
   espnDecision: active, existingInjury: { status: 'available', playable: true },
-  existingReviewRequired: true, existingHardOut: false,
+  existingReviewRequired: true, existingHardOut: false, officialInactive: verifiedRosterActive,
 });
 assert.equal(activeWithHold.status, 'unknown', 'fresh ESPN active cannot clear an existing verification hold');
 assert.equal(activeWithHold.eligible, false);
+
+const noOfficialRoster = adjudicateFinalAvailability({
+  espnDecision: active, existingInjury: { status: 'available', playable: true },
+  existingReviewRequired: false, existingHardOut: false,
+});
+assert.equal(noOfficialRoster.status, 'unknown',
+  'ESPN injury active alone cannot establish final availability without official inactive omission and current roster identity');
+assert.equal(noOfficialRoster.eligible, false);
+
+const espnOutConflict = adjudicateFinalAvailability({
+  espnDecision: { status: 'out', eligible: false, reason: 'espn_reports_out' },
+  existingInjury: { status: 'available', playable: true },
+  existingReviewRequired: false, existingHardOut: false, officialInactive: verifiedRosterActive,
+});
+assert.equal(espnOutConflict.status, 'unknown',
+  'an ESPN out designation conflicting with official inactive-list omission must remain unresolved');
 
 const doubtfulDecision = validateEspnFinalAvailability({
   feed: feed({ entries: [entry('ESPN-101', 'Doubtful')] }),
