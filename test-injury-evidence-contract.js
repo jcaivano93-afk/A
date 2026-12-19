@@ -96,7 +96,7 @@ test('malformed target kickoff cannot certify ESPN evidence as pregame', () => {
 
 test('ESPN evidence exactly at kickoff is retrospective, not pregame', () => {
   const result = ESPN.findPlayerInjury({
-    feed: { ...baseFeed, feedTimestamp: kickoffIso },
+    feed: { ...baseFeed, feedTimestamp: kickoffIso, fetchedAt: '2026-12-20T18:00:30.000Z' },
     team: 'TB', name: 'Test Player', espnId: '123', kickoffIso,
   });
   assert.equal(result.status, 'post_kickoff_feed');
@@ -104,7 +104,7 @@ test('ESPN evidence exactly at kickoff is retrospective, not pregame', () => {
 
 test('ESPN evidence after kickoff is retrospective, not pregame', () => {
   const result = ESPN.findPlayerInjury({
-    feed: { ...baseFeed, feedTimestamp: '2026-12-20T18:00:01.000Z' },
+    feed: { ...baseFeed, feedTimestamp: '2026-12-20T18:00:01.000Z', fetchedAt: '2026-12-20T18:00:30.000Z' },
     team: 'TB', name: 'Test Player', espnId: '123', kickoffIso,
   });
   assert.equal(result.status, 'post_kickoff_feed');
