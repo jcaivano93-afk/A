@@ -120,7 +120,7 @@ async function runFinalAvailability(ctx, gameId, game) {
     if (!Number.isFinite(kickoffMs)) throw new Error('Final availability requires a valid target kickoff.');
     const remainingMs = kickoffMs - Date.now();
     if (remainingMs <= 0) throw new Error('Target game has already started; refusing final pregame availability adjudication.');
-    if (remainingMs > FINAL_AVAILABILITY_LEAD_MS) throw new Error('Final availability adjudication is only allowed inside the 30-minute kickoff window.');
+    if (remainingMs > FINAL_AVAILABILITY_LEAD_MS) { finish(run, true, 'final availability not due yet'); return run; }
     if (typeof ctx.adjudicateFinalAvailability !== 'function') throw new Error('Final availability adjudicator is unavailable; preserving frozen prediction and leaving final status unresolved.');
     const adjudication = await astep(run, 'refresh-and-adjudicate-final-availability', async () =>
       ctx.adjudicateFinalAvailability({ game, gameId, frozenEntry: frozenEntry(gameId) }));
