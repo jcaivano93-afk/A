@@ -457,7 +457,17 @@ async function resolveGameDayAvailability({ game, week, audits, rosterRows, kick
   if (cachedReport?.ok) {
     try {
       const sourceArtifactBytes = await readOfficialSourceArtifact(cachedReport.sourceArtifact, { readArtifactImpl });
-      return { searched: true, cached: true, ...applyOfficialInactiveReport({ audits, rosterRows, report: cachedReport, game, kickoffIso, sourceArtifactBytes }) };
+      const verifiedReport = parseOfficialInactiveReport({
+        html: sourceArtifactBytes.toString('utf8'), finalUrl: cachedReport.url,
+        week: cachedReport.week, homeTeam: cachedReport.homeTeam, awayTeam: cachedReport.awayTeam,
+        kickoffIso: kickoffIso || game?.kickoff_iso || game?.kickoffIso,
+        fetchedAt: cachedReport.fetchedAt, discoveredAt: cachedReport.discoveredAt,
+        sourceArtifact: cachedReport.sourceArtifact,
+      });
+      if (!verifiedReport.ok || verifiedReport.reportSha256 !== cachedReport.reportSha256) {
+        throw new Error('Cached NFL source artifact does not reproduce the stored publisher report.');
+      }
+      return { searched: true, cached: true, ...applyOfficialInactiveReport({ audits, rosterRows, report: verifiedReport, game, kickoffIso, sourceArtifactBytes }) };
     } catch (error) {
       const unresolved = applyOfficialInactiveReport({ audits, rosterRows, report: null, game, kickoffIso });
       return { searched: true, cached: true, ...unresolved, reason: 'cached_source_artifact_unavailable_or_invalid', error: String(error) };
