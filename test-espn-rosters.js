@@ -8,8 +8,12 @@ const Rosters = require('./espn-rosters');
 const kickoffIso = '2026-12-20T18:00:00.000Z';
 const fetchedAt = '2026-12-20T17:30:00.000Z';
 const timestamp = '2026-12-20T17:29:00.000Z';
-const teams = ESPN.TEAM_ABBREVIATIONS.map((abbreviation, index) => ({
-  team: { id: String(index + 1), abbreviation, displayName: abbreviation },
+const teamIds = { ARI:'22', ATL:'1', BAL:'33', BUF:'2', CAR:'29', CHI:'3', CIN:'4', CLE:'5',
+  DAL:'6', DEN:'7', DET:'8', GB:'9', HOU:'34', IND:'11', JAX:'30', KC:'12', LAC:'24',
+  LAR:'14', LV:'13', MIA:'15', MIN:'16', NE:'17', NO:'18', NYG:'19', NYJ:'20',
+  PHI:'21', PIT:'23', SEA:'26', SF:'25', TB:'27', TEN:'10', WSH:'28' };
+const teams = ESPN.TEAM_ABBREVIATIONS.map(abbreviation => ({
+  team: { id: teamIds[abbreviation], abbreviation, displayName: abbreviation },
 }));
 function directory(overrides = {}) {
   return { sports: [{ id: '20', leagues: [{ abbreviation: 'NFL',
@@ -105,7 +109,7 @@ test('live roster fetch resolves target teams from a complete ESPN directory and
   const payloads = [
     directory(),
     roster('TB', '27'),
-    roster('ATL', '2'),
+    roster('ATL', '1'),
   ];
   const calls = [];
   const fetchImpl = async url => {
