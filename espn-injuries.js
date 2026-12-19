@@ -175,12 +175,13 @@ async function fetchFeed({ fetchImpl = fetch, now = () => new Date(), season = N
     headers: { 'User-Agent': 'GridironEdge/1.0 (ESPN injury source ingestion)', Accept: 'application/json' },
   });
   if (!response.ok) throw new Error('ESPN injury feed HTTP ' + response.status);
-  const rawContent = await response.text();
+  const rawBytes = Buffer.from(await response.arrayBuffer());
+  const rawContent = rawBytes.toString('utf8');
   let payload;
   try { payload = JSON.parse(rawContent); } catch (_) {
     throw new Error('ESPN injury feed returned invalid JSON.');
   }
-  const sourceContentSha256 = crypto.createHash('sha256').update(rawContent).digest('hex');
+  const sourceContentSha256 = crypto.createHash('sha256').update(rawBytes).digest('hex');
   return normalizeInjuriesPayload(payload, {
     fetchedAt: now().toISOString(), season, contentFetched: true, sourceContentSha256,
   });
