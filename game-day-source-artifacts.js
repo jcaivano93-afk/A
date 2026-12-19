@@ -37,32 +37,38 @@ async function uploadReferencedOfficialSourceArtifacts({
   let uploaded = 0, reused = 0, skipped = 0;
   for (const ref of refs.values()) {
     const file = path.join(artifactDir, ref.sha256 + '.html');
-    if (!fs.existsSync(file)) {
-      if (ref.workflowRunId && String(ref.workflowRunId) === String(workflowRunId)) {
-        throw new Error('New NFL source artifact is missing for ' + ref.sha256 + '.');
-      }
-      if (typeof getImpl !== 'function') throw new Error('Cannot independently verify previously stored NFL source artifact: Blob reader unavailable.');
-      const stored = await getImpl(ref.pathname, { access: 'private', token, useCache: false });
-      if (!stored || stored.statusCode !== 200 || !stored.stream) throw new Error('Previously referenced NFL source artifact is missing from private Blob: ' + ref.pathname);
+    const localExists = fs.existsSync(file);
+    let body = localExists ? fs.readFileSync(file) : null;
+    if (body) {
+      const digest = crypto.createHash('sha256').update(body).digest('hex');
+      if (body.length !== Number(ref.bytes) || digest !== ref.sha256)
+        throw new Error('Staged NFL source artifact failed independent digest verification: ' + ref.pathname);
+    }
+    if (typeof getImpl !== 'function') throw new Error('Cannot independently verify private Blob artifact state: Blob reader unavailable.');
+    let stored = null;
+    try { stored = await getImpl(ref.pathname, { access: 'private', token, useCache: false }); }
+    catch (error) { if (Number(error?.statusCode || error?.status) !== 404) throw error; }
+    if (stored?.statusCode === 200 && stored.stream) {
       const storedBody = Buffer.from(await new Response(stored.stream).arrayBuffer());
       const storedDigest = crypto.createHash('sha256').update(storedBody).digest('hex');
       if (storedBody.length !== Number(ref.bytes) || storedDigest !== ref.sha256)
         throw new Error('Previously stored NFL source artifact failed independent digest verification: ' + ref.pathname);
+      if (body && !body.equals(storedBody)) throw new Error('Local and durable NFL source artifact bytes disagree: ' + ref.pathname);
       reused++;
       continue;
     }
-    const body = fs.readFileSync(file);
-    const digest = crypto.createHash('sha256').update(body).digest('hex');
-    if (body.length !== Number(ref.bytes) || digest !== ref.sha256) {
-      throw new Error('Staged NFL source artifact failed independent digest verification: ' + ref.pathname);
+    if (stored && stored.statusCode !== 404) throw new Error('Unable to verify private Blob source artifact: ' + ref.pathname);
+    if (!body) {
+      if (ref.workflowRunId && String(ref.workflowRunId) === String(workflowRunId))
+        throw new Error('New NFL source artifact is missing for ' + ref.sha256 + '.');
+      throw new Error('Previously referenced NFL source artifact is missing from private Blob: ' + ref.pathname);
     }
     await putImpl(ref.pathname, body, {
       access: 'private', token, addRandomSuffix: false, allowOverwrite: false,
       contentType: ref.contentType || 'text/html; charset=utf-8', cacheControlMaxAge: 60,
     });
     uploaded++;
-  }
-  return { uploaded, reused, skipped, references: refs.size };
+  }  return { uploaded, reused, skipped, references: refs.size };
 }
 
 module.exports = { uploadReferencedOfficialSourceArtifacts };
