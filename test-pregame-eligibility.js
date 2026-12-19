@@ -7,13 +7,36 @@ const Adjudication = require('./player-adjudication');
 const kickoffIso = '2026-12-20T18:00:00.000Z';
 const now = Date.parse('2026-12-20T16:00:00.000Z');
 
-const sourceNames = ['stats_player','pbp','snap_counts','schedules','weekly_rosters','depth_charts','injuries','ftn_charting','players'];
-const sourceManifest = { ok: true, sources: Object.fromEntries(sourceNames.map(name => [
-  name, { fetchedAt: '2026-12-20T15:00:00.000Z' }
-])) };
-assert.equal(G.modelSourceCutoff(sourceManifest, kickoffIso).sourceAsOfKickoff, true);
+const coreSources = {
+  stats_player: { sourceId: 'espn', category: 'player_stats', url: 'https://www.espn.com/nfl/stats/player' },
+  pbp: { sourceId: 'nfl_official', category: 'play_by_play', url: 'https://www.nfl.com/stats/player-stats/passing' },
+  snap_counts: { sourceId: 'nfl_official', category: 'player_stats', url: 'https://www.nfl.com/stats/player-stats/snap-counts' },
+  schedules: { sourceId: 'nfl_official', category: 'schedule', url: 'https://www.nfl.com/schedules' },
+  weekly_rosters: { sourceId: 'nfl_official', category: 'player_identity', url: 'https://www.nfl.com/teams/tampa-bay-buccaneers/roster' },
+  depth_charts: { sourceId: 'nfl_official', category: 'player_identity', url: 'https://www.nfl.com/teams/tampa-bay-buccaneers/depth-chart' },
+  injuries: { sourceId: 'nfl_official', category: 'availability', url: 'https://www.nfl.com/injuries' },
+  players: { sourceId: 'espn', category: 'player_identity', url: 'https://www.espn.com/nfl/players' },
+};
+const sourceNames = [...Object.keys(coreSources), 'ftn_charting'];
+const sourceManifest = {
+  ok: true,
+  sources: Object.fromEntries(Object.entries(coreSources).map(([name, source]) => [name, {
+    ...source, sourceTimestamp: '2026-12-20T15:00:00.000Z',
+    fetchedAt: '2026-12-20T15:00:00.000Z', contentFetched: true,
+    contentSha256: 'a'.repeat(64), rows: 100, bytes: 4096,
+  }]).concat([['ftn_charting', {
+    sourceId: 'nflverse', category: 'defense_allowance',
+    url: 'https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2026.csv',
+    fetchedAt: '2026-12-20T15:00:00.000Z', rows: 100, bytes: 4096,
+  }]])),
+};
+const cutoff = G.modelSourceCutoff(sourceManifest, kickoffIso);
+assert.equal(cutoff.sourceAsOfKickoff, true,
+  'trusted pre-kickoff core evidence permits cutoff while excluded optional charting is held');
+assert.deepEqual(cutoff.postKickoffOrUnverifiedSources, []);
+assert.deepEqual(cutoff.optionalUntrustedSources, ['ftn_charting']);
 const lateSourceManifest = { ok: true, sources: { ...sourceManifest.sources,
-  pbp: { fetchedAt: '2026-12-20T19:00:00.000Z' } } };
+  pbp: { ...sourceManifest.sources.pbp, fetchedAt: '2026-12-20T19:00:00.000Z' } } };
 const lateCutoff = G.modelSourceCutoff(lateSourceManifest, kickoffIso);
 assert.equal(lateCutoff.sourceAsOfKickoff, false);
 assert.deepEqual(lateCutoff.postKickoffOrUnverifiedSources, ['pbp']);
