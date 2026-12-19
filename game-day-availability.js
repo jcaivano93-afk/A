@@ -387,10 +387,17 @@ async function resolveGameDayAvailability({ game, week, audits, rosterRows, kick
 
   const actualQuery = `site:nfl.com/news inactives "Week ${Number(week)}" "${awayName}" "${homeName}"`;
   const pollSlot = Math.floor(now / POLL_SLOT_MS);
-  const queryKey = actualQuery + ' poll-slot:' + pollSlot;
+  const queryKey = actualQuery + ' poll-slot:' + pollSlot + ' publisher-timestamp-v2';
   const cached = G.state.searchLog.find(row => row.gameId === gameId && row.query === queryKey && row.accepted);
   const cachedReport = cached?.sources?.find(source => source.kind === 'official_game_day_inactives')?.report;
-  if (cachedReport?.ok) return { searched: true, cached: true, ...applyOfficialInactiveReport({ audits, rosterRows, report: cachedReport, game, kickoffIso }) };
+  const cachedReportVerified = cachedReport?.ok === true &&
+    cachedReport.sourceId === 'nfl_official' &&
+    cachedReport.sourceTimestamp &&
+    cachedReport.discoveryPublishedAt &&
+    cachedReport.discoveryProvider === 'google_news_rss' &&
+    computeOfficialInactiveReportSha256(cachedReport) === cachedReport.reportSha256;
+  if (cachedReportVerified) return { searched: true, cached: true,
+    ...applyOfficialInactiveReport({ audits, rosterRows, report: cachedReport, game, kickoffIso }) };
 
   const budget = G.canSearch({ gameId, query: queryKey });
   if (!budget.ok) return { searched: false, reason: budget.reason, confirmedActive: 0, confirmedInactive: 0 };
@@ -412,7 +419,9 @@ async function resolveGameDayAvailability({ game, week, audits, rosterRows, kick
       const html = await response.text();
       const fetchedAt = new Date().toISOString();
       const report = parseOfficialInactiveReport({ html, finalUrl: response.url || item.url,
-        week, homeTeam, awayTeam, kickoffIso, fetchedAt, publishedAt: item.publishedAt });
+        week, homeTeam, awayTeam, kickoffIso, fetchedAt,
+        discoveryPublishedAt: item.publishedAt, discoveryProvider: 'google_news_rss',
+        discoveryQuery: actualQuery, discoveredAt: new Date(now).toISOString() });
       if (!report.ok) continue;
       G.recordSearch({ gameId, query: queryKey, gsisId: null, resultUrl: report.url,
         sources: [{ kind: 'official_game_day_inactives', report }], publishedAt: item.publishedAt,
