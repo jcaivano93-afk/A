@@ -75,7 +75,7 @@ function extractPublisherPublishedAt(html) {
     const match = tag.match(new RegExp("\\b" + escaped + "\\s*=\\s*[\"']([^\"']+)[\"']", "i"));
     return match ? match[1].trim() : null;
   };
-  for (const match of raw.matchAll(/<meta\\b[^>]*>/gi)) {
+  for (const match of raw.matchAll(/<meta\b[^>]*>/gi)) {
     const tag = match[0];
     const key = (readAttribute(tag, 'property') || readAttribute(tag, 'name') ||
       readAttribute(tag, 'itemprop') || '').toLowerCase();
@@ -84,12 +84,12 @@ function extractPublisherPublishedAt(html) {
     const parsed = SourceRegistry.parseIsoTimestamp(value);
     if (Number.isFinite(parsed)) return new Date(parsed).toISOString();
   }
-  for (const match of raw.matchAll(/<time\\b[^>]*>/gi)) {
+  for (const match of raw.matchAll(/<time\b[^>]*>/gi)) {
     const value = readAttribute(match[0], 'datetime');
     const parsed = SourceRegistry.parseIsoTimestamp(value);
     if (Number.isFinite(parsed)) return new Date(parsed).toISOString();
   }
-  const jsonLd = raw.match(/"datePublished"\\s*:\\s*"([^"]+)"/i);
+  const jsonLd = raw.match(/"datePublished"\s*:\s*"([^"]+)"/i);
   if (jsonLd) {
     const parsed = SourceRegistry.parseIsoTimestamp(jsonLd[1]);
     if (Number.isFinite(parsed)) return new Date(parsed).toISOString();
