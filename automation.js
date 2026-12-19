@@ -133,7 +133,7 @@ function hasValidatedIndependentRosterSource(sourceRefresh, game, kickoffMs) {
         espnUrl?.protocol !== 'https:' || espnUrl.hostname !== 'site.api.espn.com' ||
         gsisUrl?.protocol !== 'https:' ||
         !Number.isFinite(nflFetchedAt) || !Number.isFinite(espnFetchedAt) || !Number.isFinite(gsisFetchedAt) ||
-        nflFetchedAt >= kickoffMs || espnFetchedAt >= kickoffMs || gsisFetchedAt >= kickoffMs ||
+        nflFetchedAt >= kickoffMs || espnFetchedAt >= kickoffMs ||
         kickoffMs - nflFetchedAt > 90 * 60 * 1000 || kickoffMs - espnFetchedAt > 90 * 60 * 1000 ||
         espnUrl.toString() !== String(roster.teamSources?.find(x => String(x.team).toUpperCase() === String(identity.team).toUpperCase())?.url || '')) return false;
   }
