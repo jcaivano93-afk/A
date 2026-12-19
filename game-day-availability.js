@@ -55,19 +55,18 @@ function computeOfficialInactiveReportSha256(report) {
 function extractOfficialPublisherPublishedAt(html) {
   const source = String(html || '');
   const readAttribute = (tag, name) => {
-    const match = tag.match(new RegExp('\\\\b' + name + '\\\\s*=\\\\s*(["\\\\'])(.*?)\\\\1', 'i'));
-    return match?.[2] || '';
+    const match = tag.match(new RegExp('\\b' + name + '\\s*=\\s*(?:"([^"]*)"|\\'([^\\']*)\\')', 'i'));
+    return match?.[1] || match?.[2] || '';
   };
-  for (const tagMatch of source.matchAll(/<meta\\b[^>]*>/gi)) {
+  for (const tagMatch of source.matchAll(/<meta\b[^>]*>/gi)) {
     const tag = tagMatch[0];
     const key = (readAttribute(tag, 'property') || readAttribute(tag, 'name') ||
       readAttribute(tag, 'itemprop')).toLowerCase();
-    if (!['article:published_time', 'datepublished', 'datepublished',
-      'pubdate', 'publishdate'].includes(key)) continue;
+    if (!['article:published_time', 'datepublished', 'pubdate', 'publishdate'].includes(key)) continue;
     const value = readAttribute(tag, 'content');
     if (Number.isFinite(Date.parse(value))) return new Date(value).toISOString();
   }
-  for (const scriptMatch of source.matchAll(/<script\\b[^>]*type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi)) {
+  for (const scriptMatch of source.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
     try {
       const parsed = JSON.parse(scriptMatch[1]);
       const pending = Array.isArray(parsed) ? [...parsed] : [parsed];
