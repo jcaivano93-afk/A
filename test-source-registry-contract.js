@@ -493,6 +493,28 @@ test('same publisher family cannot count as independent corroboration', () => {
   assert.equal(result.status, 'insufficient_corroboration');
 });
 
+test('a manifest cannot label a source as fallback without a reason and unavailable primary identity', () => {
+  const api = registry();
+  const noReason = normalize(api, evidence('espn', 'availability', { status: 'questionable' }, {
+    sourceRole: 'fallback', unavailablePrimarySourceId: 'nfl_official',
+  }));
+  assert.equal(noReason.sourceRole, 'unapproved');
+  assert.equal(noReason.pregameEligible, false);
+
+  const noPrimaryIdentity = normalize(api, evidence('espn', 'availability', { status: 'questionable' }, {
+    sourceRole: 'fallback', fallbackReason: 'primary source unavailable',
+  }));
+  assert.equal(noPrimaryIdentity.sourceRole, 'unapproved');
+  assert.equal(noPrimaryIdentity.pregameEligible, false);
+
+  const explicitFallback = normalize(api, evidence('espn', 'availability', { status: 'questionable' }, {
+    sourceRole: 'fallback', fallbackReason: 'NFL injury feed unavailable',
+    unavailablePrimarySourceId: 'nfl_official',
+  }));
+  assert.equal(explicitFallback.sourceRole, 'fallback');
+  assert.equal(explicitFallback.pregameEligible, true);
+});
+
 test('an approved fallback is explicit and records why the primary source was unavailable', () => {
   const api = registry();
   const result = api.reconcileEvidence({
@@ -505,6 +527,9 @@ test('an approved fallback is explicit and records why the primary source was un
   assert.equal(result.fallbackUsed, true);
   assert.equal(result.fallbackReason, 'primary_feed_unavailable');
   assert.equal(result.selectedSource.sourceId, 'espn');
+  assert.equal(result.selectedSource.sourceRole, 'fallback');
+  assert.equal(result.selectedSource.fallbackReason, 'primary_feed_unavailable');
+  assert.equal(result.selectedSource.unavailablePrimarySourceId, 'nfl_official');
 });
 
 test('an unapproved source cannot be promoted as a fallback when the primary is unavailable', () => {
