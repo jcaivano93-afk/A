@@ -64,8 +64,8 @@ test('missing completeness metadata is unknown rather than assumed complete', ()
 
 test('post-kickoff and stale reports cannot establish pregame active status', () => {
   for (const report of [
-    { ...baseReport, inactiveByTeam: { TB: [], ATL: [] }, publishedAt: kickoffIso },
-    { ...baseReport, inactiveByTeam: { TB: [], ATL: [] }, fetchedAt: '2026-12-20T16:29:00.000Z' },
+    { ...baseReport, inactiveByTeam: { TB: [], ATL: [] }, publishedAt: kickoffIso, fetchedAt: '2026-12-20T18:01:00.000Z' },
+    { ...baseReport, inactiveByTeam: { TB: [], ATL: [] }, publishedAt: '2026-12-20T16:20:00.000Z', fetchedAt: '2026-12-20T16:29:00.000Z' },
   ]) {
     const result = reconcile({ report, game, player, rosterRows });
     assert.equal(result.status, 'unknown');
