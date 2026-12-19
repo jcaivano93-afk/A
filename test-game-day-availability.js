@@ -29,6 +29,8 @@ assert.equal(report.inactiveByTeam.ATL.length, 6);
 assert.equal(report.inactiveByTeam.TB.length, 6);
 assert.match(report.sourceSha256, /^[a-f0-9]{64}$/);
 assert.match(report.reportSha256, /^[a-f0-9]{64}$/);
+assert.equal(report.sourceArtifact.sha256, report.sourceSha256);
+assert.equal(report.sourceArtifact.bytes, Buffer.byteLength(html));
 assert.equal(report.publisherPublishedAt, publishedAt);
 assert.equal(report.discoveredAt, '2026-12-17T21:35:00.000Z', 'RSS discovery time is stored separately from publisher publication time');
 assert.equal(report.reportSha256, Gameday.computeOfficialInactiveReportSha256(report));
@@ -62,7 +64,7 @@ const rosterRows = [
   { gsis_id: 'ina1', team: 'ATL', season: 2026, week: 15, status: 'INA', full_name: 'Player Inactive Roster' },
 ];
 const applied = Gameday.applyOfficialInactiveReport({ audits, rosterRows, report,
-  game: { week: 15, homeTeam: 'TB', awayTeam: 'ATL' }, kickoffIso });
+  game: { week: 15, homeTeam: 'TB', awayTeam: 'ATL' }, kickoffIso, sourceArtifactBytes: Buffer.from(html) });
 assert.equal(applied.applied, true);
 assert.equal(applied.confirmedInactive, 1);
 assert.equal(applied.confirmedActive, 3);
