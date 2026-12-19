@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: ["feature/**", "fix/**"]
+    branches: ["feature/**", "fix/**", "test/**"]
 
 permissions:
   contents: read
@@ -23,4 +23,4 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Run correctness tests
-        run: npm run test:all
+        run: npm run test:all && node --test test-no-play-compatibility-edge-cases.js
