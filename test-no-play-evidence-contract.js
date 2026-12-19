@@ -58,3 +58,59 @@ test('explicit no_play zero is valid and explicit no_play one is excluded', () =
   assert.equal(players.rb.tendencies.longest_rush.n, 1);
   assert.equal(players.rb.tendencies.longest_rush.mean, 8);
 });
+
+test('boolean no_play values are malformed, retained as raw plays, and never verified or excluded', () => {
+  const booleanPbp = [
+    { game_id: 'bool-false', week: 1, play_type: 'run', rush_attempt: 1,
+      two_point_attempt: 0, no_play: false, rusher_player_id: 'rb', yards_gained: 11 },
+    { game_id: 'bool-true', week: 1, play_type: 'run', rush_attempt: 1,
+      two_point_attempt: 0, no_play: true, rusher_player_id: 'rb', yards_gained: 9 },
+  ];
+  const players = { rb: { position: 'RB', tendencies: {}, fullGames: [
+    { game_id: 'bool-false', week: 1, stats: { rush_attempts: 1 } },
+    { game_id: 'bool-true', week: 1, stats: { rush_attempts: 1 } },
+  ] } };
+  S.buildLongestPlayTendencies({ players, cutoffWeek: 1, pbp: booleanPbp });
+  const tendency = players.rb.tendencies.longest_rush;
+  assert.equal(tendency.n, 2, 'malformed booleans must not silently turn into valid 0/1 flags');
+  assert.equal(tendency.mean, 10, 'raw observations remain available');
+  assert.equal(tendency.verifiedN, 0);
+  assert.equal(tendency.unverifiedNoPlayN, 2);
+  assert.deepEqual(tendency.verifiedLast5, []);
+  for (const play of booleanPbp) {
+    assert.equal(actualValueForProp({
+      prop: 'longest_rush', playerId: 'rb',
+      statRow: { game_id: play.game_id, stats: { rush_attempts: 1 } },
+      pbpRows: [play],
+    }), null, 'malformed boolean no_play must not be graded');
+  }
+  const audit = buildMarketValueSourceAudit({
+    stats: [{ gsis_id: 'rb', game_id: 'bool-false', week: 1, position: 'RB',
+      stats: { rush_attempts: 1 } }],
+    pbp: [booleanPbp[0]],
+  });
+  assert.equal(audit.playByPlay.longest_rush.reconciled, 1);
+  assert.equal(audit.playByPlay.longest_rush.fullyVerified, 0);
+  assert.equal(audit.playByPlay.longest_rush.unverifiedNoPlayStatus, 1);
+});
+
+test('zero rush attempts are not graded as a verified zero when game play-by-play is missing', () => {
+  const unrelatedPbp = [{
+    game_id: 'different-game', week: 1, play_type: 'run', rush_attempt: 1,
+    no_play: 0, two_point_attempt: 0, rusher_player_id: 'other', yards_gained: 4,
+  }];
+  assert.equal(actualValueForProp({
+    prop: 'longest_rush', playerId: 'rb',
+    statRow: { game_id: 'no-pbp-game', stats: { rush_attempts: 0 } },
+    pbpRows: unrelatedPbp,
+  }), null, 'absence of game PBP is unknown, not a verified zero');
+  const players = { rb: { position: 'RB', tendencies: {}, fullGames: [
+    { game_id: 'no-pbp-game', week: 1, stats: { rush_attempts: 0 } },
+  ] } };
+  S.buildLongestPlayTendencies({ players, cutoffWeek: 1, pbp: unrelatedPbp });
+  const tendency = players.rb.tendencies.longest_rush;
+  assert.deepEqual(tendency.last5, [null],
+    'a box-score zero without game PBP cannot be presented as a verified longest-play zero');
+  assert.deepEqual(tendency.verifiedLast5, []);
+  assert.equal(tendency.verifiedN, 0);
+});
