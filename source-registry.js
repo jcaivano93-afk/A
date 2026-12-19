@@ -157,10 +157,7 @@ function normalizeOperator(value) {
 }
 
 function sourceIdForRecord(record, sourceUrl) {
-  const inferred = inferSourceIdFromUrl(sourceUrl, record.operator);
-  const supplied = String(record.sourceId || '').trim();
-  if (inferred !== 'unknown') return inferred;
-  return supplied || 'unknown';
+  return inferSourceIdFromUrl(sourceUrl, record.operator);
 }
 
 function sourceRoleFor(category, sourceId) {
