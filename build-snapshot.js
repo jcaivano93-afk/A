@@ -317,23 +317,25 @@ async function main() {
     if (G.shouldRunKickoffRefresh(game.kickoff_iso, checkedAt)) {
       freezeScan.gamesInWindow.push({ gameId: game.game_id, kickoffIso: game.kickoff_iso,
         minutesToKickoff: +(remainingMs / 60000).toFixed(1) });
-      if (A.isFrozen(game.game_id)) {
-        freezeScan.alreadyFrozen.push(game.game_id);
-      } else {
-        try {
-          const run = await A.runPreKickoff(ctx, game.game_id);
-          const frozenEntry = A.frozenEntry(game.game_id);
-          freezeScan.attempts.push({ gameId: game.game_id, ok: run.ok === true,
-            summary: run.summary, frozenAt: frozenEntry?.frozenAt || null,
-            pickSaved: Boolean(frozenEntry?.pick) });
-          console.log('PREKICKOFF_FREEZE_ATTEMPT ' + JSON.stringify(freezeScan.attempts[freezeScan.attempts.length - 1]));
-        } catch (error) {
-          const failure = { gameId: game.game_id, ok: false, error: String(error) };
-          freezeScan.attempts.push(failure);
-          console.error('PREKICKOFF_FREEZE_ATTEMPT ' + JSON.stringify(failure));
-          // Preserve the failed attempt and publish the refreshed diagnostic snapshot.
-          // A failed freeze is never represented as a successful frozen pick.
-        }
+      const wasFrozen = A.isFrozen(game.game_id);
+      if (wasFrozen) freezeScan.alreadyFrozen.push(game.game_id);
+      try {
+        // The same scheduled scan that creates the initial freeze must revisit frozen
+        // games in the final 30-minute window for separate availability adjudication.
+        const run = await A.runPreKickoff(ctx, game.game_id);
+        const frozenEntry = A.frozenEntry(game.game_id);
+        freezeScan.attempts.push({ gameId: game.game_id, type: wasFrozen ? 'final-availability' : 'pre-kickoff-freeze',
+          ok: run.ok === true, summary: run.summary, frozenAt: frozenEntry?.frozenAt || null,
+          pickSaved: Boolean(frozenEntry?.pick),
+          finalAvailabilityStatus: A.finalAvailabilityForGame(game.game_id)?.status || null });
+        console.log('PREKICKOFF_FREEZE_ATTEMPT ' + JSON.stringify(freezeScan.attempts[freezeScan.attempts.length - 1]));
+      } catch (error) {
+        const failure = { gameId: game.game_id, type: wasFrozen ? 'final-availability' : 'pre-kickoff-freeze',
+          ok: false, error: String(error) };
+        freezeScan.attempts.push(failure);
+        console.error('PREKICKOFF_FREEZE_ATTEMPT ' + JSON.stringify(failure));
+        // Preserve the failed attempt and publish diagnostics. A failed freeze or
+        // final availability check is never represented as a successful decision.
       }
     }
     const frozen = A.frozenPick(game.game_id);
