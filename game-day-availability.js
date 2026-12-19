@@ -325,4 +325,4 @@ async function resolveGameDayAvailability({ game, week, audits, rosterRows, kick
   }
 }
 
-module.exports = { normalizeName, canonicalTeam, parseOfficialInactiveReport, applyOfficialInactiveReport, resolveGameDayAvailability };
+module.exports = { normalizeName, canonicalTeam, parseOfficialInactiveReport, reconcileOfficialInactiveReport, applyOfficialInactiveReport, resolveGameDayAvailability };
