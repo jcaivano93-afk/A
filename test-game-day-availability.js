@@ -36,10 +36,15 @@ const audits = [
     injury: { status: 'unknown', playable: null }, reviewRequired: true, hardOut: false },
   { gsis_id: 'active1', name: 'Bijan Robinson', team: 'ATL', week: 15, flags: [
     { code: 'no_current_injury_record', severity: 'review' },
-  ], injury: { status: 'unknown', playable: null }, reviewRequired: true, hardOut: false },
+  ], injury: { status: 'unknown', playable: null }, reviewRequired: true, availabilityHold: true, hardOut: false,
+    externalSearchStatus: 'pending' },
   { gsis_id: 'questionable1', name: 'Mike Evans', team: 'TB', week: 15, flags: [
     { code: 'questionable_medical_status', severity: 'review' },
-  ], injury: { status: 'questionable', playable: null }, reviewRequired: true, hardOut: false },
+  ], injury: { status: 'questionable', playable: null }, reviewRequired: true, availabilityHold: true, hardOut: false },
+  { gsis_id: 'review1', name: 'Review Hold Player', team: 'ATL', week: 15, flags: [
+    { code: 'unrelated_source_verification_hold', severity: 'review' },
+  ], injury: { status: 'available', playable: true }, reviewRequired: true, availabilityHold: true,
+    hardOut: false, externalSearchStatus: 'pending' },
   { gsis_id: 'doubtful1', name: 'Player Doubtful', team: 'TB', week: 15, flags: [],
     injury: { status: 'out', playable: false }, reviewRequired: false, hardOut: true },
   { gsis_id: 'ina1', name: 'Player Inactive Roster', team: 'ATL', week: 15, flags: [
@@ -50,6 +55,7 @@ const rosterRows = [
   { gsis_id: 'out1', team: 'ATL', season: 2026, week: 15, status: 'ACT', full_name: 'Drake London' },
   { gsis_id: 'active1', team: 'ATL', season: 2026, week: 15, status: 'ACT', full_name: 'Bijan Robinson' },
   { gsis_id: 'questionable1', team: 'TB', season: 2026, week: 15, status: 'ACT', full_name: 'Mike Evans' },
+  { gsis_id: 'review1', team: 'ATL', season: 2026, week: 15, status: 'ACT', full_name: 'Review Hold Player' },
   { gsis_id: 'doubtful1', team: 'TB', season: 2026, week: 15, status: 'ACT', full_name: 'Player Doubtful' },
   { gsis_id: 'ina1', team: 'ATL', season: 2026, week: 15, status: 'INA', full_name: 'Player Inactive Roster' },
 ];
@@ -57,13 +63,22 @@ const applied = Gameday.applyOfficialInactiveReport({ audits, rosterRows, report
   game: { week: 15, homeTeam: 'TB', awayTeam: 'ATL' }, kickoffIso });
 assert.equal(applied.applied, true);
 assert.equal(applied.confirmedInactive, 1);
-assert.equal(applied.confirmedActive, 2);
+assert.equal(applied.confirmedActive, 3);
 assert.equal(audits[0].injury.status, 'out');
 assert.equal(audits[0].gameDayAvailability.status, 'out');
-assert.equal(audits[1].injury.status, 'available');
-assert.equal(audits[1].reviewRequired, false);
-assert.equal(audits[1].gameDayAvailability.status, 'active');
-assert.equal(audits[2].injury.status, 'available', 'a questionable player absent from a complete inactive list is confirmed active when on the active roster');
+assert.equal(audits[1].injury.status, 'unknown', 'official roster presence must not overwrite missing medical evidence');
+assert.equal(audits[1].reviewRequired, true, 'no_current_injury_record remains held after ACT confirmation');
+assert.equal(audits[1].availabilityHold, true);
+assert.equal(audits[1].externalSearchStatus, 'pending', 'roster evidence must not mark unrelated source verification complete');
+assert.equal(audits[1].gameDayAvailability.status, 'active', 'game-day roster status is recorded separately from medical status');
+assert.equal(audits[1].gameDayAvailability.reviewRequired, true);
+assert.equal(audits[2].injury.status, 'questionable', 'official roster presence must not medically clear a questionable designation');
+assert.equal(audits[2].reviewRequired, true);
+assert.equal(audits[2].availabilityHold, true);
+assert.equal(audits[3].injury.status, 'available');
+assert.equal(audits[3].reviewRequired, true, 'an unrelated review-level flag remains held');
+assert.equal(audits[3].availabilityHold, true);
+assert.equal(audits[3].externalSearchStatus, 'pending');
 assert.equal(audits[3].injury.status, 'out', 'the user policy keeps doubtful players out');
 assert.equal(audits[4].injury.status, 'unknown', 'ACT complement logic must not promote non-active-roster status codes');
 
