@@ -40,6 +40,7 @@ function officialInactiveIntegrityPayload(report) {
   }
   return JSON.stringify({
     source: report.source, url: report.url, title: report.title,
+    sourceSha256: report.sourceSha256,
     week: Number(report.week), homeTeam: teams[0], awayTeam: teams[1],
     publishedAt: report.publishedAt, fetchedAt: report.fetchedAt,
     inactiveByTeam, inactiveCounts,
