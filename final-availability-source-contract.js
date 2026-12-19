@@ -128,6 +128,16 @@ function adjudicateFinalAvailability({ espnDecision, existingInjury = {}, existi
     officialInactive?.evidenceStatus === 'verified_official_inactive';
   const sourceConflict = /conflict/i.test(String(officialInactive?.reason || '')) ||
     (Array.isArray(officialInactive?.conflicts) && officialInactive.conflicts.length > 0);
+  const rosterSource = officialInactive?.rosterSource;
+  const officialRosterConfirmedActive = officialInactive?.status === 'active' &&
+    officialInactive?.evidenceStatus === 'verified_official_not_listed' &&
+    rosterSource?.source === 'ESPN NFL team roster API' &&
+    rosterSource?.identityMappingStatus === 'unique_registry_crosswalk' &&
+    String(rosterSource?.espnId || '').trim() !== '' &&
+    String(rosterSource?.team || '').trim() !== '' &&
+    Number.isFinite(Date.parse(rosterSource?.sourceTimestamp || '')) &&
+    Number.isFinite(Date.parse(rosterSource?.fetchedAt || '')); 
+  const espnRosterConflict = officialRosterConfirmedActive && espnDecision?.status === 'out';
   const primaryReportStatus = String(existingInjury.report || '').toLowerCase().replace(/[ _-]+/g, ' ').trim();
   const doubtfulHold = primaryReportStatus === 'doubtful' ||
     espnDecision?.reason === 'espn_reports_doubtful_unresolved';
@@ -135,7 +145,7 @@ function adjudicateFinalAvailability({ espnDecision, existingInjury = {}, existi
   let status = 'unknown', reason = 'unresolved_status';
   if (officialConfirmedInactive) {
     status = 'out'; reason = 'verified_official_nfl_inactive';
-  } else if (sourceConflict) {
+  } else if (sourceConflict || espnRosterConflict) {
     status = 'unknown'; reason = 'conflicting_status_evidence_unresolved';
   } else if (doubtfulHold) {
     status = 'unknown'; reason = 'doubtful_status_unresolved';
@@ -145,11 +155,13 @@ function adjudicateFinalAvailability({ espnDecision, existingInjury = {}, existi
     status = 'out'; reason = espnDecision.reason || 'espn_confirmed_out';
   } else if (espnDecision?.status === 'questionable') {
     status = 'questionable'; reason = espnDecision.reason || 'espn_questionable_unresolved';
-  } else if (espnDecision?.status === 'available' && existingInjury.status === 'available' &&
+  } else if (espnDecision?.status === 'available' && officialRosterConfirmedActive && existingInjury.status === 'available' &&
       existingInjury.playable === true && !existingReviewRequired && !existingHardOut) {
     status = 'available'; reason = 'fresh_espn_active_and_existing_holds_cleared';
   } else {
-    reason = espnDecision?.reason || (existingReviewRequired ? 'existing_verification_hold' : 'unresolved_status');
+    reason = !officialRosterConfirmedActive && espnDecision?.status === 'available'
+      ? 'official_game_day_roster_confirmation_missing'
+      : espnDecision?.reason || (existingReviewRequired ? 'existing_verification_hold' : 'unresolved_status');
   }
   const eligible = status === 'available' && espnDecision?.eligible === true &&
     existingInjury.playable === true && !existingReviewRequired && !existingHardOut;
