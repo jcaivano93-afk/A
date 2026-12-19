@@ -103,6 +103,23 @@ test('practice participation alone does not clear game availability', () => {
   assert.equal(result.evidence[0].finding, 'official_practice_update_only');
 });
 
+test('doubtful status remains an exclusion even when an official article says the player will play', () => {
+  const doubtfulAudit = {
+    ...baseAudit,
+    injury: { playable: null, status: 'doubtful', report: 'Doubtful', game: 'Doubtful' },
+    flags: [{ code: 'questionable_medical_status', severity: 'block' }],
+  };
+  const result = A.adjudicateSources({
+    audit: doubtfulAudit,
+    sources: [source()],
+    kickoffIso,
+  });
+  assert.equal(result.medicalBlocked, true);
+  assert.equal(result.cleared, false);
+  assert.equal(result.status, 'confirmed_out');
+  assert.equal(result.decision, 'exclude');
+});
+
 test('official out report overrides a positive eligibility record', () => {
   const result = A.adjudicateSources({ audit: baseAudit, sources: [source({
     fullText: 'The Buffalo Bills ruled out Example Receiver for Sunday.',
