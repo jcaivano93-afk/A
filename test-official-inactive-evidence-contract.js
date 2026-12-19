@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const GameDay = require('./game-day-availability');
 const Gaps = require('./gaps');
 const Adjudication = require('./player-adjudication');
-const SOURCE_HTML = '<html><head><meta property="article:published_time" content="2026-12-20T16:45:00.000Z"><title>Week 15 inactives</title></head><body>' +
+const SOURCE_HTML = '<html><head><link rel="canonical" href="https://www.nfl.com/news/week-15-inactives"><meta property="article:published_time" content="2026-12-20T16:45:00.000Z"><title>Week 15 inactives</title></head><body>' +
   '<h3>BUCCANEERS</h3><ul><li>Mike Evans</li><li>Player One</li><li>Player Two</li><li>Player Three</li><li>Player Four</li></ul>' +
   '<h3>FALCONS</h3><ul><li>Drake London</li><li>Falcon One</li><li>Falcon Two</li><li>Falcon Three</li><li>Falcon Four</li></ul></body></html>';
 const SOURCE_BYTES = Buffer.from(SOURCE_HTML);
