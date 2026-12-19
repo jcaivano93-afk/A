@@ -68,5 +68,29 @@ const A = require('./automation');
   assert.equal(A.finalAvailabilityForGame(invalidId), null,
     'invalid or stale source refresh must never create a completed final availability record');
 
+  const retryId = 'test-final-availability-retry-2026';
+  const retryKickoff = new Date(Date.now() + 20 * 60 * 1000).toISOString();
+  A.freeze(retryId, originalPick, 'pre-kickoff');
+  let retryCalls = 0;
+  const retryContext = {
+    scheduleByGame: { [retryId]: { game_id: retryId, week: 15, kickoff_iso: retryKickoff } },
+    adjudicateFinalAvailability: async () => {
+      retryCalls++;
+      if (retryCalls === 1) return { checkedAt: new Date().toISOString(),
+        sourceRefresh: { ok: true, validated: false }, players: [] };
+      return { checkedAt: new Date().toISOString(),
+        sourceRefresh: { ok: true, validated: true },
+        players: [{ gsisId: 'player-final-1', status: 'out', eligible: false, reason: 'confirmed_out' }] };
+    },
+  };
+  await assert.rejects(A.runPreKickoff(retryContext, retryId),
+    /lacks a fresh, validated pre-kickoff source refresh/);
+  assert.equal(A.finalAvailabilityForGame(retryId), null,
+    'a failed adjudication must not be recorded as completed');
+  const retried = await A.runPreKickoff(retryContext, retryId);
+  assert.equal(retried.ok, true);
+  assert.equal(retryCalls, 2, 'a failed adjudication must remain retryable on the next scheduled poll');
+  assert.equal(A.finalAvailabilityForGame(retryId).players[0].status, 'out');
+
   console.log('PASS final availability is recorded separately after freeze without mutating frozen evidence');
 })().catch(error => { console.error(error); process.exitCode = 1; });
