@@ -45,7 +45,7 @@ function auditPlayer({ player, studyPlayer, snapsByGame = {}, rosterHistory = []
   // ESPN is retained as a separate cross-check; it does not override the NFL.com inactive decision.
   const espnMatch = ESPNInjuries.findPlayerInjury({ feed: espnInjuriesFeed, team: currentTeam,
     name: currentRoster.full_name || currentRoster.display_name || currentRoster.name || id,
-    espnId: currentRoster.espn_id || playersByGsis[id]?.espn_id, kickoffIso });
+    espnId: currentRoster.independently_verified_espn_id || null, kickoffIso });
   const espnInjury = { source: 'ESPN', feedTimestamp: espnInjuriesFeed?.feedTimestamp || null,
     fetchedAt: espnInjuriesFeed?.fetchedAt || null, ...espnMatch };
   const currentWeekSnap = snapRows.find(s => Number(s.week) === Number(week)) || null;
@@ -87,7 +87,8 @@ function auditPlayer({ player, studyPlayer, snapsByGame = {}, rosterHistory = []
 
   return {
     gsis_id: id, name: queryName, position: player.position || studyPlayer?.position || null,
-    team: currentTeam, week: Number(week), gamesInStudy: games.length,
+    team: currentTeam, espn_id: String(currentRoster.independently_verified_espn_id || '') || null,
+    week: Number(week), gamesInStudy: games.length,
     lastAppearanceWeek: priorWeek, appearanceGapWeeks: gap,
     recentSnapShare: recentShare, earlierSnapShare: earlierShare,
     depthRank: depthRank == null ? null : Number(depthRank),
