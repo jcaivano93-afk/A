@@ -234,3 +234,52 @@ test('a valid-format report digest fails when normalized report content is chang
   assert.equal(sourceHashResult.status, 'unknown');
   assert.equal(sourceHashResult.evidenceStatus, 'invalid_source_integrity');
 });
+
+
+test('legacy cached inactive evidence without publisher provenance fails closed', () => {
+  const legacy = { ...baseReport, publishedAt: baseReport.discoveredAt };
+  delete legacy.publisherPublishedAt;
+  delete legacy.discoveredAt;
+  delete legacy.reportSha256;
+  const result = reconcile({ report: legacy, game, player, rosterRows });
+  assert.equal(result.status, 'unknown');
+  assert.equal(result.evidenceStatus, 'invalid_source_integrity');
+  assert.equal(result.reviewRequired, true);
+
+  const audits = [{ gsis_id: player.gsis_id, name: player.name, team: player.team,
+    injury: { status: 'available' }, reviewRequired: false, availabilityHold: false }];
+  const applied = GameDay.applyOfficialInactiveReport({ audits, rosterRows, report: legacy, game });
+  assert.equal(applied.confirmedActive, 0);
+  assert.equal(applied.confirmedInactive, 0);
+  assert.equal(applied.unresolved, 1);
+  assert.equal(audits[0].hardOut, undefined);
+  assert.equal(audits[0].reviewRequired, true);
+  assert.equal(audits[0].availabilityHold, true);
+});
+
+test('publisher date extraction uses the matching NewsArticle datePublished, not unrelated JSON-LD or dateModified', () => {
+  const articleUrl = 'https://www.nfl.com/news/week-15-inactives';
+  const html = '<script type="application/ld+json">' +
+    '{"@type":"Organization","datePublished":"2020-01-01T00:00:00Z"}' +
+    '</script><script type="application/ld+json">' +
+    '{"@type":"NewsArticle","url":"' + articleUrl + '",' +
+    '"datePublished":"2026-12-20T16:45:00.000Z",' +
+    '"dateModified":"2026-12-20T17:30:00.000Z"}' +
+    '</script>';
+  assert.equal(GameDay.extractOfficialPublisherPublishedAt(html, articleUrl),
+    '2026-12-20T16:45:00.000Z');
+  assert.equal(GameDay.extractOfficialPublisherPublishedAt(html,
+    'https://www.nfl.com/news/a-different-article'), null);
+});
+
+test('publisher metadata extraction rejects non-canonical NFL subdomains', () => {
+  const fakeUrl = 'https://evil.nfl.com/news/week-15-inactives';
+  const html = '<script type="application/ld+json">' +
+    '{"@type":"NewsArticle","url":"' + fakeUrl + '",' +
+    '"datePublished":"2026-12-20T16:45:00Z"}</script>';
+  assert.equal(GameDay.extractOfficialPublisherPublishedAt(html, fakeUrl), null);
+  const result = reconcile({ report: { ...baseReport, url: fakeUrl }, game, player, rosterRows });
+  assert.equal(result.status, 'unknown');
+  assert.equal(result.evidenceStatus, 'unverified_official_source');
+});
+
