@@ -1,0 +1,117 @@
+'use strict';
+
+const ESPN = require('./espn-injuries');
+
+const DEFAULT_MAX_AGE_MS = 60 * 60 * 1000;
+const FUTURE_CLOCK_SKEW_MS = 60 * 1000;
+
+function unknown(reason, source = null) {
+  return { status: 'unknown', eligible: false, reason, source };
+}
+function normalizeName(value) {
+  return ESPN.normalizeName(value);
+}
+
+/**
+ * Validate the persisted ESPN injury feed for one frozen player and target game.
+ * An omitted player is deliberately NOT treated as healthy: ESPN's injury endpoint
+ * is an injury listing, not a complete active-player roster.
+ */
+function validateEspnFinalAvailability({ feed, player, game, now = Date.now(),
+  maxAgeMs = DEFAULT_MAX_AGE_MS } = {}) {
+  const nowMs = typeof now === 'number' ? now : Date.parse(now);
+  const kickoffMs = Date.parse(game?.kickoff_iso || game?.kickoffIso || '');
+  const feedMs = Date.parse(feed?.feedTimestamp || '');
+  const fetchedMs = Date.parse(feed?.fetchedAt || '');
+  const sourceUrl = String(feed?.sourceUrl || '');
+  const expectedUrl = ESPN.SOURCE_URL;
+
+  if (!Number.isFinite(nowMs) || !Number.isFinite(kickoffMs) || kickoffMs <= nowMs) {
+    return unknown('invalid_or_started_target_game');
+  }
+  if (feed?.source !== 'ESPN NFL injuries API' || sourceUrl !== expectedUrl) {
+    return unknown('unverified_espn_source');
+  }
+  if (!Number.isInteger(Number(game?.season)) || Number(feed?.season) !== Number(game.season)) {
+    return unknown('season_mismatch');
+  }
+  if (!Number.isFinite(feedMs) || !Number.isFinite(fetchedMs) ||
+      feedMs > fetchedMs || fetchedMs > nowMs + FUTURE_CLOCK_SKEW_MS ||
+      feedMs > nowMs + FUTURE_CLOCK_SKEW_MS || feedMs >= kickoffMs || fetchedMs >= kickoffMs) {
+    return unknown('invalid_or_post_kickoff_espn_timestamps');
+  }
+  if (!Number.isFinite(maxAgeMs) || maxAgeMs <= 0 ||
+      nowMs - fetchedMs > maxAgeMs || nowMs - feedMs > maxAgeMs) {
+    return unknown('stale_espn_feed', { source: feed.source, sourceUrl,
+      feedTimestamp: feed.feedTimestamp, fetchedAt: feed.fetchedAt });
+  }
+
+  const expectedTeams = ESPN.TEAM_ABBREVIATIONS;
+  if (!Array.isArray(feed.teams) || feed.teamCount !== expectedTeams.length ||
+      feed.teams.length !== expectedTeams.length) {
+    return unknown('incomplete_espn_team_coverage');
+  }
+  const teamRows = new Map();
+  for (const row of feed.teams) {
+    const team = ESPN.canonicalTeam(row?.abbreviation);
+    if (!expectedTeams.includes(team) || teamRows.has(team) || !Array.isArray(row?.injuries)) {
+      return unknown('invalid_or_ambiguous_espn_team_coverage');
+    }
+    teamRows.set(team, row);
+  }
+  if (expectedTeams.some(team => !teamRows.has(team))) {
+    return unknown('incomplete_espn_team_coverage');
+  }
+
+  const playerTeam = ESPN.canonicalTeam(player?.team);
+  const homeTeam = ESPN.canonicalTeam(game?.home_team || game?.homeTeam);
+  const awayTeam = ESPN.canonicalTeam(game?.away_team || game?.awayTeam);
+  const gsisId = String(player?.gsis_id || player?.gsisId || '').trim();
+  const espnId = String(player?.espn_id || player?.espnId || '').trim();
+  if (!gsisId || !espnId || !expectedTeams.includes(playerTeam) ||
+      (playerTeam !== homeTeam && playerTeam !== awayTeam)) {
+    return unknown('missing_or_unverified_player_team_identity');
+  }
+
+  const occurrences = [];
+  for (const [team, row] of teamRows) {
+    for (const injury of row.injuries) {
+      if (String(injury?.athleteId || '').trim() === espnId) occurrences.push({ team, injury });
+    }
+  }
+  if (occurrences.length === 0) {
+    return unknown('player_not_listed_in_espn_injury_feed', {
+      source: feed.source, sourceUrl, feedTimestamp: feed.feedTimestamp,
+      fetchedAt: feed.fetchedAt, gsisId, espnId, team: playerTeam,
+    });
+  }
+  if (occurrences.length !== 1 || occurrences[0].team !== playerTeam) {
+    return unknown('ambiguous_or_wrong_team_espn_identity');
+  }
+
+  const injury = occurrences[0].injury;
+  if (normalizeName(injury.name) !== normalizeName(player.name || player.full_name)) {
+    return unknown('espn_id_name_identity_conflict');
+  }
+  const category = ESPN.classifyStatus(injury.status);
+  const source = { source: feed.source, sourceUrl, feedTimestamp: feed.feedTimestamp,
+    fetchedAt: feed.fetchedAt, gsisId, espnId, team: playerTeam,
+    matchedBy: 'exact_espn_athlete_id_and_name_and_team',
+    rawStatus: injury.status, statusCategory: category };
+
+  if (category === 'out' || category === 'injured_reserve') {
+    return { status: 'out', eligible: false, reason: 'espn_reports_out_or_injured_reserve', source };
+  }
+  if (category === 'doubtful') {
+    return { status: 'out', eligible: false, reason: 'doubtful_is_treated_as_out', source };
+  }
+  if (category === 'questionable') {
+    return { status: 'questionable', eligible: false, reason: 'espn_reports_questionable', source };
+  }
+  if (category === 'active') {
+    return { status: 'available', eligible: true, reason: 'espn_explicit_active_status', source };
+  }
+  return { status: 'unknown', eligible: false, reason: 'espn_status_not_decisive', source };
+}
+
+module.exports = { DEFAULT_MAX_AGE_MS, validateEspnFinalAvailability };
