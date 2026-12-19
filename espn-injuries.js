@@ -101,37 +101,72 @@ function normalizeInjuriesPayload(payload, { fetchedAt = new Date().toISOString(
   };
 }
 function findPlayerInjury({ feed, team, name, espnId, kickoffIso } = {}) {
+  const hasKickoff = kickoffIso !== undefined && kickoffIso !== null && String(kickoffIso).trim() !== '';
   if (feed?.contentFetched !== true || !SourceRegistry.validHash(feed?.contentSha256)) {
     return { status: 'unverified_source_content', match: 'none', injury: null };
   }
-  const feedAt = SourceRegistry.parseIsoTimestamp(feed?.feedTimestamp);
-  if (!Number.isFinite(feedAt)) {
-    return { status: 'unverified_feed_timestamp', match: 'none', injury: null };
+  const provenance = SourceRegistry.normalizeEvidenceRecord({
+    sourceId: 'espn', category: 'availability', sourceRole: 'corroboration',
+    sourceUrl: feed?.sourceUrl || feed?.url || null,
+    sourceTimestamp: feed?.feedTimestamp || null,
+    retrievedAt: feed?.retrievedAt || feed?.fetchedAt || null,
+    contentFetched: feed?.contentFetched === true,
+    contentSha256: feed?.contentSha256 || null,
+    rawValue: {
+      season: feed?.season ?? null,
+      feedTimestamp: feed?.feedTimestamp || null,
+      injuryCount: feed?.injuryCount ?? null,
+    },
+  }, { kickoffIso: hasKickoff ? kickoffIso : null });
+  const sourceEvidence = {
+    sourceId: provenance.sourceId,
+    sourceUrl: provenance.sourceUrl,
+    sourceRole: provenance.sourceRole,
+    sourceTimestamp: provenance.sourceTimestamp,
+    retrievedAt: provenance.retrievedAt,
+    sourceTimingStatus: provenance.sourceTimingStatus,
+    sourcePrecedesRetrieval: provenance.sourcePrecedesRetrieval,
+    availableAtCutoff: provenance.availableAtCutoff,
+    verificationStatus: provenance.verificationStatus,
+    contentSha256: provenance.contentSha256,
+  };
+  if (provenance.trustStatus !== 'trusted') {
+    return { status: 'unverified_source_provenance', match: 'none', injury: null, sourceEvidence };
   }
-  const hasKickoff = kickoffIso !== undefined && kickoffIso !== null && String(kickoffIso).trim() !== '';
-  const kickoffAt = hasKickoff ? SourceRegistry.parseIsoTimestamp(kickoffIso) : NaN;
-  if (hasKickoff && !Number.isFinite(kickoffAt)) {
-    return { status: 'unverified_kickoff', match: 'none', injury: null };
+  if (provenance.verificationStatus !== 'verified' || !provenance.contentFetched) {
+    return { status: 'unverified_source_content', match: 'none', injury: null, sourceEvidence };
   }
-  if (hasKickoff && feedAt >= kickoffAt) {
-    return { status: 'post_kickoff_feed', match: 'none', injury: null };
+  if (!Number.isFinite(SourceRegistry.parseIsoTimestamp(feed?.feedTimestamp))) {
+    return { status: 'unverified_feed_timestamp', match: 'none', injury: null, sourceEvidence };
+  }
+  if (!provenance.sourcePrecedesRetrieval) {
+    return { status: 'unverified_source_timing', match: 'none', injury: null, sourceEvidence };
+  }
+  if (hasKickoff && provenance.sourceTimingStatus === 'unverified_kickoff') {
+    return { status: 'unverified_kickoff', match: 'none', injury: null, sourceEvidence };
+  }
+  if (hasKickoff && provenance.sourceTimingStatus === 'retrospective') {
+    return { status: 'post_kickoff_feed', match: 'none', injury: null, sourceEvidence };
+  }
+  if (hasKickoff && !provenance.availableAtCutoff) {
+    return { status: 'post_kickoff_retrieval', match: 'none', injury: null, sourceEvidence };
   }
   const timingStatus = hasKickoff ? 'verified_pregame' : 'unverified_kickoff';
   const teamCode = canonicalTeam(team);
   const teamRow = (feed?.teams || []).find(row => canonicalTeam(row.abbreviation) === teamCode);
-  if (!teamRow) return { status: 'not_covered', match: 'none', injury: null };
+  if (!teamRow) return { status: 'not_covered', match: 'none', injury: null, timingStatus, sourceEvidence };
   const rows = teamRow.injuries || [];
   if (espnId != null && String(espnId).trim()) {
     const byId = rows.filter(row => String(row.athleteId) === String(espnId));
-    if (byId.length === 1) return { status: 'matched', match: 'espn_id', timingStatus, injury: byId[0] };
-    if (byId.length > 1) return { status: 'ambiguous', match: 'espn_id', injury: null };
+    if (byId.length === 1) return { status: 'matched', match: 'espn_id', timingStatus, injury: byId[0], sourceEvidence };
+    if (byId.length > 1) return { status: 'ambiguous', match: 'espn_id', injury: null, sourceEvidence };
   }
   const target = normalizeName(name);
-  if (!target) return { status: 'not_listed', match: 'none', injury: null };
+  if (!target) return { status: 'not_listed', match: 'none', injury: null, timingStatus, sourceEvidence };
   const byName = rows.filter(row => normalizeName(row.name) === target);
-  if (byName.length === 1) return { status: 'matched', match: 'unique_name_and_team', timingStatus, injury: byName[0] };
-  if (byName.length > 1) return { status: 'ambiguous', match: 'name_and_team', injury: null };
-  return { status: 'not_listed', match: 'none', injury: null };
+  if (byName.length === 1) return { status: 'matched', match: 'unique_name_and_team', timingStatus, injury: byName[0], sourceEvidence };
+  if (byName.length > 1) return { status: 'ambiguous', match: 'name_and_team', injury: null, sourceEvidence };
+  return { status: 'not_listed', match: 'none', injury: null, timingStatus, sourceEvidence };
 }
 async function fetchFeed({ fetchImpl = fetch, now = () => new Date(), season = Number(process.env.NFL_SEASON || 2026) } = {}) {
   const url = SOURCE_URL;
