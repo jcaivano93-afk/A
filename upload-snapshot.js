@@ -23,7 +23,7 @@ if (!fs.existsSync(bundle) || !fs.existsSync(path.join(ROOT, 'manifest.json'))) 
     artifactDir: path.join(STATE, 'game-day-source'),
     putImpl: put, getImpl: get, token, workflowRunId: process.env.GITHUB_RUN_ID || null,
   });
-  console.log(`Verified and uploaded ${artifactUpload.uploaded} immutable NFL source artifacts (${artifactUpload.skipped} older references already durable).`);
+  console.log(`Uploaded ${artifactUpload.uploaded} immutable NFL source artifacts; independently verified ${artifactUpload.reused} existing private Blob artifacts.`);
   const automationStatePath = path.join(STATE, 'automation-state.json');
   if (fs.existsSync(automationStatePath)) {
     const automationState = JSON.parse(fs.readFileSync(automationStatePath, 'utf8'));
