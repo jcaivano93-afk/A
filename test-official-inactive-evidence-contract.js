@@ -203,4 +203,9 @@ test('a valid-format report digest fails when normalized report content is chang
   const result = reconcile({ report: tampered, game, player, rosterRows });
   assert.equal(result.status, 'unknown');
   assert.equal(result.evidenceStatus, 'invalid_source_integrity');
+
+  const changedSourceHash = { ...baseReport, sourceSha256: 'b'.repeat(64) };
+  const sourceHashResult = reconcile({ report: changedSourceHash, game, player, rosterRows });
+  assert.equal(sourceHashResult.status, 'unknown');
+  assert.equal(sourceHashResult.evidenceStatus, 'invalid_source_integrity');
 });
