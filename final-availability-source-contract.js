@@ -114,7 +114,7 @@ function validateEspnFinalAvailability({ feed, manifestSource, player, game, now
     return { status: 'out', eligible: false, reason: 'espn_reports_out_or_injured_reserve', source };
   }
   if (category === 'doubtful') {
-    return { status: 'out', eligible: false, reason: 'doubtful_is_treated_as_out', source };
+    return unknown('espn_reports_doubtful_unresolved', source);
   }
   if (category === 'questionable') {
     return { status: 'questionable', eligible: false, reason: 'espn_reports_questionable', source };
