@@ -46,7 +46,7 @@ Evidence records must preserve, without conflation:
 - verification status, content hash or retained source artifact, and schema/version;
 - corroborating sources, conflicts, and review requirement.
 
-A source timestamp and retrieval timestamp are different facts. Neither may silently substitute for the other. Raw source values must remain available for audit.
+A source timestamp and retrieval timestamp are different facts. Neither may silently substitute for the other. Provider-specific source fields (for example, ESPN's feed timestamp) may be mapped into the canonical source timestamp by an explicit provider adapter, while the original field remains preserved. Raw source values must remain available for audit.
 
 ## 4. Pregame timing fails closed
 
