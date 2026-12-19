@@ -48,7 +48,6 @@ test('source audit separates count reconciliation from full rush verification', 
 test('explicit no_play zero is valid and explicit no_play one is excluded', () => {
   const players = { rb: { position: 'RB', tendencies: {}, fullGames: [
     { game_id: 'valid', week: 1, stats: { rush_attempts: 1 } },
-    { game_id: 'void', week: 1, stats: { rush_attempts: 0 } },
   ] } };
   S.buildLongestPlayTendencies({ players, cutoffWeek: 1, pbp: [
     { game_id: 'valid', week: 1, play_type: 'run', rush_attempt: 1, no_play: 0,
