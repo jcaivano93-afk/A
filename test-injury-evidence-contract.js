@@ -167,6 +167,22 @@ test('frozen evidence retains both primary and ESPN source decisions for later r
   assert.equal(cutoffAudit.sourceAsOfKickoff, true,
     'all required primary source fixtures must independently satisfy the pregame cutoff: ' +
       JSON.stringify(cutoffAudit));
+
+  const corroborationOnlyManifest = {
+    ...sourceManifest,
+    sources: {
+      ...sourceManifest.sources,
+      injuries: {
+        ...sourceManifest.sources.injuries,
+        sourceId: 'espn', sourceRole: 'corroboration',
+        url: 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries',
+      },
+    },
+  };
+  const corroborationOnlyCutoff = G.modelSourceCutoff(corroborationOnlyManifest, kickoffIso);
+  assert.equal(corroborationOnlyCutoff.sourceAsOfKickoff, false,
+    'a corroborating-only source cannot satisfy a required primary injury feed');
+  assert.ok(corroborationOnlyCutoff.ineligibleRoleSources.includes('injuries'));
   const manifestHash = sha256(Buffer.from(JSON.stringify(normalizeSourceManifest(sourceManifest))));
   const sourceHash = 'b'.repeat(64);
   const sourceArchiveRef = {

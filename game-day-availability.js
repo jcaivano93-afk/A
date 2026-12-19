@@ -4,6 +4,7 @@ const crypto = require('crypto');
 const G = require('./gaps');
 const News = require('./player-news-search');
 const Adjudication = require('./player-adjudication');
+const SourceRegistry = require('./source-registry');
 
 const TEAM_BY_HEADING = Object.fromEntries(Object.entries(Adjudication.TEAM_NAMES)
   .flatMap(([team, names]) => names.map(name => [normalizeName(name), team])));
@@ -39,8 +40,17 @@ function officialInactiveIntegrityPayload(report) {
     inactiveCounts[team] = report.inactiveCounts?.[team];
   }
   return JSON.stringify({
-    source: report.source, url: report.url, title: report.title,
+    source: report.source, sourceId: report.sourceId || null,
+    category: report.category || null, sourceRole: report.sourceRole || null,
+    url: report.url, title: report.title,
     sourceSha256: report.sourceSha256,
+    contentSha256: report.contentSha256 || null,
+    sourceTimestamp: report.sourceTimestamp || null,
+    retrievedAt: report.retrievedAt || null,
+    discoveryProvider: report.discoveryProvider || null,
+    discoveryQuery: report.discoveryQuery || null,
+    discoveredAt: report.discoveredAt || null,
+    discoveryPublishedAt: report.discoveryPublishedAt || null,
     week: Number(report.week), homeTeam: teams[0], awayTeam: teams[1],
     publishedAt: report.publishedAt, fetchedAt: report.fetchedAt,
     inactiveByTeam, inactiveCounts,
@@ -58,7 +68,10 @@ function parseListItem(value) {
   return item;
 }
 
-function parseOfficialInactiveReport({ html, finalUrl, week, homeTeam, awayTeam, kickoffIso, fetchedAt, publishedAt }) {
+function parseOfficialInactiveReport({
+  html, finalUrl, week, homeTeam, awayTeam, kickoffIso, fetchedAt,
+  discoveryPublishedAt, discoveryProvider = 'google_news_rss', discoveryQuery = null, discoveredAt = null,
+}) {
   const host = (() => { try { return new URL(finalUrl).hostname.toLowerCase().replace(/^www\./, ''); } catch { return ''; } })();
   if (host !== 'nfl.com' && !host.endsWith('.nfl.com')) return { ok: false, reason: 'not_official_nfl_host' };
   const source = String(html || '').replace(/<script[\s\S]*?<\/script>/gi, ' ')
@@ -70,13 +83,20 @@ function parseOfficialInactiveReport({ html, finalUrl, week, homeTeam, awayTeam,
   if (!new RegExp('\\bweek\\s+' + Number(week) + '\\b', 'i').test(title + ' ' + plain.slice(0, 12000))) {
     return { ok: false, reason: 'wrong_or_unverified_week' };
   }
-  const kickoff = Date.parse(kickoffIso || '');
-  const fetched = Date.parse(fetchedAt || '');
-  const published = Date.parse(publishedAt || '');
+  const kickoff = SourceRegistry.parseIsoTimestamp(kickoffIso);
+  const fetched = SourceRegistry.parseIsoTimestamp(fetchedAt);
+  const publisherPublishedAt = SourceRegistry.extractPublisherTimestamp(html);
+  const published = SourceRegistry.parseIsoTimestamp(publisherPublishedAt);
   if (!Number.isFinite(kickoff) || !Number.isFinite(fetched) || fetched >= kickoff) {
     return { ok: false, reason: 'not_fetched_before_kickoff' };
   }
-  if (!Number.isFinite(published) || new Date(published).getUTCFullYear() !== 2026 || published >= kickoff) {
+  if (!Number.isFinite(published)) {
+    return { ok: false, reason: 'missing_or_invalid_publisher_timestamp' };
+  }
+  if (published > fetched) {
+    return { ok: false, reason: 'publisher_timestamp_after_retrieval' };
+  }
+  if (new Date(published).getUTCFullYear() !== 2026 || published >= kickoff) {
     return { ok: false, reason: 'not_a_2026_published_before_kickoff_report' };
   }
 
@@ -111,10 +131,18 @@ function parseOfficialInactiveReport({ html, finalUrl, week, homeTeam, awayTeam,
     inactiveByTeam[heading.team] = unique;
     inactiveDisplayNamesByTeam[heading.team] = uniqueDisplayNames;
   }
-  const sourceSha256 = crypto.createHash('sha256').update(source).digest('hex');
+  const sourceSha256 = crypto.createHash('sha256').update(String(html || '')).digest('hex');
+  const discoveryPublished = SourceRegistry.parseIsoTimestamp(discoveryPublishedAt);
   const report = {
     ok: true, complete: true, source: 'NFL.com official game-day inactive report',
-    title, url: finalUrl, publishedAt: new Date(published).toISOString(), fetchedAt: new Date(fetched).toISOString(), sourceSha256,
+    sourceId: 'nfl_official', category: 'availability', sourceRole: 'primary',
+    title, url: finalUrl, sourceUrl: finalUrl,
+    sourceTimestamp: new Date(published).toISOString(),
+    publishedAt: new Date(published).toISOString(),
+    fetchedAt: new Date(fetched).toISOString(), retrievedAt: new Date(fetched).toISOString(),
+    discoveryProvider, discoveryQuery, discoveredAt,
+    discoveryPublishedAt: Number.isFinite(discoveryPublished) ? new Date(discoveryPublished).toISOString() : null,
+    sourceSha256, contentSha256: sourceSha256, contentFetched: true,
     week: Number(week), homeTeam: String(homeTeam).toUpperCase(), awayTeam: String(awayTeam).toUpperCase(),
     inactiveByTeam, inactiveDisplayNamesByTeam,
     inactiveCounts: Object.fromEntries(Object.entries(inactiveByTeam).map(([team, names]) => [team, names.length])),
@@ -128,8 +156,13 @@ function reconcileOfficialInactiveReport({ report, game, player, rosterRows = []
     source: report?.source || null,
     sourceUrl: report?.url || null,
     sourceTitle: report?.title || null,
+    sourceTimestamp: report?.sourceTimestamp || null,
     sourcePublishedAt: report?.publishedAt || null,
     sourceFetchedAt: report?.fetchedAt || null,
+    discoveryProvider: report?.discoveryProvider || null,
+    discoveryQuery: report?.discoveryQuery || null,
+    discoveredAt: report?.discoveredAt || null,
+    discoveryPublishedAt: report?.discoveryPublishedAt || null,
     sourceSha256: report?.sourceSha256 || null,
   };
   const unknown = (evidenceStatus, extra = {}) => ({
@@ -141,32 +174,62 @@ function reconcileOfficialInactiveReport({ report, game, player, rosterRows = []
     return unknown('incomplete_report', { reviewRequired: true });
   }
 
-  let sourceHost = '', sourceProtocol = '';
-  try {
-    const sourceUrl = new URL(report.url || '');
-    sourceHost = sourceUrl.hostname.toLowerCase().replace(/^www\\./, '');
-    sourceProtocol = sourceUrl.protocol;
-  } catch {}
-  if (sourceProtocol !== 'https:' || (sourceHost !== 'nfl.com' && !sourceHost.endsWith('.nfl.com'))) {
-    return unknown('unverified_official_source', { reviewRequired: true });
+  if (report.sourceId !== 'nfl_official' || report.category !== 'availability' ||
+      report.sourceRole !== 'primary') {
+    return unknown('unverified_source_provenance', { reviewRequired: true });
   }
   if (!/^[a-f0-9]{64}$/i.test(String(report.sourceSha256 || '')) ||
-      !/^[a-f0-9]{64}$/i.test(String(report.reportSha256 || ''))) {
+      !/^[a-f0-9]{64}$/i.test(String(report.reportSha256 || '')) ||
+      report.contentSha256 !== report.sourceSha256) {
     return unknown('invalid_source_integrity', { reviewRequired: true });
   }
   if (computeOfficialInactiveReportSha256(report) !== String(report.reportSha256).toLowerCase()) {
     return unknown('invalid_source_integrity', { reviewRequired: true });
   }
-
-  const kickoff = Date.parse(game?.kickoffIso || game?.kickoff_iso || '');
-  const published = Date.parse(report.publishedAt || '');
-  const fetched = Date.parse(report.fetchedAt || '');
-  if (!Number.isFinite(kickoff) || !Number.isFinite(published) || !Number.isFinite(fetched) ||
-      fetched < published) {
+  const sourceTimestampMs = SourceRegistry.parseIsoTimestamp(report.sourceTimestamp);
+  const fetchedAtMs = SourceRegistry.parseIsoTimestamp(report.fetchedAt);
+  const retrievedAtMs = SourceRegistry.parseIsoTimestamp(report.retrievedAt || report.fetchedAt);
+  if (!Number.isFinite(sourceTimestampMs) || report.sourceTimestamp !== report.publishedAt ||
+      !Number.isFinite(fetchedAtMs) || !Number.isFinite(retrievedAtMs) ||
+      retrievedAtMs !== fetchedAtMs || sourceTimestampMs > fetchedAtMs) {
     return unknown('invalid_source_timestamp', { reviewRequired: true });
   }
-  if (published >= kickoff || fetched >= kickoff) {
-    return unknown('not_pregame_evidence', { reviewRequired: true });
+
+  const kickoffIso = game?.kickoffIso || game?.kickoff_iso || null;
+  const normalizedEvidence = SourceRegistry.normalizeEvidenceRecord({
+    ...report,
+    sourceUrl: report.url,
+    sourceTimestamp: report.sourceTimestamp,
+    retrievedAt: report.fetchedAt,
+    contentFetched: true,
+    contentSha256: report.sourceSha256,
+    rawValue: {
+      inactiveByTeam: report.inactiveByTeam,
+      inactiveCounts: report.inactiveCounts,
+    },
+  }, { kickoffIso });
+  if (normalizedEvidence.trustStatus !== 'trusted') {
+    return unknown('unverified_official_source', {
+      reviewRequired: true,
+      trustStatus: normalizedEvidence.trustStatus,
+    });
+  }
+  if (normalizedEvidence.sourceTimingStatus === 'unverified' ||
+      !normalizedEvidence.sourcePrecedesRetrieval) {
+    return unknown('invalid_source_timestamp', { reviewRequired: true });
+  }
+  if (normalizedEvidence.sourceTimingStatus !== 'pre_kickoff' ||
+      !normalizedEvidence.availableAtCutoff) {
+    return unknown('not_pregame_evidence', {
+      reviewRequired: true,
+      sourceTimingStatus: normalizedEvidence.sourceTimingStatus,
+    });
+  }
+  const kickoff = SourceRegistry.parseIsoTimestamp(kickoffIso);
+  const published = sourceTimestampMs;
+  const fetched = fetchedAtMs;
+  if (!Number.isFinite(kickoff)) {
+    return unknown('invalid_source_timestamp', { reviewRequired: true });
   }
   if (new Date(published).getUTCFullYear() !== 2026 ||
       new Date(fetched).getUTCFullYear() !== 2026) {
@@ -335,10 +398,17 @@ async function resolveGameDayAvailability({ game, week, audits, rosterRows, kick
 
   const actualQuery = `site:nfl.com/news inactives "Week ${Number(week)}" "${awayName}" "${homeName}"`;
   const pollSlot = Math.floor(now / POLL_SLOT_MS);
-  const queryKey = actualQuery + ' poll-slot:' + pollSlot;
+  const queryKey = actualQuery + ' poll-slot:' + pollSlot + ' publisher-timestamp-v2';
   const cached = G.state.searchLog.find(row => row.gameId === gameId && row.query === queryKey && row.accepted);
   const cachedReport = cached?.sources?.find(source => source.kind === 'official_game_day_inactives')?.report;
-  if (cachedReport?.ok) return { searched: true, cached: true, ...applyOfficialInactiveReport({ audits, rosterRows, report: cachedReport, game, kickoffIso }) };
+  const cachedReportVerified = cachedReport?.ok === true &&
+    cachedReport.sourceId === 'nfl_official' &&
+    cachedReport.sourceTimestamp &&
+    cachedReport.discoveryPublishedAt &&
+    cachedReport.discoveryProvider === 'google_news_rss' &&
+    computeOfficialInactiveReportSha256(cachedReport) === cachedReport.reportSha256;
+  if (cachedReportVerified) return { searched: true, cached: true,
+    ...applyOfficialInactiveReport({ audits, rosterRows, report: cachedReport, game, kickoffIso }) };
 
   const budget = G.canSearch({ gameId, query: queryKey });
   if (!budget.ok) return { searched: false, reason: budget.reason, confirmedActive: 0, confirmedInactive: 0 };
@@ -360,7 +430,9 @@ async function resolveGameDayAvailability({ game, week, audits, rosterRows, kick
       const html = await response.text();
       const fetchedAt = new Date().toISOString();
       const report = parseOfficialInactiveReport({ html, finalUrl: response.url || item.url,
-        week, homeTeam, awayTeam, kickoffIso, fetchedAt, publishedAt: item.publishedAt });
+        week, homeTeam, awayTeam, kickoffIso, fetchedAt,
+        discoveryPublishedAt: item.publishedAt, discoveryProvider: 'google_news_rss',
+        discoveryQuery: actualQuery, discoveredAt: new Date(now).toISOString() });
       if (!report.ok) continue;
       G.recordSearch({ gameId, query: queryKey, gsisId: null, resultUrl: report.url,
         sources: [{ kind: 'official_game_day_inactives', report }], publishedAt: item.publishedAt,

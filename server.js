@@ -53,18 +53,26 @@ function targetContextForGame(gameId) {
   });
   const eligible = new Set(built.eligibleGameIds);
   const pbpByGame = Object.fromEntries(Object.entries(STATE.PBP_BY_GAME).filter(([id]) => eligible.has(id)));
-  const ftnByGame = Object.fromEntries(Object.entries(STATE.FTN_BY_GAME).filter(([id]) => eligible.has(id)));
   const manifestPath = path.join(__dirname, 'data', 'manifest.json');
   let sourceManifest = null;
   try {
     const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-    sourceManifest = normalizeSourceManifest(manifest);
+    sourceManifest = normalizeSourceManifest(manifest, { kickoffIso: targetGame.kickoff_iso });
   } catch (_) {}
+  const ftnTrusted = G.isSourcePregameEligible(sourceManifest?.sources?.ftn_charting, {
+    category: 'defense_allowance', kickoffIso: targetGame.kickoff_iso,
+  });
+  const ftnByGame = ftnTrusted
+    ? Object.fromEntries(Object.entries(STATE.FTN_BY_GAME).filter(([id]) => eligible.has(id)))
+    : {};
   const sourceCutoff = G.modelSourceCutoff(sourceManifest, targetGame.kickoff_iso);
   built.study.pregameCutoff.modelVersion = process.env.VERCEL_GIT_COMMIT_SHA || process.env.GITHUB_SHA || null;
   built.study.pregameCutoff.sourceManifest = sourceManifest;
   built.study.pregameCutoff.sourceAsOfKickoff = sourceCutoff.sourceAsOfKickoff;
   built.study.pregameCutoff.postKickoffOrUnverifiedSources = sourceCutoff.postKickoffOrUnverifiedSources;
+  built.study.pregameCutoff.excludedSources = sourceCutoff.excludedSources;
+  built.study.pregameCutoff.optionalUntrustedSources = sourceCutoff.optionalUntrustedSources;
+
   const tdContext = built.study.tdDefense ? {
     tdDefense: built.study.tdDefense, teamTendency: built.study.teamTendency,
     redZone: built.study.redZone, leagueAvg: built.study.leagueAvg,

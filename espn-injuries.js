@@ -1,5 +1,8 @@
 'use strict';
 
+const crypto = require('crypto');
+const SourceRegistry = require('./source-registry');
+
 const SOURCE_URL = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries';
 const TEAM_ABBREVIATIONS = [
   'ARI','ATL','BAL','BUF','CAR','CHI','CIN','CLE','DAL','DEN','DET','GB',
@@ -35,12 +38,15 @@ function classifyStatus(value) {
   if (['active','available','probable'].includes(status)) return 'active';
   return status ? 'other' : 'unknown';
 }
-function normalizeInjuriesPayload(payload, { fetchedAt = new Date().toISOString(), season = 2026 } = {}) {
+function normalizeInjuriesPayload(payload, { fetchedAt = new Date().toISOString(), season = 2026, contentFetched = false, sourceContentSha256 = null } = {}) {
   if (!payload || !Array.isArray(payload.injuries)) throw new Error('ESPN injury feed is missing its injuries array.');
   const feedSeason = Number(payload.season?.year);
   if (feedSeason !== Number(season)) throw new Error(`ESPN injury feed season mismatch: expected ${season}, received ${feedSeason || 'unknown'}.`);
   const feedTimestamp = payload.timestamp || null;
   if (!feedTimestamp || !Number.isFinite(Date.parse(feedTimestamp))) throw new Error('ESPN injury feed has no valid source timestamp.');
+  if (contentFetched !== true || !SourceRegistry.validHash(sourceContentSha256)) {
+    throw new Error('ESPN injury feed has no verified original-source content artifact.');
+  }
   const listedTeams = payload.injuries.map(teamRow => {
     const rawInjuries = Array.isArray(teamRow.injuries) ? teamRow.injuries : [];
     const firstTeam = rawInjuries.find(row => row.athlete?.team?.abbreviation)?.athlete?.team;
@@ -87,12 +93,17 @@ function normalizeInjuriesPayload(payload, { fetchedAt = new Date().toISOString(
     season: feedSeason,
     feedTimestamp: new Date(feedTimestamp).toISOString(),
     fetchedAt: new Date(fetchedAt).toISOString(),
+    contentFetched: true,
+    contentSha256: sourceContentSha256,
     teamCount: teams.length,
     injuryCount: teams.reduce((sum, team) => sum + team.injuries.length, 0),
     teams,
   };
 }
 function findPlayerInjury({ feed, team, name, espnId, kickoffIso } = {}) {
+  if (feed?.contentFetched !== true || !SourceRegistry.validHash(feed?.contentSha256)) {
+    return { status: 'unverified_source_content', match: 'none', injury: null };
+  }
   const feedAt = Date.parse(feed?.feedTimestamp || '');
   if (!Number.isFinite(feedAt)) {
     return { status: 'unverified_feed_timestamp', match: 'none', injury: null };
@@ -129,8 +140,15 @@ async function fetchFeed({ fetchImpl = fetch, now = () => new Date(), season = N
     headers: { 'User-Agent': 'GridironEdge/1.0 (ESPN injury source ingestion)', Accept: 'application/json' },
   });
   if (!response.ok) throw new Error('ESPN injury feed HTTP ' + response.status);
-  const payload = await response.json();
-  return normalizeInjuriesPayload(payload, { fetchedAt: now().toISOString(), season });
+  const rawContent = await response.text();
+  let payload;
+  try { payload = JSON.parse(rawContent); } catch (_) {
+    throw new Error('ESPN injury feed returned invalid JSON.');
+  }
+  const sourceContentSha256 = crypto.createHash('sha256').update(rawContent).digest('hex');
+  return normalizeInjuriesPayload(payload, {
+    fetchedAt: now().toISOString(), season, contentFetched: true, sourceContentSha256,
+  });
 }
 async function main() {
   const fs = require('fs');
@@ -145,8 +163,11 @@ async function main() {
   try { manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8')); } catch (_) {}
   manifest.sources = manifest.sources || {};
   manifest.sources.espn_injuries = {
+    sourceId: 'espn', category: 'availability', sourceRole: 'corroboration',
     rows: feed.injuryCount, teams: feed.teamCount, bytes: fs.statSync(file).size,
-    url: feed.sourceUrl, fetchedAt: feed.fetchedAt, feedTimestamp: feed.feedTimestamp,
+    url: feed.sourceUrl, sourceTimestamp: feed.feedTimestamp, feedTimestamp: feed.feedTimestamp,
+    fetchedAt: feed.fetchedAt, retrievedAt: feed.fetchedAt,
+    contentFetched: feed.contentFetched, contentSha256: feed.contentSha256,
   };
   manifest.finishedAt = new Date().toISOString();
   fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));

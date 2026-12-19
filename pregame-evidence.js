@@ -4,6 +4,8 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const zlib = require('zlib');
+const SourceRegistry = require('./source-registry');
+const G = require('./gaps');
 
 function sha256(buffer) {
   return crypto.createHash('sha256').update(buffer).digest('hex');
@@ -21,18 +23,9 @@ function evidenceClone(value, label) {
   }
 }
 
-function normalizeSourceManifest(manifest) {
-  return {
-    season: manifest?.season ?? null,
-    finishedAt: manifest?.finishedAt ?? null,
-    ok: manifest?.ok === true,
-    sources: Object.fromEntries(Object.entries(manifest?.sources || {}).map(([name, source]) => [name, {
-      fetchedAt: source.fetchedAt ?? null, feedTimestamp: source.feedTimestamp ?? null,
-      rows: source.rows ?? null, bytes: source.bytes ?? null, url: source.url ?? null,
-    }])),
-  };
+function normalizeSourceManifest(manifest, options = {}) {
+  return SourceRegistry.normalizeSourceManifest(manifest, options);
 }
-
 async function buildSourceArchiveReference({ file, sourceManifest }) {
   if (!file || !sourceManifest || sourceManifest.ok !== true || !fs.existsSync(file)) {
     throw new Error('A validated immutable source-data archive is required before freezing.');
@@ -68,12 +61,24 @@ function buildPregameEvidence({
       cutoff.sourceAsOfKickoff !== true) {
     throw new Error('Cannot archive pregame evidence without an exact, verified target-game cutoff.');
   }
+  const verifiedSourceCutoff = G.modelSourceCutoff(cutoff.sourceManifest, cutoff.targetKickoffIso);
+  if (!verifiedSourceCutoff.sourceAsOfKickoff) {
+    throw new Error('Cannot archive pregame evidence without an exact, verified target-game cutoff; the source registry rejected one or more required feeds.');
+  }
   if (!Array.isArray(cutoff.eligibleGameIds) || !targetContext?.scheduleByGame ||
       !Array.isArray(targetContext.stats) || !Array.isArray(targetContext.pbp) ||
       !targetContext.snapsByGame) {
     throw new Error('Target-specific source inputs are incomplete; refusing to create an evidence archive.');
   }
   const sourceManifest = cutoff.sourceManifest ? normalizeSourceManifest(cutoff.sourceManifest) : null;
+  const ftnChartingTrusted = G.isSourcePregameEligible(sourceManifest?.sources?.ftn_charting, {
+    category: 'defense_allowance', kickoffIso: cutoff.targetKickoffIso,
+  });
+  const hasFtnChartingRows = Object.values(targetContext.ftnByGame || {})
+    .some(rows => Array.isArray(rows) && rows.length > 0);
+  if (!ftnChartingTrusted && hasFtnChartingRows) {
+    throw new Error('Cannot archive untrusted FTN charting rows as pregame matchup evidence.');
+  }
   const expectedManifestHash = sourceManifest ? sha256(Buffer.from(JSON.stringify(sourceManifest))) : null;
   if (!sourceManifest || sourceManifest.ok !== true || !sourceArchiveRef ||
       !/^[a-f0-9]{64}$/.test(String(sourceArchiveRef.sha256 || '')) ||
