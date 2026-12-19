@@ -128,17 +128,17 @@ function hasValidatedIndependentRosterSource(sourceRefresh, game, kickoffMs) {
     const nflRosterUrl = (() => { try { return new URL(identity.sources?.nfl?.rosterUrl || ''); } catch { return null; } })();
     const nflRosterFetchedAt = Date.parse(identity.sources?.nfl?.rosterFetchedAt || '');
     if (identity.matchedBy !== 'exact_normalized_name_date_of_birth_and_team' ||
-        !identity.gsisId || !identity.espnId || !/^\\d{4}-\\d{2}-\\d{2}$/.test(String(identity.dateOfBirth || '')) ||
+        !identity.gsisId || !identity.espnId || !/^\d{4}-\d{2}-\d{2}$/.test(String(identity.dateOfBirth || '')) ||
         !expectedTeams.includes(String(identity.team || '').toUpperCase()) ||
         nflUrl?.protocol !== 'https:' || !['nfl.com','www.nfl.com'].includes(nflUrl.hostname) ||
-        !/^\\/players\\/[^/]+\\/?$/i.test(nflUrl.pathname) ||
+        !/^\/players\/[^/]+\/?$/i.test(nflUrl.pathname) ||
         espnUrl?.protocol !== 'https:' || espnUrl.hostname !== 'site.api.espn.com' ||
         gsisUrl?.protocol !== 'https:' ||
         !Number.isFinite(nflFetchedAt) || !Number.isFinite(espnFetchedAt) || !Number.isFinite(gsisFetchedAt) ||
         nflFetchedAt >= kickoffMs || espnFetchedAt >= kickoffMs ||
         kickoffMs - nflFetchedAt > 90 * 60 * 1000 || kickoffMs - espnFetchedAt > 90 * 60 * 1000 ||
         nflRosterUrl?.protocol !== 'https:' || !['nfl.com','www.nfl.com'].includes(nflRosterUrl.hostname) ||
-        !/^\\/teams\\/[a-z0-9-]+\\/roster$/i.test(nflRosterUrl.pathname) ||
+        !/^\/teams\/[a-z0-9-]+\/roster$/i.test(nflRosterUrl.pathname) ||
         !Number.isFinite(nflRosterFetchedAt) || nflRosterFetchedAt >= kickoffMs ||
         kickoffMs - nflRosterFetchedAt > 90 * 60 * 1000 ||
         !/^[a-f0-9]{64}$/i.test(String(identity.sources?.nfl?.sha256 || '')) ||
