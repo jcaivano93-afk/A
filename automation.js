@@ -6,18 +6,19 @@ const G = require('./gaps');
 const { buildPregameBettingUniverse } = require('./betting-universe');
 const STATE_FILE = process.env.VERCEL ? '/tmp/gridiron-edge/automation-state.json' : path.join(__dirname, 'automation-state.json');
 try { fs.mkdirSync(path.dirname(STATE_FILE), { recursive: true }); } catch (e) {}
-const LOG_CAP = 200, DAILY_STALE_HOURS = 25;
+const LOG_CAP = 200, DAILY_STALE_HOURS = 25, FINAL_AVAILABILITY_LEAD_MS = 30 * 60 * 1000;
 let state = loadState();
 function loadState() {
   let loaded;
   try { loaded = JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')); } catch (e) { loaded = {}; }
-  const next = Object.assign({ runs: [], lastDaily: null, lastPreKickoff: {}, frozen: {}, grades: {}, missed: [], freezeMonitoring: { games: {}, attempts: [], missed: [], scans: [] } }, loaded);
+  const next = Object.assign({ runs: [], lastDaily: null, lastPreKickoff: {}, frozen: {}, grades: {}, missed: [], freezeMonitoring: { games: {}, attempts: [], missed: [], scans: [] }, finalAvailability: {} }, loaded);
   next.freezeMonitoring ||= { games: {}, attempts: [], missed: [], scans: [] };
   next.freezeMonitoring.games ||= {};
   next.freezeMonitoring.attempts ||= [];
   next.freezeMonitoring.missed ||= [];
   next.freezeMonitoring.scans ||= [];
   next.grades ||= {};
+  next.finalAvailability ||= {};
   // One-time migration: preserve old grading metadata, but remove it from the
   // immutable pregame prediction record.
   for (const [gameId, entry] of Object.entries(next.frozen || {})) {
@@ -104,8 +105,56 @@ async function runDaily(ctx) {
     state.lastDaily = new Date().toISOString(); finish(run, true, `week ${week}`); return run;
   } catch (e) { finish(run, false, String(e)); throw e; }
 }
+function finalAvailabilityForGame(gameId) {
+  const record = state.finalAvailability?.[gameId];
+  return record ? JSON.parse(JSON.stringify(record)) : null;
+}
+async function runFinalAvailability(ctx, gameId, game) {
+  const existing = finalAvailabilityForGame(gameId);
+  if (existing?.status === 'completed') {
+    const r = newRun('final-availability', gameId); finish(r, true, 'final availability already recorded'); return r;
+  }
+  const run = newRun('final-availability', gameId);
+  try {
+    const kickoffMs = Date.parse(game?.kickoff_iso || '');
+    if (!Number.isFinite(kickoffMs)) throw new Error('Final availability requires a valid target kickoff.');
+    const remainingMs = kickoffMs - Date.now();
+    if (remainingMs <= 0) throw new Error('Target game has already started; refusing final pregame availability adjudication.');
+    if (remainingMs > FINAL_AVAILABILITY_LEAD_MS) throw new Error('Final availability adjudication is only allowed inside the 30-minute kickoff window.');
+    if (typeof ctx.adjudicateFinalAvailability !== 'function') throw new Error('Final availability adjudicator is unavailable; preserving frozen prediction and leaving final status unresolved.');
+    const adjudication = await astep(run, 'refresh-and-adjudicate-final-availability', async () =>
+      ctx.adjudicateFinalAvailability({ game, gameId, frozenEntry: frozenEntry(gameId) }));
+    const checkedAtMs = Date.parse(adjudication?.checkedAt || '');
+    if (!adjudication || !Number.isFinite(checkedAtMs) || checkedAtMs >= kickoffMs ||
+        adjudication.sourceRefresh?.ok !== true || adjudication.sourceRefresh?.validated !== true ||
+        !Array.isArray(adjudication.players)) {
+      throw new Error('Final availability result lacks validated pre-kickoff source refresh or player decisions.');
+    }
+    for (const player of adjudication.players) {
+      if (!player?.gsisId || !['available','questionable','out','unknown'].includes(player.status) ||
+          typeof player.eligible !== 'boolean' || !player.reason) {
+        throw new Error('Final availability result contains an incomplete or invalid player decision.');
+      }
+      if ((player.status === 'questionable' || player.status === 'out' || player.status === 'unknown') && player.eligible) {
+        throw new Error('Questionable, out, or unknown player cannot be marked eligible by final adjudication.');
+      }
+    }
+    const record = { schemaVersion: 1, status: 'completed', gameId: String(gameId),
+      kickoffIso: game.kickoff_iso, checkedAt: new Date(checkedAtMs).toISOString(),
+      sourceRefresh: JSON.parse(JSON.stringify(adjudication.sourceRefresh)),
+      players: JSON.parse(JSON.stringify(adjudication.players)) };
+    state.finalAvailability[gameId] = record;
+    saveState();
+    finish(run, true, 'final availability recorded separately; frozen prediction unchanged');
+    return { ...run, type: 'final-availability', record };
+  } catch (error) { finish(run, false, String(error)); throw error; }
+}
 async function runPreKickoff(ctx, gameId) {
-  if (isFrozen(gameId)) { const r = newRun('prekick', gameId); finish(r, true, 'already frozen'); return r; }
+  if (isFrozen(gameId)) {
+    const game = ctx.scheduleByGame?.[gameId];
+    if (!game) throw new Error('unknown game ' + gameId);
+    return runFinalAvailability(ctx, gameId, game);
+  }
   const run = newRun('prekick', gameId);
   try {
     const game = ctx.scheduleByGame[gameId]; if (!game) throw new Error(`unknown game ${gameId}`);
@@ -262,4 +311,4 @@ function recordFreezeScan({ checkedAt = new Date().toISOString(), games = [], at
 function getLog(limit) { return state.runs.slice(0, limit || 50); }
 function getMissed() { return state.missed.slice(-50); }
 function getLastRuns() { const monitor = state.freezeMonitoring || {}; return { daily: state.lastDaily, prekick: state.lastPreKickoff, frozenCount: Object.keys(state.frozen).length, missedCount: (monitor.missed || []).length, freezeMonitoringEnabled: Boolean(monitor.lastScanAt), lastFreezeScanAt: monitor.lastScanAt || null, monitoredGameCount: Object.keys(monitor.games || {}).length, freezeAttemptCount: (monitor.attempts || []).length }; }
-module.exports = { runDaily, runPreKickoff, runCatchUp, armAll, freeze, frozenEntry, frozenPick, frozenMatchup, gradeForGame, isFrozen, recordFreezeScan, getLog, getMissed, getLastRuns };
+module.exports = { runDaily, runPreKickoff, runCatchUp, armAll, freeze, frozenEntry, frozenPick, frozenMatchup, gradeForGame, finalAvailabilityForGame, isFrozen, recordFreezeScan, getLog, getMissed, getLastRuns };
