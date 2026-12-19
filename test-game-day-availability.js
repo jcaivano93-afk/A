@@ -79,8 +79,8 @@ assert.equal(audits[3].injury.status, 'available');
 assert.equal(audits[3].reviewRequired, true, 'an unrelated review-level flag remains held');
 assert.equal(audits[3].availabilityHold, true);
 assert.equal(audits[3].externalSearchStatus, 'pending');
-assert.equal(audits[3].injury.status, 'out', 'the user policy keeps doubtful players out');
-assert.equal(audits[4].injury.status, 'unknown', 'ACT complement logic must not promote non-active-roster status codes');
+assert.equal(audits[4].injury.status, 'out', 'the user policy keeps doubtful players out');
+assert.equal(audits[5].injury.status, 'unknown', 'ACT complement logic must not promote non-active-roster status codes');
 
 const incomplete = html.replace('<li>LB SirVocea Dennis</li><li>S Tykee Smith</li>', '');
 assert.equal(Gameday.parseOfficialInactiveReport({
