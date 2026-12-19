@@ -251,6 +251,29 @@ test('normalized source manifests preserve category, role, domain, discovery and
   assert.equal(source.conflicts.length, 1);
 });
 
+test('manifest publisher domain and claimed provider metadata cannot override the actual URL', () => {
+  const manifest = normalizeSourceManifest({
+    season: 2026, ok: true,
+    sources: {
+      espn_injuries: {
+        sourceId: 'espn', category: 'availability', sourceRole: 'corroboration',
+        url: 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries',
+        domain: 'spoofed.example', sourceTimestamp: pregameIso,
+        retrievedAt: pregameIso, contentFetched: true, contentSha256: hash,
+      },
+    },
+  });
+  const source = manifest.sources.espn_injuries;
+  assert.equal(source.sourceId, 'espn');
+  assert.equal(source.sourceDomain, 'site.api.espn.com');
+  assert.equal(source.domain, 'site.api.espn.com',
+    'the canonical domain must be derived from the actual publisher URL');
+  assert.equal(source.reportedDomain, 'spoofed.example',
+    'a supplied domain label may be retained for audit but cannot replace the verified host');
+  assert.equal(source.reportedSourceId, 'espn');
+  assert.equal(source.reportedSourceRole, 'corroboration');
+});
+
 test('source timestamp and retrieval timestamp remain distinct and are never substituted', () => {
   const api = registry();
   const record = normalize(api, evidence('espn', 'player_identity', { name: 'Player A' }, {
