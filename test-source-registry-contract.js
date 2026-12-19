@@ -307,7 +307,7 @@ test('manifest publisher domain and claimed provider metadata cannot override th
     'a supplied domain label may be retained for audit but cannot replace the verified host');
   assert.equal(source.reportedSourceId, 'espn');
   assert.equal(source.reportedSourceRole, 'corroboration');
-  assert.deepEqual(api.normalizeSourceManifest(manifest), manifest,
+  assert.deepEqual(normalizeSourceManifest(manifest), manifest,
     'normalizing an already normalized manifest must be idempotent for stable archive fingerprints');
 });
 
