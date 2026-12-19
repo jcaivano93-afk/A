@@ -92,6 +92,14 @@ test('provider identity must match the actual source URL domain', () => {
     'https://not-nfl.com/inactives'), false);
 });
 
+test('official team evidence must use the verified domain for the claimed club', () => {
+  const api = registry();
+  assert.equal(api.isTrustedSource('availability', 'team_official',
+    'https://www.buccaneers.com/news/player-availability'), true);
+  assert.equal(api.isTrustedSource('availability', 'team_official',
+    'https://www.buccaneers.com.evil.example/news/player-availability'), false);
+});
+
 test('normalized source manifests preserve category, role, domain, discovery and verification provenance', () => {
   const manifest = normalizeSourceManifest({
     season: 2026, ok: true,
@@ -148,6 +156,18 @@ test('missing or malformed source timestamps fail closed even when retrieval was
   }
 });
 
+test('missing or malformed retrieval timestamps cannot establish pregame availability', () => {
+  const api = registry();
+  for (const retrievedAt of [null, '', 'not-a-date']) {
+    const record = normalize(api, evidence('espn', 'player_identity', { name: 'Player A' }, {
+      sourceTimestamp: pregameIso, retrievedAt,
+    }));
+    assert.equal(record.sourceTimingStatus, 'pre_kickoff');
+    assert.equal(record.availableAtCutoff, false);
+    assert.equal(record.pregameEligible, false);
+  }
+});
+
 test('source timestamps exactly at or after kickoff are retrospective only', () => {
   const api = registry();
   for (const sourceTimestamp of [kickoffIso, postKickoffIso]) {
@@ -190,6 +210,9 @@ test('Google discovery preserves the actual publisher URL but remains unverified
   assert.equal(candidate.discoveryProvider, 'google_search');
   assert.equal(candidate.sourceUrl, 'https://www.buccaneers.com/news/player-availability-update');
   assert.equal(candidate.sourceDomain, 'buccaneers.com');
+  assert.equal(candidate.discoveryPublishedAt, pregameIso);
+  assert.equal(candidate.sourceTimestamp, null,
+    'Google RSS publication time is discovery metadata, not a verified publisher-page timestamp');
   assert.equal(candidate.verificationStatus, 'discovered_only');
   assert.equal(candidate.pregameEligible, false);
 });
@@ -287,4 +310,13 @@ test('sportsbook markets require a direct operator page with explicit operator, 
   }));
   assert.equal(searchOnly.pregameEligible, false);
   assert.notEqual(searchOnly.verificationStatus, 'verified');
+
+  const wrongOperator = normalize(api, evidence('sportsbook_direct', 'market', {
+    market: 'receiving_yards', line: 52.5, price: '-110',
+  }, {
+    operator: 'DraftKings',
+    sourceUrl: 'https://sportsbook.fanduel.com/sports/football/nfl',
+  }));
+  assert.equal(wrongOperator.pregameEligible, false,
+    'operator identity must agree with the direct market source domain');
 });
