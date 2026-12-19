@@ -149,8 +149,15 @@ function adjudicateFinalAvailability({ espnDecision, existingInjury = {}, existi
     espnIdentityUrl.toString() === String(rosterSource?.sourceUrl || '') &&
     gsisRegistryUrl?.protocol === 'https:' &&
     Number.isFinite(Date.parse(identity?.sources?.nfl?.fetchedAt || '')) &&
+    Number.isFinite(Date.parse(identity?.sources?.nfl?.rosterFetchedAt || '')) &&
     Number.isFinite(Date.parse(identity?.sources?.espn?.fetchedAt || '')) &&
-    Number.isFinite(Date.parse(identity?.sources?.gsis?.provenance?.fetchedAt || ''));
+    Number.isFinite(Date.parse(identity?.sources?.gsis?.provenance?.fetchedAt || '')) &&
+    /^\\/teams\\/[a-z0-9-]+\\/roster$/i.test(String(identity?.sources?.nfl?.rosterUrl || '').replace(/^https:\/\/(?:www\.)?nfl\.com/i, '')) &&
+    /^https:\/\/(?:www\.)?nfl\.com\/teams\//i.test(String(identity?.sources?.nfl?.rosterUrl || '')) &&
+    /^[a-f0-9]{64}$/i.test(String(identity?.sources?.nfl?.sha256 || '')) &&
+    Number.isInteger(Number(identity?.sources?.nfl?.bytes)) && Number(identity.sources.nfl.bytes) > 0 &&
+    /^[a-f0-9]{64}$/i.test(String(identity?.sources?.nfl?.rosterSha256 || '')) &&
+    Number.isInteger(Number(identity?.sources?.nfl?.rosterBytes)) && Number(identity.sources.nfl.rosterBytes) > 0;
   const officialRosterIdentityAndSourceVerified =
     rosterSource?.source === 'ESPN NFL team roster API' &&
     rosterSource?.identityMappingStatus === 'verified_independent_name_dob_team' &&
