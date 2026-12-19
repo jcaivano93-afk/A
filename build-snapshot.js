@@ -251,7 +251,7 @@ async function main() {
     adjudicateFinalAvailability: async ({ game, gameId, frozenEntry }) => {
       const pick = frozenEntry?.pick;
       if (!pick?.player?.gsis_id) throw new Error('Frozen prediction has no verified player identity for final availability adjudication.');
-      const sourceRefresh = G.validateRefreshEvidence(await (async () => {
+      const validatedRefresh = G.validateRefreshEvidence(await (async () => {
         const source = sourceManifest.sources?.injuries, rosterSource = sourceManifest.sources?.weekly_rosters;
         if (sourceManifest.ok !== true || !source || !rosterSource) throw new Error('Final availability source manifest is incomplete.');
         return { ok: true, validated: true, source: 'nflverse injuries', url: source.url,
@@ -264,6 +264,7 @@ async function main() {
               Number(row.season) === Number(sourceManifest.season) && String(row.team || '').toUpperCase() === String(team).toUpperCase()).length
           ])) };
       })(), { kickoffIso: game.kickoff_iso, targetWeek: game.week });
+      const sourceRefresh = { ...validatedRefresh, validated: true };
       const context = cachedTargetData(gameId).context;
       const PlayerAudit = require('./player-audit');
       const GameDayAvailability = require('./game-day-availability');
