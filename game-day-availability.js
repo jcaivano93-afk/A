@@ -30,6 +30,26 @@ function teamFromHeading(value) {
   return TEAM_BY_HEADING[normalizeName(value)] || null;
 }
 
+function officialInactiveIntegrityPayload(report) {
+  const teams = [canonicalTeam(report.homeTeam), canonicalTeam(report.awayTeam)];
+  const inactiveByTeam = {};
+  const inactiveCounts = {};
+  for (const team of teams) {
+    inactiveByTeam[team] = report.inactiveByTeam?.[team];
+    inactiveCounts[team] = report.inactiveCounts?.[team];
+  }
+  return JSON.stringify({
+    source: report.source, url: report.url, title: report.title,
+    week: Number(report.week), homeTeam: teams[0], awayTeam: teams[1],
+    publishedAt: report.publishedAt, fetchedAt: report.fetchedAt,
+    inactiveByTeam, inactiveCounts,
+  });
+}
+
+function computeOfficialInactiveReportSha256(report) {
+  return crypto.createHash('sha256').update(officialInactiveIntegrityPayload(report)).digest('hex');
+}
+
 function parseListItem(value) {
   let item = stripHtml(value).replace(/[\u200B-\u200D\uFEFF]/g, '').trim();
   item = item.replace(/\s*\([^)]*\)\s*$/, '').trim();
@@ -91,13 +111,15 @@ function parseOfficialInactiveReport({ html, finalUrl, week, homeTeam, awayTeam,
     inactiveDisplayNamesByTeam[heading.team] = uniqueDisplayNames;
   }
   const sourceSha256 = crypto.createHash('sha256').update(source).digest('hex');
-  return {
+  const report = {
     ok: true, complete: true, source: 'NFL.com official game-day inactive report',
     title, url: finalUrl, publishedAt: new Date(published).toISOString(), fetchedAt: new Date(fetched).toISOString(), sourceSha256,
     week: Number(week), homeTeam: String(homeTeam).toUpperCase(), awayTeam: String(awayTeam).toUpperCase(),
     inactiveByTeam, inactiveDisplayNamesByTeam,
     inactiveCounts: Object.fromEntries(Object.entries(inactiveByTeam).map(([team, names]) => [team, names.length])),
   };
+  report.reportSha256 = computeOfficialInactiveReportSha256(report);
+  return report;
 }
 
 function reconcileOfficialInactiveReport({ report, game, player, rosterRows = [], primaryAvailability = null } = {}) {
@@ -127,7 +149,11 @@ function reconcileOfficialInactiveReport({ report, game, player, rosterRows = []
   if (sourceProtocol !== 'https:' || (sourceHost !== 'nfl.com' && !sourceHost.endsWith('.nfl.com'))) {
     return unknown('unverified_official_source', { reviewRequired: true });
   }
-  if (!/^[a-f0-9]{64}$/i.test(String(report.sourceSha256 || ''))) {
+  if (!/^[a-f0-9]{64}$/i.test(String(report.sourceSha256 || '')) ||
+      !/^[a-f0-9]{64}$/i.test(String(report.reportSha256 || ''))) {
+    return unknown('invalid_source_integrity', { reviewRequired: true });
+  }
+  if (computeOfficialInactiveReportSha256(report) !== String(report.reportSha256).toLowerCase()) {
     return unknown('invalid_source_integrity', { reviewRequired: true });
   }
 
@@ -159,9 +185,15 @@ function reconcileOfficialInactiveReport({ report, game, player, rosterRows = []
       !homeTeam || !awayTeam || homeTeam === awayTeam) {
     return unknown('scope_mismatch', { reviewRequired: true });
   }
-  if (!Array.isArray(report.inactiveByTeam[homeTeam]) ||
-      !Array.isArray(report.inactiveByTeam[awayTeam])) {
-    return unknown('incomplete_report', { reviewRequired: true });
+  for (const requiredTeam of [homeTeam, awayTeam]) {
+    const names = report.inactiveByTeam[requiredTeam];
+    const count = report.inactiveCounts?.[requiredTeam];
+    if (!Array.isArray(names) || names.length < MIN_INACTIVES_PER_TEAM ||
+        names.some(value => typeof value !== 'string' || !normalizeName(value)) ||
+        new Set(names.map(normalizeName)).size !== names.length ||
+        !Number.isInteger(count) || count !== names.length) {
+      return unknown('incomplete_report', { reviewRequired: true });
+    }
   }
 
   const team = canonicalTeam(player?.team);
@@ -174,6 +206,13 @@ function reconcileOfficialInactiveReport({ report, game, player, rosterRows = []
   const candidates = (rosterRows || []).filter(row =>
     Number(row.season) === 2026 && Number(row.week) === week &&
     canonicalTeam(row.team) === team && normalizeName(row.full_name || row.name) === name);
+  const listedInactiveForTeam = Array.isArray(report.inactiveByTeam[team]) &&
+    report.inactiveByTeam[team].some(value => normalizeName(value) === name);
+  // NFL.com lists names, not GSIS IDs. A supplied player ID cannot disambiguate
+  // a name-only inactive entry when that name belongs to multiple roster players.
+  if (listedInactiveForTeam && candidates.length > 1) {
+    return unknown('ambiguous_player_match', { reviewRequired: true });
+  }
   let identityRows = candidates;
   if (player?.gsis_id) {
     identityRows = candidates.filter(row => String(row.gsis_id || '') === String(player.gsis_id));
@@ -335,4 +374,4 @@ async function resolveGameDayAvailability({ game, week, audits, rosterRows, kick
   }
 }
 
-module.exports = { normalizeName, canonicalTeam, parseOfficialInactiveReport, reconcileOfficialInactiveReport, applyOfficialInactiveReport, resolveGameDayAvailability };
+module.exports = { normalizeName, canonicalTeam, parseOfficialInactiveReport, computeOfficialInactiveReportSha256, reconcileOfficialInactiveReport, applyOfficialInactiveReport, resolveGameDayAvailability };
