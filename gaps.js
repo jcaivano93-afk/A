@@ -149,12 +149,18 @@ function validateRefreshEvidence(result, { kickoffIso, targetWeek, now = Date.no
       throw new Error(label + ' refresh uses an untrusted or excluded source.');
     }
     const policy = SourceRegistry.getSourcePolicy(category);
-    if (policy.primarySources.includes(sourceId)) {
+    // This refresh represents a bulk, two-team feed and has no single targetTeamCode.
+    // Team-site evidence is therefore not an applicable primary here; it cannot be
+    // claimed unavailable to unlock an ESPN fallback while NFL.com remains available.
+    const applicablePrimarySources = policy.primarySources.filter(primarySourceId =>
+      primarySourceId !== 'team_official');
+    if (applicablePrimarySources.includes(sourceId)) {
       return { sourceRole: 'primary', fallbackReason: null, unavailablePrimarySourceId: null };
     }
     const primaryId = String(unavailablePrimarySourceId || '').trim();
     const reason = String(fallbackReason || '').trim();
-    if (policy.fallbackSources.includes(sourceId) && reason && policy.primarySources.includes(primaryId)) {
+    if (policy.fallbackSources.includes(sourceId) && reason &&
+        applicablePrimarySources.length > 0 && applicablePrimarySources.includes(primaryId)) {
       return { sourceRole: 'fallback', fallbackReason: reason, unavailablePrimarySourceId: primaryId };
     }
     throw new Error(label + ' refresh source is not primary and has no explicit approved fallback reason.');
