@@ -481,9 +481,9 @@ async function resolveGameDayAvailability({ game, week, audits, rosterRows, kick
       const response = await fetchImpl(item.url, { redirect: 'follow', signal: AbortSignal.timeout(12000),
         headers: { 'User-Agent': 'Mozilla/5.0 (compatible; GridironEdge/1.0)' } });
       if (!response.ok) continue;
-      const html = await response.text();
+      const sourceArtifactBytes = Buffer.from(await response.arrayBuffer());
+      const html = sourceArtifactBytes.toString('utf8');
       const fetchedAt = new Date().toISOString();
-      const sourceArtifactBytes = Buffer.from(html);
       const sourceArtifact = stageOfficialSourceArtifact(sourceArtifactBytes);
       const report = parseOfficialInactiveReport({ html, finalUrl: response.url || item.url,
         week, homeTeam, awayTeam, kickoffIso, fetchedAt, discoveredAt: item.publishedAt, sourceArtifact });
