@@ -18,7 +18,7 @@ The registry must not treat one provider as authoritative for every fact.
 
 The registry must record the role of a source for each category. A source trusted for one category is not automatically trusted for another.
 
-The nflverse provider is excluded from trusted evidence. It may not be promoted to a trusted source through a search result, a cached file, or a matching value.
+The nflverse provider is excluded from trusted evidence. It may not be promoted to a trusted source through a search result, a cached file, a pre-kickoff fetch timestamp, or a matching value. Provider identity must be derived and checked against the actual source URL when older manifests contain only a URL and retrieval time. In particular, the existing `fetch-data.js` feeds for player statistics, play-by-play, snap counts, schedules, weekly rosters, depth charts, injuries, FTN charting, and player identity are nflverse-hosted and must remain explicitly excluded until independently approved replacement sources are ingested and verified. Their retrieval timestamps must not be relabeled as source publication timestamps.
 
 ## 2. Google is a discovery route, not the evidence source
 
