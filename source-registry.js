@@ -150,9 +150,8 @@ function normalizeOperator(value) {
 function sourceIdForRecord(record, sourceUrl) {
   const inferred = inferSourceIdFromUrl(sourceUrl, record.operator);
   const supplied = String(record.sourceId || '').trim();
-  if (!supplied) return inferred;
-  if (supplied === 'nflverse' || supplied === 'google_search') return supplied;
-  return supplied;
+  if (inferred !== 'unknown') return inferred;
+  return supplied || 'unknown';
 }
 
 function sourceRoleFor(category, sourceId) {
@@ -325,6 +324,7 @@ function normalizeEvidenceRecord(record, context = {}) {
 
   return {
     ...input,
+    reportedSourceId: input.sourceId || null,
     sourceId,
     category,
     sourceRole,
@@ -360,6 +360,7 @@ function normalizeSourceManifest(manifest, options = {}) {
       ? source.retrievedAt : (source.fetchedAt || null);
     const normalizedRecord = normalizeEvidenceRecord({
       ...source,
+      reportedSourceId: source.sourceId || null,
       sourceId,
       category,
       sourceUrl,
