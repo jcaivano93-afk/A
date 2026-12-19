@@ -290,6 +290,18 @@ test('normalized source manifests preserve category, role, domain, discovery and
   assert.equal(source.conflicts.length, 1);
   assert.deepEqual(normalizeSourceManifest(manifest), manifest,
     'normalizing a source manifest twice must preserve its canonical identity and fingerprint');
+
+  const metadataOnly = normalizeSourceManifest({
+    ok: true, sources: { espn_injuries: {
+      sourceId: 'espn', category: 'availability', sourceRole: 'corroboration',
+      url: 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries',
+      sourceTimestamp: pregameIso, retrievedAt: pregameIso,
+      verificationStatus: 'verified', contentSha256: hash,
+    } },
+  });
+  assert.equal(metadataOnly.sources.espn_injuries.verificationStatus, 'unverified',
+    'a claimed verified label and hash do not prove that the original source content was fetched');
+  assert.equal(metadataOnly.sources.espn_injuries.pregameEligible, false);
 });
 
 test('manifest publisher domain and claimed provider metadata cannot override the actual URL', () => {
