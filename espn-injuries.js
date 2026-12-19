@@ -189,12 +189,12 @@ function verifyFinalPlayerIdentity({ player, espnMatch } = {}) {
   try { gsisUrl = new URL(identity?.sources?.gsis?.provenance?.url || ''); } catch {}
   if (!gsisId || identity?.status !== 'verified' ||
       identity?.matchedBy !== 'exact_normalized_name_date_of_birth_and_team' ||
-      !/^\\d{4}-\\d{2}-\\d{2}$/.test(String(identity?.dateOfBirth || '')) ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(String(identity?.dateOfBirth || '')) ||
       String(identity?.gsisId || '') !== gsisId || !espnId ||
       String(identity?.espnId || '') !== espnId ||
       canonicalTeam(identity?.team) !== team || normalizeName(identity?.name) !== name ||
       nflUrl?.protocol !== 'https:' || !['nfl.com','www.nfl.com'].includes(nflUrl.hostname) ||
-      !/^\\/players\\/[^/]+\\/?$/i.test(nflUrl.pathname) ||
+      !/^\/players\/[^/]+\/?$/i.test(nflUrl.pathname) ||
       espnUrl?.protocol !== 'https:' || espnUrl.hostname !== 'site.api.espn.com' ||
       gsisUrl?.protocol !== 'https:' ||
       espnMatch?.status !== 'matched' || espnMatch?.match !== 'espn_id' ||
