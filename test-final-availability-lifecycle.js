@@ -64,7 +64,7 @@ const A = require('./automation');
     scheduleByGame: { [invalidId]: { game_id: invalidId, week: 15, kickoff_iso: invalidKickoff } },
     adjudicateFinalAvailability: async () => ({ checkedAt: new Date().toISOString(),
       sourceRefresh: { ok: true, validated: false }, players: [] }),
-  }, invalidId), /lacks validated pre-kickoff source refresh/);
+  }, invalidId), /lacks a fresh, validated pre-kickoff source refresh/);
   assert.equal(A.finalAvailabilityForGame(invalidId), null,
     'invalid or stale source refresh must never create a completed final availability record');
 
