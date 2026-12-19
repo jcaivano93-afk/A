@@ -130,6 +130,13 @@ test('a claimed provider label cannot override the actual publisher URL', () => 
   assert.equal(record.pregameEligible, false);
 });
 
+test('provider detection normalizes www subdomains before classifying official team sources', () => {
+  const api = registry();
+  assert.equal(api.inferSourceIdFromUrl('https://www.buccaneers.com/news/player-availability'), 'team_official');
+  assert.equal(api.inferSourceIdFromUrl('https://buccaneers.com/news/player-availability'), 'team_official');
+  assert.equal(api.inferSourceIdFromUrl('https://www.nfl.com/news/inactives'), 'nfl_official');
+});
+
 test('official team evidence must use the verified domain for the claimed club', () => {
   const api = registry();
   assert.equal(api.isTrustedSource('availability', 'team_official',
