@@ -52,7 +52,7 @@ const rosterRows = [
 
 test('explicit official inactive listing is verified out evidence matched through the weekly roster identity', () => {
   const result = reconcile({ report: baseReport, game, player, rosterRows });
-  assert.equal(result.status, 'out');
+  assert.equal(result.status, 'out', JSON.stringify(result));
   assert.equal(result.evidenceStatus, 'verified_official_inactive');
   assert.equal(result.matchedBy, 'gsis_roster_name');
   assert.equal(result.sourceUrl, baseReport.url);
