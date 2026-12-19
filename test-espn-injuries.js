@@ -53,7 +53,7 @@ assert.equal(ESPN.verifyFinalPlayerIdentity({ player: { gsis_id: 'gsis-mike', fu
     dateOfBirth: '1988-03-21', team: 'SF', matchedBy: 'exact_normalized_name_date_of_birth_and_team',
     sources: { nfl: { url: 'https://www.nfl.com/players/mike-evans/' },
       espn: { url: 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/25/roster?limit=500' },
-      gsis: { provenance: { url: 'https://github.com/nflverse/nflverse-data/releases/download/players/players.csv' } } } },
+      gsis: { provenance: { url: 'https://github.com/nflverse/nflverse-data/releases/download/players/players.csv' } } } } },
   espnMatch: injuryMatch }).verified, true, 'only the independent three-source proof can authorize ESPN ID identity matching');
 const duplicateTeamPayload = { ...payload, injuries: [...payload.injuries, payload.injuries[0]] };
 assert.throws(() => ESPN.normalizeInjuriesPayload(duplicateTeamPayload, { season: 2026 }), /duplicate team coverage/);
