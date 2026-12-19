@@ -1,6 +1,8 @@
 'use strict';
 
 const crypto = require('crypto');
+const fs = require('fs');
+const path = require('path');
 const G = require('./gaps');
 const News = require('./player-news-search');
 const Adjudication = require('./player-adjudication');
@@ -30,6 +32,52 @@ function teamFromHeading(value) {
   return TEAM_BY_HEADING[normalizeName(value)] || null;
 }
 
+const SOURCE_ARTIFACT_DIR = '/tmp/gridiron-edge/game-day-source';
+
+function buildOfficialSourceArtifactReference(bytes) {
+  const body = Buffer.from(bytes);
+  const digest = crypto.createHash('sha256').update(body).digest('hex');
+  return { schemaVersion: 1, sha256: digest, bytes: body.length,
+    pathname: 'gridiron-edge/game-day-source/' + digest + '.html',
+    contentType: 'text/html; charset=utf-8', workflowRunId: process.env.GITHUB_RUN_ID || null };
+}
+
+function stageOfficialSourceArtifact(bytes) {
+  const body = Buffer.from(bytes);
+  const ref = buildOfficialSourceArtifactReference(body);
+  fs.mkdirSync(SOURCE_ARTIFACT_DIR, { recursive: true });
+  const file = path.join(SOURCE_ARTIFACT_DIR, ref.sha256 + '.html');
+  if (fs.existsSync(file)) {
+    const existing = fs.readFileSync(file);
+    if (existing.length !== body.length || crypto.createHash('sha256').update(existing).digest('hex') !== ref.sha256)
+      throw new Error('Existing staged NFL source artifact does not match its content address.');
+  } else fs.writeFileSync(file, body, { flag: 'wx' });
+  return ref;
+}
+
+async function readOfficialSourceArtifact(ref, { readArtifactImpl } = {}) {
+  if (!ref || ref.schemaVersion !== 1 || !/^[a-f0-9]{64}$/.test(String(ref.sha256 || '')) ||
+      !Number.isInteger(Number(ref.bytes)) || Number(ref.bytes) <= 0 ||
+      ref.pathname !== 'gridiron-edge/game-day-source/' + ref.sha256 + '.html')
+    throw new Error('Invalid NFL source artifact reference.');
+  const localFile = path.join(SOURCE_ARTIFACT_DIR, ref.sha256 + '.html');
+  let body;
+  if (fs.existsSync(localFile)) body = fs.readFileSync(localFile);
+  else if (typeof readArtifactImpl === 'function') body = Buffer.from(await readArtifactImpl(ref));
+  else {
+    const token = process.env.BLOB_READ_WRITE_TOKEN;
+    if (!token) throw new Error('Private Blob token unavailable for NFL source artifact verification.');
+    const { get } = require('@vercel/blob');
+    const result = await get(ref.pathname, { access: 'private', token, useCache: false });
+    if (!result || result.statusCode !== 200 || !result.stream) throw new Error('Durable NFL source artifact is unavailable.');
+    body = Buffer.from(await new Response(result.stream).arrayBuffer());
+  }
+  const digest = crypto.createHash('sha256').update(body).digest('hex');
+  if (body.length !== Number(ref.bytes) || digest !== ref.sha256)
+    throw new Error('NFL source artifact failed independent SHA-256 or byte-count verification.');
+  return body;
+}
+
 function officialInactiveIntegrityPayload(report) {
   const teams = [canonicalTeam(report.homeTeam), canonicalTeam(report.awayTeam)];
   const inactiveByTeam = {};
@@ -40,7 +88,7 @@ function officialInactiveIntegrityPayload(report) {
   }
   return JSON.stringify({
     source: report.source, url: report.url, title: report.title,
-    sourceSha256: report.sourceSha256,
+    sourceSha256: report.sourceSha256, sourceArtifact: report.sourceArtifact,
     week: Number(report.week), homeTeam: teams[0], awayTeam: teams[1],
     publisherPublishedAt: report.publisherPublishedAt, discoveredAt: report.discoveredAt, fetchedAt: report.fetchedAt,
     inactiveByTeam, inactiveCounts,
@@ -112,7 +160,7 @@ function parseListItem(value) {
   return item;
 }
 
-function parseOfficialInactiveReport({ html, finalUrl, week, homeTeam, awayTeam, kickoffIso, fetchedAt, discoveredAt }) {
+function parseOfficialInactiveReport({ html, finalUrl, week, homeTeam, awayTeam, kickoffIso, fetchedAt, discoveredAt, sourceArtifact }) {
   const host = (() => { try { return new URL(finalUrl).hostname.toLowerCase().replace(/^www\./, ''); } catch { return ''; } })();
   if (!['nfl.com', 'www.nfl.com'].includes(host)) return { ok: false, reason: 'not_official_nfl_host' };
   const source = String(html || '').replace(/<script[\s\S]*?<\/script>/gi, ' ')
@@ -167,12 +215,15 @@ function parseOfficialInactiveReport({ html, finalUrl, week, homeTeam, awayTeam,
     inactiveByTeam[heading.team] = unique;
     inactiveDisplayNamesByTeam[heading.team] = uniqueDisplayNames;
   }
-  const sourceSha256 = crypto.createHash('sha256').update(String(html || '')).digest('hex');
+  const sourceSha256 = crypto.createHash('sha256').update(Buffer.from(String(html || ''))).digest('hex');
+  if (!sourceArtifact || sourceArtifact.sha256 !== sourceSha256 || Number(sourceArtifact.bytes) !== Buffer.byteLength(String(html || '')) ||
+      sourceArtifact.pathname !== 'gridiron-edge/game-day-source/' + sourceSha256 + '.html')
+    return { ok: false, reason: 'missing_or_mismatched_source_artifact' };
   const report = {
     ok: true, complete: true, source: 'NFL.com official game-day inactive report',
     title, url: finalUrl, publisherPublishedAt: new Date(published).toISOString(),
     discoveredAt: Number.isFinite(Date.parse(discoveredAt || '')) ? new Date(discoveredAt).toISOString() : null,
-    fetchedAt: new Date(fetched).toISOString(), sourceSha256,
+    fetchedAt: new Date(fetched).toISOString(), sourceSha256, sourceArtifact,
     week: Number(week), homeTeam: String(homeTeam).toUpperCase(), awayTeam: String(awayTeam).toUpperCase(),
     inactiveByTeam, inactiveDisplayNamesByTeam,
     inactiveCounts: Object.fromEntries(Object.entries(inactiveByTeam).map(([team, names]) => [team, names.length])),
@@ -181,7 +232,7 @@ function parseOfficialInactiveReport({ html, finalUrl, week, homeTeam, awayTeam,
   return report;
 }
 
-function reconcileOfficialInactiveReport({ report, game, player, rosterRows = [], primaryAvailability = null } = {}) {
+function reconcileOfficialInactiveReport({ report, game, player, rosterRows = [], primaryAvailability = null, sourceArtifactBytes = null } = {}) {
   const provenance = {
     source: report?.source || null,
     sourceUrl: report?.url || null,
@@ -209,7 +260,12 @@ function reconcileOfficialInactiveReport({ report, game, player, rosterRows = []
     return unknown('unverified_official_source', { reviewRequired: true });
   }
   if (!/^[a-f0-9]{64}$/i.test(String(report.sourceSha256 || '')) ||
-      !/^[a-f0-9]{64}$/i.test(String(report.reportSha256 || ''))) {
+      !/^[a-f0-9]{64}$/i.test(String(report.reportSha256 || '')) ||
+      !report.sourceArtifact || report.sourceArtifact.sha256 !== report.sourceSha256 ||
+      report.sourceArtifact.pathname !== 'gridiron-edge/game-day-source/' + report.sourceSha256 + '.html' ||
+      !Number.isInteger(Number(report.sourceArtifact.bytes)) || Number(report.sourceArtifact.bytes) <= 0 ||
+      !sourceArtifactBytes || Buffer.byteLength(sourceArtifactBytes) !== Number(report.sourceArtifact.bytes) ||
+      crypto.createHash('sha256').update(Buffer.from(sourceArtifactBytes)).digest('hex') !== report.sourceSha256) {
     return unknown('invalid_source_integrity', { reviewRequired: true });
   }
   if (computeOfficialInactiveReportSha256(report) !== String(report.reportSha256).toLowerCase()) {
@@ -336,13 +392,13 @@ function reconcileOfficialInactiveReport({ report, game, player, rosterRows = []
   };
 }
 
-function applyOfficialInactiveReport({ audits = [], rosterRows = [], report, game, kickoffIso }) {
+function applyOfficialInactiveReport({ audits = [], rosterRows = [], report, game, kickoffIso, sourceArtifactBytes = null }) {
   let confirmedActive = 0, confirmedInactive = 0, unresolved = 0;
   for (const audit of audits) {
     const result = reconcileOfficialInactiveReport({
       report, game: { ...game, week: game?.week, kickoffIso: kickoffIso || game?.kickoff_iso || game?.kickoffIso },
       player: { gsis_id: audit.gsis_id, name: audit.name, team: audit.team },
-      rosterRows, primaryAvailability: audit.injury,
+      rosterRows, primaryAvailability: audit.injury, sourceArtifactBytes,
     });
     audit.gameDayAvailability = result;
     const existingReviewFlag = (audit.flags || []).some(flag => flag.severity === 'review');
@@ -378,7 +434,7 @@ function applyOfficialInactiveReport({ audits = [], rosterRows = [], report, gam
     unresolved, source: report?.url || null, fetchedAt: report?.fetchedAt || null };
 }
 
-async function resolveGameDayAvailability({ game, week, audits, rosterRows, kickoffIso, now = Date.now(), fetchImpl = fetch } = {}) {
+async function resolveGameDayAvailability({ game, week, audits, rosterRows, kickoffIso, now = Date.now(), fetchImpl = fetch, readArtifactImpl } = {}) {
   const kickoff = Date.parse(kickoffIso || game?.kickoff_iso || '');
   const minutesToKickoff = (kickoff - now) / 60000;
   if (!Number.isFinite(kickoff) || minutesToKickoff <= 0 || minutesToKickoff > SEARCH_LEAD_MS / 60000) {
@@ -396,7 +452,15 @@ async function resolveGameDayAvailability({ game, week, audits, rosterRows, kick
   const queryKey = actualQuery + ' poll-slot:' + pollSlot;
   const cached = G.state.searchLog.find(row => row.gameId === gameId && row.query === queryKey && row.accepted);
   const cachedReport = cached?.sources?.find(source => source.kind === 'official_game_day_inactives')?.report;
-  if (cachedReport?.ok) return { searched: true, cached: true, ...applyOfficialInactiveReport({ audits, rosterRows, report: cachedReport, game, kickoffIso }) };
+  if (cachedReport?.ok) {
+    try {
+      const sourceArtifactBytes = await readOfficialSourceArtifact(cachedReport.sourceArtifact, { readArtifactImpl });
+      return { searched: true, cached: true, ...applyOfficialInactiveReport({ audits, rosterRows, report: cachedReport, game, kickoffIso, sourceArtifactBytes }) };
+    } catch (error) {
+      const unresolved = applyOfficialInactiveReport({ audits, rosterRows, report: null, game, kickoffIso });
+      return { searched: true, cached: true, ...unresolved, reason: 'cached_source_artifact_unavailable_or_invalid', error: String(error) };
+    }
+  }
 
   const budget = G.canSearch({ gameId, query: queryKey });
   if (!budget.ok) return { searched: false, reason: budget.reason, confirmedActive: 0, confirmedInactive: 0 };
@@ -417,13 +481,15 @@ async function resolveGameDayAvailability({ game, week, audits, rosterRows, kick
       if (!response.ok) continue;
       const html = await response.text();
       const fetchedAt = new Date().toISOString();
+      const sourceArtifactBytes = Buffer.from(html);
+      const sourceArtifact = stageOfficialSourceArtifact(sourceArtifactBytes);
       const report = parseOfficialInactiveReport({ html, finalUrl: response.url || item.url,
-        week, homeTeam, awayTeam, kickoffIso, fetchedAt, discoveredAt: item.publishedAt });
+        week, homeTeam, awayTeam, kickoffIso, fetchedAt, discoveredAt: item.publishedAt, sourceArtifact });
       if (!report.ok) continue;
       G.recordSearch({ gameId, query: queryKey, gsisId: null, resultUrl: report.url,
         sources: [{ kind: 'official_game_day_inactives', report }], publishedAt: item.publishedAt,
         kickoffIso, accepted: true });
-      return { searched: true, cached: false, ...applyOfficialInactiveReport({ audits, rosterRows, report, game, kickoffIso }) };
+      return { searched: true, cached: false, ...applyOfficialInactiveReport({ audits, rosterRows, report, game, kickoffIso, sourceArtifactBytes }) };
     }
     G.recordSearch({ gameId, query: queryKey, resultUrl: results[0]?.url || null,
       sources: results.map(item => ({ title: item.title, url: item.url, publishedAt: item.publishedAt })),
@@ -437,4 +503,4 @@ async function resolveGameDayAvailability({ game, week, audits, rosterRows, kick
   }
 }
 
-module.exports = { normalizeName, canonicalTeam, extractOfficialPublisherPublishedAt, parseOfficialInactiveReport, computeOfficialInactiveReportSha256, reconcileOfficialInactiveReport, applyOfficialInactiveReport, resolveGameDayAvailability };
+module.exports = { normalizeName, canonicalTeam, extractOfficialPublisherPublishedAt, buildOfficialSourceArtifactReference, stageOfficialSourceArtifact, readOfficialSourceArtifact, parseOfficialInactiveReport, computeOfficialInactiveReportSha256, reconcileOfficialInactiveReport, applyOfficialInactiveReport, resolveGameDayAvailability };
