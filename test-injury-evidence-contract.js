@@ -32,7 +32,7 @@ test('ESPN injury matching fails closed without an original-source content artif
 });
 
 test('ESPN injury payload normalization requires and retains the fetched content hash', () => {
-  const payload = { season: { year: 2026 }, injuries: [] };
+  const payload = { season: { year: 2026 }, timestamp: baseFeed.feedTimestamp, injuries: [] };
   assert.throws(() => ESPN.normalizeInjuriesPayload(payload, {
     fetchedAt: baseFeed.fetchedAt, contentFetched: true,
   }), /original-source content artifact/);
