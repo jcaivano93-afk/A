@@ -69,7 +69,7 @@ function targetContextForGame(gameId) {
   built.study.pregameCutoff.sourceAsOfKickoff = sourceCutoff.sourceAsOfKickoff;
   built.study.pregameCutoff.postKickoffOrUnverifiedSources = sourceCutoff.postKickoffOrUnverifiedSources;
   built.study.pregameCutoff.excludedSources = sourceCutoff.excludedSources;
-  built.study.pregameCutoff.optionalUntrustedSources = sourceCutoff.optionalUntrustedSources;
+
   const tdContext = built.study.tdDefense ? {
     tdDefense: built.study.tdDefense, teamTendency: built.study.teamTendency,
     redZone: built.study.redZone, leagueAvg: built.study.leagueAvg,
