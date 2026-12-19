@@ -61,20 +61,23 @@ test('fails when a newly created source artifact is absent from the staging dire
   }), /New NFL source artifact is missing/);
 });
 
-test('does not overwrite or fabricate older artifacts that are not staged in the current run', async () => {
+test('independently verifies previously uploaded private Blob artifacts when no local copy is staged', async () => {
   const f = fixture();
   fs.unlinkSync(path.join(f.artifactDir, f.ref.sha256 + '.html'));
   const oldState = JSON.parse(fs.readFileSync(f.gapsStatePath, 'utf8'));
   oldState.searchLog[0].sources[0].report.sourceArtifact.workflowRunId = 'older-run';
   fs.writeFileSync(f.gapsStatePath, JSON.stringify(oldState));
-  let calls = 0;
+  let putCalls = 0, getCalls = 0;
   const result = await uploadReferencedOfficialSourceArtifacts({
     gapsStatePath: f.gapsStatePath, artifactDir: f.artifactDir, token: 'test-token', workflowRunId: 'run-123',
-    putImpl: async () => { calls++; },
+    putImpl: async () => { putCalls++; },
+    getImpl: async (pathname, options) => { getCalls++; assert.equal(pathname, f.ref.pathname); assert.equal(options.access, 'private');
+      return { statusCode: 200, stream: new Response(f.bytes).body }; },
   });
   assert.equal(result.uploaded, 0);
-  assert.equal(result.skipped, 1);
-  assert.equal(calls, 0);
+  assert.equal(result.reused, 1);
+  assert.equal(getCalls, 1);
+  assert.equal(putCalls, 0);
 });
 
 test('rejects missing Blob credentials rather than silently skipping durable retention', async () => {
@@ -83,4 +86,16 @@ test('rejects missing Blob credentials rather than silently skipping durable ret
     gapsStatePath: f.gapsStatePath, artifactDir: f.artifactDir,
     putImpl: async () => {},
   }), /BLOB_READ_WRITE_TOKEN is required/);
+});
+
+test('fails closed when a previously referenced artifact is absent from private Blob', async () => {
+  const f = fixture();
+  fs.unlinkSync(path.join(f.artifactDir, f.ref.sha256 + '.html'));
+  const oldState = JSON.parse(fs.readFileSync(f.gapsStatePath, 'utf8'));
+  oldState.searchLog[0].sources[0].report.sourceArtifact.workflowRunId = 'older-run';
+  fs.writeFileSync(f.gapsStatePath, JSON.stringify(oldState));
+  await assert.rejects(() => uploadReferencedOfficialSourceArtifacts({
+    gapsStatePath: f.gapsStatePath, artifactDir: f.artifactDir, token: 'test-token', workflowRunId: 'run-123',
+    putImpl: async () => {}, getImpl: async () => ({ statusCode: 404, stream: null }),
+  }), /Previously referenced NFL source artifact is missing/);
 });
