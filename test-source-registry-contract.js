@@ -164,6 +164,45 @@ test('legacy data-fetch manifest URLs are classified as untrusted nflverse sourc
   }
 });
 
+test('model cutoff rejects legacy nflverse feeds even when their retrievals predate kickoff', () => {
+  const G = require('./gaps');
+  const sourceNames = [
+    'stats_player', 'pbp', 'snap_counts', 'schedules', 'weekly_rosters',
+    'depth_charts', 'injuries', 'ftn_charting', 'players',
+  ];
+  const manifest = {
+    ok: true,
+    sources: Object.fromEntries(sourceNames.map(name => [name, {
+      url: name === 'schedules'
+        ? 'https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv'
+        : 'https://github.com/nflverse/nflverse-data/releases/download/' + name + '/dataset.csv.gz',
+      fetchedAt: pregameIso,
+      rows: 100,
+      bytes: 4096,
+    }])),
+  };
+  const cutoff = G.modelSourceCutoff(manifest, kickoffIso);
+  assert.equal(cutoff.sourceAsOfKickoff, false,
+    'a pre-kickoff retrieval timestamp cannot make an excluded provider trusted');
+  assert.deepEqual(cutoff.postKickoffOrUnverifiedSources, sourceNames);
+});
+
+test('injury refresh validation rejects excluded nflverse evidence before accepting its freshness', () => {
+  const G = require('./gaps');
+  const result = {
+    ok: true, validated: true, source: 'nflverse injuries',
+    url: 'https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.csv.gz',
+    fetchedAt: pregameIso, rows: 1200, targetWeek: 15,
+    rosterSource: 'nflverse weekly_rosters',
+    rosterUrl: 'https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.csv.gz',
+    rosterFetchedAt: pregameIso, rosterRows: 1800,
+    targetTeams: ['TB', 'NO'], teamCoverage: { TB: 90, NO: 90 },
+  };
+  assert.throws(() => G.validateRefreshEvidence(result, {
+    kickoffIso, targetWeek: 15, now: Date.parse('2026-12-20T17:00:00.000Z'),
+  }), /untrusted|excluded|approved source/i);
+});
+
 test('normalized source manifests preserve category, role, domain, discovery and verification provenance', () => {
   const manifest = normalizeSourceManifest({
     season: 2026, ok: true,
