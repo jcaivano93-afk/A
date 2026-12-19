@@ -109,6 +109,46 @@ function finalAvailabilityForGame(gameId) {
   const record = state.finalAvailability?.[gameId];
   return record ? JSON.parse(JSON.stringify(record)) : null;
 }
+function hasValidatedIndependentRosterSource(sourceRefresh, game, kickoffMs) {
+  const roster = sourceRefresh?.independentRoster;
+  const expectedTeams = [String(game?.home_team || '').toUpperCase(),
+    String(game?.away_team || '').toUpperCase()].sort();
+  const targetTeams = Array.isArray(roster?.targetTeams) ? roster.targetTeams.map(x => String(x).toUpperCase()).sort() : [];
+  const directoryAt = Date.parse(roster?.directoryFetchedAt || '');
+  if (roster?.source !== 'ESPN NFL team roster API' || roster.ok !== true ||
+      roster.validated !== true || Number(roster.season) !== Number(game?.season || 2026) ||
+      Number(roster.teamCount) !== 32 || !Array.isArray(roster.teamSources) ||
+      roster.teamSources.length !== 2 || expectedTeams.some((team, i) => team !== targetTeams[i]) ||
+      !/^[a-f0-9]{64}$/i.test(String(roster.directorySha256 || '')) ||
+      !Number.isInteger(Number(roster.directoryBytes)) || Number(roster.directoryBytes) <= 0 ||
+      !Number.isFinite(directoryAt) || directoryAt >= kickoffMs ||
+      kickoffMs - directoryAt > 90 * 60 * 1000) return false;
+  const seenTeams = new Set(), seenIds = new Set();
+  for (const source of roster.teamSources) {
+    let url;
+    try { url = new URL(source.url || ''); } catch { return false; }
+    const sourceAt = Date.parse(source.sourceTimestamp || '');
+    const fetchedAt = Date.parse(source.fetchedAt || '');
+    const team = String(source.team || '').toUpperCase();
+    const teamId = String(source.teamId || '');
+    if (source.source !== 'ESPN NFL team roster API' || !expectedTeams.includes(team) ||
+        seenTeams.has(team) || !teamId || seenIds.has(teamId) ||
+        url.protocol !== 'https:' || url.hostname !== 'site.api.espn.com' ||
+        url.pathname !== `/apis/site/v2/sports/football/nfl/teams/${teamId}/roster` ||
+        url.searchParams.get('limit') !== '500' ||
+        Number(source.season) !== Number(game?.season || 2026) ||
+        !Number.isFinite(sourceAt) || !Number.isFinite(fetchedAt) ||
+        sourceAt > fetchedAt + 60000 || sourceAt >= kickoffMs || fetchedAt >= kickoffMs ||
+        kickoffMs - sourceAt > 90 * 60 * 1000 || kickoffMs - fetchedAt > 90 * 60 * 1000 ||
+        !Number.isInteger(Number(source.rosterCount)) || Number(source.rosterCount) <= 0 ||
+        !Number.isInteger(Number(source.activeRosterCount)) || Number(source.activeRosterCount) <= 0 ||
+        !/^[a-f0-9]{64}$/i.test(String(source.sha256 || '')) ||
+        !Number.isInteger(Number(source.bytes)) || Number(source.bytes) <= 0) return false;
+    seenTeams.add(team); seenIds.add(teamId);
+  }
+  return expectedTeams.every(team => seenTeams.has(team));
+}
+
 async function runFinalAvailability(ctx, gameId, game) {
   const existing = finalAvailabilityForGame(gameId);
   if (existing?.status === 'completed') {
@@ -128,6 +168,7 @@ async function runFinalAvailability(ctx, gameId, game) {
     const expectedGsisId = String(frozenEntry(gameId)?.pick?.player?.gsis_id || '');
     if (!adjudication || !Number.isFinite(checkedAtMs) || checkedAtMs > Date.now() + 60000 || checkedAtMs >= kickoffMs ||
         adjudication.sourceRefresh?.ok !== true || adjudication.sourceRefresh?.validated !== true ||
+        !hasValidatedIndependentRosterSource(adjudication.sourceRefresh, game, kickoffMs) ||
         !Array.isArray(adjudication.players) || adjudication.players.length === 0 ||
         !expectedGsisId || !adjudication.players.some(player => String(player?.gsisId || '') === expectedGsisId)) {
       throw new Error('Final availability result lacks a fresh, validated pre-kickoff source refresh or a decision for the frozen player.');
