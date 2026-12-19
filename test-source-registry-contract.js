@@ -147,6 +147,17 @@ test('provider detection normalizes www subdomains before classifying official t
   assert.equal(api.inferSourceIdFromUrl('https://www.nfl.com/news/inactives'), 'nfl_official');
 });
 
+test('unknown publisher URLs cannot inherit a caller-claimed provider identity', () => {
+  const api = registry();
+  const record = normalize(api, evidence('espn', 'player_identity', { name: 'Player A' }, {
+    sourceUrl: 'https://spoofed.example/player/profile',
+  }));
+  assert.equal(record.sourceId, 'unknown');
+  assert.equal(record.reportedSourceId, 'espn');
+  assert.equal(record.trustStatus, 'untrusted');
+  assert.equal(record.pregameEligible, false);
+});
+
 test('official team evidence must use the verified domain for the claimed club', () => {
   const api = registry();
   assert.equal(api.isTrustedSource('availability', 'team_official',
