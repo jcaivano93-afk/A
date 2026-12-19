@@ -427,6 +427,8 @@ function normalizeSourceManifest(manifest, options = {}) {
       sourceId,
       category,
       sourceRole: normalizedRecord.sourceRole,
+      registryVersion: normalizedRecord.registryVersion,
+      policyVersion: normalizedRecord.policyVersion,
       sourceUrl,
       sourceDomain,
       domain: sourceDomain,
