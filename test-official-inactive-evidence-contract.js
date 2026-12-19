@@ -3,6 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const GameDay = require('./game-day-availability');
 const Gaps = require('./gaps');
+const Adjudication = require('./player-adjudication');
 
 function reconcile(input) {
   assert.equal(typeof GameDay.reconcileOfficialInactiveReport, 'function',
@@ -293,7 +294,7 @@ test('legacy accepted cache entry is returned as unknown and held, never as acti
   delete legacy.reportSha256;
   const gameId = 'legacy-cache-game';
   const now = Date.parse(kickoffIso) - 30 * 60 * 1000;
-  const query = 'site:nfl.com/news inactives "Week 15" "Atlanta Falcons" "Tampa Bay Buccaneers"';
+  const query = `site:nfl.com/news inactives "Week 15" "${Adjudication.TEAM_NAMES.ATL[0]}" "${Adjudication.TEAM_NAMES.TB[0]}"`;
   const queryKey = query + ' poll-slot:' + Math.floor(now / (15 * 60 * 1000));
   const before = Gaps.state.searchLog.length;
   Gaps.state.searchLog.push({ gameId, query: queryKey, accepted: true,
