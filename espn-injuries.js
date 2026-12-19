@@ -94,23 +94,31 @@ function normalizeInjuriesPayload(payload, { fetchedAt = new Date().toISOString(
 }
 function findPlayerInjury({ feed, team, name, espnId, kickoffIso } = {}) {
   const feedAt = Date.parse(feed?.feedTimestamp || '');
-  const kickoffAt = Date.parse(kickoffIso || '');
-  if (Number.isFinite(feedAt) && Number.isFinite(kickoffAt) && feedAt >= kickoffAt) {
+  if (!Number.isFinite(feedAt)) {
+    return { status: 'unverified_feed_timestamp', match: 'none', injury: null };
+  }
+  const hasKickoff = kickoffIso !== undefined && kickoffIso !== null && String(kickoffIso).trim() !== '';
+  const kickoffAt = hasKickoff ? Date.parse(kickoffIso) : NaN;
+  if (hasKickoff && !Number.isFinite(kickoffAt)) {
+    return { status: 'unverified_kickoff', match: 'none', injury: null };
+  }
+  if (hasKickoff && feedAt >= kickoffAt) {
     return { status: 'post_kickoff_feed', match: 'none', injury: null };
   }
+  const timingStatus = hasKickoff ? 'verified_pregame' : 'unverified_kickoff';
   const teamCode = canonicalTeam(team);
   const teamRow = (feed?.teams || []).find(row => canonicalTeam(row.abbreviation) === teamCode);
   if (!teamRow) return { status: 'not_covered', match: 'none', injury: null };
   const rows = teamRow.injuries || [];
   if (espnId != null && String(espnId).trim()) {
     const byId = rows.filter(row => String(row.athleteId) === String(espnId));
-    if (byId.length === 1) return { status: 'matched', match: 'espn_id', injury: byId[0] };
+    if (byId.length === 1) return { status: 'matched', match: 'espn_id', timingStatus, injury: byId[0] };
     if (byId.length > 1) return { status: 'ambiguous', match: 'espn_id', injury: null };
   }
   const target = normalizeName(name);
   if (!target) return { status: 'not_listed', match: 'none', injury: null };
   const byName = rows.filter(row => normalizeName(row.name) === target);
-  if (byName.length === 1) return { status: 'matched', match: 'unique_name_and_team', injury: byName[0] };
+  if (byName.length === 1) return { status: 'matched', match: 'unique_name_and_team', timingStatus, injury: byName[0] };
   if (byName.length > 1) return { status: 'ambiguous', match: 'name_and_team', injury: null };
   return { status: 'not_listed', match: 'none', injury: null };
 }
