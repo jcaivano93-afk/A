@@ -1,6 +1,7 @@
 'use strict';
 const TEAM_ALIASES={LA:'LAR',STL:'LAR',WSH:'WAS',JAC:'JAX',OAK:'LV',SD:'LAC',ARZ:'ARI'};
-function canonicalTeam(v){const t=String(v||'').trim().toUpperCase();return TEAM_ALIASES[t]||t;}
+const TEAM_NAMES=require('./player-adjudication').TEAM_NAMES;
+function canonicalTeam(v){const t=String(v||'').trim().toUpperCase();if(TEAM_ALIASES[t])return TEAM_ALIASES[t];if(TEAM_NAMES[t])return t;const n=normalizeName(v);for(const [code,names] of Object.entries(TEAM_NAMES))if((names||[]).some(name=>normalizeName(name)===n))return code;return t;}
 function normalizeName(v){return String(v||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[\u200B-\u200D\uFEFF]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\b(jr|sr|ii|iii|iv)\b/g,' ').replace(/\s+/g,' ').trim();}
 function normalizeDob(v){const m=String(v||'').trim().match(/^(\d{4}-\d{2}-\d{2})(?:$|T)/);if(!m)return null;const d=new Date(m[1]+'T00:00:00.000Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===m[1]?m[1]:null;}
 function identityTuple(r){return{name:normalizeName(r?.name||r?.full_name||r?.display_name||r?.fullName),dob:normalizeDob(r?.dateOfBirth||r?.birthDate||r?.birth_date||r?.dob),team:canonicalTeam(r?.team||r?.teamAbbreviation||r?.team_abbreviation||r?.latest_team||r?.club),gsisId:String(r?.gsis_id||r?.gsisId||'').trim()};}
