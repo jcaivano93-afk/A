@@ -125,16 +125,21 @@ async function runFinalAvailability(ctx, gameId, game) {
     const adjudication = await astep(run, 'refresh-and-adjudicate-final-availability', async () =>
       ctx.adjudicateFinalAvailability({ game, gameId, frozenEntry: frozenEntry(gameId) }));
     const checkedAtMs = Date.parse(adjudication?.checkedAt || '');
-    if (!adjudication || !Number.isFinite(checkedAtMs) || checkedAtMs >= kickoffMs ||
+    const expectedGsisId = String(frozenEntry(gameId)?.pick?.player?.gsis_id || '');
+    if (!adjudication || !Number.isFinite(checkedAtMs) || checkedAtMs > Date.now() + 60000 || checkedAtMs >= kickoffMs ||
         adjudication.sourceRefresh?.ok !== true || adjudication.sourceRefresh?.validated !== true ||
-        !Array.isArray(adjudication.players)) {
-      throw new Error('Final availability result lacks validated pre-kickoff source refresh or player decisions.');
+        !Array.isArray(adjudication.players) || adjudication.players.length === 0 ||
+        !expectedGsisId || !adjudication.players.some(player => String(player?.gsisId || '') === expectedGsisId)) {
+      throw new Error('Final availability result lacks a fresh, validated pre-kickoff source refresh or a decision for the frozen player.');
     }
+    const seenPlayers = new Set();
     for (const player of adjudication.players) {
-      if (!player?.gsisId || !['available','questionable','out','unknown'].includes(player.status) ||
+      const playerId = String(player?.gsisId || '');
+      if (!playerId || seenPlayers.has(playerId) || !['available','questionable','out','unknown'].includes(player.status) ||
           typeof player.eligible !== 'boolean' || !player.reason) {
-        throw new Error('Final availability result contains an incomplete or invalid player decision.');
+        throw new Error('Final availability result contains a duplicate, incomplete, or invalid player decision.');
       }
+      seenPlayers.add(playerId);
       if ((player.status === 'questionable' || player.status === 'out' || player.status === 'unknown') && player.eligible) {
         throw new Error('Questionable, out, or unknown player cannot be marked eligible by final adjudication.');
       }
