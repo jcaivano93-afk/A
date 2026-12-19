@@ -167,7 +167,7 @@ function parseOfficialInactiveReport({ html, finalUrl, week, homeTeam, awayTeam,
     inactiveByTeam[heading.team] = unique;
     inactiveDisplayNamesByTeam[heading.team] = uniqueDisplayNames;
   }
-  const sourceSha256 = crypto.createHash('sha256').update(source).digest('hex');
+  const sourceSha256 = crypto.createHash('sha256').update(String(html || '')).digest('hex');
   const report = {
     ok: true, complete: true, source: 'NFL.com official game-day inactive report',
     title, url: finalUrl, publisherPublishedAt: new Date(published).toISOString(),
