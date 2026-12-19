@@ -124,7 +124,10 @@ assert.equal(audit.reviewRequired, true, 'unknown current game status must block
 assert.equal(audit.injury.status, 'unknown');
 
 const source = { title: 'John Smith will be active for Sunday', url: 'https://www.buccaneers.com/news/john-smith-status',
-  finalUrl: 'https://www.buccaneers.com/news/john-smith-status', publishedAt: '2026-12-20T14:00:00.000Z',
+  finalUrl: 'https://www.buccaneers.com/news/john-smith-status',
+  sourceId: 'team_official', category: 'availability', sourceRole: 'primary', teamCode: 'TB',
+  sourceTimestamp: '2026-12-20T13:55:00.000Z', publishedAt: '2026-12-20T13:55:00.000Z',
+  retrievedAt: '2026-12-20T14:00:00.000Z', contentFetched: true, contentSha256: 'a'.repeat(64),
   fullText: 'John Smith of the Tampa Bay Buccaneers will be active for Sunday.' };
 const adjudication = Adjudication.adjudicateSources({ audit, sources: [source], kickoffIso });
 assert.equal(adjudication.availabilityConfirmed, true);
