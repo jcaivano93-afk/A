@@ -73,7 +73,7 @@ function validateEspnFinalAvailability({ feed, manifestSource, player, game, now
   const awayTeam = ESPN.canonicalTeam(game?.away_team || game?.awayTeam);
   const gsisId = String(player?.gsis_id || player?.gsisId || '').trim();
   const espnId = String(player?.espn_id || player?.espnId || '').trim();
-  if (!gsisId || !expectedTeams.includes(playerTeam) ||
+  if (!gsisId || !espnId || !expectedTeams.includes(playerTeam) ||
       (playerTeam !== homeTeam && playerTeam !== awayTeam)) {
     return unknown('missing_or_unverified_player_team_identity');
   }
@@ -83,12 +83,8 @@ function validateEspnFinalAvailability({ feed, manifestSource, player, game, now
     for (const injury of row.injuries) {
       const idMatch = espnId && String(injury?.athleteId || '').trim() === espnId;
       const nameMatch = normalizeName(injury?.name) === normalizeName(player.name || player.full_name);
-      if (idMatch || (!espnId && nameMatch)) occurrences.push({ team, injury });
+      if (idMatch) occurrences.push({ team, injury });
     }
-  }
-  if (!espnId && occurrences.length > 0 &&
-      occurrences.some(match => occurrences.filter(other => normalizeName(other.injury?.name) === normalizeName(match.injury?.name)).length !== 1)) {
-    return unknown('ambiguous_name_only_espn_identity');
   }
   if (occurrences.length === 0) {
     return unknown('player_not_listed_in_espn_injury_feed', {
@@ -101,13 +97,14 @@ function validateEspnFinalAvailability({ feed, manifestSource, player, game, now
   }
 
   const injury = occurrences[0].injury;
-  if (normalizeName(injury.name) !== normalizeName(player.name || player.full_name)) {
+  if (normalizeName(injury.name) !== normalizeName(player.name || player.full_name) ||
+      (injury.team && ESPN.canonicalTeam(injury.team) !== playerTeam)) {
     return unknown('espn_id_name_identity_conflict');
   }
   const category = ESPN.classifyStatus(injury.status);
   const source = { source: feed.source, sourceUrl, feedTimestamp: feed.feedTimestamp,
     fetchedAt: feed.fetchedAt, gsisId, espnId, team: playerTeam,
-    matchedBy: espnId ? 'exact_espn_athlete_id_and_name_and_team' : 'unique_exact_name_and_team',
+    matchedBy: 'exact_espn_athlete_id_and_name_and_team',
     rawStatus: injury.status, statusCategory: category };
 
   if (category === 'out' || category === 'injured_reserve') {
