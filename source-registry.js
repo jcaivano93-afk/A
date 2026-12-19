@@ -187,8 +187,8 @@ function isTrustedSource(category, sourceId, sourceUrl, context = {}) {
   }
   if (sourceId === 'team_official') {
     const targetTeamCode = String(context.targetTeamCode || '').toUpperCase();
-    if (targetTeamCode && TEAM_DOMAINS[targetTeamCode]) return host === TEAM_DOMAINS[targetTeamCode];
-    return Object.values(TEAM_DOMAINS).includes(host);
+    if (!targetTeamCode || !TEAM_DOMAINS[targetTeamCode]) return false;
+    return host === TEAM_DOMAINS[targetTeamCode];
   }
   if (sourceId === 'venue_official') {
     return Object.values(TEAM_DOMAINS).includes(host);
