@@ -145,6 +145,19 @@ test('source timestamp and retrieval timestamp remain distinct and are never sub
     'a page first retrieved after kickoff cannot be used in a blind prospective decision');
 });
 
+test('provider-specific ESPN feed timestamps map to source time without replacing retrieval time', () => {
+  const api = registry();
+  const record = normalize(api, evidence('espn', 'availability', { status: 'questionable' }, {
+    sourceTimestamp: null,
+    feedTimestamp: pregameIso,
+    retrievedAt: pregameIso,
+  }));
+  assert.equal(record.sourceTimestamp, pregameIso);
+  assert.equal(record.feedTimestamp, pregameIso);
+  assert.equal(record.retrievedAt, pregameIso);
+  assert.equal(record.pregameEligible, true);
+});
+
 test('missing or malformed source timestamps fail closed even when retrieval was pregame', () => {
   const api = registry();
   for (const sourceTimestamp of [null, '', 'not-a-date']) {
