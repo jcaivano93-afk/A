@@ -22,10 +22,17 @@ const baseReport = {
   publishedAt: '2026-12-20T16:45:00.000Z',
   fetchedAt: '2026-12-20T17:00:00.000Z',
   sourceSha256: 'a'.repeat(64),
-  inactiveByTeam: { TB: ['mike evans'], ATL: ['drake london'] },
-  inactiveDisplayNamesByTeam: { TB: ['Mike Evans'], ATL: ['Drake London'] },
-  inactiveCounts: { TB: 1, ATL: 1 },
+  inactiveByTeam: {
+    TB: ['mike evans', 'player one', 'player two', 'player three', 'player four'],
+    ATL: ['drake london', 'falcon one', 'falcon two', 'falcon three', 'falcon four'],
+  },
+  inactiveDisplayNamesByTeam: {
+    TB: ['Mike Evans', 'Player One', 'Player Two', 'Player Three', 'Player Four'],
+    ATL: ['Drake London', 'Falcon One', 'Falcon Two', 'Falcon Three', 'Falcon Four'],
+  },
+  inactiveCounts: { TB: 5, ATL: 5 },
 };
+baseReport.reportSha256 = GameDay.computeOfficialInactiveReportSha256(baseReport);
 const game = { gameId: 'game-1', week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso };
 const player = { gsis_id: 'gsis-10', name: 'Drake London', team: 'ATL' };
 const rosterRows = [
@@ -42,7 +49,10 @@ test('explicit official inactive listing is verified out evidence matched throug
 });
 
 test('omission means active only with a complete, fresh, pre-kickoff report and ACT weekly roster row', () => {
-  const report = { ...baseReport, inactiveByTeam: { TB: ['mike evans'], ATL: [] } };
+  const report = { ...baseReport, inactiveByTeam: { ...baseReport.inactiveByTeam,
+    ATL: ['falcon one', 'falcon two', 'falcon three', 'falcon four', 'falcon five'] },
+    inactiveCounts: { TB: 5, ATL: 5 } };
+  report.reportSha256 = GameDay.computeOfficialInactiveReportSha256(report);
   const result = reconcile({ report, game, player, rosterRows });
   assert.equal(result.status, 'active');
   assert.equal(result.evidenceStatus, 'verified_official_not_listed');
@@ -98,7 +108,10 @@ test('ambiguous weekly-roster name match without a unique GSIS identity requires
 });
 
 test('official omission cannot silently erase conflicting primary injury out status', () => {
-  const report = { ...baseReport, inactiveByTeam: { TB: ['mike evans'], ATL: [] } };
+  const report = { ...baseReport, inactiveByTeam: { ...baseReport.inactiveByTeam,
+    ATL: ['falcon one', 'falcon two', 'falcon three', 'falcon four', 'falcon five'] },
+    inactiveCounts: { TB: 5, ATL: 5 } };
+  report.reportSha256 = GameDay.computeOfficialInactiveReportSha256(report);
   const result = reconcile({ report, game, player, rosterRows,
     primaryAvailability: { status: 'out', source: 'primary_injury_adjudication' } });
   assert.equal(result.status, 'unknown');
@@ -128,7 +141,10 @@ test('invalid or missing timestamps fail closed and retain official source prove
 });
 
 test('doubtful designation remains out even when omitted from the official inactive list', () => {
-  const report = { ...baseReport, inactiveByTeam: { TB: ['mike evans'], ATL: [] } };
+  const report = { ...baseReport, inactiveByTeam: { ...baseReport.inactiveByTeam,
+    ATL: ['falcon one', 'falcon two', 'falcon three', 'falcon four', 'falcon five'] },
+    inactiveCounts: { TB: 5, ATL: 5 } };
+  report.reportSha256 = GameDay.computeOfficialInactiveReportSha256(report);
   const result = reconcile({ report, game, player, rosterRows,
     primaryAvailability: { status: 'doubtful', source: 'primary_injury_adjudication' } });
   assert.equal(result.status, 'out');
@@ -145,4 +161,43 @@ test('source transport and SHA-256 provenance must be verifiable', () => {
   const hashResult = reconcile({ report: badHash, game, player, rosterRows });
   assert.equal(hashResult.status, 'unknown');
   assert.equal(hashResult.evidenceStatus, 'invalid_source_integrity');
+});
+
+
+test('reconciliation independently rejects forged complete reports with undersized, duplicate, malformed, or inconsistent lists', () => {
+  const invalidReports = [
+    { ...baseReport, inactiveByTeam: { ...baseReport.inactiveByTeam, ATL: [] }, inactiveCounts: { TB: 5, ATL: 0 } },
+    { ...baseReport, inactiveByTeam: { ...baseReport.inactiveByTeam, ATL: ['one', 'two', 'three', 'four'] }, inactiveCounts: { TB: 5, ATL: 4 } },
+    { ...baseReport, inactiveByTeam: { ...baseReport.inactiveByTeam, ATL: ['one', 'two', 'three', 'four', 'four'] }, inactiveCounts: { TB: 5, ATL: 5 } },
+    { ...baseReport, inactiveByTeam: { ...baseReport.inactiveByTeam, ATL: ['one', 'two', '', 'four', 'five'] }, inactiveCounts: { TB: 5, ATL: 5 } },
+    { ...baseReport, inactiveCounts: { TB: 4, ATL: 5 } },
+  ];
+  for (const report of invalidReports) {
+    report.reportSha256 = GameDay.computeOfficialInactiveReportSha256(report);
+    const result = reconcile({ report, game, player, rosterRows });
+    assert.equal(result.status, 'unknown');
+    assert.equal(result.evidenceStatus, 'incomplete_report');
+  }
+});
+
+test('a name-only inactive listing cannot mark duplicate-name roster identities out even with GSIS IDs', () => {
+  const duplicateRoster = [
+    ...rosterRows,
+    { gsis_id: 'gsis-11', full_name: 'Drake London', team: 'ATL', season: 2026, week: 15, status: 'ACT' },
+  ];
+  for (const id of ['gsis-10', 'gsis-11']) {
+    const result = reconcile({ report: baseReport, game,
+      player: { gsis_id: id, name: 'Drake London', team: 'ATL' }, rosterRows: duplicateRoster });
+    assert.equal(result.status, 'unknown');
+    assert.equal(result.evidenceStatus, 'ambiguous_player_match');
+    assert.equal(result.reviewRequired, true);
+  }
+});
+
+test('a valid-format report digest fails when normalized report content is changed', () => {
+  const tampered = { ...baseReport,
+    inactiveByTeam: { ...baseReport.inactiveByTeam, ATL: ['drake london', 'falcon one', 'falcon two', 'falcon three', 'changed name'] } };
+  const result = reconcile({ report: tampered, game, player, rosterRows });
+  assert.equal(result.status, 'unknown');
+  assert.equal(result.evidenceStatus, 'invalid_source_integrity');
 });
