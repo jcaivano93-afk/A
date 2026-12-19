@@ -259,6 +259,7 @@ test('injury refresh validation rejects excluded nflverse evidence before accept
 });
 
 test('normalized source manifests preserve category, role, domain, discovery and verification provenance', () => {
+  const api = registry();
   const manifest = normalizeSourceManifest({
     season: 2026, ok: true,
     sources: {
