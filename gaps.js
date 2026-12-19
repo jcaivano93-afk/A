@@ -161,6 +161,7 @@ function validateRefreshEvidence(result, { kickoffIso, targetWeek, now = Date.no
     if (!Number.isFinite(sourceTime)) throw new Error(`${label} source has no valid publication/feed timestamp.`);
     if (!Number.isFinite(fetched)) throw new Error(`${label} source has no valid retrieval timestamp.`);
     if (fetched > now + 60000) throw new Error(`${label} source retrieval timestamp is in the future.`);
+    if (sourceTime > fetched) throw new Error(`${label} source publication timestamp is after retrieval.`);
     if ((now - fetched) > maxAgeHours * 3600000) throw new Error(`${label} source is stale (older than ${maxAgeHours} hours).`);
     if (sourceTime >= kickoff || fetched >= kickoff) {
       throw new Error(`${label} source timestamp or retrieval is at or after kickoff; it cannot support a pregame decision.`);
