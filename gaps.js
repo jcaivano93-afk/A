@@ -106,21 +106,17 @@ function markFetched(file, fetchedAt = null) {
 function modelSourceCutoff(sourceManifest, kickoffIso) {
   const required = [
     'stats_player', 'pbp', 'snap_counts', 'schedules',
-    'weekly_rosters', 'depth_charts', 'injuries', 'players',
+    'weekly_rosters', 'depth_charts', 'injuries', 'ftn_charting', 'players',
   ];
-  const optional = ['ftn_charting'];
   const normalized = SourceRegistry.normalizeSourceManifest(sourceManifest, { kickoffIso });
   const postKickoffOrUnverifiedSources = required.filter(name =>
     normalized.sources?.[name]?.pregameEligible !== true);
   const excludedSources = required.filter(name =>
     normalized.sources?.[name]?.trustStatus === 'excluded');
-  const optionalUntrustedSources = optional.filter(name =>
-    normalized.sources?.[name] && normalized.sources[name].trustStatus !== 'trusted');
   return {
     sourceAsOfKickoff: Boolean(normalized.ok === true && postKickoffOrUnverifiedSources.length === 0),
     postKickoffOrUnverifiedSources,
     excludedSources,
-    optionalUntrustedSources,
   };
 }
 function validateRefreshEvidence(result, { kickoffIso, targetWeek, now = Date.now() } = {}) {
