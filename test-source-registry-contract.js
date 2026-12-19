@@ -397,6 +397,15 @@ test('strictly pre-kickoff source and retrieval timestamps can qualify only afte
   assert.notEqual(notFetched.verificationStatus, 'verified');
 });
 
+test('publisher timestamp extraction rejects generic time elements that may describe an event, not publication', () => {
+  const api = registry();
+  assert.equal(api.extractPublisherTimestamp('<time datetime="2026-12-20T17:00:00Z">Kickoff</time>'), null);
+  assert.equal(api.extractPublisherTimestamp('<time itemprop="datePublished" datetime="2026-12-20T16:00:00Z">Published</time>'),
+    '2026-12-20T16:00:00.000Z');
+  assert.equal(api.extractPublisherTimestamp('<meta property="article:published_time" content="2026-12-20T15:00:00Z">'),
+    '2026-12-20T15:00:00.000Z');
+});
+
 test('Google discovery preserves the actual publisher URL but remains unverified until fetched', () => {
   const api = registry();
   const result = api.normalizeSearchDiscovery({
