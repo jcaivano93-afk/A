@@ -14,13 +14,24 @@ const baseReport = {
   ok: true,
   complete: true,
   source: 'NFL.com official game-day inactive report',
+  sourceId: 'nfl_official',
+  category: 'availability',
+  sourceRole: 'primary',
   url: 'https://www.nfl.com/news/week-15-inactives',
   title: 'Week 15 inactives',
   week: 15,
   homeTeam: 'TB',
   awayTeam: 'ATL',
+  sourceTimestamp: '2026-12-20T16:45:00.000Z',
   publishedAt: '2026-12-20T16:45:00.000Z',
   fetchedAt: '2026-12-20T17:00:00.000Z',
+  retrievedAt: '2026-12-20T17:00:00.000Z',
+  discoveryProvider: 'google_news_rss',
+  discoveryQuery: 'site:nfl.com/news inactives Week 15',
+  discoveredAt: '2026-12-20T16:55:00.000Z',
+  discoveryPublishedAt: '2026-12-20T16:40:00.000Z',
+  contentFetched: true,
+  contentSha256: 'a'.repeat(64),
   sourceSha256: 'a'.repeat(64),
   inactiveByTeam: {
     TB: ['mike evans', 'player one', 'player two', 'player three', 'player four'],
@@ -87,8 +98,8 @@ test('missing completeness metadata is unknown rather than assumed complete', ()
 
 test('post-kickoff and stale reports cannot establish pregame active status', () => {
   for (const report of [
-    { ...baseReport, publishedAt: kickoffIso, fetchedAt: '2026-12-20T18:01:00.000Z' },
-    { ...baseReport, publishedAt: '2026-12-20T16:20:00.000Z', fetchedAt: '2026-12-20T16:29:00.000Z' },
+    { ...baseReport, sourceTimestamp: kickoffIso, publishedAt: kickoffIso, fetchedAt: '2026-12-20T18:01:00.000Z', retrievedAt: '2026-12-20T18:01:00.000Z' },
+    { ...baseReport, sourceTimestamp: '2026-12-20T16:20:00.000Z', publishedAt: '2026-12-20T16:20:00.000Z', fetchedAt: '2026-12-20T16:29:00.000Z', retrievedAt: '2026-12-20T16:29:00.000Z' },
   ]) {
     report.reportSha256 = GameDay.computeOfficialInactiveReportSha256(report);
     const result = reconcile({ report, game, player, rosterRows });
@@ -145,8 +156,8 @@ test('explicit official inactive status wins over conflicting active designation
 
 test('invalid or missing timestamps fail closed and retain official source provenance', () => {
   for (const report of [
-    { ...baseReport, publishedAt: 'not-a-date' },
-    { ...baseReport, fetchedAt: null },
+    { ...baseReport, sourceTimestamp: 'not-a-date', publishedAt: 'not-a-date' },
+    { ...baseReport, fetchedAt: null, retrievedAt: null },
   ]) {
     report.reportSha256 = GameDay.computeOfficialInactiveReportSha256(report);
     const result = reconcile({ report, game, player, rosterRows });
@@ -169,11 +180,12 @@ test('doubtful designation remains out even when omitted from the official inact
 
 test('source transport and SHA-256 provenance must be verifiable', () => {
   const insecure = { ...baseReport, url: 'http://www.nfl.com/news/week-15-inactives' };
+  insecure.reportSha256 = GameDay.computeOfficialInactiveReportSha256(insecure);
   const insecureResult = reconcile({ report: insecure, game, player, rosterRows });
   assert.equal(insecureResult.status, 'unknown');
   assert.equal(insecureResult.evidenceStatus, 'unverified_official_source');
 
-  const badHash = { ...baseReport, sourceSha256: 'not-a-sha256' };
+  const badHash = { ...baseReport, sourceSha256: 'not-a-sha256', contentSha256: 'not-a-sha256' };
   const hashResult = reconcile({ report: badHash, game, player, rosterRows });
   assert.equal(hashResult.status, 'unknown');
   assert.equal(hashResult.evidenceStatus, 'invalid_source_integrity');
