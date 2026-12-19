@@ -77,6 +77,7 @@ test('post-kickoff and stale reports cannot establish pregame active status', ()
     { ...baseReport, inactiveByTeam: { TB: [], ATL: [] }, publishedAt: kickoffIso, fetchedAt: '2026-12-20T18:01:00.000Z' },
     { ...baseReport, inactiveByTeam: { TB: [], ATL: [] }, publishedAt: '2026-12-20T16:20:00.000Z', fetchedAt: '2026-12-20T16:29:00.000Z' },
   ]) {
+    report.reportSha256 = GameDay.computeOfficialInactiveReportSha256(report);
     const result = reconcile({ report, game, player, rosterRows });
     assert.equal(result.status, 'unknown');
     assert.equal(result.evidenceStatus, 'not_pregame_evidence');
@@ -88,6 +89,7 @@ test('report for a different week or team pairing cannot be applied to the playe
     { ...baseReport, week: 14 },
     { ...baseReport, homeTeam: 'NO', awayTeam: 'CAR' },
   ]) {
+    report.reportSha256 = GameDay.computeOfficialInactiveReportSha256(report);
     const result = reconcile({ report, game, player, rosterRows });
     assert.equal(result.status, 'unknown');
     assert.equal(result.evidenceStatus, 'scope_mismatch');
@@ -133,6 +135,7 @@ test('invalid or missing timestamps fail closed and retain official source prove
     { ...baseReport, publishedAt: 'not-a-date' },
     { ...baseReport, fetchedAt: null },
   ]) {
+    report.reportSha256 = GameDay.computeOfficialInactiveReportSha256(report);
     const result = reconcile({ report, game, player, rosterRows });
     assert.equal(result.status, 'unknown');
     assert.equal(result.evidenceStatus, 'invalid_source_timestamp');
