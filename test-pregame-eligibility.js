@@ -65,6 +65,12 @@ const espnFallback = G.validateRefreshEvidence({
 assert.equal(espnFallback.sourceRole, 'fallback');
 assert.equal(espnFallback.fallbackReason, 'NFL primary injury report unavailable');
 assert.equal(espnFallback.unavailablePrimarySourceId, 'nfl_official');
+assert.throws(() => G.validateRefreshEvidence({
+  ...evidence, url: 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries',
+  source: 'ESPN injury feed', injuryFallbackReason: 'NFL primary injury report unavailable',
+  injuryUnavailablePrimarySourceId: 'team_official',
+}, { kickoffIso, targetWeek: 15, now }), /explicit approved fallback/i,
+'a bulk two-team injury refresh cannot claim an unscoped team-site source was unavailable instead of the NFL primary');
 assert.throws(() => G.validateRefreshEvidence(null, { kickoffIso, targetWeek: 15, now }), /not completed and validated/);
 assert.throws(() => G.validateRefreshEvidence({ ...evidence, sourceTimestamp: '2026-12-20T14:00:00.000Z', fetchedAt: '2026-12-20T14:00:00.000Z' }, { kickoffIso, targetWeek: 15, now }), /stale/);
 assert.throws(() => G.validateRefreshEvidence({ ...evidence, fetchedAt: '2026-12-20T18:01:00.000Z' }, { kickoffIso, targetWeek: 15, now }), /future/);
