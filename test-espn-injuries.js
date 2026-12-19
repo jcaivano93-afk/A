@@ -20,11 +20,14 @@ const payload = {
     })),
   ],
 };
-const feed = ESPN.normalizeInjuriesPayload(payload, { fetchedAt: '2026-12-17T23:55:00Z', season: 2026 });
+const feed = ESPN.normalizeInjuriesPayload(payload, { fetchedAt: '2026-12-17T23:55:00Z', season: 2026, contentFetched: true, sourceContentSha256: 'a'.repeat(64) });
 assert.equal(feed.teamCount, 32);
+assert.equal(feed.contentFetched, true);
+assert.equal(feed.contentSha256, 'a'.repeat(64));
+assert.equal(ESPN.findPlayerInjury({ feed: { ...feed, contentFetched: false }, team: 'SF', name: 'Mike Evans' }).status, 'unverified_source_content');
 assert.equal(feed.injuryCount, 2);
 assert.equal(feed.feedTimestamp, '2026-12-17T23:50:00.000Z');
-const sparseFeed = ESPN.normalizeInjuriesPayload({ timestamp: payload.timestamp, season: payload.season, injuries: [payload.injuries[0]] }, { fetchedAt: '2026-12-17T23:55:00Z', season: 2026 });
+const sparseFeed = ESPN.normalizeInjuriesPayload({ timestamp: payload.timestamp, season: payload.season, injuries: [payload.injuries[0]] }, { fetchedAt: '2026-12-17T23:55:00Z', season: 2026, contentFetched: true, sourceContentSha256: 'b'.repeat(64) });
 assert.equal(sparseFeed.teamCount, 32, 'the league-wide ESPN feed is expanded to explicit team coverage');
 assert.equal(sparseFeed.teams.find(team => team.abbreviation === 'LAC').coverageStatus, 'no_reported_injury_entries');
 assert.equal(sparseFeed.sourceUrl, ESPN.SOURCE_URL);
