@@ -2,6 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const GameDay = require('./game-day-availability');
+const Gaps = require('./gaps');
 
 function reconcile(input) {
   assert.equal(typeof GameDay.reconcileOfficialInactiveReport, 'function',
@@ -281,5 +282,40 @@ test('publisher metadata extraction rejects non-canonical NFL subdomains', () =>
   const result = reconcile({ report: { ...baseReport, url: fakeUrl }, game, player, rosterRows });
   assert.equal(result.status, 'unknown');
   assert.equal(result.evidenceStatus, 'unverified_official_source');
+});
+
+
+
+test('legacy accepted cache entry is returned as unknown and held, never as active or inactive', async () => {
+  const legacy = { ...baseReport, publishedAt: baseReport.discoveredAt };
+  delete legacy.publisherPublishedAt;
+  delete legacy.discoveredAt;
+  delete legacy.reportSha256;
+  const gameId = 'legacy-cache-game';
+  const now = Date.parse(kickoffIso) - 30 * 60 * 1000;
+  const query = 'site:nfl.com/news inactives "Week 15" "Atlanta Falcons" "Tampa Bay Buccaneers"';
+  const queryKey = query + ' poll-slot:' + Math.floor(now / (15 * 60 * 1000));
+  const before = Gaps.state.searchLog.length;
+  Gaps.state.searchLog.push({ gameId, query: queryKey, accepted: true,
+    sources: [{ kind: 'official_game_day_inactives', report: legacy }] });
+  try {
+    const audits = [{ gsis_id: player.gsis_id, name: player.name, team: player.team,
+      injury: { status: 'available' }, reviewRequired: false, availabilityHold: false }];
+    const result = await GameDay.resolveGameDayAvailability({
+      game: { game_id: gameId, week: 15, home_team: 'TB', away_team: 'ATL', kickoff_iso: kickoffIso },
+      week: 15, audits, rosterRows, kickoffIso, now,
+      fetchImpl: async () => { throw new Error('legacy cache hit must not fetch'); },
+    });
+    assert.equal(result.cached, true);
+    assert.equal(result.confirmedActive, 0);
+    assert.equal(result.confirmedInactive, 0);
+    assert.equal(result.unresolved, 1);
+    assert.equal(audits[0].gameDayAvailability.status, 'unknown');
+    assert.equal(audits[0].reviewRequired, true);
+    assert.equal(audits[0].availabilityHold, true);
+    assert.notEqual(audits[0].hardOut, true);
+  } finally {
+    Gaps.state.searchLog.splice(before);
+  }
 });
 
