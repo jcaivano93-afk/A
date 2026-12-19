@@ -293,9 +293,11 @@ async function main() {
       const primaryReportStatus = String(audit.injury?.report || '').toLowerCase().replace(/[ _-]+/g, ' ').trim();
       const doubtfulHold = primaryReportStatus === 'doubtful' ||
         espnDecision.reason === 'espn_reports_doubtful_unresolved';
-      const confirmedPrimaryOut = audit.hardOut && !doubtfulHold;
-      const status = officialInactive || confirmedPrimaryOut || espnDecision.status === 'out' ? 'out'
-        : doubtfulHold ? 'unknown'
+      const sourceConflict = audit.gameDayAvailability?.reason === 'source_conflict' ||
+        (Array.isArray(audit.gameDayAvailability?.conflicts) && audit.gameDayAvailability.conflicts.length > 0);
+      const confirmedPrimaryOut = audit.hardOut && !doubtfulHold && !sourceConflict;
+      const status = officialInactive || (!sourceConflict && confirmedPrimaryOut) || espnDecision.status === 'out' ? 'out'
+        : doubtfulHold || sourceConflict ? 'unknown'
         : espnDecision.status === 'questionable' ? 'questionable'
         : espnDecision.status === 'available' && audit.injury?.status === 'available' &&
           audit.injury?.playable === true && !audit.reviewRequired && !audit.hardOut ? 'available'
@@ -304,6 +306,7 @@ async function main() {
         audit.injury?.playable === true && !audit.reviewRequired && !audit.hardOut;
       const reason = officialInactive ? 'verified_official_nfl_inactive'
         : confirmedPrimaryOut ? 'existing_confirmed_out_hold'
+        : sourceConflict ? 'conflicting_status_evidence_unresolved'
         : doubtfulHold ? 'doubtful_status_unresolved'
         : espnDecision.reason || (audit.reviewRequired ? 'existing_verification_hold'
           : status === 'available' ? 'fresh_espn_active_and_existing_holds_cleared' : 'unresolved_status');
