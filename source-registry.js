@@ -319,8 +319,7 @@ function normalizeEvidenceRecord(record, context = {}) {
   const trustStatus = sourceId === 'nflverse' ? 'excluded'
     : sourceId === 'google_search' ? 'discovery_only'
       : sourceTrusted ? 'trusted' : 'untrusted';
-  const contentFetched = input.contentFetched === true ||
-    (input.verificationStatus === 'verified' && validHash(input.contentSha256));
+  const contentFetched = input.contentFetched === true;
   let verificationStatus = trustStatus === 'discovery_only' ? 'discovered_only'
     : input.verificationStatus || (contentFetched && validHash(input.contentSha256) ? 'verified' : 'unverified');
   if (verificationStatus === 'verified' && (!contentFetched || !validHash(input.contentSha256))) {
@@ -428,8 +427,7 @@ function normalizeSourceManifest(manifest, options = {}) {
       discoveredAt: source.discoveredAt || null,
       discoveryPublishedAt: source.discoveryPublishedAt ||
         (source.discoveryProvider ? source.publishedAt || null : null),
-      verificationStatus: source.verificationStatus === 'verified' && validHash(source.contentSha256)
-        ? 'verified' : normalizedRecord.verificationStatus,
+      verificationStatus: normalizedRecord.verificationStatus,
       contentFetched: normalizedRecord.contentFetched,
       contentSha256: source.contentSha256 || null,
       sourceGroup: normalizedRecord.sourceGroup,
