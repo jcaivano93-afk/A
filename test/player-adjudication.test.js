@@ -19,6 +19,9 @@ function source(overrides = {}) {
     url: 'https://www.buffalobills.com/news/example',
     finalUrl: 'https://www.buffalobills.com/news/example',
     publishedAt: '2026-12-19T16:00:00.000Z',
+    sourceTimestamp: '2026-12-19T15:55:00.000Z',
+    retrievedAt: '2026-12-19T16:00:00.000Z',
+    contentFetched: true, contentSha256: 'a'.repeat(64), teamCode: 'BUF',
     fullText: 'The Buffalo Bills confirmed Example Receiver will play in Sunday game after returning from injury.',
     ...overrides,
   };
@@ -50,6 +53,8 @@ test('wrong-team article cannot clear a player', () => {
 test('post-kickoff reporting cannot be used to clear a pregame player', () => {
   const result = A.adjudicateSources({ audit: baseAudit, sources: [source({
     publishedAt: '2026-12-20T19:00:00.000Z',
+    sourceTimestamp: '2026-12-20T19:00:00.000Z',
+    retrievedAt: '2026-12-20T19:05:00.000Z',
   })], kickoffIso });
   assert.equal(result.cleared, false);
   assert.equal(result.evidence[0].beforeKickoff, false);
