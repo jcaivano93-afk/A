@@ -126,7 +126,7 @@ function adjudicateFinalAvailability({ espnDecision, existingInjury = {}, existi
   existingHardOut = false, officialInactive = null } = {}) {
   const officialConfirmedInactive = officialInactive?.status === 'out' &&
     officialInactive?.evidenceStatus === 'verified_official_inactive';
-  const sourceConflict = officialInactive?.reason === 'source_conflict' ||
+  const sourceConflict = /conflict/i.test(String(officialInactive?.reason || '')) ||
     (Array.isArray(officialInactive?.conflicts) && officialInactive.conflicts.length > 0);
   const primaryReportStatus = String(existingInjury.report || '').toLowerCase().replace(/[ _-]+/g, ' ').trim();
   const doubtfulHold = primaryReportStatus === 'doubtful' ||
