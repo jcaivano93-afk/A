@@ -307,6 +307,7 @@ function normalizeEvidenceRecord(record, context = {}) {
   const operator = input.operator || null;
   const sourceTrusted = sourceRoleValid && isTrustedSource(category, sourceId, sourceUrl, {
     ...context, operator,
+    targetTeamCode: context.targetTeamCode || input.teamCode || input.team || null,
   });
   const trustStatus = sourceId === 'nflverse' ? 'excluded'
     : sourceId === 'google_search' ? 'discovery_only'
@@ -320,8 +321,8 @@ function normalizeEvidenceRecord(record, context = {}) {
   }
 
   let scopeStatus = 'not_applicable';
-  if (sourceId === 'team_official' && context.targetTeamCode) {
-    const target = String(context.targetTeamCode).toUpperCase();
+  if (sourceId === 'team_official') {
+    const target = String(context.targetTeamCode || input.teamCode || input.team || '').toUpperCase();
     const recordTeam = String(input.teamCode || input.team || '').toUpperCase();
     scopeStatus = TEAM_DOMAINS[target] && sourceDomain === TEAM_DOMAINS[target] && recordTeam === target
       ? 'matched' : 'mismatch';
@@ -469,9 +470,11 @@ function normalizeSearchDiscovery({ provider, query, discoveredAt, category, res
   return { provider: discoveryProvider, query: query || null, discoveredAt: discoveredAt || null, candidates };
 }
 
-function reconcileEvidence({ category, kickoffIso, records = [], unavailableSources = [] } = {}) {
+function reconcileEvidence({
+  category, kickoffIso, targetTeamCode = null, records = [], unavailableSources = [],
+} = {}) {
   const normalized = (Array.isArray(records) ? records : []).map(record =>
-    normalizeEvidenceRecord(record, { kickoffIso }));
+    normalizeEvidenceRecord(record, { kickoffIso, targetTeamCode }));
   const trusted = normalized.filter(record => record.pregameEligible && record.trustStatus === 'trusted');
   if (!trusted.length) {
     return {
