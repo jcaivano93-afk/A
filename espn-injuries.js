@@ -1,5 +1,8 @@
 'use strict';
 
+const crypto = require('crypto');
+const SourceRegistry = require('./source-registry');
+
 const SOURCE_URL = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries';
 const TEAM_ABBREVIATIONS = [
   'ARI','ATL','BAL','BUF','CAR','CHI','CIN','CLE','DAL','DEN','DET','GB',
@@ -35,12 +38,15 @@ function classifyStatus(value) {
   if (['active','available','probable'].includes(status)) return 'active';
   return status ? 'other' : 'unknown';
 }
-function normalizeInjuriesPayload(payload, { fetchedAt = new Date().toISOString(), season = 2026 } = {}) {
+function normalizeInjuriesPayload(payload, { fetchedAt = new Date().toISOString(), season = 2026, contentFetched = false, sourceContentSha256 = null } = {}) {
   if (!payload || !Array.isArray(payload.injuries)) throw new Error('ESPN injury feed is missing its injuries array.');
   const feedSeason = Number(payload.season?.year);
   if (feedSeason !== Number(season)) throw new Error(`ESPN injury feed season mismatch: expected ${season}, received ${feedSeason || 'unknown'}.`);
   const feedTimestamp = payload.timestamp || null;
-  if (!feedTimestamp || !Number.isFinite(Date.parse(feedTimestamp))) throw new Error('ESPN injury feed has no valid source timestamp.');
+  if (!Number.isFinite(SourceRegistry.parseIsoTimestamp(feedTimestamp))) throw new Error('ESPN injury feed has no valid source timestamp.');
+  if (contentFetched !== true || !SourceRegistry.validHash(sourceContentSha256)) {
+    throw new Error('ESPN injury feed has no verified original-source content artifact.');
+  }
   const listedTeams = payload.injuries.map(teamRow => {
     const rawInjuries = Array.isArray(teamRow.injuries) ? teamRow.injuries : [];
     const firstTeam = rawInjuries.find(row => row.athlete?.team?.abbreviation)?.athlete?.team;
@@ -87,40 +93,80 @@ function normalizeInjuriesPayload(payload, { fetchedAt = new Date().toISOString(
     season: feedSeason,
     feedTimestamp: new Date(feedTimestamp).toISOString(),
     fetchedAt: new Date(fetchedAt).toISOString(),
+    contentFetched: true,
+    contentSha256: sourceContentSha256,
     teamCount: teams.length,
     injuryCount: teams.reduce((sum, team) => sum + team.injuries.length, 0),
     teams,
   };
 }
 function findPlayerInjury({ feed, team, name, espnId, kickoffIso } = {}) {
-  const feedAt = Date.parse(feed?.feedTimestamp || '');
-  if (!Number.isFinite(feedAt)) {
-    return { status: 'unverified_feed_timestamp', match: 'none', injury: null };
-  }
   const hasKickoff = kickoffIso !== undefined && kickoffIso !== null && String(kickoffIso).trim() !== '';
-  const kickoffAt = hasKickoff ? Date.parse(kickoffIso) : NaN;
-  if (hasKickoff && !Number.isFinite(kickoffAt)) {
-    return { status: 'unverified_kickoff', match: 'none', injury: null };
+  if (feed?.contentFetched !== true || !SourceRegistry.validHash(feed?.contentSha256)) {
+    return { status: 'unverified_source_content', match: 'none', injury: null };
   }
-  if (hasKickoff && feedAt >= kickoffAt) {
-    return { status: 'post_kickoff_feed', match: 'none', injury: null };
+  const provenance = SourceRegistry.normalizeEvidenceRecord({
+    sourceId: 'espn', category: 'availability', sourceRole: 'corroboration',
+    sourceUrl: feed?.sourceUrl || feed?.url || null,
+    sourceTimestamp: feed?.feedTimestamp || null,
+    retrievedAt: feed?.retrievedAt || feed?.fetchedAt || null,
+    contentFetched: feed?.contentFetched === true,
+    contentSha256: feed?.contentSha256 || null,
+    rawValue: {
+      season: feed?.season ?? null,
+      feedTimestamp: feed?.feedTimestamp || null,
+      injuryCount: feed?.injuryCount ?? null,
+    },
+  }, { kickoffIso: hasKickoff ? kickoffIso : null });
+  const sourceEvidence = {
+    sourceId: provenance.sourceId,
+    sourceUrl: provenance.sourceUrl,
+    sourceRole: provenance.sourceRole,
+    sourceTimestamp: provenance.sourceTimestamp,
+    retrievedAt: provenance.retrievedAt,
+    sourceTimingStatus: provenance.sourceTimingStatus,
+    sourcePrecedesRetrieval: provenance.sourcePrecedesRetrieval,
+    availableAtCutoff: provenance.availableAtCutoff,
+    verificationStatus: provenance.verificationStatus,
+    contentSha256: provenance.contentSha256,
+  };
+  if (provenance.trustStatus !== 'trusted') {
+    return { status: 'unverified_source_provenance', match: 'none', injury: null, sourceEvidence };
+  }
+  if (provenance.verificationStatus !== 'verified' || !provenance.contentFetched) {
+    return { status: 'unverified_source_content', match: 'none', injury: null, sourceEvidence };
+  }
+  if (!Number.isFinite(SourceRegistry.parseIsoTimestamp(feed?.feedTimestamp))) {
+    return { status: 'unverified_feed_timestamp', match: 'none', injury: null, sourceEvidence };
+  }
+  if (!provenance.sourcePrecedesRetrieval) {
+    return { status: 'unverified_source_timing', match: 'none', injury: null, sourceEvidence };
+  }
+  if (hasKickoff && provenance.sourceTimingStatus === 'unverified_kickoff') {
+    return { status: 'unverified_kickoff', match: 'none', injury: null, sourceEvidence };
+  }
+  if (hasKickoff && provenance.sourceTimingStatus === 'retrospective') {
+    return { status: 'post_kickoff_feed', match: 'none', injury: null, sourceEvidence };
+  }
+  if (hasKickoff && !provenance.availableAtCutoff) {
+    return { status: 'post_kickoff_retrieval', match: 'none', injury: null, sourceEvidence };
   }
   const timingStatus = hasKickoff ? 'verified_pregame' : 'unverified_kickoff';
   const teamCode = canonicalTeam(team);
   const teamRow = (feed?.teams || []).find(row => canonicalTeam(row.abbreviation) === teamCode);
-  if (!teamRow) return { status: 'not_covered', match: 'none', injury: null };
+  if (!teamRow) return { status: 'not_covered', match: 'none', injury: null, timingStatus, sourceEvidence };
   const rows = teamRow.injuries || [];
   if (espnId != null && String(espnId).trim()) {
     const byId = rows.filter(row => String(row.athleteId) === String(espnId));
-    if (byId.length === 1) return { status: 'matched', match: 'espn_id', timingStatus, injury: byId[0] };
-    if (byId.length > 1) return { status: 'ambiguous', match: 'espn_id', injury: null };
+    if (byId.length === 1) return { status: 'matched', match: 'espn_id', timingStatus, injury: byId[0], sourceEvidence };
+    if (byId.length > 1) return { status: 'ambiguous', match: 'espn_id', injury: null, sourceEvidence };
   }
   const target = normalizeName(name);
-  if (!target) return { status: 'not_listed', match: 'none', injury: null };
+  if (!target) return { status: 'not_listed', match: 'none', injury: null, timingStatus, sourceEvidence };
   const byName = rows.filter(row => normalizeName(row.name) === target);
-  if (byName.length === 1) return { status: 'matched', match: 'unique_name_and_team', timingStatus, injury: byName[0] };
-  if (byName.length > 1) return { status: 'ambiguous', match: 'name_and_team', injury: null };
-  return { status: 'not_listed', match: 'none', injury: null };
+  if (byName.length === 1) return { status: 'matched', match: 'unique_name_and_team', timingStatus, injury: byName[0], sourceEvidence };
+  if (byName.length > 1) return { status: 'ambiguous', match: 'name_and_team', injury: null, sourceEvidence };
+  return { status: 'not_listed', match: 'none', injury: null, timingStatus, sourceEvidence };
 }
 async function fetchFeed({ fetchImpl = fetch, now = () => new Date(), season = Number(process.env.NFL_SEASON || 2026) } = {}) {
   const url = SOURCE_URL;
@@ -129,8 +175,16 @@ async function fetchFeed({ fetchImpl = fetch, now = () => new Date(), season = N
     headers: { 'User-Agent': 'GridironEdge/1.0 (ESPN injury source ingestion)', Accept: 'application/json' },
   });
   if (!response.ok) throw new Error('ESPN injury feed HTTP ' + response.status);
-  const payload = await response.json();
-  return normalizeInjuriesPayload(payload, { fetchedAt: now().toISOString(), season });
+  const rawBytes = Buffer.from(await response.arrayBuffer());
+  const rawContent = rawBytes.toString('utf8');
+  let payload;
+  try { payload = JSON.parse(rawContent); } catch (_) {
+    throw new Error('ESPN injury feed returned invalid JSON.');
+  }
+  const sourceContentSha256 = crypto.createHash('sha256').update(rawBytes).digest('hex');
+  return normalizeInjuriesPayload(payload, {
+    fetchedAt: now().toISOString(), season, contentFetched: true, sourceContentSha256,
+  });
 }
 async function main() {
   const fs = require('fs');
@@ -145,8 +199,11 @@ async function main() {
   try { manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8')); } catch (_) {}
   manifest.sources = manifest.sources || {};
   manifest.sources.espn_injuries = {
+    sourceId: 'espn', category: 'availability', sourceRole: 'corroboration',
     rows: feed.injuryCount, teams: feed.teamCount, bytes: fs.statSync(file).size,
-    url: feed.sourceUrl, fetchedAt: feed.fetchedAt, feedTimestamp: feed.feedTimestamp,
+    url: feed.sourceUrl, sourceTimestamp: feed.feedTimestamp, feedTimestamp: feed.feedTimestamp,
+    fetchedAt: feed.fetchedAt, retrievedAt: feed.fetchedAt,
+    contentFetched: feed.contentFetched, contentSha256: feed.contentSha256,
   };
   manifest.finishedAt = new Date().toISOString();
   fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));

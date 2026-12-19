@@ -30,11 +30,33 @@ const sourceManifest = {
     fetchedAt: '2026-12-20T15:00:00.000Z', rows: 100, bytes: 4096,
   }]])),
 };
+sourceManifest.sources.injuries = {
+  ...sourceManifest.sources.injuries,
+  sourceTimestamp: '2026-12-20T17:15:00.000Z',
+  fetchedAt: '2026-12-20T17:30:00.000Z',
+  retrievedAt: '2026-12-20T17:30:00.000Z',
+};
 const cutoff = G.modelSourceCutoff(sourceManifest, kickoffIso);
 assert.equal(cutoff.sourceAsOfKickoff, true,
   'trusted pre-kickoff core evidence permits cutoff while excluded optional charting is held');
 assert.deepEqual(cutoff.postKickoffOrUnverifiedSources, []);
 assert.deepEqual(cutoff.optionalUntrustedSources, ['ftn_charting']);
+const staleInjuryManifest = {
+  ...sourceManifest,
+  sources: {
+    ...sourceManifest.sources,
+    injuries: {
+      ...sourceManifest.sources.injuries,
+      sourceTimestamp: '2026-12-20T15:00:00.000Z',
+      fetchedAt: '2026-12-20T15:10:00.000Z',
+      retrievedAt: '2026-12-20T15:10:00.000Z',
+    },
+  },
+};
+const staleInjuryCutoff = G.modelSourceCutoff(staleInjuryManifest, kickoffIso);
+assert.equal(staleInjuryCutoff.sourceAsOfKickoff, false,
+  'a pre-kickoff but stale injury feed cannot satisfy the model source cutoff');
+assert.deepEqual(staleInjuryCutoff.staleSources, ['injuries']);
 const lateSourceManifest = { ok: true, sources: { ...sourceManifest.sources,
   pbp: { ...sourceManifest.sources.pbp, fetchedAt: '2026-12-20T19:00:00.000Z' } } };
 const lateCutoff = G.modelSourceCutoff(lateSourceManifest, kickoffIso);
@@ -65,6 +87,12 @@ const espnFallback = G.validateRefreshEvidence({
 assert.equal(espnFallback.sourceRole, 'fallback');
 assert.equal(espnFallback.fallbackReason, 'NFL primary injury report unavailable');
 assert.equal(espnFallback.unavailablePrimarySourceId, 'nfl_official');
+assert.throws(() => G.validateRefreshEvidence({
+  ...evidence, url: 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries',
+  source: 'ESPN injury feed', injuryFallbackReason: 'NFL primary injury report unavailable',
+  injuryUnavailablePrimarySourceId: 'team_official',
+}, { kickoffIso, targetWeek: 15, now }), /explicit approved fallback/i,
+'a bulk two-team injury refresh cannot claim an unscoped team-site source was unavailable instead of the NFL primary');
 assert.throws(() => G.validateRefreshEvidence(null, { kickoffIso, targetWeek: 15, now }), /not completed and validated/);
 assert.throws(() => G.validateRefreshEvidence({ ...evidence, sourceTimestamp: '2026-12-20T14:00:00.000Z', fetchedAt: '2026-12-20T14:00:00.000Z' }, { kickoffIso, targetWeek: 15, now }), /stale/);
 assert.throws(() => G.validateRefreshEvidence({ ...evidence, fetchedAt: '2026-12-20T18:01:00.000Z' }, { kickoffIso, targetWeek: 15, now }), /future/);

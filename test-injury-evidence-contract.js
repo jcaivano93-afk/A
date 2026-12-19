@@ -2,6 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
@@ -13,6 +14,7 @@ const { normalizeSourceManifest, buildPregameEvidence, sha256 } = require('./pre
 const kickoffIso = '2026-12-20T18:00:00.000Z';
 const baseFeed = {
   season: 2026,
+  sourceUrl: 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries',
   feedTimestamp: '2026-12-20T17:59:00.000Z',
   fetchedAt: '2026-12-20T17:59:30.000Z',
   contentFetched: true,
@@ -43,6 +45,48 @@ test('ESPN injury payload normalization requires and retains the fetched content
   assert.equal(normalized.contentSha256, 'd'.repeat(64));
 });
 
+test('ESPN fetch hashes the exact original response bytes, not a decoded text re-encoding', async () => {
+  const payload = { season: { year: 2026 }, timestamp: baseFeed.feedTimestamp, injuries: [] };
+  const rawBytes = Buffer.from(JSON.stringify(payload) + String.fromCharCode(10), 'utf8');
+  const exactArrayBuffer = rawBytes.buffer.slice(
+    rawBytes.byteOffset, rawBytes.byteOffset + rawBytes.byteLength,
+  );
+  const feed = await ESPN.fetchFeed({
+    fetchImpl: async () => ({ ok: true, arrayBuffer: async () => exactArrayBuffer }),
+    now: () => new Date(baseFeed.fetchedAt),
+    season: 2026,
+  });
+  assert.equal(feed.contentSha256, crypto.createHash('sha256').update(rawBytes).digest('hex'));
+  assert.equal(feed.contentFetched, true);
+});
+
+test('ESPN injury evidence fetched after kickoff cannot be treated as pregame', () => {
+  const result = ESPN.findPlayerInjury({
+    feed: { ...baseFeed, fetchedAt: '2026-12-20T18:01:00.000Z' },
+    team: 'TB', name: 'Test Player', espnId: '123', kickoffIso,
+  });
+  assert.equal(result.status, 'post_kickoff_retrieval');
+  assert.equal(result.injury, null);
+});
+
+test('ESPN injury evidence from an unapproved publisher URL is rejected', () => {
+  const result = ESPN.findPlayerInjury({
+    feed: { ...baseFeed, sourceUrl: 'https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries.csv' },
+    team: 'TB', name: 'Test Player', espnId: '123', kickoffIso,
+  });
+  assert.equal(result.status, 'unverified_source_provenance');
+  assert.equal(result.injury, null);
+});
+
+test('ESPN source publication cannot occur after its retrieval timestamp', () => {
+  const result = ESPN.findPlayerInjury({
+    feed: { ...baseFeed, feedTimestamp: '2026-12-20T17:59:40.000Z' },
+    team: 'TB', name: 'Test Player', espnId: '123', kickoffIso,
+  });
+  assert.equal(result.status, 'unverified_source_timing');
+  assert.equal(result.injury, null);
+});
+
 test('ESPN evidence strictly before kickoff can be matched', () => {
   const result = ESPN.findPlayerInjury({
     feed: baseFeed, team: 'TB', name: 'Test Player', espnId: '123', kickoffIso,
@@ -68,7 +112,7 @@ test('malformed target kickoff cannot certify ESPN evidence as pregame', () => {
 
 test('ESPN evidence exactly at kickoff is retrospective, not pregame', () => {
   const result = ESPN.findPlayerInjury({
-    feed: { ...baseFeed, feedTimestamp: kickoffIso },
+    feed: { ...baseFeed, feedTimestamp: kickoffIso, fetchedAt: '2026-12-20T18:00:30.000Z' },
     team: 'TB', name: 'Test Player', espnId: '123', kickoffIso,
   });
   assert.equal(result.status, 'post_kickoff_feed');
@@ -76,10 +120,20 @@ test('ESPN evidence exactly at kickoff is retrospective, not pregame', () => {
 
 test('ESPN evidence after kickoff is retrospective, not pregame', () => {
   const result = ESPN.findPlayerInjury({
-    feed: { ...baseFeed, feedTimestamp: '2026-12-20T18:00:01.000Z' },
+    feed: { ...baseFeed, feedTimestamp: '2026-12-20T18:00:01.000Z', fetchedAt: '2026-12-20T18:00:30.000Z' },
     team: 'TB', name: 'Test Player', espnId: '123', kickoffIso,
   });
   assert.equal(result.status, 'post_kickoff_feed');
+});
+
+test('ESPN source timestamps without an explicit timezone are unverified', () => {
+  const feed = { ...baseFeed, feedTimestamp: '2026-12-20T17:59:30.000' };
+  const result = ESPN.findPlayerInjury({ feed, team: 'TB', name: 'Test Player', espnId: '123', kickoffIso });
+  assert.equal(result.status, 'unverified_feed_timestamp');
+  const payload = { season: { year: 2026 }, timestamp: '2026-12-20T17:59:30.000', injuries: [] };
+  assert.throws(() => ESPN.normalizeInjuriesPayload(payload, {
+    fetchedAt: baseFeed.fetchedAt, contentFetched: true, sourceContentSha256: 'd'.repeat(64),
+  }), /valid source timestamp/);
 });
 
 test('missing ESPN feed timestamp fails closed instead of matching a player', () => {
@@ -167,7 +221,23 @@ test('frozen evidence retains both primary and ESPN source decisions for later r
   assert.equal(cutoffAudit.sourceAsOfKickoff, true,
     'all required primary source fixtures must independently satisfy the pregame cutoff: ' +
       JSON.stringify(cutoffAudit));
-  const manifestHash = sha256(Buffer.from(JSON.stringify(normalizeSourceManifest(sourceManifest))));
+
+  const corroborationOnlyManifest = {
+    ...sourceManifest,
+    sources: {
+      ...sourceManifest.sources,
+      injuries: {
+        ...sourceManifest.sources.injuries,
+        sourceId: 'espn', sourceRole: 'corroboration',
+        url: 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries',
+      },
+    },
+  };
+  const corroborationOnlyCutoff = G.modelSourceCutoff(corroborationOnlyManifest, kickoffIso);
+  assert.equal(corroborationOnlyCutoff.sourceAsOfKickoff, false,
+    'a corroborating-only source cannot satisfy a required primary injury feed');
+  assert.ok(corroborationOnlyCutoff.ineligibleRoleSources.includes('injuries'));
+  const manifestHash = sha256(Buffer.from(JSON.stringify(normalizeSourceManifest(sourceManifest, { kickoffIso }))));
   const sourceHash = 'b'.repeat(64);
   const sourceArchiveRef = {
     sha256: sourceHash, bytes: 123,

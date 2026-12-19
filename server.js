@@ -53,18 +53,28 @@ function targetContextForGame(gameId) {
   });
   const eligible = new Set(built.eligibleGameIds);
   const pbpByGame = Object.fromEntries(Object.entries(STATE.PBP_BY_GAME).filter(([id]) => eligible.has(id)));
-  const ftnByGame = Object.fromEntries(Object.entries(STATE.FTN_BY_GAME).filter(([id]) => eligible.has(id)));
   const manifestPath = path.join(__dirname, 'data', 'manifest.json');
   let sourceManifest = null;
   try {
     const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-    sourceManifest = normalizeSourceManifest(manifest);
+    sourceManifest = normalizeSourceManifest(manifest, { kickoffIso: targetGame.kickoff_iso });
   } catch (_) {}
+  const ftnTrusted = G.isSourcePregameEligible(sourceManifest?.sources?.ftn_charting, {
+    category: 'defense_allowance', kickoffIso: targetGame.kickoff_iso,
+  });
+  const ftnByGame = ftnTrusted
+    ? Object.fromEntries(Object.entries(STATE.FTN_BY_GAME).filter(([id]) => eligible.has(id)))
+    : {};
   const sourceCutoff = G.modelSourceCutoff(sourceManifest, targetGame.kickoff_iso);
   built.study.pregameCutoff.modelVersion = process.env.VERCEL_GIT_COMMIT_SHA || process.env.GITHUB_SHA || null;
   built.study.pregameCutoff.sourceManifest = sourceManifest;
   built.study.pregameCutoff.sourceAsOfKickoff = sourceCutoff.sourceAsOfKickoff;
   built.study.pregameCutoff.postKickoffOrUnverifiedSources = sourceCutoff.postKickoffOrUnverifiedSources;
+  built.study.pregameCutoff.ineligibleRoleSources = sourceCutoff.ineligibleRoleSources;
+  built.study.pregameCutoff.excludedSources = sourceCutoff.excludedSources;
+  built.study.pregameCutoff.staleSources = sourceCutoff.staleSources;
+  built.study.pregameCutoff.optionalUntrustedSources = sourceCutoff.optionalUntrustedSources;
+
   const tdContext = built.study.tdDefense ? {
     tdDefense: built.study.tdDefense, teamTendency: built.study.teamTendency,
     redZone: built.study.redZone, leagueAvg: built.study.leagueAvg,
@@ -235,7 +245,7 @@ async function buildPicksForWeek(week) {
     for (const key of Object.keys(universeDiagnostics)) universeDiagnostics[key] += universe.summary[key] || 0;
     if (gameStudy?.pregameCutoff?.sourceAsOfKickoff !== true) {
       rejectionCounts.source_snapshot_not_pregame = (rejectionCounts.source_snapshot_not_pregame || 0) + 1;
-      console.warn(`Skipping ${g.game_id}: one or more model sources were fetched at or after kickoff.`);
+      console.warn(`Skipping ${g.game_id}: one or more required model sources are unverified, excluded, or stale at the target kickoff.`);
       continue;
     }
     const audits = PlayerAudit.auditGameRoster({ roster, study: gameStudy, snapsByGame: targetContext.snapsByGame,

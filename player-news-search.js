@@ -21,7 +21,9 @@ function parseRss(xml) {
     const snippet = xmlText(block, 'description');
     if (!title || !link) continue;
     const timestamp = publishedAt ? Date.parse(publishedAt) : NaN;
-    items.push({ title, url: link, source: source || null, publishedAt: Number.isFinite(timestamp) ? new Date(timestamp).toISOString() : null, snippet });
+    const discoveryPublishedAt = Number.isFinite(timestamp) ? new Date(timestamp).toISOString() : null;
+    items.push({ title, url: link, source: source || null,
+      publishedAt: discoveryPublishedAt, discoveryPublishedAt, snippet });
   }
   return items;
 }
@@ -38,17 +40,27 @@ async function searchPlayerNews({ audit, gameId, kickoffIso, queryIndex = 0, fet
     const xml = await response.text();
     const all = parseRss(xml);
     const kickoff = kickoffIso ? new Date(kickoffIso).getTime() : Infinity;
-    const preKickoff = all.filter(item => item.publishedAt && new Date(item.publishedAt).getTime() < kickoff);
-    const currentSeason = preKickoff.filter(item => new Date(item.publishedAt).getUTCFullYear() === 2026);
-    const results = currentSeason.sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt)).slice(0, 8);
+    const preKickoff = all.filter(item => item.discoveryPublishedAt && new Date(item.discoveryPublishedAt).getTime() < kickoff);
+    const currentSeason = preKickoff.filter(item => new Date(item.discoveryPublishedAt).getUTCFullYear() === 2026);
+    const results = currentSeason.sort((a, b) => new Date(b.discoveryPublishedAt) - new Date(a.discoveryPublishedAt)).slice(0, 8);
     // Fetch a small, bounded number of original publisher pages. RSS headlines
     // and snippets alone are never enough to clear a player.
-    const fetchedSources = await Promise.all(results.slice(0, 3).map(source => Adjudication.fetchArticle(source, { fetchImpl })));
+    const discoveredAt = new Date().toISOString();
+    const fetchedSources = await Promise.all(results.slice(0, 3).map(source => Adjudication.fetchArticle({
+      ...source, teamCode: audit.team, discoveryProvider: 'google_news_rss',
+      discoveryQuery: query, discoveredAt,
+      discoveryPublishedAt: source.discoveryPublishedAt,
+    }, { fetchImpl, kickoffIso })));
     const adjudication = Adjudication.adjudicateSources({ audit, sources: fetchedSources, kickoffIso });
     Adjudication.applyAdjudication(audit, adjudication);
     G.recordSearch({
       gameId, gsisId: audit.gsis_id, query, resultUrl: results[0]?.url || null,
-      sources: adjudication.evidence, publishedAt: results[0]?.publishedAt || null, kickoffIso,
+      sources: adjudication.evidence,
+      publishedAt: null,
+      discoveryProvider: 'google_news_rss',
+      discoveryQuery: query,
+      discoveryPublishedAt: results[0]?.discoveryPublishedAt || null,
+      discoveredAt, kickoffIso,
       accepted: results.length > 0,
       rejectReason: results.length ? null : (all.length ? 'no 2026 pre-kickoff results' : 'no search results'),
     });

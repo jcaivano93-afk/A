@@ -147,6 +147,17 @@ test('provider detection normalizes www subdomains before classifying official t
   assert.equal(api.inferSourceIdFromUrl('https://www.nfl.com/news/inactives'), 'nfl_official');
 });
 
+test('unknown publisher URLs cannot inherit a caller-claimed provider identity', () => {
+  const api = registry();
+  const record = normalize(api, evidence('espn', 'player_identity', { name: 'Player A' }, {
+    sourceUrl: 'https://spoofed.example/player/profile',
+  }));
+  assert.equal(record.sourceId, 'unknown');
+  assert.equal(record.reportedSourceId, 'espn');
+  assert.equal(record.trustStatus, 'untrusted');
+  assert.equal(record.pregameEligible, false);
+});
+
 test('official team evidence must use the verified domain for the claimed club', () => {
   const api = registry();
   assert.equal(api.isTrustedSource('availability', 'team_official',
@@ -333,6 +344,51 @@ test('manifest publisher domain and claimed provider metadata cannot override th
   assert.equal(source.reportedSourceRole, 'corroboration');
   assert.deepEqual(normalizeSourceManifest(manifest), manifest,
     'normalizing an already normalized manifest must be idempotent for stable archive fingerprints');
+});
+
+test('unapproved discovery providers cannot qualify otherwise valid publisher evidence', () => {
+  const api = registry();
+  const record = normalize(api, evidence('espn', 'player_identity', { name: 'Player A' }, {
+    discoveryProvider: 'unapproved_search_vendor',
+    discoveryQuery: 'Player A official roster',
+    discoveredAt: '2026-12-20T17:54:30.000Z',
+    discoveryPublishedAt: '2026-12-20T17:54:00.000Z',
+  }));
+  assert.equal(record.discoveryTimingStatus, 'unapproved_discovery_provider');
+  assert.equal(record.pregameEligible, false);
+});
+
+test('discovery metadata must itself be available before retrieval and kickoff', () => {
+  const api = registry();
+  const valid = normalize(api, evidence('espn', 'player_identity', { name: 'Player A' }, {
+    discoveryProvider: 'google_news_rss', discoveryQuery: 'site:espn.com Player A',
+    discoveredAt: '2026-12-20T17:54:30.000Z',
+    discoveryPublishedAt: '2026-12-20T17:54:00.000Z',
+  }));
+  assert.equal(valid.discoveryTimingStatus, 'pregame_discovered');
+  assert.equal(valid.pregameEligible, true);
+
+  const noAggregatorPublishTime = normalize(api, evidence('espn', 'player_identity', { name: 'Player A' }, {
+    discoveryProvider: 'google_news_rss', discoveryQuery: 'site:espn.com Player A',
+    discoveredAt: '2026-12-20T17:54:30.000Z', publishedAt: pregameIso,
+  }));
+  assert.equal(noAggregatorPublishTime.discoveryPublishedAt, null,
+    'publisher publication time must not be substituted for the discovery provider publication time');
+  assert.equal(noAggregatorPublishTime.pregameEligible, true);
+
+  const missing = normalize(api, evidence('espn', 'player_identity', { name: 'Player A' }, {
+    discoveryProvider: 'google_news_rss', discoveryQuery: 'site:espn.com Player A',
+  }));
+  assert.equal(missing.discoveryTimingStatus, 'unverified_discovery');
+  assert.equal(missing.pregameEligible, false);
+
+  const afterRetrieval = normalize(api, evidence('espn', 'player_identity', { name: 'Player A' }, {
+    discoveryProvider: 'google_news_rss', discoveryQuery: 'site:espn.com Player A',
+    retrievedAt: '2026-12-20T17:54:30.000Z',
+    discoveredAt: '2026-12-20T17:59:30.000Z',
+  }));
+  assert.equal(afterRetrieval.discoveryTimingStatus, 'discovery_after_retrieval');
+  assert.equal(afterRetrieval.pregameEligible, false);
 });
 
 test('source timestamp and retrieval timestamp remain distinct and are never substituted', () => {
