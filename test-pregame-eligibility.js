@@ -30,11 +30,33 @@ const sourceManifest = {
     fetchedAt: '2026-12-20T15:00:00.000Z', rows: 100, bytes: 4096,
   }]])),
 };
+sourceManifest.sources.injuries = {
+  ...sourceManifest.sources.injuries,
+  sourceTimestamp: '2026-12-20T17:15:00.000Z',
+  fetchedAt: '2026-12-20T17:30:00.000Z',
+  retrievedAt: '2026-12-20T17:30:00.000Z',
+};
 const cutoff = G.modelSourceCutoff(sourceManifest, kickoffIso);
 assert.equal(cutoff.sourceAsOfKickoff, true,
   'trusted pre-kickoff core evidence permits cutoff while excluded optional charting is held');
 assert.deepEqual(cutoff.postKickoffOrUnverifiedSources, []);
 assert.deepEqual(cutoff.optionalUntrustedSources, ['ftn_charting']);
+const staleInjuryManifest = {
+  ...sourceManifest,
+  sources: {
+    ...sourceManifest.sources,
+    injuries: {
+      ...sourceManifest.sources.injuries,
+      sourceTimestamp: '2026-12-20T15:00:00.000Z',
+      fetchedAt: '2026-12-20T15:10:00.000Z',
+      retrievedAt: '2026-12-20T15:10:00.000Z',
+    },
+  },
+};
+const staleInjuryCutoff = G.modelSourceCutoff(staleInjuryManifest, kickoffIso);
+assert.equal(staleInjuryCutoff.sourceAsOfKickoff, false,
+  'a pre-kickoff but stale injury feed cannot satisfy the model source cutoff');
+assert.deepEqual(staleInjuryCutoff.staleSources, ['injuries']);
 const lateSourceManifest = { ok: true, sources: { ...sourceManifest.sources,
   pbp: { ...sourceManifest.sources.pbp, fetchedAt: '2026-12-20T19:00:00.000Z' } } };
 const lateCutoff = G.modelSourceCutoff(lateSourceManifest, kickoffIso);
