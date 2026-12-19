@@ -4,6 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const zlib = require('zlib');
+const SourceRegistry = require('./source-registry');
 
 function sha256(buffer) {
   return crypto.createHash('sha256').update(buffer).digest('hex');
@@ -21,18 +22,9 @@ function evidenceClone(value, label) {
   }
 }
 
-function normalizeSourceManifest(manifest) {
-  return {
-    season: manifest?.season ?? null,
-    finishedAt: manifest?.finishedAt ?? null,
-    ok: manifest?.ok === true,
-    sources: Object.fromEntries(Object.entries(manifest?.sources || {}).map(([name, source]) => [name, {
-      fetchedAt: source.fetchedAt ?? null, feedTimestamp: source.feedTimestamp ?? null,
-      rows: source.rows ?? null, bytes: source.bytes ?? null, url: source.url ?? null,
-    }])),
-  };
+function normalizeSourceManifest(manifest, options = {}) {
+  return SourceRegistry.normalizeSourceManifest(manifest, options);
 }
-
 async function buildSourceArchiveReference({ file, sourceManifest }) {
   if (!file || !sourceManifest || sourceManifest.ok !== true || !fs.existsSync(file)) {
     throw new Error('A validated immutable source-data archive is required before freezing.');
