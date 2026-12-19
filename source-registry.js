@@ -404,7 +404,7 @@ function normalizeSourceManifest(manifest, options = {}) {
       ...source,
       reportedSourceId: source.reportedSourceId || source.sourceId || null,
       reportedSourceRole: source.reportedSourceRole || source.sourceRole || null,
-      reportedDomain: source.reportedDomain || source.domain || null,
+      reportedDomain: source.reportedDomain ?? (source.domain && source.domain !== sourceDomain ? source.domain : null),
       sourceId,
       category,
       sourceRole: normalizedRecord.sourceRole,
