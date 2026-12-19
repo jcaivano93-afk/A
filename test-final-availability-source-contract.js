@@ -89,8 +89,7 @@ assert.equal(uncovered.eligible, false);
 const noEspnIdentity = validateEspnFinalAvailability({ feed: validFeed, manifestSource: manifest(validFeed),
   player: { ...player, espn_id: null },
   game: { week: 16, season: 2026, home_team: 'TB', away_team: 'NO', kickoff_iso: kickoffIso }, now });
-assert.equal(noEspnIdentity.status, 'questionable', 'unique exact name plus team can identify a listed ESPN injury when ESPN athlete ID is unavailable');
+assert.equal(noEspnIdentity.status, 'unknown', 'missing ESPN athlete ID cannot establish independent player identity');
 assert.equal(noEspnIdentity.eligible, false);
-assert.equal(noEspnIdentity.source.matchedBy, 'unique_exact_name_and_team');
 
 console.log('PASS final ESPN availability source contract fail-closed cases');
