@@ -86,6 +86,30 @@ test('pregame evidence archive rejects an unverified or mismatched target cutoff
   }), /exact, verified target-game cutoff/);
 });
 
+test('pregame evidence archive cannot trust a caller-supplied cutoff boolean for nflverse feeds', () => {
+  const names = ['stats_player', 'pbp', 'snap_counts', 'schedules', 'weekly_rosters',
+    'depth_charts', 'injuries', 'players'];
+  const sourceManifest = {
+    ok: true,
+    sources: Object.fromEntries(names.map(name => [name, {
+      url: 'https://github.com/nflverse/nflverse-data/releases/download/' + name + '/data.csv.gz',
+      fetchedAt: '2026-12-20T15:00:00.000Z',
+      rows: 10,
+    }])),
+  };
+  assert.throws(() => buildPregameEvidence({
+    gameId: 'target', game: { game_id: 'target', week: 15, kickoff_iso: '2026-12-20T18:00:00Z' },
+    targetContext: { study: { pregameCutoff: {
+      targetGameId: 'target', targetKickoffIso: '2026-12-20T18:00:00Z',
+      sourceAsOfKickoff: true, sourceManifest,
+    } } },
+    targetStudy: { pregameCutoff: {
+      targetGameId: 'target', targetKickoffIso: '2026-12-20T18:00:00Z',
+      sourceAsOfKickoff: true, sourceManifest,
+    } },
+  }), /exact, verified target-game cutoff/);
+});
+
 test('shared source archive reference hashes deterministic source bytes and manifest', async () => {
   const outputDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gridiron-source-'));
   try {
