@@ -163,7 +163,7 @@ test('weekly nflverse roster rows cannot establish official inactive identity wi
     team: 'ATL', season: 2026, week: 15, status: 'ACT' }];
   const result = reconcile({ report: baseReport, game, player, rosterRows: legacyRows });
   assert.equal(result.status, 'unknown');
-  assert.equal(result.evidenceStatus, 'independent_player_identity_unverified');
+  assert.equal(result.evidenceStatus, 'invalid_or_stale_independent_roster_source');
 });
 
 test('stale ESPN roster evidence cannot confirm either inactive identity or active-list omission', () => {
@@ -175,15 +175,16 @@ test('stale ESPN roster evidence cannot confirm either inactive identity or acti
   assert.equal(result.evidenceStatus, 'invalid_or_stale_independent_roster_source');
 });
 
-test('conflicting ESPN athlete ID or ambiguous registry crosswalk cannot be resolved by name alone', () => {
-  for (const row of [
-    { ...rosterRows[0], espn_id: 'different-espn-id' },
-    { ...rosterRows[0], identityMappingStatus: 'ambiguous_registry_crosswalk' },
-  ]) {
-    const result = reconcile({ report: baseReport, game, player, rosterRows: [row] });
-    assert.equal(result.status, 'unknown');
-    assert.equal(result.evidenceStatus, 'roster_identity_mismatch');
-  }
+test('conflicting ESPN athlete ID or legacy ambiguous crosswalk cannot be resolved by name alone', () => {
+  const wrongId = reconcile({ report: baseReport, game, player,
+    rosterRows: [{ ...rosterRows[0], espn_id: 'different-espn-id' }] });
+  assert.equal(wrongId.status, 'unknown');
+  assert.equal(wrongId.evidenceStatus, 'independent_player_identity_unverified');
+
+  const legacyAmbiguous = reconcile({ report: baseReport, game, player,
+    rosterRows: [{ ...rosterRows[0], identityMappingStatus: 'ambiguous_registry_crosswalk' }] });
+  assert.equal(legacyAmbiguous.status, 'unknown');
+  assert.equal(legacyAmbiguous.evidenceStatus, 'roster_identity_mismatch');
 });
 
 test('official omission cannot silently erase conflicting primary injury out status', () => {
