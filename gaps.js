@@ -124,14 +124,25 @@ function modelSourceCutoff(sourceManifest, kickoffIso) {
     !['primary', 'fallback'].includes(normalized.sources?.[name]?.sourceRole));
   const excludedSources = required.filter(name =>
     normalized.sources?.[name]?.trustStatus === 'excluded');
+  const kickoffMs = SourceRegistry.parseIsoTimestamp(kickoffIso);
+  const staleSources = required.filter(name => {
+    const retrievedAt = normalized.sources?.[name]?.retrievedAt ||
+      normalized.sources?.[name]?.fetchedAt || null;
+    const retrievedMs = SourceRegistry.parseIsoTimestamp(retrievedAt);
+    const maxAgeMs = (STALE_HOURS[name] || 24) * 3600000;
+    return !Number.isFinite(kickoffMs) || !Number.isFinite(retrievedMs) ||
+      retrievedMs > kickoffMs || kickoffMs - retrievedMs > maxAgeMs;
+  });
   const optionalUntrustedSources = optional.filter(name =>
     normalized.sources?.[name] && normalized.sources[name].pregameEligible !== true);
   return {
     sourceAsOfKickoff: Boolean(normalized.ok === true &&
-      postKickoffOrUnverifiedSources.length === 0 && ineligibleRoleSources.length === 0),
+      postKickoffOrUnverifiedSources.length === 0 && ineligibleRoleSources.length === 0 &&
+      staleSources.length === 0),
     postKickoffOrUnverifiedSources,
     ineligibleRoleSources,
     excludedSources,
+    staleSources,
     optionalUntrustedSources,
   };
 }
