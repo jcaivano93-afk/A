@@ -158,7 +158,7 @@ async function verifyGameDaySearchLogSeparatesPublisherAndDiscoveryTimes() {
   const now = Date.now();
   const kickoff = new Date(now + 30 * 60 * 1000).toISOString();
   const publisherTime = new Date(now - 10 * 60 * 1000).toISOString();
-  const discoveryTime = new Date(now - 5 * 60 * 1000).toISOString();
+  const discoveryTime = new Date(Math.floor((now - 5 * 60 * 1000) / 1000) * 1000).toISOString();
   const rss = `<rss><channel><item>
     <title>Falcons vs. Buccaneers Week 15 inactives</title>
     <link>https://www.nfl.com/news/week-15-inactives</link>
