@@ -124,8 +124,6 @@ function validateEspnFinalAvailability({ feed, manifestSource, player, game, now
 
 function adjudicateFinalAvailability({ espnDecision, existingInjury = {}, existingReviewRequired = false,
   existingHardOut = false, officialInactive = null } = {}) {
-  const officialConfirmedInactive = officialInactive?.status === 'out' &&
-    officialInactive?.evidenceStatus === 'verified_official_inactive';
   const sourceConflict = /conflict/i.test(String(officialInactive?.reason || '')) ||
     (Array.isArray(officialInactive?.conflicts) && officialInactive.conflicts.length > 0);
   const rosterSource = officialInactive?.rosterSource;
@@ -153,8 +151,7 @@ function adjudicateFinalAvailability({ espnDecision, existingInjury = {}, existi
     Number.isFinite(Date.parse(identity?.sources?.nfl?.fetchedAt || '')) &&
     Number.isFinite(Date.parse(identity?.sources?.espn?.fetchedAt || '')) &&
     Number.isFinite(Date.parse(identity?.sources?.gsis?.provenance?.fetchedAt || ''));
-  const officialRosterConfirmedActive = officialInactive?.status === 'active' &&
-    officialInactive?.evidenceStatus === 'verified_official_not_listed' &&
+  const officialRosterIdentityAndSourceVerified =
     rosterSource?.source === 'ESPN NFL team roster API' &&
     rosterSource?.identityMappingStatus === 'verified_independent_name_dob_team' &&
     independentIdentityVerified &&
@@ -164,7 +161,13 @@ function adjudicateFinalAvailability({ espnDecision, existingInjury = {}, existi
     rosterUrl?.pathname === `/apis/site/v2/sports/football/nfl/teams/${rosterTeamId}/roster` &&
     rosterUrl?.searchParams.get('limit') === '500' &&
     Number.isFinite(rosterSourceAt) && Number.isFinite(rosterFetchedAt) &&
-    rosterSourceAt <= rosterFetchedAt + 60000; 
+    rosterSourceAt <= rosterFetchedAt + 60000;
+  const officialConfirmedInactive = officialInactive?.status === 'out' &&
+    officialInactive?.evidenceStatus === 'verified_official_inactive' &&
+    officialRosterIdentityAndSourceVerified;
+  const officialRosterConfirmedActive = officialInactive?.status === 'active' &&
+    officialInactive?.evidenceStatus === 'verified_official_not_listed' &&
+    officialRosterIdentityAndSourceVerified; 
   const espnRosterConflict = officialRosterConfirmedActive && espnDecision?.status === 'out';
   const primaryReportStatus = String(existingInjury.report || '').toLowerCase().replace(/[ _-]+/g, ' ').trim();
   const doubtfulHold = primaryReportStatus === 'doubtful' ||
