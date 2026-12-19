@@ -329,11 +329,34 @@ function reconcileOfficialInactiveReport({ report, game, player, rosterRows = []
     return unknown('scope_mismatch', { reviewRequired: true });
   }
   const name = normalizeName(player?.name || player?.full_name);
-  if (!name) return unknown('missing_player_identity', { reviewRequired: true });
+  const gsisId = String(player?.gsis_id || '').trim();
+  const espnId = String(player?.espn_id || '').trim();
+  if (!name || !gsisId || !espnId) {
+    return unknown('missing_player_identity', { reviewRequired: true });
+  }
 
-  const candidates = (rosterRows || []).filter(row =>
+  const namedRows = (rosterRows || []).filter(row =>
     Number(row.season) === 2026 && Number(row.week) === week &&
     canonicalTeam(row.team) === team && normalizeName(row.full_name || row.name) === name);
+  const validRosterSource = row => {
+    let parsed;
+    try { parsed = new URL(row.sourceUrl || ''); } catch { return false; }
+    const sourceTimestamp = Date.parse(row.sourceTimestamp || '');
+    const fetchedAt = Date.parse(row.fetchedAt || '');
+    const expectedPath = `/apis/site/v2/sports/football/nfl/teams/${String(row.sourceTeamId || '')}/roster`;
+    return row.source === 'ESPN NFL team roster API' &&
+      parsed.protocol === 'https:' && parsed.hostname === 'site.api.espn.com' &&
+      parsed.pathname === expectedPath && parsed.searchParams.get('limit') === '500' &&
+      row.sourceTeam === team && canonicalTeam(row.sourceTeam) === team &&
+      String(row.sourceTeamId || '').trim() !== '' &&
+      Number.isFinite(sourceTimestamp) && Number.isFinite(fetchedAt) &&
+      sourceTimestamp <= fetchedAt + 60000 && sourceTimestamp < kickoff && fetchedAt < kickoff &&
+      kickoff - sourceTimestamp <= SEARCH_LEAD_MS && kickoff - fetchedAt <= SEARCH_LEAD_MS;
+  };
+  if (namedRows.some(row => !validRosterSource(row))) {
+    return unknown('invalid_or_stale_independent_roster_source', { reviewRequired: true });
+  }
+  const candidates = namedRows;
   const listedInactiveForTeam = Array.isArray(report.inactiveByTeam[team]) &&
     report.inactiveByTeam[team].some(value => normalizeName(value) === name);
   // NFL.com lists names, not GSIS IDs. A supplied player ID cannot disambiguate
@@ -341,18 +364,17 @@ function reconcileOfficialInactiveReport({ report, game, player, rosterRows = []
   if (listedInactiveForTeam && candidates.length > 1) {
     return unknown('ambiguous_player_match', { reviewRequired: true });
   }
-  let identityRows = candidates;
-  if (player?.gsis_id) {
-    identityRows = candidates.filter(row => String(row.gsis_id || '') === String(player.gsis_id));
-  }
-  if (identityRows.length > 1 || (!player?.gsis_id && candidates.length > 1)) {
+  const identityRows = candidates.filter(row => String(row.gsis_id || '') === gsisId &&
+    String(row.espn_id || '') === espnId && row.identityMappingStatus === 'unique_registry_crosswalk');
+  if (candidates.length > 1 || identityRows.length > 1) {
     return unknown('ambiguous_player_match', { reviewRequired: true });
   }
   const roster = identityRows[0];
   if (!roster) {
     return unknown('missing_roster_identity', { reviewRequired: true });
   }
-  if (player?.gsis_id && String(roster.gsis_id || '') !== String(player.gsis_id)) {
+  if (String(roster.gsis_id || '') !== gsisId || String(roster.espn_id || '') !== espnId ||
+      roster.identityMappingStatus !== 'unique_registry_crosswalk') {
     return unknown('roster_identity_mismatch', { reviewRequired: true });
   }
 
@@ -368,16 +390,24 @@ function reconcileOfficialInactiveReport({ report, game, player, rosterRows = []
     return {
       status: 'out', evidenceStatus: 'verified_official_inactive',
       reviewRequired: conflicts.length > 0, conflicts,
-      matchedBy: player?.gsis_id ? 'gsis_roster_name' : 'unique_roster_name',
+      matchedBy: 'espn_athlete_id_name_and_team_crosschecked_to_gsis',
       rosterStatus: String(roster.status || '').toUpperCase() || null,
+      rosterSource: { source: roster.source, sourceUrl: roster.sourceUrl,
+        sourceTimestamp: roster.sourceTimestamp, fetchedAt: roster.fetchedAt,
+        espnId: roster.espn_id, team: roster.sourceTeam, teamId: roster.sourceTeamId,
+        rosterGroup: roster.rosterGroup, identityMappingStatus: roster.identityMappingStatus },
       ...provenance,
     };
   }
 
   if (primaryStatus === 'doubtful') {
     return { status: 'out', evidenceStatus: 'primary_doubtful', reviewRequired: false,
-      conflicts, matchedBy: player?.gsis_id ? 'gsis_roster_name' : 'unique_roster_name',
-      rosterStatus: String(roster.status || '').toUpperCase() || null, ...provenance };
+      conflicts, matchedBy: 'espn_athlete_id_name_and_team_crosschecked_to_gsis',
+      rosterStatus: String(roster.status || '').toUpperCase() || null,
+      rosterSource: { source: roster.source, sourceUrl: roster.sourceUrl,
+        sourceTimestamp: roster.sourceTimestamp, fetchedAt: roster.fetchedAt,
+        espnId: roster.espn_id, team: roster.sourceTeam, teamId: roster.sourceTeamId,
+        rosterGroup: roster.rosterGroup, identityMappingStatus: roster.identityMappingStatus }, ...provenance };
   }
   if (primaryStatus === 'out') {
     conflicts.push({ source: primaryAvailability.source || 'primary_availability', status: 'out',
@@ -400,8 +430,11 @@ function reconcileOfficialInactiveReport({ report, game, player, rosterRows = []
     // Official roster presence does not resolve missing or questionable medical
     // evidence. Keep those states held for individual verification.
     reviewRequired: ['unknown', 'questionable'].includes(primaryStatus), conflicts,
-    matchedBy: player?.gsis_id ? 'gsis_roster_name' : 'unique_roster_name',
-    rosterStatus, ...provenance,
+    matchedBy: 'espn_athlete_id_name_and_team_crosschecked_to_gsis',
+    rosterStatus, rosterSource: { source: roster.source, sourceUrl: roster.sourceUrl,
+      sourceTimestamp: roster.sourceTimestamp, fetchedAt: roster.fetchedAt,
+      espnId: roster.espn_id, team: roster.sourceTeam, teamId: roster.sourceTeamId,
+      rosterGroup: roster.rosterGroup, identityMappingStatus: roster.identityMappingStatus }, ...provenance,
   };
 }
 
@@ -410,7 +443,7 @@ function applyOfficialInactiveReport({ audits = [], rosterRows = [], report, gam
   for (const audit of audits) {
     const result = reconcileOfficialInactiveReport({
       report, game: { ...game, week: game?.week, kickoffIso: kickoffIso || game?.kickoff_iso || game?.kickoffIso },
-      player: { gsis_id: audit.gsis_id, name: audit.name, team: audit.team },
+      player: { gsis_id: audit.gsis_id, espn_id: audit.espn_id, name: audit.name, team: audit.team },
       rosterRows, primaryAvailability: audit.injury, sourceArtifactBytes,
     });
     audit.gameDayAvailability = result;
