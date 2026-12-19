@@ -10,10 +10,26 @@ const SOURCE_HTML = '<html><head><link rel="canonical" href="https://www.nfl.com
 const SOURCE_BYTES = Buffer.from(SOURCE_HTML);
 const SOURCE_SHA256 = require('node:crypto').createHash('sha256').update(SOURCE_BYTES).digest('hex');
 
+function identityEvidenceFor(player, row) {
+  if (!player?.gsis_id || !player?.espn_id || !row) return null;
+  const slug = String(player.name || player.full_name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  return { status: 'verified', eligible: true, gsisId: String(player.gsis_id), espnId: String(player.espn_id),
+    name: String(player.name || player.full_name || '').toLowerCase(), dateOfBirth: '1999-05-01',
+    team: String(player.team || '').toUpperCase(), matchedBy: 'exact_normalized_name_date_of_birth_and_team',
+    sources: {
+      nfl: { url: 'https://www.nfl.com/players/' + slug + '/', fetchedAt: '2026-12-20T16:59:00.000Z' },
+      espn: { url: row.sourceUrl, fetchedAt: row.fetchedAt, sourceTimestamp: row.sourceTimestamp, espnId: row.espn_id },
+      gsis: { provenance: { url: 'https://github.com/nflverse/nflverse-data/releases/download/players/players.csv',
+        fetchedAt: '2026-12-20T16:00:00.000Z' } },
+    } };
+}
 function reconcile(input) {
   assert.equal(typeof GameDay.reconcileOfficialInactiveReport, 'function',
     'official inactive reconciliation must be isolated in the actual game-day ingestion module');
-  return GameDay.reconcileOfficialInactiveReport({ sourceArtifactBytes: SOURCE_BYTES, ...input });
+  const row = (input.rosterRows || []).find(x => String(x.gsis_id || '') === String(input.player?.gsis_id || '') &&
+    String(x.espn_id || '') === String(input.player?.espn_id || ''));
+  return GameDay.reconcileOfficialInactiveReport({ sourceArtifactBytes: SOURCE_BYTES,
+    identityEvidence: input.identityEvidence || identityEvidenceFor(input.player, row), ...input });
 }
 
 const kickoffIso = '2026-12-20T18:00:00.000Z';
@@ -46,13 +62,15 @@ baseReport.reportSha256 = GameDay.computeOfficialInactiveReportSha256(baseReport
 const game = { gameId: 'game-1', week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso };
 function espnRosterRow({ gsis_id, espn_id, full_name, team = 'ATL', status = 'ACT' }) {
   const teamId = team === 'ATL' ? '1' : '27';
-  return { gsis_id, espn_id, full_name, team, season: 2026, week: 15, status,
+  const row = { gsis_id, espn_id, full_name, team, season: 2026, week: 15, status,
     rosterGroup: status === 'ACT' ? 'offense' : 'injuredReserveOrOut',
-    identityMappingStatus: 'unique_registry_crosswalk',
+    identityMappingStatus: 'verified_independent_name_dob_team',
     source: 'ESPN NFL team roster API',
     sourceUrl: `https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/${teamId}/roster?limit=500`,
     sourceTimestamp: '2026-12-20T16:59:00.000Z', fetchedAt: '2026-12-20T17:00:00.000Z',
     sourceTeamId: teamId, sourceTeam: team };
+  row.identityEvidence = identityEvidenceFor({ gsis_id, espn_id, name: full_name, team }, row);
+  return row;
 }
 const player = { gsis_id: 'gsis-10', espn_id: 'espn-10', name: 'Drake London', team: 'ATL' };
 const rosterRows = [espnRosterRow({ gsis_id: 'gsis-10', espn_id: 'espn-10', full_name: 'Drake London' })];
@@ -61,7 +79,7 @@ test('explicit official inactive listing is verified through the ESPN roster cro
   const result = reconcile({ report: baseReport, game, player, rosterRows });
   assert.equal(result.status, 'out');
   assert.equal(result.evidenceStatus, 'verified_official_inactive');
-  assert.equal(result.matchedBy, 'espn_athlete_id_name_and_team_crosschecked_to_gsis');
+  assert.equal(result.matchedBy, 'independent_nfl_espn_gsis_name_dob_team_match');
   assert.equal(result.sourceUrl, baseReport.url);
   assert.equal(result.sourceSha256, baseReport.sourceSha256);
 });
