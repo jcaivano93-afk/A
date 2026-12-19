@@ -131,9 +131,12 @@ test('a claimed provider label cannot override the actual publisher URL', () => 
 test('official team evidence must use the verified domain for the claimed club', () => {
   const api = registry();
   assert.equal(api.isTrustedSource('availability', 'team_official',
-    'https://www.buccaneers.com/news/player-availability'), true);
+    'https://www.buccaneers.com/news/player-availability', { targetTeamCode: 'TB' }), true);
   assert.equal(api.isTrustedSource('availability', 'team_official',
-    'https://www.buccaneers.com.evil.example/news/player-availability'), false);
+    'https://www.buccaneers.com/news/player-availability'), false,
+    'a team domain without a target-team identity is not scoped evidence');
+  assert.equal(api.isTrustedSource('availability', 'team_official',
+    'https://www.buccaneers.com.evil.example/news/player-availability', { targetTeamCode: 'TB' }), false);
 });
 
 test('official team evidence must match the target team, not merely any official team domain', () => {
