@@ -1,0 +1,84 @@
+'use strict';
+
+const assert = require('node:assert/strict');
+const { validateEspnFinalAvailability } = require('./final-availability-source-contract');
+
+const now = Date.parse('2026-12-19T18:00:00.000Z');
+const kickoffIso = '2026-12-19T18:30:00.000Z';
+const player = { gsis_id: 'GSIS-1', espn_id: 'ESPN-101', name: 'Test Player', team: 'TB' };
+function feed({ feedTimestamp = '2026-12-19T17:40:00.000Z',
+  fetchedAt = '2026-12-19T17:45:00.000Z', entries = [], teamsOverride } = {}) {
+  const teams = Array.from({ length: 32 }, (_, i) => ({
+    abbreviation: require('./espn-injuries').TEAM_ABBREVIATIONS[i],
+    injuries: [], coverageStatus: 'no_reported_injury_entries',
+  }));
+  const tb = teams.find(row => row.abbreviation === 'TB');
+  tb.injuries = entries;
+  tb.coverageStatus = entries.length ? 'injury_entries_reported' : 'no_reported_injury_entries';
+  return {
+    source: 'ESPN NFL injuries API',
+    sourceUrl: 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries',
+    season: 2026, feedTimestamp, fetchedAt, teamCount: 32, teams: teamsOverride || teams,
+  };
+}
+function entry(athleteId, status) {
+  return { athleteId, name: 'Test Player', status, statusCategory: require('./espn-injuries').classifyStatus(status) };
+}
+
+const validFeed = feed({ entries: [entry('ESPN-101', 'Questionable')] });
+const questionable = validateEspnFinalAvailability({ feed: validFeed, player, game: { week: 16, season: 2026,
+  home_team: 'TB', away_team: 'NO', kickoff_iso: kickoffIso }, now });
+assert.equal(questionable.status, 'questionable');
+assert.equal(questionable.eligible, false);
+assert.equal(questionable.source.source, 'ESPN NFL injuries API');
+assert.equal(questionable.source.feedTimestamp, validFeed.feedTimestamp);
+assert.equal(questionable.source.fetchedAt, validFeed.fetchedAt);
+
+const absent = validateEspnFinalAvailability({ feed: feed(), player,
+  game: { week: 16, season: 2026, home_team: 'TB', away_team: 'NO', kickoff_iso: kickoffIso }, now });
+assert.equal(absent.status, 'unknown', 'absence from an injury feed is not proof of availability');
+assert.equal(absent.eligible, false);
+
+for (const [label, staleFeed] of [
+  ['stale fetch', feed({ fetchedAt: '2026-12-19T16:59:59.000Z' })],
+  ['post-kickoff feed', feed({ feedTimestamp: '2026-12-19T18:31:00.000Z', fetchedAt: '2026-12-19T18:32:00.000Z' })],
+  ['future fetch', feed({ fetchedAt: '2026-12-19T18:02:00.000Z' })],
+]) {
+  const result = validateEspnFinalAvailability({ feed: staleFeed, player,
+    game: { week: 16, season: 2026, home_team: 'TB', away_team: 'NO', kickoff_iso: kickoffIso }, now });
+  assert.equal(result.status, 'unknown', label);
+  assert.equal(result.eligible, false, label);
+}
+
+for (const [label, entries] of [
+  ['duplicate ESPN identity', [entry('ESPN-101', 'Questionable'), entry('ESPN-101', 'Out')]],
+  ['wrong ESPN identity', [entry('ESPN-999', 'Out')]],
+]) {
+  const result = validateEspnFinalAvailability({ feed: feed({ entries }), player,
+    game: { week: 16, season: 2026, home_team: 'TB', away_team: 'NO', kickoff_iso: kickoffIso }, now });
+  assert.equal(result.status, 'unknown', label);
+  assert.equal(result.eligible, false, label);
+}
+
+for (const [rawStatus, expected] of [['Out', 'out'], ['Doubtful', 'out'], ['Questionable', 'questionable']]) {
+  const result = validateEspnFinalAvailability({ feed: feed({ entries: [entry('ESPN-101', rawStatus)] }), player,
+    game: { week: 16, season: 2026, home_team: 'TB', away_team: 'NO', kickoff_iso: kickoffIso }, now });
+  assert.equal(result.status, expected, rawStatus);
+  assert.equal(result.eligible, false, rawStatus);
+}
+
+const malformedCoverage = feed();
+malformedCoverage.teams = malformedCoverage.teams.filter(row => row.abbreviation !== 'TB');
+malformedCoverage.teamCount = 31;
+const uncovered = validateEspnFinalAvailability({ feed: malformedCoverage, player,
+  game: { week: 16, season: 2026, home_team: 'TB', away_team: 'NO', kickoff_iso: kickoffIso }, now });
+assert.equal(uncovered.status, 'unknown');
+assert.equal(uncovered.eligible, false);
+
+const noEspnIdentity = validateEspnFinalAvailability({ feed: validFeed,
+  player: { ...player, espn_id: null },
+  game: { week: 16, season: 2026, home_team: 'TB', away_team: 'NO', kickoff_iso: kickoffIso }, now });
+assert.equal(noEspnIdentity.status, 'unknown');
+assert.equal(noEspnIdentity.eligible, false);
+
+console.log('PASS final ESPN availability source contract fail-closed cases');
