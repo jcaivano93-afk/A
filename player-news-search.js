@@ -56,8 +56,9 @@ async function searchPlayerNews({ audit, gameId, kickoffIso, queryIndex = 0, fet
     G.recordSearch({
       gameId, gsisId: audit.gsis_id, query, resultUrl: results[0]?.url || null,
       sources: adjudication.evidence,
-      publishedAt: results[0]?.discoveryPublishedAt || null,
+      publishedAt: null,
       discoveryProvider: 'google_news_rss',
+      discoveryQuery: query,
       discoveryPublishedAt: results[0]?.discoveryPublishedAt || null,
       discoveredAt, kickoffIso,
       accepted: results.length > 0,
