@@ -2,6 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 const TdCtx = require('./td-context');
+const { normalizeNoPlayStatus } = require('./no-play-evidence');
 
 const STATE_FILE = path.join(__dirname, 'study-state.json');
 const HALF_LIFE = 6, HALF_LIFE_ROLE = 3, SHRINK_K = 5, ROLE_DELTA = 0.20, TRUST_PRIOR = 0.5, TRUST_STRENGTH = 4, TREND_REL = 0.05;
@@ -525,6 +526,7 @@ function buildLongestPlayTendencies({ players, pbp, cutoffWeek }) {
   const rushCounts = new Map(), completionCounts = new Map();
   const rushYardCounts = new Map(), completionYardCounts = new Map();
   const rushUnknownNoPlayCounts = new Map();
+  const pbpGameIds = new Set((pbp || []).map(play => String(play?.game_id || '')).filter(Boolean));
   for (const play of pbp || []) {
     if (!play || Number(play.week) > cutoffWeek || !play.game_id) continue;
     const isKneel = Number(play.qb_kneel) === 1 || play.play_type === 'qb_kneel';
@@ -533,11 +535,12 @@ function buildLongestPlayTendencies({ players, pbp, cutoffWeek }) {
     const isTwoPointAttempt = Number(play.two_point_attempt) === 1;
     const isRushAttempt = isKneel || (!isTwoPointAttempt && (hasRushAttemptFlag
       ? Number(play.rush_attempt) === 1 : play.play_type === 'run'));
-    if (Number(play.no_play) === 1 || play.play_type === 'no_play') continue;
+    const noPlayStatus = normalizeNoPlayStatus(play.no_play);
+    if (noPlayStatus === 1 || play.play_type === 'no_play') continue;
     if (runner && isRushAttempt) {
       const key = `${runner}|${play.game_id}`;
       rushCounts.set(key, (rushCounts.get(key) || 0) + 1);
-      if (play.no_play == null || play.no_play === '' || ![0, 1].includes(Number(play.no_play))) {
+      if (noPlayStatus == null) {
         rushUnknownNoPlayCounts.set(key, (rushUnknownNoPlayCounts.get(key) || 0) + 1);
       }
       const yards = play.yards_gained;
@@ -567,6 +570,7 @@ function buildLongestPlayTendencies({ players, pbp, cutoffWeek }) {
       const knownYards = yardCounts.get(key) || 0;
       if (expected == null || expected === '' || !Number.isFinite(Number(expected))) return null;
       if (Number(expected) === 0 && observed === 0) {
+        if (!pbpGameIds.has(String(game.game_id))) return null;
         valueByGame.set(game.game_id, 0);
         verifiedValueByGame.set(game.game_id, 0);
         return { week: Number(game.week), value: 0 };
@@ -590,9 +594,10 @@ function buildLongestPlayTendencies({ players, pbp, cutoffWeek }) {
     const weighted = total ? series.reduce((a,v,i) => a+v*weights[i],0)/total : avg;
     const last5Games = games.slice(-5);
     const last5 = last5Games.map(game => valueByGame.has(game.game_id) ? valueByGame.get(game.game_id) : null);
-    const verifiedLast5 = last5Games.map(game => verifiedValueByGame.has(game.game_id) ? verifiedValueByGame.get(game.game_id) : null);
+    const verifiedLast5 = last5Games
+      .map(game => verifiedValueByGame.has(game.game_id) ? verifiedValueByGame.get(game.game_id) : null)
+      .filter(value => value != null);
     const recentValues = last5.filter(value => value != null);
-    const verifiedRecentValues = verifiedLast5.filter(value => value != null);
     const last5Complete = last5Games.length === 5 && recentValues.length === 5;
     const last5Mean = mean(recentValues);
     const slope = last5Complete ? linregSlope(recentValues) : null;
