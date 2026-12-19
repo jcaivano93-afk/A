@@ -52,10 +52,13 @@ A source timestamp and retrieval timestamp are different facts. Neither may sile
 
 For a target kickoff:
 
-- A valid source timestamp strictly before kickoff may be considered pregame evidence, subject to source trust and content verification.
+- A valid source timestamp strictly before kickoff is necessary for pregame evidence, subject to source trust and content verification.
+- For blind prospective replay, the source must also have been retrieved by kickoff. A page first discovered or fetched after kickoff may be retained as historical context, but it was not available to the model at the cutoff and cannot support that pregame decision.
 - A timestamp exactly at kickoff or after kickoff is retrospective only.
 - A missing, malformed, or unparseable source timestamp is unverified and cannot support a pregame decision.
+- A missing or malformed retrieval timestamp also fails closed for prospective availability.
 - Retrieval time must be recorded separately; the system must not fabricate a source timestamp from retrieval time.
+- Google News RSS or search-result publication time is discovery metadata. It must not be substituted for the timestamp verified on the original publisher page.
 
 ## 5. Verification, conflicts, and fallback
 
