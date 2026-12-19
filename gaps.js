@@ -140,14 +140,31 @@ function validateRefreshEvidence(result, { kickoffIso, targetWeek, now = Date.no
   if (!Number.isInteger(Number(targetWeek)) || Number(result.targetWeek) !== Number(targetWeek)) throw new Error('Refresh evidence does not identify the target game week.');
   if (!result.rosterSource || !result.rosterUrl) throw new Error('Weekly-roster refresh evidence is missing its source identity.');
   if (!Number.isFinite(Number(result.rosterRows)) || Number(result.rosterRows) <= 0) throw new Error('No weekly roster rows cover the target game week.');
+  const validateRefreshSourceRole = (label, category, sourceId, sourceUrl, fallbackReason, unavailablePrimarySourceId) => {
+    if (!SourceRegistry.isTrustedSource(category, sourceId, sourceUrl)) {
+      throw new Error(label + ' refresh uses an untrusted or excluded source.');
+    }
+    const policy = SourceRegistry.getSourcePolicy(category);
+    if (policy.primarySources.includes(sourceId)) {
+      return { sourceRole: 'primary', fallbackReason: null, unavailablePrimarySourceId: null };
+    }
+    const primaryId = String(unavailablePrimarySourceId || '').trim();
+    const reason = String(fallbackReason || '').trim();
+    if (policy.fallbackSources.includes(sourceId) && reason && policy.primarySources.includes(primaryId)) {
+      return { sourceRole: 'fallback', fallbackReason: reason, unavailablePrimarySourceId: primaryId };
+    }
+    throw new Error(label + ' refresh source is not primary and has no explicit approved fallback reason.');
+  };
   const injurySourceId = SourceRegistry.inferSourceIdFromUrl(result.url);
-  if (!SourceRegistry.isTrustedSource('availability', injurySourceId, result.url)) {
-    throw new Error('Injury refresh uses an untrusted or excluded source.');
-  }
+  const injurySourceRole = validateRefreshSourceRole(
+    'Injury', 'availability', injurySourceId, result.url,
+    result.injuryFallbackReason, result.injuryUnavailablePrimarySourceId,
+  );
   const rosterSourceId = SourceRegistry.inferSourceIdFromUrl(result.rosterUrl);
-  if (!SourceRegistry.isTrustedSource('player_identity', rosterSourceId, result.rosterUrl)) {
-    throw new Error('Weekly roster refresh uses an untrusted or excluded source.');
-  }
+  const rosterSourceRole = validateRefreshSourceRole(
+    'Weekly roster', 'player_identity', rosterSourceId, result.rosterUrl,
+    result.rosterFallbackReason, result.rosterUnavailablePrimarySourceId,
+  );
   const injuryContentSha256 = result.sourceContentSha256 || result.contentSha256 || null;
   const rosterContentSha256 = result.rosterContentSha256 || result.rosterSha256 || null;
   if (result.contentFetched !== true || !SourceRegistry.validHash(injuryContentSha256)) {
@@ -186,6 +203,9 @@ function validateRefreshEvidence(result, { kickoffIso, targetWeek, now = Date.no
     ok: true,
     source: result.source,
     sourceId: injurySourceId,
+    sourceRole: injurySourceRole.sourceRole,
+    fallbackReason: injurySourceRole.fallbackReason,
+    unavailablePrimarySourceId: injurySourceRole.unavailablePrimarySourceId,
     url: result.url,
     sourceTimestamp: injuryFreshness.sourceTimestamp,
     fetchedAt: injuryFreshness.fetchedAt,
@@ -196,6 +216,9 @@ function validateRefreshEvidence(result, { kickoffIso, targetWeek, now = Date.no
     targetWeek: Number(targetWeek),
     rosterSource: result.rosterSource || null,
     rosterSourceId,
+    rosterSourceRole: rosterSourceRole.sourceRole,
+    rosterFallbackReason: rosterSourceRole.fallbackReason,
+    rosterUnavailablePrimarySourceId: rosterSourceRole.unavailablePrimarySourceId,
     rosterUrl: result.rosterUrl,
     rosterSourceTimestamp: rosterFreshness.sourceTimestamp,
     rosterFetchedAt: rosterFreshness.fetchedAt,
