@@ -13,9 +13,27 @@ test('pregame evidence archive is target-specific, content-addressed, and contai
   try {
     const gameId = '2026_15_TB_NO';
     const kickoff = '2026-12-20T18:00:00.000Z';
+    const sourceDefinitions = {
+      stats_player: { sourceId: 'espn', category: 'player_stats', url: 'https://www.espn.com/nfl/stats/player' },
+      pbp: { sourceId: 'nfl_official', category: 'play_by_play', url: 'https://www.nfl.com/stats/player-stats/passing' },
+      snap_counts: { sourceId: 'nfl_official', category: 'player_stats', url: 'https://www.nfl.com/stats/player-stats/snap-counts' },
+      schedules: { sourceId: 'nfl_official', category: 'schedule', url: 'https://www.nfl.com/schedules' },
+      weekly_rosters: { sourceId: 'nfl_official', category: 'player_identity', url: 'https://www.nfl.com/teams/tampa-bay-buccaneers/roster' },
+      depth_charts: { sourceId: 'nfl_official', category: 'player_identity', url: 'https://www.nfl.com/teams/tampa-bay-buccaneers/depth-chart' },
+      injuries: { sourceId: 'nfl_official', category: 'availability', url: 'https://www.nfl.com/injuries' },
+      players: { sourceId: 'espn', category: 'player_identity', url: 'https://www.espn.com/nfl/players' },
+    };
     const sourceManifest = normalizeSourceManifest({ ok: true, season: 2026, sources: {
-      stats_player: { fetchedAt: '2026-12-20T15:00:00.000Z', rows: 20 },
-      injuries: { fetchedAt: '2026-12-20T17:30:00.000Z', rows: 5 },
+      ...Object.fromEntries(Object.entries(sourceDefinitions).map(([name, source]) => [name, {
+        ...source, sourceTimestamp: '2026-12-20T15:00:00.000Z',
+        fetchedAt: '2026-12-20T15:00:00.000Z', contentFetched: true,
+        contentSha256: 'a'.repeat(64), rows: 20,
+      }])),
+      ftn_charting: {
+        sourceId: 'nflverse', category: 'defense_allowance',
+        url: 'https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2026.csv',
+        fetchedAt: '2026-12-20T15:00:00.000Z', rows: 5,
+      },
     } });
     const sourceArchiveRef = { schemaVersion: 1, sha256: 'c'.repeat(64), bytes: 1234,
       pathname: `gridiron-edge/pregame-source/${'c'.repeat(64)}.tar.gz`, contentType: 'application/gzip',
@@ -28,7 +46,7 @@ test('pregame evidence archive is target-specific, content-addressed, and contai
       pbp: [{ game_id: 'prior-game', play_id: 1 }],
       snapsByGame: { 'prior-game': [{ gsis_id: 'p1', offense_snaps: 40 }] },
       playersPos: { p1: 'WR' },
-      ftnByGame: { 'prior-game': [{ game_id: 'prior-game' }] },
+      ftnByGame: {},
       tdContext: null,
     };
     const ref = buildPregameEvidence({
