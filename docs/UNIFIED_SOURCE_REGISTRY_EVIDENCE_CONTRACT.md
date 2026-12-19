@@ -8,7 +8,7 @@ The registry must not treat one provider as authoritative for every fact.
 
 | Evidence category | Primary evidence roles | Independent cross-check / fallback |
 |---|---|---|
-| Player identity and profile | ESPN athlete/player records | NFL and official team roster/transaction records |
+| Player identity and profile | ESPN athlete/player records; NFL and official team roster/transaction records | Independent identity checks and roster/depth-chart reconciliation |
 | Injury and game availability | NFL.com and official team reports | ESPN injury feed and other verified official evidence |
 | Schedule and game identity | NFL official schedule | ESPN schedule as a cross-check |
 | Player statistics and play-by-play | ESPN and official NFL records, evaluated by data field | Independently evaluated statistical sources |
