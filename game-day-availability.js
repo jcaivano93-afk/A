@@ -180,8 +180,13 @@ function reconcileOfficialInactiveReport({ report, game, player, rosterRows = []
     source: report?.source || null,
     sourceUrl: report?.url || null,
     sourceTitle: report?.title || null,
+    sourceTimestamp: report?.sourceTimestamp || null,
     sourcePublishedAt: report?.publishedAt || null,
     sourceFetchedAt: report?.fetchedAt || null,
+    discoveryProvider: report?.discoveryProvider || null,
+    discoveryQuery: report?.discoveryQuery || null,
+    discoveredAt: report?.discoveredAt || null,
+    discoveryPublishedAt: report?.discoveryPublishedAt || null,
     sourceSha256: report?.sourceSha256 || null,
   };
   const unknown = (evidenceStatus, extra = {}) => ({
@@ -193,14 +198,10 @@ function reconcileOfficialInactiveReport({ report, game, player, rosterRows = []
     return unknown('incomplete_report', { reviewRequired: true });
   }
 
-  let sourceHost = '', sourceProtocol = '';
-  try {
-    const sourceUrl = new URL(report.url || '');
-    sourceHost = sourceUrl.hostname.toLowerCase().replace(/^www\\./, '');
-    sourceProtocol = sourceUrl.protocol;
-  } catch {}
-  if (sourceProtocol !== 'https:' || (sourceHost !== 'nfl.com' && !sourceHost.endsWith('.nfl.com'))) {
-    return unknown('unverified_official_source', { reviewRequired: true });
+  if (report.sourceId !== 'nfl_official' || report.category !== 'availability' ||
+      report.sourceRole !== 'primary' || report.sourceTimestamp !== report.publishedAt ||
+      report.contentSha256 !== report.sourceSha256) {
+    return unknown('unverified_source_provenance', { reviewRequired: true });
   }
   if (!/^[a-f0-9]{64}$/i.test(String(report.sourceSha256 || '')) ||
       !/^[a-f0-9]{64}$/i.test(String(report.reportSha256 || ''))) {
@@ -210,15 +211,32 @@ function reconcileOfficialInactiveReport({ report, game, player, rosterRows = []
     return unknown('invalid_source_integrity', { reviewRequired: true });
   }
 
-  const kickoff = Date.parse(game?.kickoffIso || game?.kickoff_iso || '');
-  const published = Date.parse(report.publishedAt || '');
-  const fetched = Date.parse(report.fetchedAt || '');
+  const kickoffIso = game?.kickoffIso || game?.kickoff_iso || null;
+  const normalizedEvidence = SourceRegistry.normalizeEvidenceRecord({
+    ...report,
+    sourceUrl: report.url,
+    sourceTimestamp: report.sourceTimestamp,
+    retrievedAt: report.retrievedAt || report.fetchedAt,
+    contentFetched: true,
+    contentSha256: report.sourceSha256,
+    rawValue: {
+      inactiveByTeam: report.inactiveByTeam,
+      inactiveCounts: report.inactiveCounts,
+    },
+  }, { kickoffIso });
+  if (!normalizedEvidence.pregameEligible) {
+    return unknown('unverified_source_timing_or_trust', {
+      reviewRequired: true,
+      sourceTimingStatus: normalizedEvidence.sourceTimingStatus,
+      trustStatus: normalizedEvidence.trustStatus,
+    });
+  }
+  const kickoff = SourceRegistry.parseIsoTimestamp(kickoffIso);
+  const published = SourceRegistry.parseIsoTimestamp(report.sourceTimestamp);
+  const fetched = SourceRegistry.parseIsoTimestamp(report.fetchedAt);
   if (!Number.isFinite(kickoff) || !Number.isFinite(published) || !Number.isFinite(fetched) ||
       fetched < published) {
     return unknown('invalid_source_timestamp', { reviewRequired: true });
-  }
-  if (published >= kickoff || fetched >= kickoff) {
-    return unknown('not_pregame_evidence', { reviewRequired: true });
   }
   if (new Date(published).getUTCFullYear() !== 2026 ||
       new Date(fetched).getUTCFullYear() !== 2026) {
