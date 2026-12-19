@@ -411,6 +411,12 @@ test('strictly pre-kickoff source and retrieval timestamps can qualify only afte
   }));
   assert.equal(notFetched.pregameEligible, false);
   assert.notEqual(notFetched.verificationStatus, 'verified');
+
+  const explicitlyUnverified = normalize(api, evidence('espn', 'player_identity', { name: 'Player A' }, {
+    verificationStatus: 'unverified',
+  }));
+  assert.equal(explicitlyUnverified.pregameEligible, false,
+    'a caller cannot force pregame eligibility by supplying a hash while the evidence remains unverified');
 });
 
 test('publisher timestamp extraction rejects generic time elements that may describe an event, not publication', () => {
