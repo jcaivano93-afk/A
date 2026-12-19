@@ -419,12 +419,12 @@ function reconcileOfficialInactiveReport({ report, game, player, rosterRows = []
 
   if (primaryStatus === 'doubtful') {
     return { status: 'out', evidenceStatus: 'primary_doubtful', reviewRequired: false,
-      conflicts, matchedBy: 'espn_athlete_id_name_and_team_crosschecked_to_gsis',
+      conflicts, matchedBy: 'independent_nfl_espn_gsis_name_dob_team_match',
       rosterStatus: String(roster.status || '').toUpperCase() || null,
       rosterSource: { source: roster.source, sourceUrl: roster.sourceUrl,
         sourceTimestamp: roster.sourceTimestamp, fetchedAt: roster.fetchedAt,
         espnId: roster.espn_id, team: roster.sourceTeam, teamId: roster.sourceTeamId,
-        rosterGroup: roster.rosterGroup, identityMappingStatus: roster.identityMappingStatus }, ...provenance };
+        rosterGroup: roster.rosterGroup, identityMappingStatus: roster.identityMappingStatus, gsisId: roster.gsis_id, dateOfBirth: identityEvidence.dateOfBirth, identityEvidence }, ...provenance };
   }
   if (primaryStatus === 'out') {
     conflicts.push({ source: primaryAvailability.source || 'primary_availability', status: 'out',
@@ -447,11 +447,11 @@ function reconcileOfficialInactiveReport({ report, game, player, rosterRows = []
     // Official roster presence does not resolve missing or questionable medical
     // evidence. Keep those states held for individual verification.
     reviewRequired: ['unknown', 'questionable'].includes(primaryStatus), conflicts,
-    matchedBy: 'espn_athlete_id_name_and_team_crosschecked_to_gsis',
+    matchedBy: 'independent_nfl_espn_gsis_name_dob_team_match',
     rosterStatus, rosterSource: { source: roster.source, sourceUrl: roster.sourceUrl,
       sourceTimestamp: roster.sourceTimestamp, fetchedAt: roster.fetchedAt,
       espnId: roster.espn_id, team: roster.sourceTeam, teamId: roster.sourceTeamId,
-      rosterGroup: roster.rosterGroup, identityMappingStatus: roster.identityMappingStatus }, ...provenance,
+      rosterGroup: roster.rosterGroup, identityMappingStatus: roster.identityMappingStatus, gsisId: roster.gsis_id, dateOfBirth: identityEvidence.dateOfBirth, identityEvidence }, ...provenance,
   };
 }
 
