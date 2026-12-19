@@ -58,6 +58,19 @@ test('omission means active only with a complete, fresh, pre-kickoff report and 
   assert.equal(result.evidenceStatus, 'verified_official_not_listed');
 });
 
+test('official active-roster evidence does not clear unknown or questionable medical review', () => {
+  const report = { ...baseReport, inactiveByTeam: { ...baseReport.inactiveByTeam,
+    ATL: ['falcon one', 'falcon two', 'falcon three', 'falcon four', 'falcon five'] },
+    inactiveCounts: { TB: 5, ATL: 5 } };
+  report.reportSha256 = GameDay.computeOfficialInactiveReportSha256(report);
+  for (const status of ['unknown', 'questionable']) {
+    const result = reconcile({ report, game, player, rosterRows,
+      primaryAvailability: { status, source: 'primary_injury_adjudication' } });
+    assert.equal(result.status, 'active', 'the report records game-day roster presence');
+    assert.equal(result.reviewRequired, true, 'medical uncertainty remains separately held');
+  }
+});
+
 test('partial or explicitly incomplete report cannot promote an omitted player to active', () => {
   const report = { ...baseReport, complete: false, inactiveByTeam: { TB: [], ATL: [] } };
   const result = reconcile({ report, game, player, rosterRows });
