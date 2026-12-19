@@ -105,12 +105,18 @@ test('zero rush attempts are not graded as a verified zero when game play-by-pla
     pbpRows: unrelatedPbp,
   }), null, 'absence of game PBP is unknown, not a verified zero');
   const players = { rb: { position: 'RB', tendencies: {}, fullGames: [
-    { game_id: 'no-pbp-game', week: 1, stats: { rush_attempts: 0 } },
+    { game_id: 'prior-game', week: 1, stats: { rush_attempts: 1 } },
+    { game_id: 'no-pbp-game', week: 2, stats: { rush_attempts: 0 } },
   ] } };
-  S.buildLongestPlayTendencies({ players, cutoffWeek: 1, pbp: unrelatedPbp });
+  S.buildLongestPlayTendencies({ players, cutoffWeek: 2, pbp: [
+    { game_id: 'prior-game', week: 1, play_type: 'run', rush_attempt: 1,
+      no_play: 0, rusher_player_id: 'rb', yards_gained: 5 },
+    ...unrelatedPbp,
+  ] });
   const tendency = players.rb.tendencies.longest_rush;
-  assert.deepEqual(tendency.last5, [null],
+  assert.deepEqual(tendency.last5, [5, null],
     'a box-score zero without game PBP cannot be presented as a verified longest-play zero');
-  assert.deepEqual(tendency.verifiedLast5, []);
-  assert.equal(tendency.verifiedN, 0);
+  assert.deepEqual(tendency.verifiedLast5, [5],
+    'only verified game values appear in the verified recent series');
+  assert.equal(tendency.verifiedN, 1);
 });
