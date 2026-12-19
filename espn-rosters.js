@@ -122,7 +122,7 @@ async function fetchGameRosters({ game, fetchImpl = fetch, now = () => new Date(
   if (!Number.isInteger(season) || !Number.isInteger(week) || !Number.isFinite(kickoffAt)) {
     throw new Error('Target game season, week, and kickoff are required for ESPN roster refresh.');
   }
-  const directoryResponse = await fetchImpl(TEAMS_URL);
+  const directoryResponse = await fetchImpl(TEAMS_URL, { signal: AbortSignal.timeout(15000) });
   if (!directoryResponse.ok) throw new Error(`ESPN team directory HTTP ${directoryResponse.status}.`);
   const directoryBytes = Buffer.from(await directoryResponse.arrayBuffer());
   const directoryPayload = JSON.parse(directoryBytes.toString('utf8'));
@@ -143,7 +143,7 @@ async function fetchGameRosters({ game, fetchImpl = fetch, now = () => new Date(
   for (const team of targetTeams) {
     const entry = directoryMap.get(team);
     const sourceUrl = `${ROSTER_URL}/${entry.id}/roster?limit=500`;
-    const response = await fetchImpl(sourceUrl);
+    const response = await fetchImpl(sourceUrl, { signal: AbortSignal.timeout(15000) });
     if (!response.ok) throw new Error(`ESPN ${team} roster HTTP ${response.status}.`);
     const bytes = Buffer.from(await response.arrayBuffer());
     const payload = JSON.parse(bytes.toString('utf8'));
