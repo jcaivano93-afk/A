@@ -193,7 +193,7 @@ test('frozen evidence retains both primary and ESPN source decisions for later r
   assert.equal(corroborationOnlyCutoff.sourceAsOfKickoff, false,
     'a corroborating-only source cannot satisfy a required primary injury feed');
   assert.ok(corroborationOnlyCutoff.ineligibleRoleSources.includes('injuries'));
-  const manifestHash = sha256(Buffer.from(JSON.stringify(normalizeSourceManifest(sourceManifest))));
+  const manifestHash = sha256(Buffer.from(JSON.stringify(normalizeSourceManifest(sourceManifest, { kickoffIso }))));
   const sourceHash = 'b'.repeat(64);
   const sourceArchiveRef = {
     sha256: sourceHash, bytes: 123,
