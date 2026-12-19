@@ -77,7 +77,7 @@ function adjudicateSources({ audit, sources, kickoffIso }) {
       discoveryProvider: source.discoveryProvider || null,
       discoveryQuery: source.discoveryQuery || null,
       discoveredAt: source.discoveredAt || null,
-      discoveryPublishedAt: source.discoveryPublishedAt || source.publishedAt || null,
+      discoveryPublishedAt: source.discoveryPublishedAt || null,
       contentFetched: pageFetched,
       contentSha256: source.contentSha256 || null,
       teamCode: team,
