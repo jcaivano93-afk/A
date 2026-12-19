@@ -14,6 +14,7 @@ const { buildPregameEvidence, buildSourceArchiveReference } = require('./pregame
 const RoleDiscovery = require('./role-discovery');
 const { classifyGameStatus } = require('./game-lifecycle');
 const ESPNInjuries = require('./espn-injuries');
+const ESPNTeamRosters = require('./espn-rosters');
 
 const OUT = path.join(__dirname, 'snapshot');
 
@@ -267,6 +268,11 @@ async function main() {
       });
       sourceRefresh.manifest = { url: espnSource.url, fetchedAt: espnSource.fetchedAt,
         feedTimestamp: espnSource.feedTimestamp, teams: Number(espnSource.teams), rows: Number(espnSource.rows) };
+      const rosterEvidence = await ESPNTeamRosters.fetchGameRosters({
+        game: { ...game, season: Number(game.season || sourceManifest.season) },
+        playersByGsis: STATE.PLAYERS_BY_GSIS || {},
+      });
+      sourceRefresh.independentRoster = rosterEvidence.sourceRefresh;
       const context = cachedTargetData(gameId).context;
       const PlayerAudit = require('./player-audit');
       const GameDayAvailability = require('./game-day-availability');
@@ -286,7 +292,7 @@ async function main() {
         game: { ...game, season: Number(game.season || sourceManifest.season) }, now: Date.now(),
       });
       const gameDayAvailability = await GameDayAvailability.resolveGameDayAvailability({
-        game, week: game.week, audits: [audit], rosterRows: STATE.ROSTERS, kickoffIso: game.kickoff_iso,
+        game, week: game.week, audits: [audit], rosterRows: rosterEvidence.rows, kickoffIso: game.kickoff_iso,
       });
       const finalDecision = FinalAvailabilitySource.adjudicateFinalAvailability({
         espnDecision, existingInjury: audit.injury,
