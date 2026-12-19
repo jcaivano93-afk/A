@@ -134,3 +134,15 @@ test('doubtful designation remains out even when omitted from the official inact
   assert.equal(result.status, 'out');
   assert.equal(result.evidenceStatus, 'primary_doubtful');
 });
+
+test('source transport and SHA-256 provenance must be verifiable', () => {
+  const insecure = { ...baseReport, url: 'http://www.nfl.com/news/week-15-inactives' };
+  const insecureResult = reconcile({ report: insecure, game, player, rosterRows });
+  assert.equal(insecureResult.status, 'unknown');
+  assert.equal(insecureResult.evidenceStatus, 'unverified_official_source');
+
+  const badHash = { ...baseReport, sourceSha256: 'not-a-sha256' };
+  const hashResult = reconcile({ report: badHash, game, player, rosterRows });
+  assert.equal(hashResult.status, 'unknown');
+  assert.equal(hashResult.evidenceStatus, 'invalid_source_integrity');
+});
