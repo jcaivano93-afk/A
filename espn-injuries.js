@@ -176,21 +176,25 @@ function findPlayerInjury({ feed, team, name, espnId, kickoffIso } = {}) {
   if (byName.length > 1) return { status: 'ambiguous', match: 'name_and_team', team: teamCode, injury: null };
   return { status: 'not_listed', match: 'none', injury: null };
 }
-function verifyFinalPlayerIdentity({ player, espnMatch, playersByGsis = {} } = {}) {
+function verifyFinalPlayerIdentity({ player, espnMatch } = {}) {
   const gsisId = String(player?.gsis_id || '');
-  const espnId = String(player?.espn_id || playersByGsis[gsisId]?.espn_id || '');
+  const identity = player?.independentIdentity || player?.identityEvidence || null;
+  const espnId = String(identity?.espnId || '');
   const team = canonicalTeam(player?.team || player?.club);
   const name = normalizeName(player?.full_name || player?.display_name || player?.name);
   const injury = espnMatch?.injury;
-  if (!gsisId || !espnId || !team || !name || espnMatch?.status !== 'matched' ||
-      espnMatch?.match !== 'espn_id' || canonicalTeam(espnMatch?.team) !== team ||
-      canonicalTeam(injury?.team) !== team || String(injury?.athleteId || '') !== espnId ||
-      normalizeName(injury?.name) !== name) {
-    return { verified: false, reason: 'missing_or_conflicting_espn_player_identity',
+  if (!gsisId || identity?.status !== 'verified' ||
+      String(identity?.gsisId || '') !== gsisId || !espnId ||
+      String(identity?.espnId || '') !== espnId ||
+      canonicalTeam(identity?.team) !== team || normalizeName(identity?.name) !== name ||
+      espnMatch?.status !== 'matched' || espnMatch?.match !== 'espn_id' ||
+      canonicalTeam(espnMatch?.team) !== team || canonicalTeam(injury?.team) !== team ||
+      String(injury?.athleteId || '') !== espnId || normalizeName(injury?.name) !== name) {
+    return { verified: false, reason: 'missing_or_conflicting_independent_player_identity',
       gsisId: gsisId || null, espnId: espnId || null, team: team || null };
   }
   return { verified: true, gsisId, espnId, team, normalizedName: name,
-    source: 'ESPN injury-feed athlete ID, team scope, and player-name cross-check' };
+    source: 'NFL.com profile, ESPN roster, GSIS name-DOB-team identity proof, and ESPN injury-feed athlete ID' };
 }
 
 async function fetchFeed({ fetchImpl = fetch, now = () => new Date(), season = Number(process.env.NFL_SEASON || 2026) } = {}) {
