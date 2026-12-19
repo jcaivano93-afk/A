@@ -353,8 +353,8 @@ function normalizeEvidenceRecord(record, context = {}) {
 
   return {
     ...input,
-    reportedSourceId: input.reportedSourceId ?? input.sourceId ?? null,
-    reportedSourceRole: input.reportedSourceRole ?? input.sourceRole ?? null,
+    reportedSourceId: Object.prototype.hasOwnProperty.call(input, 'reportedSourceId') ? input.reportedSourceId : (input.sourceId || null),
+    reportedSourceRole: Object.prototype.hasOwnProperty.call(input, 'reportedSourceRole') ? input.reportedSourceRole : (input.sourceRole || null),
     sourceId,
     category,
     sourceRole: sourceRoleValid ? sourceRole : 'unapproved',
@@ -391,8 +391,8 @@ function normalizeSourceManifest(manifest, options = {}) {
       ? source.retrievedAt : (source.fetchedAt || null);
     const normalizedRecord = normalizeEvidenceRecord({
       ...source,
-      reportedSourceId: source.reportedSourceId ?? source.sourceId ?? null,
-      reportedSourceRole: source.reportedSourceRole ?? source.sourceRole ?? null,
+      reportedSourceId: Object.prototype.hasOwnProperty.call(source, 'reportedSourceId') ? source.reportedSourceId : (source.sourceId || null),
+      reportedSourceRole: Object.prototype.hasOwnProperty.call(source, 'reportedSourceRole') ? source.reportedSourceRole : (source.sourceRole || null),
       sourceId,
       category,
       sourceUrl,
