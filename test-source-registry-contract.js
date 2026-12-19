@@ -382,4 +382,17 @@ test('sportsbook markets require a direct operator page with explicit operator, 
   }));
   assert.equal(wrongOperator.pregameEligible, false,
     'operator identity must agree with the direct market source domain');
+
+  for (const overrides of [
+    { operator: null },
+    { rawValue: { market: 'receiving_yards', line: null, price: '-110' } },
+    { rawValue: { market: 'receiving_yards', line: 52.5, price: null } },
+    { sourceTimestamp: null },
+  ]) {
+    const incomplete = normalize(api, evidence('sportsbook_direct', 'market', {
+      market: 'receiving_yards', line: 52.5, price: '-110',
+    }, overrides));
+    assert.equal(incomplete.pregameEligible, false,
+      'missing operator, market line, price, or source timestamp must block sportsbook evidence');
+  }
 });
