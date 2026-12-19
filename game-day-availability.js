@@ -285,26 +285,28 @@ function applyOfficialInactiveReport({ audits = [], rosterRows = [], report, gam
       rosterRows, primaryAvailability: audit.injury,
     });
     audit.gameDayAvailability = result;
+    const existingReviewFlag = (audit.flags || []).some(flag => flag.severity === 'review');
+    const preserveReviewHold = Boolean(audit.reviewRequired || existingReviewFlag || result.reviewRequired);
     if (result.status === 'out') {
       audit.injury = { ...(audit.injury || {}), status: 'out', playable: false,
         label: result.evidenceStatus === 'verified_official_inactive'
-          ? 'official game-day inactive' : (audit.injury?.label || 'doubtful') ,
+          ? 'official game-day inactive' : (audit.injury?.label || 'doubtful'),
         source: result.source || audit.injury?.source || 'official_availability' };
       audit.hardOut = true;
-      audit.availabilityHold = false;
-      audit.reviewRequired = Boolean(result.reviewRequired);
-      audit.status = result.reviewRequired ? 'needs_individual_verification' : 'ineligible_medical_status';
-      audit.decision = result.reviewRequired ? 'hold_from_final_picks_until_verified' : 'exclude';
+      // An inactive designation excludes the player, but does not resolve any
+      // independent research/medical review requirement already on the audit.
+      audit.reviewRequired = preserveReviewHold;
+      audit.status = preserveReviewHold ? 'needs_individual_verification' : 'ineligible_medical_status';
+      audit.decision = preserveReviewHold ? 'hold_from_final_picks_until_verified' : 'exclude';
       confirmedInactive++;
     } else if (result.status === 'active') {
-      audit.injury = { ...(audit.injury || {}), status: 'available', playable: true,
-        label: 'active — official inactive list checked', source: 'nfl.com_game_day_inactives' };
-      audit.availabilityHold = false;
-      audit.reviewRequired = (audit.flags || []).some(flag => flag.severity === 'block');
-      audit.status = audit.reviewRequired ? 'needs_individual_verification' : 'verified_with_official_source';
-      audit.decision = audit.reviewRequired ? 'hold_from_final_picks_until_verified'
+      // The report plus ACT roster row establishes game-day roster presence only.
+      // It is not medical clearance and cannot erase an existing verification hold.
+      audit.reviewRequired = preserveReviewHold;
+      audit.availabilityHold = Boolean(audit.availabilityHold || result.reviewRequired);
+      audit.status = preserveReviewHold ? 'needs_individual_verification' : 'verified_with_official_source';
+      audit.decision = preserveReviewHold ? 'hold_from_final_picks_until_verified'
         : 'eligible_for_candidate_generation_with_research_cautions';
-      audit.externalSearchStatus = 'verified_by_official_game_day_inactives';
       confirmedActive++;
     } else {
       audit.reviewRequired = true;
