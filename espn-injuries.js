@@ -52,6 +52,7 @@ function normalizeInjuriesPayload(payload, { fetchedAt = new Date().toISOString(
       const athleteId = athlete.id ?? row.athleteId;
       return {
         athleteId: athleteId == null ? null : String(athleteId),
+        team: canonicalTeam(athlete.team?.abbreviation || abbreviation),
         name: athlete.displayName || [athlete.firstName, athlete.lastName].filter(Boolean).join(' ') || null,
         position: athlete.position?.abbreviation || athlete.position?.name || null,
         status,
@@ -144,22 +145,22 @@ function findPlayerInjury({ feed, team, name, espnId, kickoffIso } = {}) {
   const feedAt = Date.parse(feed?.feedTimestamp || '');
   const kickoffAt = Date.parse(kickoffIso || '');
   if (Number.isFinite(feedAt) && Number.isFinite(kickoffAt) && feedAt >= kickoffAt) {
-    return { status: 'post_kickoff_feed', match: 'none', injury: null };
+    return { status: 'post_kickoff_feed', match: 'none', team: teamCode, injury: null };
   }
   const teamCode = canonicalTeam(team);
   const teamRow = (feed?.teams || []).find(row => canonicalTeam(row.abbreviation) === teamCode);
-  if (!teamRow) return { status: 'not_covered', match: 'none', injury: null };
+  if (!teamRow) return { status: 'not_covered', match: 'none', team: teamCode, injury: null };
   const rows = teamRow.injuries || [];
   if (espnId != null && String(espnId).trim()) {
     const byId = rows.filter(row => String(row.athleteId) === String(espnId));
-    if (byId.length === 1) return { status: 'matched', match: 'espn_id', injury: byId[0] };
-    if (byId.length > 1) return { status: 'ambiguous', match: 'espn_id', injury: null };
+    if (byId.length === 1) return { status: 'matched', match: 'espn_id', team: teamCode, injury: byId[0] };
+    if (byId.length > 1) return { status: 'ambiguous', match: 'espn_id', team: teamCode, injury: null };
   }
   const target = normalizeName(name);
-  if (!target) return { status: 'not_listed', match: 'none', injury: null };
+  if (!target) return { status: 'not_listed', match: 'none', team: teamCode, injury: null };
   const byName = rows.filter(row => normalizeName(row.name) === target);
-  if (byName.length === 1) return { status: 'matched', match: 'unique_name_and_team', injury: byName[0] };
-  if (byName.length > 1) return { status: 'ambiguous', match: 'name_and_team', injury: null };
+  if (byName.length === 1) return { status: 'matched', match: 'unique_name_and_team', team: teamCode, injury: byName[0] };
+  if (byName.length > 1) return { status: 'ambiguous', match: 'name_and_team', team: teamCode, injury: null };
   return { status: 'not_listed', match: 'none', injury: null };
 }
 function verifyFinalPlayerIdentity({ player, espnMatch, playersByGsis = {} } = {}) {
@@ -169,7 +170,8 @@ function verifyFinalPlayerIdentity({ player, espnMatch, playersByGsis = {} } = {
   const name = normalizeName(player?.full_name || player?.display_name || player?.name);
   const injury = espnMatch?.injury;
   if (!gsisId || !espnId || !team || !name || espnMatch?.status !== 'matched' ||
-      espnMatch?.match !== 'espn_id' || String(injury?.athleteId || '') !== espnId ||
+      espnMatch?.match !== 'espn_id' || canonicalTeam(espnMatch?.team) !== team ||
+      canonicalTeam(injury?.team) !== team || String(injury?.athleteId || '') !== espnId ||
       normalizeName(injury?.name) !== name) {
     return { verified: false, reason: 'missing_or_conflicting_espn_player_identity',
       gsisId: gsisId || null, espnId: espnId || null, team: team || null };
