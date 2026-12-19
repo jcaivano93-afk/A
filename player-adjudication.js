@@ -153,14 +153,21 @@ function adjudicateSources({ audit, sources, kickoffIso }) {
     const item = { code: flag.code, resolved, reason };
     (resolved ? resolvedFlags : unresolvedFlags).push(item);
   }
-  const medicalBlocked = Boolean(out) || audit.injury?.status === 'out';
-  const medicalUnknown = !audit.injury || !['available','out'].includes(audit.injury.status);
+  const medicalStatus = String(audit.injury?.status || '').toLowerCase();
+  // The product's availability policy treats both OUT and DOUBTFUL as excluded.
+  // Keep the original designation on audit.injury; do not let a positive article
+  // silently promote a doubtful player into the candidate pool.
+  const doubtfulExcluded = medicalStatus === 'doubtful';
+  const medicalBlocked = Boolean(out) || ['out', 'doubtful'].includes(medicalStatus);
+  const medicalUnknown = !audit.injury || !['available','out'].includes(medicalStatus);
   const availabilityConfirmed = Boolean(available);
   const cleared = !medicalBlocked && unresolvedFlags.length === 0 && (!medicalUnknown || availabilityConfirmed);
+  const excludedMedicalStatus = Boolean(out) || doubtfulExcluded;
   return {
-    status: out ? 'confirmed_out' : (cleared ? 'verified_with_official_source' : 'unresolved'),
+    status: excludedMedicalStatus ? 'confirmed_out' : (cleared ? 'verified_with_official_source' : 'unresolved'),
+    medicalStatus: medicalStatus || null,
     cleared, medicalBlocked, availabilityConfirmed, evidence, resolvedFlags, unresolvedFlags,
-    decision: out ? 'exclude' : (cleared ? 'eligible_for_candidate_generation_with_cautions' : 'hold_from_final_picks'),
+    decision: excludedMedicalStatus ? 'exclude' : (cleared ? 'eligible_for_candidate_generation_with_cautions' : 'hold_from_final_picks'),
     cautions: [
       ...(practice ? ['Practice participation alone does not confirm game availability.'] : []),
       ...(available && audit.gamesInStudy < 3 ? ['Availability verified; the limited statistical sample still weakens projection reliability.'] : []),
