@@ -92,6 +92,54 @@ function normalizeInjuriesPayload(payload, { fetchedAt = new Date().toISOString(
     teams,
   };
 }
+function validateFinalAvailabilityFeed(feed, { targetWeek, kickoffIso, now = Date.now(), maxAgeHours = 1 } = {}) {
+  if (!feed || feed.source !== 'ESPN NFL injuries API' || feed.sourceUrl !== SOURCE_URL) {
+    throw new Error('Final availability requires the exact ESPN NFL injuries API source identity.');
+  }
+  if (!Number.isInteger(Number(feed.season)) || Number(feed.season) !== 2026) {
+    throw new Error('Final availability ESPN injury feed season is missing or incorrect.');
+  }
+  if (!Number.isInteger(Number(targetWeek)) || Number(targetWeek) < 1 || Number(targetWeek) > 22) {
+    throw new Error('Final availability target week is missing or invalid.');
+  }
+  const kickoffAt = Date.parse(kickoffIso || '');
+  if (!Number.isFinite(kickoffAt)) throw new Error('Final availability target kickoff is missing or invalid.');
+  const nowAt = Number(now);
+  if (!Number.isFinite(nowAt)) throw new Error('Final availability validation clock is invalid.');
+  const checkTimestamp = (label, value) => {
+    const at = Date.parse(value || '');
+    if (!Number.isFinite(at)) throw new Error(`ESPN ${label} timestamp is missing or invalid.`);
+    if (at > nowAt + 60000) throw new Error(`ESPN ${label} timestamp is in the future.`);
+    if (at >= kickoffAt) throw new Error(`ESPN ${label} timestamp is at or after target kickoff.`);
+    if (nowAt - at > maxAgeHours * 3600000) throw new Error(`ESPN ${label} timestamp is stale (older than ${maxAgeHours} hours).`);
+    return new Date(at).toISOString();
+  };
+  const feedTimestamp = checkTimestamp('feed', feed.feedTimestamp);
+  const fetchedAt = checkTimestamp('fetch', feed.fetchedAt);
+  const teams = Array.isArray(feed.teams) ? feed.teams : [];
+  if (Number(feed.teamCount) !== TEAM_ABBREVIATIONS.length || teams.length !== TEAM_ABBREVIATIONS.length) {
+    throw new Error('ESPN injury feed does not provide complete 32-team league coverage.');
+  }
+  const seen = new Set();
+  for (const row of teams) {
+    const team = canonicalTeam(row?.abbreviation);
+    if (!TEAM_ABBREVIATIONS.includes(team)) throw new Error('ESPN injury feed contains an unknown or missing team identity.');
+    if (seen.has(team)) throw new Error(`ESPN injury feed contains duplicate team coverage for ${team}.`);
+    if (!Array.isArray(row.injuries)) throw new Error(`ESPN injury feed team ${team} has no validated injury-entry array.`);
+    seen.add(team);
+  }
+  if (seen.size !== TEAM_ABBREVIATIONS.length || TEAM_ABBREVIATIONS.some(team => !seen.has(team))) {
+    throw new Error('ESPN injury feed is missing one or more NFL team coverage records.');
+  }
+  return {
+    ok: true, validated: true, source: feed.source, url: feed.sourceUrl,
+    season: Number(feed.season), targetWeek: Number(targetWeek),
+    feedTimestamp, fetchedAt, teamCount: teams.length,
+    injuryCount: Number(feed.injuryCount), coverage: 'all_32_nfl_teams',
+    freshnessLimitHours: maxAgeHours,
+  };
+}
+
 function findPlayerInjury({ feed, team, name, espnId, kickoffIso } = {}) {
   const feedAt = Date.parse(feed?.feedTimestamp || '');
   const kickoffAt = Date.parse(kickoffIso || '');
@@ -145,4 +193,4 @@ async function main() {
   console.log(`ESPN injury feed: ${feed.teamCount} teams, ${feed.injuryCount} listed players, feed timestamp ${feed.feedTimestamp}.`);
 }
 if (require.main === module) main().catch(error => { console.error('ESPN injury refresh failed:', error); process.exitCode = 1; });
-module.exports = { SOURCE_URL, TEAM_ABBREVIATIONS, canonicalTeam, normalizeName, classifyStatus, normalizeInjuriesPayload, findPlayerInjury, fetchFeed };
+module.exports = { SOURCE_URL, TEAM_ABBREVIATIONS, canonicalTeam, normalizeName, classifyStatus, normalizeInjuriesPayload, validateFinalAvailabilityFeed, findPlayerInjury, fetchFeed };
