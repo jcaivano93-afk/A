@@ -5,9 +5,11 @@ const Gameday = require('./game-day-availability');
 
 const kickoffIso = '2026-12-17T23:15:00.000Z';
 const fetchedAt = '2026-12-17T21:45:00.000Z';
-const publishedAt = '2026-12-17T21:30:00.000Z';
+const discoveryPublishedAt = '2026-12-17T21:30:00.000Z';
+const publisherPublishedAt = '2026-12-17T21:25:00.000Z';
+const discoveredAt = '2026-12-17T21:35:00.000Z';
 const html = `
-<html><head><title>Falcons vs. Buccaneers Week 15 inactives: Players ruled out</title></head>
+<html><head><meta property="article:published_time" content="2026-12-17T21:25:00.000Z"><title>Falcons vs. Buccaneers Week 15 inactives: Players ruled out</title></head>
 <body>
 <h3>FALCONS</h3><ul>
 <li>WR Drake London</li><li>WR Jamal Agnew</li><li>WR Casey Washington</li>
@@ -21,15 +23,37 @@ const html = `
 
 const report = Gameday.parseOfficialInactiveReport({
   html, finalUrl: 'https://www.nfl.com/news/falcons-vs-buccaneers-week-15-inactives',
-  week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso, fetchedAt, publishedAt,
+  week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso, fetchedAt, discoveryPublishedAt, discoveryProvider: 'google_news_rss', discoveryQuery: 'site:nfl.com/news inactives', discoveredAt,
 });
-assert.equal(report.ok, true);
+assert.equal(report.ok, true, 'official inactive parser rejected fixture: ' + report.reason);
 assert.equal(report.complete, true);
+assert.equal(report.sourceId, 'nfl_official');
+assert.equal(report.sourceTimestamp, publisherPublishedAt);
+assert.equal(report.publishedAt, publisherPublishedAt);
+assert.equal(report.discoveryPublishedAt, discoveryPublishedAt,
+  'Google News publication time must remain separate from the publisher page timestamp');
+assert.equal(report.discoveryProvider, 'google_news_rss');
 assert.equal(report.inactiveByTeam.ATL.length, 6);
 assert.equal(report.inactiveByTeam.TB.length, 6);
 assert.match(report.sourceSha256, /^[a-f0-9]{64}$/);
 assert.match(report.reportSha256, /^[a-f0-9]{64}$/);
 assert.equal(report.reportSha256, Gameday.computeOfficialInactiveReportSha256(report));
+
+const legacyDiscoveryOnlyReport = {
+  ...report,
+  sourceTimestamp: null,
+  discoveryPublishedAt: null,
+};
+legacyDiscoveryOnlyReport.reportSha256 = Gameday.computeOfficialInactiveReportSha256(legacyDiscoveryOnlyReport);
+const discoveryOnlyReconciliation = Gameday.reconcileOfficialInactiveReport({
+  report: legacyDiscoveryOnlyReport,
+  game: { week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso },
+  player: { gsis_id: 'out1', name: 'Drake London', team: 'ATL' },
+  rosterRows: [{ gsis_id: 'out1', full_name: 'Drake London', team: 'ATL', season: 2026, week: 15, status: 'ACT' }],
+});
+assert.equal(discoveryOnlyReconciliation.status, 'unknown');
+assert.equal(discoveryOnlyReconciliation.evidenceStatus, 'invalid_source_timestamp',
+  'Google discovery publication time alone cannot qualify an inactive report');
 
 const audits = [
   { gsis_id: 'out1', name: 'Drake London', team: 'ATL', week: 15, flags: [],
@@ -85,7 +109,7 @@ assert.equal(audits[5].injury.status, 'unknown', 'ACT complement logic must not 
 const incomplete = html.replace('<li>LB SirVocea Dennis</li><li>S Tykee Smith</li>', '');
 assert.equal(Gameday.parseOfficialInactiveReport({
   html: incomplete, finalUrl: 'https://www.nfl.com/news/week-15-inactives',
-  week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso, fetchedAt, publishedAt,
+  week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso, fetchedAt, discoveryPublishedAt,
 }).ok, false, 'a short list cannot be treated as a complete official report');
 
 assert.equal(Gameday.parseOfficialInactiveReport({
@@ -95,21 +119,36 @@ assert.equal(Gameday.parseOfficialInactiveReport({
 
 assert.equal(Gameday.parseOfficialInactiveReport({
   html, finalUrl: 'https://www.nfl.com/news/week-15-inactives',
-  week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso, publishedAt,
+  week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso, discoveryPublishedAt,
   fetchedAt: '2026-12-17T23:16:00.000Z',
 }).reason, 'not_fetched_before_kickoff');
 
+const oldPublisherDateHtml = html.replace(publisherPublishedAt, '2025-12-17T21:30:00.000Z');
 assert.equal(Gameday.parseOfficialInactiveReport({
-  html, finalUrl: 'https://www.nfl.com/news/week-15-inactives',
-  week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso, fetchedAt,
-  publishedAt: '2025-12-17T21:30:00.000Z',
+  html: oldPublisherDateHtml, finalUrl: 'https://www.nfl.com/news/week-15-inactives',
+  week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso, fetchedAt, discoveryPublishedAt,
 }).reason, 'not_a_2026_published_before_kickoff_report');
 
+const afterRetrievalHtml = html.replace(publisherPublishedAt, '2026-12-17T23:16:00.000Z');
 assert.equal(Gameday.parseOfficialInactiveReport({
-  html, finalUrl: 'https://www.nfl.com/news/week-15-inactives',
-  week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso, fetchedAt,
-  publishedAt: '2026-12-17T23:16:00.000Z',
-}).reason, 'not_a_2026_published_before_kickoff_report');
+  html: afterRetrievalHtml, finalUrl: 'https://www.nfl.com/news/week-15-inactives',
+  week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso, fetchedAt, discoveryPublishedAt,
+}).reason, 'publisher_timestamp_after_retrieval');
+
+const missingPublisherTimestampHtml = html.replace('<meta property="article:published_time" content="' + publisherPublishedAt + '">', '');
+assert.equal(Gameday.parseOfficialInactiveReport({
+  html: missingPublisherTimestampHtml, finalUrl: 'https://www.nfl.com/news/week-15-inactives',
+  week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso, fetchedAt, discoveryPublishedAt,
+}).reason, 'missing_or_invalid_publisher_timestamp');
+
+const eventTimeOnlyHtml = html
+  .replace('<meta property="article:published_time" content="' + publisherPublishedAt + '">', '')
+  .replace('</head>', '<time datetime="' + publisherPublishedAt + '">Game day</time></head>');
+assert.equal(Gameday.parseOfficialInactiveReport({
+  html: eventTimeOnlyHtml, finalUrl: 'https://www.nfl.com/news/week-15-inactives',
+  week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso, fetchedAt, discoveryPublishedAt,
+}).reason, 'missing_or_invalid_publisher_timestamp',
+'generic event time must not be mistaken for the publisher publication timestamp');
 
 assert.equal(Gameday.canonicalTeam('LA'), 'LAR');
 assert.equal(Gameday.canonicalTeam('JAC'), 'JAX');
