@@ -38,9 +38,10 @@ assert.equal(ESPN.findPlayerInjury({ feed, team: 'SF', name: 'Mike Evans', espnI
 const PlayerAudit = require('./player-audit');
 const audit = PlayerAudit.auditPlayer({ player: { gsis_id: 'gsis-mike', full_name: 'Mike Evans', team: 'SF', position: 'WR' },
   studyPlayer: null, injuriesRows: [], rosterRows: [], week: 15, kickoffIso: '2026-12-18T01:00:00Z',
-  espnInjuriesFeed: feed, playersByGsis: { 'gsis-mike': { espn_id: '4241389' } } });
+  espnInjuriesFeed: feed, playersByGsis: { 'gsis-mike': { espn_id: 'CORRUPT-REGISTRY-ID' } } });
 assert.equal(audit.espnInjury.status, 'matched');
-assert.equal(audit.espnInjury.match, 'espn_id');
+assert.equal(audit.espnInjury.match, 'unique_name_and_team', 'registry ESPN IDs must not be an identity-matching authority');
+assert.equal(audit.espn_id, null, 'the audit exposes no ESPN ID until independent identity verification');
 assert.equal(audit.espnInjury.injury.status, 'Active');
 assert.equal(audit.injury.status, 'unknown', 'ESPN evidence must not silently replace the existing official injury adjudication');
 const duplicateTeamPayload = { ...payload, injuries: [...payload.injuries, payload.injuries[0]] };
