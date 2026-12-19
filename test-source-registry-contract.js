@@ -1,0 +1,335 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { normalizeSourceManifest } = require('./pregame-evidence');
+
+const kickoffIso = '2026-12-20T18:00:00.000Z';
+const pregameIso = '2026-12-20T17:55:00.000Z';
+const postKickoffIso = '2026-12-20T18:05:00.000Z';
+const hash = 'a'.repeat(64);
+
+function registry() {
+  let api;
+  try { api = require('./source-registry'); } catch (_) {}
+  assert.ok(api, 'source-registry.js must implement the unified evidence registry contract');
+  return api;
+}
+
+function evidence(sourceId, category, rawValue, overrides = {}) {
+  const defaults = {
+    sourceId,
+    category,
+    sourceUrl: sourceId === 'espn'
+      ? 'https://www.espn.com/nfl/player/_/id/1/player'
+      : sourceId === 'nfl_official'
+        ? 'https://www.nfl.com/news/week-15-inactives'
+        : sourceId === 'noaa_nws'
+          ? 'https://www.weather.gov/tbw/forecast'
+          : sourceId === 'sportsbook_direct'
+            ? 'https://sportsbook.draftkings.com/sports/football/nfl'
+            : 'https://www.example.com/evidence',
+    rawValue,
+    sourceTimestamp: pregameIso,
+    retrievedAt: pregameIso,
+    contentFetched: true,
+    contentSha256: hash,
+    operator: sourceId === 'sportsbook_direct' ? 'DraftKings' : null,
+    sourceGroup: sourceId,
+  };
+  return { ...defaults, ...overrides };
+}
+
+function normalize(api, record, kickoff = kickoffIso) {
+  return api.normalizeEvidenceRecord(record, { kickoffIso: kickoff });
+}
+
+test('source policies are explicit and differ by evidence category', () => {
+  const api = registry();
+  const identity = api.getSourcePolicy('player_identity');
+  const availability = api.getSourcePolicy('availability');
+  const weather = api.getSourcePolicy('weather');
+  const market = api.getSourcePolicy('market');
+
+  assert.ok(identity.primarySources.includes('espn'));
+  assert.ok(availability.primarySources.includes('nfl_official'));
+  assert.ok(availability.primarySources.includes('team_official'));
+  assert.ok(availability.corroboratingSources.includes('espn'));
+  assert.ok(weather.primarySources.includes('noaa_nws'));
+  assert.ok(market.primarySources.includes('sportsbook_direct'));
+  assert.equal(market.directProviderRequired, true);
+  assert.notDeepEqual(identity.primarySources, availability.primarySources,
+    'one provider must not be treated as the primary source for every category');
+});
+
+test('Google search is discovery-only and never a trusted factual source', () => {
+  const api = registry();
+  for (const category of ['player_identity', 'availability', 'schedule', 'player_stats',
+    'play_by_play', 'defense_allowance', 'weather', 'market']) {
+    const policy = api.getSourcePolicy(category);
+    assert.ok(policy.discoveryProviders.includes('google_search'));
+    assert.equal(api.isTrustedSource(category, 'google_search',
+      'https://news.google.com/rss/search?q=nfl'), false);
+  }
+});
+
+test('nflverse is excluded from trusted evidence in every category', () => {
+  const api = registry();
+  for (const category of ['player_identity', 'availability', 'schedule', 'player_stats',
+    'play_by_play', 'defense_allowance', 'weather', 'market']) {
+    assert.equal(api.isTrustedSource(category, 'nflverse',
+      'https://github.com/nflverse/nflverse-data/releases/download/players/players.csv.gz'), false);
+  }
+});
+
+test('provider identity must match the actual source URL domain', () => {
+  const api = registry();
+  assert.equal(api.isTrustedSource('player_identity', 'espn',
+    'https://www.espn.com/nfl/player/_/id/1/player'), true);
+  assert.equal(api.isTrustedSource('player_identity', 'espn',
+    'https://github.com/nflverse/nflverse-data/players.csv.gz'), false);
+  assert.equal(api.isTrustedSource('availability', 'nfl_official',
+    'https://not-nfl.com/inactives'), false);
+});
+
+test('official team evidence must use the verified domain for the claimed club', () => {
+  const api = registry();
+  assert.equal(api.isTrustedSource('availability', 'team_official',
+    'https://www.buccaneers.com/news/player-availability'), true);
+  assert.equal(api.isTrustedSource('availability', 'team_official',
+    'https://www.buccaneers.com.evil.example/news/player-availability'), false);
+});
+
+test('normalized source manifests preserve category, role, domain, discovery and verification provenance', () => {
+  const manifest = normalizeSourceManifest({
+    season: 2026, ok: true,
+    sources: {
+      espn_injuries: {
+        sourceId: 'espn', category: 'availability', sourceRole: 'corroboration',
+        url: 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries',
+        domain: 'site.api.espn.com',
+        sourceTimestamp: pregameIso, feedTimestamp: pregameIso,
+        fetchedAt: postKickoffIso, retrievedAt: postKickoffIso,
+        discoveryProvider: 'google_search', discoveryQuery: 'NFL injury report',
+        discoveredAt: pregameIso, verificationStatus: 'verified',
+        contentSha256: hash, sourceGroup: 'espn',
+        corroboration: [{ sourceId: 'nfl_official', sourceUrl: 'https://www.nfl.com/news/injury-report' }],
+        conflicts: [{ sourceId: 'team_official', value: 'out' }],
+      },
+    },
+  });
+  const source = manifest.sources.espn_injuries;
+  assert.equal(source.sourceId, 'espn');
+  assert.equal(source.category, 'availability');
+  assert.equal(source.sourceRole, 'corroboration');
+  assert.equal(source.sourceTimestamp, pregameIso);
+  assert.equal(source.retrievedAt, postKickoffIso);
+  assert.equal(source.discoveryProvider, 'google_search');
+  assert.equal(source.verificationStatus, 'verified');
+  assert.equal(source.contentSha256, hash);
+  assert.equal(source.corroboration.length, 1);
+  assert.equal(source.conflicts.length, 1);
+});
+
+test('source timestamp and retrieval timestamp remain distinct and are never substituted', () => {
+  const api = registry();
+  const record = normalize(api, evidence('espn', 'player_identity', { name: 'Player A' }, {
+    sourceTimestamp: pregameIso,
+    retrievedAt: postKickoffIso,
+  }));
+  assert.equal(record.sourceTimestamp, pregameIso);
+  assert.equal(record.retrievedAt, postKickoffIso);
+  assert.equal(record.sourceTimingStatus, 'pre_kickoff');
+  assert.equal(record.availableAtCutoff, false);
+  assert.equal(record.pregameEligible, false,
+    'a page first retrieved after kickoff cannot be used in a blind prospective decision');
+});
+
+test('provider-specific ESPN feed timestamps map to source time without replacing retrieval time', () => {
+  const api = registry();
+  const record = normalize(api, evidence('espn', 'availability', { status: 'questionable' }, {
+    sourceTimestamp: null,
+    feedTimestamp: pregameIso,
+    retrievedAt: pregameIso,
+  }));
+  assert.equal(record.sourceTimestamp, pregameIso);
+  assert.equal(record.feedTimestamp, pregameIso);
+  assert.equal(record.retrievedAt, pregameIso);
+  assert.equal(record.pregameEligible, true);
+});
+
+test('missing or malformed source timestamps fail closed even when retrieval was pregame', () => {
+  const api = registry();
+  for (const sourceTimestamp of [null, '', 'not-a-date']) {
+    const record = normalize(api, evidence('espn', 'player_identity', { name: 'Player A' }, {
+      sourceTimestamp, retrievedAt: pregameIso,
+    }));
+    assert.equal(record.sourceTimingStatus, 'unverified');
+    assert.equal(record.pregameEligible, false);
+  }
+});
+
+test('missing or malformed retrieval timestamps cannot establish pregame availability', () => {
+  const api = registry();
+  for (const retrievedAt of [null, '', 'not-a-date']) {
+    const record = normalize(api, evidence('espn', 'player_identity', { name: 'Player A' }, {
+      sourceTimestamp: pregameIso, retrievedAt,
+    }));
+    assert.equal(record.sourceTimingStatus, 'pre_kickoff');
+    assert.equal(record.availableAtCutoff, false);
+    assert.equal(record.pregameEligible, false);
+  }
+});
+
+test('source timestamps exactly at or after kickoff are retrospective only', () => {
+  const api = registry();
+  for (const sourceTimestamp of [kickoffIso, postKickoffIso]) {
+    const record = normalize(api, evidence('espn', 'player_identity', { name: 'Player A' }, {
+      sourceTimestamp, retrievedAt: pregameIso,
+    }));
+    assert.equal(record.sourceTimingStatus, 'retrospective');
+    assert.equal(record.pregameEligible, false);
+  }
+});
+
+test('strictly pre-kickoff source and retrieval timestamps can qualify only after content verification', () => {
+  const api = registry();
+  const valid = normalize(api, evidence('espn', 'player_identity', { name: 'Player A' }));
+  assert.equal(valid.sourceTimingStatus, 'pre_kickoff');
+  assert.equal(valid.pregameEligible, true);
+  const notFetched = normalize(api, evidence('espn', 'player_identity', { name: 'Player A' }, {
+    contentFetched: false, contentSha256: null,
+  }));
+  assert.equal(notFetched.pregameEligible, false);
+  assert.notEqual(notFetched.verificationStatus, 'verified');
+});
+
+test('Google discovery preserves the actual publisher URL but remains unverified until fetched', () => {
+  const api = registry();
+  const result = api.normalizeSearchDiscovery({
+    provider: 'google_search',
+    query: 'NFL player availability',
+    discoveredAt: pregameIso,
+    category: 'availability',
+    results: [{
+      title: 'Official team availability update',
+      url: 'https://www.buccaneers.com/news/player-availability-update',
+      snippet: 'Player A is available.',
+      publishedAt: pregameIso,
+    }],
+  });
+  assert.equal(result.candidates.length, 1);
+  const candidate = result.candidates[0];
+  assert.equal(candidate.discoveryProvider, 'google_search');
+  assert.equal(candidate.sourceUrl, 'https://www.buccaneers.com/news/player-availability-update');
+  assert.equal(candidate.sourceDomain, 'buccaneers.com');
+  assert.equal(candidate.discoveryPublishedAt, pregameIso);
+  assert.equal(candidate.sourceTimestamp, null,
+    'Google RSS publication time is discovery metadata, not a verified publisher-page timestamp');
+  assert.equal(candidate.verificationStatus, 'discovered_only');
+  assert.equal(candidate.pregameEligible, false);
+});
+
+test('Google result pages and snippets alone cannot be promoted to factual evidence', () => {
+  const api = registry();
+  const record = normalize(api, evidence('google_search', 'availability', 'Player A is active', {
+    sourceUrl: 'https://www.google.com/search?q=player+availability',
+    contentFetched: false,
+    contentSha256: null,
+  }));
+  assert.equal(record.trustStatus, 'discovery_only');
+  assert.equal(record.pregameEligible, false);
+});
+
+test('conflicting trusted sources preserve both values and require review', () => {
+  const api = registry();
+  const result = api.reconcileEvidence({
+    category: 'availability',
+    kickoffIso,
+    records: [
+      normalize(api, evidence('nfl_official', 'availability', { status: 'active' })),
+      normalize(api, evidence('espn', 'availability', { status: 'out' })),
+    ],
+  });
+  assert.equal(result.status, 'conflict');
+  assert.equal(result.reviewRequired, true);
+  assert.equal(result.records.length, 2);
+  assert.deepEqual(result.conflicts.map(item => item.value).sort(), ['active', 'out']);
+});
+
+test('same publisher family cannot count as independent corroboration', () => {
+  const api = registry();
+  const result = api.reconcileEvidence({
+    category: 'defense_allowance',
+    kickoffIso,
+    records: [
+      normalize(api, evidence('espn', 'defense_allowance', { allowed: 120 }, {
+        sourceGroup: 'espn', sourceUrl: 'https://www.espn.com/nfl/stats/team/_/view/defense',
+      })),
+      normalize(api, evidence('espn', 'defense_allowance', { allowed: 120 }, {
+        sourceGroup: 'espn', sourceUrl: 'https://www.espn.com/nfl/stats/team/_/view/another-page',
+      })),
+    ],
+  });
+  assert.equal(result.independentSourceCount, 1);
+  assert.equal(result.status, 'insufficient_corroboration');
+});
+
+test('an approved fallback is explicit and records why the primary source was unavailable', () => {
+  const api = registry();
+  const result = api.reconcileEvidence({
+    category: 'availability',
+    kickoffIso,
+    unavailableSources: [{ sourceId: 'nfl_official', reason: 'primary_feed_unavailable' }],
+    records: [normalize(api, evidence('espn', 'availability', { status: 'questionable' }))],
+  });
+  assert.equal(result.status, 'fallback_used');
+  assert.equal(result.fallbackUsed, true);
+  assert.equal(result.fallbackReason, 'primary_feed_unavailable');
+  assert.equal(result.selectedSource.sourceId, 'espn');
+});
+
+test('no reliable source produces insufficient evidence rather than a guessed value', () => {
+  const api = registry();
+  const result = api.reconcileEvidence({
+    category: 'player_stats',
+    kickoffIso,
+    records: [
+      normalize(api, evidence('nflverse', 'player_stats', { receivingYards: 90 })),
+      normalize(api, evidence('google_search', 'player_stats', { receivingYards: 90 }, {
+        sourceUrl: 'https://www.google.com/search?q=player+stats',
+        contentFetched: false, contentSha256: null,
+      })),
+    ],
+  });
+  assert.equal(result.status, 'insufficient_evidence');
+  assert.equal(result.value, null);
+  assert.equal(result.reviewRequired, true);
+});
+
+test('sportsbook markets require a direct operator page with explicit operator, line, price and timestamp', () => {
+  const api = registry();
+  const direct = normalize(api, evidence('sportsbook_direct', 'market', {
+    market: 'receiving_yards', line: 52.5, price: '-110',
+  }, { operator: 'DraftKings' }));
+  assert.equal(direct.pregameEligible, true);
+  assert.equal(direct.operator, 'DraftKings');
+
+  const searchOnly = normalize(api, evidence('google_search', 'market', {
+    market: 'receiving_yards', line: 52.5, price: '-110',
+  }, {
+    sourceUrl: 'https://www.google.com/search?q=DraftKings+receiving+yards+odds',
+    contentFetched: false, contentSha256: null, operator: 'DraftKings',
+  }));
+  assert.equal(searchOnly.pregameEligible, false);
+  assert.notEqual(searchOnly.verificationStatus, 'verified');
+
+  const wrongOperator = normalize(api, evidence('sportsbook_direct', 'market', {
+    market: 'receiving_yards', line: 52.5, price: '-110',
+  }, {
+    operator: 'DraftKings',
+    sourceUrl: 'https://sportsbook.fanduel.com/sports/football/nfl',
+  }));
+  assert.equal(wrongOperator.pregameEligible, false,
+    'operator identity must agree with the direct market source domain');
+});
