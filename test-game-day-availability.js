@@ -39,6 +39,22 @@ assert.match(report.sourceSha256, /^[a-f0-9]{64}$/);
 assert.match(report.reportSha256, /^[a-f0-9]{64}$/);
 assert.equal(report.reportSha256, Gameday.computeOfficialInactiveReportSha256(report));
 
+const legacyDiscoveryOnlyReport = {
+  ...report,
+  sourceTimestamp: null,
+  discoveryPublishedAt: null,
+};
+legacyDiscoveryOnlyReport.reportSha256 = Gameday.computeOfficialInactiveReportSha256(legacyDiscoveryOnlyReport);
+const discoveryOnlyReconciliation = Gameday.reconcileOfficialInactiveReport({
+  report: legacyDiscoveryOnlyReport,
+  game: { week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso },
+  player: { gsis_id: 'out1', name: 'Drake London', team: 'ATL' },
+  rosterRows: [{ gsis_id: 'out1', full_name: 'Drake London', team: 'ATL', season: 2026, week: 15, status: 'ACT' }],
+});
+assert.equal(discoveryOnlyReconciliation.status, 'unknown');
+assert.equal(discoveryOnlyReconciliation.evidenceStatus, 'unverified_source_provenance',
+  'Google discovery publication time alone cannot qualify an inactive report');
+
 const audits = [
   { gsis_id: 'out1', name: 'Drake London', team: 'ATL', week: 15, flags: [],
     injury: { status: 'unknown', playable: null }, reviewRequired: true, hardOut: false },
