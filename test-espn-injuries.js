@@ -28,7 +28,7 @@ assert.throws(() => ESPN.normalizeInjuriesPayload({
   timestamp: payload.timestamp, season: payload.season, injuries: [payload.injuries[0]],
 }, { fetchedAt: '2026-12-17T23:55:00Z', season: 2026 }), /missing one or more NFL team coverage records/,
 'incomplete ESPN team coverage must not be filled with synthetic no-injury rows');
-assert.equal(sparseFeed.sourceUrl, ESPN.SOURCE_URL);
+assert.equal(feed.sourceUrl, ESPN.SOURCE_URL);
 assert.equal(ESPN.findPlayerInjury({ feed, team: 'SF', name: 'Mike Evans', espnId: '4241389' }).match, 'espn_id');
 assert.equal(ESPN.findPlayerInjury({ feed, team: 'SF', name: 'Mike Evans', espnId: '4241389' }).injury.statusCategory, 'active');
 assert.equal(ESPN.findPlayerInjury({ feed, team: 'SF', name: 'Tre Test' }).injury.statusCategory, 'out');
