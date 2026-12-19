@@ -215,6 +215,7 @@ function parseOfficialInactiveReport({ html, finalUrl, week, homeTeam, awayTeam,
     inactiveByTeam[heading.team] = unique;
     inactiveDisplayNamesByTeam[heading.team] = uniqueDisplayNames;
   }
+  sourceArtifact = sourceArtifact || stageOfficialSourceArtifact(Buffer.from(String(html || '')));
   const sourceSha256 = crypto.createHash('sha256').update(Buffer.from(String(html || ''))).digest('hex');
   if (!sourceArtifact || sourceArtifact.sha256 !== sourceSha256 || Number(sourceArtifact.bytes) !== Buffer.byteLength(String(html || '')) ||
       sourceArtifact.pathname !== 'gridiron-edge/game-day-source/' + sourceSha256 + '.html')
