@@ -82,16 +82,18 @@ function officialInactiveIntegrityPayload(report) {
   const teams = [canonicalTeam(report.homeTeam), canonicalTeam(report.awayTeam)];
   const inactiveByTeam = {};
   const inactiveCounts = {};
+  const inactiveDisplayNamesByTeam = {};
   for (const team of teams) {
     inactiveByTeam[team] = report.inactiveByTeam?.[team];
     inactiveCounts[team] = report.inactiveCounts?.[team];
+    inactiveDisplayNamesByTeam[team] = report.inactiveDisplayNamesByTeam?.[team];
   }
   return JSON.stringify({
     source: report.source, url: report.url, title: report.title,
     sourceSha256: report.sourceSha256, sourceArtifact: report.sourceArtifact,
     week: Number(report.week), homeTeam: teams[0], awayTeam: teams[1],
     publisherPublishedAt: report.publisherPublishedAt, discoveredAt: report.discoveredAt, fetchedAt: report.fetchedAt,
-    inactiveByTeam, inactiveCounts,
+    inactiveByTeam, inactiveCounts, inactiveDisplayNamesByTeam,
   });
 }
 
