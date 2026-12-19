@@ -85,6 +85,9 @@ function auditRush({ plays, rushAttempts, playerId = 'rb', position = 'RB', game
 test('legacy fallback and malformed-present rush_attempt reconcile consistently in source audit', () => {
   const legacy = { game_id: 'g1', week: 1, play_type: 'run', no_play: 0,
     rusher_player_id: 'rb', yards_gained: 7 };
+  assert.equal(actualValueForProp({ prop: 'longest_rush', playerId: 'rb',
+    statRow: { game_id: 'g1', stats: { rush_attempts: 1 } }, pbpRows: [legacy] }), 7,
+  'historical grading must retain the same absent/empty-flag legacy fallback');
   const legacyAudit = auditRush({ plays: [legacy], rushAttempts: 1 });
   assert.equal(legacyAudit.reconciled, 1);
   assert.equal(legacyAudit.fullyVerified, 1);
@@ -93,6 +96,9 @@ test('legacy fallback and malformed-present rush_attempt reconcile consistently 
   for (const rushAttempt of ['yes', 'not-a-number', 2, false]) {
     const malformed = { ...legacy, rush_attempt: rushAttempt };
     const audit = auditRush({ plays: [malformed], rushAttempts: 1 });
+    assert.equal(actualValueForProp({ prop: 'longest_rush', playerId: 'rb',
+      statRow: { game_id: 'g1', stats: { rush_attempts: 1 } }, pbpRows: [malformed] }), null,
+      `historical grading must not use fallback for malformed-present rush_attempt ${String(rushAttempt)}`);
     assert.equal(audit.reconciled, 0,
       `source audit must not use legacy fallback for malformed-present rush_attempt ${String(rushAttempt)}`);
     assert.equal(audit.countMismatch, 1);
