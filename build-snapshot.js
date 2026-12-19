@@ -268,6 +268,7 @@ async function main() {
       });
       sourceRefresh.manifest = { url: espnSource.url, fetchedAt: espnSource.fetchedAt,
         feedTimestamp: espnSource.feedTimestamp, teams: Number(espnSource.teams), rows: Number(espnSource.rows) };
+      const player = pick.player;
       const rosterEvidence = await ESPNTeamRosters.fetchGameRosters({
         game: { ...game, season: Number(game.season || sourceManifest.season) },
         playersByGsis: STATE.PLAYERS_BY_GSIS || {},
@@ -279,7 +280,6 @@ async function main() {
       const PlayerAudit = require('./player-audit');
       const GameDayAvailability = require('./game-day-availability');
       const FinalAvailabilitySource = require('./final-availability-source-contract');
-      const player = pick.player;
       const audit = PlayerAudit.auditPlayer({ player, studyPlayer: context.study?.players?.[player.gsis_id],
         snapsByGame: context.snapsByGame || {}, rosterHistory: STATE.ROSTERS,
         scheduleByGame: STATE.SCHEDULE_BY_GAME, injuriesRows: STATE.INJURIES,
