@@ -7,7 +7,7 @@ const kickoffIso = '2026-12-17T23:15:00.000Z';
 const fetchedAt = '2026-12-17T21:45:00.000Z';
 const publishedAt = '2026-12-17T21:30:00.000Z';
 const html = `
-<html><head><title>Falcons vs. Buccaneers Week 15 inactives: Players ruled out</title></head>
+<html><head><meta property="article:published_time" content="2026-12-17T21:30:00.000Z"><title>Falcons vs. Buccaneers Week 15 inactives: Players ruled out</title></head>
 <body>
 <h3>FALCONS</h3><ul>
 <li>WR Drake London</li><li>WR Jamal Agnew</li><li>WR Casey Washington</li>
@@ -21,14 +21,14 @@ const html = `
 
 const report = Gameday.parseOfficialInactiveReport({
   html, finalUrl: 'https://www.nfl.com/news/falcons-vs-buccaneers-week-15-inactives',
-  week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso, fetchedAt, publishedAt,
+  week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso, fetchedAt, discoveredAt: '2026-12-17T21:35:00.000Z',
 });
 assert.equal(report.ok, true);
 assert.equal(report.complete, true);
 assert.equal(report.inactiveByTeam.ATL.length, 6);
 assert.equal(report.inactiveByTeam.TB.length, 6);
 assert.match(report.sourceSha256, /^[a-f0-9]{64}$/);
-assert.match(report.reportSha256, /^[a-f0-9]{64}$/);
+assert.match(report.reportSha256, /^[a-f0-9]{64}$/);\nassert.equal(report.publisherPublishedAt, publishedAt);\nassert.equal(report.discoveredAt, null, 'RSS discovery time is stored separately from publisher publication time');
 assert.equal(report.reportSha256, Gameday.computeOfficialInactiveReportSha256(report));
 
 const audits = [
@@ -110,6 +110,15 @@ assert.equal(Gameday.parseOfficialInactiveReport({
   week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso, fetchedAt,
   publishedAt: '2026-12-17T23:16:00.000Z',
 }).reason, 'not_a_2026_published_before_kickoff_report');
+
+
+assert.equal(Gameday.parseOfficialInactiveReport({
+  html: html.replace(/<meta[^>]*article:published_time[^>]*>/i, ''),
+  finalUrl: 'https://www.nfl.com/news/week-15-inactives',
+  week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso, fetchedAt,
+  discoveredAt: '2026-12-17T21:30:00.000Z',
+}).reason, 'missing_nfl_publisher_publication_timestamp',
+'Google News discovery time cannot substitute for missing NFL publisher metadata');
 
 assert.equal(Gameday.canonicalTeam('LA'), 'LAR');
 assert.equal(Gameday.canonicalTeam('JAC'), 'JAX');
