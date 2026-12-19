@@ -336,9 +336,13 @@ function normalizeEvidenceRecord(record, context = {}) {
   const discoveryMs = parseIsoTimestamp(discoveredAt);
   const discoveryPublishedMs = parseIsoTimestamp(discoveryPublishedAt);
   const hasDiscoveryMetadata = Boolean(discoveryProvider || discoveryQuery || discoveredAt || discoveryPublishedAt);
+  const discoveryProviderAllowed = !hasDiscoveryMetadata ||
+    Boolean(policy?.discoveryProviders?.includes(discoveryProvider));
   let discoveryTimingStatus = 'not_applicable';
   if (hasDiscoveryMetadata) {
-    if (!discoveryProvider || !discoveryQuery || !Number.isFinite(discoveryMs) ||
+    if (!discoveryProviderAllowed) {
+      discoveryTimingStatus = 'unapproved_discovery_provider';
+    } else if (!discoveryProvider || !discoveryQuery || !Number.isFinite(discoveryMs) ||
         !Number.isFinite(retrievalMs) || !Number.isFinite(kickoffMs)) {
       discoveryTimingStatus = 'unverified_discovery';
     } else if (discoveryMs > retrievalMs) {
