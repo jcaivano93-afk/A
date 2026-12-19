@@ -166,7 +166,7 @@ async function verifyGameDaySearchLogSeparatesPublisherAndDiscoveryTimes() {
     <pubDate>${new Date(discoveryTime).toUTCString()}</pubDate>
     <source>nfl.com</source>
   </item></channel></rss>`;
-  const dynamicHtml = '\\uFEFF' + html.replace(publisherPublishedAt, publisherTime);
+  const dynamicHtml = String.fromCharCode(0xFEFF) + html.replace(publisherPublishedAt, publisherTime);
   const dynamicBytes = Buffer.from(dynamicHtml, 'utf8');
   const exactArrayBuffer = dynamicBytes.buffer.slice(dynamicBytes.byteOffset, dynamicBytes.byteOffset + dynamicBytes.byteLength);
   let fetchCount = 0;
