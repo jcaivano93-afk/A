@@ -115,6 +115,28 @@ function hasValidatedIndependentRosterSource(sourceRefresh, game, kickoffMs) {
     String(game?.away_team || '').toUpperCase()].sort();
   const targetTeams = Array.isArray(roster?.targetTeams) ? roster.targetTeams.map(x => String(x).toUpperCase()).sort() : [];
   const directoryAt = Date.parse(roster?.directoryFetchedAt || '');
+  const identity = roster?.independentIdentity;
+  if (!identity || !['verified', 'unresolved'].includes(identity.status) ||
+      (identity.status === 'unresolved' && (!identity.reason || identity.eligible !== false))) return false;
+  if (identity.status === 'verified') {
+    const nflUrl = (() => { try { return new URL(identity.sources?.nfl?.url || ''); } catch { return null; } })();
+    const espnUrl = (() => { try { return new URL(identity.sources?.espn?.url || ''); } catch { return null; } })();
+    const gsisUrl = (() => { try { return new URL(identity.sources?.gsis?.provenance?.url || ''); } catch { return null; } })();
+    const nflFetchedAt = Date.parse(identity.sources?.nfl?.fetchedAt || '');
+    const espnFetchedAt = Date.parse(identity.sources?.espn?.fetchedAt || '');
+    const gsisFetchedAt = Date.parse(identity.sources?.gsis?.provenance?.fetchedAt || '');
+    if (identity.matchedBy !== 'exact_normalized_name_date_of_birth_and_team' ||
+        !identity.gsisId || !identity.espnId || !/^\\d{4}-\\d{2}-\\d{2}$/.test(String(identity.dateOfBirth || '')) ||
+        !expectedTeams.includes(String(identity.team || '').toUpperCase()) ||
+        nflUrl?.protocol !== 'https:' || !['nfl.com','www.nfl.com'].includes(nflUrl.hostname) ||
+        !/^\\/players\\/[^/]+\\/?$/i.test(nflUrl.pathname) ||
+        espnUrl?.protocol !== 'https:' || espnUrl.hostname !== 'site.api.espn.com' ||
+        gsisUrl?.protocol !== 'https:' ||
+        !Number.isFinite(nflFetchedAt) || !Number.isFinite(espnFetchedAt) || !Number.isFinite(gsisFetchedAt) ||
+        nflFetchedAt >= kickoffMs || espnFetchedAt >= kickoffMs || gsisFetchedAt >= kickoffMs ||
+        kickoffMs - nflFetchedAt > 90 * 60 * 1000 || kickoffMs - espnFetchedAt > 90 * 60 * 1000 ||
+        espnUrl.toString() !== String(roster.teamSources?.find(x => String(x.team).toUpperCase() === String(identity.team).toUpperCase())?.url || '')) return false;
+  }
   if (roster?.source !== 'ESPN NFL team roster API' || roster.ok !== true ||
       roster.validated !== true || roster.teamsUrl !== 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams' ||
       Number(roster.season) !== Number(game?.season || 2026) ||
