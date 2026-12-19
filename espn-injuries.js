@@ -162,6 +162,22 @@ function findPlayerInjury({ feed, team, name, espnId, kickoffIso } = {}) {
   if (byName.length > 1) return { status: 'ambiguous', match: 'name_and_team', injury: null };
   return { status: 'not_listed', match: 'none', injury: null };
 }
+function verifyFinalPlayerIdentity({ player, espnMatch, playersByGsis = {} } = {}) {
+  const gsisId = String(player?.gsis_id || '');
+  const espnId = String(player?.espn_id || playersByGsis[gsisId]?.espn_id || '');
+  const team = canonicalTeam(player?.team || player?.club);
+  const name = normalizeName(player?.full_name || player?.display_name || player?.name);
+  const injury = espnMatch?.injury;
+  if (!gsisId || !espnId || !team || !name || espnMatch?.status !== 'matched' ||
+      espnMatch?.match !== 'espn_id' || String(injury?.athleteId || '') !== espnId ||
+      normalizeName(injury?.name) !== name) {
+    return { verified: false, reason: 'missing_or_conflicting_espn_player_identity',
+      gsisId: gsisId || null, espnId: espnId || null, team: team || null };
+  }
+  return { verified: true, gsisId, espnId, team, normalizedName: name,
+    source: 'ESPN injury-feed athlete ID, team scope, and player-name cross-check' };
+}
+
 async function fetchFeed({ fetchImpl = fetch, now = () => new Date(), season = Number(process.env.NFL_SEASON || 2026) } = {}) {
   const url = SOURCE_URL;
   const response = await fetchImpl(url, {
@@ -193,4 +209,4 @@ async function main() {
   console.log(`ESPN injury feed: ${feed.teamCount} teams, ${feed.injuryCount} listed players, feed timestamp ${feed.feedTimestamp}.`);
 }
 if (require.main === module) main().catch(error => { console.error('ESPN injury refresh failed:', error); process.exitCode = 1; });
-module.exports = { SOURCE_URL, TEAM_ABBREVIATIONS, canonicalTeam, normalizeName, classifyStatus, normalizeInjuriesPayload, validateFinalAvailabilityFeed, findPlayerInjury, fetchFeed };
+module.exports = { SOURCE_URL, TEAM_ABBREVIATIONS, canonicalTeam, normalizeName, classifyStatus, normalizeInjuriesPayload, validateFinalAvailabilityFeed, findPlayerInjury, verifyFinalPlayerIdentity, fetchFeed };
