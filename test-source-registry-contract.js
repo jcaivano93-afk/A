@@ -81,6 +81,8 @@ test('source policies are explicit and differ by evidence category', () => {
       category + ' must declare its fallback policy explicitly');
     assert.ok(Array.isArray(policy.discoveryProviders),
       category + ' must declare discovery providers separately from factual sources');
+    assert.ok(policy.discoveryProviders.includes('google_search'));
+    assert.ok(policy.discoveryProviders.includes('google_news_rss'));
     assert.equal(policy.primarySources.includes('google_search'), false);
     assert.equal(policy.corroboratingSources.includes('google_search'), false);
     assert.equal(policy.fallbackSources.includes('google_search'), false);
