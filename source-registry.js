@@ -402,8 +402,8 @@ function normalizeSourceManifest(manifest, options = {}) {
     const sourceDomain = normalizedRecord.sourceDomain;
     return [name, {
       ...source,
-      reportedSourceId: source.reportedSourceId || source.sourceId || null,
-      reportedSourceRole: source.reportedSourceRole || source.sourceRole || null,
+      reportedSourceId: Object.prototype.hasOwnProperty.call(source, 'reportedSourceId') ? source.reportedSourceId : (source.sourceId || null),
+      reportedSourceRole: Object.prototype.hasOwnProperty.call(source, 'reportedSourceRole') ? source.reportedSourceRole : (source.sourceRole || null),
       reportedDomain: source.reportedDomain ?? (source.domain && source.domain !== sourceDomain ? source.domain : null),
       sourceId,
       category,
