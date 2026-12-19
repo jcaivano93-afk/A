@@ -1,6 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
 const A = require('../player-adjudication');
 
 const kickoffIso = '2026-12-20T18:00:00.000Z';
@@ -144,6 +145,24 @@ test('official starter confirmation can resolve depth and low-snap role flags', 
   })], kickoffIso });
   assert.equal(result.cleared, true);
   assert.equal(result.resolvedFlags.length, 2);
+});
+
+test('publisher article evidence hashes the exact original response bytes', async () => {
+  const html = '<html><head><meta property="article:published_time" content="2026-12-19T15:55:00.000Z"></head><body><article><p>Example Receiver will play.</p></article></body></html>';
+  const rawBytes = Buffer.from(html, 'utf8');
+  const exactArrayBuffer = rawBytes.buffer.slice(
+    rawBytes.byteOffset, rawBytes.byteOffset + rawBytes.byteLength,
+  );
+  const fetched = await A.fetchArticle(source(), {
+    kickoffIso,
+    fetchImpl: async () => ({
+      ok: true,
+      url: 'https://www.buffalobills.com/news/example',
+      arrayBuffer: async () => exactArrayBuffer,
+    }),
+  });
+  assert.equal(fetched.fetchStatus, 'fetched');
+  assert.equal(fetched.contentSha256, crypto.createHash('sha256').update(rawBytes).digest('hex'));
 });
 
 test('article text extraction keeps the article body and strips markup', () => {
