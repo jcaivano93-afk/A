@@ -32,6 +32,7 @@ test('uploads only verified exact source bytes to private content-addressed Blob
   const result = await uploadReferencedOfficialSourceArtifacts({
     gapsStatePath: f.gapsStatePath, artifactDir: f.artifactDir, token: 'test-token', workflowRunId: 'run-123',
     putImpl: async (...args) => calls.push(args),
+    getImpl: async () => ({ statusCode: 404, stream: null }),
   });
   assert.equal(result.uploaded, 1);
   assert.equal(result.references, 1);
@@ -49,6 +50,7 @@ test('rejects staged bytes whose digest or byte count differs from the immutable
   await assert.rejects(() => uploadReferencedOfficialSourceArtifacts({
     gapsStatePath: f.gapsStatePath, artifactDir: f.artifactDir, token: 'test-token', workflowRunId: 'run-123',
     putImpl: async () => { throw new Error('must not upload unverified bytes'); },
+    getImpl: async () => ({ statusCode: 404, stream: null }),
   }), /failed independent digest verification/);
 });
 
@@ -58,6 +60,7 @@ test('fails when a newly created source artifact is absent from the staging dire
   await assert.rejects(() => uploadReferencedOfficialSourceArtifacts({
     gapsStatePath: f.gapsStatePath, artifactDir: f.artifactDir, token: 'test-token', workflowRunId: 'run-123',
     putImpl: async () => { throw new Error('must not upload missing artifact'); },
+    getImpl: async () => ({ statusCode: 404, stream: null }),
   }), /New NFL source artifact is missing/);
 });
 
