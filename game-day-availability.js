@@ -71,6 +71,7 @@ function parseListItem(value) {
 function parseOfficialInactiveReport({
   html, finalUrl, week, homeTeam, awayTeam, kickoffIso, fetchedAt,
   discoveryPublishedAt, discoveryProvider = 'google_news_rss', discoveryQuery = null, discoveredAt = null,
+  sourceContentSha256 = null,
 }) {
   const host = (() => { try { return new URL(finalUrl).hostname.toLowerCase().replace(/^www\./, ''); } catch { return ''; } })();
   if (host !== 'nfl.com' && !host.endsWith('.nfl.com')) return { ok: false, reason: 'not_official_nfl_host' };
@@ -131,7 +132,9 @@ function parseOfficialInactiveReport({
     inactiveByTeam[heading.team] = unique;
     inactiveDisplayNamesByTeam[heading.team] = uniqueDisplayNames;
   }
-  const sourceSha256 = crypto.createHash('sha256').update(String(html || '')).digest('hex');
+  const sourceSha256 = SourceRegistry.validHash(sourceContentSha256)
+    ? sourceContentSha256.toLowerCase()
+    : crypto.createHash('sha256').update(String(html || '')).digest('hex');
   const discoveryPublished = SourceRegistry.parseIsoTimestamp(discoveryPublishedAt);
   const report = {
     ok: true, complete: true, source: 'NFL.com official game-day inactive report',
@@ -427,10 +430,12 @@ async function resolveGameDayAvailability({ game, week, audits, rosterRows, kick
       const response = await fetchImpl(item.url, { redirect: 'follow', signal: AbortSignal.timeout(12000),
         headers: { 'User-Agent': 'Mozilla/5.0 (compatible; GridironEdge/1.0)' } });
       if (!response.ok) continue;
-      const html = await response.text();
+      const rawBytes = Buffer.from(await response.arrayBuffer());
+      const html = rawBytes.toString('utf8');
+      const sourceContentSha256 = crypto.createHash('sha256').update(rawBytes).digest('hex');
       const fetchedAt = new Date().toISOString();
       const report = parseOfficialInactiveReport({ html, finalUrl: response.url || item.url,
-        week, homeTeam, awayTeam, kickoffIso, fetchedAt,
+        week, homeTeam, awayTeam, kickoffIso, fetchedAt, sourceContentSha256,
         discoveryPublishedAt: item.publishedAt, discoveryProvider: 'google_news_rss',
         discoveryQuery: actualQuery, discoveredAt: new Date(now).toISOString() });
       if (!report.ok) continue;
