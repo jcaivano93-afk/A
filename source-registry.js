@@ -121,7 +121,7 @@ function inferSourceIdFromUrl(sourceUrl, operator = null) {
   let parsed;
   try { parsed = new URL(sourceUrl); } catch (_) { return 'unknown'; }
   if (parsed.protocol !== 'https:' || parsed.username || parsed.password) return 'unknown';
-  const host = parsed.hostname.toLowerCase().replace(/^www\\./, '');
+  const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
   const path = parsed.pathname.toLowerCase();
 
   if (host === 'news.google.com' || host === 'www.google.com' ||
@@ -131,8 +131,7 @@ function inferSourceIdFromUrl(sourceUrl, operator = null) {
   if (isHostOrSubdomain(host, 'nfl.com')) return 'nfl_official';
   if (isHostOrSubdomain(host, 'weather.gov') || isHostOrSubdomain(host, 'noaa.gov')) return 'noaa_nws';
 
-  const hostWithoutWww = host.replace(/^www\./, '');
-  if (Object.values(TEAM_DOMAINS).includes(hostWithoutWww)) return 'team_official';
+  if (Object.values(TEAM_DOMAINS).includes(host)) return 'team_official';
 
   const operatorKey = normalizeOperator(operator);
   if (operatorKey && SPORTSBOOK_DOMAINS[operatorKey] &&
