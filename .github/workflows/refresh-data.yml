@@ -4,6 +4,15 @@ on:
   push:
     branches: [main, feature/phase1-data-integrity]
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Run a full refresh or verify the most recent private Blob uploads'
+        type: choice
+        options:
+          - full-refresh
+          - verify-readback
+        default: full-refresh
+        required: true
   schedule:
     - cron: '15 11 * * *'
     - cron: '15 17 * * 0'
@@ -24,7 +33,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: gridiron-edge-data-refresh
+  group: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'verify-readback' && 'gridiron-edge-blob-readback' || 'gridiron-edge-data-refresh' }}
   cancel-in-progress: true
 
 jobs:
@@ -43,25 +52,28 @@ jobs:
       - name: Run pick-engine regression tests
         run: npm run test:picks
       - name: Restore frozen picks and pipeline state from private Blob
+        if: inputs.mode != 'verify-readback'
         env:
           BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
         run: npm run restore:state
       - name: Restore raw NFL source datasets from private Blob
+        if: inputs.mode != 'verify-readback'
         env:
           BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
         run: npm run restore:data
       - name: Restore and validate prior compressed snapshot
+        if: inputs.mode != 'verify-readback'
         env:
           BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
           REQUIRE_SNAPSHOT_RESTORE: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
         run: npm run restore:snapshot
       - name: Full daily refresh
-        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event.schedule == '15 11 * * *'
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event.schedule == '15 11 * * *') && inputs.mode != 'verify-readback'
         env:
           NFL_SEASON: '2026'
         run: npm run fetch
       - name: Incremental injury and weekly-roster refresh
-        if: github.event_name == 'schedule' && github.event.schedule != '15 11 * * *'
+        if: github.event_name == 'schedule' && github.event.schedule != '15 11 * * *' && inputs.mode != 'verify-readback'
         env:
           NFL_SEASON: '2026'
         run: |
@@ -72,25 +84,36 @@ jobs:
             npm run fetch -- injuries weekly_rosters
           fi
       - name: Refresh ESPN NFL injury feed
+        if: inputs.mode != 'verify-readback'
         env:
           NFL_SEASON: '2026'
         run: npm run fetch:espn-injuries
       - name: Live independent player identity verification
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' && inputs.mode != 'verify-readback'
         env:
           NFL_SEASON: '2026'
         run: npm run verify:live-identity
       - name: Validate complete source bundle
+        if: inputs.mode != 'verify-readback'
         run: test -f data/manifest.json && node -e "const m=require('./data/manifest.json'); if(!m.ok) process.exit(1); for(const f of ['stats_player','pbp','snap_counts','schedules','weekly_rosters','depth_charts','injuries','espn_injuries','ftn_charting','players']) if(!require('fs').existsSync('data/'+f+'.json')) process.exit(1)"
       - name: Persist validated raw source bundle
+        if: inputs.mode != 'verify-readback'
         run: npm run pack:data
       - name: Build and grade application snapshot
+        if: inputs.mode != 'verify-readback'
         env:
           NFL_SEASON: '2026'
           VERCEL: '1'
         run: npm run build:snapshot
       - name: Upload snapshot and durable state
+        if: inputs.mode != 'verify-readback'
         env:
           BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
         run: npm run upload:snapshot
 # Trigger a fresh validated snapshot after the all-market prop board merge.
+
+      - name: Independently retrieve and verify the four latest private Blob objects
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'verify-readback'
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+        run: node --check verify-uploaded-blobs.js && node verify-uploaded-blobs.js
