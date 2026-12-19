@@ -288,28 +288,14 @@ async function main() {
       const gameDayAvailability = await GameDayAvailability.resolveGameDayAvailability({
         game, week: game.week, audits: [audit], rosterRows: STATE.ROSTERS, kickoffIso: game.kickoff_iso,
       });
-      const officialInactive = audit.gameDayAvailability?.status === 'out' &&
-        audit.gameDayAvailability?.evidenceStatus === 'verified_official_inactive';
-      const primaryReportStatus = String(audit.injury?.report || '').toLowerCase().replace(/[ _-]+/g, ' ').trim();
-      const doubtfulHold = primaryReportStatus === 'doubtful' ||
-        espnDecision.reason === 'espn_reports_doubtful_unresolved';
-      const sourceConflict = audit.gameDayAvailability?.reason === 'source_conflict' ||
-        (Array.isArray(audit.gameDayAvailability?.conflicts) && audit.gameDayAvailability.conflicts.length > 0);
-      const confirmedPrimaryOut = audit.hardOut && !doubtfulHold && !sourceConflict;
-      const status = officialInactive || (!sourceConflict && confirmedPrimaryOut) || espnDecision.status === 'out' ? 'out'
-        : doubtfulHold || sourceConflict ? 'unknown'
-        : espnDecision.status === 'questionable' ? 'questionable'
-        : espnDecision.status === 'available' && audit.injury?.status === 'available' &&
-          audit.injury?.playable === true && !audit.reviewRequired && !audit.hardOut ? 'available'
-        : 'unknown';
-      const eligible = status === 'available' && espnDecision.eligible === true &&
-        audit.injury?.playable === true && !audit.reviewRequired && !audit.hardOut;
-      const reason = officialInactive ? 'verified_official_nfl_inactive'
-        : confirmedPrimaryOut ? 'existing_confirmed_out_hold'
-        : sourceConflict ? 'conflicting_status_evidence_unresolved'
-        : doubtfulHold ? 'doubtful_status_unresolved'
-        : espnDecision.reason || (audit.reviewRequired ? 'existing_verification_hold'
-          : status === 'available' ? 'fresh_espn_active_and_existing_holds_cleared' : 'unresolved_status');
+      const finalDecision = FinalAvailabilitySource.adjudicateFinalAvailability({
+        espnDecision, existingInjury: audit.injury,
+        existingReviewRequired: audit.reviewRequired, existingHardOut: audit.hardOut,
+        officialInactive: audit.gameDayAvailability || null,
+      });
+      const status = finalDecision.status;
+      const eligible = finalDecision.eligible;
+      const reason = finalDecision.reason;
       return { checkedAt: new Date().toISOString(), sourceRefresh,
         players: [{ gsisId: String(player.gsis_id), status, eligible, reason,
           espnDecision, existingInjuryAudit: audit.injury,
