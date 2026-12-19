@@ -74,14 +74,21 @@ function normalizeInjuriesPayload(payload, { fetchedAt = new Date().toISOString(
       coverageStatus: injuries.length ? 'injury_entries_reported' : 'no_reported_injury_entries',
     };
   });
-  const byAbbreviation = new Map(listedTeams.map(row => [row.abbreviation, row]));
   const unknownTeams = listedTeams.filter(row => !TEAM_ABBREVIATIONS.includes(row.abbreviation));
   if (unknownTeams.length) throw new Error('ESPN injury feed returned unknown NFL team abbreviations: ' + unknownTeams.map(row => row.abbreviation).join(', '));
-  const teams = TEAM_ABBREVIATIONS.map(abbreviation => byAbbreviation.get(abbreviation) || ({
-    teamId: Object.keys(TEAM_ID_TO_ABBR).find(id => TEAM_ID_TO_ABBR[id] === abbreviation) || '',
-    abbreviation, displayName: abbreviation, count: 0, injuries: [],
-    coverageStatus: 'no_reported_injury_entries',
-  }));
+  const seenTeams = new Set();
+  for (const row of listedTeams) {
+    if (seenTeams.has(row.abbreviation)) throw new Error('ESPN injury feed contains duplicate team coverage: ' + row.abbreviation);
+    seenTeams.add(row.abbreviation);
+    for (const injury of row.injuries) {
+      if (injury.team !== row.abbreviation) throw new Error('ESPN injury athlete team conflicts with its containing team record: ' + injury.name);
+    }
+  }
+  if (seenTeams.size !== TEAM_ABBREVIATIONS.length ||
+      TEAM_ABBREVIATIONS.some(team => !seenTeams.has(team))) {
+    throw new Error('ESPN injury feed is missing one or more NFL team coverage records; refusing to infer empty teams.');
+  }
+  const teams = TEAM_ABBREVIATIONS.map(abbreviation => listedTeams.find(row => row.abbreviation === abbreviation));
   return {
     source: 'ESPN NFL injuries API',
     sourceUrl: SOURCE_URL,
@@ -122,16 +129,22 @@ function validateFinalAvailabilityFeed(feed, { targetWeek, kickoffIso, now = Dat
     throw new Error('ESPN injury feed does not provide complete 32-team league coverage.');
   }
   const seen = new Set();
+  let countedInjuries = 0;
   for (const row of teams) {
     const team = canonicalTeam(row?.abbreviation);
     if (!TEAM_ABBREVIATIONS.includes(team)) throw new Error('ESPN injury feed contains an unknown or missing team identity.');
     if (seen.has(team)) throw new Error(`ESPN injury feed contains duplicate team coverage for ${team}.`);
     if (!Array.isArray(row.injuries)) throw new Error(`ESPN injury feed team ${team} has no validated injury-entry array.`);
+    for (const injury of row.injuries) {
+      if (canonicalTeam(injury?.team) !== team) throw new Error(`ESPN injury entry has missing or conflicting team identity for ${team}.`);
+      countedInjuries++;
+    }
     seen.add(team);
   }
   if (seen.size !== TEAM_ABBREVIATIONS.length || TEAM_ABBREVIATIONS.some(team => !seen.has(team))) {
     throw new Error('ESPN injury feed is missing one or more NFL team coverage records.');
   }
+  if (Number(feed.injuryCount) !== countedInjuries) throw new Error('ESPN injury feed injury count does not match its team entries.');
   return {
     ok: true, validated: true, source: feed.source, url: feed.sourceUrl,
     season: Number(feed.season), targetWeek: Number(targetWeek),
