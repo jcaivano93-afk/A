@@ -287,9 +287,12 @@ async function main() {
       const officialStatus = audit.gameDayAvailability?.status || 'unknown';
       const officialInactive = officialStatus === 'out' &&
         audit.gameDayAvailability?.evidenceStatus === 'verified_official_inactive';
-      const status = officialInactive || audit.hardOut ||
-          ['out', 'doubtful', 'injured_reserve'].includes(espnStatus) ? 'out'
-        : espnStatus === 'questionable' ? 'questionable'
+      const primaryReportStatus = String(audit.injury?.report || '').toLowerCase().replace(/[ _-]+/g, ' ').trim();
+      const doubtfulHold = primaryReportStatus === 'doubtful' || espnStatus === 'doubtful';
+      const confirmedPrimaryOut = audit.hardOut && !doubtfulHold;
+      const status = officialInactive || confirmedPrimaryOut ||
+          ['out', 'injured_reserve'].includes(espnStatus) ? 'out'
+        : doubtfulHold || espnStatus === 'questionable' ? 'questionable'
         : espnStatus === 'active' && identity.verified &&
           audit.injury?.status === 'available' && audit.injury?.playable === true &&
           !audit.reviewRequired && !audit.hardOut ? 'available'
@@ -297,8 +300,9 @@ async function main() {
       const eligible = status === 'available' && identity.verified &&
         audit.injury?.playable === true && !audit.reviewRequired && !audit.hardOut;
       const reason = officialInactive ? 'verified_official_nfl_inactive'
-        : audit.hardOut ? 'existing_hard_out_hold'
-        : ['out', 'doubtful', 'injured_reserve'].includes(espnStatus) ? 'espn_confirmed_out_or_doubtful'
+        : confirmedPrimaryOut ? 'existing_confirmed_out_hold'
+        : ['out', 'injured_reserve'].includes(espnStatus) ? 'espn_confirmed_out'
+        : doubtfulHold ? 'doubtful_status_unresolved'
         : espnStatus === 'questionable' ? 'espn_questionable_unresolved'
         : !identity.verified ? identity.reason
         : espnStatus !== 'active' ? 'espn_has_no_positive_active_confirmation'
