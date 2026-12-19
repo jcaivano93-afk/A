@@ -48,7 +48,8 @@ function hostOf(url) {
 }
 
 function isOfficialHost(host) {
-  const url = 'https://' + String(host || '').replace(/^https?:\\/\\//i, '');
+  const raw = String(host || '');
+  const url = raw.includes('://') ? raw : 'https://' + raw;
   return SourceRegistry.isTrustedSource('availability', 'nfl_official', url) ||
     SourceRegistry.isTrustedSource('availability', 'team_official', url);
 }
