@@ -157,4 +157,32 @@ assert.equal(twoPointAudit.rushAttemptDiagnostics.twoPointAttemptFieldAvailable,
 assert.equal(twoPointAudit.rushAttemptDiagnostics.twoPointAttemptRows, 1);
 assert.equal(twoPointAudit.rushAttemptDiagnostics.rushAttemptTwoPointRows, 1);
 
+// Missing no_play is an ingestion-compatible but unverified condition. It must
+// never become a candidate-grade longest-rush observation or a historical grade.
+const missingNoPlayPbp = [{
+  game_id: 'missing-no-play', week: 1, play_type: 'run', rush_attempt: 1,
+  two_point_attempt: 0, rusher_player_id: 'rb', yards_gained: 12,
+}];
+const missingNoPlayPlayers = { rb: { position: 'RB', tendencies: {}, fullGames: [
+  { game_id: 'missing-no-play', week: 1, stats: { rush_attempts: 1 } },
+] } };
+S.buildLongestPlayTendencies({ players: missingNoPlayPlayers, cutoffWeek: 1, pbp: missingNoPlayPbp });
+assert.equal(missingNoPlayPlayers.rb.tendencies.longest_rush, undefined,
+  'a count-matched rush with unknown no_play status must not enter candidate tendency evidence');
 
+assert.equal(actualValueForProp({ prop: 'longest_rush', playerId: 'rb',
+  statRow: { game_id: 'missing-no-play', stats: { rush_attempts: 1 } },
+  pbpRows: missingNoPlayPbp }), null,
+  'historical grading must leave longest rush unknown when no_play status is unavailable');
+
+const missingNoPlaySourceAudit = buildMarketValueSourceAudit({
+  stats: [{ gsis_id: 'rb', game_id: 'missing-no-play', week: 1, position: 'RB',
+    stats: { rush_attempts: 1 } }],
+  pbp: missingNoPlayPbp,
+});
+assert.equal(missingNoPlaySourceAudit.playByPlay.longest_rush.reconciled, 1,
+  'box-score count reconciliation may be retained as a separate diagnostic');
+assert.equal(missingNoPlaySourceAudit.playByPlay.longest_rush.fullyVerified, 0,
+  'count reconciliation must not be mislabeled as full verification');
+assert.equal(missingNoPlaySourceAudit.playByPlay.longest_rush.unverifiedNoPlayStatus, 1,
+  'the source audit must identify rush rows whose no_play status is unknown');
