@@ -156,6 +156,18 @@ async function fetchGameRosters({ game, fetchImpl = fetch, now = () => new Date(
     }
   }
 
+  console.log('INDEPENDENT_PLAYER_IDENTITY ' + JSON.stringify({
+    gsisId: identityEvidence.gsisId || targetPlayer?.gsis_id || null,
+    team: targetPlayer?.team || null,
+    status: identityEvidence.status,
+    eligible: identityEvidence.eligible === true,
+    reason: identityEvidence.reason || null,
+    detail: identityEvidence.detail || null,
+    nflRoster: identityEvidence.nflRoster || null,
+    nflProfile: identityEvidence.nflProfile || null,
+    espnRosterSource: teamSources.find(source => source.team === ESPN.canonicalTeam(targetPlayer?.team))?.url || null,
+    verifiedEspnId: identityEvidence.status === 'verified' ? identityEvidence.espnId : null,
+  }));
   const sourceRefresh = {
     ok: true, validated: true, source: SOURCE, teamsUrl: TEAMS_URL,
     directoryFetchedAt, directorySha256: crypto.createHash('sha256').update(directoryBytes).digest('hex'),
