@@ -103,7 +103,7 @@ assert.equal(Gameday.parseOfficialInactiveReport({
 
 assert.equal(Gameday.parseOfficialInactiveReport({
   html, finalUrl: 'https://www.nfl.com/news/week-15-inactives',
-  week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso, publishedAt,
+  week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso, discoveryPublishedAt,
   fetchedAt: '2026-12-17T23:16:00.000Z',
 }).reason, 'not_fetched_before_kickoff');
 
