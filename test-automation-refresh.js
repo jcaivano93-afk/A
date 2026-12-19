@@ -45,6 +45,8 @@ const futureKickoff = new Date(Date.now() + 30 * 60 * 1000).toISOString();
     rosterSourceTimestamp: new Date(Date.now() - 120_000).toISOString(),
     rosterFetchedAt: new Date().toISOString(), rosterContentFetched: true,
     rosterContentSha256: 'b'.repeat(64), rosterRows: 100,
+    rosterFallbackReason: 'ESPN target-week roster source unavailable',
+    rosterUnavailablePrimarySourceId: 'espn',
     targetTeams: ['TB','NO'], teamCoverage: { TB: 50, NO: 50 } };
   await assert.rejects(
     A.runPreKickoff({
