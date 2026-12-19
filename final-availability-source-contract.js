@@ -142,9 +142,9 @@ function adjudicateFinalAvailability({ espnDecision, existingInjury = {}, existi
     String(identity?.gsisId || '') === String(rosterSource?.gsisId || '') &&
     String(identity?.espnId || '') === String(rosterSource?.espnId || '') &&
     String(identity?.team || '') === String(rosterSource?.team || '') &&
-    /^\\d{4}-\\d{2}-\\d{2}$/.test(String(identity?.dateOfBirth || '')) &&
+    /^\d{4}-\d{2}-\d{2}$/.test(String(identity?.dateOfBirth || '')) &&
     nflProfileUrl?.protocol === 'https:' && ['nfl.com','www.nfl.com'].includes(nflProfileUrl.hostname) &&
-    /^\\/players\\/[^/]+\\/?$/i.test(nflProfileUrl.pathname) &&
+    /^\/players\/[^/]+\/?$/i.test(nflProfileUrl.pathname) &&
     espnIdentityUrl?.protocol === 'https:' && espnIdentityUrl.hostname === 'site.api.espn.com' &&
     espnIdentityUrl.toString() === String(rosterSource?.sourceUrl || '') &&
     gsisRegistryUrl?.protocol === 'https:' &&
@@ -152,7 +152,7 @@ function adjudicateFinalAvailability({ espnDecision, existingInjury = {}, existi
     Number.isFinite(Date.parse(identity?.sources?.nfl?.rosterFetchedAt || '')) &&
     Number.isFinite(Date.parse(identity?.sources?.espn?.fetchedAt || '')) &&
     Number.isFinite(Date.parse(identity?.sources?.gsis?.provenance?.fetchedAt || '')) &&
-    /^\\/teams\\/[a-z0-9-]+\\/roster$/i.test(String(identity?.sources?.nfl?.rosterUrl || '').replace(/^https:\/\/(?:www\.)?nfl\.com/i, '')) &&
+    /^\/teams\/[a-z0-9-]+\/roster$/i.test(String(identity?.sources?.nfl?.rosterUrl || '').replace(/^https:\/\/(?:www\.)?nfl\.com/i, '')) &&
     /^https:\/\/(?:www\.)?nfl\.com\/teams\//i.test(String(identity?.sources?.nfl?.rosterUrl || '')) &&
     /^[a-f0-9]{64}$/i.test(String(identity?.sources?.nfl?.sha256 || '')) &&
     Number.isInteger(Number(identity?.sources?.nfl?.bytes)) && Number(identity.sources.nfl.bytes) > 0 &&
