@@ -50,6 +50,31 @@ test('wrong-team article cannot clear a player', () => {
   assert.equal(result.cleared, false);
 });
 
+test('Google News discovery after retrieval cannot be used as pregame evidence', () => {
+  const result = A.adjudicateSources({ audit: baseAudit, sources: [source({
+    discoveryProvider: 'google_news_rss',
+    discoveryQuery: 'site:buffalobills.com Example Receiver',
+    discoveryPublishedAt: '2026-12-19T15:50:00.000Z',
+    discoveredAt: '2026-12-19T16:01:00.000Z',
+    retrievedAt: '2026-12-19T16:00:00.000Z',
+  })], kickoffIso });
+  assert.equal(result.cleared, false);
+  assert.equal(result.evidence[0].beforeKickoff, false);
+  assert.equal(result.evidence[0].discoveryTimingStatus, 'discovery_after_retrieval');
+});
+
+test('valid pre-kickoff Google News discovery remains eligible after publisher verification', () => {
+  const result = A.adjudicateSources({ audit: baseAudit, sources: [source({
+    discoveryProvider: 'google_news_rss',
+    discoveryQuery: 'site:buffalobills.com Example Receiver',
+    discoveryPublishedAt: '2026-12-19T15:50:00.000Z',
+    discoveredAt: '2026-12-19T15:55:00.000Z',
+    retrievedAt: '2026-12-19T16:00:00.000Z',
+  })], kickoffIso });
+  assert.equal(result.cleared, true);
+  assert.equal(result.evidence[0].discoveryTimingStatus, 'pregame_discovered');
+});
+
 test('a post-kickoff publisher timestamp cannot be replaced by a pre-kickoff Google News timestamp', () => {
   const result = A.adjudicateSources({ audit: baseAudit, sources: [source({
     publishedAt: '2026-12-19T16:00:00.000Z',
