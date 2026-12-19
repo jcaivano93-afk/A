@@ -70,7 +70,9 @@ function targetContextForGame(gameId) {
   built.study.pregameCutoff.sourceManifest = sourceManifest;
   built.study.pregameCutoff.sourceAsOfKickoff = sourceCutoff.sourceAsOfKickoff;
   built.study.pregameCutoff.postKickoffOrUnverifiedSources = sourceCutoff.postKickoffOrUnverifiedSources;
+  built.study.pregameCutoff.ineligibleRoleSources = sourceCutoff.ineligibleRoleSources;
   built.study.pregameCutoff.excludedSources = sourceCutoff.excludedSources;
+  built.study.pregameCutoff.staleSources = sourceCutoff.staleSources;
   built.study.pregameCutoff.optionalUntrustedSources = sourceCutoff.optionalUntrustedSources;
 
   const tdContext = built.study.tdDefense ? {
@@ -243,7 +245,7 @@ async function buildPicksForWeek(week) {
     for (const key of Object.keys(universeDiagnostics)) universeDiagnostics[key] += universe.summary[key] || 0;
     if (gameStudy?.pregameCutoff?.sourceAsOfKickoff !== true) {
       rejectionCounts.source_snapshot_not_pregame = (rejectionCounts.source_snapshot_not_pregame || 0) + 1;
-      console.warn(`Skipping ${g.game_id}: one or more model sources were fetched at or after kickoff.`);
+      console.warn(`Skipping ${g.game_id}: one or more required model sources are unverified, excluded, or stale at the target kickoff.`);
       continue;
     }
     const audits = PlayerAudit.auditGameRoster({ roster, study: gameStudy, snapsByGame: targetContext.snapsByGame,
