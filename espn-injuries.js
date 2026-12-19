@@ -183,10 +183,20 @@ function verifyFinalPlayerIdentity({ player, espnMatch } = {}) {
   const team = canonicalTeam(player?.team || player?.club);
   const name = normalizeName(player?.full_name || player?.display_name || player?.name);
   const injury = espnMatch?.injury;
+  let nflUrl = null, espnUrl = null, gsisUrl = null;
+  try { nflUrl = new URL(identity?.sources?.nfl?.url || ''); } catch {}
+  try { espnUrl = new URL(identity?.sources?.espn?.url || ''); } catch {}
+  try { gsisUrl = new URL(identity?.sources?.gsis?.provenance?.url || ''); } catch {}
   if (!gsisId || identity?.status !== 'verified' ||
+      identity?.matchedBy !== 'exact_normalized_name_date_of_birth_and_team' ||
+      !/^\\d{4}-\\d{2}-\\d{2}$/.test(String(identity?.dateOfBirth || '')) ||
       String(identity?.gsisId || '') !== gsisId || !espnId ||
       String(identity?.espnId || '') !== espnId ||
       canonicalTeam(identity?.team) !== team || normalizeName(identity?.name) !== name ||
+      nflUrl?.protocol !== 'https:' || !['nfl.com','www.nfl.com'].includes(nflUrl.hostname) ||
+      !/^\\/players\\/[^/]+\\/?$/i.test(nflUrl.pathname) ||
+      espnUrl?.protocol !== 'https:' || espnUrl.hostname !== 'site.api.espn.com' ||
+      gsisUrl?.protocol !== 'https:' ||
       espnMatch?.status !== 'matched' || espnMatch?.match !== 'espn_id' ||
       canonicalTeam(espnMatch?.team) !== team || canonicalTeam(injury?.team) !== team ||
       String(injury?.athleteId || '') !== espnId || normalizeName(injury?.name) !== name) {
