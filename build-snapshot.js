@@ -386,6 +386,7 @@ async function main() {
   for (const f of ['stats_player','pbp','snap_counts','injuries','weekly_rosters','depth_charts','schedules','ftn_charting','players']) files[f] = G.freshness(f);
   write('data.json', { files, lastRun: A.getLastRuns().daily });
   write('automation.json', { lastRuns: A.getLastRuns(), log: A.getLog(50), missed: A.getMissed() });
+  write('final-availability.json', { generatedAt: new Date().toISOString(), games: Object.fromEntries(Object.keys(STATE.SCHEDULE_BY_GAME).map(gameId => [gameId, A.finalAvailabilityForGame(gameId)]).filter(([, record]) => record)) });
   let matchupCount = 0;
   for (const [gameId, pick] of Object.entries(allPicks)) {
     try {
