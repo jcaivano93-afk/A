@@ -118,10 +118,17 @@ function reconcileOfficialInactiveReport({ report, game, player, rosterRows = []
     return unknown('incomplete_report', { reviewRequired: true });
   }
 
-  let sourceHost = '';
-  try { sourceHost = new URL(report.url || '').hostname.toLowerCase().replace(/^www\\./, ''); } catch {}
-  if (sourceHost !== 'nfl.com' && !sourceHost.endsWith('.nfl.com')) {
+  let sourceHost = '', sourceProtocol = '';
+  try {
+    const sourceUrl = new URL(report.url || '');
+    sourceHost = sourceUrl.hostname.toLowerCase().replace(/^www\\./, '');
+    sourceProtocol = sourceUrl.protocol;
+  } catch {}
+  if (sourceProtocol !== 'https:' || (sourceHost !== 'nfl.com' && !sourceHost.endsWith('.nfl.com'))) {
     return unknown('unverified_official_source', { reviewRequired: true });
+  }
+  if (!/^[a-f0-9]{64}$/i.test(String(report.sourceSha256 || ''))) {
+    return unknown('invalid_source_integrity', { reviewRequired: true });
   }
 
   const kickoff = Date.parse(game?.kickoffIso || game?.kickoff_iso || '');
