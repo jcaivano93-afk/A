@@ -356,6 +356,14 @@ test('discovery metadata must itself be available before retrieval and kickoff',
   assert.equal(valid.discoveryTimingStatus, 'pregame_discovered');
   assert.equal(valid.pregameEligible, true);
 
+  const noAggregatorPublishTime = normalize(api, evidence('espn', 'player_identity', { name: 'Player A' }, {
+    discoveryProvider: 'google_news_rss', discoveryQuery: 'site:espn.com Player A',
+    discoveredAt: '2026-12-20T17:59:20.000Z', publishedAt: pregameIso,
+  }));
+  assert.equal(noAggregatorPublishTime.discoveryPublishedAt, null,
+    'publisher publication time must not be substituted for the discovery provider publication time');
+  assert.equal(noAggregatorPublishTime.pregameEligible, true);
+
   const missing = normalize(api, evidence('espn', 'player_identity', { name: 'Player A' }, {
     discoveryProvider: 'google_news_rss', discoveryQuery: 'site:espn.com Player A',
   }));
