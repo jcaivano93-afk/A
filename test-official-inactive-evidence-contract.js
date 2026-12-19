@@ -4,11 +4,13 @@ const assert = require('node:assert/strict');
 const GameDay = require('./game-day-availability');
 const Gaps = require('./gaps');
 const Adjudication = require('./player-adjudication');
+const SOURCE_BYTES = Buffer.from('<html><head><title>Verified NFL article fixture</title></head></html>');
+const SOURCE_SHA256 = require('node:crypto').createHash('sha256').update(SOURCE_BYTES).digest('hex');
 
 function reconcile(input) {
   assert.equal(typeof GameDay.reconcileOfficialInactiveReport, 'function',
     'official inactive reconciliation must be isolated in the actual game-day ingestion module');
-  return GameDay.reconcileOfficialInactiveReport(input);
+  return GameDay.reconcileOfficialInactiveReport({ sourceArtifactBytes: SOURCE_BYTES, ...input });
 }
 
 const kickoffIso = '2026-12-20T18:00:00.000Z';
@@ -24,7 +26,9 @@ const baseReport = {
   publisherPublishedAt: '2026-12-20T16:45:00.000Z',
   discoveredAt: '2026-12-20T16:50:00.000Z',
   fetchedAt: '2026-12-20T17:00:00.000Z',
-  sourceSha256: 'a'.repeat(64),
+  sourceSha256: SOURCE_SHA256,
+  sourceArtifact: { schemaVersion: 1, sha256: SOURCE_SHA256, bytes: SOURCE_BYTES.length,
+    pathname: 'gridiron-edge/game-day-source/' + SOURCE_SHA256 + '.html', contentType: 'text/html; charset=utf-8' },
   inactiveByTeam: {
     TB: ['mike evans', 'player one', 'player two', 'player three', 'player four'],
     ATL: ['drake london', 'falcon one', 'falcon two', 'falcon three', 'falcon four'],
@@ -250,7 +254,7 @@ test('legacy cached inactive evidence without publisher provenance fails closed'
 
   const audits = [{ gsis_id: player.gsis_id, name: player.name, team: player.team,
     injury: { status: 'available' }, reviewRequired: false, availabilityHold: false }];
-  const applied = GameDay.applyOfficialInactiveReport({ audits, rosterRows, report: legacy, game });
+  const applied = GameDay.applyOfficialInactiveReport({ audits, rosterRows, report: legacy, game, sourceArtifactBytes: SOURCE_BYTES });
   assert.equal(applied.confirmedActive, 0);
   assert.equal(applied.confirmedInactive, 0);
   assert.equal(applied.unresolved, 1);
@@ -320,3 +324,20 @@ test('legacy accepted cache entry is returned as unknown and held, never as acti
   }
 });
 
+
+test('source artifact bytes are independently re-hashed before inactive evidence is accepted', () => {
+  const wrongBytes = Buffer.from('<html>different bytes</html>');
+  const result = GameDay.reconcileOfficialInactiveReport({ report: baseReport, game, player, rosterRows, sourceArtifactBytes: wrongBytes });
+  assert.equal(result.status, 'unknown');
+  assert.equal(result.evidenceStatus, 'invalid_source_integrity');
+  assert.equal(result.reviewRequired, true);
+});
+
+test('durable source artifact reader verifies content address and exact byte count', async () => {
+  const ref = baseReport.sourceArtifact;
+  const verified = await GameDay.readOfficialSourceArtifact(ref, { readArtifactImpl: async () => SOURCE_BYTES });
+  assert.equal(verified.equals(SOURCE_BYTES), true);
+  await assert.rejects(() => GameDay.readOfficialSourceArtifact(ref, {
+    readArtifactImpl: async () => Buffer.from('<html>tampered</html>'),
+  }), /independent SHA-256 or byte-count verification/);
+});
