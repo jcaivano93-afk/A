@@ -7,6 +7,7 @@ const os = require('node:os');
 const path = require('node:path');
 const zlib = require('node:zlib');
 const ESPN = require('./espn-injuries');
+const G = require('./gaps');
 const { normalizeSourceManifest, buildPregameEvidence, sha256 } = require('./pregame-evidence');
 
 const kickoffIso = '2026-12-20T18:00:00.000Z';
@@ -139,6 +140,10 @@ test('frozen evidence retains both primary and ESPN source decisions for later r
       },
     },
   };
+  const cutoffAudit = G.modelSourceCutoff(sourceManifest, kickoffIso);
+  assert.equal(cutoffAudit.sourceAsOfKickoff, true,
+    'all required primary source fixtures must independently satisfy the pregame cutoff: ' +
+      JSON.stringify(cutoffAudit));
   const manifestHash = sha256(Buffer.from(JSON.stringify(normalizeSourceManifest(sourceManifest))));
   const sourceHash = 'b'.repeat(64);
   const sourceArchiveRef = {
