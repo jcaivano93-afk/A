@@ -50,14 +50,24 @@ test('wrong-team article cannot clear a player', () => {
   assert.equal(result.cleared, false);
 });
 
-test('post-kickoff reporting cannot be used to clear a pregame player', () => {
+test('a post-kickoff publisher timestamp cannot be replaced by a pre-kickoff Google News timestamp', () => {
   const result = A.adjudicateSources({ audit: baseAudit, sources: [source({
-    publishedAt: '2026-12-20T19:00:00.000Z',
+    publishedAt: '2026-12-19T16:00:00.000Z',
     sourceTimestamp: '2026-12-20T19:00:00.000Z',
     retrievedAt: '2026-12-20T19:05:00.000Z',
   })], kickoffIso });
   assert.equal(result.cleared, false);
   assert.equal(result.evidence[0].beforeKickoff, false);
+});
+
+test('a Google News timestamp cannot replace a missing publisher timestamp', () => {
+  const result = A.adjudicateSources({ audit: baseAudit, sources: [source({
+    publishedAt: '2026-12-19T16:00:00.000Z',
+    sourceTimestamp: null,
+  })], kickoffIso });
+  assert.equal(result.cleared, false);
+  assert.equal(result.evidence[0].beforeKickoff, false);
+  assert.equal(result.evidence[0].sourceTimestamp, null);
 });
 
 test('practice participation alone does not clear game availability', () => {
