@@ -98,7 +98,7 @@ function validateEspnFinalAvailability({ feed, manifestSource, player, game, now
 
   const injury = occurrences[0].injury;
   if (normalizeName(injury.name) !== normalizeName(player.name || player.full_name) ||
-      (injury.team && ESPN.canonicalTeam(injury.team) !== playerTeam)) {
+      ESPN.canonicalTeam(injury.team) !== playerTeam) {
     return unknown('espn_id_name_identity_conflict');
   }
   const category = ESPN.classifyStatus(injury.status);
