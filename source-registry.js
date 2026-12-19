@@ -229,6 +229,16 @@ function validHash(value) {
   return typeof value === 'string' && HEX_SHA256.test(value);
 }
 
+function sourceGroupFor(sourceId, sourceDomain, context = {}) {
+  if (sourceId === 'sportsbook_direct') return 'sportsbook:' + normalizeOperator(context.operator);
+  if (sourceId === 'team_official') {
+    const team = String(context.teamCode || context.targetTeamCode || '').toUpperCase();
+    return 'team_official:' + (team || sourceDomain || 'unknown');
+  }
+  if (['espn', 'nfl_official', 'noaa_nws', 'nflverse', 'google_search'].includes(sourceId)) return sourceId;
+  return sourceId + ':' + (sourceDomain || 'unknown');
+}
+
 function categoryForManifestName(name) {
   return MANIFEST_CATEGORIES[name] || null;
 }
@@ -320,6 +330,9 @@ function normalizeEvidenceRecord(record, context = {}) {
     sourceRole,
     sourceUrl,
     sourceDomain,
+    sourceGroup: sourceGroupFor(sourceId, sourceDomain, {
+      ...context, operator, teamCode: input.teamCode || input.team,
+    }),
     sourceTimestamp: sourceTimestamp || null,
     retrievedAt: retrievedAt || null,
     sourceTimingStatus,
@@ -375,7 +388,7 @@ function normalizeSourceManifest(manifest, options = {}) {
         ? 'verified' : normalizedRecord.verificationStatus,
       contentFetched: normalizedRecord.contentFetched,
       contentSha256: source.contentSha256 || null,
-      sourceGroup: source.sourceGroup || sourceId,
+      sourceGroup: normalizedRecord.sourceGroup,
       corroboration: Array.isArray(source.corroboration) ? source.corroboration : [],
       conflicts: Array.isArray(source.conflicts) ? source.conflicts : [],
       trustStatus: normalizedRecord.trustStatus,
