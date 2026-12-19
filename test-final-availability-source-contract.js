@@ -129,6 +129,16 @@ const clearedActive = adjudicateFinalAvailability({
 assert.deepEqual(clearedActive, { status: 'available', eligible: true,
   reason: 'fresh_espn_active_and_existing_holds_cleared' });
 
+const forgedInactiveWithoutIdentity = adjudicateFinalAvailability({
+  espnDecision: active, existingInjury: { status: 'available', playable: true },
+  existingReviewRequired: false, existingHardOut: false,
+  officialInactive: { status: 'out', evidenceStatus: 'verified_official_inactive',
+    rosterSource: { ...verifiedRosterActive.rosterSource,
+      identityMappingStatus: 'unique_registry_crosswalk', identityEvidence: null } },
+});
+assert.equal(forgedInactiveWithoutIdentity.status, 'unknown',
+  'official inactive evidence cannot bypass independent player identity verification');
+
 const activeWithHold = adjudicateFinalAvailability({
   espnDecision: active, existingInjury: { status: 'available', playable: true },
   existingReviewRequired: true, existingHardOut: false, officialInactive: verifiedRosterActive,
