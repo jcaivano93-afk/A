@@ -47,5 +47,26 @@ const A = require('./automation');
   }, gameId);
   assert.equal(repeat.summary, 'final availability already recorded');
   assert.equal(adjudications, 1, 'completed final adjudication must be idempotent');
+  const notDueId = 'test-final-availability-not-due-2026';
+  const notDueKickoff = new Date(Date.now() + 40 * 60 * 1000).toISOString();
+  A.freeze(notDueId, originalPick, 'pre-kickoff');
+  const notDue = await A.runPreKickoff({ scheduleByGame: { [notDueId]: {
+    game_id: notDueId, week: 15, kickoff_iso: notDueKickoff, home_team: 'TB', away_team: 'NO'
+  } } }, notDueId);
+  assert.equal(notDue.summary, 'final availability not due yet');
+  assert.equal(A.finalAvailabilityForGame(notDueId), null,
+    'a game outside the final 30-minute window must not be adjudicated or recorded');
+
+  const invalidId = 'test-final-availability-invalid-source-2026';
+  const invalidKickoff = new Date(Date.now() + 20 * 60 * 1000).toISOString();
+  A.freeze(invalidId, originalPick, 'pre-kickoff');
+  await assert.rejects(A.runPreKickoff({
+    scheduleByGame: { [invalidId]: { game_id: invalidId, week: 15, kickoff_iso: invalidKickoff } },
+    adjudicateFinalAvailability: async () => ({ checkedAt: new Date().toISOString(),
+      sourceRefresh: { ok: true, validated: false }, players: [] }),
+  }, invalidId), /lacks validated pre-kickoff source refresh/);
+  assert.equal(A.finalAvailabilityForGame(invalidId), null,
+    'invalid or stale source refresh must never create a completed final availability record');
+
   console.log('PASS final availability is recorded separately after freeze without mutating frozen evidence');
 })().catch(error => { console.error(error); process.exitCode = 1; });
