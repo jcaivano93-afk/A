@@ -1,88 +1,105 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const G = require('./gaps');
+const GameDay = require('./game-day-availability');
 
 function reconcile(input) {
-  assert.equal(typeof G.reconcileOfficialInactiveReport, 'function',
-    'official inactive evidence contract must be implemented as a separately testable function');
-  return G.reconcileOfficialInactiveReport(input);
+  assert.equal(typeof GameDay.reconcileOfficialInactiveReport, 'function',
+    'official inactive reconciliation must be isolated in the actual game-day ingestion module');
+  return GameDay.reconcileOfficialInactiveReport(input);
 }
 
 const kickoffIso = '2026-12-20T18:00:00.000Z';
 const baseReport = {
-  source: 'official_league_inactive_report',
-  sourceUrl: 'https://example.invalid/official-inactives',
-  gameId: 'game-1',
-  team: 'TB',
-  publishedAt: '2026-12-20T16:00:00.000Z',
-  fetchedAt: '2026-12-20T16:05:00.000Z',
+  ok: true,
   complete: true,
-  players: [{ athleteId: 'espn-10', name: 'Example Player', status: 'inactive' }],
+  source: 'NFL.com official game-day inactive report',
+  url: 'https://www.nfl.com/news/week-15-inactives',
+  title: 'Week 15 inactives',
+  week: 15,
+  homeTeam: 'TB',
+  awayTeam: 'ATL',
+  publishedAt: '2026-12-20T16:45:00.000Z',
+  fetchedAt: '2026-12-20T17:00:00.000Z',
+  sourceSha256: 'a'.repeat(64),
+  inactiveByTeam: { TB: ['mike evans'], ATL: ['drake london'] },
+  inactiveDisplayNamesByTeam: { TB: ['Mike Evans'], ATL: ['Drake London'] },
+  inactiveCounts: { TB: 1, ATL: 1 },
 };
-const game = { gameId: 'game-1', team: 'TB', kickoffIso };
-const player = { athleteId: 'espn-10', name: 'Example Player', team: 'TB' };
+const game = { gameId: 'game-1', week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso };
+const player = { gsis_id: 'gsis-10', name: 'Drake London', team: 'ATL' };
+const rosterRows = [
+  { gsis_id: 'gsis-10', full_name: 'Drake London', team: 'ATL', season: 2026, week: 15, status: 'ACT' },
+];
 
-test('explicit official inactive listing is a confirmed game-level out status', () => {
-  const result = reconcile({ report: baseReport, game, player });
+test('explicit official inactive listing is verified out evidence matched through the weekly roster identity', () => {
+  const result = reconcile({ report: baseReport, game, player, rosterRows });
   assert.equal(result.status, 'out');
   assert.equal(result.evidenceStatus, 'verified_official_inactive');
-  assert.equal(result.matchedBy, 'athlete_id');
+  assert.equal(result.matchedBy, 'gsis_roster_name');
+  assert.equal(result.sourceUrl, baseReport.url);
+  assert.equal(result.sourceSha256, baseReport.sourceSha256);
 });
 
-test('omission means active only when official report is complete, fresh, pre-kickoff and game-matched', () => {
-  const report = { ...baseReport, players: [] };
-  const result = reconcile({ report, game, player });
+test('omission means active only with a complete, fresh, pre-kickoff report and ACT weekly roster row', () => {
+  const report = { ...baseReport, inactiveByTeam: { TB: ['mike evans'], ATL: [] } };
+  const result = reconcile({ report, game, player, rosterRows });
   assert.equal(result.status, 'active');
   assert.equal(result.evidenceStatus, 'verified_official_not_listed');
 });
 
 test('partial or explicitly incomplete report cannot promote an omitted player to active', () => {
-  const report = { ...baseReport, complete: false, players: [] };
-  const result = reconcile({ report, game, player });
+  const report = { ...baseReport, complete: false, inactiveByTeam: { TB: [], ATL: [] } };
+  const result = reconcile({ report, game, player, rosterRows });
   assert.equal(result.status, 'unknown');
   assert.equal(result.evidenceStatus, 'incomplete_report');
 });
 
 test('missing completeness metadata is unknown rather than assumed complete', () => {
-  const { complete, ...report } = { ...baseReport, players: [] };
-  const result = reconcile({ report, game, player });
+  const { complete, ...report } = { ...baseReport, inactiveByTeam: { TB: [], ATL: [] } };
+  const result = reconcile({ report, game, player, rosterRows });
   assert.equal(result.status, 'unknown');
+  assert.equal(result.evidenceStatus, 'incomplete_report');
 });
 
-test('post-kickoff or stale report cannot establish pregame active status', () => {
-  const postKickoff = { ...baseReport, players: [],
-    publishedAt: '2026-12-20T18:00:00.000Z' };
-  const result = reconcile({ report: postKickoff, game, player });
-  assert.equal(result.status, 'unknown');
-  assert.equal(result.evidenceStatus, 'not_pregame_evidence');
-});
-
-test('report for a different game or team cannot be applied to the player', () => {
+test('post-kickoff and stale reports cannot establish pregame active status', () => {
   for (const report of [
-    { ...baseReport, gameId: 'game-2' },
-    { ...baseReport, team: 'NO' },
+    { ...baseReport, inactiveByTeam: { TB: [], ATL: [] }, publishedAt: kickoffIso },
+    { ...baseReport, inactiveByTeam: { TB: [], ATL: [] }, fetchedAt: '2026-12-20T16:29:00.000Z' },
   ]) {
-    const result = reconcile({ report, game, player });
+    const result = reconcile({ report, game, player, rosterRows });
+    assert.equal(result.status, 'unknown');
+    assert.equal(result.evidenceStatus, 'not_pregame_evidence');
+  }
+});
+
+test('report for a different week or team pairing cannot be applied to the player', () => {
+  for (const report of [
+    { ...baseReport, week: 14 },
+    { ...baseReport, homeTeam: 'NO', awayTeam: 'CAR' },
+  ]) {
+    const result = reconcile({ report, game, player, rosterRows });
     assert.equal(result.status, 'unknown');
     assert.equal(result.evidenceStatus, 'scope_mismatch');
   }
 });
 
-test('ambiguous name match without a unique athlete ID requires review', () => {
-  const report = { ...baseReport, players: [
-    { name: 'Example Player', status: 'inactive' },
-    { name: 'Example Player', status: 'inactive' },
-  ] };
-  const result = reconcile({ report, game, player: { name: 'Example Player', team: 'TB' } });
+test('ambiguous weekly-roster name match without a unique GSIS identity requires review', () => {
+  const result = reconcile({
+    report: baseReport, game, player: { name: 'Drake London', team: 'ATL' },
+    rosterRows: [
+      ...rosterRows,
+      { gsis_id: 'gsis-11', full_name: 'Drake London', team: 'ATL', season: 2026, week: 15, status: 'ACT' },
+    ],
+  });
   assert.equal(result.status, 'unknown');
   assert.equal(result.reviewRequired, true);
   assert.equal(result.evidenceStatus, 'ambiguous_player_match');
 });
 
-test('official active omission cannot silently erase a conflicting primary injury out status', () => {
-  const report = { ...baseReport, players: [] };
-  const result = reconcile({ report, game, player,
+test('official omission cannot silently erase conflicting primary injury out status', () => {
+  const report = { ...baseReport, inactiveByTeam: { TB: ['mike evans'], ATL: [] } };
+  const result = reconcile({ report, game, player, rosterRows,
     primaryAvailability: { status: 'out', source: 'primary_injury_adjudication' } });
   assert.equal(result.status, 'unknown');
   assert.equal(result.reviewRequired, true);
@@ -90,21 +107,30 @@ test('official active omission cannot silently erase a conflicting primary injur
   assert.equal(result.conflicts.length, 1);
 });
 
-test('explicit inactive status takes precedence over an otherwise active injury designation', () => {
-  const result = reconcile({ report: baseReport, game, player,
+test('explicit official inactive status wins over conflicting active designation but retains review', () => {
+  const result = reconcile({ report: baseReport, game, player, rosterRows,
     primaryAvailability: { status: 'active', source: 'primary_injury_adjudication' } });
   assert.equal(result.status, 'out');
   assert.equal(result.evidenceStatus, 'verified_official_inactive');
   assert.equal(result.reviewRequired, true);
 });
 
-test('invalid or missing timestamps fail closed and preserve source provenance', () => {
+test('invalid or missing timestamps fail closed and retain official source provenance', () => {
   for (const report of [
-    { ...baseReport, players: [], publishedAt: 'not-a-date' },
-    { ...baseReport, players: [], publishedAt: null },
+    { ...baseReport, publishedAt: 'not-a-date' },
+    { ...baseReport, fetchedAt: null },
   ]) {
-    const result = reconcile({ report, game, player });
+    const result = reconcile({ report, game, player, rosterRows });
     assert.equal(result.status, 'unknown');
     assert.equal(result.evidenceStatus, 'invalid_source_timestamp');
+    assert.equal(result.sourceUrl, baseReport.url);
   }
+});
+
+test('doubtful designation remains out even when omitted from the official inactive list', () => {
+  const report = { ...baseReport, inactiveByTeam: { TB: ['mike evans'], ATL: [] } };
+  const result = reconcile({ report, game, player, rosterRows,
+    primaryAvailability: { status: 'doubtful', source: 'primary_injury_adjudication' } });
+  assert.equal(result.status, 'out');
+  assert.equal(result.evidenceStatus, 'primary_doubtful');
 });
