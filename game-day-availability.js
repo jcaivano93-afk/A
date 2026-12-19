@@ -56,7 +56,7 @@ function extractOfficialPublisherPublishedAt(html) {
   const source = String(html || '');
   const readAttribute = (tag, name) => {
     const match = tag.match(new RegExp("\\b" + name + "\\s*=\\s*(['\"])(.*?)\\1", "i"));
-    return match?.[1] || match?.[2] || '';
+    return match?.[2] || '';
   };
   for (const tagMatch of source.matchAll(/<meta\b[^>]*>/gi)) {
     const tag = tagMatch[0];
