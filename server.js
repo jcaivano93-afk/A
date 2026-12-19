@@ -13,6 +13,7 @@ const M = require('./matchup');
 const A = require('./automation');
 const { phaseFor } = require('./phase');
 const { cleanActiveCandidate, activePick, pregamePickView, isVerifiedFrozenMatchup } = require('./pregame-view');
+const { normalizeSourceManifest } = require('./pregame-evidence');
 
 const app = express();
 const IS_SERVERLESS = Boolean(process.env.VERCEL);
@@ -57,13 +58,7 @@ function targetContextForGame(gameId) {
   let sourceManifest = null;
   try {
     const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-    sourceManifest = {
-      season: manifest.season ?? null, finishedAt: manifest.finishedAt ?? null,
-      ok: manifest.ok === true,
-      sources: Object.fromEntries(Object.entries(manifest.sources || {}).map(([name, source]) => [name, {
-        fetchedAt: source.fetchedAt ?? null, rows: source.rows ?? null, bytes: source.bytes ?? null, url: source.url ?? null,
-      }])),
-    };
+    sourceManifest = normalizeSourceManifest(manifest);
   } catch (_) {}
   const sourceCutoff = G.modelSourceCutoff(sourceManifest, targetGame.kickoff_iso);
   built.study.pregameCutoff.modelVersion = process.env.VERCEL_GIT_COMMIT_SHA || process.env.GITHUB_SHA || null;
