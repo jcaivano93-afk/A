@@ -109,7 +109,7 @@ const independentIdentity = {
   name: 'test player', dateOfBirth: '2000-01-02', team: 'TB',
   matchedBy: 'exact_normalized_name_date_of_birth_and_team',
   sources: {
-    nfl: { url: 'https://www.nfl.com/players/test-player/', fetchedAt: '2026-12-19T17:44:00.000Z' },
+    nfl: { url: 'https://www.nfl.com/players/test-player/', fetchedAt: '2026-12-19T17:44:00.000Z', sha256: 'a'.repeat(64), bytes: 1200, rosterUrl: 'https://www.nfl.com/teams/tampa-bay-buccaneers/roster', rosterFetchedAt: '2026-12-19T17:43:00.000Z', rosterSha256: 'b'.repeat(64), rosterBytes: 5000 },
     espn: { url: 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/27/roster?limit=500',
       fetchedAt: '2026-12-19T17:45:00.000Z', sourceTimestamp: '2026-12-19T17:40:00.000Z', espnId: 'ESPN-101' },
     gsis: { provenance: { url: 'https://github.com/nflverse/nflverse-data/releases/download/players/players.csv',
