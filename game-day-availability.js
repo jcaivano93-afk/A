@@ -366,8 +366,11 @@ function reconcileOfficialInactiveReport({ report, game, player, rosterRows = []
   }
   const identityRows = candidates.filter(row => String(row.gsis_id || '') === gsisId &&
     String(row.espn_id || '') === espnId && row.identityMappingStatus === 'unique_registry_crosswalk');
-  if (candidates.length > 1 || identityRows.length > 1) {
+  if (identityRows.length > 1) {
     return unknown('ambiguous_player_match', { reviewRequired: true });
+  }
+  if (candidates.length === 1 && identityRows.length === 0) {
+    return unknown('roster_identity_mismatch', { reviewRequired: true });
   }
   const roster = identityRows[0];
   if (!roster) {
