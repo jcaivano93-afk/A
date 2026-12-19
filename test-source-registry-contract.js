@@ -282,6 +282,8 @@ test('normalized source manifests preserve category, role, domain, discovery and
   assert.equal(source.contentSha256, hash);
   assert.equal(source.corroboration.length, 1);
   assert.equal(source.conflicts.length, 1);
+  assert.deepEqual(normalizeSourceManifest(manifest), manifest,
+    'normalizing a source manifest twice must preserve its canonical identity and fingerprint');
 });
 
 test('manifest publisher domain and claimed provider metadata cannot override the actual URL', () => {
