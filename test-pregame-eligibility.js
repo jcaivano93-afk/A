@@ -51,8 +51,25 @@ const evidence = { ok: true, validated: true, source: 'NFL.com official injury r
   rosterSourceTimestamp: '2026-12-20T13:30:00.000Z',
   rosterFetchedAt: '2026-12-20T14:00:00.000Z', rosterContentFetched: true,
   rosterContentSha256: 'b'.repeat(64), rosterRows: 1800,
+  rosterFallbackReason: 'ESPN target-week roster source unavailable',
+  rosterUnavailablePrimarySourceId: 'espn',
   targetTeams: ['TB','NO'], teamCoverage: { TB: 90, NO: 90 } };
 assert.equal(G.validateRefreshEvidence(evidence, { kickoffIso, targetWeek: 15, now }).ok, true);
+assert.throws(() => G.validateRefreshEvidence({
+  ...evidence, url: 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries',
+  source: 'ESPN injury feed',
+}, { kickoffIso, targetWeek: 15, now }), /explicit approved fallback/i);
+assert.throws(() => G.validateRefreshEvidence({
+  ...evidence, rosterFallbackReason: null, rosterUnavailablePrimarySourceId: null,
+}, { kickoffIso, targetWeek: 15, now }), /explicit approved fallback/i);
+const espnFallback = G.validateRefreshEvidence({
+  ...evidence, url: 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries',
+  source: 'ESPN injury feed', injuryFallbackReason: 'NFL primary injury report unavailable',
+  injuryUnavailablePrimarySourceId: 'nfl_official',
+}, { kickoffIso, targetWeek: 15, now });
+assert.equal(espnFallback.sourceRole, 'fallback');
+assert.equal(espnFallback.fallbackReason, 'NFL primary injury report unavailable');
+assert.equal(espnFallback.unavailablePrimarySourceId, 'nfl_official');
 assert.throws(() => G.validateRefreshEvidence(null, { kickoffIso, targetWeek: 15, now }), /not completed and validated/);
 assert.throws(() => G.validateRefreshEvidence({ ...evidence, sourceTimestamp: '2026-12-20T14:00:00.000Z', fetchedAt: '2026-12-20T14:00:00.000Z' }, { kickoffIso, targetWeek: 15, now }), /stale/);
 assert.throws(() => G.validateRefreshEvidence({ ...evidence, fetchedAt: '2026-12-20T18:01:00.000Z' }, { kickoffIso, targetWeek: 15, now }), /future/);
