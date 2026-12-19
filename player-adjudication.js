@@ -112,6 +112,7 @@ function adjudicateSources({ audit, sources, kickoffIso }) {
       discoveryQuery: source.discoveryQuery || null,
       discoveredAt: source.discoveredAt || null,
       discoveryPublishedAt: source.discoveryPublishedAt || null,
+      discoveryTimingStatus: normalizedEvidence.discoveryTimingStatus,
       trustStatus: normalizedEvidence.trustStatus,
       verificationStatus: normalizedEvidence.verificationStatus,
       contentSha256: source.contentSha256 || null,
