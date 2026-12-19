@@ -134,10 +134,30 @@ function adjudicateFinalAvailability({ espnDecision, existingInjury = {}, existi
   const rosterSourceAt = Date.parse(rosterSource?.sourceTimestamp || '');
   const rosterFetchedAt = Date.parse(rosterSource?.fetchedAt || '');
   const rosterTeamId = String(rosterSource?.teamId || '');
+  const identity = rosterSource?.identityEvidence;
+  let nflProfileUrl = null, espnIdentityUrl = null, gsisRegistryUrl = null;
+  try { nflProfileUrl = new URL(identity?.sources?.nfl?.url || ''); } catch {}
+  try { espnIdentityUrl = new URL(identity?.sources?.espn?.url || ''); } catch {}
+  try { gsisRegistryUrl = new URL(identity?.sources?.gsis?.provenance?.url || ''); } catch {}
+  const independentIdentityVerified = identity?.status === 'verified' &&
+    identity?.matchedBy === 'exact_normalized_name_date_of_birth_and_team' &&
+    String(identity?.gsisId || '') === String(rosterSource?.gsisId || '') &&
+    String(identity?.espnId || '') === String(rosterSource?.espnId || '') &&
+    String(identity?.team || '') === String(rosterSource?.team || '') &&
+    /^\\d{4}-\\d{2}-\\d{2}$/.test(String(identity?.dateOfBirth || '')) &&
+    nflProfileUrl?.protocol === 'https:' && ['nfl.com','www.nfl.com'].includes(nflProfileUrl.hostname) &&
+    /^\\/players\\/[^/]+\\/?$/i.test(nflProfileUrl.pathname) &&
+    espnIdentityUrl?.protocol === 'https:' && espnIdentityUrl.hostname === 'site.api.espn.com' &&
+    espnIdentityUrl.toString() === String(rosterSource?.sourceUrl || '') &&
+    gsisRegistryUrl?.protocol === 'https:' &&
+    Number.isFinite(Date.parse(identity?.sources?.nfl?.fetchedAt || '')) &&
+    Number.isFinite(Date.parse(identity?.sources?.espn?.fetchedAt || '')) &&
+    Number.isFinite(Date.parse(identity?.sources?.gsis?.provenance?.fetchedAt || ''));
   const officialRosterConfirmedActive = officialInactive?.status === 'active' &&
     officialInactive?.evidenceStatus === 'verified_official_not_listed' &&
     rosterSource?.source === 'ESPN NFL team roster API' &&
-    rosterSource?.identityMappingStatus === 'unique_registry_crosswalk' &&
+    rosterSource?.identityMappingStatus === 'verified_independent_name_dob_team' &&
+    independentIdentityVerified &&
     String(rosterSource?.espnId || '').trim() !== '' &&
     String(rosterSource?.team || '').trim() !== '' && rosterTeamId !== '' &&
     rosterUrl?.protocol === 'https:' && rosterUrl?.hostname === 'site.api.espn.com' &&
