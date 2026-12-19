@@ -121,7 +121,7 @@ function inferSourceIdFromUrl(sourceUrl, operator = null) {
   let parsed;
   try { parsed = new URL(sourceUrl); } catch (_) { return 'unknown'; }
   if (parsed.protocol !== 'https:' || parsed.username || parsed.password) return 'unknown';
-  const host = parsed.hostname.toLowerCase();
+  const host = parsed.hostname.toLowerCase().replace(/^www\\./, '');
   const path = parsed.pathname.toLowerCase();
 
   if (host === 'news.google.com' || host === 'www.google.com' ||
