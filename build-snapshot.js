@@ -271,6 +271,8 @@ async function main() {
       const rosterEvidence = await ESPNTeamRosters.fetchGameRosters({
         game: { ...game, season: Number(game.season || sourceManifest.season) },
         playersByGsis: STATE.PLAYERS_BY_GSIS || {},
+        targetPlayer: player,
+        gsisSource: sourceManifest.sources?.players || null,
       });
       sourceRefresh.independentRoster = rosterEvidence.sourceRefresh;
       const context = cachedTargetData(gameId).context;
@@ -284,15 +286,18 @@ async function main() {
         rosterRows: STATE.ROSTERS, week: game.week, kickoffIso: game.kickoff_iso,
         depthRank: player.depth_rank, espnInjuriesFeed: espnFeed,
         playersByGsis: STATE.PLAYERS_BY_GSIS || {} });
+      const identityEvidence = rosterEvidence.identityEvidence || { status: 'unresolved', reason: 'independent_identity_evidence_missing' };
+      audit.espn_id = identityEvidence.status === 'verified' ? identityEvidence.espnId : null;
       const espnDecision = FinalAvailabilitySource.validateEspnFinalAvailability({
         feed: espnFeed, manifestSource: espnSource,
         player: { ...player, name: player.full_name || player.name || audit.name,
           team: player.team || audit.team,
-          espn_id: player.espn_id || STATE.PLAYERS_BY_GSIS?.[player.gsis_id]?.espn_id || null },
+          espn_id: identityEvidence.status === 'verified' ? identityEvidence.espnId : null },
         game: { ...game, season: Number(game.season || sourceManifest.season) }, now: Date.now(),
       });
       const gameDayAvailability = await GameDayAvailability.resolveGameDayAvailability({
         game, week: game.week, audits: [audit], rosterRows: rosterEvidence.rows, kickoffIso: game.kickoff_iso,
+        identityEvidenceByGsis: { [String(player.gsis_id)]: identityEvidence },
       });
       const finalDecision = FinalAvailabilitySource.adjudicateFinalAvailability({
         espnDecision, existingInjury: audit.injury,
