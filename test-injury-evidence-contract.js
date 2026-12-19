@@ -82,6 +82,16 @@ test('ESPN evidence after kickoff is retrospective, not pregame', () => {
   assert.equal(result.status, 'post_kickoff_feed');
 });
 
+test('ESPN source timestamps without an explicit timezone are unverified', () => {
+  const feed = { ...baseFeed, feedTimestamp: '2026-12-20T17:59:30.000' };
+  const result = ESPN.findPlayerInjury({ feed, team: 'TB', name: 'Test Player', espnId: '123', kickoffIso });
+  assert.equal(result.status, 'unverified_feed_timestamp');
+  const payload = { season: { year: 2026 }, timestamp: '2026-12-20T17:59:30.000', injuries: [] };
+  assert.throws(() => ESPN.normalizeInjuriesPayload(payload, {
+    fetchedAt: baseFeed.fetchedAt, contentFetched: true, sourceContentSha256: 'd'.repeat(64),
+  }), /valid source timestamp/);
+});
+
 test('missing ESPN feed timestamp fails closed instead of matching a player', () => {
   const result = ESPN.findPlayerInjury({
     feed: { ...baseFeed, feedTimestamp: null },
@@ -183,7 +193,7 @@ test('frozen evidence retains both primary and ESPN source decisions for later r
   assert.equal(corroborationOnlyCutoff.sourceAsOfKickoff, false,
     'a corroborating-only source cannot satisfy a required primary injury feed');
   assert.ok(corroborationOnlyCutoff.ineligibleRoleSources.includes('injuries'));
-  const manifestHash = sha256(Buffer.from(JSON.stringify(normalizeSourceManifest(sourceManifest))));
+  const manifestHash = sha256(Buffer.from(JSON.stringify(normalizeSourceManifest(sourceManifest, { kickoffIso }))));
   const sourceHash = 'b'.repeat(64);
   const sourceArchiveRef = {
     sha256: sourceHash, bytes: 123,

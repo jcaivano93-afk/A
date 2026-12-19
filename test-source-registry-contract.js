@@ -346,6 +346,39 @@ test('manifest publisher domain and claimed provider metadata cannot override th
     'normalizing an already normalized manifest must be idempotent for stable archive fingerprints');
 });
 
+test('discovery metadata must itself be available before retrieval and kickoff', () => {
+  const api = registry();
+  const valid = normalize(api, evidence('espn', 'player_identity', { name: 'Player A' }, {
+    discoveryProvider: 'google_news_rss', discoveryQuery: 'site:espn.com Player A',
+    discoveredAt: '2026-12-20T17:54:30.000Z',
+    discoveryPublishedAt: '2026-12-20T17:54:00.000Z',
+  }));
+  assert.equal(valid.discoveryTimingStatus, 'pregame_discovered');
+  assert.equal(valid.pregameEligible, true);
+
+  const noAggregatorPublishTime = normalize(api, evidence('espn', 'player_identity', { name: 'Player A' }, {
+    discoveryProvider: 'google_news_rss', discoveryQuery: 'site:espn.com Player A',
+    discoveredAt: '2026-12-20T17:54:30.000Z', publishedAt: pregameIso,
+  }));
+  assert.equal(noAggregatorPublishTime.discoveryPublishedAt, null,
+    'publisher publication time must not be substituted for the discovery provider publication time');
+  assert.equal(noAggregatorPublishTime.pregameEligible, true);
+
+  const missing = normalize(api, evidence('espn', 'player_identity', { name: 'Player A' }, {
+    discoveryProvider: 'google_news_rss', discoveryQuery: 'site:espn.com Player A',
+  }));
+  assert.equal(missing.discoveryTimingStatus, 'unverified_discovery');
+  assert.equal(missing.pregameEligible, false);
+
+  const afterRetrieval = normalize(api, evidence('espn', 'player_identity', { name: 'Player A' }, {
+    discoveryProvider: 'google_news_rss', discoveryQuery: 'site:espn.com Player A',
+    retrievedAt: '2026-12-20T17:54:30.000Z',
+    discoveredAt: '2026-12-20T17:59:30.000Z',
+  }));
+  assert.equal(afterRetrieval.discoveryTimingStatus, 'discovery_after_retrieval');
+  assert.equal(afterRetrieval.pregameEligible, false);
+});
+
 test('source timestamp and retrieval timestamp remain distinct and are never substituted', () => {
   const api = registry();
   const record = normalize(api, evidence('espn', 'player_identity', { name: 'Player A' }, {

@@ -34,7 +34,7 @@ test('pregame evidence archive is target-specific, content-addressed, and contai
         url: 'https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2026.csv',
         fetchedAt: '2026-12-20T15:00:00.000Z', rows: 5,
       },
-    } });
+    } }, { kickoffIso: kickoff });
     const sourceArchiveRef = { schemaVersion: 1, sha256: 'c'.repeat(64), bytes: 1234,
       pathname: `gridiron-edge/pregame-source/${'c'.repeat(64)}.tar.gz`, contentType: 'application/gzip',
       sourceManifestSha256: sha256(Buffer.from(JSON.stringify(sourceManifest))) };
@@ -69,6 +69,9 @@ test('pregame evidence archive is target-specific, content-addressed, and contai
     const payload = JSON.parse(zlib.gunzipSync(bytes).toString('utf8'));
     assert.deepEqual(payload.pregameCutoff.eligibleGameIds, ['prior-game']);
     assert.equal(payload.sourceArchive.sha256, sourceArchiveRef.sha256);
+    assert.equal(payload.sourceManifest.sources.injuries.pregameEligible, true,
+      'the immutable archive must retain eligibility evaluated against the target kickoff');
+    assert.equal(payload.sourceManifest.sources.injuries.sourceTimingStatus, 'pre_kickoff');
     assert.deepEqual(payload.decision.targetStudy.pregameCutoff.eligibleGameIds, ['prior-game']);
     assert.equal(Object.hasOwn(payload.inputs, 'stats'), false, 'large shared source datasets are referenced, not duplicated per game');
     assert.equal(payload.inputs.relevantRosterHistory.length, 1);
@@ -119,8 +122,13 @@ test('shared source archive reference hashes deterministic source bytes and mani
     const file = path.join(outputDir, 'source.tar.gz');
     const bytes = Buffer.from('deterministic source archive bytes');
     fs.writeFileSync(file, bytes);
-    const sourceManifest = normalizeSourceManifest({ ok: true, season: 2026, sources: { players: { fetchedAt: '2026-12-17T15:00:00Z', rows: 1 } } });
-    const ref = await buildSourceArchiveReference({ file, sourceManifest });
+    const kickoffIso = '2026-12-20T18:00:00.000Z';
+    const sourceManifest = normalizeSourceManifest({ ok: true, season: 2026, sources: { players: {
+      sourceId: 'espn', category: 'player_identity', url: 'https://www.espn.com/nfl/players',
+      sourceTimestamp: '2026-12-20T15:00:00.000Z', retrievedAt: '2026-12-20T15:05:00.000Z',
+      contentFetched: true, contentSha256: 'a'.repeat(64), rows: 1,
+    } } }, { kickoffIso });
+    const ref = await buildSourceArchiveReference({ file, sourceManifest, kickoffIso });
     assert.equal(ref.sha256, sha256(bytes));
     assert.equal(ref.bytes, bytes.length);
     assert.equal(ref.pathname, `gridiron-edge/pregame-source/${ref.sha256}.tar.gz`);

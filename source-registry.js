@@ -329,6 +329,29 @@ function normalizeEvidenceRecord(record, context = {}) {
     Number.isFinite(kickoffMs) && retrievalMs < kickoffMs;
   const sourcePrecedesRetrieval = Number.isFinite(sourceMs) &&
     Number.isFinite(retrievalMs) && sourceMs <= retrievalMs;
+  const discoveryProvider = String(input.discoveryProvider || '').trim() || null;
+  const discoveryQuery = String(input.discoveryQuery || '').trim() || null;
+  const discoveredAt = input.discoveredAt || null;
+  const discoveryPublishedAt = input.discoveryPublishedAt || null;
+  const discoveryMs = parseIsoTimestamp(discoveredAt);
+  const discoveryPublishedMs = parseIsoTimestamp(discoveryPublishedAt);
+  const hasDiscoveryMetadata = Boolean(discoveryProvider || discoveryQuery || discoveredAt || discoveryPublishedAt);
+  let discoveryTimingStatus = 'not_applicable';
+  if (hasDiscoveryMetadata) {
+    if (!discoveryProvider || !discoveryQuery || !Number.isFinite(discoveryMs) ||
+        !Number.isFinite(retrievalMs) || !Number.isFinite(kickoffMs)) {
+      discoveryTimingStatus = 'unverified_discovery';
+    } else if (discoveryMs > retrievalMs) {
+      discoveryTimingStatus = 'discovery_after_retrieval';
+    } else if (discoveryMs >= kickoffMs) {
+      discoveryTimingStatus = 'post_kickoff_discovery';
+    } else if (discoveryPublishedAt &&
+        (!Number.isFinite(discoveryPublishedMs) || discoveryPublishedMs > discoveryMs)) {
+      discoveryTimingStatus = 'invalid_discovery_publication_time';
+    } else {
+      discoveryTimingStatus = 'pregame_discovered';
+    }
+  }
   const operator = input.operator || null;
   const sourceTrusted = sourceRoleValid && isTrustedSource(category, sourceId, sourceUrl, {
     ...context, operator,
@@ -370,6 +393,7 @@ function normalizeEvidenceRecord(record, context = {}) {
     sourceTimingStatus === 'pre_kickoff' &&
     availableAtCutoff &&
     sourcePrecedesRetrieval &&
+    ['not_applicable', 'pregame_discovered'].includes(discoveryTimingStatus) &&
     contentFetched &&
     validHash(contentSha256) &&
     verificationStatus === 'verified' &&
@@ -396,6 +420,11 @@ function normalizeEvidenceRecord(record, context = {}) {
     sourceTimingStatus,
     availableAtCutoff,
     sourcePrecedesRetrieval,
+    discoveryProvider,
+    discoveryQuery,
+    discoveredAt,
+    discoveryPublishedAt,
+    discoveryTimingStatus,
     trustStatus,
     verificationStatus,
     contentFetched,
@@ -445,11 +474,14 @@ function normalizeSourceManifest(manifest, options = {}) {
       feedTimestamp: source.feedTimestamp ?? null,
       retrievedAt: normalizedRecord.retrievedAt,
       fetchedAt: source.fetchedAt ?? null,
+      sourceTimingStatus: normalizedRecord.sourceTimingStatus,
+      availableAtCutoff: normalizedRecord.availableAtCutoff,
+      sourcePrecedesRetrieval: normalizedRecord.sourcePrecedesRetrieval,
       discoveryProvider: source.discoveryProvider || null,
       discoveryQuery: source.discoveryQuery || null,
       discoveredAt: source.discoveredAt || null,
-      discoveryPublishedAt: source.discoveryPublishedAt ||
-        (source.discoveryProvider ? source.publishedAt || null : null),
+      discoveryPublishedAt: normalizedRecord.discoveryPublishedAt,
+      discoveryTimingStatus: normalizedRecord.discoveryTimingStatus,
       verificationStatus: normalizedRecord.verificationStatus,
       contentFetched: normalizedRecord.contentFetched,
       contentSha256: source.contentSha256 || null,
