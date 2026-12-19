@@ -42,13 +42,46 @@ function officialInactiveIntegrityPayload(report) {
     source: report.source, url: report.url, title: report.title,
     sourceSha256: report.sourceSha256,
     week: Number(report.week), homeTeam: teams[0], awayTeam: teams[1],
-    publishedAt: report.publishedAt, fetchedAt: report.fetchedAt,
+    publisherPublishedAt: report.publisherPublishedAt, discoveredAt: report.discoveredAt, fetchedAt: report.fetchedAt,
     inactiveByTeam, inactiveCounts,
   });
 }
 
 function computeOfficialInactiveReportSha256(report) {
   return crypto.createHash('sha256').update(officialInactiveIntegrityPayload(report)).digest('hex');
+}
+
+
+function extractOfficialPublisherPublishedAt(html) {
+  const source = String(html || '');
+  const readAttribute = (tag, name) => {
+    const match = tag.match(new RegExp('\\\\b' + name + '\\\\s*=\\\\s*(["\\\\'])(.*?)\\\\1', 'i'));
+    return match?.[2] || '';
+  };
+  for (const tagMatch of source.matchAll(/<meta\\b[^>]*>/gi)) {
+    const tag = tagMatch[0];
+    const key = (readAttribute(tag, 'property') || readAttribute(tag, 'name') ||
+      readAttribute(tag, 'itemprop')).toLowerCase();
+    if (!['article:published_time', 'datepublished', 'datepublished',
+      'pubdate', 'publishdate'].includes(key)) continue;
+    const value = readAttribute(tag, 'content');
+    if (Number.isFinite(Date.parse(value))) return new Date(value).toISOString();
+  }
+  for (const scriptMatch of source.matchAll(/<script\\b[^>]*type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi)) {
+    try {
+      const parsed = JSON.parse(scriptMatch[1]);
+      const pending = Array.isArray(parsed) ? [...parsed] : [parsed];
+      while (pending.length) {
+        const value = pending.pop();
+        if (!value || typeof value !== 'object') continue;
+        if (typeof value.datePublished === 'string' && Number.isFinite(Date.parse(value.datePublished))) {
+          return new Date(value.datePublished).toISOString();
+        }
+        pending.push(...Object.values(value).filter(item => item && typeof item === 'object'));
+      }
+    } catch {}
+  }
+  return null;
 }
 
 function parseListItem(value) {
@@ -58,7 +91,7 @@ function parseListItem(value) {
   return item;
 }
 
-function parseOfficialInactiveReport({ html, finalUrl, week, homeTeam, awayTeam, kickoffIso, fetchedAt, publishedAt }) {
+function parseOfficialInactiveReport({ html, finalUrl, week, homeTeam, awayTeam, kickoffIso, fetchedAt, discoveredAt }) {
   const host = (() => { try { return new URL(finalUrl).hostname.toLowerCase().replace(/^www\./, ''); } catch { return ''; } })();
   if (host !== 'nfl.com' && !host.endsWith('.nfl.com')) return { ok: false, reason: 'not_official_nfl_host' };
   const source = String(html || '').replace(/<script[\s\S]*?<\/script>/gi, ' ')
@@ -72,7 +105,7 @@ function parseOfficialInactiveReport({ html, finalUrl, week, homeTeam, awayTeam,
   }
   const kickoff = Date.parse(kickoffIso || '');
   const fetched = Date.parse(fetchedAt || '');
-  const published = Date.parse(publishedAt || '');
+  const publisherPublishedAt = extractOfficialPublisherPublishedAt(source);\n  const published = Date.parse(publisherPublishedAt || '');
   if (!Number.isFinite(kickoff) || !Number.isFinite(fetched) || fetched >= kickoff) {
     return { ok: false, reason: 'not_fetched_before_kickoff' };
   }
@@ -114,7 +147,7 @@ function parseOfficialInactiveReport({ html, finalUrl, week, homeTeam, awayTeam,
   const sourceSha256 = crypto.createHash('sha256').update(source).digest('hex');
   const report = {
     ok: true, complete: true, source: 'NFL.com official game-day inactive report',
-    title, url: finalUrl, publishedAt: new Date(published).toISOString(), fetchedAt: new Date(fetched).toISOString(), sourceSha256,
+    title, url: finalUrl, publisherPublishedAt: new Date(published).toISOString(),\n    discoveredAt: Number.isFinite(Date.parse(discoveredAt || '')) ? new Date(discoveredAt).toISOString() : null,\n    fetchedAt: new Date(fetched).toISOString(), sourceSha256,
     week: Number(week), homeTeam: String(homeTeam).toUpperCase(), awayTeam: String(awayTeam).toUpperCase(),
     inactiveByTeam, inactiveDisplayNamesByTeam,
     inactiveCounts: Object.fromEntries(Object.entries(inactiveByTeam).map(([team, names]) => [team, names.length])),
@@ -128,7 +161,7 @@ function reconcileOfficialInactiveReport({ report, game, player, rosterRows = []
     source: report?.source || null,
     sourceUrl: report?.url || null,
     sourceTitle: report?.title || null,
-    sourcePublishedAt: report?.publishedAt || null,
+    sourcePublishedAt: report?.publisherPublishedAt || null,
     sourceFetchedAt: report?.fetchedAt || null,
     sourceSha256: report?.sourceSha256 || null,
   };
@@ -159,7 +192,7 @@ function reconcileOfficialInactiveReport({ report, game, player, rosterRows = []
   }
 
   const kickoff = Date.parse(game?.kickoffIso || game?.kickoff_iso || '');
-  const published = Date.parse(report.publishedAt || '');
+  const published = Date.parse(report.publisherPublishedAt || '');
   const fetched = Date.parse(report.fetchedAt || '');
   if (!Number.isFinite(kickoff) || !Number.isFinite(published) || !Number.isFinite(fetched) ||
       fetched < published) {
@@ -360,7 +393,7 @@ async function resolveGameDayAvailability({ game, week, audits, rosterRows, kick
       const html = await response.text();
       const fetchedAt = new Date().toISOString();
       const report = parseOfficialInactiveReport({ html, finalUrl: response.url || item.url,
-        week, homeTeam, awayTeam, kickoffIso, fetchedAt, publishedAt: item.publishedAt });
+        week, homeTeam, awayTeam, kickoffIso, fetchedAt, discoveredAt: item.publishedAt });
       if (!report.ok) continue;
       G.recordSearch({ gameId, query: queryKey, gsisId: null, resultUrl: report.url,
         sources: [{ kind: 'official_game_day_inactives', report }], publishedAt: item.publishedAt,
@@ -379,4 +412,4 @@ async function resolveGameDayAvailability({ game, week, audits, rosterRows, kick
   }
 }
 
-module.exports = { normalizeName, canonicalTeam, parseOfficialInactiveReport, computeOfficialInactiveReportSha256, reconcileOfficialInactiveReport, applyOfficialInactiveReport, resolveGameDayAvailability };
+module.exports = { normalizeName, canonicalTeam, extractOfficialPublisherPublishedAt, parseOfficialInactiveReport, computeOfficialInactiveReportSha256, reconcileOfficialInactiveReport, applyOfficialInactiveReport, resolveGameDayAvailability };
