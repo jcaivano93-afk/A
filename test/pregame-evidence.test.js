@@ -99,10 +99,13 @@ test('pregame evidence archive cannot trust a caller-supplied cutoff boolean for
   };
   assert.throws(() => buildPregameEvidence({
     gameId: 'target', game: { game_id: 'target', week: 15, kickoff_iso: '2026-12-20T18:00:00Z' },
-    targetContext: { study: { pregameCutoff: {
-      targetGameId: 'target', targetKickoffIso: '2026-12-20T18:00:00Z',
-      sourceAsOfKickoff: true, sourceManifest,
-    } } },
+    targetContext: {
+      study: { pregameCutoff: {
+        targetGameId: 'target', targetKickoffIso: '2026-12-20T18:00:00Z',
+        sourceAsOfKickoff: true, sourceManifest,
+      } },
+      scheduleByGame: {}, stats: [], pbp: [], snapsByGame: {},
+    },
     targetStudy: { pregameCutoff: {
       targetGameId: 'target', targetKickoffIso: '2026-12-20T18:00:00Z',
       sourceAsOfKickoff: true, sourceManifest,
