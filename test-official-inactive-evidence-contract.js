@@ -389,3 +389,14 @@ test('source HTML staging writes a content-addressed artifact that can be re-rea
   const bytes = await GameDay.readOfficialSourceArtifact(ref);
   assert.equal(bytes.equals(SOURCE_BYTES), true);
 });
+
+test('publisher meta timestamp fallback requires a canonical URL matching the fetched NFL article', () => {
+  const url = 'https://www.nfl.com/news/week-15-inactives';
+  const meta = '<meta property="article:published_time" content="2026-12-20T16:45:00Z">';
+  assert.equal(GameDay.extractOfficialPublisherPublishedAt('<html><head>' + meta + '</head></html>', url), null);
+  const canonical = '<link rel="canonical" href="' + url + '">';
+  assert.equal(GameDay.extractOfficialPublisherPublishedAt('<html><head>' + canonical + meta + '</head></html>', url),
+    '2026-12-20T16:45:00.000Z');
+  const wrongCanonical = '<link rel="canonical" href="https://www.nfl.com/news/other-article">';
+  assert.equal(GameDay.extractOfficialPublisherPublishedAt('<html><head>' + wrongCanonical + meta + '</head></html>', url), null);
+});
