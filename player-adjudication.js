@@ -206,11 +206,12 @@ async function fetchArticle(source, { fetchImpl = fetch, kickoffIso = null } = {
       headers: { 'User-Agent': 'Mozilla/5.0 (compatible; GridironEdge/1.0)' },
     });
     if (!response.ok) return { ...source, fetchStatus: 'http_' + response.status };
-    const html = await response.text();
+    const rawBytes = Buffer.from(await response.arrayBuffer());
+    const html = rawBytes.toString('utf8');
     const finalUrl = response.url || source.url;
     const fetchedAt = new Date().toISOString();
     const sourceTimestamp = SourceRegistry.extractPublisherTimestamp(html);
-    const contentSha256 = crypto.createHash('sha256').update(String(html)).digest('hex');
+    const contentSha256 = crypto.createHash('sha256').update(rawBytes).digest('hex');
     const sourceId = SourceRegistry.inferSourceIdFromUrl(finalUrl);
     const normalizedEvidence = SourceRegistry.normalizeEvidenceRecord({
       sourceId, category: 'availability', sourceUrl: finalUrl,
