@@ -13,6 +13,7 @@ const { pregamePickView, isVerifiedFrozenMatchup } = require('./pregame-view');
 const { buildPregameEvidence, buildSourceArchiveReference } = require('./pregame-evidence');
 const RoleDiscovery = require('./role-discovery');
 const { classifyGameStatus } = require('./game-lifecycle');
+const ESPNInjuries = require('./espn-injuries');
 
 const OUT = path.join(__dirname, 'snapshot');
 
@@ -251,20 +252,20 @@ async function main() {
     adjudicateFinalAvailability: async ({ game, gameId, frozenEntry }) => {
       const pick = frozenEntry?.pick;
       if (!pick?.player?.gsis_id) throw new Error('Frozen prediction has no verified player identity for final availability adjudication.');
-      const validatedRefresh = G.validateRefreshEvidence(await (async () => {
-        const source = sourceManifest.sources?.injuries, rosterSource = sourceManifest.sources?.weekly_rosters;
-        if (sourceManifest.ok !== true || !source || !rosterSource) throw new Error('Final availability source manifest is incomplete.');
-        return { ok: true, validated: true, source: 'nflverse injuries', url: source.url,
-          fetchedAt: source.fetchedAt, rows: source.rows, targetWeek: Number(game.week),
-          rosterSource: 'nflverse weekly_rosters', rosterUrl: rosterSource.url, rosterFetchedAt: rosterSource.fetchedAt,
-          rosterRows: STATE.ROSTERS.filter(row => Number(row.week) === Number(game.week) && Number(row.season) === Number(sourceManifest.season)).length,
-          targetTeams: [game.home_team, game.away_team],
-          teamCoverage: Object.fromEntries([game.home_team, game.away_team].filter(Boolean).map(team => [
-            String(team).toUpperCase(), STATE.ROSTERS.filter(row => Number(row.week) === Number(game.week) &&
-              Number(row.season) === Number(sourceManifest.season) && String(row.team || '').toUpperCase() === String(team).toUpperCase()).length
-          ])) };
-      })(), { kickoffIso: game.kickoff_iso, targetWeek: game.week });
-      const sourceRefresh = { ...validatedRefresh, validated: true };
+      const espnFeed = STATE.ESPN_INJURIES;
+      const espnSource = sourceManifest.sources?.espn_injuries;
+      if (!espnSource || espnSource.url !== ESPNInjuries.SOURCE_URL ||
+          espnSource.url !== espnFeed?.sourceUrl ||
+          String(espnSource.fetchedAt || '') !== String(espnFeed?.fetchedAt || '') ||
+          String(espnSource.feedTimestamp || '') !== String(espnFeed?.feedTimestamp || '') ||
+          Number(espnSource.teams) !== ESPNInjuries.TEAM_ABBREVIATIONS.length) {
+        throw new Error('Final availability ESPN feed does not match its independently recorded source-manifest identity and timestamps.');
+      }
+      const sourceRefresh = ESPNInjuries.validateFinalAvailabilityFeed(espnFeed, {
+        targetWeek: Number(game.week), kickoffIso: game.kickoff_iso, now: Date.now(), maxAgeHours: 1,
+      });
+      sourceRefresh.manifest = { url: espnSource.url, fetchedAt: espnSource.fetchedAt,
+        feedTimestamp: espnSource.feedTimestamp, teams: Number(espnSource.teams) };
       const context = cachedTargetData(gameId).context;
       const PlayerAudit = require('./player-audit');
       const GameDayAvailability = require('./game-day-availability');
@@ -273,23 +274,43 @@ async function main() {
         snapsByGame: context.snapsByGame || {}, rosterHistory: STATE.ROSTERS,
         scheduleByGame: STATE.SCHEDULE_BY_GAME, injuriesRows: STATE.INJURIES,
         rosterRows: STATE.ROSTERS, week: game.week, kickoffIso: game.kickoff_iso,
-        depthRank: player.depth_rank, espnInjuriesFeed: STATE.ESPN_INJURIES,
+        depthRank: player.depth_rank, espnInjuriesFeed: espnFeed,
         playersByGsis: STATE.PLAYERS_BY_GSIS || {} });
+      const identity = ESPNInjuries.verifyFinalPlayerIdentity({
+        player: { ...player, team: player.team || audit.team, full_name: player.full_name || audit.name },
+        espnMatch: audit.espnInjury, playersByGsis: STATE.PLAYERS_BY_GSIS || {},
+      });
       const gameDayAvailability = await GameDayAvailability.resolveGameDayAvailability({
         game, week: game.week, audits: [audit], rosterRows: STATE.ROSTERS, kickoffIso: game.kickoff_iso,
       });
-      const injuryStatus = audit.injury?.status || 'unknown';
-      const status = audit.hardOut || injuryStatus === 'out' ? 'out'
-        : injuryStatus === 'questionable' ? 'questionable'
-        : injuryStatus === 'available' && !audit.reviewRequired ? 'available' : 'unknown';
-      const eligible = status === 'available' && audit.injury?.playable === true &&
-        !audit.reviewRequired && !audit.hardOut;
+      const espnStatus = audit.espnInjury?.injury?.statusCategory || 'unknown';
+      const officialStatus = audit.gameDayAvailability?.status || 'unknown';
+      const officialInactive = officialStatus === 'out' &&
+        audit.gameDayAvailability?.evidenceStatus === 'verified_official_inactive';
+      const status = officialInactive || audit.hardOut ||
+          ['out', 'doubtful', 'injured_reserve'].includes(espnStatus) ? 'out'
+        : espnStatus === 'questionable' ? 'questionable'
+        : espnStatus === 'active' && identity.verified &&
+          audit.injury?.status === 'available' && audit.injury?.playable === true &&
+          !audit.reviewRequired && !audit.hardOut ? 'available'
+        : 'unknown';
+      const eligible = status === 'available' && identity.verified &&
+        audit.injury?.playable === true && !audit.reviewRequired && !audit.hardOut;
+      const reason = officialInactive ? 'verified_official_nfl_inactive'
+        : audit.hardOut ? 'existing_hard_out_hold'
+        : ['out', 'doubtful', 'injured_reserve'].includes(espnStatus) ? 'espn_confirmed_out_or_doubtful'
+        : espnStatus === 'questionable' ? 'espn_questionable_unresolved'
+        : !identity.verified ? identity.reason
+        : espnStatus !== 'active' ? 'espn_has_no_positive_active_confirmation'
+        : audit.reviewRequired ? 'existing_verification_hold'
+        : status === 'available' ? 'fresh_espn_active_and_existing_holds_cleared'
+        : 'unresolved_status';
       return { checkedAt: new Date().toISOString(), sourceRefresh,
-        players: [{ gsisId: String(player.gsis_id), status, eligible,
-          reason: audit.reviewRequired ? 'verification_hold' : audit.hardOut ? 'confirmed_out'
-            : status === 'questionable' ? 'unresolved_questionable'
-            : status === 'available' ? 'verified_available' : 'unresolved_status',
-          audit, gameDayAvailability }] };
+        players: [{ gsisId: String(player.gsis_id), status, eligible, reason,
+          identity, espnInjury: audit.espnInjury, existingInjuryAudit: audit.injury,
+          existingReviewRequired: audit.reviewRequired, existingHardOut: audit.hardOut,
+          gameDayAvailability: audit.gameDayAvailability || null,
+          gameDaySearch: gameDayAvailability }] };
     },
     buildMatchup: (pick, gameId, context = {}) => {
       const cutoff = context.study?.pregameCutoff;
