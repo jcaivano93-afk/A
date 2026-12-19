@@ -92,7 +92,7 @@ test('frozen evidence retains both primary and ESPN source decisions for later r
     season: 2026, ok: true,
     sources: { stats_player: { fetchedAt: '2026-12-20T17:00:00.000Z' } },
   };
-  const manifestHash = sha256(Buffer.from(JSON.stringify(sourceManifest)));
+  const manifestHash = sha256(Buffer.from(JSON.stringify(normalizeSourceManifest(sourceManifest))));
   const sourceHash = 'b'.repeat(64);
   const sourceArchiveRef = {
     sha256: sourceHash, bytes: 123,
