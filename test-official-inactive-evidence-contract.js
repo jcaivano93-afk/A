@@ -341,3 +341,48 @@ test('durable source artifact reader verifies content address and exact byte cou
     readArtifactImpl: async () => Buffer.from('<html>tampered</html>'),
   }), /independent SHA-256 or byte-count verification/);
 });
+
+test('valid cached report is applied only after its durable source artifact is independently verified', async () => {
+  const gameId = 'verified-cache-game';
+  const now = Date.parse(kickoffIso) - 30 * 60 * 1000;
+  const query = `site:nfl.com/news inactives "Week 15" "${Adjudication.TEAM_NAMES.ATL[0]}" "${Adjudication.TEAM_NAMES.TB[0]}"`;
+  const queryKey = query + ' poll-slot:' + Math.floor(now / (15 * 60 * 1000));
+  const before = Gaps.state.searchLog.length;
+  Gaps.state.searchLog.push({ gameId, query: queryKey, accepted: true,
+    sources: [{ kind: 'official_game_day_inactives', report: baseReport }] });
+  try {
+    const makeAudits = () => [{ gsis_id: player.gsis_id, name: player.name, team: player.team,
+      injury: { status: 'available' }, reviewRequired: false, availabilityHold: false }];
+    const validAudits = makeAudits();
+    const valid = await GameDay.resolveGameDayAvailability({
+      game: { game_id: gameId, week: 15, home_team: 'TB', away_team: 'ATL', kickoff_iso: kickoffIso },
+      week: 15, audits: validAudits, rosterRows, kickoffIso, now,
+      fetchImpl: async () => { throw new Error('verified cache hit must not fetch'); },
+      readArtifactImpl: async ref => { assert.equal(ref.sha256, SOURCE_SHA256); return SOURCE_BYTES; },
+    });
+    assert.equal(valid.confirmedInactive, 1);
+    assert.equal(validAudits[0].gameDayAvailability.status, 'out');
+    const tamperedAudits = makeAudits();
+    const tampered = await GameDay.resolveGameDayAvailability({
+      game: { game_id: gameId, week: 15, home_team: 'TB', away_team: 'ATL', kickoff_iso: kickoffIso },
+      week: 15, audits: tamperedAudits, rosterRows, kickoffIso, now,
+      fetchImpl: async () => { throw new Error('tampered cache hit must not fetch'); },
+      readArtifactImpl: async () => Buffer.from('<html>tampered</html>'),
+    });
+    assert.equal(tampered.confirmedInactive, 0);
+    assert.equal(tampered.unresolved, 1);
+    assert.equal(tamperedAudits[0].gameDayAvailability.status, 'unknown');
+    assert.equal(tamperedAudits[0].reviewRequired, true);
+  } finally {
+    Gaps.state.searchLog.splice(before);
+  }
+});
+
+test('source HTML staging writes a content-addressed artifact that can be re-read and verified', async () => {
+  const ref = GameDay.stageOfficialSourceArtifact(SOURCE_BYTES);
+  assert.equal(ref.sha256, SOURCE_SHA256);
+  assert.equal(ref.bytes, SOURCE_BYTES.length);
+  assert.equal(ref.pathname, 'gridiron-edge/game-day-source/' + SOURCE_SHA256 + '.html');
+  const bytes = await GameDay.readOfficialSourceArtifact(ref);
+  assert.equal(bytes.equals(SOURCE_BYTES), true);
+});
