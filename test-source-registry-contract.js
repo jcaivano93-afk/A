@@ -65,6 +65,9 @@ test('source policies are explicit and differ by evidence category', () => {
   assert.equal(identity.policyVersion, api.SOURCE_POLICY_VERSION);
 
   assert.ok(identity.primarySources.includes('espn'));
+  assert.ok(identity.primarySources.includes('nfl_official'));
+  assert.ok(identity.primarySources.includes('team_official'));
+  assert.equal(identity.corroboratingSources.length, 0);
   assert.ok(availability.primarySources.includes('nfl_official'));
   assert.ok(availability.primarySources.includes('team_official'));
   assert.ok(availability.corroboratingSources.includes('espn'));
