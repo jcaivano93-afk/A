@@ -120,13 +120,17 @@ function modelSourceCutoff(sourceManifest, kickoffIso) {
   const normalized = SourceRegistry.normalizeSourceManifest(sourceManifest, { kickoffIso });
   const postKickoffOrUnverifiedSources = required.filter(name =>
     normalized.sources?.[name]?.pregameEligible !== true);
+  const ineligibleRoleSources = required.filter(name =>
+    !['primary', 'fallback'].includes(normalized.sources?.[name]?.sourceRole));
   const excludedSources = required.filter(name =>
     normalized.sources?.[name]?.trustStatus === 'excluded');
   const optionalUntrustedSources = optional.filter(name =>
     normalized.sources?.[name] && normalized.sources[name].pregameEligible !== true);
   return {
-    sourceAsOfKickoff: Boolean(normalized.ok === true && postKickoffOrUnverifiedSources.length === 0),
+    sourceAsOfKickoff: Boolean(normalized.ok === true &&
+      postKickoffOrUnverifiedSources.length === 0 && ineligibleRoleSources.length === 0),
     postKickoffOrUnverifiedSources,
+    ineligibleRoleSources,
     excludedSources,
     optionalUntrustedSources,
   };
