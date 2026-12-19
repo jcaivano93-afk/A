@@ -60,6 +60,8 @@ test('source policies are explicit and differ by evidence category', () => {
   const weather = api.getSourcePolicy('weather');
   const market = api.getSourcePolicy('market');
   assert.equal(api.SOURCE_REGISTRY_VERSION, 1);
+  assert.equal(api.SOURCE_POLICY_VERSION, 2,
+    'changing category trust roles must increment the immutable policy version');
   assert.equal(identity.policyVersion, api.SOURCE_POLICY_VERSION);
 
   assert.ok(identity.primarySources.includes('espn'));
