@@ -257,7 +257,11 @@ async function runPreKickoff(ctx, gameId) {
       });
     }
     await astep(run, 'freeze', async () => { freeze(gameId, pick, 'pre-kickoff', matchupSnapshot, evidenceArchive); state.lastPreKickoff[gameId] = new Date().toISOString(); return 'frozen'; });
-    finish(run, true, 'frozen'); return run;
+    finish(run, true, 'frozen');
+    // If the first successful freeze occurs inside the final 30-minute window,
+    // adjudicate availability immediately rather than waiting for another poll.
+    return remainingMs <= FINAL_AVAILABILITY_LEAD_MS
+      ? runFinalAvailability(ctx, gameId, game) : run;
   } catch (e) { finish(run, false, String(e)); throw e; }
 }
 async function runCatchUp(ctx) {
