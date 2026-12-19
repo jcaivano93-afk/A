@@ -22,7 +22,7 @@ function resolveIndependentPlayerIdentity({gsisId,nflProfiles=[],espnRosterRows=
  if(!espnId)return unresolved('missing_espn_athlete_id');
  if(!/^https:\/\/(?:www\.)?nfl\.com\/players\//i.test(nflUrl)||!/^https:\/\/site\.api\.espn\.com\/apis\/site\/v2\/sports\/football\/nfl\/teams\/\d+\/roster\?limit=500$/i.test(espnUrl))return unresolved('identity_source_provenance_missing_or_invalid');
  return{status:'verified',eligible:true,reason:'unique_name_dob_team_match_across_nfl_espn_and_gsis',gsisId:id,espnId,name:gsis.name,dateOfBirth:gsis.dob,team:gsis.team,matchedBy:'exact_normalized_name_date_of_birth_and_team',sources:{
-  nfl:{source:'NFL.com player profile',url:nflUrl,fetchedAt:nflMatches[0]?.fetchedAt||null},
+  nfl:{source:'NFL.com player profile',url:nflUrl,fetchedAt:nflMatches[0]?.fetchedAt||null,sha256:nflMatches[0]?.profileSha256||null,bytes:nflMatches[0]?.profileBytes||null,rosterUrl:nflMatches[0]?.rosterUrl||null,rosterFetchedAt:nflMatches[0]?.rosterFetchedAt||null,rosterSha256:nflMatches[0]?.rosterSha256||null,rosterBytes:nflMatches[0]?.rosterBytes||null},
   espn:{source:'ESPN NFL team roster API',url:espnUrl,fetchedAt:espnMatches[0]?.fetchedAt||null,sourceTimestamp:espnMatches[0]?.sourceTimestamp||null,espnId},
   gsis:{source:'existing GSIS player registry',provenance:gsisMatches[0]?.source||gsisMatches[0]?.source_provenance||null,name:gsisMatches[0]?.name||gsisMatches[0]?.full_name||gsisMatches[0]?.display_name||null,dateOfBirth:gsisMatches[0]?.birth_date||gsisMatches[0]?.birthDate||gsisMatches[0]?.dateOfBirth||null,team:gsisMatches[0]?.latest_team||gsisMatches[0]?.team||gsisMatches[0]?.club||null}}};
 }
