@@ -114,6 +114,11 @@ async function fetchGameRosters({ game, fetchImpl = fetch, now = () => new Date(
     throw new Error('Target game season, week, and kickoff are required for ESPN roster refresh.');
   }
   const directoryFetchedAt = now().toISOString();
+  const directoryAt = Date.parse(directoryFetchedAt);
+  if (!Number.isFinite(directoryAt) || directoryAt >= kickoffAt ||
+      kickoffAt - directoryAt > ROSTER_WINDOW_MS) {
+    throw new Error('ESPN team directory timestamp is stale or outside the pre-kickoff verification window.');
+  }
   const directoryResponse = await fetchImpl(TEAMS_URL);
   if (!directoryResponse.ok) throw new Error(`ESPN team directory HTTP ${directoryResponse.status}.`);
   const directoryBytes = Buffer.from(await directoryResponse.arrayBuffer());
