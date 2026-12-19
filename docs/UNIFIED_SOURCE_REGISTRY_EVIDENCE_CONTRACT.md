@@ -8,7 +8,7 @@ The registry must not treat one provider as authoritative for every fact.
 
 | Evidence category | Primary evidence roles | Independent cross-check / fallback |
 |---|---|---|
-| Player identity and profile | ESPN athlete/player records | NFL and official team roster/transaction records |
+| Player identity and profile | ESPN athlete/player records; NFL and official team roster/transaction records | Independent identity checks and roster/depth-chart reconciliation |
 | Injury and game availability | NFL.com and official team reports | ESPN injury feed and other verified official evidence |
 | Schedule and game identity | NFL official schedule | ESPN schedule as a cross-check |
 | Player statistics and play-by-play | ESPN and official NFL records, evaluated by data field | Independently evaluated statistical sources |
@@ -16,9 +16,9 @@ The registry must not treat one provider as authoritative for every fact.
 | Weather and field conditions | NOAA/National Weather Service | Official venue information and separately verified weather source |
 | Sportsbook market | Direct operator/market page | A second direct operator only when the same market and timestamp are verified |
 
-The registry must record the role of a source for each category. A source trusted for one category is not automatically trusted for another.
+The registry must record the role of a source for each category. A source trusted for one category is not automatically trusted for another. The normalized manifest and evidence records carry explicit registry and policy versions; trust-policy changes require a version increment. The policy objects are immutable at runtime.
 
-The nflverse provider is excluded from trusted evidence. It may not be promoted to a trusted source through a search result, a cached file, a pre-kickoff fetch timestamp, or a matching value. Provider identity must be derived and checked against the actual source URL when older manifests contain only a URL and retrieval time. In particular, the existing `fetch-data.js` feeds for player statistics, play-by-play, snap counts, schedules, weekly rosters, depth charts, injuries, FTN charting, and player identity are nflverse-hosted and must remain explicitly excluded until independently approved replacement sources are ingested and verified. Their retrieval timestamps must not be relabeled as source publication timestamps. The candidate-generation cutoff and injury-refresh validation must enforce this exclusion; a pre-kickoff fetch timestamp is not sufficient to use those feeds.
+The nflverse provider is excluded from trusted evidence. It may not be promoted to a trusted source through a search result, a cached file, a pre-kickoff fetch timestamp, or a matching value. Provider identity must be derived and checked against the actual source URL when older manifests contain only a URL and retrieval time. In particular, the existing `fetch-data.js` feeds for player statistics, play-by-play, snap counts, schedules, weekly rosters, depth charts, injuries, FTN charting, and player identity are nflverse-hosted and must remain explicitly excluded until independently approved replacement sources are ingested and verified. Their retrieval timestamps must not be relabeled as source publication timestamps. The candidate-generation cutoff and injury-refresh validation must enforce this exclusion; a pre-kickoff fetch timestamp is not sufficient to use those feeds. FTN charting is optional context and is omitted from matchup analysis and evidence archives whenever its source is not independently verified.
 
 ## 2. Google is a discovery route, not the evidence source
 
@@ -46,7 +46,7 @@ Evidence records must preserve, without conflation:
 - verification status, content hash or retained source artifact, and schema/version;
 - corroborating sources, conflicts, and review requirement.
 
-A source timestamp and retrieval timestamp are different facts. Neither may silently substitute for the other. Provider-specific source fields (for example, ESPN's feed timestamp) may be mapped into the canonical source timestamp by an explicit provider adapter, while the original field remains preserved. Raw source values must remain available for audit.
+A source timestamp and retrieval timestamp are different facts. Neither may silently substitute for the other. The source publication/feed timestamp must not be later than the retrieval timestamp; impossible ordering fails closed. Provider-specific source fields (for example, ESPN's feed timestamp) may be mapped into the canonical source timestamp by an explicit provider adapter, while the original field remains preserved. Raw source values must remain available for audit.
 
 ## 4. Pregame timing fails closed
 
@@ -57,12 +57,14 @@ For a target kickoff:
 - A timestamp exactly at kickoff or after kickoff is retrospective only.
 - A missing, malformed, or unparseable source timestamp is unverified and cannot support a pregame decision.
 - A missing or malformed retrieval timestamp also fails closed for prospective availability.
+- The source timestamp must be no later than retrieval, and retrieval must be strictly before kickoff for prospective eligibility.
 - Retrieval time must be recorded separately; the system must not fabricate a source timestamp from retrieval time.
 - Google News RSS or search-result publication time is discovery metadata. It must not be substituted for the timestamp verified on the original publisher page.
 
 ## 5. Verification, conflicts, and fallback
 
 - Search discovery is not verification.
+- The original publisher content must actually be fetched; record a content digest and verification state. A digest is an integrity aid, not independent proof of publisher authenticity.
 - A source label or domain alone is not proof that the page supports the claimed fact.
 - Conflicting trusted sources must be retained together and marked for review; the system must not silently choose one.
 - Corroboration must be genuinely independent. Multiple pages from the same publisher/source family do not count as independent confirmation.
