@@ -7,7 +7,7 @@ const kickoffIso = '2026-12-17T23:15:00.000Z';
 const fetchedAt = '2026-12-17T21:45:00.000Z';
 const publishedAt = '2026-12-17T21:30:00.000Z';
 const html = `
-<html><head><meta property="article:published_time" content="2026-12-17T21:30:00.000Z"><title>Falcons vs. Buccaneers Week 15 inactives: Players ruled out</title></head>
+<html><head><link rel="canonical" href="https://www.nfl.com/news/falcons-vs-buccaneers-week-15-inactives"><meta property="article:published_time" content="2026-12-17T21:30:00.000Z"><title>Falcons vs. Buccaneers Week 15 inactives: Players ruled out</title></head>
 <body>
 <h3>FALCONS</h3><ul>
 <li>WR Drake London</li><li>WR Jamal Agnew</li><li>WR Casey Washington</li>
@@ -88,7 +88,7 @@ assert.equal(audits[5].injury.status, 'unknown', 'ACT complement logic must not 
 
 const incomplete = html.replace('<li>LB SirVocea Dennis</li><li>S Tykee Smith</li>', '');
 assert.equal(Gameday.parseOfficialInactiveReport({
-  html: incomplete, finalUrl: 'https://www.nfl.com/news/week-15-inactives',
+  html: incomplete, finalUrl: 'https://www.nfl.com/news/falcons-vs-buccaneers-week-15-inactives',
   week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso, fetchedAt, discoveredAt: '2026-12-17T21:35:00.000Z',
 }).ok, false, 'a short list cannot be treated as a complete official report');
 
@@ -98,27 +98,27 @@ assert.equal(Gameday.parseOfficialInactiveReport({
 }).reason, 'not_official_nfl_host');
 
 assert.equal(Gameday.parseOfficialInactiveReport({
-  html, finalUrl: 'https://www.nfl.com/news/week-15-inactives',
+  html, finalUrl: 'https://www.nfl.com/news/falcons-vs-buccaneers-week-15-inactives',
   week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso,
   fetchedAt: '2026-12-17T23:16:00.000Z',
 }).reason, 'not_fetched_before_kickoff');
 
 assert.equal(Gameday.parseOfficialInactiveReport({
   html: html.replace('2026-12-17T21:30:00.000Z', '2025-12-17T21:30:00.000Z'),
-  finalUrl: 'https://www.nfl.com/news/week-15-inactives',
+  finalUrl: 'https://www.nfl.com/news/falcons-vs-buccaneers-week-15-inactives',
   week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso, fetchedAt,
 }).reason, 'not_a_2026_published_before_kickoff_report');
 
 assert.equal(Gameday.parseOfficialInactiveReport({
   html: html.replace('2026-12-17T21:30:00.000Z', '2026-12-17T23:16:00.000Z'),
-  finalUrl: 'https://www.nfl.com/news/week-15-inactives',
+  finalUrl: 'https://www.nfl.com/news/falcons-vs-buccaneers-week-15-inactives',
   week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso, fetchedAt,
 }).reason, 'not_a_2026_published_before_kickoff_report');
 
 
 assert.equal(Gameday.parseOfficialInactiveReport({
   html: html.replace(/<meta[^>]*article:published_time[^>]*>/i, ''),
-  finalUrl: 'https://www.nfl.com/news/week-15-inactives',
+  finalUrl: 'https://www.nfl.com/news/falcons-vs-buccaneers-week-15-inactives',
   week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso, fetchedAt,
   discoveredAt: '2026-12-17T21:30:00.000Z',
 }).reason, 'missing_nfl_publisher_publication_timestamp',
