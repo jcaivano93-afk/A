@@ -18,11 +18,13 @@ function feed({ feedTimestamp = '2026-12-19T17:40:00.000Z',
   return {
     source: 'ESPN NFL injuries API',
     sourceUrl: 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries',
-    season: 2026, feedTimestamp, fetchedAt, teamCount: 32, teams: teamsOverride || teams,
+    season: 2026, feedTimestamp, fetchedAt, teamCount: 32,
+    injuryCount: (teamsOverride || teams).reduce((sum, row) => sum + row.injuries.length, 0),
+    teams: teamsOverride || teams,
   };
 }
 function manifest(value) { return { url: value.sourceUrl, fetchedAt: value.fetchedAt,
-  feedTimestamp: value.feedTimestamp, teams: value.teamCount, rows: 1 }; }
+  feedTimestamp: value.feedTimestamp, teams: value.teamCount, rows: value.injuryCount }; }
 function entry(athleteId, status) {
   return { athleteId, name: 'Test Player', status, statusCategory: require('./espn-injuries').classifyStatus(status) };
 }
