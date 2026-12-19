@@ -47,7 +47,7 @@ test('ESPN injury payload normalization requires and retains the fetched content
 
 test('ESPN fetch hashes the exact original response bytes, not a decoded text re-encoding', async () => {
   const payload = { season: { year: 2026 }, timestamp: baseFeed.feedTimestamp, injuries: [] };
-  const rawBytes = Buffer.from(JSON.stringify(payload) + '\\n', 'utf8');
+  const rawBytes = Buffer.from(JSON.stringify(payload) + String.fromCharCode(10), 'utf8');
   const exactArrayBuffer = rawBytes.buffer.slice(
     rawBytes.byteOffset, rawBytes.byteOffset + rawBytes.byteLength,
   );
