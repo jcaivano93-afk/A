@@ -346,6 +346,18 @@ test('manifest publisher domain and claimed provider metadata cannot override th
     'normalizing an already normalized manifest must be idempotent for stable archive fingerprints');
 });
 
+test('unapproved discovery providers cannot qualify otherwise valid publisher evidence', () => {
+  const api = registry();
+  const record = normalize(api, evidence('espn', 'player_identity', { name: 'Player A' }, {
+    discoveryProvider: 'unapproved_search_vendor',
+    discoveryQuery: 'Player A official roster',
+    discoveredAt: '2026-12-20T17:54:30.000Z',
+    discoveryPublishedAt: '2026-12-20T17:54:00.000Z',
+  }));
+  assert.equal(record.discoveryTimingStatus, 'unapproved_discovery_provider');
+  assert.equal(record.pregameEligible, false);
+});
+
 test('discovery metadata must itself be available before retrieval and kickoff', () => {
   const api = registry();
   const valid = normalize(api, evidence('espn', 'player_identity', { name: 'Player A' }, {
