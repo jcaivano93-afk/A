@@ -52,7 +52,7 @@ const discoveryOnlyReconciliation = Gameday.reconcileOfficialInactiveReport({
   rosterRows: [{ gsis_id: 'out1', full_name: 'Drake London', team: 'ATL', season: 2026, week: 15, status: 'ACT' }],
 });
 assert.equal(discoveryOnlyReconciliation.status, 'unknown');
-assert.equal(discoveryOnlyReconciliation.evidenceStatus, 'unverified_source_provenance',
+assert.equal(discoveryOnlyReconciliation.evidenceStatus, 'invalid_source_timestamp',
   'Google discovery publication time alone cannot qualify an inactive report');
 
 const audits = [
