@@ -149,7 +149,7 @@ function picksForWeek(week) {
   const picks = [];
   for (const g of Object.values(STATE.SCHEDULE_BY_GAME).filter(x => Number(x.week) === week)) {
     const pick = A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id];
-    if (pick) { const lifecycle = classifyGameStatus(g, { scoreboard: STATE.scoreboard }); picks.push({ gameId: g.game_id, matchup: `${g.away_team} @ ${g.home_team}`, kickoff: g.kickoff_iso, frozen: Boolean(A.frozenPick(g.game_id)), gameStatus: lifecycle.status, gameStatusLabel: lifecycle.label, statusSource: lifecycle.source, pick: pregamePickView(pick) }); }
+    if (pick) { const lifecycle = classifyGameStatus(g, { scoreboard: STATE.scoreboard }); picks.push({ gameId: g.game_id, matchup: `${g.away_team} @ ${g.home_team}`, kickoff: g.kickoff_iso, frozen: Boolean(A.frozenPick(g.game_id)), gameStatus: lifecycle.status, gameStatusLabel: lifecycle.label, statusSource: lifecycle.source, pick: pregamePickView(pick), finalAvailability: A.finalAvailabilityForGame(g.game_id) }); }
   }
   return { week, picks };
 }
@@ -166,7 +166,7 @@ function gamesForWeek(week, sourceManifest) {
     return {
     gameId: g.game_id, away: g.away_team, home: g.home_team, kickoff: g.kickoff_iso, gameStatus: lifecycle.status, gameStatusLabel: lifecycle.label, statusSource: lifecycle.source, roof: g.roof, spread: g.spread_line,
     lineups: { away: lineup(g.game_id, g.away_team, week, sourceManifest), home: lineup(g.game_id, g.home_team, week, sourceManifest) },
-    bestPick: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]) ? { player: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]).player, prop: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]).prop, chance: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]).chance } : null
+    bestPick: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]) ? { player: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]).player, prop: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]).prop, chance: (A.frozenPick(g.game_id) || STATE.PICKS_BY_GAME[g.game_id]).chance, finalAvailability: A.finalAvailabilityForGame(g.game_id) } : null
   };
   });
   return { week, games };
