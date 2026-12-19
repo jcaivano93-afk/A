@@ -4,11 +4,11 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const zlib = require('node:zlib');
-const { buildPregameEvidence, sha256 } = require('./pregame-evidence');
+const { buildPregameEvidence, normalizeSourceManifest, sha256 } = require('./pregame-evidence');
 
 const game = { game_id: 'test-game', week: 15, kickoff_iso: '2026-12-20T18:00:00.000Z' };
 const sourceManifest = { season: 2026, ok: true, sources: { stats_player: { fetchedAt: '2026-12-20T15:00:00.000Z' } } };
-const manifestHash = sha256(Buffer.from(JSON.stringify(sourceManifest)));
+const manifestHash = sha256(Buffer.from(JSON.stringify(normalizeSourceManifest(sourceManifest))));
 const sourceHash = 'a'.repeat(64);
 const sourceArchiveRef = { sha256: sourceHash, bytes: 123,
   pathname: `gridiron-edge/pregame-source/${sourceHash}.tar.gz`,
