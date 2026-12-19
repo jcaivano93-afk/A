@@ -5,6 +5,7 @@ const path = require('path');
 const crypto = require('crypto');
 const zlib = require('zlib');
 const SourceRegistry = require('./source-registry');
+const G = require('./gaps');
 
 function sha256(buffer) {
   return crypto.createHash('sha256').update(buffer).digest('hex');
@@ -65,7 +66,19 @@ function buildPregameEvidence({
       !targetContext.snapsByGame) {
     throw new Error('Target-specific source inputs are incomplete; refusing to create an evidence archive.');
   }
+  const verifiedSourceCutoff = G.modelSourceCutoff(cutoff.sourceManifest, cutoff.targetKickoffIso);
+  if (!verifiedSourceCutoff.sourceAsOfKickoff) {
+    throw new Error('Cannot archive pregame evidence without an exact, verified target-game cutoff; the source registry rejected one or more required feeds.');
+  }
   const sourceManifest = cutoff.sourceManifest ? normalizeSourceManifest(cutoff.sourceManifest) : null;
+  const ftnChartingTrusted = G.isSourcePregameEligible(sourceManifest?.sources?.ftn_charting, {
+    category: 'defense_allowance', kickoffIso: cutoff.targetKickoffIso,
+  });
+  const hasFtnChartingRows = Object.values(targetContext.ftnByGame || {})
+    .some(rows => Array.isArray(rows) && rows.length > 0);
+  if (!ftnChartingTrusted && hasFtnChartingRows) {
+    throw new Error('Cannot archive untrusted FTN charting rows as pregame matchup evidence.');
+  }
   const expectedManifestHash = sourceManifest ? sha256(Buffer.from(JSON.stringify(sourceManifest))) : null;
   if (!sourceManifest || sourceManifest.ok !== true || !sourceArchiveRef ||
       !/^[a-f0-9]{64}$/.test(String(sourceArchiveRef.sha256 || '')) ||
