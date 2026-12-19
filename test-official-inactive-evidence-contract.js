@@ -57,7 +57,7 @@ function espnRosterRow({ gsis_id, espn_id, full_name, team = 'ATL', status = 'AC
 const player = { gsis_id: 'gsis-10', espn_id: 'espn-10', name: 'Drake London', team: 'ATL' };
 const rosterRows = [espnRosterRow({ gsis_id: 'gsis-10', espn_id: 'espn-10', full_name: 'Drake London' })];
 
-test('explicit official inactive listing is verified out evidence matched through the weekly roster identity', () => {
+test('explicit official inactive listing is verified through the ESPN roster crosswalk', () => {
   const result = reconcile({ report: baseReport, game, player, rosterRows });
   assert.equal(result.status, 'out');
   assert.equal(result.evidenceStatus, 'verified_official_inactive');
@@ -390,7 +390,7 @@ test('valid cached report is applied only after its durable source artifact is i
   Gaps.state.searchLog.push({ gameId, query: queryKey, accepted: true,
     sources: [{ kind: 'official_game_day_inactives', report: baseReport }] });
   try {
-    const makeAudits = () => [{ gsis_id: player.gsis_id, name: player.name, team: player.team,
+    const makeAudits = () => [{ gsis_id: player.gsis_id, espn_id: player.espn_id, name: player.name, team: player.team,
       injury: { status: 'available' }, reviewRequired: false, availabilityHold: false }];
     const validAudits = makeAudits();
     const valid = await GameDay.resolveGameDayAvailability({
