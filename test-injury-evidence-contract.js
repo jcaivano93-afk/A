@@ -13,6 +13,7 @@ const { normalizeSourceManifest, buildPregameEvidence, sha256 } = require('./pre
 const kickoffIso = '2026-12-20T18:00:00.000Z';
 const baseFeed = {
   season: 2026,
+  sourceUrl: 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries',
   feedTimestamp: '2026-12-20T17:59:00.000Z',
   fetchedAt: '2026-12-20T17:59:30.000Z',
   contentFetched: true,
@@ -41,6 +42,33 @@ test('ESPN injury payload normalization requires and retains the fetched content
   });
   assert.equal(normalized.contentFetched, true);
   assert.equal(normalized.contentSha256, 'd'.repeat(64));
+});
+
+test('ESPN injury evidence fetched after kickoff cannot be treated as pregame', () => {
+  const result = ESPN.findPlayerInjury({
+    feed: { ...baseFeed, fetchedAt: '2026-12-20T18:01:00.000Z' },
+    team: 'TB', name: 'Test Player', espnId: '123', kickoffIso,
+  });
+  assert.equal(result.status, 'post_kickoff_retrieval');
+  assert.equal(result.injury, null);
+});
+
+test('ESPN injury evidence from an unapproved publisher URL is rejected', () => {
+  const result = ESPN.findPlayerInjury({
+    feed: { ...baseFeed, sourceUrl: 'https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries.csv' },
+    team: 'TB', name: 'Test Player', espnId: '123', kickoffIso,
+  });
+  assert.equal(result.status, 'unverified_source_provenance');
+  assert.equal(result.injury, null);
+});
+
+test('ESPN source publication cannot occur after its retrieval timestamp', () => {
+  const result = ESPN.findPlayerInjury({
+    feed: { ...baseFeed, feedTimestamp: '2026-12-20T17:59:40.000Z' },
+    team: 'TB', name: 'Test Player', espnId: '123', kickoffIso,
+  });
+  assert.equal(result.status, 'unverified_source_timing');
+  assert.equal(result.injury, null);
 });
 
 test('ESPN evidence strictly before kickoff can be matched', () => {
