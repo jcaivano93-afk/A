@@ -39,7 +39,11 @@ function gsisMappings(playersByGsis = {}) {
     const espnId = String(player?.espn_id || '').trim();
     if (!gsisId || !espnId) continue;
     const values = byEspn.get(espnId) || [];
-    values.push(String(gsisId));
+    values.push({
+      gsisId: String(gsisId),
+      team: ESPN.canonicalTeam(player?.latest_team || player?.team || player?.club),
+      name: ESPN.normalizeName(player?.display_name || player?.full_name || player?.name),
+    });
     byEspn.set(espnId, values);
   }
   return byEspn;
@@ -81,6 +85,12 @@ function normalizeTeamRoster(payload, { team, teamId, season, week, kickoffIso, 
       }
       seenEspn.add(espnId);
       const mappedGsis = gsisByEspn.get(espnId) || [];
+      const registryMapping = mappedGsis.length === 1 ? mappedGsis[0] : null;
+      const mappingStatus = mappedGsis.length > 1 ? 'ambiguous_registry_crosswalk'
+        : mappedGsis.length === 0 ? 'missing_registry_crosswalk'
+        : registryMapping.team !== teamCode ? 'registry_team_mismatch'
+        : registryMapping.name !== ESPN.normalizeName(fullName) ? 'registry_name_mismatch'
+        : 'unique_registry_crosswalk';
       const activeGroup = ['offense', 'defense', 'specialTeam'].includes(String(group.position || ''));
       const statusType = String(athlete?.status?.type || '').toLowerCase();
       const statusName = String(athlete?.status?.name || '').toLowerCase();
@@ -89,11 +99,10 @@ function normalizeTeamRoster(payload, { team, teamId, season, week, kickoffIso, 
         : group.position === 'suspended' ? 'SUS' : 'INA';
       rows.push({
         season: Number(season), week: Number(week), team: teamCode,
-        gsis_id: mappedGsis.length === 1 ? mappedGsis[0] : null,
+        gsis_id: mappingStatus === 'unique_registry_crosswalk' ? registryMapping.gsisId : null,
         espn_id: espnId, full_name: fullName, position: athlete?.position?.abbreviation || null,
         status, rosterGroup: String(group.position || 'unknown'),
-        identityMappingStatus: mappedGsis.length === 1 ? 'unique_registry_crosswalk'
-          : mappedGsis.length > 1 ? 'ambiguous_registry_crosswalk' : 'missing_registry_crosswalk',
+        identityMappingStatus: mappingStatus,
         source: SOURCE, sourceUrl, sourceTimestamp: payload.timestamp, fetchedAt,
         sourceTeamId: String(teamId), sourceTeam: teamCode,
       });
