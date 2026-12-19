@@ -59,6 +59,8 @@ test('source policies are explicit and differ by evidence category', () => {
   const availability = api.getSourcePolicy('availability');
   const weather = api.getSourcePolicy('weather');
   const market = api.getSourcePolicy('market');
+  assert.equal(api.SOURCE_REGISTRY_VERSION, 1);
+  assert.equal(identity.policyVersion, api.SOURCE_POLICY_VERSION);
 
   assert.ok(identity.primarySources.includes('espn'));
   assert.ok(availability.primarySources.includes('nfl_official'));
@@ -69,6 +71,9 @@ test('source policies are explicit and differ by evidence category', () => {
   assert.equal(market.directProviderRequired, true);
   assert.notDeepEqual(identity.primarySources, availability.primarySources,
     'one provider must not be treated as the primary source for every category');
+  assert.equal(Object.isFrozen(api.SOURCE_POLICIES.availability), true);
+  assert.equal(Object.isFrozen(api.SOURCE_POLICIES.availability.primarySources), true,
+    'callers must not be able to mutate the trust policy at runtime');
 
   for (const category of ['player_identity', 'availability', 'schedule', 'player_stats',
     'play_by_play', 'defense_allowance', 'weather', 'market']) {
@@ -81,6 +86,8 @@ test('source policies are explicit and differ by evidence category', () => {
       category + ' must declare its fallback policy explicitly');
     assert.ok(Array.isArray(policy.discoveryProviders),
       category + ' must declare discovery providers separately from factual sources');
+    assert.ok(policy.discoveryProviders.includes('google_search'));
+    assert.ok(policy.discoveryProviders.includes('google_news_rss'));
     assert.equal(policy.primarySources.includes('google_search'), false);
     assert.equal(policy.corroboratingSources.includes('google_search'), false);
     assert.equal(policy.fallbackSources.includes('google_search'), false);
@@ -117,12 +124,33 @@ test('provider identity must match the actual source URL domain', () => {
     'https://not-nfl.com/inactives'), false);
 });
 
+test('a claimed provider label cannot override the actual publisher URL', () => {
+  const api = registry();
+  const record = normalize(api, evidence('espn', 'player_identity', { name: 'Player A' }, {
+    sourceUrl: 'https://github.com/nflverse/nflverse-data/releases/download/players/players.csv.gz',
+  }));
+  assert.equal(record.reportedSourceId, 'espn');
+  assert.equal(record.sourceId, 'nflverse');
+  assert.equal(record.trustStatus, 'excluded');
+  assert.equal(record.pregameEligible, false);
+});
+
+test('provider detection normalizes www subdomains before classifying official team sources', () => {
+  const api = registry();
+  assert.equal(api.inferSourceIdFromUrl('https://www.buccaneers.com/news/player-availability'), 'team_official');
+  assert.equal(api.inferSourceIdFromUrl('https://buccaneers.com/news/player-availability'), 'team_official');
+  assert.equal(api.inferSourceIdFromUrl('https://www.nfl.com/news/inactives'), 'nfl_official');
+});
+
 test('official team evidence must use the verified domain for the claimed club', () => {
   const api = registry();
   assert.equal(api.isTrustedSource('availability', 'team_official',
-    'https://www.buccaneers.com/news/player-availability'), true);
+    'https://www.buccaneers.com/news/player-availability', { targetTeamCode: 'TB' }), true);
   assert.equal(api.isTrustedSource('availability', 'team_official',
-    'https://www.buccaneers.com.evil.example/news/player-availability'), false);
+    'https://www.buccaneers.com/news/player-availability'), false,
+    'a team domain without a target-team identity is not scoped evidence');
+  assert.equal(api.isTrustedSource('availability', 'team_official',
+    'https://www.buccaneers.com.evil.example/news/player-availability', { targetTeamCode: 'TB' }), false);
 });
 
 test('official team evidence must match the target team, not merely any official team domain', () => {
@@ -135,6 +163,27 @@ test('official team evidence must match the target team, not merely any official
   }), kickoffIso, { targetTeamCode: 'TB' });
   assert.equal(wrongTeam.scopeStatus, 'mismatch');
   assert.equal(wrongTeam.pregameEligible, false);
+});
+
+test('team-official evidence cannot pass reconciliation without matching target-team scope', () => {
+  const api = registry();
+  const wrongTeam = api.reconcileEvidence({
+    category: 'availability', kickoffIso, targetTeamCode: 'TB',
+    records: [evidence('team_official', 'availability', { status: 'active' }, {
+      sourceUrl: 'https://www.packers.com/news/player-availability',
+      teamCode: 'GB',
+    })],
+  });
+  assert.equal(wrongTeam.status, 'insufficient_evidence');
+  assert.equal(wrongTeam.records[0].scopeStatus, 'mismatch');
+  assert.equal(wrongTeam.records[0].pregameEligible, false);
+
+  const missingTeam = normalize(api, evidence('team_official', 'availability', { status: 'active' }, {
+    sourceUrl: 'https://www.buccaneers.com/news/player-availability',
+  }));
+  assert.equal(missingTeam.scopeStatus, 'mismatch');
+  assert.equal(missingTeam.trustStatus, 'untrusted');
+  assert.equal(missingTeam.pregameEligible, false);
 });
 
 test('legacy data-fetch manifest URLs are classified as untrusted nflverse sources', () => {
@@ -166,10 +215,11 @@ test('legacy data-fetch manifest URLs are classified as untrusted nflverse sourc
 
 test('model cutoff rejects legacy nflverse feeds even when their retrievals predate kickoff', () => {
   const G = require('./gaps');
-  const sourceNames = [
-    'stats_player', 'pbp', 'snap_counts', 'schedules', 'weekly_rosters',
-    'depth_charts', 'injuries', 'ftn_charting', 'players',
+  const requiredSourceNames = [
+    'stats_player', 'pbp', 'snap_counts', 'schedules',
+    'weekly_rosters', 'depth_charts', 'injuries', 'players',
   ];
+  const sourceNames = [...requiredSourceNames, 'ftn_charting'];
   const manifest = {
     ok: true,
     sources: Object.fromEntries(sourceNames.map(name => [name, {
@@ -184,7 +234,12 @@ test('model cutoff rejects legacy nflverse feeds even when their retrievals pred
   const cutoff = G.modelSourceCutoff(manifest, kickoffIso);
   assert.equal(cutoff.sourceAsOfKickoff, false,
     'a pre-kickoff retrieval timestamp cannot make an excluded provider trusted');
-  assert.deepEqual(cutoff.postKickoffOrUnverifiedSources, sourceNames);
+  assert.deepEqual(cutoff.postKickoffOrUnverifiedSources, requiredSourceNames);
+  assert.deepEqual(cutoff.excludedSources, requiredSourceNames);
+  assert.deepEqual(cutoff.optionalUntrustedSources, ['ftn_charting']);
+  assert.equal(G.isSourcePregameEligible(manifest.sources.ftn_charting, {
+    category: 'defense_allowance', kickoffIso,
+  }), false, 'untrusted optional charting rows must not enter matchup analysis');
 });
 
 test('injury refresh validation rejects excluded nflverse evidence before accepting its freshness', () => {
@@ -204,6 +259,7 @@ test('injury refresh validation rejects excluded nflverse evidence before accept
 });
 
 test('normalized source manifests preserve category, role, domain, discovery and verification provenance', () => {
+  const api = registry();
   const manifest = normalizeSourceManifest({
     season: 2026, ok: true,
     sources: {
@@ -214,7 +270,7 @@ test('normalized source manifests preserve category, role, domain, discovery and
         sourceTimestamp: pregameIso, feedTimestamp: pregameIso,
         fetchedAt: postKickoffIso, retrievedAt: postKickoffIso,
         discoveryProvider: 'google_search', discoveryQuery: 'NFL injury report',
-        discoveredAt: pregameIso, verificationStatus: 'verified',
+        discoveredAt: pregameIso, verificationStatus: 'verified', contentFetched: true,
         contentSha256: hash, sourceGroup: 'espn',
         corroboration: [{ sourceId: 'nfl_official', sourceUrl: 'https://www.nfl.com/news/injury-report' }],
         conflicts: [{ sourceId: 'team_official', value: 'out' }],
@@ -222,6 +278,7 @@ test('normalized source manifests preserve category, role, domain, discovery and
     },
   });
   const source = manifest.sources.espn_injuries;
+  assert.equal(manifest.registryVersion, api.SOURCE_REGISTRY_VERSION);
   assert.equal(source.sourceId, 'espn');
   assert.equal(source.category, 'availability');
   assert.equal(source.sourceRole, 'corroboration');
@@ -232,6 +289,45 @@ test('normalized source manifests preserve category, role, domain, discovery and
   assert.equal(source.contentSha256, hash);
   assert.equal(source.corroboration.length, 1);
   assert.equal(source.conflicts.length, 1);
+  assert.deepEqual(normalizeSourceManifest(manifest), manifest,
+    'normalizing a source manifest twice must preserve its canonical identity and fingerprint');
+
+  const metadataOnly = normalizeSourceManifest({
+    ok: true, sources: { espn_injuries: {
+      sourceId: 'espn', category: 'availability', sourceRole: 'corroboration',
+      url: 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries',
+      sourceTimestamp: pregameIso, retrievedAt: pregameIso,
+      verificationStatus: 'verified', contentSha256: hash,
+    } },
+  });
+  assert.equal(metadataOnly.sources.espn_injuries.verificationStatus, 'unverified',
+    'a claimed verified label and hash do not prove that the original source content was fetched');
+  assert.equal(metadataOnly.sources.espn_injuries.pregameEligible, false);
+});
+
+test('manifest publisher domain and claimed provider metadata cannot override the actual URL', () => {
+  const manifest = normalizeSourceManifest({
+    season: 2026, ok: true,
+    sources: {
+      espn_injuries: {
+        sourceId: 'espn', category: 'availability', sourceRole: 'corroboration',
+        url: 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries',
+        domain: 'spoofed.example', sourceTimestamp: pregameIso,
+        retrievedAt: pregameIso, contentFetched: true, contentSha256: hash,
+      },
+    },
+  });
+  const source = manifest.sources.espn_injuries;
+  assert.equal(source.sourceId, 'espn');
+  assert.equal(source.sourceDomain, 'site.api.espn.com');
+  assert.equal(source.domain, 'site.api.espn.com',
+    'the canonical domain must be derived from the actual publisher URL');
+  assert.equal(source.reportedDomain, 'spoofed.example',
+    'a supplied domain label may be retained for audit but cannot replace the verified host');
+  assert.equal(source.reportedSourceId, 'espn');
+  assert.equal(source.reportedSourceRole, 'corroboration');
+  assert.deepEqual(normalizeSourceManifest(manifest), manifest,
+    'normalizing an already normalized manifest must be idempotent for stable archive fingerprints');
 });
 
 test('source timestamp and retrieval timestamp remain distinct and are never substituted', () => {
@@ -246,6 +342,16 @@ test('source timestamp and retrieval timestamp remain distinct and are never sub
   assert.equal(record.availableAtCutoff, false);
   assert.equal(record.pregameEligible, false,
     'a page first retrieved after kickoff cannot be used in a blind prospective decision');
+
+  const impossibleOrdering = normalize(api, evidence('espn', 'player_identity', { name: 'Player A' }, {
+    sourceTimestamp: '2026-12-20T17:58:00.000Z',
+    retrievedAt: pregameIso,
+  }));
+  assert.equal(impossibleOrdering.sourceTimingStatus, 'pre_kickoff');
+  assert.equal(impossibleOrdering.availableAtCutoff, true);
+  assert.equal(impossibleOrdering.sourcePrecedesRetrieval, false);
+  assert.equal(impossibleOrdering.pregameEligible, false,
+    'a source cannot be published after the retrieval that supposedly obtained it');
 });
 
 test('provider-specific ESPN feed timestamps map to source time without replacing retrieval time', () => {
@@ -305,6 +411,21 @@ test('strictly pre-kickoff source and retrieval timestamps can qualify only afte
   }));
   assert.equal(notFetched.pregameEligible, false);
   assert.notEqual(notFetched.verificationStatus, 'verified');
+
+  const explicitlyUnverified = normalize(api, evidence('espn', 'player_identity', { name: 'Player A' }, {
+    verificationStatus: 'unverified',
+  }));
+  assert.equal(explicitlyUnverified.pregameEligible, false,
+    'a caller cannot force pregame eligibility by supplying a hash while the evidence remains unverified');
+});
+
+test('publisher timestamp extraction rejects generic time elements that may describe an event, not publication', () => {
+  const api = registry();
+  assert.equal(api.extractPublisherTimestamp('<time datetime="2026-12-20T17:00:00Z">Kickoff</time>'), null);
+  assert.equal(api.extractPublisherTimestamp('<time itemprop="datePublished" datetime="2026-12-20T16:00:00Z">Published</time>'),
+    '2026-12-20T16:00:00.000Z');
+  assert.equal(api.extractPublisherTimestamp('<meta property="article:published_time" content="2026-12-20T15:00:00Z">'),
+    '2026-12-20T15:00:00.000Z');
 });
 
 test('Google discovery preserves the actual publisher URL but remains unverified until fetched', () => {
@@ -367,15 +488,37 @@ test('same publisher family cannot count as independent corroboration', () => {
     kickoffIso,
     records: [
       normalize(api, evidence('espn', 'defense_allowance', { allowed: 120 }, {
-        sourceGroup: 'espn', sourceUrl: 'https://www.espn.com/nfl/stats/team/_/view/defense',
+        sourceGroup: 'spoofed-independent-provider-a', sourceUrl: 'https://www.espn.com/nfl/stats/team/_/view/defense',
       })),
       normalize(api, evidence('espn', 'defense_allowance', { allowed: 120 }, {
-        sourceGroup: 'espn', sourceUrl: 'https://www.espn.com/nfl/stats/team/_/view/another-page',
+        sourceGroup: 'spoofed-independent-provider-b', sourceUrl: 'https://www.espn.com/nfl/stats/team/_/view/another-page',
       })),
     ],
   });
   assert.equal(result.independentSourceCount, 1);
   assert.equal(result.status, 'insufficient_corroboration');
+});
+
+test('a manifest cannot label a source as fallback without a reason and unavailable primary identity', () => {
+  const api = registry();
+  const noReason = normalize(api, evidence('espn', 'availability', { status: 'questionable' }, {
+    sourceRole: 'fallback', unavailablePrimarySourceId: 'nfl_official',
+  }));
+  assert.equal(noReason.sourceRole, 'unapproved');
+  assert.equal(noReason.pregameEligible, false);
+
+  const noPrimaryIdentity = normalize(api, evidence('espn', 'availability', { status: 'questionable' }, {
+    sourceRole: 'fallback', fallbackReason: 'primary source unavailable',
+  }));
+  assert.equal(noPrimaryIdentity.sourceRole, 'unapproved');
+  assert.equal(noPrimaryIdentity.pregameEligible, false);
+
+  const explicitFallback = normalize(api, evidence('espn', 'availability', { status: 'questionable' }, {
+    sourceRole: 'fallback', fallbackReason: 'NFL injury feed unavailable',
+    unavailablePrimarySourceId: 'nfl_official',
+  }));
+  assert.equal(explicitFallback.sourceRole, 'fallback');
+  assert.equal(explicitFallback.pregameEligible, true);
 });
 
 test('an approved fallback is explicit and records why the primary source was unavailable', () => {
@@ -390,6 +533,9 @@ test('an approved fallback is explicit and records why the primary source was un
   assert.equal(result.fallbackUsed, true);
   assert.equal(result.fallbackReason, 'primary_feed_unavailable');
   assert.equal(result.selectedSource.sourceId, 'espn');
+  assert.equal(result.selectedSource.sourceRole, 'fallback');
+  assert.equal(result.selectedSource.fallbackReason, 'primary_feed_unavailable');
+  assert.equal(result.selectedSource.unavailablePrimarySourceId, 'nfl_official');
 });
 
 test('an unapproved source cannot be promoted as a fallback when the primary is unavailable', () => {
