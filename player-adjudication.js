@@ -74,6 +74,10 @@ function adjudicateSources({ audit, sources, kickoffIso }) {
       sourceUrl: url,
       sourceTimestamp: source.sourceTimestamp || null,
       retrievedAt: source.retrievedAt || source.fetchedAt || null,
+      discoveryProvider: source.discoveryProvider || null,
+      discoveryQuery: source.discoveryQuery || null,
+      discoveredAt: source.discoveredAt || null,
+      discoveryPublishedAt: source.discoveryPublishedAt || source.publishedAt || null,
       contentFetched: pageFetched,
       contentSha256: source.contentSha256 || null,
       teamCode: team,
@@ -202,7 +206,12 @@ async function fetchArticle(source, { fetchImpl = fetch, kickoffIso = null } = {
     const sourceId = SourceRegistry.inferSourceIdFromUrl(finalUrl);
     const normalizedEvidence = SourceRegistry.normalizeEvidenceRecord({
       sourceId, category: 'availability', sourceUrl: finalUrl,
-      sourceTimestamp, retrievedAt: fetchedAt, contentFetched: true, contentSha256,
+      sourceTimestamp, retrievedAt: fetchedAt,
+      discoveryProvider: source.discoveryProvider || 'google_news_rss',
+      discoveryQuery: source.discoveryQuery || null,
+      discoveredAt: source.discoveredAt || null,
+      discoveryPublishedAt: source.discoveryPublishedAt || source.publishedAt || null,
+      contentFetched: true, contentSha256,
       teamCode: source.teamCode || null,
       rawValue: { title: source.title || null },
     }, { kickoffIso, targetTeamCode: source.teamCode || null });
