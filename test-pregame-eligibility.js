@@ -145,5 +145,23 @@ assert.equal(G.kickoffRefreshAt(kickoffIso), Date.parse(kickoffIso) - 60 * 60 * 
 assert.equal(G.shouldRunKickoffRefresh(kickoffIso, Date.parse(kickoffIso) - 60 * 60 * 1000), true);
 assert.equal(G.shouldRunKickoffRefresh(kickoffIso, Date.parse(kickoffIso) - 61 * 60 * 1000), false);
 assert.equal(G.shouldRunKickoffRefresh(kickoffIso, Date.parse(kickoffIso) + 1), false);
+const searchLogStart = G.state.searchLog.length;
+G.recordSearch({
+  gameId: 'discovery-provenance-test', gsisId: 'player-1',
+  query: 'official player availability', resultUrl: 'https://news.google.com/rss/item',
+  sources: [], publishedAt: null, discoveryProvider: 'google_news_rss',
+  discoveryQuery: 'site:nfl.com player availability',
+  discoveredAt: '2026-12-20T14:05:00.000Z',
+  discoveryPublishedAt: '2026-12-20T14:00:00.000Z',
+  kickoffIso, accepted: false,
+});
+const discoveryLog = G.state.searchLog[searchLogStart];
+assert.equal(discoveryLog.publishedAt, null,
+  'Google News publication time must not be written into the publisher timestamp field');
+assert.equal(discoveryLog.discoveryProvider, 'google_news_rss');
+assert.equal(discoveryLog.discoveryQuery, 'site:nfl.com player availability');
+assert.equal(discoveryLog.discoveredAt, '2026-12-20T14:05:00.000Z');
+assert.equal(discoveryLog.discoveryPublishedAt, '2026-12-20T14:00:00.000Z');
+
 assert.throws(() => G.kickoffRefreshAt('not-a-date'), /valid kickoff timestamp/);
 console.log('PASS pregame refresh evidence, two-stage availability, and one-hour scheduling tests');
