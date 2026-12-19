@@ -8,6 +8,7 @@ async function uploadReferencedOfficialSourceArtifacts({
   gapsStatePath = '/tmp/gridiron-edge/gaps-state.json',
   artifactDir = '/tmp/gridiron-edge/game-day-source',
   putImpl,
+  getImpl,
   token,
   workflowRunId = process.env.GITHUB_RUN_ID || null,
 } = {}) {
@@ -40,7 +41,14 @@ async function uploadReferencedOfficialSourceArtifacts({
       if (ref.workflowRunId && String(ref.workflowRunId) === String(workflowRunId)) {
         throw new Error('New NFL source artifact is missing for ' + ref.sha256 + '.');
       }
-      skipped++;
+      if (typeof getImpl !== 'function') throw new Error('Cannot independently verify previously stored NFL source artifact: Blob reader unavailable.');
+      const stored = await getImpl(ref.pathname, { access: 'private', token, useCache: false });
+      if (!stored || stored.statusCode !== 200 || !stored.stream) throw new Error('Previously referenced NFL source artifact is missing from private Blob: ' + ref.pathname);
+      const storedBody = Buffer.from(await new Response(stored.stream).arrayBuffer());
+      const storedDigest = crypto.createHash('sha256').update(storedBody).digest('hex');
+      if (storedBody.length !== Number(ref.bytes) || storedDigest !== ref.sha256)
+        throw new Error('Previously stored NFL source artifact failed independent digest verification: ' + ref.pathname);
+      reused++;
       continue;
     }
     const body = fs.readFileSync(file);
