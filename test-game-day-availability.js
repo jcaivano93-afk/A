@@ -25,7 +25,7 @@ const report = Gameday.parseOfficialInactiveReport({
   html, finalUrl: 'https://www.nfl.com/news/falcons-vs-buccaneers-week-15-inactives',
   week: 15, homeTeam: 'TB', awayTeam: 'ATL', kickoffIso, fetchedAt, discoveryPublishedAt, discoveryProvider: 'google_news_rss', discoveryQuery: 'site:nfl.com/news inactives', discoveredAt,
 });
-assert.equal(report.ok, true);
+assert.equal(report.ok, true, 'official inactive parser rejected fixture: ' + report.reason);
 assert.equal(report.complete, true);
 assert.equal(report.sourceId, 'nfl_official');
 assert.equal(report.sourceTimestamp, publisherPublishedAt);
