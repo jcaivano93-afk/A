@@ -59,7 +59,7 @@ assert.throws(() => G.validateRefreshEvidence({ ...evidence, rows: 0 }, { kickof
 assert.throws(() => G.validateRefreshEvidence({ ...evidence, targetWeek: 14 }, { kickoffIso, targetWeek: 15, now }), /does not identify the target game week/);
 assert.throws(() => G.validateRefreshEvidence({ ...evidence, rosterRows: 0 }, { kickoffIso, targetWeek: 15, now }), /No weekly roster rows/);
 assert.throws(() => G.validateRefreshEvidence({ ...evidence, teamCoverage: { TB: 90, NO: 0 } }, { kickoffIso, targetWeek: 15, now }), /no target-week rows for NO/);
-assert.throws(() => G.validateRefreshEvidence({ ...evidence, rosterFetchedAt: '2026-12-19T00:00:00.000Z' }, { kickoffIso, targetWeek: 15, now }), /Weekly roster source is stale/);
+assert.throws(() => G.validateRefreshEvidence({ ...evidence, rosterSourceTimestamp: '2026-12-19T00:00:00.000Z', rosterFetchedAt: '2026-12-19T00:00:00.000Z' }, { kickoffIso, targetWeek: 15, now }), /Weekly roster source is stale/);
 
 const unknown = G.reconcileInjury({ injuriesRows: [], rosterRows: [], gsisId: 'p1', week: 15 });
 assert.equal(unknown.status, 'unknown');
