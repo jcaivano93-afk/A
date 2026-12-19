@@ -24,6 +24,8 @@ const SPORTSBOOK_DOMAINS = Object.freeze({
   espnbet: 'espnbet.com',
 });
 
+const SOURCE_REGISTRY_VERSION = 1;
+const SOURCE_POLICY_VERSION = 1;
 const DISCOVERY_PROVIDERS = Object.freeze(['google_search', 'google_news_rss']);
 
 const SOURCE_POLICIES = Object.freeze({
@@ -215,6 +217,7 @@ function getSourcePolicy(category) {
   const policy = SOURCE_POLICIES[category];
   if (!policy) throw new Error('Unknown evidence category: ' + category);
   return {
+    policyVersion: SOURCE_POLICY_VERSION,
     ...policy,
     primarySources: [...policy.primarySources],
     corroboratingSources: [...policy.corroboratingSources],
@@ -367,6 +370,8 @@ function normalizeEvidenceRecord(record, context = {}) {
 
   return {
     ...input,
+    registryVersion: SOURCE_REGISTRY_VERSION,
+    policyVersion: SOURCE_POLICY_VERSION,
     reportedSourceId: Object.prototype.hasOwnProperty.call(input, 'reportedSourceId') ? input.reportedSourceId : (input.sourceId || null),
     reportedSourceRole: Object.prototype.hasOwnProperty.call(input, 'reportedSourceRole') ? input.reportedSourceRole : (input.sourceRole || null),
     sourceId,
@@ -446,6 +451,7 @@ function normalizeSourceManifest(manifest, options = {}) {
   }));
 
   return {
+    registryVersion: SOURCE_REGISTRY_VERSION,
     season: input.season ?? null,
     startedAt: input.startedAt ?? null,
     finishedAt: input.finishedAt ?? null,
@@ -479,7 +485,7 @@ function normalizeSearchDiscovery({ provider, query, discoveredAt, category, res
       pregameEligible: false,
     };
   });
-  return { provider: discoveryProvider, query: query || null, discoveredAt: discoveredAt || null, candidates };
+  return { registryVersion: SOURCE_REGISTRY_VERSION, provider: discoveryProvider, query: query || null, discoveredAt: discoveredAt || null, candidates };
 }
 
 function reconcileEvidence({
@@ -562,6 +568,8 @@ function reconcileEvidence({
 }
 
 module.exports = {
+  SOURCE_REGISTRY_VERSION,
+  SOURCE_POLICY_VERSION,
   SOURCE_POLICIES,
   TEAM_DOMAINS,
   SPORTSBOOK_DOMAINS,
