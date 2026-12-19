@@ -116,7 +116,8 @@ function hasValidatedIndependentRosterSource(sourceRefresh, game, kickoffMs) {
   const targetTeams = Array.isArray(roster?.targetTeams) ? roster.targetTeams.map(x => String(x).toUpperCase()).sort() : [];
   const directoryAt = Date.parse(roster?.directoryFetchedAt || '');
   if (roster?.source !== 'ESPN NFL team roster API' || roster.ok !== true ||
-      roster.validated !== true || Number(roster.season) !== Number(game?.season || 2026) ||
+      roster.validated !== true || roster.teamsUrl !== 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams' ||
+      Number(roster.season) !== Number(game?.season || 2026) ||
       Number(roster.teamCount) !== 32 || !Array.isArray(roster.teamSources) ||
       roster.teamSources.length !== 2 || expectedTeams.some((team, i) => team !== targetTeams[i]) ||
       !/^[a-f0-9]{64}$/i.test(String(roster.directorySha256 || '')) ||
