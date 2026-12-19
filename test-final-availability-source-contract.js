@@ -65,7 +65,8 @@ for (const [label, entries] of [
 }
 
 for (const [rawStatus, expected] of [['Out', 'out'], ['Doubtful', 'out'], ['Questionable', 'questionable']]) {
-  const result = validateEspnFinalAvailability({ feed: feed({ entries: [entry('ESPN-101', rawStatus)] }), player,
+  const result = validateEspnFinalAvailability({ feed: feed({ entries: [entry('ESPN-101', rawStatus)] }),
+    manifestSource: manifest(feed({ entries: [entry('ESPN-101', rawStatus)] })), player,
     game: { week: 16, season: 2026, home_team: 'TB', away_team: 'NO', kickoff_iso: kickoffIso }, now });
   assert.equal(result.status, expected, rawStatus);
   assert.equal(result.eligible, false, rawStatus);
