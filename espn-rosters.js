@@ -113,16 +113,16 @@ async function fetchGameRosters({ game, fetchImpl = fetch, now = () => new Date(
   if (!Number.isInteger(season) || !Number.isInteger(week) || !Number.isFinite(kickoffAt)) {
     throw new Error('Target game season, week, and kickoff are required for ESPN roster refresh.');
   }
+  const directoryResponse = await fetchImpl(TEAMS_URL);
+  if (!directoryResponse.ok) throw new Error(`ESPN team directory HTTP ${directoryResponse.status}.`);
+  const directoryBytes = Buffer.from(await directoryResponse.arrayBuffer());
+  const directoryPayload = JSON.parse(directoryBytes.toString('utf8'));
   const directoryFetchedAt = now().toISOString();
   const directoryAt = Date.parse(directoryFetchedAt);
   if (!Number.isFinite(directoryAt) || directoryAt >= kickoffAt ||
       kickoffAt - directoryAt > ROSTER_WINDOW_MS) {
     throw new Error('ESPN team directory timestamp is stale or outside the pre-kickoff verification window.');
   }
-  const directoryResponse = await fetchImpl(TEAMS_URL);
-  if (!directoryResponse.ok) throw new Error(`ESPN team directory HTTP ${directoryResponse.status}.`);
-  const directoryBytes = Buffer.from(await directoryResponse.arrayBuffer());
-  const directoryPayload = JSON.parse(directoryBytes.toString('utf8'));
   const directory = normalizeTeamDirectory(directoryPayload, { season });
   const targetTeams = [ESPN.canonicalTeam(game.home_team || game.homeTeam),
     ESPN.canonicalTeam(game.away_team || game.awayTeam)];
@@ -151,7 +151,8 @@ async function fetchGameRosters({ game, fetchImpl = fetch, now = () => new Date(
   }
   const sourceRefresh = {
     ok: true, validated: true, source: SOURCE, teamsUrl: TEAMS_URL,
-    directoryFetchedAt, season, teamCount: directory.teams.length,
+    directoryFetchedAt, directorySha256: crypto.createHash('sha256').update(directoryBytes).digest('hex'),
+    directoryBytes: directoryBytes.length, season, teamCount: directory.teams.length,
     targetTeams, teamSources, rosterCount: rosterRows.length,
     freshnessWindowMinutes: ROSTER_WINDOW_MS / 60000,
   };
