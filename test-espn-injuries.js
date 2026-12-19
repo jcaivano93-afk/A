@@ -44,6 +44,13 @@ assert.equal(audit.espnInjury.match, 'unique_name_and_team', 'registry ESPN IDs 
 assert.equal(audit.espn_id, null, 'the audit exposes no ESPN ID until independent identity verification');
 assert.equal(audit.espnInjury.injury.status, 'Active');
 assert.equal(audit.injury.status, 'unknown', 'ESPN evidence must not silently replace the existing official injury adjudication');
+const injuryMatch = ESPN.findPlayerInjury({ feed, team: 'SF', name: 'Mike Evans', espnId: '4241389' });
+assert.equal(ESPN.verifyFinalPlayerIdentity({ player: { gsis_id: 'gsis-mike', full_name: 'Mike Evans', team: 'SF' },
+  espnMatch: injuryMatch, playersByGsis: { 'gsis-mike': { espn_id: '4241389' } } }).verified, false,
+  'the legacy registry ESPN ID cannot independently verify a GSIS identity');
+assert.equal(ESPN.verifyFinalPlayerIdentity({ player: { gsis_id: 'gsis-mike', full_name: 'Mike Evans', team: 'SF',
+  identityEvidence: { status: 'verified', gsisId: 'gsis-mike', espnId: '4241389', name: 'mike evans', team: 'SF' } },
+  espnMatch: injuryMatch }).verified, true, 'only the independent three-source proof can authorize ESPN ID identity matching');
 const duplicateTeamPayload = { ...payload, injuries: [...payload.injuries, payload.injuries[0]] };
 assert.throws(() => ESPN.normalizeInjuriesPayload(duplicateTeamPayload, { season: 2026 }), /duplicate team coverage/);
 const wrongAthleteTeamPayload = JSON.parse(JSON.stringify(payload));
