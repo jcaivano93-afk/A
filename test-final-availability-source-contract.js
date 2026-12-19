@@ -213,7 +213,7 @@ assert.equal(rosterConflict.status, 'unknown',
 const officialInactiveDecision = adjudicateFinalAvailability({
   espnDecision: active, existingInjury: { status: 'questionable', playable: null },
   existingReviewRequired: true, existingHardOut: false,
-  officialInactive: { status: 'out', evidenceStatus: 'verified_official_inactive' },
+  officialInactive: { ...verifiedRosterActive, status: 'out', evidenceStatus: 'verified_official_inactive' },
 });
 assert.equal(officialInactiveDecision.status, 'out',
   'verified official NFL inactive evidence remains the strongest game-day exclusion');
