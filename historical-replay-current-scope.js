@@ -716,23 +716,21 @@ function aggregateMarketCoverageAudits(audits = []) {
   };
 }
 
-function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes }) {
+function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes, researchHook = null }) {
   const target = targetContextForGame(game.game_id);
   const cutoffAudit = assertCutoff(game, game, STATE.SCHEDULE_BY_GAME, target.study?.pregameCutoff);
   const roster = (STATE.WEEKLY_ROSTER_BY_GAME[game.game_id] || []).filter(r => !isExcludedPlayer(r));
+  // Experimental runs use the same stricter input universe for every ranking method.
+  // The existing report path is unchanged.
+  const allowedIds = researchHook ? target.study.pregameCutoff.eligibleGameIds : null;
+  const restrict = source => Object.fromEntries(allowedIds.map(id => [id, source[id]]).filter(([,v]) => v != null));
+  const pregameSchedule = researchHook ? restrict(STATE.SCHEDULE_BY_GAME) : STATE.SCHEDULE_BY_GAME;
+  const pregameStats = researchHook ? restrict(statsByGame) : statsByGame;
   const bettingUniverse = buildPregameBettingUniverse({ roster,
-    snapsByGame: target.snapsByGame || {}, scheduleByGame: STATE.SCHEDULE_BY_GAME,
-    statsByGame, kickoffIso: game.kickoff_iso, excludePlayer: isExcludedPlayer,
+    snapsByGame: target.snapsByGame || {}, scheduleByGame: pregameSchedule,
+    statsByGame: pregameStats, kickoffIso: game.kickoff_iso, excludePlayer: isExcludedPlayer,
     availabilityForPlayer: player => G.reconcileInjury({ injuriesRows: STATE.INJURIES,
       rosterRows: STATE.ROSTERS, gsisId: player.gsis_id, week: Number(game.week), kickoffIso: game.kickoff_iso }) });
-  // Use target-game snap rows for postgame diagnostics. target.snapsByGame contains
-  // only eligible prior-game history and must not be mistaken for this game's snaps.
-  const participationAudit = auditGameParticipation(roster, STATE.SNAPS_BY_GAME[game.game_id] || [],
-    statsByGame[game.game_id] || []);
-  const participatingIds = new Set(participationAudit.details
-    .filter(row => row.status === 'confirmed_participation').map(row => row.gsis_id));
-  // Historical candidate selection must not use target-game snaps or box scores:
-  // those are post-kickoff facts. Keep the participation audit diagnostic only.
   const researchRoster = bettingUniverse.players;
   const audits = PlayerAudit.auditGameRoster({ roster: researchRoster, study: target.study,
     snapsByGame: target.snapsByGame || {}, snapsByPlayer: snapsByPlayerIndex(target.snapsByGame || {}),
@@ -764,6 +762,23 @@ function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes })
   // Apply today's approved market scope before ranking or grading. The broad
   // research catalog is deliberately not a prediction eligibility list.
   const candidates = filterActiveCandidates(rawCandidates);
+  if (researchHook) {
+    // Synchronous callback must persist its selection before target outcomes are read.
+    researchHook({ gameId: String(game.game_id), week: Number(game.week),
+      homeTeam: game.home_team, awayTeam: game.away_team, kickoff: game.kickoff_iso,
+      cutoff: target.study.pregameCutoff, candidates, studyPlayers: target.study.players || {},
+      scheduleByGame: pregameSchedule, statsByGame: pregameStats,
+      pbpByGame: restrict(STATE.PBP_BY_GAME) });
+  }
+  // Use target-game snap rows for postgame diagnostics. target.snapsByGame contains
+  // only eligible prior-game history and must not be mistaken for this game's snaps.
+  const participationAudit = auditGameParticipation(roster, STATE.SNAPS_BY_GAME[game.game_id] || [],
+    statsByGame[game.game_id] || []);
+  const participatingIds = new Set(participationAudit.details
+    .filter(row => row.status === 'confirmed_participation').map(row => row.gsis_id));
+  // Historical candidate selection must not use target-game snaps or box scores:
+  // those are post-kickoff facts. Keep the participation audit diagnostic only.
+
   const marketCoverageAudit = buildMarketCoverageAudit({
     players: [...bettingUniverse.players, ...bettingUniverse.defensiveSackResearch, ...bettingUniverse.kickerFieldGoalResearch],
     studyPlayers: target.study?.players || {},
@@ -1020,5 +1035,6 @@ if (require.main === module) {
   catch (error) { console.error('Historical replay failed:', error); process.exit(1); }
 }
 
-module.exports = { MARKET_AUDIT_PROPS_BY_POS, marketDataSource, buildMarketCoverageAudit, aggregateMarketCoverageAudits, auditMarketWatchlist, auditDepthChartLinkage, buildDepthChartLinkageAudit, sourceFieldProfile, completed, gradeCandidate, summarize, aggregate, matchedMethodComparison, matchedTopRankedComparisons, groupedSummaries, historicalScheduleForTarget, actualValueForProp, assertCutoff, replayGame, filterActiveCandidates, numericSnapTotal, hasRecordedBoxScoreProduction, classifyGameParticipation, auditGameParticipation };
+module.exports = { initializeHistoricalState, MARKET_AUDIT_PROPS_BY_POS, marketDataSource, buildMarketCoverageAudit, aggregateMarketCoverageAudits, auditMarketWatchlist, auditDepthChartLinkage, buildDepthChartLinkageAudit, sourceFieldProfile, completed, gradeCandidate, summarize, aggregate, matchedMethodComparison, matchedTopRankedComparisons, groupedSummaries, historicalScheduleForTarget, actualValueForProp, assertCutoff, replayGame, filterActiveCandidates, numericSnapTotal, hasRecordedBoxScoreProduction, classifyGameParticipation, auditGameParticipation };
+
 
