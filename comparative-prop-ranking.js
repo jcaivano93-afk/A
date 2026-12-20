@@ -47,7 +47,7 @@ function validateInput(ctx) {
     if (!allowed.has(id) || Number(g.week)>=ctx.week || !(Date.parse(g.kickoff_iso)<Date.parse(ctx.kickoff))
         || g.home_score==null || g.away_score==null) throw Error('Ineligible historical game '+id);
   }
-  for(const source of [ctx.statsByGame,ctx.pbpByGame]) for(const [id,rows] of Object.entries(source||{})) {
+  for(const source of [ctx.statsByGame,ctx.pbpByGame,ctx.snapsByGame]) for(const [id,rows] of Object.entries(source||{})) {
     if(!allowed.has(id) || !ctx.scheduleByGame[id] || rows.some(r=>String(r.game_id)!==id)) throw Error('Ineligible or mislinked historical rows '+id);
   }
   for(const player of Object.values(ctx.studyPlayers)) for(const g of player.fullGames||[]) {
@@ -65,7 +65,7 @@ function opponentEvidence(candidate, ctx, workload, actualValue) {
     const rows=(ctx.statsByGame[id]||[]).filter(r=>r.team===offense&&normalizePosition(r.position)===normalizePosition(candidate.position)&&r.gsis_id);
     const duplicates=new Set(rows.filter((r,i)=>rows.findIndex(x=>String(x.gsis_id)===String(r.gsis_id))!==i).map(r=>String(r.gsis_id)));
     // Choose on workload alone, before checking the market result: no cherry-picking by yardage.
-    const options=rows.filter(r=>!duplicates.has(String(r.gsis_id))).map(r=>({r,w:opportunity(candidate.prop,r.stats)}))
+    const options=rows.filter(r=>!duplicates.has(String(r.gsis_id))).map(r=>({r,w:(ctx.opportunityFor||opportunity)(candidate.prop,r.stats,{gameId:id,playerId:String(r.gsis_id),position:r.position})}))
       .filter(x=>x.w!=null&&x.w>0&&Math.abs(x.w-workload)<=Math.max(1,workload*CONFIG.comparisonTolerance))
       .sort((a,b)=>Math.abs(a.w-workload)-Math.abs(b.w-workload)||String(a.r.gsis_id).localeCompare(String(b.r.gsis_id)));
     const pick=options[0];
@@ -88,10 +88,10 @@ function buildLedger(ctx, actualValue) {
   const rows=baseline.map((c,i)=>{
     const player=ctx.studyPlayers[c.playerId];
     const games=(player?.fullGames||[]).slice(-5);
-    const workload=games.map(g=>opportunity(c.prop,g.stats));
+    const workload=games.map(g=>(ctx.opportunityFor||opportunity)(c.prop,g.stats,{gameId:g.game_id,playerId:c.playerId,position:c.position}));
     const w=workload.length===5&&workload.every(v=>v!=null)?median(workload):null;
     const features={trend:shift(c.last5,c.recommendedSide),
-      workload:{...shift(workload,c.recommendedSide),fields:workloadFields(c.prop),gameIds:games.map(g=>g.game_id),roleChange:player?.roleChange||null,
+      workload:{...shift(workload,c.recommendedSide),fields:(ctx.opportunityFields||workloadFields)(c.prop),gameIds:games.map(g=>g.game_id),roleChange:player?.roleChange||null,
         recentSnapShare:player?.tendencies?.[c.prop]?.recentSnapShare??null,earlierSnapShare:player?.tendencies?.[c.prop]?.earlierSnapShare??null},
       margin:margin(c.last5,c.referenceThreshold,c.recommendedSide),
       opponent:opponentEvidence(c,ctx,w,actualValue)};
@@ -141,4 +141,4 @@ function report(matches) {
     return [top,{seeds:values.length,meanHitRate:values.length?mean(values):null,minHitRate:values.length?Math.min(...values):null,maxHitRate:values.length?Math.max(...values):null}]}));
   return {games:matches.length,coverage,methods,random};
 }
-module.exports={CONFIG,FEATURES,METHODS,TOPS,digest,key,opportunity,shift,margin,buildLedger,gradeLedger,report};
+module.exports={CONFIG,FEATURES,METHODS,TOPS,digest,key,opportunity,shift,margin,validateInput,buildLedger,gradeLedger,report};

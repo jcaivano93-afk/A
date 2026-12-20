@@ -716,7 +716,8 @@ function aggregateMarketCoverageAudits(audits = []) {
   };
 }
 
-function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes, researchHook = null }) {
+function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes, researchHook = null, researchCandidateBuilder = null }) {
+  if (researchCandidateBuilder && !researchHook) throw new Error("Experimental builder requires pre-outcome capture");
   const target = targetContextForGame(game.game_id);
   const cutoffAudit = assertCutoff(game, game, STATE.SCHEDULE_BY_GAME, target.study?.pregameCutoff);
   const roster = (STATE.WEEKLY_ROSTER_BY_GAME[game.game_id] || []).filter(r => !isExcludedPlayer(r));
@@ -731,7 +732,9 @@ function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes, r
     statsByGame: pregameStats, kickoffIso: game.kickoff_iso, excludePlayer: isExcludedPlayer,
     availabilityForPlayer: player => G.reconcileInjury({ injuriesRows: STATE.INJURIES,
       rosterRows: STATE.ROSTERS, gsisId: player.gsis_id, week: Number(game.week), kickoffIso: game.kickoff_iso }) });
-  const researchRoster = bettingUniverse.players;
+  const researchRoster = researchCandidateBuilder
+    ? [...bettingUniverse.players, ...bettingUniverse.defensiveSackResearch, ...bettingUniverse.kickerFieldGoalResearch]
+    : bettingUniverse.players;
   const audits = PlayerAudit.auditGameRoster({ roster: researchRoster, study: target.study,
     snapsByGame: target.snapsByGame || {}, snapsByPlayer: snapsByPlayerIndex(target.snapsByGame || {}),
     rosterHistory: STATE.ROSTERS, rosterHistoryByPlayer: indexes.rosterHistoryByPlayer,
@@ -752,7 +755,7 @@ function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes, r
     const status = G.eligible({ injury, team: player.team, week: Number(game.week) });
     if (status.ok && audit && !audit.reviewRequired && !audit.hardOut) eligible.push({ ...player, injury, playerAudit: audit });
   }
-  const pick = eligible.length ? P.pickGame({ gameId: game.game_id, study: target.study,
+  const pick = eligible.length && !researchCandidateBuilder ? P.pickGame({ gameId: game.game_id, study: target.study,
     propTrust: target.study.propTrust || {}, eligiblePlayers: eligible,
     weights: DEFAULT_WEIGHTS,
     gameCtx: { roof: game.roof, spread: game.spread_line, homeTeam: game.home_team, awayTeam: game.away_team },
@@ -761,14 +764,17 @@ function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes, r
   const rawCandidates = pick?.candidateProps?.length ? pick.candidateProps : (pick ? [pick] : []);
   // Apply today's approved market scope before ranking or grading. The broad
   // research catalog is deliberately not a prediction eligibility list.
-  const candidates = filterActiveCandidates(rawCandidates);
+  const researchContext = researchHook ? { gameId: String(game.game_id), week: Number(game.week),
+    homeTeam: game.home_team, awayTeam: game.away_team, kickoff: game.kickoff_iso,
+    cutoff: target.study.pregameCutoff, studyPlayers: target.study.players || {},
+    scheduleByGame: pregameSchedule, statsByGame: pregameStats,
+    pbpByGame: restrict(STATE.PBP_BY_GAME), snapsByGame: restrict(STATE.SNAPS_BY_GAME) } : null;
+  const candidates = researchCandidateBuilder
+    ? researchCandidateBuilder({ ...researchContext, eligiblePlayers: eligible })
+    : filterActiveCandidates(rawCandidates);
   if (researchHook) {
     // Synchronous callback must persist its selection before target outcomes are read.
-    researchHook({ gameId: String(game.game_id), week: Number(game.week),
-      homeTeam: game.home_team, awayTeam: game.away_team, kickoff: game.kickoff_iso,
-      cutoff: target.study.pregameCutoff, candidates, studyPlayers: target.study.players || {},
-      scheduleByGame: pregameSchedule, statsByGame: pregameStats,
-      pbpByGame: restrict(STATE.PBP_BY_GAME) });
+    researchHook({ ...researchContext, candidates });
   }
   // Use target-game snap rows for postgame diagnostics. target.snapsByGame contains
   // only eligible prior-game history and must not be mistaken for this game's snaps.
@@ -787,8 +793,16 @@ function replayGame({ game, STATE, targetContextForGame, statsByGame, indexes, r
   const records = candidates.map((candidate, index) => {
     const playerId = String(candidate.player?.gsis_id || '');
     const actualRow = actualByPlayer.get(playerId);
-    const actual = actualValueForProp({ prop: candidate.prop, playerId, statRow: actualRow,
-      pbpRows: STATE.PBP_BY_GAME[game.game_id] || [] });
+    const actualRows = researchCandidateBuilder ? (statsByGame[game.game_id] || []).filter(row => String(row.gsis_id || '') === playerId) : null;
+    const targetPbp = STATE.PBP_BY_GAME[game.game_id] || [];
+    const invalidResearchActual = researchCandidateBuilder && (actualRows.length !== 1 ||
+      actualRow?.team !== candidate.player.team ||
+      (['longest_reception','longest_pass','longest_rush'].includes(candidate.prop) && !targetPbp.length));
+    const actual = invalidResearchActual ? null : researchCandidateBuilder && candidate.prop === 'pass_rush_yards'
+      ? (knownNumber(actualRow?.stats?.passing_yards) && knownNumber(actualRow?.stats?.rushing_yards)
+        ? Number(actualRow.stats.passing_yards) + Number(actualRow.stats.rushing_yards) : null)
+      : actualValueForProp({ prop: candidate.prop, playerId, statRow: actualRow,
+      pbpRows: targetPbp });
     return { gameId: game.game_id, week: Number(game.week),
       matchup: `${game.away_team} @ ${game.home_team}`, kickoff: game.kickoff_iso,
       evidenceMode: 'retrospective_reconstruction_not_contemporaneous_frozen_prediction',
