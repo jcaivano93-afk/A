@@ -1,0 +1,350 @@
+{
+  "season": 2026,
+  "provenance": {
+    "source": "Completed sports feed (NFL game data), corroborated scores and individual leader totals from user-supplied final ESPN screenshots. Retrieved December 20, 2026 EST. Team-site boxes were stale.",
+    "gameIds": [
+      "8a2ab5de-20aa-419c-a77a-a166e150be30",
+      "2e7d1b66-545c-48be-baf3-e74b9f7aa692"
+    ],
+    "observedStatus": "closed"
+  },
+  "games": [
+    {
+      "gameId": "2026_15_SEA_PHI",
+      "away": "SEA",
+      "home": "PHI",
+      "kickoff": "2026-12-19T22:00:00+00:00",
+      "awayScore": 25,
+      "homeScore": 17,
+      "teams": {
+        "PHI": {
+          "attempts": 30,
+          "completions": 18,
+          "passing_yards": 254,
+          "passing_tds": 1,
+          "passing_interceptions": 1,
+          "carries": 26,
+          "rushing_yards": 132,
+          "rushing_tds": 1,
+          "receptions": 18,
+          "targets": 26,
+          "receiving_yards": 254,
+          "receiving_tds": 1
+        },
+        "SEA": {
+          "attempts": 28,
+          "completions": 21,
+          "passing_yards": 221,
+          "passing_tds": 2,
+          "passing_interceptions": 0,
+          "carries": 27,
+          "rushing_yards": 128,
+          "rushing_tds": 0,
+          "receptions": 21,
+          "targets": 28,
+          "receiving_yards": 221,
+          "receiving_tds": 2
+        }
+      },
+      "leaders": {
+        "PHI": {
+          "passing": [
+            {
+              "name": "Joe Milton",
+              "position": "QB",
+              "attempts": 24,
+              "completions": 16,
+              "passing_yards": 235,
+              "passing_tds": 1,
+              "passing_interceptions": 0
+            },
+            {
+              "name": "Tanner McKee",
+              "position": "QB",
+              "attempts": 6,
+              "completions": 2,
+              "passing_yards": 19,
+              "passing_tds": 0,
+              "passing_interceptions": 1
+            }
+          ],
+          "rushing": [
+            {
+              "name": "Saquon Barkley",
+              "position": "RB",
+              "carries": 11,
+              "rushing_yards": 37,
+              "rushing_tds": 0
+            },
+            {
+              "name": "Joe Milton",
+              "position": "QB",
+              "carries": 3,
+              "rushing_yards": 34,
+              "rushing_tds": 1
+            },
+            {
+              "name": "Tanner McKee",
+              "position": "QB",
+              "carries": 2,
+              "rushing_yards": 20,
+              "rushing_tds": 0
+            }
+          ],
+          "receiving": [
+            {
+              "name": "DeVonta Smith",
+              "position": "WR",
+              "receptions": 4,
+              "targets": 7,
+              "receiving_yards": 99,
+              "receiving_tds": 1
+            },
+            {
+              "name": "Makai Lemon",
+              "position": "WR",
+              "receptions": 4,
+              "targets": 5,
+              "receiving_yards": 64,
+              "receiving_tds": 0
+            },
+            {
+              "name": "Eli Stowers",
+              "position": "TE",
+              "receptions": 4,
+              "targets": 5,
+              "receiving_yards": 38,
+              "receiving_tds": 0
+            }
+          ]
+        },
+        "SEA": {
+          "passing": [
+            {
+              "name": "Sam Darnold",
+              "position": "QB",
+              "attempts": 28,
+              "completions": 21,
+              "passing_yards": 221,
+              "passing_tds": 2,
+              "passing_interceptions": 0
+            }
+          ],
+          "rushing": [
+            {
+              "name": "Zach Charbonnet",
+              "position": "RB",
+              "carries": 15,
+              "rushing_yards": 60,
+              "rushing_tds": 0
+            },
+            {
+              "name": "Emanuel Wilson",
+              "position": "RB",
+              "carries": 9,
+              "rushing_yards": 49,
+              "rushing_tds": 0
+            },
+            {
+              "name": "Rashid Shaheed",
+              "position": "WR",
+              "carries": 1,
+              "rushing_yards": 18,
+              "rushing_tds": 0
+            }
+          ],
+          "receiving": [
+            {
+              "name": "Jaxon Smith-Njigba",
+              "position": "WR",
+              "receptions": 5,
+              "targets": 8,
+              "receiving_yards": 65,
+              "receiving_tds": 1
+            },
+            {
+              "name": "AJ Barner",
+              "position": "TE",
+              "receptions": 3,
+              "targets": 3,
+              "receiving_yards": 48,
+              "receiving_tds": 0
+            },
+            {
+              "name": "Cooper Kupp",
+              "position": "WR",
+              "receptions": 6,
+              "targets": 7,
+              "receiving_yards": 46,
+              "receiving_tds": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026_15_CHI_BUF",
+      "away": "CHI",
+      "home": "BUF",
+      "kickoff": "2026-12-20T01:20:00+00:00",
+      "awayScore": 28,
+      "homeScore": 34,
+      "teams": {
+        "BUF": {
+          "attempts": 28,
+          "completions": 17,
+          "passing_yards": 296,
+          "passing_tds": 4,
+          "passing_interceptions": 1,
+          "carries": 29,
+          "rushing_yards": 169,
+          "rushing_tds": 0,
+          "receptions": 17,
+          "targets": 27,
+          "receiving_yards": 296,
+          "receiving_tds": 4
+        },
+        "CHI": {
+          "attempts": 36,
+          "completions": 26,
+          "passing_yards": 391,
+          "passing_tds": 1,
+          "passing_interceptions": 0,
+          "carries": 23,
+          "rushing_yards": 115,
+          "rushing_tds": 3,
+          "receptions": 26,
+          "targets": 32,
+          "receiving_yards": 391,
+          "receiving_tds": 1
+        }
+      },
+      "leaders": {
+        "BUF": {
+          "passing": [
+            {
+              "name": "Josh Allen",
+              "position": "QB",
+              "attempts": 28,
+              "completions": 17,
+              "passing_yards": 296,
+              "passing_tds": 4,
+              "passing_interceptions": 1
+            }
+          ],
+          "rushing": [
+            {
+              "name": "James Cook III",
+              "position": "RB",
+              "carries": 20,
+              "rushing_yards": 115,
+              "rushing_tds": 0
+            },
+            {
+              "name": "Josh Allen",
+              "position": "QB",
+              "carries": 7,
+              "rushing_yards": 47,
+              "rushing_tds": 0
+            },
+            {
+              "name": "Khalil Shakir",
+              "position": "WR",
+              "carries": 1,
+              "rushing_yards": 10,
+              "rushing_tds": 0
+            }
+          ],
+          "receiving": [
+            {
+              "name": "Khalil Shakir",
+              "position": "WR",
+              "receptions": 5,
+              "targets": 5,
+              "receiving_yards": 130,
+              "receiving_tds": 1
+            },
+            {
+              "name": "DJ Moore",
+              "position": "WR",
+              "receptions": 6,
+              "targets": 8,
+              "receiving_yards": 113,
+              "receiving_tds": 2
+            },
+            {
+              "name": "Ty Johnson",
+              "position": "RB",
+              "receptions": 2,
+              "targets": 2,
+              "receiving_yards": 24,
+              "receiving_tds": 0
+            }
+          ]
+        },
+        "CHI": {
+          "passing": [
+            {
+              "name": "Caleb Williams",
+              "position": "QB",
+              "attempts": 36,
+              "completions": 26,
+              "passing_yards": 391,
+              "passing_tds": 1,
+              "passing_interceptions": 0
+            }
+          ],
+          "rushing": [
+            {
+              "name": "Caleb Williams",
+              "position": "QB",
+              "carries": 5,
+              "rushing_yards": 48,
+              "rushing_tds": 1
+            },
+            {
+              "name": "Kyle Monangai",
+              "position": "RB",
+              "carries": 9,
+              "rushing_yards": 42,
+              "rushing_tds": 1
+            },
+            {
+              "name": "D'Andre Swift",
+              "position": "RB",
+              "carries": 9,
+              "rushing_yards": 25,
+              "rushing_tds": 1
+            }
+          ],
+          "receiving": [
+            {
+              "name": "Rome Odunze",
+              "position": "WR",
+              "receptions": 5,
+              "targets": 6,
+              "receiving_yards": 102,
+              "receiving_tds": 0
+            },
+            {
+              "name": "Luther Burden III",
+              "position": "WR",
+              "receptions": 6,
+              "targets": 8,
+              "receiving_yards": 92,
+              "receiving_tds": 1
+            },
+            {
+              "name": "Kalif Raymond",
+              "position": "WR",
+              "receptions": 3,
+              "targets": 6,
+              "receiving_yards": 46,
+              "receiving_tds": 0
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

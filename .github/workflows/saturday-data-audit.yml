@@ -1,0 +1,49 @@
+name: Saturday completed-game source audit
+on:
+  push:
+    branches: [research/saturday-data-audit-v1]
+    paths:
+      - '.github/workflows/saturday-data-audit.yml'
+      - 'saturday-data-audit.js'
+      - 'test-saturday-data-audit.js'
+      - 'research/saturday-2026-12-19-reference.json'
+permissions:
+  contents: read
+concurrency:
+  group: saturday-data-audit-v1
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Test data audit
+        run: node --test test-saturday-data-audit.js test-injury-context-study.js test-backfield-return-study.js
+      - name: Restore existing raw source bundle (read only)
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+        run: npm run restore:data
+      - name: Refresh completed evidence in runner only
+        env:
+          NFL_SEASON: '2026'
+        run: node fetch-data.js stats_player pbp snap_counts schedules injuries
+      - name: Compare Saturday source coverage and reference actuals
+        run: node saturday-data-audit.js
+      - name: Repeat descriptive backfield study with refreshed inputs
+        run: node backfield-return-study.js
+      - name: Retain separate results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: saturday-data-audit-v1
+          path: |
+            saturday-audit-output/
+            backfield-return-output/
+          if-no-files-found: error
+          retention-days: 90

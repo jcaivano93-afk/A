@@ -1,0 +1,14 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const {audit,number}=require('./saturday-data-audit');
+const row={season:2026,week:15,season_type:'REG',game_id:'g',team:'SEA',position:'RB',player_id:'p',player_display_name:'James Cook III',carries:0};
+const ref={gameId:'g',awayScore:3,homeScore:7,teams:{SEA:{carries:0}},leaders:{SEA:{rushing:[{name:'James Cook',position:'RB',carries:0}]}}};
+const sch={...row,away_score:3,home_score:7};
+const run=(stats=[row],schedules=[sch])=>audit([ref],schedules,stats,[row],[row])[0];
+test('explicit zero and unique team player match',()=>assert.equal(run().status,'reference_checks_pass'));
+test('blank does not become zero',()=>{assert.equal(number(''),null);assert.equal(run([{...row,carries:''}]).counts.missing,2)});
+test('missing participant cannot pass',()=>assert.equal(run([]).status,'held'));
+test('duplicate ID held',()=>assert.equal(run([row,row]).status,'held'));
+test('wrong team cannot match',()=>assert.equal(run([{...row,team:'BUF'}]).status,'held'));
+test('schedule score mismatch held',()=>assert.equal(run([row],[{...sch,away_score:0}]).counts.mismatch,1));
+test('absence of snap/PBP holds',()=>assert.equal(audit([ref],[sch],[row],[],[])[0].status,'held'));
