@@ -1,0 +1,50 @@
+name: Injury-context comparative study v1
+on:
+  push:
+    branches: [research/injury-context-study-v1]
+    paths:
+      - '.github/workflows/injury-context-study.yml'
+      - 'injury-context-study.js'
+      - 'test-injury-context-study.js'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: injury-context-study-v1
+  cancel-in-progress: false
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Run regression and research tests
+        run: |
+          npm run test:all
+          node --test test-injury-context-study.js test-comparative-prop-v2.js test-comparative-prop-ranking.js
+      - name: Retrieve immutable v2 replay
+        uses: actions/download-artifact@v4
+        with:
+          name: comparative-prop-research-v2
+          run-id: 50585822440
+          github-token: ${{ github.token }}
+          path: v2-input
+      - name: Restore historical source data read only
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+        run: npm run restore:data
+      - name: Evaluate injury context without changing predictions
+        run: node injury-context-study.js v2-input
+      - name: Retain study report and observations
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: injury-context-research-v1
+          path: injury-context-output/
+          if-no-files-found: warn
+          retention-days: 90
