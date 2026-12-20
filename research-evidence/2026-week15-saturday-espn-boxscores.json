@@ -1,0 +1,1764 @@
+{
+  "schemaVersion": 1,
+  "status": "postgame_espn_box_score_only_not_integrated_or_graded",
+  "retrievedDate": "2026-12-20",
+  "source": "ESPN via Firecrawl; cross-checked final scores against user-provided ESPN screenshots and refreshed schedule",
+  "limitations": [
+    "ESPN IDs are source-local, not reconciled to GSIS or independently verified NFL.com identities.",
+    "Passing team totals are net of sack losses; individual yards are gross.",
+    "No snap counts, pass longest, or play-by-play no-play verification. Unlisted categories remain unknown, not zero.",
+    "Postgame observations only, never pregame inputs for either Saturday game."
+  ],
+  "games": [
+    {
+      "sourceUrl": "https://www.espn.com/nfl/boxscore/_/gameId/401873125",
+      "away": "SEA",
+      "home": "PHI",
+      "awayScore": 25,
+      "homeScore": 17,
+      "rows": [
+        {
+          "team": "SEA",
+          "espnId": "3912547",
+          "name": "Sam Darnold",
+          "jersey": "14",
+          "category": "Passing",
+          "stats": {
+            "completions": 21,
+            "attempts": 28,
+            "passing_yards": 221,
+            "passing_tds": 2,
+            "interceptions": 0
+          }
+        },
+        {
+          "team": "PHI",
+          "espnId": "4360698",
+          "name": "Joe Milton III",
+          "jersey": "14",
+          "category": "Passing",
+          "stats": {
+            "completions": 16,
+            "attempts": 24,
+            "passing_yards": 235,
+            "passing_tds": 1,
+            "interceptions": 0
+          }
+        },
+        {
+          "team": "PHI",
+          "espnId": "4685201",
+          "name": "Tanner McKee",
+          "jersey": "16",
+          "category": "Passing",
+          "stats": {
+            "completions": 2,
+            "attempts": 6,
+            "passing_yards": 19,
+            "passing_tds": 0,
+            "interceptions": 1
+          }
+        },
+        {
+          "team": "SEA",
+          "espnId": "4426385",
+          "name": "Zach Charbonnet",
+          "jersey": "26",
+          "category": "Rushing",
+          "stats": {
+            "rush_attempts": 15,
+            "rushing_yards": 60,
+            "rushing_tds": 0,
+            "longest_rush": 15
+          }
+        },
+        {
+          "team": "SEA",
+          "espnId": "4887558",
+          "name": "Emanuel Wilson",
+          "jersey": "23",
+          "category": "Rushing",
+          "stats": {
+            "rush_attempts": 9,
+            "rushing_yards": 49,
+            "rushing_tds": 0,
+            "longest_rush": 12
+          }
+        },
+        {
+          "team": "SEA",
+          "espnId": "4032473",
+          "name": "Rashid Shaheed",
+          "jersey": "22",
+          "category": "Rushing",
+          "stats": {
+            "rush_attempts": 1,
+            "rushing_yards": 18,
+            "rushing_tds": 0,
+            "longest_rush": 18
+          }
+        },
+        {
+          "team": "SEA",
+          "espnId": "4576297",
+          "name": "AJ Barner",
+          "jersey": "88",
+          "category": "Rushing",
+          "stats": {
+            "rush_attempts": 1,
+            "rushing_yards": 2,
+            "rushing_tds": 0,
+            "longest_rush": 2
+          }
+        },
+        {
+          "team": "SEA",
+          "espnId": "3912547",
+          "name": "Sam Darnold",
+          "jersey": "14",
+          "category": "Rushing",
+          "stats": {
+            "rush_attempts": 1,
+            "rushing_yards": -1,
+            "rushing_tds": 0,
+            "longest_rush": -1
+          }
+        },
+        {
+          "team": "PHI",
+          "espnId": "3929630",
+          "name": "Saquon Barkley",
+          "jersey": "26",
+          "category": "Rushing",
+          "stats": {
+            "rush_attempts": 11,
+            "rushing_yards": 37,
+            "rushing_tds": 0,
+            "longest_rush": 11
+          }
+        },
+        {
+          "team": "PHI",
+          "espnId": "4360698",
+          "name": "Joe Milton III",
+          "jersey": "14",
+          "category": "Rushing",
+          "stats": {
+            "rush_attempts": 3,
+            "rushing_yards": 34,
+            "rushing_tds": 1,
+            "longest_rush": 18
+          }
+        },
+        {
+          "team": "PHI",
+          "espnId": "4685201",
+          "name": "Tanner McKee",
+          "jersey": "16",
+          "category": "Rushing",
+          "stats": {
+            "rush_attempts": 2,
+            "rushing_yards": 20,
+            "rushing_tds": 0,
+            "longest_rush": 20
+          }
+        },
+        {
+          "team": "PHI",
+          "espnId": "4431545",
+          "name": "Will Shipley",
+          "jersey": "28",
+          "category": "Rushing",
+          "stats": {
+            "rush_attempts": 5,
+            "rushing_yards": 17,
+            "rushing_tds": 0,
+            "longest_rush": 5
+          }
+        },
+        {
+          "team": "PHI",
+          "espnId": "4429013",
+          "name": "Tank Bigsby",
+          "jersey": "8",
+          "category": "Rushing",
+          "stats": {
+            "rush_attempts": 4,
+            "rushing_yards": 13,
+            "rushing_tds": 0,
+            "longest_rush": 5
+          }
+        },
+        {
+          "team": "PHI",
+          "espnId": "3926231",
+          "name": "Britain Covey",
+          "jersey": "85",
+          "category": "Rushing",
+          "stats": {
+            "rush_attempts": 1,
+            "rushing_yards": 11,
+            "rushing_tds": 0,
+            "longest_rush": 11
+          }
+        },
+        {
+          "team": "SEA",
+          "espnId": "4430878",
+          "name": "Jaxon Smith-Njigba",
+          "jersey": "11",
+          "category": "Receiving",
+          "stats": {
+            "receptions": 5,
+            "receiving_yards": 65,
+            "receiving_tds": 1,
+            "longest_reception": 15,
+            "targets": 8
+          }
+        },
+        {
+          "team": "SEA",
+          "espnId": "4576297",
+          "name": "AJ Barner",
+          "jersey": "88",
+          "category": "Receiving",
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 48,
+            "receiving_tds": 0,
+            "longest_reception": 28,
+            "targets": 3
+          }
+        },
+        {
+          "team": "SEA",
+          "espnId": "2977187",
+          "name": "Cooper Kupp",
+          "jersey": "10",
+          "category": "Receiving",
+          "stats": {
+            "receptions": 6,
+            "receiving_yards": 46,
+            "receiving_tds": 1,
+            "longest_reception": 14,
+            "targets": 7
+          }
+        },
+        {
+          "team": "SEA",
+          "espnId": "4887558",
+          "name": "Emanuel Wilson",
+          "jersey": "23",
+          "category": "Receiving",
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 37,
+            "receiving_tds": 0,
+            "longest_reception": 16,
+            "targets": 4
+          }
+        },
+        {
+          "team": "SEA",
+          "espnId": "4597703",
+          "name": "Tory Horton",
+          "jersey": "15",
+          "category": "Receiving",
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 9,
+            "receiving_tds": 0,
+            "longest_reception": 9,
+            "targets": 1
+          }
+        },
+        {
+          "team": "SEA",
+          "espnId": "4426385",
+          "name": "Zach Charbonnet",
+          "jersey": "26",
+          "category": "Receiving",
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 7,
+            "receiving_tds": 0,
+            "longest_reception": 7,
+            "targets": 2
+          }
+        },
+        {
+          "team": "SEA",
+          "espnId": "4569547",
+          "name": "Nick Kallerup",
+          "jersey": "89",
+          "category": "Receiving",
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 7,
+            "receiving_tds": 0,
+            "longest_reception": 7,
+            "targets": 1
+          }
+        },
+        {
+          "team": "SEA",
+          "espnId": "2975863",
+          "name": "Eric Saubert",
+          "jersey": "81",
+          "category": "Receiving",
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 2,
+            "receiving_tds": 0,
+            "longest_reception": 2,
+            "targets": 2
+          }
+        },
+        {
+          "team": "PHI",
+          "espnId": "4241478",
+          "name": "DeVonta Smith",
+          "jersey": "6",
+          "category": "Receiving",
+          "stats": {
+            "receptions": 4,
+            "receiving_yards": 99,
+            "receiving_tds": 1,
+            "longest_reception": 73,
+            "targets": 7
+          }
+        },
+        {
+          "team": "PHI",
+          "espnId": "4870795",
+          "name": "Makai Lemon",
+          "jersey": "9",
+          "category": "Receiving",
+          "stats": {
+            "receptions": 4,
+            "receiving_yards": 64,
+            "receiving_tds": 0,
+            "longest_reception": 29,
+            "targets": 5
+          }
+        },
+        {
+          "team": "PHI",
+          "espnId": "4431574",
+          "name": "Eli Stowers",
+          "jersey": "87",
+          "category": "Receiving",
+          "stats": {
+            "receptions": 4,
+            "receiving_yards": 38,
+            "receiving_tds": 0,
+            "longest_reception": 16,
+            "targets": 5
+          }
+        },
+        {
+          "team": "PHI",
+          "espnId": "4372414",
+          "name": "Elijah Moore",
+          "jersey": "19",
+          "category": "Receiving",
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 22,
+            "receiving_tds": 0,
+            "longest_reception": 16,
+            "targets": 2
+          }
+        },
+        {
+          "team": "PHI",
+          "espnId": "3929630",
+          "name": "Saquon Barkley",
+          "jersey": "26",
+          "category": "Receiving",
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 19,
+            "receiving_tds": 0,
+            "longest_reception": 19,
+            "targets": 2
+          }
+        },
+        {
+          "team": "PHI",
+          "espnId": "15835",
+          "name": "Zach Ertz",
+          "jersey": "86",
+          "category": "Receiving",
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 12,
+            "receiving_tds": 0,
+            "longest_reception": 7,
+            "targets": 2
+          }
+        },
+        {
+          "team": "PHI",
+          "espnId": "4429013",
+          "name": "Tank Bigsby",
+          "jersey": "8",
+          "category": "Receiving",
+          "stats": {
+            "receptions": 0,
+            "receiving_yards": 0,
+            "receiving_tds": 0,
+            "longest_reception": 0,
+            "targets": 1
+          }
+        },
+        {
+          "team": "PHI",
+          "espnId": "4431545",
+          "name": "Will Shipley",
+          "jersey": "28",
+          "category": "Receiving",
+          "stats": {
+            "receptions": 0,
+            "receiving_yards": 0,
+            "receiving_tds": 0,
+            "longest_reception": 0,
+            "targets": 2
+          }
+        },
+        {
+          "team": "SEA",
+          "espnId": "4428659",
+          "name": "Drake Thomas",
+          "jersey": "32",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "SEA",
+          "espnId": "4570040",
+          "name": "Byron Murphy II",
+          "jersey": "91",
+          "category": "Defense",
+          "stats": {
+            "sacks": 2
+          }
+        },
+        {
+          "team": "SEA",
+          "espnId": "4362851",
+          "name": "Ernest Jones IV",
+          "jersey": "13",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "SEA",
+          "espnId": "4046675",
+          "name": "Julian Love",
+          "jersey": "20",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "SEA",
+          "espnId": "4575431",
+          "name": "Devon Witherspoon",
+          "jersey": "21",
+          "category": "Defense",
+          "stats": {
+            "sacks": 1
+          }
+        },
+        {
+          "team": "SEA",
+          "espnId": "4869523",
+          "name": "Nick Emmanwori",
+          "jersey": "3",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "SEA",
+          "espnId": "3120358",
+          "name": "Uchenna Nwosu",
+          "jersey": "7",
+          "category": "Defense",
+          "stats": {
+            "sacks": 1
+          }
+        },
+        {
+          "team": "SEA",
+          "espnId": "4248455",
+          "name": "Rodney Thomas II",
+          "jersey": "24",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "SEA",
+          "espnId": "2971622",
+          "name": "Leonard Williams",
+          "jersey": "99",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "SEA",
+          "espnId": "2975863",
+          "name": "Eric Saubert",
+          "jersey": "81",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "SEA",
+          "espnId": "4040966",
+          "name": "Trevon Diggs",
+          "jersey": "16",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "SEA",
+          "espnId": "4605491",
+          "name": "Connor O'Toole",
+          "jersey": "57",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "SEA",
+          "espnId": "2094390",
+          "name": "Michael Dansby",
+          "jersey": "37",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "SEA",
+          "espnId": "2980100",
+          "name": "Dante Fowler Jr.",
+          "jersey": "56",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "SEA",
+          "espnId": "3929636",
+          "name": "Irv Charles",
+          "jersey": "85",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "SEA",
+          "espnId": "4243176",
+          "name": "Brady Russell",
+          "jersey": "38",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "SEA",
+          "espnId": "4372020",
+          "name": "Josh Jobe",
+          "jersey": "29",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "SEA",
+          "espnId": "4567226",
+          "name": "Derick Hall",
+          "jersey": "58",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "SEA",
+          "espnId": "4572055",
+          "name": "Mike Morris",
+          "jersey": "94",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "SEA",
+          "espnId": "4686540",
+          "name": "Tyrice Knight",
+          "jersey": "48",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "SEA",
+          "espnId": "3115312",
+          "name": "Jarran Reed",
+          "jersey": "90",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "SEA",
+          "espnId": "4431145",
+          "name": "Maxen Hook",
+          "jersey": "43",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "PHI",
+          "espnId": "4432777",
+          "name": "Jeremiah Trotter Jr.",
+          "jersey": "54",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "PHI",
+          "espnId": "4686273",
+          "name": "Quinyon Mitchell",
+          "jersey": "27",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "PHI",
+          "espnId": "4685287",
+          "name": "Jihaad Campbell",
+          "jersey": "11",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "PHI",
+          "espnId": "4682618",
+          "name": "Cooper DeJean",
+          "jersey": "33",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "PHI",
+          "espnId": "4602197",
+          "name": "Andrew Mukuba",
+          "jersey": "24",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "PHI",
+          "espnId": "4362116",
+          "name": "Moro Ojomo",
+          "jersey": "97",
+          "category": "Defense",
+          "stats": {
+            "sacks": 1
+          }
+        },
+        {
+          "team": "PHI",
+          "espnId": "4691903",
+          "name": "Mason Reiger",
+          "jersey": "43",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "PHI",
+          "espnId": "4685759",
+          "name": "Jalen Carter",
+          "jersey": "98",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "PHI",
+          "espnId": "2971027",
+          "name": "Jonathan Jones",
+          "jersey": "31",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "PHI",
+          "espnId": "4429731",
+          "name": "Gabe Hall",
+          "jersey": "96",
+          "category": "Defense",
+          "stats": {
+            "sacks": 1
+          }
+        },
+        {
+          "team": "PHI",
+          "espnId": "4240585",
+          "name": "A.J. Epenesa",
+          "jersey": "57",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "PHI",
+          "espnId": "4567123",
+          "name": "Byron Young",
+          "jersey": "94",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "PHI",
+          "espnId": "5165139",
+          "name": "Keyshawn James-Newby",
+          "jersey": "50",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "PHI",
+          "espnId": "4218312",
+          "name": "Kenny Moore II",
+          "jersey": "23",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "PHI",
+          "espnId": "4426331",
+          "name": "Nolan Smith Jr.",
+          "jersey": "3",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "PHI",
+          "espnId": "4693345",
+          "name": "Cole Wisniewski",
+          "jersey": "38",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "SEA",
+          "espnId": "2473037",
+          "name": "Jason Myers",
+          "jersey": "5",
+          "category": "Kicking",
+          "stats": {
+            "fg_made": 4,
+            "fg_attempts": 4
+          }
+        },
+        {
+          "team": "PHI",
+          "espnId": "3050478",
+          "name": "Jake Elliott",
+          "jersey": "4",
+          "category": "Kicking",
+          "stats": {
+            "fg_made": 1,
+            "fg_attempts": 1
+          }
+        }
+      ],
+      "teamTotals": {
+        "SEA Passing": {
+          "completions": 21,
+          "attempts": 28,
+          "passing_yards": 204,
+          "passing_tds": 2,
+          "interceptions": 0
+        },
+        "PHI Passing": {
+          "completions": 18,
+          "attempts": 30,
+          "passing_yards": 231,
+          "passing_tds": 1,
+          "interceptions": 1
+        },
+        "SEA Rushing": {
+          "rush_attempts": 27,
+          "rushing_yards": 128,
+          "rushing_tds": 0,
+          "longest_rush": 18
+        },
+        "PHI Rushing": {
+          "rush_attempts": 26,
+          "rushing_yards": 132,
+          "rushing_tds": 1,
+          "longest_rush": 20
+        },
+        "SEA Receiving": {
+          "receptions": 21,
+          "receiving_yards": 221,
+          "receiving_tds": 2,
+          "longest_reception": 28,
+          "targets": 28
+        },
+        "PHI Receiving": {
+          "receptions": 18,
+          "receiving_yards": 254,
+          "receiving_tds": 1,
+          "longest_reception": 73,
+          "targets": 26
+        },
+        "SEA Defense": {
+          "sacks": 4
+        },
+        "PHI Defense": {
+          "sacks": 2
+        },
+        "SEA Kicking": {
+          "fg_made": 4,
+          "fg_attempts": 4
+        },
+        "PHI Kicking": {
+          "fg_made": 1,
+          "fg_attempts": 1
+        }
+      }
+    },
+    {
+      "sourceUrl": "https://www.espn.com/nfl/boxscore/_/gameId/401873126",
+      "away": "CHI",
+      "home": "BUF",
+      "awayScore": 28,
+      "homeScore": 34,
+      "rows": [
+        {
+          "team": "CHI",
+          "espnId": "4431611",
+          "name": "Caleb Williams",
+          "jersey": "18",
+          "category": "Passing",
+          "stats": {
+            "completions": 26,
+            "attempts": 36,
+            "passing_yards": 391,
+            "passing_tds": 1,
+            "interceptions": 0
+          }
+        },
+        {
+          "team": "BUF",
+          "espnId": "3918298",
+          "name": "Josh Allen",
+          "jersey": "17",
+          "category": "Passing",
+          "stats": {
+            "completions": 17,
+            "attempts": 28,
+            "passing_yards": 296,
+            "passing_tds": 4,
+            "interceptions": 1
+          }
+        },
+        {
+          "team": "CHI",
+          "espnId": "4431611",
+          "name": "Caleb Williams",
+          "jersey": "18",
+          "category": "Rushing",
+          "stats": {
+            "rush_attempts": 5,
+            "rushing_yards": 48,
+            "rushing_tds": 1,
+            "longest_rush": 24
+          }
+        },
+        {
+          "team": "CHI",
+          "espnId": "4608686",
+          "name": "Kyle Monangai",
+          "jersey": "25",
+          "category": "Rushing",
+          "stats": {
+            "rush_attempts": 9,
+            "rushing_yards": 42,
+            "rushing_tds": 1,
+            "longest_rush": 18
+          }
+        },
+        {
+          "team": "CHI",
+          "espnId": "4259545",
+          "name": "D'Andre Swift",
+          "jersey": "4",
+          "category": "Rushing",
+          "stats": {
+            "rush_attempts": 9,
+            "rushing_yards": 25,
+            "rushing_tds": 1,
+            "longest_rush": 10
+          }
+        },
+        {
+          "team": "BUF",
+          "espnId": "4379399",
+          "name": "James Cook III",
+          "jersey": "4",
+          "category": "Rushing",
+          "stats": {
+            "rush_attempts": 20,
+            "rushing_yards": 115,
+            "rushing_tds": 0,
+            "longest_rush": 48
+          }
+        },
+        {
+          "team": "BUF",
+          "espnId": "3918298",
+          "name": "Josh Allen",
+          "jersey": "17",
+          "category": "Rushing",
+          "stats": {
+            "rush_attempts": 7,
+            "rushing_yards": 47,
+            "rushing_tds": 0,
+            "longest_rush": 21
+          }
+        },
+        {
+          "team": "BUF",
+          "espnId": "4373678",
+          "name": "Khalil Shakir",
+          "jersey": "10",
+          "category": "Rushing",
+          "stats": {
+            "rush_attempts": 1,
+            "rushing_yards": 10,
+            "rushing_tds": 0,
+            "longest_rush": 10
+          }
+        },
+        {
+          "team": "BUF",
+          "espnId": "4429501",
+          "name": "Ray Davis",
+          "jersey": "7",
+          "category": "Rushing",
+          "stats": {
+            "rush_attempts": 1,
+            "rushing_yards": -3,
+            "rushing_tds": 0,
+            "longest_rush": -3
+          }
+        },
+        {
+          "team": "CHI",
+          "espnId": "4431299",
+          "name": "Rome Odunze",
+          "jersey": "15",
+          "category": "Receiving",
+          "stats": {
+            "receptions": 5,
+            "receiving_yards": 102,
+            "receiving_tds": 0,
+            "longest_reception": 27,
+            "targets": 6
+          }
+        },
+        {
+          "team": "CHI",
+          "espnId": "4685278",
+          "name": "Luther Burden III",
+          "jersey": "10",
+          "category": "Receiving",
+          "stats": {
+            "receptions": 6,
+            "receiving_yards": 92,
+            "receiving_tds": 1,
+            "longest_reception": 33,
+            "targets": 8
+          }
+        },
+        {
+          "team": "CHI",
+          "espnId": "2973405",
+          "name": "Kalif Raymond",
+          "jersey": "14",
+          "category": "Receiving",
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 46,
+            "receiving_tds": 0,
+            "longest_reception": 18,
+            "targets": 6
+          }
+        },
+        {
+          "team": "CHI",
+          "espnId": "4259545",
+          "name": "D'Andre Swift",
+          "jersey": "4",
+          "category": "Receiving",
+          "stats": {
+            "receptions": 4,
+            "receiving_yards": 40,
+            "receiving_tds": 0,
+            "longest_reception": 15,
+            "targets": 4
+          }
+        },
+        {
+          "team": "CHI",
+          "espnId": "5160110",
+          "name": "Jahdae Walker",
+          "jersey": "9",
+          "category": "Receiving",
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 39,
+            "receiving_tds": 0,
+            "longest_reception": 39,
+            "targets": 1
+          }
+        },
+        {
+          "team": "CHI",
+          "espnId": "4685504",
+          "name": "Sam Roush",
+          "jersey": "87",
+          "category": "Receiving",
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 22,
+            "receiving_tds": 0,
+            "longest_reception": 12,
+            "targets": 3
+          }
+        },
+        {
+          "team": "CHI",
+          "espnId": "4608686",
+          "name": "Kyle Monangai",
+          "jersey": "25",
+          "category": "Receiving",
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 17,
+            "receiving_tds": 0,
+            "longest_reception": 17,
+            "targets": 1
+          }
+        },
+        {
+          "team": "CHI",
+          "espnId": "5150662",
+          "name": "Hayden Large",
+          "jersey": "43",
+          "category": "Receiving",
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 16,
+            "receiving_tds": 0,
+            "longest_reception": 16,
+            "targets": 1
+          }
+        },
+        {
+          "team": "CHI",
+          "espnId": "4431611",
+          "name": "Caleb Williams",
+          "jersey": "18",
+          "category": "Receiving",
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 11,
+            "receiving_tds": 0,
+            "longest_reception": 11,
+            "targets": 1
+          }
+        },
+        {
+          "team": "CHI",
+          "espnId": "4869748",
+          "name": "Zavion Thomas",
+          "jersey": "13",
+          "category": "Receiving",
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 6,
+            "receiving_tds": 0,
+            "longest_reception": 6,
+            "targets": 1
+          }
+        },
+        {
+          "team": "BUF",
+          "espnId": "4373678",
+          "name": "Khalil Shakir",
+          "jersey": "10",
+          "category": "Receiving",
+          "stats": {
+            "receptions": 5,
+            "receiving_yards": 130,
+            "receiving_tds": 1,
+            "longest_reception": 50,
+            "targets": 5
+          }
+        },
+        {
+          "team": "BUF",
+          "espnId": "3915416",
+          "name": "DJ Moore",
+          "jersey": "2",
+          "category": "Receiving",
+          "stats": {
+            "receptions": 6,
+            "receiving_yards": 113,
+            "receiving_tds": 2,
+            "longest_reception": 42,
+            "targets": 8
+          }
+        },
+        {
+          "team": "BUF",
+          "espnId": "3915411",
+          "name": "Ty Johnson",
+          "jersey": "26",
+          "category": "Receiving",
+          "stats": {
+            "receptions": 2,
+            "receiving_yards": 24,
+            "receiving_tds": 0,
+            "longest_reception": 15,
+            "targets": 2
+          }
+        },
+        {
+          "team": "BUF",
+          "espnId": "4635008",
+          "name": "Keon Coleman",
+          "jersey": "0",
+          "category": "Receiving",
+          "stats": {
+            "receptions": 3,
+            "receiving_yards": 23,
+            "receiving_tds": 1,
+            "longest_reception": 10,
+            "targets": 6
+          }
+        },
+        {
+          "team": "BUF",
+          "espnId": "4385690",
+          "name": "Dalton Kincaid",
+          "jersey": "86",
+          "category": "Receiving",
+          "stats": {
+            "receptions": 1,
+            "receiving_yards": 6,
+            "receiving_tds": 0,
+            "longest_reception": 6,
+            "targets": 4
+          }
+        },
+        {
+          "team": "BUF",
+          "espnId": "3930086",
+          "name": "Dawson Knox",
+          "jersey": "88",
+          "category": "Receiving",
+          "stats": {
+            "receptions": 0,
+            "receiving_yards": 0,
+            "receiving_tds": 0,
+            "longest_reception": 0,
+            "targets": 1
+          }
+        },
+        {
+          "team": "BUF",
+          "espnId": "4573699",
+          "name": "Jackson Hawes",
+          "jersey": "85",
+          "category": "Receiving",
+          "stats": {
+            "receptions": 0,
+            "receiving_yards": 0,
+            "receiving_tds": 0,
+            "longest_reception": 0,
+            "targets": 1
+          }
+        },
+        {
+          "team": "CHI",
+          "espnId": "4241007",
+          "name": "D'Marco Jackson",
+          "jersey": "48",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "CHI",
+          "espnId": "4682641",
+          "name": "Marlen Sewell",
+          "jersey": "27",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "CHI",
+          "espnId": "4879561",
+          "name": "Skyler Thomas",
+          "jersey": "38",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "CHI",
+          "espnId": "4954445",
+          "name": "Dillon Thieneman",
+          "jersey": "31",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "CHI",
+          "espnId": "3121544",
+          "name": "T.J. Edwards",
+          "jersey": "53",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "CHI",
+          "espnId": "2576492",
+          "name": "Grady Jarrett",
+          "jersey": "50",
+          "category": "Defense",
+          "stats": {
+            "sacks": 1
+          }
+        },
+        {
+          "team": "CHI",
+          "espnId": "4870953",
+          "name": "Malik Muhammad II",
+          "jersey": "24",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "CHI",
+          "espnId": "3134690",
+          "name": "Montez Sweat",
+          "jersey": "98",
+          "category": "Defense",
+          "stats": {
+            "sacks": 2
+          }
+        },
+        {
+          "team": "CHI",
+          "espnId": "4242402",
+          "name": "Elijah Hicks",
+          "jersey": "22",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "CHI",
+          "espnId": "4035369",
+          "name": "Jeffery Simmons",
+          "jersey": "99",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "CHI",
+          "espnId": "4259181",
+          "name": "James Lynch",
+          "jersey": "97",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "CHI",
+          "espnId": "4426386",
+          "name": "Roschon Johnson",
+          "jersey": "23",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "CHI",
+          "espnId": "4243253",
+          "name": "Jaylon Johnson",
+          "jersey": "1",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "CHI",
+          "espnId": "3122797",
+          "name": "Isaac Yiadom",
+          "jersey": "16",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "CHI",
+          "espnId": "4365629",
+          "name": "Daniel Hardy",
+          "jersey": "92",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "CHI",
+          "espnId": "4430822",
+          "name": "Noah Sewell",
+          "jersey": "44",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "CHI",
+          "espnId": "4240900",
+          "name": "Buddy Johnson",
+          "jersey": "47",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "CHI",
+          "espnId": "4372576",
+          "name": "Jack Sanborn",
+          "jersey": "57",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "CHI",
+          "espnId": "4877376",
+          "name": "Jayden Loving",
+          "jersey": "91",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "CHI",
+          "espnId": "3892883",
+          "name": "Neville Gallimore",
+          "jersey": "90",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "BUF",
+          "espnId": "4259166",
+          "name": "Terrel Bernard",
+          "jersey": "8",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "BUF",
+          "espnId": "4676004",
+          "name": "Cole Bishop",
+          "jersey": "24",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "BUF",
+          "espnId": "4427348",
+          "name": "Te'Cory Couch",
+          "jersey": "33",
+          "category": "Defense",
+          "stats": {
+            "sacks": 1
+          }
+        },
+        {
+          "team": "BUF",
+          "espnId": "4568624",
+          "name": "Dorian Williams",
+          "jersey": "42",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "BUF",
+          "espnId": "4832035",
+          "name": "Davison Igbinosun",
+          "jersey": "21",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "BUF",
+          "espnId": "4036060",
+          "name": "Damar Hamlin",
+          "jersey": "3",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "BUF",
+          "espnId": "4831989",
+          "name": "Deone Walker",
+          "jersey": "96",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0.5
+          }
+        },
+        {
+          "team": "BUF",
+          "espnId": "4428548",
+          "name": "Javon Solomon",
+          "jersey": "56",
+          "category": "Defense",
+          "stats": {
+            "sacks": 1
+          }
+        },
+        {
+          "team": "BUF",
+          "espnId": "4039303",
+          "name": "Ed Oliver",
+          "jersey": "91",
+          "category": "Defense",
+          "stats": {
+            "sacks": 1
+          }
+        },
+        {
+          "team": "BUF",
+          "espnId": "3915487",
+          "name": "Mike Danna",
+          "jersey": "51",
+          "category": "Defense",
+          "stats": {
+            "sacks": 1
+          }
+        },
+        {
+          "team": "BUF",
+          "espnId": "4366349",
+          "name": "Joe Andreessen",
+          "jersey": "44",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "BUF",
+          "espnId": "4379778",
+          "name": "Christian Benford",
+          "jersey": "47",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "BUF",
+          "espnId": "4596480",
+          "name": "Jordan Hancock",
+          "jersey": "37",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "BUF",
+          "espnId": "3915416",
+          "name": "DJ Moore",
+          "jersey": "2",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "BUF",
+          "espnId": "4241476",
+          "name": "Tyrell Shavers",
+          "jersey": "14",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "BUF",
+          "espnId": "4426883",
+          "name": "DeWayne Carter",
+          "jersey": "90",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "BUF",
+          "espnId": "4429501",
+          "name": "Ray Davis",
+          "jersey": "7",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "BUF",
+          "espnId": "3127294",
+          "name": "Greg Gaines",
+          "jersey": "97",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "BUF",
+          "espnId": "4033234",
+          "name": "Michael Hoecht",
+          "jersey": "55",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "BUF",
+          "espnId": "4036134",
+          "name": "Amani Hooker",
+          "jersey": "22",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "BUF",
+          "espnId": "4044133",
+          "name": "Sam Franklin Jr.",
+          "jersey": "28",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "BUF",
+          "espnId": "4432715",
+          "name": "Landon Jackson",
+          "jersey": "94",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0
+          }
+        },
+        {
+          "team": "BUF",
+          "espnId": "4870886",
+          "name": "TJ Parker",
+          "jersey": "99",
+          "category": "Defense",
+          "stats": {
+            "sacks": 0.5
+          }
+        },
+        {
+          "team": "CHI",
+          "espnId": "17427",
+          "name": "Cairo Santos",
+          "jersey": "8",
+          "category": "Kicking",
+          "stats": {
+            "fg_made": 0,
+            "fg_attempts": 1
+          }
+        },
+        {
+          "team": "BUF",
+          "espnId": "3917232",
+          "name": "Tyler Bass",
+          "jersey": "16",
+          "category": "Kicking",
+          "stats": {
+            "fg_made": 2,
+            "fg_attempts": 2
+          }
+        }
+      ],
+      "teamTotals": {
+        "CHI Passing": {
+          "completions": 26,
+          "attempts": 36,
+          "passing_yards": 350,
+          "passing_tds": 1,
+          "interceptions": 0
+        },
+        "BUF Passing": {
+          "completions": 17,
+          "attempts": 28,
+          "passing_yards": 275,
+          "passing_tds": 4,
+          "interceptions": 1
+        },
+        "CHI Rushing": {
+          "rush_attempts": 23,
+          "rushing_yards": 115,
+          "rushing_tds": 3,
+          "longest_rush": 24
+        },
+        "BUF Rushing": {
+          "rush_attempts": 29,
+          "rushing_yards": 169,
+          "rushing_tds": 0,
+          "longest_rush": 48
+        },
+        "CHI Receiving": {
+          "receptions": 26,
+          "receiving_yards": 391,
+          "receiving_tds": 1,
+          "longest_reception": 39,
+          "targets": 32
+        },
+        "BUF Receiving": {
+          "receptions": 17,
+          "receiving_yards": 296,
+          "receiving_tds": 4,
+          "longest_reception": 50,
+          "targets": 27
+        },
+        "CHI Defense": {
+          "sacks": 3
+        },
+        "BUF Defense": {
+          "sacks": 5
+        },
+        "CHI Kicking": {
+          "fg_made": 0,
+          "fg_attempts": 1
+        },
+        "BUF Kicking": {
+          "fg_made": 2,
+          "fg_attempts": 2
+        }
+      }
+    }
+  ]
+}
