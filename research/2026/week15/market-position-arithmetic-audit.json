@@ -1,0 +1,983 @@
+{
+  "date": "2026-12-21",
+  "status": "archived_values_arithmetic_only",
+  "columns": [
+    "position_provisional",
+    "market",
+    "direction",
+    "threshold",
+    "actual_archived"
+  ],
+  "groups": {
+    "BAL-PIT": [
+      [
+        "WR",
+        "receptions",
+        "U",
+        4.5,
+        6
+      ],
+      [
+        "RB",
+        "rushing yards",
+        "U",
+        68.5,
+        19
+      ],
+      [
+        "TE",
+        "receiving yards",
+        "U",
+        29.5,
+        23
+      ],
+      [
+        "WR",
+        "receptions",
+        "U",
+        3.5,
+        0
+      ],
+      [
+        "WR",
+        "receiving yards",
+        "O",
+        69.5,
+        44
+      ],
+      [
+        "TE",
+        "receiving yards",
+        "O",
+        24.5,
+        42
+      ],
+      [
+        "RB",
+        "receptions",
+        "O",
+        2.5,
+        6
+      ],
+      [
+        "QB",
+        "interceptions",
+        "O",
+        0.5,
+        1
+      ],
+      [
+        "RB",
+        "rushing yards",
+        "U",
+        28.5,
+        38
+      ],
+      [
+        "WR",
+        "receptions",
+        "U",
+        3.5,
+        6
+      ],
+      [
+        "WR",
+        "receiving yards",
+        "O",
+        49.5,
+        67
+      ],
+      [
+        "RB",
+        "longest rush",
+        "U",
+        14.5,
+        12
+      ]
+    ],
+    "DEN-LV": [
+      [
+        "QB",
+        "rushing yards",
+        "U",
+        8.5,
+        0
+      ],
+      [
+        "RB",
+        "receiving yards",
+        "O",
+        28.5,
+        86
+      ],
+      [
+        "K",
+        "field goals made",
+        "U",
+        2.5,
+        1
+      ],
+      [
+        "RB",
+        "receiving yards",
+        "O",
+        28.5,
+        39
+      ],
+      [
+        "RB",
+        "longest rush",
+        "U",
+        13.5,
+        10
+      ],
+      [
+        "RB",
+        "receptions",
+        "O",
+        3.5,
+        4
+      ],
+      [
+        "WR",
+        "longest reception",
+        "O",
+        19.5,
+        7
+      ],
+      [
+        "WR",
+        "receptions",
+        "O",
+        3.5,
+        7
+      ],
+      [
+        "TE",
+        "receiving yards",
+        "U",
+        39.5,
+        18
+      ],
+      [
+        "QB",
+        "interceptions",
+        "U",
+        0.5,
+        1
+      ],
+      [
+        "Unknown",
+        "rushing attempts",
+        "O",
+        7.5,
+        12
+      ],
+      [
+        "QB",
+        "completions",
+        "U",
+        17.5,
+        17
+      ]
+    ],
+    "IND-TEN": [
+      [
+        "WR",
+        "receptions",
+        "U",
+        2.5,
+        2
+      ],
+      [
+        "WR",
+        "receptions",
+        "U",
+        1.5,
+        1
+      ],
+      [
+        "TE",
+        "receiving yards",
+        "U",
+        9.5,
+        9
+      ],
+      [
+        "RB",
+        "combined yards",
+        "O",
+        102.5,
+        46
+      ],
+      [
+        "WR",
+        "receiving yards",
+        "U",
+        30.5,
+        12
+      ],
+      [
+        "WR",
+        "receptions",
+        "O",
+        5.5,
+        3
+      ],
+      [
+        "RB",
+        "receptions",
+        "O",
+        2.5,
+        5
+      ],
+      [
+        "QB",
+        "passing TDs",
+        "O",
+        1.5,
+        2
+      ],
+      [
+        "K",
+        "field goals made",
+        "O",
+        1.5,
+        0
+      ],
+      [
+        "WR",
+        "receiving yards",
+        "U",
+        27.5,
+        66
+      ],
+      [
+        "QB",
+        "rushing yards",
+        "O",
+        48.5,
+        46
+      ],
+      [
+        "RB",
+        "rushing attempts",
+        "O",
+        19.5,
+        25
+      ]
+    ],
+    "DET-MIN": [
+      [
+        "WR",
+        "longest reception",
+        "O",
+        18.5,
+        42
+      ],
+      [
+        "K",
+        "field goals made",
+        "U",
+        2.5,
+        2
+      ],
+      [
+        "WR",
+        "receiving yards",
+        "O",
+        69.5,
+        54
+      ],
+      [
+        "WR",
+        "receptions",
+        "O",
+        4.5,
+        3
+      ],
+      [
+        "RB",
+        "receiving yards",
+        "O",
+        9.5,
+        21
+      ],
+      [
+        "QB",
+        "completions",
+        "U",
+        24.5,
+        19
+      ],
+      [
+        "RB",
+        "rushing attempts",
+        "O",
+        10.5,
+        8
+      ],
+      [
+        "QB",
+        "interceptions",
+        "O",
+        0.5,
+        2
+      ],
+      [
+        "WR",
+        "receptions",
+        "O",
+        6.5,
+        8
+      ],
+      [
+        "RB",
+        "rushing attempts",
+        "O",
+        15.5,
+        26
+      ],
+      [
+        "TE",
+        "receptions",
+        "O",
+        2.5,
+        5
+      ],
+      [
+        "K",
+        "field goals made",
+        "U",
+        2.5,
+        1
+      ]
+    ],
+    "ATL-WAS": [
+      [
+        "WR",
+        "receptions",
+        "O",
+        4.5,
+        0
+      ],
+      [
+        "WR",
+        "receptions",
+        "O",
+        2.5,
+        5
+      ],
+      [
+        "WR",
+        "receiving yards",
+        "O",
+        64.5,
+        0
+      ],
+      [
+        "RB",
+        "rushing attempts",
+        "O",
+        10.5,
+        12
+      ],
+      [
+        "WR",
+        "receptions",
+        "U",
+        3.5,
+        4
+      ],
+      [
+        "RB",
+        "receptions",
+        "O",
+        2.5,
+        3
+      ],
+      [
+        "RB",
+        "rushing attempts",
+        "U",
+        7.5,
+        5
+      ],
+      [
+        "WR",
+        "receiving yards",
+        "U",
+        69.5,
+        74
+      ],
+      [
+        "QB",
+        "passing yards",
+        "U",
+        249.5,
+        192
+      ],
+      [
+        "K",
+        "field goals made",
+        "O",
+        1.5,
+        0
+      ],
+      [
+        "RB",
+        "receiving yards",
+        "A",
+        30,
+        37
+      ],
+      [
+        "TE",
+        "receptions",
+        "O",
+        2.5,
+        6
+      ]
+    ],
+    "CIN-CAR": [
+      [
+        "DEF",
+        "sacks",
+        "O",
+        0.75,
+        0
+      ],
+      [
+        "RB",
+        "receiving yards",
+        "O",
+        28.5,
+        3
+      ],
+      [
+        "WR",
+        "receptions",
+        "O",
+        4.5,
+        5
+      ],
+      [
+        "RB",
+        "rushing attempts",
+        "O",
+        18.5,
+        19
+      ],
+      [
+        "QB",
+        "passing attempts",
+        "U",
+        34.5,
+        31
+      ],
+      [
+        "RB",
+        "rushing yards",
+        "O",
+        83.5,
+        100
+      ],
+      [
+        "QB",
+        "interceptions",
+        "U",
+        0.5,
+        0
+      ],
+      [
+        "QB",
+        "rushing yards",
+        "U",
+        4.5,
+        9
+      ],
+      [
+        "QB",
+        "completions",
+        "O",
+        21.5,
+        23
+      ],
+      [
+        "TE",
+        "receptions",
+        "O",
+        3.5,
+        6
+      ],
+      [
+        "WR",
+        "longest reception",
+        "O",
+        23.5,
+        12
+      ],
+      [
+        "RB",
+        "rushing yards",
+        "O",
+        12.5,
+        45
+      ]
+    ],
+    "MIA-GB": [
+      [
+        "WR",
+        "longest reception",
+        "O",
+        29.5,
+        13
+      ],
+      [
+        "QB",
+        "passing attempts",
+        "U",
+        32.5,
+        31
+      ],
+      [
+        "RB",
+        "receiving yards",
+        "U",
+        18.5,
+        23
+      ],
+      [
+        "DEF",
+        "sacks",
+        "O",
+        0.5,
+        0
+      ],
+      [
+        "QB",
+        "interceptions",
+        "O",
+        0.5,
+        0
+      ],
+      [
+        "DEF",
+        "sacks",
+        "U",
+        0.5,
+        2
+      ],
+      [
+        "WR",
+        "anytime TD",
+        "Y",
+        null,
+        1
+      ],
+      [
+        "RB",
+        "longest rush",
+        "U",
+        15.5,
+        20
+      ],
+      [
+        "K",
+        "field goals made",
+        "O",
+        1.5,
+        0
+      ],
+      [
+        "K",
+        "field goals made",
+        "O",
+        1.5,
+        0
+      ],
+      [
+        "QB",
+        "interceptions",
+        "H",
+        0.5,
+        0
+      ],
+      [
+        "DEF",
+        "sacks",
+        "O",
+        0.5,
+        0
+      ]
+    ],
+    "JAX-HOU": [
+      [
+        "WR",
+        "receiving yards",
+        "O",
+        29.5,
+        0
+      ],
+      [
+        "WR",
+        "receiving yards",
+        "O",
+        12.5,
+        25
+      ],
+      [
+        "WR",
+        "receptions",
+        "O",
+        2.5,
+        5
+      ],
+      [
+        "WR",
+        "receiving yards",
+        "O",
+        63.5,
+        37
+      ],
+      [
+        "WR",
+        "receiving yards",
+        "U",
+        19.5,
+        0
+      ],
+      [
+        "WR",
+        "receiving yards",
+        "U",
+        31.5,
+        68
+      ],
+      [
+        "TE",
+        "receiving yards",
+        "U",
+        23.5,
+        20
+      ],
+      [
+        "K",
+        "field goals made",
+        "O",
+        1.5,
+        3
+      ],
+      [
+        "DEF",
+        "sacks",
+        "U",
+        0.5,
+        0
+      ],
+      [
+        "QB",
+        "passing attempts",
+        "O",
+        35.5,
+        45
+      ],
+      [
+        "QB",
+        "interceptions",
+        "O",
+        0.5,
+        2
+      ],
+      [
+        "RB",
+        "receiving yards",
+        "O",
+        11.5,
+        -1
+      ]
+    ],
+    "NO-TB": [
+      [
+        "QB",
+        "passing yards",
+        "O",
+        227.5,
+        167
+      ],
+      [
+        "WR",
+        "receptions",
+        "U",
+        3.5,
+        4
+      ],
+      [
+        "WR",
+        "receptions",
+        "O",
+        2.5,
+        0
+      ],
+      [
+        "WR",
+        "receiving yards",
+        "H",
+        69.5,
+        104
+      ],
+      [
+        "RB",
+        "receptions",
+        "O",
+        1.5,
+        3
+      ],
+      [
+        "RB",
+        "receptions",
+        "U",
+        0.5,
+        2
+      ],
+      [
+        "WR",
+        "receiving yards",
+        "U",
+        46.5,
+        21
+      ],
+      [
+        "RB",
+        "rushing attempts",
+        "O",
+        17.5,
+        21
+      ],
+      [
+        "QB",
+        "passing TDs",
+        "O",
+        1.5,
+        0
+      ],
+      [
+        "QB",
+        "passing yards",
+        "O",
+        208.5,
+        241
+      ],
+      [
+        "RB",
+        "receiving yards",
+        "O",
+        12.5,
+        35
+      ],
+      [
+        "RB",
+        "rushing attempts",
+        "O",
+        13.5,
+        13
+      ]
+    ]
+  },
+  "market": {
+    "receptions": {
+      "hit": 16,
+      "miss": 9,
+      "held": 0
+    },
+    "rushing yards": {
+      "hit": 4,
+      "miss": 3,
+      "held": 0
+    },
+    "receiving yards": {
+      "hit": 15,
+      "miss": 11,
+      "held": 1
+    },
+    "interceptions": {
+      "hit": 4,
+      "miss": 2,
+      "held": 1
+    },
+    "longest rush": {
+      "hit": 2,
+      "miss": 1,
+      "held": 0
+    },
+    "field goals made": {
+      "hit": 4,
+      "miss": 4,
+      "held": 0
+    },
+    "longest reception": {
+      "hit": 1,
+      "miss": 3,
+      "held": 0
+    },
+    "rushing attempts": {
+      "hit": 7,
+      "miss": 2,
+      "held": 0
+    },
+    "completions": {
+      "hit": 3,
+      "miss": 0,
+      "held": 0
+    },
+    "combined yards": {
+      "hit": 0,
+      "miss": 1,
+      "held": 0
+    },
+    "passing TDs": {
+      "hit": 1,
+      "miss": 1,
+      "held": 0
+    },
+    "passing yards": {
+      "hit": 2,
+      "miss": 1,
+      "held": 0
+    },
+    "sacks": {
+      "hit": 1,
+      "miss": 4,
+      "held": 0
+    },
+    "passing attempts": {
+      "hit": 3,
+      "miss": 0,
+      "held": 0
+    },
+    "anytime TD": {
+      "hit": 1,
+      "miss": 0,
+      "held": 0
+    }
+  },
+  "pos": {
+    "WR": {
+      "hit": 15,
+      "miss": 19,
+      "held": 1
+    },
+    "RB": {
+      "hit": 21,
+      "miss": 9,
+      "held": 0
+    },
+    "TE": {
+      "hit": 8,
+      "miss": 0,
+      "held": 0
+    },
+    "QB": {
+      "hit": 14,
+      "miss": 6,
+      "held": 1
+    },
+    "K": {
+      "hit": 4,
+      "miss": 4,
+      "held": 0
+    },
+    "Unknown": {
+      "hit": 1,
+      "miss": 0,
+      "held": 0
+    },
+    "DEF": {
+      "hit": 1,
+      "miss": 4,
+      "held": 0
+    }
+  },
+  "direction": {
+    "U": {
+      "hit": 25,
+      "miss": 14,
+      "held": 0
+    },
+    "O": {
+      "hit": 37,
+      "miss": 28,
+      "held": 0
+    },
+    "A": {
+      "hit": 1,
+      "miss": 0,
+      "held": 0
+    },
+    "Y": {
+      "hit": 1,
+      "miss": 0,
+      "held": 0
+    },
+    "H": {
+      "hit": 0,
+      "miss": 0,
+      "held": 2
+    }
+  },
+  "games": {
+    "BAL-PIT": {
+      "hit": 8,
+      "miss": 4,
+      "held": 0
+    },
+    "DEN-LV": {
+      "hit": 10,
+      "miss": 2,
+      "held": 0
+    },
+    "IND-TEN": {
+      "hit": 7,
+      "miss": 5,
+      "held": 0
+    },
+    "DET-MIN": {
+      "hit": 9,
+      "miss": 3,
+      "held": 0
+    },
+    "ATL-WAS": {
+      "hit": 7,
+      "miss": 5,
+      "held": 0
+    },
+    "CIN-CAR": {
+      "hit": 8,
+      "miss": 4,
+      "held": 0
+    },
+    "MIA-GB": {
+      "hit": 2,
+      "miss": 9,
+      "held": 1
+    },
+    "JAX-HOU": {
+      "hit": 8,
+      "miss": 4,
+      "held": 0
+    },
+    "NO-TB": {
+      "hit": 5,
+      "miss": 6,
+      "held": 1
+    }
+  },
+  "caveats": [
+    "JAX-HOU five receiving markets inferred or recovered via summaries, not authenticated",
+    "Position labels inferred from names and market; Washington identity unresolved",
+    "Two conflicting sides held",
+    "All source actuals inherited; no independent validation or sportsbook settlement",
+    "Rank ordering follows archived comparison records, not necessarily original ranking"
+  ],
+  "weights_changed": false
+}
