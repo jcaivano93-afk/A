@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-21",
+  "matchup": "BAL-PIT",
+  "status": "partial_independent_crosscheck",
+  "individual_rows": [
+    [
+      "BAL",
+      "JAX",
+      9,
+      "Bhayshul Tuten",
+      12,
+      29
+    ],
+    [
+      "PIT",
+      "JAX",
+      14,
+      "Bhayshul Tuten",
+      20,
+      79
+    ],
+    [
+      "PIT",
+      "JAX",
+      14,
+      "J.K. Dobbins",
+      9,
+      47
+    ],
+    [
+      "BAL",
+      "HOU",
+      12,
+      "Woody Marks",
+      7,
+      13
+    ],
+    [
+      "PIT",
+      "HOU",
+      13,
+      "Woody Marks",
+      10,
+      45
+    ]
+  ],
+  "columns": [
+    "defense",
+    "opponent",
+    "week",
+    "player",
+    "carries",
+    "rush_yards"
+  ],
+  "PIT_JAX_receiving": {
+    "targets": 2,
+    "receptions": 1,
+    "yards": 11,
+    "players": [
+      [
+        "Bhayshul Tuten",
+        1,
+        0,
+        0
+      ],
+      [
+        "J.K. Dobbins",
+        0,
+        0,
+        0
+      ],
+      [
+        "LeQuint Allen Jr.",
+        1,
+        1,
+        11
+      ]
+    ]
+  },
+  "sources": [
+    "https://fantasydata.com/nfl/boxscore/19662-pittsburgh-steelers-vs-jacksonville-jaguars-week-14-2026",
+    "https://www.footballdb.com/games/boxscore/jacksonville-jaguars-vs-baltimore-ravens-2026110501",
+    "https://www.footballdb.com/games/boxscore/houston-texans-vs-pittsburgh-steelers-2026120612",
+    "https://www.houstontexans.com/gameday/2026/week-12-texans-vs-ravens/box-score",
+    "https://www.jaguars.com/news/game-report-2026-week-14-jaguars-27-steelers-9",
+    "https://www.steelers.com/news/steelers-fall-to-jaguars-27-9",
+    "https://www.reuters.com/sports/jaguars-rb-bhayshul-tuten-not-spotted-practice--flm-2026-11-03/",
+    "https://www.bigcatcountry.com/jacksonville-jaguars-news/92622/jags-steelers-nfl-inactives-bhayshul-tuten-chris-rodriguez"
+  ],
+  "limitations": [
+    "Only PIT-JAX complete RB target aggregate crosschecked in this pass",
+    "Other nine target aggregates remain unknown",
+    "Football Database full-page access errors",
+    "Historical personnel differences prevent causal attribution",
+    "No engine changes"
+  ],
+  "weights_changed": false
+}
