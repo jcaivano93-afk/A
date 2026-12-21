@@ -1,0 +1,32 @@
+{
+  "matchup": "CLE-NYG",
+  "status": "partial_conversation_summary",
+  "shortlist_timestamp": "2026-12-20T15:08:11Z",
+  "shortlist_count": 15,
+  "final_ranked_12": null,
+  "recaps": [
+    {
+      "timestamp": "2026-12-20T17:55:03Z",
+      "player": "Cam Skattebo",
+      "market": "anytime TD",
+      "side": "yes"
+    },
+    {
+      "timestamp": "2026-12-20T17:56:41Z",
+      "player": "K.C. Concepcion",
+      "market": "receiving yards",
+      "side": "over",
+      "threshold": 45.5
+    },
+    {
+      "timestamp": "2026-12-20T17:59:02Z",
+      "player": "Cam Skattebo",
+      "market": "rushing yards",
+      "side": "over",
+      "threshold": 49.5
+    }
+  ],
+  "provenance": "Personal context search returned prior assistant output summaries, not full transcript. Recap timestamps after scheduled 13:00 ET kickoff must not be assumed pregame without kickoff verification.",
+  "grading_eligible": false,
+  "postgame_results": null
+}
