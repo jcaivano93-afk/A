@@ -1,0 +1,113 @@
+{
+  "matchup": "ATL-WAS",
+  "source_timestamp": "2026-12-20T16:38:09Z",
+  "source_type": "personal context prior assistant output summary c0",
+  "status": "reported_ranked_list_not_authenticated_not_frozen",
+  "picks": [
+    {
+      "rank": 1,
+      "player": "Drake London",
+      "market": "receptions",
+      "side": "over",
+      "threshold": 4.5
+    },
+    {
+      "rank": 2,
+      "player": "Stefon Diggs",
+      "market": "receptions",
+      "side": "over",
+      "threshold": 2.5
+    },
+    {
+      "rank": 3,
+      "player": "Drake London",
+      "market": "receiving yards",
+      "side": "over",
+      "threshold": 64.5
+    },
+    {
+      "rank": 4,
+      "player": "Jacory Croskey-Merritt",
+      "market": "rushing attempts",
+      "side": "over",
+      "threshold": 10.5
+    },
+    {
+      "rank": 5,
+      "player": "Jahan Dotson",
+      "market": "receptions",
+      "side": "under",
+      "threshold": 3.5
+    },
+    {
+      "rank": 6,
+      "player": "Bijan Robinson",
+      "market": "receptions",
+      "side": "over",
+      "threshold": 2.5
+    },
+    {
+      "rank": 7,
+      "player": "Austin Ekeler",
+      "market": "rushing attempts",
+      "side": "under",
+      "threshold": 7.5
+    },
+    {
+      "rank": 8,
+      "player": "Stefon Diggs",
+      "market": "receiving yards",
+      "side": "under",
+      "threshold": 69.5
+    },
+    {
+      "rank": 9,
+      "player": "Jayden Daniels",
+      "market": "passing yards",
+      "side": "under",
+      "threshold": 249.5
+    },
+    {
+      "rank": 10,
+      "player": "Drew Stevens",
+      "market": "field goals made",
+      "side": "over",
+      "threshold": 1.5
+    },
+    {
+      "rank": 11,
+      "player": "Bijan Robinson",
+      "market": "receiving yards",
+      "side": "at_least",
+      "threshold": 30
+    },
+    {
+      "rank": 12,
+      "player": "Kyle Pitts",
+      "market": "receptions",
+      "side": "over",
+      "threshold": 2.5
+    }
+  ],
+  "supporting_research": {
+    "timestamp": "2026-12-20T14:25:42Z",
+    "players": [
+      "Okonkwo",
+      "Daniels",
+      "Croskey-Merritt",
+      "Ekeler"
+    ],
+    "raw_logs": null
+  },
+  "separate_recap": {
+    "timestamp": "2026-12-20T17:59:02Z",
+    "player": "Bijan Robinson",
+    "market": "rushing yards",
+    "side": "over",
+    "threshold": 82.5,
+    "not_part_of_ranked_list": true
+  },
+  "provenance_conflict": "Other search results did not locate verbatim transcript; attached checkpoint says ranked 12 pending and no predictions frozen. Preserve both observations.",
+  "grading_eligible": false,
+  "postgame_results": null
+}
