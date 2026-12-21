@@ -1,0 +1,304 @@
+{
+  "matchup": "ATL-WAS",
+  "date": "2026-12-20",
+  "sources": [
+    "https://www.atlantafalcons.com/game-day/2026/reg-week15/falcons-at-commanders/",
+    "https://www.footballdb.com/games/boxscore/atlanta-falcons-vs-washington-commanders-2026122007",
+    "https://espntoday.pages.dev/nfl/boxscore/_/gameId/401873127"
+  ],
+  "score": {
+    "ATL": 22,
+    "WAS": 21
+  },
+  "passing_columns": [
+    "player",
+    "comp",
+    "att",
+    "yards",
+    "TD",
+    "INT",
+    "sacks"
+  ],
+  "passing": [
+    [
+      "Dalton",
+      24,
+      37,
+      309,
+      3,
+      1,
+      2
+    ],
+    [
+      "Daniels",
+      15,
+      22,
+      192,
+      2,
+      2,
+      2
+    ],
+    [
+      "Mariota",
+      1,
+      2,
+      23,
+      0,
+      0,
+      0
+    ]
+  ],
+  "rushing_columns": [
+    "player",
+    "att",
+    "yards",
+    "longest"
+  ],
+  "rushing": [
+    [
+      "Bijan Robinson",
+      23,
+      68,
+      7
+    ],
+    [
+      "Brian Robinson",
+      11,
+      36,
+      13
+    ],
+    [
+      "Croskey-Merritt",
+      12,
+      34,
+      8
+    ],
+    [
+      "Ekeler",
+      5,
+      25,
+      8
+    ],
+    [
+      "Dalton",
+      2,
+      -1,
+      0
+    ],
+    [
+      "Daniels",
+      6,
+      21,
+      7
+    ]
+  ],
+  "receiving_columns": [
+    "player",
+    "targets",
+    "rec",
+    "yards",
+    "longest"
+  ],
+  "receiving": [
+    [
+      "Branch",
+      4,
+      3,
+      81,
+      42
+    ],
+    [
+      "Dotson",
+      7,
+      4,
+      80,
+      38
+    ],
+    [
+      "Pitts",
+      8,
+      6,
+      57,
+      14
+    ],
+    [
+      "Blair",
+      4,
+      2,
+      13,
+      7
+    ],
+    [
+      "London",
+      1,
+      0,
+      0,
+      null
+    ],
+    [
+      "Bijan Robinson",
+      3,
+      3,
+      37,
+      17
+    ],
+    [
+      "Brian Robinson",
+      3,
+      2,
+      12,
+      7
+    ],
+    [
+      "Diggs",
+      6,
+      5,
+      74,
+      25
+    ],
+    [
+      "Antonio Williams",
+      5,
+      4,
+      46,
+      21
+    ],
+    [
+      "Burks",
+      4,
+      3,
+      44,
+      23
+    ],
+    [
+      "Okonkwo",
+      2,
+      1,
+      9,
+      9
+    ]
+  ],
+  "kicking": {
+    "ATL": [
+      0,
+      0
+    ],
+    "WAS": [
+      0,
+      1
+    ]
+  },
+  "team_sacks": {
+    "ATL": 2,
+    "WAS": 2
+  },
+  "comparison": {
+    "columns": [
+      "player",
+      "market",
+      "side",
+      "threshold",
+      "actual"
+    ],
+    "rows": [
+      [
+        "London",
+        "rec",
+        "over",
+        4.5,
+        0
+      ],
+      [
+        "Diggs",
+        "rec",
+        "over",
+        2.5,
+        5
+      ],
+      [
+        "London",
+        "recyd",
+        "over",
+        64.5,
+        0
+      ],
+      [
+        "Croskey-Merritt",
+        "rushatt",
+        "over",
+        10.5,
+        12
+      ],
+      [
+        "Dotson",
+        "rec",
+        "under",
+        3.5,
+        4
+      ],
+      [
+        "Bijan",
+        "rec",
+        "over",
+        2.5,
+        3
+      ],
+      [
+        "Ekeler",
+        "rushatt",
+        "under",
+        7.5,
+        5
+      ],
+      [
+        "Diggs",
+        "recyd",
+        "under",
+        69.5,
+        74
+      ],
+      [
+        "Daniels",
+        "passyd",
+        "under",
+        249.5,
+        192
+      ],
+      [
+        "Stevens",
+        "FGM",
+        "over",
+        1.5,
+        0
+      ],
+      [
+        "Bijan",
+        "recyd",
+        "at_least",
+        30,
+        37
+      ],
+      [
+        "Pitts",
+        "rec",
+        "over",
+        2.5,
+        6
+      ]
+    ],
+    "hits": 7,
+    "misses": 5,
+    "authenticated_grading": null,
+    "rule": "strict > or <; at_least >=; no rounding",
+    "original_provenance": "reported list not authenticated"
+  },
+  "holds": [
+    "individual sacks",
+    "snap counts",
+    "weather",
+    "injury timing",
+    "sportsbook settlement",
+    "original pregame authentication"
+  ],
+  "weights_changed": false
+}
