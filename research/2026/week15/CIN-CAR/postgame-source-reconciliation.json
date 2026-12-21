@@ -1,0 +1,63 @@
+{
+  "matchup": "CIN-CAR",
+  "retrieved_date": "2026-12-21",
+  "sources": [
+    "https://www.bengals.com/game-day/2026/regular-season/week-15-panthers/box-score",
+    "https://www.pro-football-reference.com/boxscores/202612200car.htm",
+    "https://www.rotowire.com/football/box-score/panthers-vs-bengals-2026-12-20-2978701",
+    "https://www.bengals.com/news/bengals-panthers-recap-postgame-notes-quotes-stats-week-15-2026"
+  ],
+  "confirmed": {
+    "score": {
+      "CIN": 20,
+      "CAR": 45
+    },
+    "qb_sacks_taken": [
+      [
+        "Joe Burrow",
+        37,
+        1
+      ],
+      [
+        "Joe Flacco",
+        3,
+        0
+      ],
+      [
+        "Bryce Young",
+        31,
+        0
+      ],
+      [
+        "Kenny Pickett",
+        1,
+        1
+      ]
+    ]
+  },
+  "conflicts": [
+    {
+      "field": "final score",
+      "source": "Bengals recap quick facts",
+      "reported": {
+        "CIN": 45,
+        "CAR": 20
+      },
+      "resolution": "Official box score and independent sources agree CIN 20 CAR 45"
+    }
+  ],
+  "unknown": [
+    "individual Cincinnati sack attribution",
+    "complete snap counts",
+    "injuries"
+  ],
+  "statistical_comparison": {
+    "hits": 8,
+    "misses": 3,
+    "held": 1,
+    "original_prediction_provenance": "unverified"
+  },
+  "status": "partial_results_reconciled_open_items_held",
+  "grading_eligible": false,
+  "weights_changed": false
+}
