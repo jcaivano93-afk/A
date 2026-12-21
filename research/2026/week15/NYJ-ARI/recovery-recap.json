@@ -1,0 +1,48 @@
+{
+  "matchup": "NYJ-ARI",
+  "status": "retrospective_recap_not_authenticated_pregame",
+  "source_timestamp": "2026-12-21T06:54:48Z",
+  "source": "prior assistant recap located by conversation search",
+  "candidates": [
+    [
+      "Jason Sanders",
+      "field goals made",
+      "over",
+      1.5
+    ],
+    [
+      "Garrett Wilson",
+      "receptions",
+      "over",
+      3.5
+    ],
+    [
+      "Breece Hall",
+      "longest rush",
+      "under",
+      13.5
+    ],
+    [
+      "Geno Smith",
+      "interceptions",
+      "under",
+      0.5
+    ],
+    [
+      "Breece Hall",
+      "receptions",
+      "over",
+      2.5
+    ],
+    [
+      "Trey McBride",
+      "anytime touchdown",
+      "yes",
+      null
+    ]
+  ],
+  "original_ranked_12": null,
+  "grading_eligible": false,
+  "postgame_results": null,
+  "reason": "Saved pregame checkpoint explicitly marks ranked 12 pending; targeted search did not locate original list."
+}
