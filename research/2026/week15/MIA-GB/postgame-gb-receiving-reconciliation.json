@@ -1,0 +1,114 @@
+{
+  "matchup": "MIA-GB",
+  "retrieved_date": "2026-12-21",
+  "sources": [
+    "https://www.footballdb.com/games/boxscore/miami-dolphins-vs-green-bay-packers-2026122001",
+    "https://www.pro-football-reference.com/boxscores/202612200gnb.htm",
+    "https://www.packers.com/news/in-game-updates-week-15-dolphins-2026"
+  ],
+  "columns": [
+    "player",
+    "targets",
+    "receptions",
+    "yards",
+    "longest",
+    "TD"
+  ],
+  "receiving": [
+    [
+      "Christian Watson",
+      11,
+      6,
+      56,
+      14,
+      1
+    ],
+    [
+      "Savion Williams",
+      6,
+      5,
+      62,
+      24,
+      0
+    ],
+    [
+      "Matthew Golden",
+      5,
+      4,
+      38,
+      13,
+      0
+    ],
+    [
+      "Chris Brooks",
+      3,
+      3,
+      29,
+      11,
+      1
+    ],
+    [
+      "Jonnu Smith",
+      2,
+      2,
+      13,
+      8,
+      0
+    ],
+    [
+      "Josh Jacobs",
+      2,
+      1,
+      23,
+      23,
+      0
+    ],
+    [
+      "Bo Melton",
+      1,
+      1,
+      5,
+      5,
+      0
+    ],
+    [
+      "Kaleb Johnson",
+      2,
+      0,
+      0,
+      null,
+      0
+    ]
+  ],
+  "comparison": {
+    "new_misses": [
+      {
+        "player": "Matthew Golden",
+        "market": "longest reception",
+        "side": "over",
+        "threshold": 29.5,
+        "actual": 13
+      },
+      {
+        "player": "Josh Jacobs",
+        "market": "receiving yards",
+        "side": "under",
+        "threshold": 18.5,
+        "actual": 23
+      }
+    ],
+    "cumulative_reported": {
+      "hits": 2,
+      "misses": 8,
+      "held": 2
+    },
+    "original_prediction_provenance": "unverified",
+    "official_grading": null
+  },
+  "missing": [
+    "Parsons sacks",
+    "Robinson full identity and sacks",
+    "snap counts"
+  ],
+  "weights_changed": false
+}
