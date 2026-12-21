@@ -1,0 +1,112 @@
+{
+  "season": 2026,
+  "week": 15,
+  "matchup": "DET-MIN",
+  "recovered_date": "2026-12-21",
+  "source_timestamp": "2026-12-20T21:24:57Z",
+  "status": "prior_assistant_conversation_excerpt_not_frozen",
+  "picks": [
+    {
+      "rank": 1,
+      "player": "Jameson Williams",
+      "market": "longest reception",
+      "side": "over",
+      "threshold": 18.5
+    },
+    {
+      "rank": 2,
+      "player": "Jake Bates",
+      "market": "field goals made",
+      "side": "under",
+      "threshold": 2.5
+    },
+    {
+      "rank": 3,
+      "player": "Justin Jefferson",
+      "market": "receiving yards",
+      "side": "over",
+      "threshold": 69.5
+    },
+    {
+      "rank": 4,
+      "player": "Amon-Ra St. Brown",
+      "market": "receptions",
+      "side": "over",
+      "threshold": 4.5
+    },
+    {
+      "rank": 5,
+      "player": "Aaron Jones",
+      "market": "receiving yards",
+      "side": "over",
+      "threshold": 9.5
+    },
+    {
+      "rank": 6,
+      "player": "Jared Goff",
+      "market": "completions",
+      "side": "under",
+      "threshold": 24.5
+    },
+    {
+      "rank": 7,
+      "player": "Jordan Mason",
+      "market": "rushing attempts",
+      "side": "over",
+      "threshold": 10.5
+    },
+    {
+      "rank": 8,
+      "player": "Kirk Cousins",
+      "market": "interceptions",
+      "side": "over",
+      "threshold": 0.5
+    },
+    {
+      "rank": 9,
+      "player": "Justin Jefferson",
+      "market": "receptions",
+      "side": "over",
+      "threshold": 6.5
+    },
+    {
+      "rank": 10,
+      "player": "Jahmyr Gibbs",
+      "market": "rushing attempts",
+      "side": "over",
+      "threshold": 15.5
+    },
+    {
+      "rank": 11,
+      "player": "Sam LaPorta",
+      "market": "receptions",
+      "side": "over",
+      "threshold": 2.5
+    },
+    {
+      "rank": 12,
+      "player": "Will Reichard",
+      "market": "field goals made",
+      "side": "under",
+      "threshold": 2.5
+    }
+  ],
+  "support": {
+    "Williams": {
+      "last5": "5/5",
+      "season": "12/13"
+    },
+    "Bates": {
+      "last5": "5/5",
+      "season": null
+    }
+  },
+  "missing": [
+    "raw logs",
+    "opponent allowances",
+    "full position audits",
+    "verified lines",
+    "final availability"
+  ],
+  "postgame_results": null
+}
