@@ -1,0 +1,44 @@
+{
+  "season": 2026,
+  "targetWeek": 15,
+  "case": "NYJ Allen-Hall",
+  "status": "provisional_case_closed_with_verification_holds",
+  "archiveRefs": [
+    "3fe774e81903a668cf87cc0550d9691e6b4241f9",
+    "b034a256534502f5a9670371f46c31c375df9f63"
+  ],
+  "provenance": "Arithmetic independently recalculated from existing GitHub archive; external source claims and causal context carried forward from conversation, not independently verified in this pass.",
+  "earlier": {
+    "games": 3,
+    "allen": 32,
+    "hall": 46,
+    "halfbacks": 78,
+    "team": 85
+  },
+  "recent": {
+    "games": 2,
+    "allen": 29,
+    "hall": 22,
+    "halfbacks": 51,
+    "team": 59
+  },
+  "delta": 0.1583710407239819,
+  "hypotheses": [
+    "Separate team opportunity from individual carry share",
+    "Investigate injury replacement and persistence after return",
+    "Treat receiving opportunities separately",
+    "Evaluate opponent and blocking context without inferring causation"
+  ],
+  "holds": [
+    "complete offensive participation",
+    "independent team totals",
+    "historical source observation timestamps",
+    "exact final timestamps and canonical IDs",
+    "historical opponent front and blocking evidence",
+    "injury terminology conflict",
+    "original ranked Allen selection authentication"
+  ],
+  "adapterVerified": false,
+  "predictiveValueProven": false,
+  "modelWeightsChanged": false
+}
