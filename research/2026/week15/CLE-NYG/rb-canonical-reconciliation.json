@@ -1,0 +1,147 @@
+{
+  "date": "2026-12-21",
+  "matchup": "CLE-NYG",
+  "status": "provisionally_consolidated_shortlist_only",
+  "prior_records": [
+    "pregame-recovered.json",
+    "rb-workload-audit.json",
+    "rb-secondary-usage-audit.json",
+    "rb-allowance-crosscheck-01.json",
+    "rb-allowance-crosscheck-02.json",
+    "rb-target-personnel-crosscheck.json"
+  ],
+  "verified_week15": {
+    "source": "https://static.www.nfl.com/image/upload/v1797800871/gamecenter/ac6051b9-4feb-11f1-abca-2c54536568a9.pdf",
+    "page_index": 1,
+    "visual_verified": true,
+    "score": {
+      "CLE": 13,
+      "NYG": 21
+    },
+    "rows": [
+      [
+        "Dylan Sampson",
+        9,
+        48,
+        15,
+        3,
+        2,
+        14
+      ],
+      [
+        "Raheim Sanders",
+        11,
+        28,
+        10,
+        2,
+        2,
+        14
+      ],
+      [
+        "Cam Skattebo",
+        18,
+        117,
+        41,
+        1,
+        1,
+        5
+      ],
+      [
+        "Tyrone Tracy Jr.",
+        12,
+        52,
+        13,
+        1,
+        1,
+        9
+      ]
+    ],
+    "columns": [
+      "player",
+      "carries",
+      "rush_yards",
+      "longest",
+      "targets",
+      "receptions",
+      "receiving_yards"
+    ],
+    "Singletary": {
+      "game_participation": true,
+      "evidence": "special teams return listed; excluded from prop scope",
+      "offensive_snaps": null,
+      "settlement": "held"
+    }
+  },
+  "pregame_context": {
+    "NYG_week14": [
+      [
+        "Skattebo",
+        32,
+        0.48,
+        11
+      ],
+      [
+        "Tracy",
+        30,
+        0.45,
+        20
+      ],
+      [
+        "Singletary",
+        4,
+        0.06,
+        0
+      ]
+    ],
+    "NYG_columns": [
+      "player",
+      "snaps",
+      "share",
+      "routes"
+    ],
+    "Singletary_week13_share": 0.78,
+    "Sampson_week14": {
+      "snap_share": 0.5,
+      "rushing_work_share": 0.263,
+      "route_share": 0.556,
+      "target_share": 0.182,
+      "routes": 20,
+      "targets": 6
+    },
+    "Sanders_week14": {
+      "routes": 3,
+      "targets": 0
+    },
+    "CLE_blocking": "team Dec19 preview reported improving line cohesion; not quantitative grades",
+    "NYG_blocking": "Mauigoa and Hudson absences; replacement center and guard expected",
+    "CLE_defense": "Carson Schwesinger season-ending absence reported Dec18"
+  },
+  "source_urls": [
+    "https://www.fantasypros.com/2026/12/beyond-the-waiver-wire-fantasy-football-moves-to-make-week-15-2/",
+    "https://www.fantasypros.com/2026/12/the-primer-week-15-edition-2026-fantasy-football/2/",
+    "https://www.clevelandbrowns.com/news/how-will-the-browns-exercise-the-run-game-in-week-15-burning-questions",
+    "https://nypost.com/2026/12/18/sports/giants-debuting-injury-necessitated-shake-up-vs-browns/",
+    "https://www.giants.com/news/week-15-cleveland-browns-x-factors-shedeur-sanders-isaiah-likely-malik-nabers-tyrone-tracy-offensive-line"
+  ],
+  "shortlist_grade": {
+    "hits": 1,
+    "misses": 3,
+    "held": 1,
+    "ranked_metrics_eligible": false
+  },
+  "final_ranked_recovery": {
+    "status": "not_found",
+    "recovered_preliminary_timestamp": "2026-12-20T15:08:11Z",
+    "do_not_select_first_12": true
+  },
+  "holds": [
+    "Week15 individual offensive snap counts unavailable in retrieved sources",
+    "Singletary settlement rules",
+    "quantitative blocking grades",
+    "final timestamped ESPN availability",
+    "prior historical rows not independently reverified in this pass",
+    "final ranked 12 missing"
+  ],
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
