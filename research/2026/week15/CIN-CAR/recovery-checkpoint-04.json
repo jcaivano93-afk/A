@@ -1,0 +1,84 @@
+{
+  "matchup": "CIN-CAR",
+  "recovered_date": "2026-12-21",
+  "status": "prior_conversation_search_summary_not_full_transcript",
+  "source_checkpoints": [
+    {
+      "timestamp": "2026-12-20T07:07:33Z",
+      "description": "WR research tables reportedly included targets, receptions, receiving yards, longest receptions, recent averages and Carolina off-coverage target rates; numerical contents not returned"
+    },
+    {
+      "timestamp": "2026-12-20T07:11:28Z",
+      "group": "WR",
+      "fields": [
+        "player",
+        "receiving_yards_threshold",
+        "receptions_threshold",
+        "longest_reception_threshold"
+      ],
+      "rows": [
+        [
+          "Chase",
+          94.5,
+          7.5,
+          27.5
+        ],
+        [
+          "Higgins",
+          70.5,
+          4.5,
+          27.5
+        ],
+        [
+          "McMillan",
+          null,
+          4.5,
+          24.5
+        ],
+        [
+          "Coker",
+          null,
+          4.5,
+          23.5
+        ]
+      ]
+    },
+    {
+      "timestamp": "2026-12-20T07:11:53Z",
+      "group": "TE",
+      "fields": [
+        "player",
+        "receiving_yards_threshold",
+        "receptions_threshold"
+      ],
+      "rows": [
+        [
+          "Gesicki",
+          21.5,
+          1.5
+        ],
+        [
+          "Tremble",
+          42.5,
+          3.5
+        ],
+        [
+          "Endries",
+          9.5,
+          1.5
+        ],
+        [
+          "Evans",
+          18.5,
+          2.5
+        ]
+      ]
+    }
+  ],
+  "directions": null,
+  "hit_rates": null,
+  "ranked_picks": null,
+  "postgame_results": null,
+  "verified_sportsbook_lines": false,
+  "provenance_warning": "Search summaries of prior assistant outputs, not verbatim tables or independently authenticated statistics. Earlier archived records likewise require authentication before grading."
+}
