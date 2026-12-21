@@ -1,0 +1,161 @@
+{
+  "date": "2026-12-21",
+  "matchup": "CIN-CAR",
+  "status": "partial_independent_target_reconciliation",
+  "target_rows": {
+    "CIN": [
+      [
+        10,
+        "PIT",
+        {
+          "Jaylen Warren": 6,
+          "Rico Dowdle": 2,
+          "Lew Nichols": 1,
+          "Travis Homer": null
+        }
+      ],
+      [
+        11,
+        "WAS",
+        {
+          "Jacory Croskey-Merritt": 3,
+          "Austin Ekeler": 3,
+          "Rachaad White": 0
+        }
+      ],
+      [
+        12,
+        "NO",
+        {
+          "Travis Etienne": 5,
+          "Alvin Kamara": 2,
+          "Audric Estime": 0
+        }
+      ],
+      [
+        13,
+        "CLE",
+        {
+          "Quinshon Judkins": 3,
+          "Dylan Sampson": 2,
+          "Raheim Sanders": 0
+        }
+      ],
+      [
+        14,
+        "KC",
+        {
+          "Kenneth Walker": 4,
+          "Emmett Johnson": 0,
+          "Jaydn Ott": 0
+        }
+      ]
+    ],
+    "CAR": [
+      [
+        10,
+        "NO",
+        {
+          "Travis Etienne": 5,
+          "Alvin Kamara": 4,
+          "Audric Estime": 1
+        }
+      ],
+      [
+        11,
+        "BAL",
+        {
+          "Derrick Henry": 5,
+          "Justice Hill": 5,
+          "Rasheen Ali": 0
+        }
+      ],
+      [
+        12,
+        "TB",
+        {
+          "Bucky Irving": 2,
+          "Kenneth Gainwell": 4,
+          "Sean Tucker": 1
+        }
+      ],
+      [
+        13,
+        "MIN",
+        {
+          "Aaron Jones": 3,
+          "Jordan Mason": 2,
+          "DeeJay Dallas": 1
+        }
+      ],
+      [
+        14,
+        "NO",
+        {
+          "Travis Etienne": 3,
+          "Alvin Kamara": 1,
+          "Audric Estime": 0
+        }
+      ]
+    ]
+  },
+  "totals": {
+    "CIN": {
+      "known_minimum": 31,
+      "exact": null
+    },
+    "CAR": {
+      "listed_rows": 37
+    }
+  },
+  "conflicts": [
+    {
+      "player": "Lew Nichols",
+      "week": 10,
+      "preferred_receiving_yards": 2,
+      "alternate": 1,
+      "preferred_sources": [
+        "https://www.foxsports.com/nfl/week-10-pittsburgh-steelers-vs-cincinnati-bengals-nov-15-2026-game-boxscore-11087?tab=boxscore",
+        "https://www.footballdb.com/games/boxscore/pittsburgh-steelers-vs-cincinnati-bengals-2026111512"
+      ],
+      "alternate_source": "https://www.fsroundup.com/nfl/game/pittsburgh-steelers-at-cincinnati-bengals-2026-11-15"
+    }
+  ],
+  "sources": [
+    "https://fantasydata.com/nfl/boxscore/19617-cincinnati-bengals-vs-washington-commanders-week-11-2026",
+    "https://fantasydata.com/nfl/boxscore/19623-new-orleans-saints-vs-cincinnati-bengals-week-12-2026",
+    "https://fantasydata.com/nfl/boxscore/19637-cincinnati-bengals-vs-cleveland-browns-week-13-2026",
+    "https://fantasydata.com/nfl/boxscore/19658-kansas-city-chiefs-vs-cincinnati-bengals-week-14-2026",
+    "https://www.fsroundup.com/nfl/game/carolina-panthers-at-new-orleans-saints-2026-11-15",
+    "https://fantasydata.com/nfl/boxscore/19607-baltimore-ravens-vs-carolina-panthers-week-11-2026",
+    "https://fantasydata.com/nfl/boxscore/19633-carolina-panthers-vs-tampa-bay-buccaneers-week-12-2026",
+    "https://fantasydata.com/nfl/boxscore/19644-carolina-panthers-vs-minnesota-vikings-week-13-2026",
+    "https://fantasydata.com/nfl/boxscore/19650-new-orleans-saints-vs-carolina-panthers-week-14-2026"
+  ],
+  "personnel": {
+    "Lewis": {
+      "status": "active",
+      "report_time_ET": "12:32",
+      "source": "https://www.cbssports.com/fantasy/football/news/panthers-damien-lewis-cleared-to-face-cincinnati/"
+    },
+    "Ekwonu": "out",
+    "Lloyd": "out",
+    "Jones": "out",
+    "Perine": "active",
+    "Burks": "out",
+    "sources": [
+      "https://www.bengals.com/news/week-15-2026-injury-report-panthers-bengals",
+      "https://www.cincyjungle.com/cincinnati-bengals-news/208956/bengals-vs-panthers-inactives-samaje-perine-in-darren-waller-out",
+      "https://athlonsports.com/nfl/cincinnati-bengals-at-carolina-panthers-nfl-prediction-picks-odds-week15-2026"
+    ]
+  },
+  "holds": [
+    "Homer target count",
+    "complete official snap counts",
+    "ESPN timestamped final availability",
+    "independent roster completeness",
+    "original prediction authentication"
+  ],
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
