@@ -1,0 +1,51 @@
+{
+  "season": 2026,
+  "week": 15,
+  "matchup": "DAL-LAR",
+  "recovered_date": "2026-12-21",
+  "status": "partial_pregame_assistant_excerpt_not_frozen",
+  "audit_started": "2026-12-20T17:16:44Z",
+  "source_timestamp": "2026-12-20T17:22:53Z",
+  "source": "retrieved prior assistant conversation excerpt",
+  "ranked_picks": null,
+  "screening": [
+    {
+      "player": "Corum",
+      "market": "rushing attempts",
+      "side": "under",
+      "threshold": 19.5,
+      "rank": null
+    },
+    {
+      "player": "Javonte Williams",
+      "market": "longest rush",
+      "side": "under",
+      "threshold": 13.5,
+      "rank": null
+    },
+    {
+      "player": "Kyren Williams",
+      "market": "longest rush",
+      "side": "under",
+      "threshold": 12.5,
+      "rank": null
+    },
+    {
+      "player": "Javonte Williams",
+      "market": "rushing yards",
+      "side": "over",
+      "threshold": 61.5,
+      "rank": null
+    }
+  ],
+  "missing": [
+    "ranked 12",
+    "raw logs",
+    "opponent allowances",
+    "other position audits",
+    "source URLs",
+    "final availability",
+    "verified odds"
+  ],
+  "postgame_results": null
+}
