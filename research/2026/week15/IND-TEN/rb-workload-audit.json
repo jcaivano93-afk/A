@@ -1,0 +1,150 @@
+{
+  "date": "2026-12-21",
+  "matchup": "IND-TEN",
+  "status": "provisional_ranked_recovery_postgame_statistics_corroborated",
+  "prior_records": [
+    "pregame-recovered.json"
+  ],
+  "score": {
+    "IND": 14,
+    "TEN": 20
+  },
+  "columns": [
+    "player",
+    "carries",
+    "rush_yards",
+    "longest_rush",
+    "targets",
+    "receptions",
+    "receiving_yards"
+  ],
+  "rows": [
+    [
+      "Jonathan Taylor",
+      11,
+      16,
+      4,
+      5,
+      5,
+      30
+    ],
+    [
+      "Seth McGowan",
+      4,
+      55,
+      57,
+      0,
+      0,
+      0
+    ],
+    [
+      "Tony Pollard",
+      25,
+      143,
+      25,
+      4,
+      2,
+      15
+    ]
+  ],
+  "comparisons": [
+    [
+      4,
+      "Jonathan Taylor",
+      "combined yards",
+      "over",
+      102.5,
+      46,
+      "miss"
+    ],
+    [
+      7,
+      "Jonathan Taylor",
+      "receptions",
+      "over",
+      2.5,
+      5,
+      "hit"
+    ],
+    [
+      12,
+      "Tony Pollard",
+      "rushing attempts",
+      "over",
+      19.5,
+      25,
+      "hit"
+    ]
+  ],
+  "pregame": {
+    "injury_report_updated": "2026-12-18",
+    "practice": [
+      [
+        "Pollard",
+        "ankle",
+        "DNP",
+        "FP",
+        "FP",
+        "none"
+      ],
+      [
+        "McGowan",
+        "hamstring",
+        "DNP",
+        "FP",
+        "FP",
+        "none"
+      ],
+      [
+        "Latham",
+        "shoulder",
+        "DNP",
+        "LP",
+        "FP",
+        "questionable"
+      ],
+      [
+        "Moore",
+        "bicep",
+        "LP",
+        "LP",
+        "FP",
+        "none"
+      ],
+      [
+        "Franklin-Myers",
+        "back/foot",
+        "DNP",
+        "FP",
+        "FP",
+        "none"
+      ]
+    ],
+    "McGowan_active_confirmed": "2026-12-20T11:32:00-05:00",
+    "Taylor_previous_two_carries": [
+      21,
+      31
+    ],
+    "Taylor_previous_two_carries_source": "Dec16 reporting total 52 and Philadelphia 31; other 21 derived",
+    "kickoff": "2026-12-20T13:00:00-05:00"
+  },
+  "sources": [
+    "https://static.www.nfl.com/image/upload/v1797801471/gamecenter/ac605b63-4feb-11f1-abca-2c54536568a9.pdf#page=2",
+    "https://www.tennesseetitans.com/game-day/2026/reg-week15/colts-at-titans/box-score",
+    "https://www.tennesseetitans.com/news/week-15-injury-report-titans-vs-colts",
+    "https://www.colts.com/news/colts-announce-7-inactive-players-for-week-15-game-vs-tennessee-titans",
+    "https://sports.yahoo.com/nfl/articles/colts-running-back-vs-titans-220322849.html",
+    "https://www.tennesseetitans.com/news/game-inactives-week-15-titans-vs-colts"
+  ],
+  "holds": [
+    "gamebook screenshot attempted but failed; parsed individual stats agree with team boxscore",
+    "full roster RB2 Tennessee offensive participation unknown; no other Tennessee RB listed in rushing/receiving tables",
+    "historical last-five appearances",
+    "opponent allowances",
+    "blocking and weather",
+    "final timestamped ESPN availability",
+    "original pregame authentication and odds"
+  ],
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
