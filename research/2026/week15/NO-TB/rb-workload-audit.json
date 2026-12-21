@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-21",
+  "matchup": "NO-TB",
+  "status": "provisional_recovery_prior_response_not_independently_reverified",
+  "prior_records": [
+    "pregame-recovered.json"
+  ],
+  "columns": [
+    "player",
+    "carries",
+    "rush_yards",
+    "targets",
+    "receptions",
+    "receiving_yards"
+  ],
+  "rows": [
+    [
+      "Travis Etienne",
+      13,
+      46,
+      4,
+      3,
+      8
+    ],
+    [
+      "Audric Estime",
+      5,
+      57,
+      2,
+      2,
+      16
+    ],
+    [
+      "Alvin Kamara",
+      4,
+      6,
+      2,
+      1,
+      3
+    ],
+    [
+      "Sean Tucker",
+      21,
+      93,
+      2,
+      0,
+      0
+    ],
+    [
+      "Josh Williams",
+      2,
+      7,
+      5,
+      4,
+      35
+    ]
+  ],
+  "comparisons": [
+    [
+      5,
+      "Travis Etienne",
+      "receptions",
+      "over",
+      1.5,
+      3,
+      "hit"
+    ],
+    [
+      6,
+      "Audric Estime",
+      "receptions",
+      "under",
+      0.5,
+      2,
+      "miss"
+    ],
+    [
+      8,
+      "Sean Tucker",
+      "rushing attempts",
+      "over",
+      17.5,
+      21,
+      "hit"
+    ],
+    [
+      11,
+      "Josh Williams",
+      "receiving yards",
+      "over",
+      12.5,
+      35,
+      "hit"
+    ],
+    [
+      12,
+      "Travis Etienne",
+      "rushing attempts",
+      "over",
+      13.5,
+      13,
+      "miss"
+    ]
+  ],
+  "pregame_personnel_reported": [
+    [
+      "Bucky Irving",
+      "out",
+      "2026-12-18"
+    ],
+    [
+      "Kenneth Gainwell",
+      "IR shoulder",
+      "2026-12-02"
+    ],
+    [
+      "CJ Donaldson",
+      "IR",
+      "2026-12-11"
+    ],
+    [
+      "Zamir White",
+      "elevated",
+      "2026-12-19"
+    ]
+  ],
+  "source_urls_inherited": [
+    "https://static.www.nfl.com/image/upload/v1797802011/gamecenter/ac60584b-4feb-11f1-abca-2c54536568a9.pdf",
+    "https://www.buccaneers.com/game-day/2026/reg-week15/saints-at-buccaneers/box-score",
+    "https://www.buccaneers.com/news/buccaneers-saints-injury-report-dec-18-week-15-2026"
+  ],
+  "holds": [
+    "source URLs and prior response claims not independently reverified in this continuation",
+    "all historical appearances",
+    "opponent allowances",
+    "official snaps",
+    "complete roster and final ESPN availability",
+    "original selection authentication"
+  ],
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
