@@ -1,0 +1,383 @@
+{
+  "season": 2026,
+  "week": 15,
+  "matchup": "NYJ-ARI",
+  "audit_date": "2026-12-21",
+  "status": "provisional_conversation_reconstruction_not_frozen",
+  "prior_verified_commits": [
+    "e9c30ab5f0fb8c4e09997e7eb4ea6f0667d359aa",
+    "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd"
+  ],
+  "provenance": "Defensive rows transcribed from preceding conversation checkpoints; external source URLs not recovered for these rows and not independently verified in this pass. Nulls are unknown, sums are known subtotals.",
+  "columns": [
+    "opponent",
+    "player",
+    "carries",
+    "rush_yards",
+    "longest_rush",
+    "targets",
+    "receptions",
+    "receiving_yards"
+  ],
+  "nyj_defense": [
+    [
+      "KC",
+      "Kenneth Walker III",
+      18,
+      102,
+      12,
+      4,
+      4,
+      41
+    ],
+    [
+      "KC",
+      "Emmett Johnson",
+      6,
+      34,
+      12,
+      0,
+      0,
+      0
+    ],
+    [
+      "KC",
+      "Jaydn Ott",
+      3,
+      19,
+      13,
+      0,
+      0,
+      0
+    ],
+    [
+      "BUF",
+      "James Cook",
+      18,
+      157,
+      74,
+      1,
+      0,
+      0
+    ],
+    [
+      "BUF",
+      "Ray Davis",
+      3,
+      8,
+      5,
+      0,
+      0,
+      0
+    ],
+    [
+      "BUF",
+      "Ty Johnson",
+      null,
+      null,
+      null,
+      1,
+      1,
+      4
+    ],
+    [
+      "LAC",
+      "Omarion Hampton",
+      14,
+      89,
+      36,
+      1,
+      1,
+      4
+    ],
+    [
+      "LAC",
+      "Kimani Vidal",
+      7,
+      36,
+      17,
+      2,
+      2,
+      18
+    ],
+    [
+      "LAC",
+      "Keaton Mitchell",
+      null,
+      null,
+      null,
+      1,
+      1,
+      6
+    ],
+    [
+      "MIA",
+      "Ollie Gordon II",
+      16,
+      65,
+      12,
+      7,
+      7,
+      48
+    ],
+    [
+      "MIA",
+      "Jaylen Wright",
+      2,
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      "DEN",
+      "Jonah Coleman",
+      14,
+      39,
+      7,
+      1,
+      1,
+      0
+    ],
+    [
+      "DEN",
+      "RJ Harvey",
+      2,
+      15,
+      12,
+      7,
+      7,
+      66
+    ]
+  ],
+  "ari_defense": [
+    [
+      "SEA",
+      "Zach Charbonnet",
+      16,
+      77,
+      17,
+      2,
+      1,
+      9
+    ],
+    [
+      "SEA",
+      "Jadarian Price",
+      9,
+      24,
+      5,
+      4,
+      4,
+      54
+    ],
+    [
+      "LAR",
+      "Blake Corum",
+      17,
+      100,
+      16,
+      4,
+      3,
+      19
+    ],
+    [
+      "LAR",
+      "Ronnie Rivers",
+      15,
+      81,
+      16,
+      0,
+      0,
+      0
+    ],
+    [
+      "LAR",
+      "Kyren Williams",
+      12,
+      23,
+      7,
+      5,
+      2,
+      9
+    ],
+    [
+      "KC",
+      "Emmett Johnson",
+      23,
+      105,
+      16,
+      4,
+      4,
+      38
+    ],
+    [
+      "KC",
+      "Jaydn Ott",
+      5,
+      12,
+      3,
+      0,
+      0,
+      0
+    ],
+    [
+      "KC",
+      "Nate Carter",
+      1,
+      3,
+      3,
+      null,
+      0,
+      0
+    ],
+    [
+      "WAS",
+      "Austin Ekeler",
+      6,
+      30,
+      8,
+      4,
+      2,
+      9
+    ],
+    [
+      "WAS",
+      "Jacory Croskey-Merritt",
+      12,
+      14,
+      5,
+      4,
+      2,
+      3
+    ],
+    [
+      "WAS",
+      "Rachaad White",
+      4,
+      12,
+      6,
+      2,
+      1,
+      4
+    ],
+    [
+      "PHI",
+      "Saquon Barkley",
+      13,
+      100,
+      40,
+      1,
+      1,
+      8
+    ],
+    [
+      "PHI",
+      "Will Shipley",
+      6,
+      31,
+      14,
+      1,
+      0,
+      0
+    ],
+    [
+      "PHI",
+      "AJ Dillon",
+      null,
+      null,
+      null,
+      2,
+      1,
+      16
+    ]
+  ],
+  "aggregates": {
+    "NYJ": {
+      "carries": {
+        "known_sum": 103,
+        "missing_rows": 2
+      },
+      "rush_yards": {
+        "known_sum": 564,
+        "missing_rows": 2
+      },
+      "targets": {
+        "known_sum": 26,
+        "missing_rows": 0
+      },
+      "receptions": {
+        "known_sum": 25,
+        "missing_rows": 0
+      },
+      "receiving_yards": {
+        "known_sum": 188,
+        "missing_rows": 0
+      }
+    },
+    "ARI": {
+      "carries": {
+        "known_sum": 139,
+        "missing_rows": 1
+      },
+      "rush_yards": {
+        "known_sum": 612,
+        "missing_rows": 1
+      },
+      "targets": {
+        "known_sum": 33,
+        "missing_rows": 1
+      },
+      "receptions": {
+        "known_sum": 21,
+        "missing_rows": 0
+      },
+      "receiving_yards": {
+        "known_sum": 169,
+        "missing_rows": 0
+      }
+    }
+  },
+  "fullbacks_separate": [
+    [
+      "DEN",
+      "Adam Prentice",
+      null,
+      null,
+      null,
+      1,
+      0,
+      0
+    ]
+  ],
+  "classification_hold": [
+    "DJ Herman receiving 18 yards position unverified"
+  ],
+  "hypotheses": [
+    "recent workload redistribution",
+    "returning RB competition",
+    "late-drive rotational sensitivity"
+  ],
+  "sensitivity_unverified": {
+    "ari_rush_yards_per_game": 122.4,
+    "excluding_Rivers_final_drive": 106.2
+  },
+  "reference_screening_results": {
+    "hits": 5,
+    "misses": 0,
+    "ranked_metrics_eligible": false
+  },
+  "holds": [
+    "original ranked 12 missing",
+    "primary-source corroboration of defensive rows",
+    "Nate Carter target count",
+    "historical participation and blank rushing rows",
+    "official snaps and routes",
+    "blocking grades",
+    "weather and timestamped final ESPN availability",
+    "team rushing reconciliation remaining SEA LAR WAS"
+  ],
+  "model_weights_changed": false,
+  "ranked_accuracy_change": 0
+}
