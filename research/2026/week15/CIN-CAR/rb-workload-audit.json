@@ -1,0 +1,245 @@
+{
+  "date": "2026-12-21",
+  "matchup": "CIN-CAR",
+  "status": "partial_rb_workload_audit",
+  "pregame_cutoff": "2026-12-20T18:00:00Z",
+  "columns": [
+    "week",
+    "opponent",
+    "carries",
+    "rush_yards",
+    "receptions",
+    "receiving_yards"
+  ],
+  "logs": {
+    "Brown": [
+      [
+        10,
+        "PIT",
+        10,
+        44,
+        8,
+        39
+      ],
+      [
+        11,
+        "WAS",
+        6,
+        6,
+        5,
+        30
+      ],
+      [
+        12,
+        "NO",
+        12,
+        27,
+        1,
+        3
+      ],
+      [
+        13,
+        "CLE",
+        4,
+        26,
+        4,
+        37
+      ],
+      [
+        14,
+        "KC",
+        17,
+        80,
+        4,
+        30
+      ]
+    ],
+    "Hubbard": [
+      [
+        10,
+        "NO",
+        27,
+        92,
+        5,
+        80
+      ],
+      [
+        11,
+        "BAL",
+        27,
+        120,
+        null,
+        null
+      ],
+      [
+        12,
+        "TB",
+        25,
+        198,
+        4,
+        22
+      ],
+      [
+        13,
+        "MIN",
+        11,
+        51,
+        4,
+        41
+      ],
+      [
+        14,
+        "NO",
+        31,
+        174,
+        2,
+        21
+      ]
+    ],
+    "Jonathon_Brooks": [
+      [
+        1,
+        "CHI",
+        4,
+        14,
+        1,
+        48
+      ],
+      [
+        2,
+        "ATL",
+        5,
+        16,
+        1,
+        -5
+      ],
+      [
+        13,
+        "MIN",
+        2,
+        4,
+        2,
+        4
+      ],
+      [
+        14,
+        "NO",
+        8,
+        35,
+        2,
+        34
+      ]
+    ]
+  },
+  "comparisons": [
+    [
+      "Brown",
+      "receiving yards",
+      "over",
+      28.5,
+      4,
+      5,
+      6,
+      13,
+      3,
+      "miss"
+    ],
+    [
+      "Hubbard",
+      "rushing attempts",
+      "over",
+      18.5,
+      4,
+      5,
+      8,
+      13,
+      19,
+      "hit"
+    ],
+    [
+      "Hubbard",
+      "rushing yards",
+      "over",
+      83.5,
+      4,
+      5,
+      6,
+      13,
+      100,
+      "hit"
+    ],
+    [
+      "Jonathon Brooks",
+      "rushing yards",
+      "over",
+      12.5,
+      3,
+      4,
+      3,
+      4,
+      45,
+      "hit"
+    ]
+  ],
+  "postgame_rushing": [
+    [
+      "Brown",
+      13,
+      88
+    ],
+    [
+      "Perine",
+      3,
+      5
+    ],
+    [
+      "Tahj Brooks",
+      2,
+      3
+    ],
+    [
+      "Hubbard",
+      19,
+      100
+    ],
+    [
+      "Jonathon Brooks",
+      10,
+      45
+    ],
+    [
+      "Trevor Etienne",
+      1,
+      1
+    ]
+  ],
+  "pregame_context": {
+    "Perine": "questionable hip Friday; reported active Sunday 10:26 ET",
+    "Carolina": "official preview suggested increased Jonathon Brooks involvement; Devin Lloyd and Pat Jones out",
+    "week14_Brooks_carry_share_pair": 0.20512820512820512,
+    "week15_Brooks_carry_share_pair": 0.3448275862068966
+  },
+  "postgame_context": {
+    "Brown": "left ankle injury fourth quarter; not pregame evidence; effect on receiving production not established"
+  },
+  "sources": [
+    "https://www.nfl.com/players/chase-brown/stats/logs/2026/",
+    "https://www.nfl.com/players/chuba-hubbard/stats/logs/",
+    "https://www.nfl.com/players/jonathon-brooks/stats/logs/",
+    "https://www.bengals.com/game-day/2026/regular-season/week-15-panthers/box-score",
+    "https://www.panthers.com/news/5-things-to-watch-as-two-top-offenses-face-off-in-week-15",
+    "https://www.bengals.com/news/week-15-2026-injury-report-panthers-bengals",
+    "https://sports.yahoo.com/nfl/articles/updated-bengals-injury-report-oren-152610180.html",
+    "https://www.rotowire.com//football/headlines/chase-brown-injury-hurts-ankle-late-sunday-654314"
+  ],
+  "missing": [
+    "Perine, Tahj Brooks, Trevor Etienne historical logs",
+    "exact opponent last five individual allowances",
+    "official snap and target reconciliation",
+    "ESPN final availability timestamp",
+    "independent historical game log crosscheck",
+    "original ranked transcript authentication"
+  ],
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
