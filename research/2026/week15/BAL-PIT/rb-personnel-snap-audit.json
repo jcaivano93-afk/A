@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-21",
+  "matchup": "BAL-PIT",
+  "status": "partial_context_audit",
+  "pregame": {
+    "injuries": {
+      "McCormick": "out ankle",
+      "Frazier": "full Friday",
+      "Madubuike": "no designation",
+      "Green": "questionable Friday active Sunday",
+      "Hendrickson": "out elbow"
+    },
+    "contradictory_workload": [
+      {
+        "source": "https://football.pitcherlist.com/sit-start-2026-week-15-reviewing-all-fantasy-relevant-players-in-every-game/?series_post=32309",
+        "evidence": "Warren 54% recent single-game snaps; Dowdle near 50%"
+      },
+      {
+        "source": "https://statchasers.com/nfl/game-preview/ravens-vs-steelers-week-15-2026/",
+        "evidence": "Dowdle 27% last three vs 37% season"
+      }
+    ]
+  },
+  "postgame": {
+    "team_snaps": {
+      "BAL": 64,
+      "PIT": 81
+    },
+    "player_snaps": {
+      "Henry": 33,
+      "Hill": 30,
+      "Warren": 46,
+      "Dowdle": 35
+    },
+    "regulation_possession": {
+      "BAL": "26:50",
+      "PIT": "33:10"
+    },
+    "overtime_possession": {
+      "BAL": "4:19",
+      "PIT": "5:41"
+    },
+    "Dowdle_overtime_carries": 0,
+    "Dowdle_overtime_receptions": 0,
+    "Dowdle_no_play_rush_yards": 8
+  },
+  "sources": [
+    "https://www.baltimoreravens.com/news/injury-report-ravens-steelers-mike-green-nnamdi-madubuike-trey-hendrickson-nate-wiggins-week-15",
+    "https://www.baltimoreravens.com/news/mike-green-active-steelers-week-15-chris-boswell-inactive",
+    "https://www.steelers.com/news/week-15-injury-report-ravens",
+    "https://www.steelers.com/news/steelers-inactives-for-week-15-vs-baltimore",
+    "https://static.www.nfl.com/image/upload/v1797852322/gamecenter/ac60550d-4feb-11f1-abca-2c54536568a9.pdf"
+  ],
+  "limitations": [
+    "PDF screenshot failed; parsed gamebook tables inspected",
+    "Exact opponent last-five RB allowance rows not recovered",
+    "Independent historical logs and route counts incomplete",
+    "Original ranking not authenticated",
+    "ESPN final availability crosscheck not performed"
+  ],
+  "weights_changed": false
+}
