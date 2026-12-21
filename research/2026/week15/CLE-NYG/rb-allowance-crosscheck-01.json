@@ -1,0 +1,238 @@
+{
+  "date": "2026-12-21",
+  "matchup": "CLE-NYG",
+  "status": "CLE_official_team_boxscore_reconstruction_targets_pending",
+  "columns": [
+    "week",
+    "opponent",
+    "player",
+    "carries",
+    "rush_yards",
+    "longest_rush",
+    "receptions",
+    "receiving_yards"
+  ],
+  "rows": [
+    [
+      9,
+      "NO",
+      "Audric Estime",
+      15,
+      72,
+      18,
+      1,
+      5
+    ],
+    [
+      9,
+      "NO",
+      "Alvin Kamara",
+      6,
+      32,
+      15,
+      3,
+      17
+    ],
+    [
+      9,
+      "NO",
+      "Zamir White",
+      1,
+      5,
+      5,
+      null,
+      null
+    ],
+    [
+      10,
+      "HOU",
+      "Woody Marks",
+      12,
+      50,
+      11,
+      1,
+      15
+    ],
+    [
+      10,
+      "HOU",
+      "Emari Demercado",
+      7,
+      16,
+      13,
+      1,
+      -1
+    ],
+    [
+      10,
+      "HOU",
+      "Dare Ogunbowale",
+      1,
+      2,
+      2,
+      1,
+      13
+    ],
+    [
+      12,
+      "LV",
+      "Ashton Jeanty",
+      15,
+      42,
+      13,
+      3,
+      66
+    ],
+    [
+      12,
+      "LV",
+      "Mike Washington Jr.",
+      9,
+      19,
+      11,
+      null,
+      null
+    ],
+    [
+      13,
+      "CIN",
+      "Chase Brown",
+      4,
+      26,
+      13,
+      4,
+      37
+    ],
+    [
+      13,
+      "CIN",
+      "Tahj Brooks",
+      5,
+      18,
+      6,
+      null,
+      null
+    ],
+    [
+      13,
+      "CIN",
+      "Samaje Perine",
+      7,
+      17,
+      7,
+      null,
+      null
+    ],
+    [
+      14,
+      "ATL",
+      "Bijan Robinson",
+      8,
+      31,
+      14,
+      3,
+      23
+    ],
+    [
+      14,
+      "ATL",
+      "Khalil Herbert",
+      null,
+      null,
+      null,
+      3,
+      29
+    ]
+  ],
+  "totals": [
+    90,
+    330,
+    20,
+    204
+  ],
+  "totals_columns": [
+    "listed_carries",
+    "listed_rush_yards",
+    "listed_receptions",
+    "listed_receiving_yards"
+  ],
+  "windows": {
+    "CLE": [
+      [
+        9,
+        "NO"
+      ],
+      [
+        10,
+        "HOU"
+      ],
+      [
+        12,
+        "LV"
+      ],
+      [
+        13,
+        "CIN"
+      ],
+      [
+        14,
+        "ATL"
+      ]
+    ],
+    "NYG": [
+      [
+        10,
+        "WAS"
+      ],
+      [
+        11,
+        "JAX"
+      ],
+      [
+        12,
+        "IND"
+      ],
+      [
+        13,
+        "SF"
+      ],
+      [
+        14,
+        "SEA"
+      ]
+    ]
+  },
+  "threshold_game_counts": {
+    "at_least_one_longest_over_15_5": 1,
+    "at_least_one_longest_over_7_5": 5
+  },
+  "excluded": {
+    "player": "Connor Heyward",
+    "position": "FB",
+    "week": 12,
+    "carries": 1,
+    "rush_yards": 2,
+    "receptions": 1,
+    "receiving_yards": 8
+  },
+  "sources": [
+    "https://www.clevelandbrowns.com/game-day/2026/reg-week9/browns-at-saints/box-score",
+    "https://www.clevelandbrowns.com/game-day/2026/reg-week10/browns-vs-texans/box-score",
+    "https://www.clevelandbrowns.com/game-day/2026/reg-week12/browns-vs-raiders/box-score",
+    "https://www.clevelandbrowns.com/game-day/2026/reg-week13/browns-vs-bengals/box-score",
+    "https://www.clevelandbrowns.com/game-day/2026/reg-week14/browns-vs-falcons/box-score",
+    "https://www.raiders.com/news/2026-position-breakdown-raiders-running-backs-ashton-jeanty-mike-washington-jr-connor-heyward",
+    "https://www.nfl.com/teams/atlanta-falcons/roster",
+    "https://www.clevelandbrowns.com/news/browns-announce-the-2026-schedule",
+    "https://www.giants.com/schedule/2026/"
+  ],
+  "holds": [
+    "complete targets and participation",
+    "NYG five opponent box scores",
+    "overtime split for CLE W9",
+    "original ranked 12 missing",
+    "independent source crosscheck"
+  ],
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
