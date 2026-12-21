@@ -1,0 +1,107 @@
+{
+  "matchup": "JAX-HOU",
+  "status": "retrieved_prior_assistant_summary_not_independently_verified",
+  "source_timestamps": [
+    "2026-12-20T13:55:12Z",
+    "2026-12-20T14:10:47Z",
+    "2026-12-20T14:19:41Z"
+  ],
+  "rows": [
+    {
+      "player": "Cameron",
+      "rank": 2,
+      "side": "over",
+      "threshold": 12.5,
+      "reported_receiving_yard_logs": [
+        67,
+        44,
+        58,
+        15,
+        49
+      ],
+      "market_status": "inferred not authenticated",
+      "previous_archived_hits": 5,
+      "calculated_hits_if_receiving_yards": 5,
+      "sample": 5
+    },
+    {
+      "player": "Nico Collins",
+      "rank": 4,
+      "side": "over",
+      "threshold": 63.5,
+      "reported_receiving_yard_logs": [
+        94,
+        58,
+        102,
+        15,
+        83
+      ],
+      "market_status": "inferred not authenticated",
+      "previous_archived_hits": 4,
+      "calculated_hits_if_receiving_yards": 3,
+      "sample": 5
+    },
+    {
+      "player": "Brian Thomas",
+      "rank": 5,
+      "side": "under",
+      "threshold": 19.5,
+      "reported_receiving_yard_logs": [
+        29,
+        18,
+        7,
+        0,
+        10
+      ],
+      "market_status": "inferred not authenticated",
+      "previous_archived_hits": 4,
+      "calculated_hits_if_receiving_yards": 4,
+      "sample": 5
+    },
+    {
+      "player": "Tank Dell",
+      "rank": 6,
+      "side": "under",
+      "threshold": 31.5,
+      "reported_receiving_yard_logs": [
+        21,
+        27,
+        64,
+        25,
+        30
+      ],
+      "market_status": "inferred not authenticated",
+      "previous_archived_hits": 4,
+      "calculated_hits_if_receiving_yards": 4,
+      "sample": 5
+    },
+    {
+      "player": "Brenton Strange",
+      "rank": 7,
+      "side": "under",
+      "threshold": 23.5,
+      "reported_receiving_yard_logs": [
+        22,
+        9,
+        16,
+        58,
+        0
+      ],
+      "market_status": "receiving yards reported",
+      "previous_archived_hits": 4,
+      "calculated_hits_if_receiving_yards": 4,
+      "sample": 5
+    }
+  ],
+  "strange_reported_sportsbook": "Hard Rock",
+  "strange_odds_verified": false,
+  "missing": [
+    "verbatim original ranked list",
+    "Cameron full identity",
+    "source URLs",
+    "opponent allowances",
+    "final availability"
+  ],
+  "provenance_warning": "Prior archive entries and timestamps require authentication; do not treat archive writes as proof of pregame provenance. No original record overwritten.",
+  "postgame_results": null
+}
