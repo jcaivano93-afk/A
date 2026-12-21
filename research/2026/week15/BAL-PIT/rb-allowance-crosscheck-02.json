@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-21",
+  "matchup": "BAL-PIT",
+  "status": "partial_crosscheck",
+  "columns": [
+    "week",
+    "opponent",
+    "player",
+    "carries",
+    "rush_yards",
+    "targets",
+    "receptions",
+    "receiving_yards"
+  ],
+  "rows": [
+    [
+      10,
+      "LAC",
+      "Omarion Hampton",
+      22,
+      105,
+      2,
+      1,
+      0
+    ],
+    [
+      10,
+      "LAC",
+      "Keaton Mitchell",
+      3,
+      4,
+      1,
+      0,
+      0
+    ],
+    [
+      10,
+      "LAC",
+      "Kimani Vidal",
+      2,
+      0,
+      2,
+      2,
+      14
+    ],
+    [
+      11,
+      "CAR",
+      "Chuba Hubbard",
+      27,
+      120,
+      0,
+      0,
+      0
+    ],
+    [
+      11,
+      "CAR",
+      "Trevor Etienne",
+      6,
+      29,
+      1,
+      1,
+      7
+    ],
+    [
+      12,
+      "HOU",
+      "David Montgomery",
+      13,
+      35,
+      3,
+      2,
+      14
+    ],
+    [
+      12,
+      "HOU",
+      "Woody Marks",
+      7,
+      13,
+      7,
+      4,
+      35
+    ]
+  ],
+  "totals": {
+    "LAC": [
+      27,
+      109,
+      5,
+      3,
+      14
+    ],
+    "CAR": [
+      33,
+      149,
+      1,
+      1,
+      7
+    ],
+    "HOU": [
+      20,
+      48,
+      10,
+      6,
+      49
+    ]
+  },
+  "sources": [
+    "https://www.pro-football-reference.com/boxscores/202611160rav.htm",
+    "https://www.chargers.com/game-day/2026/reg-week10/chargers-at-ravens/box-score",
+    "https://www.rotowire.com/football/article/nfl-box-score-breakdown-week-10-recap-usage-stats-146792",
+    "https://fantasydata.com/nfl/boxscore/19607-baltimore-ravens-vs-carolina-panthers-week-11-2026",
+    "https://www.baltimoreravens.com/game-day/2026/reg-week11/ravens-at-panthers/",
+    "https://fantasydata.com/nfl/boxscore/19625-baltimore-ravens-vs-houston-texans-week-12-2026",
+    "https://www.houstontexans.com/gameday/2026/week-12-texans-vs-ravens/box-score"
+  ],
+  "limitations": [
+    "PFR full page unavailable; indexed rows used",
+    "LAC auxiliary long rush fields inconsistent with individual total; not used in this audit",
+    "Remaining PIT PHI DEN JAX individual breakdowns and earlier missing targets pending",
+    "No original selection authentication"
+  ],
+  "weights_changed": false
+}
