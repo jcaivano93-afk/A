@@ -1,0 +1,16 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {teamOpportunity}=require('./rb01-team-opportunity');
+const opts={team:'AAA',cutoff:'2026-12-20T18:00:00Z',expectedGameIds:['g0','g1','g2','g3','g4']};
+const make=(counts=[30,40,44,23,17])=>counts.map((n,i)=>({gameId:'g'+i,team:'AAA',kickoff:new Date(Date.UTC(2026,10,1+7*i,18)).toISOString(),observedAt:new Date(Date.UTC(2026,10,2+7*i,18)).toISOString(),teamHalfbackCarries:n,verified:true}));
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-9);
+test('team volume uses all five scheduled games, not player appearances',()=>{const x=teamOpportunity(make(),opts);assert.equal(x.status,'ok');near(x.earlierMean,38);near(x.recentMean,20);near(x.fiveGameMean,30.8);near(x.delta,-18);assert.equal(x.gameIds.length,5);});
+test('order invariant, input unchanged',()=>{const r=make().reverse(),before=JSON.stringify(r);near(teamOpportunity(r,opts).recentMean,20);assert.equal(JSON.stringify(r),before);});
+test('missing scheduled game is held, not replaced by older game',()=>{assert.equal(teamOpportunity(make().slice(1),opts).status,'held');});
+test('unknown or invalid counts held; explicit zero retained',()=>{for(const n of [null,undefined,'',-1,1.5])assert.equal(teamOpportunity(make([30,40,44,23,n]),opts).status,'held');near(teamOpportunity(make([30,40,44,23,0]),opts).recentMean,11.5);});
+test('late and unverified evidence held',()=>{for(const patch of [{verified:false},{observedAt:null},{observedAt:opts.cutoff},{observedAt:'2026-10-01T18:00:00Z'}]){const r=make();Object.assign(r[4],patch);assert.equal(teamOpportunity(r,opts).status,'held');}});
+test('duplicate game or ambiguous kickoff held',()=>{const r=make();assert.equal(teamOpportunity([...r,{...r[4]}],opts).status,'held');r[4].kickoff=r[3].kickoff;assert.equal(teamOpportunity(r,opts).status,'held');});
+test('wrong team and target or future games held',()=>{for(const patch of [{team:'BBB'},{kickoff:opts.cutoff}]){const r=make();Object.assign(r[4],patch);assert.equal(teamOpportunity(r,opts).status,'held');}});
+test('schedule manifest must contain exactly five distinct IDs',()=>{for(const expectedGameIds of [null,[],['g0','g0','g2','g3','g4']])assert.equal(teamOpportunity(make(),{...opts,expectedGameIds}).status,'held');});
+test('unrelated history does not alter selected window',()=>{const r=make();r.push({...r[0],gameId:'older',kickoff:'2026-10-01T18:00:00Z',teamHalfbackCarries:99});near(teamOpportunity(r,opts).recentMean,20);});
