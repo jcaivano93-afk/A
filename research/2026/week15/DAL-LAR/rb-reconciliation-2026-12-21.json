@@ -1,0 +1,296 @@
+{
+  "season": 2026,
+  "week": 15,
+  "matchup": "DAL-LAR",
+  "audit_date": "2026-12-21",
+  "status": "provisional_reconstruction_not_frozen",
+  "original_archive": "cb72ae900675ca71aa139acc8ec0f72927c7bab2",
+  "columns": [
+    "opponent",
+    "player",
+    "carries",
+    "rush_yards",
+    "longest_rush",
+    "targets",
+    "receptions",
+    "receiving_yards"
+  ],
+  "dal_defense": [
+    [
+      "IND",
+      "Jonathan Taylor",
+      13,
+      46,
+      7,
+      5,
+      5,
+      18
+    ],
+    [
+      "IND",
+      "Seth McGowan",
+      6,
+      45,
+      36,
+      1,
+      1,
+      -3
+    ],
+    [
+      "SF",
+      "Christian McCaffrey",
+      13,
+      62,
+      17,
+      4,
+      4,
+      161
+    ],
+    [
+      "SF",
+      "Kaelon Black",
+      11,
+      53,
+      25,
+      2,
+      2,
+      13
+    ],
+    [
+      "TEN",
+      "Tony Pollard",
+      21,
+      110,
+      14,
+      1,
+      0,
+      0
+    ],
+    [
+      "TEN",
+      "Michael Carter",
+      4,
+      9,
+      6,
+      1,
+      1,
+      2
+    ],
+    [
+      "PHI",
+      "Will Shipley",
+      10,
+      46,
+      6,
+      1,
+      0,
+      0
+    ],
+    [
+      "PHI",
+      "Saquon Barkley",
+      5,
+      7,
+      4,
+      0,
+      0,
+      0
+    ],
+    [
+      "SEA",
+      "Zach Charbonnet",
+      23,
+      111,
+      34,
+      2,
+      2,
+      14
+    ],
+    [
+      "SEA",
+      "Emanuel Wilson",
+      14,
+      87,
+      31,
+      1,
+      1,
+      15
+    ]
+  ],
+  "lar_defense_carried_forward_unverified": [
+    [
+      "WAS",
+      "Rachaad White",
+      7,
+      28,
+      14,
+      3,
+      2,
+      41
+    ],
+    [
+      "WAS",
+      "Austin Ekeler",
+      8,
+      16,
+      7,
+      3,
+      2,
+      18
+    ],
+    [
+      "ARI",
+      "Bam Knight",
+      5,
+      19,
+      6,
+      2,
+      0,
+      0
+    ],
+    [
+      "ARI",
+      "Tyler Allgeier",
+      5,
+      14,
+      5,
+      1,
+      0,
+      0
+    ],
+    [
+      "GB",
+      "Kaleb Johnson",
+      8,
+      13,
+      6,
+      2,
+      1,
+      19
+    ],
+    [
+      "GB",
+      "MarShawn Lloyd",
+      1,
+      10,
+      10,
+      1,
+      1,
+      6
+    ],
+    [
+      "GB",
+      "Chris Brooks",
+      1,
+      4,
+      4,
+      5,
+      4,
+      22
+    ],
+    [
+      "KC",
+      "Kenneth Walker III",
+      20,
+      60,
+      11,
+      3,
+      3,
+      40
+    ],
+    [
+      "KC",
+      "Emmett Johnson",
+      1,
+      -2,
+      -2,
+      3,
+      3,
+      32
+    ],
+    [
+      "SF",
+      "Christian McCaffrey",
+      16,
+      69,
+      11,
+      4,
+      3,
+      37
+    ],
+    [
+      "SF",
+      "Kaelon Black",
+      6,
+      54,
+      24,
+      1,
+      1,
+      6
+    ],
+    [
+      "SF",
+      "Kyle Juszczyk",
+      1,
+      0,
+      0,
+      3,
+      2,
+      11
+    ]
+  ],
+  "screenings_carried_forward": [
+    [
+      "Blake Corum",
+      "under",
+      "rushing attempts",
+      19.5,
+      27,
+      "miss"
+    ],
+    [
+      "Javonte Williams",
+      "under",
+      "longest rush",
+      13.5,
+      9,
+      "hit"
+    ],
+    [
+      "Kyren Williams",
+      "under",
+      "longest rush",
+      12.5,
+      11,
+      "hit"
+    ],
+    [
+      "Javonte Williams",
+      "over",
+      "rushing yards",
+      61.5,
+      65,
+      "hit"
+    ]
+  ],
+  "sources": [
+    "https://www.pro-football-reference.com/boxscores/202611080clt.htm",
+    "https://www.juicereel.com/leagues/nfl/2026-11-08/cowboys-vs-colts-121505",
+    "https://static.www.nfl.com/image/upload/v1794818925/gamecenter/ab78a748-4feb-11f1-abca-2c54536568a9.pdf",
+    "https://www.pro-football-reference.com/boxscores/202611220dal.htm",
+    "https://www.pro-football-reference.com/boxscores/202611260dal.htm",
+    "https://www.pro-football-reference.com/boxscores/202612070sea.htm",
+    "https://www.therams.com/news/rams-cowboys-inactives-week-15-2026-josh-wallace-omar-speights",
+    "https://www.therams.com/news/rams-injury-report-week-15-2026-vs-cowboys-omar-speights-and-josh-wallace-ruled-out-myles-garrett-questionable-but-expected-to-play-trent-mcduffie-good-to-go",
+    "https://www.therams.com/news/one-game-at-a-time-rams-look-to-outdraw-cowboys-week-15-game-preview"
+  ],
+  "holds": [
+    "original ranked 12 missing",
+    "Rams individual rows carried forward, independent gamebook checks pending",
+    "Dallas participation completeness and consistent FB classification pending",
+    "official snaps/routes and blocking grades pending",
+    "final timestamped ESPN cross-check pending"
+  ],
+  "ranked_accuracy_change": 0,
+  "model_weights_changed": false
+}
