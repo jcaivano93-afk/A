@@ -1,0 +1,308 @@
+{
+  "date": "2026-12-21",
+  "matchup": "BAL-PIT",
+  "status": "partial_workload_audit",
+  "pregame_cutoff": "2026-12-20T18:00:00Z",
+  "columns": [
+    "week",
+    "opponent",
+    "carries",
+    "rush_yards",
+    "long_rush",
+    "receptions",
+    "receiving_yards"
+  ],
+  "logs": {
+    "Henry": [
+      [
+        9,
+        "JAX",
+        17,
+        57,
+        8,
+        null,
+        null
+      ],
+      [
+        10,
+        "LAC",
+        10,
+        10,
+        6,
+        5,
+        10
+      ],
+      [
+        11,
+        "CAR",
+        13,
+        94,
+        19,
+        4,
+        17
+      ],
+      [
+        12,
+        "HOU",
+        20,
+        83,
+        25,
+        1,
+        3
+      ],
+      [
+        14,
+        "TB",
+        15,
+        26,
+        9,
+        0,
+        0
+      ]
+    ],
+    "Hill": [
+      [
+        9,
+        "JAX",
+        9,
+        85,
+        65,
+        3,
+        7
+      ],
+      [
+        10,
+        "LAC",
+        3,
+        4,
+        2,
+        5,
+        34
+      ],
+      [
+        11,
+        "CAR",
+        6,
+        69,
+        36,
+        4,
+        27
+      ],
+      [
+        12,
+        "HOU",
+        8,
+        41,
+        12,
+        2,
+        24
+      ],
+      [
+        14,
+        "TB",
+        4,
+        84,
+        59,
+        3,
+        15
+      ]
+    ],
+    "Warren": [
+      [
+        10,
+        "CIN",
+        7,
+        15,
+        6,
+        5,
+        26
+      ],
+      [
+        11,
+        "PHI",
+        9,
+        28,
+        11,
+        2,
+        1
+      ],
+      [
+        12,
+        "DEN",
+        20,
+        46,
+        6,
+        1,
+        0
+      ],
+      [
+        13,
+        "HOU",
+        18,
+        63,
+        13,
+        3,
+        24
+      ],
+      [
+        14,
+        "JAX",
+        13,
+        42,
+        8,
+        3,
+        22
+      ]
+    ],
+    "Dowdle": [
+      [
+        10,
+        "CIN",
+        5,
+        26,
+        10,
+        2,
+        8
+      ],
+      [
+        11,
+        "PHI",
+        5,
+        15,
+        10,
+        4,
+        19
+      ],
+      [
+        12,
+        "DEN",
+        11,
+        71,
+        27,
+        1,
+        3
+      ],
+      [
+        13,
+        "HOU",
+        2,
+        0,
+        2,
+        1,
+        -7
+      ],
+      [
+        14,
+        "JAX",
+        6,
+        8,
+        7,
+        3,
+        7
+      ]
+    ]
+  },
+  "postgame": {
+    "columns": [
+      "carries",
+      "rush_yards",
+      "long_rush",
+      "targets",
+      "receptions",
+      "receiving_yards"
+    ],
+    "Henry": [
+      10,
+      40,
+      12,
+      4,
+      3,
+      4
+    ],
+    "Hill": [
+      7,
+      31,
+      21,
+      7,
+      6,
+      39
+    ],
+    "Warren": [
+      13,
+      19,
+      8,
+      2,
+      2,
+      10
+    ],
+    "Dowdle": [
+      12,
+      38,
+      8,
+      4,
+      3,
+      20
+    ]
+  },
+  "comparisons": [
+    [
+      "Warren",
+      "under",
+      68.5,
+      "rush yards",
+      5,
+      5,
+      19,
+      "hit"
+    ],
+    [
+      "Hill",
+      "over",
+      2.5,
+      "receptions",
+      4,
+      5,
+      6,
+      "hit"
+    ],
+    [
+      "Dowdle",
+      "under",
+      28.5,
+      "rush yards",
+      4,
+      5,
+      38,
+      "miss"
+    ],
+    [
+      "Henry",
+      "under",
+      14.5,
+      "long rush",
+      3,
+      5,
+      12,
+      "hit"
+    ]
+  ],
+  "sources": [
+    "https://www.nfl.com/players/jaylen-warren/stats/logs/2026/",
+    "https://www.nfl.com/players/rico-dowdle/stats/logs/2026/",
+    "https://www.nfl.com/players/justice-hill/stats/logs/",
+    "https://www.nfl.com/players/derrick-henry/stats/logs/",
+    "https://www.steelers.com/game-day/2026/week15/ravens-at-steelers/",
+    "https://www.footballdb.com/games/boxscore/baltimore-ravens-vs-pittsburgh-steelers-2026122005",
+    "https://www.fantasypros.com/2026/12/the-primer-week-15-edition-2026-fantasy-football/2/",
+    "https://www.fantasypros.com/2026/12/fantasy-football-week-15-start-sit-advice-12-sleepers-duds-2026/"
+  ],
+  "hypothesis": "Evaluate conditional rushing attempt ranges and efficiency separately. Dowdle 12 carries exceeded all five prior appearances; 3.17 YPC below aggregate 4.14. At 3.17 YPC nine carries would yield 28.5 yards approximately; not a causal claim.",
+  "missing": [
+    "exact opponent five-game positional allowance rows",
+    "independent historical log crosscheck",
+    "final pregame availability",
+    "blocking and snap/route details",
+    "authenticated original selections"
+  ],
+  "weights_changed": false
+}
