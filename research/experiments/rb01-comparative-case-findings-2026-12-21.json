@@ -1,0 +1,65 @@
+{
+  "season": 2026,
+  "targetWeek": 15,
+  "status": "exploratory_case_comparison_not_predictive_validation",
+  "archives": [
+    "c1f73adff3ce7b6bfd54a9641c7c31704db59bdc",
+    "fbd8d1ffd4079fbb0007b99ae0a7aec0be259076"
+  ],
+  "cases": [
+    {
+      "player": "Allen",
+      "earlierShare": 0.41025641025641024,
+      "recentShare": 0.5686274509803921,
+      "earlierVolume": 26,
+      "recentVolume": 25.5,
+      "shareEffect": 4.117647058823529,
+      "volumeEffect": -0.28431372549019607,
+      "net": 3.833333333333334
+    },
+    {
+      "player": "Corum",
+      "earlierShare": 0.5263157894736842,
+      "recentShare": 0.75,
+      "earlierVolume": 38,
+      "recentVolume": 20,
+      "shareEffect": 8.500000000000002,
+      "volumeEffect": -13.5,
+      "net": -5
+    }
+  ],
+  "context": {
+    "williams": {
+      "toeInjuryWorkloadImpact": "reported by McVay",
+      "practiceReturn": "full Thursday",
+      "availability": "cleared Friday"
+    },
+    "ramsLine": "McClendon out; Quessenberry projected replacement",
+    "dallas": "pregame report 149.5 team rushing yards allowed per game",
+    "sourceDates": "2026-12-17 through 2026-12-19"
+  },
+  "sources": [
+    "https://www.nbcsports.com/fantasy/football/player-news/2026-12-18/kyren-williams-toe-to-play-against-cowboys",
+    "https://www.nbcsports.com/fantasy/football/player-news/2026-12-17/kyren-williams-toe-upgrades-to-full-on-thursday",
+    "https://www.therams.com/news/injury-updates-warren-mcclendon-jr-out-for-remainder-of-2026-season-after-sustaining-ruptured-tricep-latest-on-davante-adams-entering-week-15-cowboys",
+    "https://www.footballguys.com/article/2026-rushing-matchups-15",
+    "https://athlonsports.com/nfl/los-angeles-rams/rams-blake-corum-needs-20-carries-vs-cowboys"
+  ],
+  "holds": [
+    "SF source reports 61.1% Corum and 33.3% Williams, implying denominator 18 rather than archived halfback total 17; classification of additional attempt unresolved",
+    "complete historical participation and timestamps",
+    "independent team totals",
+    "all five historical opponent fronts and blocking data",
+    "original Corum reference screening and Allen ranked selection unauthenticated"
+  ],
+  "experimentProposal": {
+    "A": "unchanged production historical evidence ranking",
+    "B": "share-only feature",
+    "C": "share plus independently estimated pregame team halfback volume",
+    "D": "C plus separately validated injury and opponent context",
+    "status": "design only; no ranking score selected or replay executed",
+    "warning": "same-window share multiplied by same-window volume equals observed carries per game; not independent predictive evidence"
+  },
+  "modelWeightsChanged": false,
+  "adapterVerified": false
+}
