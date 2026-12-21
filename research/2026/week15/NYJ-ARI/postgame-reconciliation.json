@@ -1,0 +1,379 @@
+{
+  "matchup": "NYJ-ARI",
+  "date": "2026-12-20",
+  "sources": [
+    "https://www.footballdb.com/games/boxscore/new-york-jets-vs-arizona-cardinals-2026122011",
+    "https://static.www.nfl.com/image/upload/v1797812274/gamecenter/ac60617b-4feb-11f1-abca-2c54536568a9.pdf#page=2",
+    "https://www.si.com/nfl/scoreboard/jets-vs-cardinals-12-20-2026-603"
+  ],
+  "score": {
+    "NYJ": 35,
+    "ARI": 14
+  },
+  "passing": [
+    [
+      "Smith",
+      18,
+      23,
+      261,
+      2,
+      1,
+      50,
+      2
+    ],
+    [
+      "Klubnik",
+      2,
+      2,
+      42,
+      1,
+      0,
+      41,
+      0
+    ],
+    [
+      "Beck",
+      13,
+      22,
+      151,
+      2,
+      1,
+      42,
+      0
+    ],
+    [
+      "Slovis",
+      7,
+      17,
+      117,
+      0,
+      1,
+      51,
+      2
+    ],
+    [
+      "Gillikin",
+      1,
+      1,
+      23,
+      0,
+      0,
+      23,
+      0
+    ]
+  ],
+  "passing_columns": [
+    "player",
+    "comp",
+    "att",
+    "yards",
+    "TD",
+    "INT",
+    "long",
+    "sacks"
+  ],
+  "rushing": [
+    [
+      "Allen",
+      24,
+      86,
+      28,
+      1
+    ],
+    [
+      "Hall",
+      13,
+      40,
+      11,
+      0
+    ],
+    [
+      "Allgeier",
+      14,
+      48,
+      9,
+      0
+    ],
+    [
+      "Knight",
+      6,
+      18,
+      6,
+      0
+    ]
+  ],
+  "rushing_columns": [
+    "player",
+    "att",
+    "yards",
+    "long",
+    "TD"
+  ],
+  "receiving": [
+    [
+      "Wilson",
+      8,
+      4,
+      77,
+      50,
+      1
+    ],
+    [
+      "Sadiq",
+      4,
+      4,
+      48,
+      24,
+      1
+    ],
+    [
+      "Allen",
+      3,
+      3,
+      10,
+      7,
+      0
+    ],
+    [
+      "Taylor",
+      3,
+      3,
+      47,
+      27,
+      1
+    ],
+    [
+      "Mitchell",
+      2,
+      2,
+      49,
+      44,
+      0
+    ],
+    [
+      "Ruckert",
+      2,
+      2,
+      49,
+      41,
+      0
+    ],
+    [
+      "Cooper",
+      1,
+      1,
+      14,
+      14,
+      0
+    ],
+    [
+      "Hall",
+      2,
+      1,
+      9,
+      9,
+      0
+    ],
+    [
+      "McBride",
+      11,
+      6,
+      71,
+      27,
+      0
+    ],
+    [
+      "Virgil",
+      9,
+      5,
+      79,
+      51,
+      1
+    ],
+    [
+      "Wallace",
+      10,
+      5,
+      84,
+      42,
+      1
+    ],
+    [
+      "Fehoko",
+      5,
+      2,
+      22,
+      16,
+      0
+    ],
+    [
+      "Allgeier",
+      1,
+      1,
+      6,
+      6,
+      0
+    ],
+    [
+      "Higgins",
+      1,
+      1,
+      23,
+      23,
+      0
+    ],
+    [
+      "Knight",
+      1,
+      1,
+      6,
+      6,
+      0
+    ],
+    [
+      "Dorsett",
+      1,
+      0,
+      0,
+      null,
+      0
+    ]
+  ],
+  "receiving_columns": [
+    "player",
+    "targets",
+    "rec",
+    "yards",
+    "long",
+    "TD"
+  ],
+  "kicking": {
+    "NYJ": [
+      2,
+      2
+    ],
+    "ARI": [
+      0,
+      1
+    ]
+  },
+  "team_sacks": {
+    "NYJ": 2,
+    "ARI": 2
+  },
+  "comparison": {
+    "rows": [
+      {
+        "player": "Geno Smith",
+        "market": "INT",
+        "side": "under",
+        "line": 0.5,
+        "actual": 1,
+        "comparison": "miss"
+      },
+      {
+        "player": "Breece Hall",
+        "market": "REC",
+        "side": "over",
+        "line": 2.5,
+        "actual": 1,
+        "comparison": "miss"
+      },
+      {
+        "player": "Jason Sanders",
+        "market": "FGM",
+        "side": "over",
+        "line": 1.5,
+        "actual": 2,
+        "comparison": "hit"
+      },
+      {
+        "player": "David Bailey",
+        "market": "sacks",
+        "side": "over",
+        "line": 0.5,
+        "actual": null,
+        "comparison": "held"
+      },
+      {
+        "player": "Garrett Wilson",
+        "market": "REC",
+        "side": "over",
+        "line": 3.5,
+        "actual": 4,
+        "comparison": "hit"
+      },
+      {
+        "player": "Geno Smith",
+        "market": "pass yards",
+        "side": "under",
+        "line": 225.5,
+        "actual": 261,
+        "comparison": "miss"
+      },
+      {
+        "player": "Kenyon Sadiq",
+        "market": "REC",
+        "side": "over",
+        "line": 1.5,
+        "actual": 4,
+        "comparison": "hit"
+      },
+      {
+        "player": "Trey McBride",
+        "market": "REC",
+        "side": "under",
+        "line": 7.5,
+        "actual": 6,
+        "comparison": "hit"
+      },
+      {
+        "player": "Braelon Allen",
+        "market": "REC",
+        "side": "under",
+        "line": 1.5,
+        "actual": 3,
+        "comparison": "miss"
+      },
+      {
+        "player": "Geno Smith",
+        "market": "pass TD",
+        "side": "under",
+        "line": 1.5,
+        "actual": 2,
+        "comparison": "miss"
+      },
+      {
+        "player": "Breece Hall",
+        "market": "long rush",
+        "side": "under",
+        "line": 13.5,
+        "actual": 11,
+        "comparison": "hit"
+      },
+      {
+        "player": "Chad Ryland",
+        "market": "FGM",
+        "side": "under",
+        "line": 1.5,
+        "actual": 0,
+        "comparison": "hit"
+      }
+    ],
+    "counts": {
+      "hit": 6,
+      "miss": 5,
+      "held": 1
+    },
+    "provenance": "disputed misattributed shortlist; not authenticated",
+    "exclude_from_ranked_aggregate": true,
+    "authenticated_grading": null
+  },
+  "holds": [
+    "Bailey individual sacks",
+    "snap counts",
+    "pregame availability",
+    "original shortlist attribution"
+  ],
+  "weights_changed": false
+}
