@@ -1,0 +1,198 @@
+{
+  "date": "2026-12-21",
+  "matchup": "IND-TEN",
+  "status": "provisionally_consolidated",
+  "prior_records": [
+    "pregame-recovered.json",
+    "rb-workload-audit.json",
+    "rb-secondary-usage-audit.json",
+    "rb-allowance-crosscheck-01.json",
+    "rb-target-personnel-crosscheck.json"
+  ],
+  "targets": {
+    "IND": {
+      "9": {
+        "Javonte Williams": 5,
+        "Tyler Goodson": 1
+      },
+      "10": {
+        "Ollie Gordon": 5,
+        "Jaylen Wright": 2,
+        "Kaytron Allen": 1
+      },
+      "11": {
+        "David Montgomery": 4,
+        "Emari Demercado": 2
+      },
+      "12": {
+        "Cam Skattebo": 1,
+        "Devin Singletary": 1
+      },
+      "14": {
+        "Saquon Barkley": 1,
+        "Tank Bigsby": 0
+      }
+    },
+    "TEN": {
+      "10": {
+        "Bhayshul Tuten": 4,
+        "Chris Rodriguez Jr.": 0
+      },
+      "11": {
+        "Javonte Williams": 3,
+        "Jashaun Corbin": 1
+      },
+      "12": {
+        "Ameer Abdullah": 2,
+        "Chris Rodriguez Jr.": 1,
+        "LeQuint Allen": 2
+      },
+      "13": {
+        "Jacory Croskey-Merritt": 1,
+        "Austin Ekeler": 3
+      },
+      "14": {
+        "Isiah Pacheco": 1,
+        "Sione Vaki": 2,
+        "Jacob Saylors": 1
+      }
+    }
+  },
+  "target_totals": {
+    "IND": 23,
+    "TEN": 21
+  },
+  "opponent_totals_inherited": {
+    "IND": [
+      120,
+      522,
+      18,
+      106
+    ],
+    "TEN": [
+      113,
+      418,
+      18,
+      149
+    ]
+  },
+  "comparisons": [
+    [
+      4,
+      "Jonathan Taylor",
+      "combined yards",
+      "over",
+      102.5,
+      46,
+      "miss"
+    ],
+    [
+      7,
+      "Jonathan Taylor",
+      "receptions",
+      "over",
+      2.5,
+      5,
+      "hit"
+    ],
+    [
+      12,
+      "Tony Pollard",
+      "rushing attempts",
+      "over",
+      19.5,
+      25,
+      "hit"
+    ]
+  ],
+  "singleton_secondary": {
+    "columns": [
+      "week",
+      "opponent",
+      "snaps",
+      "carries",
+      "rush_yards",
+      "targets",
+      "receiving_yards"
+    ],
+    "rows": [
+      [
+        2,
+        "PHI",
+        6,
+        4,
+        10,
+        0,
+        0
+      ],
+      [
+        4,
+        "BAL",
+        8,
+        3,
+        2,
+        0,
+        0
+      ],
+      [
+        12,
+        "JAX",
+        3,
+        1,
+        3,
+        0,
+        0
+      ],
+      [
+        13,
+        "WAS",
+        4,
+        1,
+        4,
+        0,
+        0
+      ],
+      [
+        14,
+        "DET",
+        6,
+        0,
+        0,
+        1,
+        5
+      ]
+    ],
+    "provenance": "Fantasy IQ discloses nflverse and PFR; not independent identity verification"
+  },
+  "snap_conflict": {
+    "Pollard": {
+      "preferred_NFL_Pro": 65,
+      "Statsbench": 67
+    },
+    "other_TEN_RBs_NFL_Pro": 5,
+    "Singleton_Statsbench": 4
+  },
+  "new_sources": [
+    "https://static.www.nfl.com/image/upload/v1794829722/gamecenter/ab789e15-4feb-11f1-abca-2c54536568a9.pdf",
+    "https://www.pro-football-reference.com/boxscores/202611290clt.htm",
+    "https://www.rotowire.com/football/article/nfl-box-score-breakdown-week-12-recap-usage-stats-149449",
+    "https://thefantasyiq.com/nfl/player/nicholas-singleton/",
+    "https://pro.nfl.com/teams/team/2100",
+    "https://blog.statsbench.com/nfl-snap-counts/"
+  ],
+  "verification_notes": [
+    "Week10 gamebook page index 2 visually inspected this turn",
+    "Singletary one target corroborated by PFR and RotoWire",
+    "other historical rows inherited, not independently reverified this turn"
+  ],
+  "holds": [
+    "roster completeness and independent identity",
+    "official individual snap reconciliation",
+    "quantitative blocking",
+    "weather",
+    "timestamped final ESPN availability",
+    "original pregame prediction authentication"
+  ],
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
