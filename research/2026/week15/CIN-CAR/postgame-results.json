@@ -1,0 +1,163 @@
+{
+  "matchup": "CIN-CAR",
+  "date": "2026-12-20",
+  "retrieved_date": "2026-12-21",
+  "status": "partial_postgame_source_checked",
+  "score": {
+    "CIN": 20,
+    "CAR": 45
+  },
+  "kickoff": "2026-12-20T18:02:00Z",
+  "weather": {
+    "temperature_F": 49,
+    "wind_mph": 6,
+    "condition": "sunny"
+  },
+  "passing": [
+    [
+      "Joe Burrow",
+      22,
+      37,
+      257,
+      2,
+      1
+    ],
+    [
+      "Bryce Young",
+      23,
+      31,
+      340,
+      4,
+      0
+    ],
+    [
+      "Joe Flacco",
+      1,
+      3,
+      12,
+      0,
+      0
+    ],
+    [
+      "Kenny Pickett",
+      1,
+      1,
+      17,
+      0,
+      0
+    ]
+  ],
+  "passing_columns": [
+    "player",
+    "completions",
+    "attempts",
+    "yards",
+    "TD",
+    "INT"
+  ],
+  "rushing": [
+    [
+      "Chase Brown",
+      13,
+      88,
+      13,
+      0
+    ],
+    [
+      "Samaje Perine",
+      3,
+      5,
+      3,
+      0
+    ],
+    [
+      "Tahj Brooks",
+      2,
+      3,
+      2,
+      0
+    ],
+    [
+      "Chuba Hubbard",
+      19,
+      100,
+      32,
+      2
+    ],
+    [
+      "Jonathon Brooks",
+      10,
+      45,
+      15,
+      0
+    ],
+    [
+      "Trevor Etienne",
+      1,
+      1,
+      1,
+      0
+    ],
+    [
+      "Joe Burrow",
+      1,
+      -1,
+      -1,
+      0
+    ],
+    [
+      "Bryce Young",
+      1,
+      9,
+      9,
+      0
+    ]
+  ],
+  "rushing_columns": [
+    "player",
+    "attempts",
+    "yards",
+    "longest",
+    "TD"
+  ],
+  "receiving_partial": [
+    [
+      "Ja'Marr Chase",
+      9,
+      121,
+      1
+    ],
+    [
+      "Tee Higgins",
+      6,
+      96,
+      1
+    ],
+    [
+      "Tetairoa McMillan",
+      5,
+      171,
+      2
+    ]
+  ],
+  "receiving_columns": [
+    "player",
+    "receptions",
+    "yards",
+    "TD"
+  ],
+  "sources": [
+    "https://www.bengals.com/game-day/2026/regular-season/week-15-panthers/box-score",
+    "https://static.www.nfl.com/image/upload/v1797801411/gamecenter/ac6046a8-4feb-11f1-abca-2c54536568a9.pdf",
+    "https://www.reuters.com/sports/nfl/bryce-young-led-panthers-rout-bengals-clinch-nfc-south--flm-2026-12-20/",
+    "https://espntoday.pages.dev/nfl/boxscore/_/gameId/401873129"
+  ],
+  "missing": [
+    "complete receiving targets and longest plays",
+    "individual sacks",
+    "kicking",
+    "snaps",
+    "injuries"
+  ],
+  "prediction_grading": null
+}
