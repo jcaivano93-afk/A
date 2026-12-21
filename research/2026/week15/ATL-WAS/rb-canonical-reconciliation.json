@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-21",
+  "matchup": "ATL-WAS",
+  "status": "provisionally_consolidated_no_ranked_picks",
+  "prior_records": [
+    "pregame-recovered.json",
+    "rb-workload-audit.json",
+    "rb-secondary-usage-audit.json",
+    "rb-allowance-crosscheck-01.json",
+    "rb-target-personnel-crosscheck.json"
+  ],
+  "targets": {
+    "ATL": {
+      "9": {
+        "Chase Brown": 3,
+        "Samaje Perine": 0
+      },
+      "10": {
+        "Emmett Johnson": 7,
+        "Nate Carter": 0
+      },
+      "12": {
+        "Jordan Mason": 1,
+        "Aaron Jones": 3
+      },
+      "13": {
+        "Jahmyr Gibbs": 5,
+        "Sione Vaki": 1
+      },
+      "14": {
+        "Raheim Sanders": 0,
+        "Dylan Sampson": 6
+      }
+    },
+    "WAS": {
+      "10": {
+        "Cam Skattebo": 4,
+        "Devin Singletary": 0
+      },
+      "11": {
+        "Samaje Perine": 4,
+        "Chase Brown": 8
+      },
+      "12": {
+        "Tyler Allgeier": 1,
+        "Bam Knight": 0,
+        "Evan Hull": 0
+      },
+      "13": {
+        "Tony Pollard": 2,
+        "Nicholas Singleton": 0
+      },
+      "14": {
+        "Woody Marks": 5,
+        "Jawhar Jordan": 3
+      }
+    }
+  },
+  "totals": {
+    "ATL": {
+      "carries": 125,
+      "rush_yards": 541,
+      "listed_receptions": 25,
+      "listed_rec_yards": 256,
+      "targets": 26
+    },
+    "WAS": {
+      "carries": 125,
+      "rush_yards": 431,
+      "listed_receptions": 20,
+      "listed_rec_yards": 182,
+      "targets": 27
+    }
+  },
+  "source_verification": {
+    "new_target_rows": [
+      [
+        "Nate Carter",
+        0,
+        "https://static.www.nfl.com/image/upload/v1794777676/gamecenter/ab582f5b-4feb-11f1-abca-2c54536568a9.pdf",
+        1
+      ],
+      [
+        "Cam Skattebo",
+        4,
+        "https://static.www.nfl.com/image/upload/v1794544320/gamecenter/ab5828d9-4feb-11f1-abca-2c54536568a9.pdf",
+        1
+      ],
+      [
+        "Evan Hull",
+        0,
+        "https://static.www.nfl.com/image/upload/v1795998411/gamecenter/abdfd959-4feb-11f1-abca-2c54536568a9.pdf",
+        1
+      ]
+    ],
+    "method": "individual statistics screenshots inspected; zero targets inferred from absence from complete receiving table with rushing participation established",
+    "other_rows": "inherited, not independently reverified"
+  },
+  "snap_counts": {
+    "WAS": {
+      "team_plays": 52,
+      "Croskey_Merritt": 22,
+      "Ekeler": 16,
+      "White": 14,
+      "source": "https://www.commanders.com/news/commanders-falcons-stats-snaps-2026",
+      "published": "2026-12-21 10:36 ET",
+      "quality": "official"
+    },
+    "ATL": {
+      "team_plays": 78,
+      "Bijan": 43,
+      "Brian": 21,
+      "Herbert": 14,
+      "source": "https://fini.io/nfl",
+      "quality": "secondary nflverse/PFR dependent; provisional"
+    }
+  },
+  "pregame": {
+    "WAS_defense": {
+      "rush_yards_rank": 9,
+      "rush_YPC_rank_tied": 3,
+      "Payne": "season out",
+      "Kinlaw": "season out",
+      "replacement": [
+        "Tim Settle",
+        "Shy Tuttle"
+      ],
+      "source": "https://www.commanders.com/news/three-keys-commanders-falcons-2026",
+      "published": "2026-12-18 12:20 ET"
+    },
+    "ATL_injury": {
+      "Brian_Robinson": "LP questionable Friday",
+      "Dexter": "LP no designation",
+      "Dorlus": "LP no designation",
+      "source": "https://www.atlantafalcons.com/news/falcons-injury-report-brian-robinson-jr-lacale-london-questionable-commanders-matchup"
+    },
+    "blocking_secondary": {
+      "ATL_run_block_grade": 75.9,
+      "rank": 18,
+      "WAS_DL_run_defense_grade": 67.1,
+      "defense_rank": 28,
+      "source": "https://www.profootballnetwork.com/falcons-vs-commanders-pick-and-prediction-washingtons-9-giveaways-against-atlantas-25/",
+      "quality": "search excerpt only; full page inaccessible"
+    }
+  },
+  "correction": {
+    "prior_display_WAS_known_targets": 23,
+    "actual_prior_known_targets": 23,
+    "new_total": 27
+  },
+  "grade": null,
+  "holds": [
+    "final ranked 12 missing",
+    "full historical participation and roster completeness",
+    "inherited rows not fully reverified",
+    "Houston overtime split",
+    "ATL official snap corroboration",
+    "reverse blocking grades",
+    "timestamped final ESPN availability",
+    "weather"
+  ],
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
