@@ -1,0 +1,154 @@
+{
+  "season": 2026,
+  "week": 15,
+  "case": "NYJ Allen-Hall",
+  "status": "retrospective_source_corroborated_two_player_share_not_adapter_verified",
+  "rows": [
+    [
+      9,
+      "KC",
+      8,
+      33,
+      15,
+      61
+    ],
+    [
+      10,
+      "BUF",
+      8,
+      40,
+      11,
+      41
+    ],
+    [
+      11,
+      "LAC",
+      16,
+      75,
+      20,
+      86
+    ],
+    [
+      12,
+      "MIA",
+      13,
+      54,
+      11,
+      23
+    ],
+    [
+      14,
+      "DEN",
+      16,
+      62,
+      11,
+      41
+    ]
+  ],
+  "columns": [
+    "week",
+    "opponent",
+    "allen_carries",
+    "allen_rush_yards",
+    "hall_carries",
+    "hall_rush_yards"
+  ],
+  "shares": {
+    "allenEarlier": 0.41025641025641024,
+    "allenRecent": 0.5686274509803921,
+    "delta": 0.1583710407239819,
+    "denominator": "two named players only"
+  },
+  "absencePeriodAllen": [
+    [
+      4,
+      14,
+      59
+    ],
+    [
+      5,
+      24,
+      116
+    ],
+    [
+      6,
+      17,
+      78
+    ],
+    [
+      7,
+      17,
+      104
+    ],
+    [
+      8,
+      21,
+      147
+    ]
+  ],
+  "pregameUsageLastTwo": {
+    "allen": {
+      "snaps": 74,
+      "carries": 29,
+      "routes": 25,
+      "targets": 4,
+      "redZoneCarries": 4
+    },
+    "hall": {
+      "snaps": 52,
+      "carries": 22,
+      "routes": 20,
+      "targets": 8,
+      "redZoneCarries": 4
+    }
+  },
+  "postgameSeparate": {
+    "allenCarries": 24,
+    "hallCarries": 13
+  },
+  "sources": [
+    {
+      "url": "https://www.nfl.com/players/braelon-allen/stats/logs/2026/",
+      "retrieved": "2026-12-21",
+      "historicalAvailabilityNotProven": true
+    },
+    {
+      "url": "https://www.nfl.com/players/breece-hall/stats/logs/2026/",
+      "retrieved": "2026-12-21",
+      "historicalAvailabilityNotProven": true
+    },
+    {
+      "url": "https://www.newyorkjets.com/news/jets-notebook-braelon-allen-excels-in-filling-in-breece-hall-starting-role-10-19-2026",
+      "published": "2026-10-19"
+    },
+    {
+      "url": "https://www.newyorkjets.com/news/film-breakdown-how-breece-hall-performed-in-his-return-11-10-2026",
+      "published": "2026-11-10"
+    },
+    {
+      "url": "https://dknetwork.draftkings.com/2026/12/16/is-breece-hall-or-braelon-allen-the-jets-no-1-rb-in-week-15-vs-the-cardinals/",
+      "published": "2026-12-16"
+    },
+    {
+      "url": "https://www.newyorkjets.com/news/jets-vs-cardinals-nfl-game-inactives-12-20-2026",
+      "published": "2026-12-20T14:35:00-05:00"
+    },
+    {
+      "url": "https://www.newyorkjets.com/news/jets-injury-report-week-15-vs-cardinals-friday-12-18-2026",
+      "published": "2026-12-18T16:00:00-05:00"
+    },
+    {
+      "url": "https://www.si.com/nfl/jets/onsi/3-matchups-will-decide-jets-week-15-game-cardinals-01ma575adawa",
+      "published": "2026-12-18"
+    }
+  ],
+  "holds": [
+    "complete halfback denominators and participants",
+    "independent team carry totals",
+    "exact game final timestamps and historical source availability",
+    "injury terminology conflict: Dec 9 team stock report says groin; Oct 19 team report says quad",
+    "blocking and individual opposing defender context",
+    "original ranked Allen selection not authenticated"
+  ],
+  "model_weights_changed": false
+}
