@@ -1,0 +1,47 @@
+{
+  "matchup": "CLE-NYG",
+  "retrieved_date": "2026-12-21",
+  "sources": [
+    "https://www.cbssports.com/nfl/gametracker/boxscore/NFL_20261220_CLE%40NYG/",
+    "https://www.footballdb.com/games/boxscore/cleveland-browns-vs-new-york-giants-2026122004",
+    "https://www.clevelandbrowns.com/game-day/2026/reg-week15/browns-at-giants/box-score",
+    "https://static.www.nfl.com/image/upload/v1797800871/gamecenter/ac6051b9-4feb-11f1-abca-2c54536568a9.pdf#page=2"
+  ],
+  "sacks": {
+    "Thibodeaux": 1,
+    "McFadden": 0,
+    "Carter": 1,
+    "Reese": 0,
+    "Reader": 0
+  },
+  "comparison": {
+    "newly_resolved": [
+      [
+        "Thibodeaux under 0.5 sacks",
+        1,
+        "miss"
+      ],
+      [
+        "McFadden under 0.5 sacks",
+        0,
+        "hit"
+      ]
+    ],
+    "reported_shortlist_totals": {
+      "hits": 7,
+      "misses": 7,
+      "held": 1
+    },
+    "prior_comparisons_independently_revalidated": false,
+    "authenticated_grading": null
+  },
+  "holds": [
+    "Singletary participation",
+    "complete targets",
+    "snap counts",
+    "pregame availability",
+    "original ranked 12 authentication"
+  ],
+  "exclude_from_ranked_aggregate": true,
+  "weights_changed": false
+}
