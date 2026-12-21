@@ -1,0 +1,80 @@
+{
+  "matchup": "CIN-CAR",
+  "source": "https://www.bengals.com/game-day/2026/regular-season/week-15-panthers/box-score",
+  "date": "2026-12-21",
+  "status": "statistical_comparison_only",
+  "original_prediction_provenance": "unverified",
+  "rows": [
+    [
+      "Mafe",
+      null,
+      "hold"
+    ],
+    [
+      "Brown",
+      3,
+      "miss"
+    ],
+    [
+      "McMillan",
+      5,
+      "hit"
+    ],
+    [
+      "Hubbard carries",
+      19,
+      "hit"
+    ],
+    [
+      "Young attempts",
+      31,
+      "hit"
+    ],
+    [
+      "Hubbard rushing",
+      100,
+      "hit"
+    ],
+    [
+      "Young INT",
+      0,
+      "hit"
+    ],
+    [
+      "Young rushing",
+      9,
+      "miss"
+    ],
+    [
+      "Young completions",
+      23,
+      "hit"
+    ],
+    [
+      "Tremble",
+      6,
+      "hit"
+    ],
+    [
+      "Coker",
+      12,
+      "miss"
+    ],
+    [
+      "Brooks",
+      45,
+      "hit"
+    ]
+  ],
+  "hits": 8,
+  "misses": 3,
+  "held": 1,
+  "official_grading": null,
+  "missing": [
+    "direct sack verification",
+    "snap counts",
+    "injuries",
+    "original transcript"
+  ],
+  "weights_changed": false
+}
