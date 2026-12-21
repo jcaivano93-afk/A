@@ -1,0 +1,108 @@
+{
+  "season": 2026,
+  "week": 15,
+  "position": "RB",
+  "date": "2026-12-21",
+  "status": "provisional_findings_review_not_model_validation",
+  "coverage": {
+    "reported_provisionally_consolidated": 12,
+    "total": 12,
+    "independently_retrieved_in_review": 4
+  },
+  "baseline": {
+    "existing_ledger": {
+      "hits": 11,
+      "misses": 8,
+      "provenance": "carried forward, not fully reverified"
+    },
+    "additional_preliminary": {
+      "hits": 7,
+      "misses": 1
+    },
+    "combined_descriptive": {
+      "hits": 18,
+      "misses": 9,
+      "rate": 0.6666666666666666
+    },
+    "unranked_reference_screenings_excluded": true,
+    "authenticated_frozen_accuracy": null
+  },
+  "archive_refs": {
+    "NYJ_ARI": "0a28e69f2f65d6686f963040d5c59397f21566ed",
+    "DAL_LAR": "3c841ed85c9502541ead93a0cb2769f402aa7e2b",
+    "DEN_LV": "eb868d075c11b36c93e6688ba073772a504afa1d",
+    "DET_MIN": "c0df7ad32e2f86fd0f8012e1d16a763c6bfe8ae4"
+  },
+  "experiments": [
+    [
+      "RB-01",
+      "workload redistribution"
+    ],
+    [
+      "RB-02",
+      "injury and recovery"
+    ],
+    [
+      "RB-03",
+      "opponent volume and efficiency"
+    ],
+    [
+      "RB-04",
+      "receiving responsibilities"
+    ],
+    [
+      "RB-05",
+      "previous meetings"
+    ],
+    [
+      "RB-06",
+      "blocking matchups"
+    ],
+    [
+      "RB-07",
+      "explosive-play sensitivity"
+    ],
+    [
+      "RB-08",
+      "secondary RB workload"
+    ],
+    [
+      "RB-09",
+      "historical windows"
+    ]
+  ],
+  "rb01": {
+    "status": "protocol_only_not_run",
+    "historical_replay": "weeks 1-14 chronological; retrospective development data, not independent validation",
+    "week15": "exploratory only",
+    "prospective_validation": "week 16 onward; lock protocol before kickoff",
+    "baseline": "existing historical evidence ranking",
+    "experimental_variable": "recent backfield workload redistribution",
+    "controls": [
+      "same eligible players",
+      "same thresholds",
+      "same cutoff",
+      "same ranking limits",
+      "same availability policy"
+    ],
+    "features": [
+      "season carry share",
+      "last-five carry share",
+      "last-two carry share",
+      "offensive snap share",
+      "target share",
+      "routes per offensive snap",
+      "available backfield competition"
+    ],
+    "missing_policy": "unknown not zero",
+    "acceptance": "define fixed scoring and evaluation rules before running; compare paired eligible candidates and coverage; no deployment or weight changes without independent prospective evidence"
+  },
+  "holds": [
+    "12/12 provisional reported, only four reconciliation files retrieved in this review",
+    "existing 19 graded rows not independently reverified",
+    "additional eight preliminary outcomes not authenticated frozen",
+    "missing individual targets, routes, blocking, participation and final availability remain"
+  ],
+  "model_weights_changed": false,
+  "ranked_accuracy_change": 0
+}
