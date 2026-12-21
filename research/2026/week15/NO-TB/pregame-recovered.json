@@ -1,0 +1,181 @@
+{
+  "season": 2026,
+  "week": 15,
+  "matchup": "NO-TB",
+  "recovered_date": "2026-12-21",
+  "status": "provisional_pregame_chat_recovery_not_frozen",
+  "source_timestamp": "2026-12-20T16:50:07Z",
+  "source": "personal context retrieved prior assistant excerpt",
+  "sportsbook_verified": false,
+  "picks": [
+    {
+      "rank": 1,
+      "player": "Baker Mayfield",
+      "market": "passing yards",
+      "side": "over",
+      "threshold": 227.5,
+      "recorded_american_odds": -115
+    },
+    {
+      "rank": 2,
+      "player": "Tyson",
+      "market": "receptions",
+      "side": "under",
+      "threshold": 3.5,
+      "recorded_american_odds": -133
+    },
+    {
+      "rank": 3,
+      "player": "Chris Godwin",
+      "market": "receptions",
+      "side": "over",
+      "threshold": 2.5,
+      "recorded_american_odds": -139
+    },
+    {
+      "rank": 4,
+      "player": "Chris Olave",
+      "market": "receiving yards",
+      "side": "over",
+      "threshold": 69.5,
+      "recorded_american_odds": -115
+    },
+    {
+      "rank": 5,
+      "player": "Travis Etienne",
+      "market": "receptions",
+      "side": "over",
+      "threshold": 1.5,
+      "recorded_american_odds": -182
+    },
+    {
+      "rank": 6,
+      "player": "Audric Estime",
+      "market": "receptions",
+      "side": "under",
+      "threshold": 0.5,
+      "recorded_american_odds": -123
+    },
+    {
+      "rank": 7,
+      "player": "Emeka Egbuka",
+      "market": "receiving yards",
+      "side": "under",
+      "threshold": 46.5,
+      "recorded_american_odds": -125
+    },
+    {
+      "rank": 8,
+      "player": "Sean Tucker",
+      "market": "rushing attempts",
+      "side": "over",
+      "threshold": 17.5,
+      "recorded_american_odds": 110
+    },
+    {
+      "rank": 9,
+      "player": "Baker Mayfield",
+      "market": "passing TDs",
+      "side": "over",
+      "threshold": 1.5,
+      "recorded_american_odds": -120
+    },
+    {
+      "rank": 10,
+      "player": "Spencer Rattler",
+      "market": "passing yards",
+      "side": "over",
+      "threshold": 208.5,
+      "recorded_american_odds": -115
+    },
+    {
+      "rank": 11,
+      "player": "Josh Williams",
+      "market": "receiving yards",
+      "side": "over",
+      "threshold": 12.5,
+      "recorded_american_odds": -116
+    },
+    {
+      "rank": 12,
+      "player": "Travis Etienne",
+      "market": "rushing attempts",
+      "side": "over",
+      "threshold": 13.5,
+      "recorded_american_odds": -110
+    }
+  ],
+  "support": {
+    "qb": {
+      "Mayfield": {
+        "last5_avg_pass_yards": 258.6,
+        "over227_5": "4/5"
+      },
+      "Rattler": {
+        "starts": 2,
+        "avg_pass_yards": 220.5
+      }
+    },
+    "rb": {
+      "source_timestamps": [
+        "2026-12-20T06:56:02Z",
+        "2026-12-20T06:56:44Z"
+      ],
+      "Chicago_game": {
+        "fields": [
+          "snaps",
+          "carries",
+          "rush_yards",
+          "receptions",
+          "receiving_yards"
+        ],
+        "Etienne": [
+          32,
+          14,
+          76,
+          0,
+          0
+        ],
+        "Donaldson": [
+          32,
+          1,
+          5,
+          4,
+          12
+        ],
+        "Kamara": [
+          8,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "Etienne_four_appearance_baseline": {
+        "carries": 9.5,
+        "rush_yards": 35.5,
+        "receptions": 3.5,
+        "receiving_yards": 17.75
+      },
+      "Etienne_excluding_long_run_ypc": 2.31,
+      "Kamara_three_game_sample": {
+        "carries": 3,
+        "rush_yards": 5,
+        "receptions": 5,
+        "receiving_yards": 24,
+        "snap_pct": 18
+      }
+    }
+  },
+  "missing": [
+    "Tyson full identity",
+    "raw logs",
+    "full opponent allowances",
+    "remaining positional audits",
+    "source URLs",
+    "final availability",
+    "independent odds verification"
+  ],
+  "conflict_note": "Later postgame recap dated 2026-12-21T03:25:42Z referenced Olave under 69.5, not substituted into ranked list.",
+  "postgame_results": null
+}
