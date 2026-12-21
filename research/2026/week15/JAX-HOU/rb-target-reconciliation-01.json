@@ -1,0 +1,179 @@
+{
+  "date": "2026-12-21",
+  "matchup": "JAX-HOU",
+  "status": "partial_official_gamebook_reconciliation",
+  "prior_records": [
+    "rb-allowance-crosscheck-01.json",
+    "rb-allowance-crosscheck-02.json",
+    "rb-secondary-usage-audit.json"
+  ],
+  "columns": [
+    "defense",
+    "week",
+    "player",
+    "targets",
+    "receptions",
+    "receiving_yards"
+  ],
+  "rows": [
+    [
+      "JAX",
+      11,
+      "Cam Skattebo",
+      7,
+      3,
+      14
+    ],
+    [
+      "JAX",
+      11,
+      "Devin Singletary",
+      1,
+      1,
+      5
+    ],
+    [
+      "JAX",
+      12,
+      "Tony Pollard",
+      5,
+      5,
+      17
+    ],
+    [
+      "JAX",
+      12,
+      "Nicholas Singleton",
+      0,
+      0,
+      0
+    ],
+    [
+      "JAX",
+      13,
+      "Kyle Monangai",
+      1,
+      1,
+      13
+    ],
+    [
+      "JAX",
+      13,
+      "D'Andre Swift",
+      1,
+      0,
+      0
+    ],
+    [
+      "HOU",
+      10,
+      "Quinshon Judkins",
+      5,
+      3,
+      33
+    ],
+    [
+      "HOU",
+      10,
+      "Dylan Sampson",
+      6,
+      4,
+      31
+    ],
+    [
+      "HOU",
+      14,
+      "Jacory Croskey-Merritt",
+      1,
+      1,
+      4
+    ],
+    [
+      "HOU",
+      14,
+      "Austin Ekeler",
+      1,
+      1,
+      2
+    ],
+    [
+      "HOU",
+      14,
+      "Rachaad White",
+      1,
+      1,
+      4
+    ]
+  ],
+  "sources": [
+    [
+      "JAX",
+      11,
+      "https://static.www.nfl.com/gamecenter/ab999b80-4feb-11f1-abca-2c54536568a9.pdf",
+      3
+    ],
+    [
+      "JAX",
+      12,
+      "https://static.www.nfl.com/image/upload/v1796028529/gamecenter/abdfd663-4feb-11f1-abca-2c54536568a9.pdf",
+      3
+    ],
+    [
+      "JAX",
+      13,
+      "https://static.www.nfl.com/image/upload/v1796644134/gamecenter/ac015881-4feb-11f1-abca-2c54536568a9.pdf",
+      2
+    ],
+    [
+      "HOU",
+      10,
+      "https://static.www.nfl.com/gamecenter/ab583279-4feb-11f1-abca-2c54536568a9.pdf",
+      3
+    ],
+    [
+      "HOU",
+      14,
+      "https://static.www.nfl.com/image/upload/v1797196485/gamecenter/ac4122e2-4feb-11f1-abca-2c54536568a9.pdf",
+      3
+    ]
+  ],
+  "screenshots_inspected": true,
+  "conflict": {
+    "player": "Cam Skattebo",
+    "alternate_targets": 6,
+    "official_targets": 7
+  },
+  "additional_correction": {
+    "player": "Chris Rodriguez Jr.",
+    "week": 12,
+    "targets": 1,
+    "receptions": 0,
+    "receiving_yards": 0
+  },
+  "target_subtotals": {
+    "JAX": 15,
+    "HOU": 14
+  },
+  "remaining_games": {
+    "JAX": [
+      10,
+      14
+    ],
+    "HOU": [
+      11,
+      12,
+      13
+    ]
+  },
+  "holds": [
+    "Lew Nichols receiving fields",
+    "remaining gamebook targets",
+    "full roster completeness",
+    "official snaps",
+    "final ESPN availability",
+    "original prediction authentication",
+    "blocking analysis"
+  ],
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
