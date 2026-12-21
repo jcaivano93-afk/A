@@ -1,0 +1,100 @@
+{
+  "source_timestamp": "2026-12-20T17:16:15Z",
+  "source_type": "personal context prior assistant summary",
+  "source_matchup_label": "DAL-LAR",
+  "candidate_matchup": "NYJ-ARI",
+  "status": "attribution_conflict_unapproved_not_authenticated",
+  "picks": [
+    {
+      "rank": 1,
+      "player": "Geno Smith",
+      "market": "interceptions",
+      "side": "under",
+      "threshold": 0.5
+    },
+    {
+      "rank": 2,
+      "player": "Breece Hall",
+      "market": "receptions",
+      "side": "over",
+      "threshold": 2.5
+    },
+    {
+      "rank": 3,
+      "player": "Jason Sanders",
+      "market": "field goals made",
+      "side": "over",
+      "threshold": 1.5
+    },
+    {
+      "rank": 4,
+      "player": "David Bailey",
+      "market": "sacks",
+      "side": "over",
+      "threshold": 0.5
+    },
+    {
+      "rank": 5,
+      "player": "Garrett Wilson",
+      "market": "receptions",
+      "side": "over",
+      "threshold": 3.5
+    },
+    {
+      "rank": 6,
+      "player": "Geno Smith",
+      "market": "passing yards",
+      "side": "under",
+      "threshold": 225.5
+    },
+    {
+      "rank": 7,
+      "player": "Kenyon Sadiq",
+      "market": "receptions",
+      "side": "over",
+      "threshold": 1.5
+    },
+    {
+      "rank": 8,
+      "player": "Trey McBride",
+      "market": "receptions",
+      "side": "under",
+      "threshold": 7.5
+    },
+    {
+      "rank": 9,
+      "player": "Braelon Allen",
+      "market": "receptions",
+      "side": "under",
+      "threshold": 1.5
+    },
+    {
+      "rank": 10,
+      "player": "Geno Smith",
+      "market": "passing TDs",
+      "side": "under",
+      "threshold": 1.5
+    },
+    {
+      "rank": 11,
+      "player": "Breece Hall",
+      "market": "longest rush",
+      "side": "under",
+      "threshold": 13.5
+    },
+    {
+      "rank": 12,
+      "player": "Chad Ryland",
+      "market": "field goals made",
+      "side": "under",
+      "threshold": 1.5
+    }
+  ],
+  "grading_eligible": false,
+  "postgame_results": null,
+  "dallas_checkpoint": {
+    "timestamp": "2026-12-20T17:38:20Z",
+    "no_predictions_frozen": true
+  },
+  "note": "Original source label conflicts with player list. Do not count as authenticated or overwrite existing records."
+}
