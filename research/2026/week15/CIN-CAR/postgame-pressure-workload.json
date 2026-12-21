@@ -1,0 +1,81 @@
+{
+  "matchup": "CIN-CAR",
+  "retrieved_date": "2026-12-21",
+  "team": {
+    "CIN": {
+      "plays": 62,
+      "rush_plays": 21,
+      "pass_attempts": 40,
+      "net_yards": 369,
+      "third_down": [
+        6,
+        14
+      ],
+      "defensive_sacks": 1,
+      "individual_sack_attribution": null
+    },
+    "CAR": {
+      "plays": 66,
+      "rush_plays": 33,
+      "pass_attempts": 32,
+      "net_yards": 500,
+      "third_down": [
+        9,
+        14
+      ],
+      "defensive_sacks": 1,
+      "individual_sack_attribution": [
+        {
+          "player": "Princely Umanmielen",
+          "sacks": 1
+        }
+      ]
+    }
+  },
+  "qb_sacks_taken": [
+    [
+      "Burrow",
+      1,
+      6
+    ],
+    [
+      "Flacco",
+      0,
+      0
+    ],
+    [
+      "Young",
+      0,
+      0
+    ],
+    [
+      "Pickett",
+      1,
+      10
+    ]
+  ],
+  "rb_carries": {
+    "CIN": {
+      "Brown": 13,
+      "Perine": 3,
+      "Tahj Brooks": 2
+    },
+    "CAR": {
+      "Hubbard": 19,
+      "Jonathon Brooks": 10,
+      "Etienne": 1
+    }
+  },
+  "sources": [
+    "https://static.www.nfl.com/image/upload/v1797801411/gamecenter/ac6046a8-4feb-11f1-abca-2c54536568a9.pdf#page=4",
+    "https://www.footballdb.com/games/boxscore/cincinnati-bengals-vs-carolina-panthers-2026122008",
+    "https://www.sofascore.com/news/bryce-young-throws-four-touchdowns-as-panthers-beat-bengals-45-20"
+  ],
+  "missing": [
+    "CIN individual sack attribution",
+    "complete targets",
+    "snap counts",
+    "injury verification"
+  ],
+  "grading_eligible": false
+}
