@@ -1,0 +1,210 @@
+{
+  "season": 2026,
+  "week": 15,
+  "matchup": "DEN-LV",
+  "audit_date": "2026-12-21",
+  "status": "provisional_reconciliation_not_frozen",
+  "columns": [
+    "opponent",
+    "player",
+    "carries",
+    "rush_yards",
+    "longest_rush",
+    "targets",
+    "receptions",
+    "receiving_yards"
+  ],
+  "den_defense": [
+    [
+      "CAR",
+      "Chuba Hubbard",
+      16,
+      79,
+      23,
+      5,
+      4,
+      17
+    ],
+    [
+      "CAR",
+      "Trevor Etienne",
+      2,
+      7,
+      5,
+      0,
+      0,
+      0
+    ],
+    [
+      "LV",
+      "Ashton Jeanty",
+      11,
+      79,
+      46,
+      8,
+      5,
+      90
+    ],
+    [
+      "LV",
+      "Mike Washington Jr.",
+      9,
+      42,
+      9,
+      0,
+      0,
+      0
+    ],
+    [
+      "PIT",
+      "Rico Dowdle",
+      11,
+      71,
+      27,
+      1,
+      1,
+      3
+    ],
+    [
+      "PIT",
+      "Jaylen Warren",
+      20,
+      46,
+      6,
+      2,
+      1,
+      0
+    ],
+    [
+      "MIA",
+      "Ollie Gordon II",
+      7,
+      32,
+      17,
+      2,
+      2,
+      4
+    ],
+    [
+      "MIA",
+      "Kaytron Allen",
+      4,
+      20,
+      12,
+      1,
+      1,
+      1
+    ],
+    [
+      "MIA",
+      "Jaylen Wright",
+      4,
+      1,
+      1,
+      3,
+      2,
+      3
+    ],
+    [
+      "NYJ",
+      "Braelon Allen",
+      16,
+      62,
+      15,
+      3,
+      1,
+      11
+    ],
+    [
+      "NYJ",
+      "Breece Hall",
+      11,
+      41,
+      9,
+      7,
+      3,
+      15
+    ]
+  ],
+  "known_totals": {
+    "carries": 111,
+    "rush_yards": 480,
+    "targets": 32,
+    "receptions": 20,
+    "receiving_yards": 144
+  },
+  "lv_defense_archive": "cccc665bd2bd649b487bb7434c4c21d1ef48deb4",
+  "historical_usage_archive": "1e71ead7459201ba0bf5b0e5de39c34b4af5b53c",
+  "lv_defense_known_totals_carried_forward": {
+    "carries": 119,
+    "rush_yards": 498,
+    "receiving_yards": 96
+  },
+  "availability": {
+    "official_inactives_publication_local": "2026-12-20T11:55:00-08:00",
+    "kickoff": "2026-12-20T16:25:00-05:00",
+    "Cooper": "out/inactive",
+    "Pegues": "questionable/inactive",
+    "Burford": "full Friday/no designation",
+    "Zuhn": "questionable/not listed inactive",
+    "Bolles": "DNP Friday/no designation",
+    "Wattenberg": "full/no designation",
+    "Allen": "full Friday/no designation"
+  },
+  "sources": [
+    "https://www.pro-football-reference.com/boxscores/202611080car.htm",
+    "https://fantasydata.com/nfl/boxscore/19615-las-vegas-raiders-vs-denver-broncos-week-11-2026",
+    "https://www.draftbuddy.com/football/2026/week-12/denver-broncos-at-pittsburgh-steelers/box-score",
+    "https://fantasydata.com/nfl/boxscore/19643-miami-dolphins-vs-denver-broncos-week-13-2026",
+    "https://fantasydata.com/nfl/boxscore/19654-denver-broncos-vs-new-york-jets-week-14-2026",
+    "https://www.raiders.com/news/raiders-broncos-week-15-injury-report",
+    "https://www.denverbroncos.com/news/injury-report-olb-jonathon-cooper-ruled-out-for-broncos-week-15-game-vs-raiders",
+    "https://www.raiders.com/news/las-vegas-raiders-week-15-inactives-vs-denver-broncos"
+  ],
+  "preliminary_ranked_rb_comparisons_carried_forward": [
+    [
+      "Ashton Jeanty",
+      "receiving yards",
+      "over",
+      28.5,
+      86
+    ],
+    [
+      "RJ Harvey",
+      "receiving yards",
+      "over",
+      28.5,
+      39
+    ],
+    [
+      "Ashton Jeanty",
+      "longest rush",
+      "under",
+      13.5,
+      10
+    ],
+    [
+      "Ashton Jeanty",
+      "receptions",
+      "over",
+      3.5,
+      4
+    ],
+    [
+      "Mike Washington Jr.",
+      "rushing attempts",
+      "over",
+      7.5,
+      12
+    ]
+  ],
+  "holds": [
+    "LV individual targets and blank receiving fields",
+    "complete participation both defenses",
+    "official snaps routes and blocking grades",
+    "final 30-60 minute ESPN timestamped check",
+    "preliminary ranked selections not authenticated as final frozen picks"
+  ],
+  "ranked_accuracy_change": 0,
+  "model_weights_changed": false
+}
