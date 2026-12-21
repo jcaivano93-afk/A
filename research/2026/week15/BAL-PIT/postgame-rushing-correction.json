@@ -1,0 +1,60 @@
+{
+  "source": "https://static.www.nfl.com/image/upload/v1797852322/gamecenter/ac60550d-4feb-11f1-abca-2c54536568a9.pdf#page=2",
+  "crosscheck": "https://www.footballdb.com/games/boxscore/baltimore-ravens-vs-pittsburgh-steelers-2026122005",
+  "rushing": [
+    {
+      "player": "Derrick Henry",
+      "att": 10,
+      "yards": 40,
+      "long": 12
+    },
+    {
+      "player": "Justice Hill",
+      "att": 7,
+      "yards": 31,
+      "long": 21
+    },
+    {
+      "player": "Rico Dowdle",
+      "att": 12,
+      "yards": 38,
+      "long": 8
+    },
+    {
+      "player": "Jaylen Warren",
+      "att": 13,
+      "yards": 19,
+      "long": 8
+    }
+  ],
+  "corrections": [
+    {
+      "player": "Dowdle",
+      "market": "rush yards",
+      "side": "under",
+      "line": 28.5,
+      "actual": 38,
+      "result": "miss"
+    },
+    {
+      "player": "Henry",
+      "market": "long rush",
+      "side": "under",
+      "line": 14.5,
+      "actual": 12,
+      "result": "hit"
+    }
+  ],
+  "matchup_provisional": {
+    "hits": 8,
+    "misses": 4,
+    "held": 0
+  },
+  "slate_reported_provisional": {
+    "hits": 62,
+    "misses": 37,
+    "held": 9
+  },
+  "authenticated_grading": false,
+  "weights_changed": false
+}
