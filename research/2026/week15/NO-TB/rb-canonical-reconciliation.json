@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-21",
+  "matchup": "NO-TB",
+  "status": "provisionally_consolidated_with_verification_holds",
+  "prior_records": [
+    "rb-allowance-crosscheck-01.json",
+    "rb-target-personnel-crosscheck-02.json",
+    "rb-secondary-usage-audit.json",
+    "rb-workload-audit.json",
+    "pregame-recovered.json",
+    "rb-target-personnel-crosscheck-01.json"
+  ],
+  "totals": {
+    "NO": {
+      "carries": 147,
+      "rush_yards": 583,
+      "targets": 22,
+      "listed_receptions": 18,
+      "listed_receiving_yards": 192
+    },
+    "TB": {
+      "carries": 106,
+      "rush_yards": 510,
+      "targets": 20,
+      "listed_receptions": 13,
+      "listed_receiving_yards": 69
+    }
+  },
+  "comparisons": [
+    [
+      5,
+      "Travis Etienne",
+      "receptions",
+      "over",
+      1.5,
+      3,
+      "hit"
+    ],
+    [
+      6,
+      "Audric Estime",
+      "receptions",
+      "under",
+      0.5,
+      2,
+      "miss"
+    ],
+    [
+      8,
+      "Sean Tucker",
+      "rushing attempts",
+      "over",
+      17.5,
+      21,
+      "hit"
+    ],
+    [
+      11,
+      "Josh Williams",
+      "receiving yards",
+      "over",
+      12.5,
+      35,
+      "hit"
+    ],
+    [
+      12,
+      "Travis Etienne",
+      "rushing attempts",
+      "over",
+      13.5,
+      13,
+      "miss"
+    ]
+  ],
+  "postgame_verified": {
+    "Tucker": {
+      "snaps": 39,
+      "targets": 2,
+      "carries": 21,
+      "rush_yards": 93
+    },
+    "Williams": {
+      "snaps": 24,
+      "targets": 5,
+      "receptions": 4,
+      "receiving_yards": 35
+    }
+  },
+  "conflicts": [
+    {
+      "field": "Tucker W15 targets",
+      "preferred": 2,
+      "alternate": 0,
+      "resolution": "official gamebook parsed full-game receiving table",
+      "source": "https://static.www.nfl.com/image/upload/v1797802011/gamecenter/ac60584b-4feb-11f1-abca-2c54536568a9.pdf",
+      "screenshot": "attempted_failed"
+    },
+    {
+      "field": "Williams W14 snaps",
+      "values": [
+        15,
+        16
+      ],
+      "resolution": null
+    }
+  ],
+  "pregame_context": {
+    "official_team_preview": "2026-12-18 11:20 ET",
+    "Tucker": "expected starter",
+    "Williams": "third-down role, possible expanded workload",
+    "Estime_week14": {
+      "routes": 8,
+      "targets": 0,
+      "third_down_snap_share": 0.636
+    },
+    "TB_rushing_offense_rank": 1,
+    "NO_rushing_defense_rank_tied": 29,
+    "NO_season_all_position_rush_yards_allowed_per_game": 133.5,
+    "NO_season_all_position_YPC_allowed": 4.3
+  },
+  "sources": [
+    "https://www.buccaneers.com/news/performance-preview-week-14-standout-ted-hurst-iii-calijah-kancey-sean-tucker",
+    "https://pro.nfl.com/players/player/56663",
+    "https://www.cbssports.com/fantasy/football/news/buccaneers-josh-williams-prominent-pass-catching-role-in-loss/",
+    "https://www.buccaneers.com/news/saints-buccaneers-top-storylines-key-matchups-in-week-15",
+    "https://www.fantasypros.com/2026/12/beyond-the-waiver-wire-fantasy-football-moves-to-make-week-15-2/",
+    "https://www.rotowire.com//football/article/nfl-box-score-breakdown-week-14-recap-usage-stats-151665"
+  ],
+  "holds": [
+    "archived opponent rows and target sources not all independently reverified in this turn",
+    "full roster completeness",
+    "Tucker and Williams complete historical participation",
+    "Saints Week15 snap and route counts",
+    "reverse blocking grades unavailable",
+    "timestamped ESPN final availability",
+    "original ranked list authentication"
+  ],
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
