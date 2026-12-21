@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-21",
+  "matchup": "CIN-CAR",
+  "status": "provisionally_consolidated_with_verification_holds",
+  "prior_records": [
+    "rb-workload-audit.json",
+    "rb-secondary-usage-audit.json",
+    "rb-opponent-allowances.json",
+    "rb-target-personnel-crosscheck.json"
+  ],
+  "target_resolution": {
+    "player": "Travis Homer",
+    "week": 10,
+    "targets": 0,
+    "method": "participating rusher absent from complete official targeted receiving table; PFR indexed row corroborates",
+    "source": "https://static.www.nfl.com/image/upload/v1794829727/gamecenter/ab78aa48-4feb-11f1-abca-2c54536568a9.pdf#page=3",
+    "screenshot_inspected": true,
+    "Nichols_receiving_yards": 2
+  },
+  "allowances": {
+    "columns": [
+      "carries",
+      "rushing_yards",
+      "targets",
+      "receptions",
+      "receiving_yards"
+    ],
+    "CIN_totals": [
+      100,
+      405,
+      31,
+      24,
+      146
+    ],
+    "CAR_totals": [
+      90,
+      472,
+      37,
+      29,
+      207
+    ],
+    "CIN_average": [
+      20,
+      81,
+      6.2,
+      4.8,
+      29.2
+    ],
+    "CAR_average": [
+      18,
+      94.4,
+      7.4,
+      5.8,
+      41.4
+    ]
+  },
+  "pregame_context": {
+    "PFN": {
+      "published_ET": "2026-12-20 11:20",
+      "CIN_run_blocking": [
+        73.7,
+        21
+      ],
+      "CAR_DL_run_defense": [
+        64,
+        32
+      ],
+      "CAR_run_blocking": [
+        82.5,
+        8
+      ],
+      "CIN_DL_run_defense": [
+        82.9,
+        5
+      ],
+      "source": "https://www.profootballnetwork.com/bengals-panthers-pick-prediction-week-15-2026/",
+      "limitation": "indexed excerpts only; direct page inaccessible"
+    },
+    "CAR_official_preview": {
+      "published_ET": "2026-12-19 07:04",
+      "CIN_explosive_rush_rate_allowed": 0.103,
+      "Hubbard_scrimmage_yards_due_to_forced_missed_tackles": 583,
+      "source": "https://www.panthers.com/news/5-things-to-watch-as-two-top-offenses-face-off-in-week-15"
+    },
+    "Ekwonu": "out; already on reserve/PUP and reportedly had not played in 2026, not a new Week 15 loss",
+    "Ekwonu_source": "https://www.thespread.com/nfl-articles/bengals-vs-panthers-prediction-picks-12-20-2026/"
+  },
+  "comparisons": {
+    "hits": 3,
+    "misses": 1,
+    "authenticated": 0
+  },
+  "hypotheses": [
+    "Individual role-specific opponent allowances versus team RB aggregates",
+    "Threshold margin distribution versus raw hit rate",
+    "Separate blocking grades, explosive rush allowance and workload"
+  ],
+  "remaining_holds": [
+    "complete historical roster and participation verification",
+    "official Week 15 snap count gamebook unavailable",
+    "Carolina reserve RB targets not fully verified",
+    "timestamped ESPN final pregame availability not recovered",
+    "historical opponent-adjusted efficiency not fully calculated",
+    "original selections not authenticated"
+  ],
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
