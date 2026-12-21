@@ -1,0 +1,95 @@
+{
+  "matchup": "CIN-CAR",
+  "status": "prior_assistant_output_retrieved_not_independently_verified",
+  "source_timestamp": "2026-12-20T07:03:25Z",
+  "screening": [
+    {
+      "player": "Chase Brown",
+      "market": "receiving yards",
+      "side": "over",
+      "threshold": 28.5,
+      "last_five": "4/5"
+    },
+    {
+      "player": "Chase Brown",
+      "market": "rushing yards",
+      "side": "under",
+      "threshold": 56.5,
+      "last_five": "4/5"
+    },
+    {
+      "player": "Chase Brown",
+      "market": "rushing attempts",
+      "side": "under",
+      "threshold": 14.5,
+      "last_five": "4/5"
+    },
+    {
+      "player": "Chase Brown",
+      "market": "combined yards",
+      "side": "under",
+      "threshold": 92.5,
+      "last_five": "4/5"
+    },
+    {
+      "player": "Chuba Hubbard",
+      "market": "rushing yards",
+      "side": "over",
+      "threshold": 83.5,
+      "last_five": "4/5"
+    },
+    {
+      "player": "Chuba Hubbard",
+      "market": "rushing attempts",
+      "side": "over",
+      "threshold": 18.5,
+      "last_five": "4/5"
+    },
+    {
+      "player": "Chuba Hubbard",
+      "market": "receiving yards",
+      "side": "over",
+      "threshold": 19.5,
+      "last_five": "4/5"
+    },
+    {
+      "player": "Chuba Hubbard",
+      "market": "combined yards",
+      "side": "over",
+      "threshold": 109.5,
+      "last_five": "3/5"
+    },
+    {
+      "player": "Brooks",
+      "market": "rushing yards",
+      "side": "over",
+      "threshold": 12.5,
+      "last_five": "3/4"
+    }
+  ],
+  "subsequent_checkpoint": {
+    "timestamp": "2026-12-20T07:03:44Z",
+    "additional": [
+      {
+        "player": "Chase Brown",
+        "market": "receptions",
+        "side": "over",
+        "threshold": 3.5
+      },
+      {
+        "player": "Chuba Hubbard",
+        "market": "rushing yards",
+        "side": "over",
+        "threshold": 80.5
+      },
+      {
+        "player": "Chuba Hubbard",
+        "market": "anytime TD",
+        "season_scoring_games": "9/13"
+      }
+    ]
+  },
+  "ranked_picks": null,
+  "postgame_results": null,
+  "provenance_warning": "Earlier archived rankings and timestamps require original transcript authentication; successful GitHub writes do not establish pregame provenance. Do not grade as frozen predictions."
+}
