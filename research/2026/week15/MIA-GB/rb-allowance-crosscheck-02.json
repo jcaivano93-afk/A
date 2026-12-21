@@ -1,0 +1,159 @@
+{
+  "date": "2026-12-21",
+  "matchup": "MIA-GB",
+  "status": "three_official_gamebooks_visual_crosscheck",
+  "columns": [
+    "week",
+    "player",
+    "carries",
+    "rush_yards",
+    "longest_rush",
+    "targets",
+    "receptions",
+    "receiving_yards"
+  ],
+  "rows": [
+    [
+      12,
+      "Braelon Allen",
+      13,
+      54,
+      18,
+      2,
+      1,
+      20
+    ],
+    [
+      12,
+      "Breece Hall",
+      11,
+      23,
+      9,
+      2,
+      0,
+      0
+    ],
+    [
+      13,
+      "Jonah Coleman",
+      18,
+      90,
+      14,
+      1,
+      1,
+      3
+    ],
+    [
+      13,
+      "Tyler Badie",
+      8,
+      24,
+      8,
+      0,
+      0,
+      0
+    ],
+    [
+      13,
+      "RJ Harvey",
+      4,
+      17,
+      18,
+      5,
+      5,
+      49
+    ],
+    [
+      14,
+      "Kyle Monangai",
+      21,
+      82,
+      13,
+      2,
+      1,
+      10
+    ],
+    [
+      14,
+      "Salvon Ahmed",
+      4,
+      15,
+      4,
+      1,
+      1,
+      5
+    ]
+  ],
+  "game_totals": [
+    [
+      12,
+      "NYJ",
+      24,
+      77,
+      18,
+      4,
+      1,
+      20
+    ],
+    [
+      13,
+      "DEN",
+      30,
+      131,
+      18,
+      6,
+      6,
+      52
+    ],
+    [
+      14,
+      "CHI",
+      25,
+      97,
+      13,
+      3,
+      2,
+      15
+    ]
+  ],
+  "sources": [
+    {
+      "week": 12,
+      "url": "https://static.www.nfl.com/image/upload/v1796039330/gamecenter/abdfd040-4feb-11f1-abca-2c54536568a9.pdf",
+      "page": 2
+    },
+    {
+      "week": 13,
+      "url": "https://static.www.nfl.com/image/upload/v1796644137/gamecenter/ac016f2b-4feb-11f1-abca-2c54536568a9.pdf",
+      "page": 3
+    },
+    {
+      "week": 14,
+      "url": "https://static.www.nfl.com/image/upload/v1797196726/gamecenter/ac2091af-4feb-11f1-abca-2c54536568a9.pdf",
+      "page": 3
+    }
+  ],
+  "zero_method": "Badie participated as rusher and absent from complete targeted receiving table",
+  "excluded_fullbacks": [
+    "Andrew Beck",
+    "Adam Prentice"
+  ],
+  "miami_combined_with_previous_provisional_rows": {
+    "carries": 131,
+    "rush_yards": 559,
+    "receiving_yards_minimum": 171,
+    "targets_minimum": 29,
+    "receptions_minimum": 21,
+    "opponent_games_with_individual_longest_over_15_5": 3,
+    "opponent_games_with_individual_receiving_over_18_5_minimum": 4
+  },
+  "holds": [
+    "Indianapolis and Buffalo earlier rows remain provisional",
+    "McGowan receiving unknown",
+    "Green Bay five games pending",
+    "historical role and roster completeness",
+    "original ranked picks not authenticated"
+  ],
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
