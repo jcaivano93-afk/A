@@ -1,0 +1,181 @@
+{
+  "matchup": "JAX-HOU",
+  "date": "2026-12-20",
+  "retrieved_date": "2026-12-21",
+  "sources": [
+    "https://www.houstontexans.com/gameday/2026/week-15-texans-vs-jaguars/box-score",
+    "https://www.footballdb.com/games/boxscore/jacksonville-jaguars-vs-houston-texans-2026122003",
+    "https://www.foxsports.com/nfl/week-15-jacksonville-jaguars-vs-houston-texans-dec-20-2026-game-boxscore-11108",
+    "https://www.cbssports.com/nfl/gametracker/live/NFL_20261220_JAC%40HOU/"
+  ],
+  "columns": [
+    "player",
+    "targets",
+    "receptions",
+    "yards",
+    "longest",
+    "TD"
+  ],
+  "JAX": [
+    [
+      "Parker Washington",
+      8,
+      5,
+      33,
+      16,
+      0
+    ],
+    [
+      "Josh Cameron",
+      2,
+      2,
+      25,
+      16,
+      0
+    ],
+    [
+      "Brenton Strange",
+      2,
+      2,
+      20,
+      10,
+      0
+    ],
+    [
+      "Jakobi Meyers",
+      5,
+      0,
+      0,
+      null,
+      0
+    ],
+    [
+      "Brian Thomas Jr.",
+      2,
+      0,
+      0,
+      null,
+      0
+    ],
+    [
+      "Nate Boerkircher",
+      1,
+      0,
+      0,
+      null,
+      0
+    ],
+    [
+      "JK Dobbins",
+      1,
+      1,
+      3,
+      3,
+      0
+    ],
+    [
+      "Bhayshul Tuten",
+      2,
+      1,
+      -1,
+      -1,
+      0
+    ]
+  ],
+  "HOU": [
+    [
+      "Tank Dell",
+      7,
+      5,
+      68,
+      24,
+      0
+    ],
+    [
+      "Marvin Harrison Jr.",
+      5,
+      4,
+      58,
+      27,
+      1
+    ],
+    [
+      "Nico Collins",
+      7,
+      5,
+      37,
+      14,
+      0
+    ],
+    [
+      "Dalton Schultz",
+      8,
+      5,
+      36,
+      11,
+      0
+    ],
+    [
+      "Xavier Hutchinson",
+      6,
+      4,
+      24,
+      12,
+      0
+    ],
+    [
+      "Woody Marks",
+      5,
+      3,
+      9,
+      9,
+      0
+    ],
+    [
+      "Jawhar Jordan",
+      1,
+      1,
+      3,
+      3,
+      0
+    ],
+    [
+      "Brevin Jordan",
+      1,
+      0,
+      0,
+      null,
+      0
+    ]
+  ],
+  "kicking": {
+    "Cam_Little": {
+      "made": 3,
+      "attempts": 3
+    }
+  },
+  "defense": {
+    "Josh_Hines_Allen": {
+      "sacks_at_least": 1
+    },
+    "Travon_Walker": {
+      "sacks": null
+    }
+  },
+  "comparison": {
+    "hits": 5,
+    "misses": 2,
+    "held": 5,
+    "held_reasons": [
+      "Cameron market",
+      "Collins market",
+      "Thomas market",
+      "Dell 31.5 market",
+      "Walker sacks"
+    ],
+    "provenance": "prior reported list not authenticated",
+    "official_grading": null
+  },
+  "conflict": "Earlier RB archive lists Marks 6 targets; FootballDB and ESPN mirror list 5. Preserve discrepancy; official Texans box score lacks targets.",
+  "weights_changed": false
+}
