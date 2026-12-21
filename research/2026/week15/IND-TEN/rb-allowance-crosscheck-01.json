@@ -1,0 +1,297 @@
+{
+  "date": "2026-12-21",
+  "matchup": "IND-TEN",
+  "status": "official_team_boxscores_retrieved_target_and_roster_holds",
+  "columns": [
+    "week",
+    "opponent",
+    "player",
+    "carries",
+    "rush_yards",
+    "longest_rush",
+    "listed_receptions",
+    "listed_receiving_yards"
+  ],
+  "rows": {
+    "IND": [
+      [
+        9,
+        "DAL",
+        "Javonte Williams",
+        20,
+        101,
+        15,
+        4,
+        23
+      ],
+      [
+        9,
+        "DAL",
+        "Tyler Goodson",
+        12,
+        77,
+        13,
+        null,
+        null
+      ],
+      [
+        10,
+        "MIA",
+        "Ollie Gordon",
+        20,
+        76,
+        19,
+        4,
+        39
+      ],
+      [
+        10,
+        "MIA",
+        "Jaylen Wright",
+        3,
+        -2,
+        1,
+        2,
+        17
+      ],
+      [
+        10,
+        "MIA",
+        "Kaytron Allen",
+        1,
+        0,
+        0,
+        1,
+        -4
+      ],
+      [
+        11,
+        "HOU",
+        "David Montgomery",
+        26,
+        107,
+        15,
+        3,
+        17
+      ],
+      [
+        11,
+        "HOU",
+        "Emari Demercado",
+        5,
+        33,
+        10,
+        2,
+        -4
+      ],
+      [
+        12,
+        "NYG",
+        "Cam Skattebo",
+        13,
+        53,
+        13,
+        1,
+        10
+      ],
+      [
+        12,
+        "NYG",
+        "Devin Singletary",
+        8,
+        29,
+        6,
+        null,
+        null
+      ],
+      [
+        14,
+        "PHI",
+        "Saquon Barkley",
+        10,
+        43,
+        21,
+        1,
+        8
+      ],
+      [
+        14,
+        "PHI",
+        "Tank Bigsby",
+        2,
+        5,
+        5,
+        null,
+        null
+      ]
+    ],
+    "TEN": [
+      [
+        10,
+        "JAX",
+        "Bhayshul Tuten",
+        26,
+        88,
+        18,
+        3,
+        25
+      ],
+      [
+        10,
+        "JAX",
+        "Chris Rodriguez Jr.",
+        4,
+        5,
+        6,
+        null,
+        null
+      ],
+      [
+        11,
+        "DAL",
+        "Javonte Williams",
+        18,
+        67,
+        11,
+        3,
+        24
+      ],
+      [
+        11,
+        "DAL",
+        "Jashaun Corbin",
+        5,
+        32,
+        15,
+        1,
+        5
+      ],
+      [
+        12,
+        "JAX",
+        "Ameer Abdullah",
+        8,
+        43,
+        26,
+        2,
+        22
+      ],
+      [
+        12,
+        "JAX",
+        "Chris Rodriguez Jr.",
+        12,
+        38,
+        7,
+        null,
+        null
+      ],
+      [
+        12,
+        "JAX",
+        "LeQuint Allen",
+        1,
+        1,
+        1,
+        2,
+        10
+      ],
+      [
+        13,
+        "WAS",
+        "Jacory Croskey-Merritt",
+        14,
+        45,
+        8,
+        1,
+        4
+      ],
+      [
+        13,
+        "WAS",
+        "Austin Ekeler",
+        2,
+        5,
+        4,
+        2,
+        27
+      ],
+      [
+        14,
+        "DET",
+        "Isiah Pacheco",
+        15,
+        57,
+        10,
+        1,
+        20
+      ],
+      [
+        14,
+        "DET",
+        "Sione Vaki",
+        7,
+        36,
+        13,
+        2,
+        8
+      ],
+      [
+        14,
+        "DET",
+        "Jacob Saylors",
+        1,
+        1,
+        1,
+        1,
+        4
+      ]
+    ]
+  },
+  "totals": {
+    "IND": [
+      120,
+      522,
+      18,
+      106
+    ],
+    "TEN": [
+      113,
+      418,
+      18,
+      149
+    ]
+  },
+  "totals_columns": [
+    "carries",
+    "rush_yards",
+    "listed_receptions",
+    "listed_receiving_yards"
+  ],
+  "sources": {
+    "IND": [
+      "https://www.colts.com/game-day/2026/reg-week9/cowboys-at-colts/box-score",
+      "https://www.colts.com/game-day/2026/reg-week10/dolphins-at-colts/box-score",
+      "https://www.colts.com/game-day/2026/reg-week11/colts-at-texans/box-score",
+      "https://www.colts.com/game-day/2026/reg-week12/giants-at-colts/box-score",
+      "https://www.colts.com/game-day/2026/reg-week14/colts-at-eagles/box-score"
+    ],
+    "TEN": [
+      "https://www.tennesseetitans.com/game-day/2026/reg-week10/jaguars-at-titans/box-score",
+      "https://www.tennesseetitans.com/game-day/2026/reg-week11/titans-at-cowboys/box-score",
+      "https://www.tennesseetitans.com/game-day/2026/reg-week12/titans-at-jaguars/box-score",
+      "https://www.tennesseetitans.com/game-day/2026/reg-week13/commanders-at-titans/box-score",
+      "https://www.tennesseetitans.com/game-day/2026/reg-week14/titans-at-lions/box-score"
+    ]
+  },
+  "holds": [
+    "targets and roster completeness",
+    "unlisted receiving fields null",
+    "fullback Patrick Ricard excluded consistent with prior audit scope",
+    "independent player identity checks pending except Kaytron Allen team transaction",
+    "original prediction authentication",
+    "blocking and final availability"
+  ],
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
