@@ -1,0 +1,73 @@
+{
+  "audit_date": "2026-12-21",
+  "scope": "Sunday week 15",
+  "intended_slots": 144,
+  "reported_slots": 108,
+  "disputed_slots": 12,
+  "missing_slots": 24,
+  "authenticated_frozen_slots_confirmed": 0,
+  "default_grading_eligible": false,
+  "reason": "Prior assistant-reported recovery lists and timestamps lack independently inspected original transcripts. GitHub commits establish storage only, not pregame origin. Do not treat earlier claims of conversation retrieval as authenticated.",
+  "matchups": {
+    "CIN-CAR": {
+      "status": "reported_ranked_list_unverified",
+      "grading_eligible": false
+    },
+    "MIA-GB": {
+      "status": "reported_ranked_list_unverified",
+      "grading_eligible": false
+    },
+    "JAX-HOU": {
+      "status": "reported_ranked_list_unverified",
+      "grading_eligible": false
+    },
+    "CLE-NYG": {
+      "status": "missing_final_ranking",
+      "grading_eligible": false
+    },
+    "BAL-PIT": {
+      "status": "reported_ranked_list_unverified",
+      "grading_eligible": false
+    },
+    "NO-TB": {
+      "status": "reported_ranked_list_unverified",
+      "grading_eligible": false
+    },
+    "IND-TEN": {
+      "status": "reported_ranked_list_unverified",
+      "grading_eligible": false
+    },
+    "ATL-WAS": {
+      "status": "reported_ranked_list_unverified",
+      "grading_eligible": false
+    },
+    "NYJ-ARI": {
+      "status": "disputed_attribution",
+      "grading_eligible": false
+    },
+    "DAL-LAR": {
+      "status": "missing_final_ranking",
+      "grading_eligible": false
+    },
+    "DEN-LV": {
+      "status": "reported_ranked_list_unverified",
+      "grading_eligible": false
+    },
+    "DET-MIN": {
+      "status": "reported_ranked_list_unverified",
+      "grading_eligible": false
+    }
+  },
+  "source_exception": {
+    "matchup": "NYJ-ARI",
+    "description": "Previously inspected pasted research checkpoint supports partial research only, not final ranking; underlying stats require verification."
+  },
+  "requirements": [
+    "Original transcript with pre-kickoff timestamp and exact selection",
+    "Verified player identity and market",
+    "Separate independently sourced postgame results",
+    "Preserve original evaluations and conflicting evidence",
+    "No model changes without controlled tests"
+  ],
+  "original_records_overwritten": false
+}
