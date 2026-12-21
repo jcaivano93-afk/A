@@ -1,0 +1,113 @@
+{
+  "matchup": "MIA-GB",
+  "source_timestamp": "2026-12-20T07:58:55Z",
+  "status": "conversation_search_summary_not_frozen_not_independently_verified",
+  "picks": [
+    {
+      "rank": 1,
+      "player": "Golden",
+      "market": "longest reception",
+      "side": "over",
+      "threshold": 29.5
+    },
+    {
+      "rank": 2,
+      "player": "Love",
+      "market": "passing attempts",
+      "side": "under",
+      "threshold": 32.5
+    },
+    {
+      "rank": 3,
+      "player": "Jacobs",
+      "market": "receiving yards",
+      "side": "under",
+      "threshold": 18.5
+    },
+    {
+      "rank": 4,
+      "player": "Parsons",
+      "market": "sacks",
+      "side": "over",
+      "threshold": 0.5
+    },
+    {
+      "rank": 5,
+      "player": "Willis",
+      "market": "interceptions",
+      "side": "over",
+      "threshold": 0.5
+    },
+    {
+      "rank": 6,
+      "player": "Van Ness",
+      "market": "sacks",
+      "side": "under",
+      "threshold": 0.5
+    },
+    {
+      "rank": 7,
+      "player": "Watson",
+      "market": "anytime TD",
+      "side": "yes",
+      "threshold": null
+    },
+    {
+      "rank": 8,
+      "player": "Jacobs",
+      "market": "longest rush",
+      "side": "under",
+      "threshold": 15.5
+    },
+    {
+      "rank": 9,
+      "player": "Smack",
+      "market": "field goals made",
+      "side": "over",
+      "threshold": 1.5
+    },
+    {
+      "rank": 10,
+      "player": "Carlson",
+      "market": "field goals made",
+      "side": "over",
+      "threshold": 1.5
+    },
+    {
+      "rank": 11,
+      "player": "Love",
+      "market": "interceptions",
+      "side": "over",
+      "threshold": 0.5
+    },
+    {
+      "rank": 12,
+      "player": "Robinson",
+      "market": "sacks",
+      "side": "over",
+      "threshold": 0.5
+    }
+  ],
+  "support": {
+    "Miami_WR_30plus_reception": "5/5",
+    "Love_attempts_under": "4/5",
+    "Jacobs_receiving_under": "4/5",
+    "Parsons": {
+      "sacks": 3,
+      "snaps": 101,
+      "window": "post-return"
+    },
+    "Van_Ness_under": "4/5",
+    "Uche_under": "4/5",
+    "Smack_FGM_over": "3/5"
+  },
+  "missing": [
+    "verbatim transcript",
+    "full identities",
+    "raw logs",
+    "final availability",
+    "verified odds"
+  ],
+  "postgame_results": null,
+  "conflict": "Later recap listed Love under 0.5 interceptions; preserve separately."
+}
