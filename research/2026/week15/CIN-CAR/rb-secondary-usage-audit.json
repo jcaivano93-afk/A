@@ -1,0 +1,170 @@
+{
+  "date": "2026-12-21",
+  "matchup": "CIN-CAR",
+  "status": "partial_secondary_rb_and_usage",
+  "columns": [
+    "week",
+    "opponent",
+    "carries",
+    "rush_yards"
+  ],
+  "Perine": [
+    [
+      10,
+      "PIT",
+      6,
+      14
+    ],
+    [
+      11,
+      "WAS",
+      6,
+      26
+    ],
+    [
+      12,
+      "NO",
+      14,
+      64
+    ],
+    [
+      13,
+      "CLE",
+      7,
+      17
+    ],
+    [
+      14,
+      "KC",
+      6,
+      14
+    ]
+  ],
+  "Tahj_Brooks": [
+    [
+      7,
+      "BAL",
+      3,
+      6
+    ],
+    [
+      10,
+      "PIT",
+      3,
+      12
+    ],
+    [
+      13,
+      "CLE",
+      5,
+      18
+    ]
+  ],
+  "Trevor_Etienne": [
+    [
+      8,
+      "GB",
+      1,
+      1
+    ],
+    [
+      9,
+      "DEN",
+      2,
+      7
+    ],
+    [
+      10,
+      "NO",
+      3,
+      1
+    ],
+    [
+      11,
+      "BAL",
+      6,
+      29
+    ],
+    [
+      12,
+      "TB",
+      2,
+      -3
+    ]
+  ],
+  "Trevor_Etienne_participation": {
+    "13": "special teams only reported",
+    "14": "special teams only reported"
+  },
+  "postgame_columns": [
+    "player",
+    "offensive_snaps",
+    "team_offensive_snaps",
+    "targets",
+    "carries"
+  ],
+  "postgame": [
+    [
+      "Chase Brown",
+      45,
+      63,
+      3,
+      13
+    ],
+    [
+      "Samaje Perine",
+      19,
+      63,
+      2,
+      3
+    ],
+    [
+      "Tahj Brooks",
+      6,
+      63,
+      0,
+      2
+    ],
+    [
+      "Chuba Hubbard",
+      51,
+      72,
+      5,
+      19
+    ],
+    [
+      "Jonathon Brooks",
+      20,
+      72,
+      null,
+      10
+    ],
+    [
+      "Trevor Etienne",
+      4,
+      72,
+      null,
+      1
+    ]
+  ],
+  "sources": [
+    "https://www.nfl.com/players/samaje-perine/stats/logs/2026/",
+    "https://www.nfl.com/players/tahj-brooks/stats/logs/2026/",
+    "https://www.nfl.com/players/trevor-etienne/stats/logs/2026/",
+    "https://www.cbssports.com/fantasy/football/news/panthers-trevor-etienne-glued-to-special-teams-in-week-14/",
+    "https://www.rotowire.com/football/position-roles.php?team=CAR",
+    "https://www.gwttkb.com/snap-counts/cincinnati-bengals.html",
+    "https://fini.io/nfl?game=2026_15_CIN_CAR&season=2026&week=15",
+    "https://blog.statsbench.com/nfl-snap-counts/",
+    "https://www.fantasypros.com/2026/12/beyond-the-waiver-wire-fantasy-football-moves-to-make-week-15-2/"
+  ],
+  "limitations": [
+    "Official gamebook unavailable; snap counts secondary, Fini explicitly uses nflverse/PFR and is not independent roster validation",
+    "Carolina reserve targets not verified",
+    "Tahj Brooks last five appearances not established; three rushing games only",
+    "Etienne last five rushing appearances not equivalent to last five games played",
+    "No original frozen selection authentication"
+  ],
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
