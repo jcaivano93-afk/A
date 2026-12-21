@@ -1,0 +1,178 @@
+{
+  "date": "2026-12-21",
+  "matchup": "BAL-PIT",
+  "status": "remaining_three_individual_breakdowns_reconciled",
+  "columns": [
+    "week",
+    "opponent",
+    "player",
+    "carries",
+    "rush_yards",
+    "longest_rush",
+    "targets",
+    "receptions",
+    "receiving_yards"
+  ],
+  "rows": [
+    [
+      11,
+      "PHI",
+      "Saquon Barkley",
+      17,
+      75,
+      38,
+      0,
+      0,
+      0
+    ],
+    [
+      11,
+      "PHI",
+      "Will Shipley",
+      4,
+      9,
+      4,
+      0,
+      0,
+      0
+    ],
+    [
+      12,
+      "DEN",
+      "Jonah Coleman",
+      15,
+      26,
+      9,
+      10,
+      8,
+      46
+    ],
+    [
+      12,
+      "DEN",
+      "Cody Schrader",
+      7,
+      27,
+      9,
+      0,
+      0,
+      0
+    ],
+    [
+      12,
+      "DEN",
+      "Tyler Badie",
+      1,
+      11,
+      11,
+      0,
+      0,
+      0
+    ],
+    [
+      14,
+      "JAX",
+      "Bhayshul Tuten",
+      20,
+      79,
+      17,
+      1,
+      0,
+      0
+    ],
+    [
+      14,
+      "JAX",
+      "J.K. Dobbins",
+      9,
+      47,
+      17,
+      0,
+      0,
+      0
+    ],
+    [
+      14,
+      "JAX",
+      "LeQuint Allen Jr.",
+      0,
+      0,
+      null,
+      1,
+      1,
+      11
+    ]
+  ],
+  "pit_game_totals": [
+    [
+      10,
+      "CIN",
+      19,
+      70,
+      11,
+      null,
+      12,
+      64
+    ],
+    [
+      11,
+      "PHI",
+      21,
+      84,
+      38,
+      0,
+      0,
+      0
+    ],
+    [
+      12,
+      "DEN",
+      23,
+      64,
+      11,
+      10,
+      8,
+      46
+    ],
+    [
+      13,
+      "HOU",
+      17,
+      55,
+      14,
+      8,
+      6,
+      43
+    ],
+    [
+      14,
+      "JAX",
+      29,
+      126,
+      17,
+      2,
+      1,
+      11
+    ]
+  ],
+  "pit_targets_known_minimum": 33,
+  "pit_targets_exact": null,
+  "bal_targets_known_minimum": 27,
+  "sources": [
+    "https://www.philadelphiaeagles.com/game-day/2026/reg-week11/steelers-at-eagles/box-score",
+    "https://fantasydata.com/nfl/boxscore/19616-pittsburgh-steelers-vs-philadelphia-eagles-week-11-2026",
+    "https://www.steelers.com/game-day/2026/week12/broncos-at-steelers/",
+    "https://fantasydata.com/nfl/boxscore/19622-denver-broncos-vs-pittsburgh-steelers-week-12-2026",
+    "https://www.steelers.com/game-day/2026/week14/steelers-at-jaguars/",
+    "https://fantasydata.com/nfl/boxscore/19662-pittsburgh-steelers-vs-jacksonville-jaguars-week-14-2026",
+    "https://www.reuters.com/sports/nfl/jaguars-rush-closer-division-title-dump-steelers--flm-2026-12-15/"
+  ],
+  "limitations": [
+    "Targets for earlier BAL JAX/TB and PIT CIN remain incomplete",
+    "FantasyData PHI kicking rows inconsistent with final score; used only RB rows corroborated by official rushing and receiving tables; target counts single-source",
+    "Full historical availability and blocking audit pending",
+    "No original selection authentication"
+  ],
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
