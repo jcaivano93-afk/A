@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-21",
+  "rows": [
+    {
+      "player": "Boye Mafe",
+      "line": 0.75,
+      "side": "over",
+      "actual": 0,
+      "result": "miss",
+      "priorFive": [
+        1,
+        3,
+        2,
+        1,
+        1
+      ],
+      "sources": [
+        "https://www.bengals.com/team/players-roster/boye-mafe/logs/2026/reg/",
+        "https://www.cbssports.com/nfl/players/2804399/boye-mafe/game-log/"
+      ]
+    },
+    {
+      "player": "Chop Robinson",
+      "line": 0.5,
+      "side": "over",
+      "actual": 0,
+      "result": "miss",
+      "priorFive": [
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "sources": [
+        "https://www.nfl.com/players/chop-robinson/stats/logs/2026/",
+        "https://www.si.com/nfl/dolphins/onsi/five-instant-overreactions-to-dolphins-packers-matchup-01maaqhhk8yc"
+      ]
+    },
+    {
+      "player": "Micah Parsons",
+      "line": 0.5,
+      "side": "over",
+      "actual": null,
+      "result": "held",
+      "reason": "NFL week 15 defensive fields blank",
+      "sources": [
+        "https://www.nfl.com/players/micah-parsons/stats/logs/"
+      ]
+    }
+  ],
+  "reportedProvisional": {
+    "hits": 62,
+    "misses": 39,
+    "held": 7
+  },
+  "authenticatedGrading": false,
+  "weightsChanged": false
+}
