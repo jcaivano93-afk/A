@@ -1,0 +1,133 @@
+{
+  "matchup": "CIN-CAR",
+  "source_timestamp": "2026-12-20T07:16:30Z",
+  "source_type": "retrieved prior assistant conversation summary",
+  "status": "recovered_ranked_list_not_frozen_not_independently_verified",
+  "picks": [
+    {
+      "rank": 1,
+      "player": "Boye Mafe",
+      "market": "sacks",
+      "side": "over",
+      "threshold": 0.75
+    },
+    {
+      "rank": 2,
+      "player": "Chase Brown",
+      "market": "receiving yards",
+      "side": "over",
+      "threshold": 28.5
+    },
+    {
+      "rank": 3,
+      "player": "Tetairoa McMillan",
+      "market": "receptions",
+      "side": "over",
+      "threshold": 4.5
+    },
+    {
+      "rank": 4,
+      "player": "Chuba Hubbard",
+      "market": "rushing attempts",
+      "side": "over",
+      "threshold": 18.5
+    },
+    {
+      "rank": 5,
+      "player": "Bryce Young",
+      "market": "passing attempts",
+      "side": "under",
+      "threshold": 34.5
+    },
+    {
+      "rank": 6,
+      "player": "Chuba Hubbard",
+      "market": "rushing yards",
+      "side": "over",
+      "threshold": 83.5
+    },
+    {
+      "rank": 7,
+      "player": "Bryce Young",
+      "market": "interceptions",
+      "side": "under",
+      "threshold": 0.5
+    },
+    {
+      "rank": 8,
+      "player": "Bryce Young",
+      "market": "rushing yards",
+      "side": "under",
+      "threshold": 4.5
+    },
+    {
+      "rank": 9,
+      "player": "Bryce Young",
+      "market": "completions",
+      "side": "over",
+      "threshold": 21.5
+    },
+    {
+      "rank": 10,
+      "player": "Tommy Tremble",
+      "market": "receptions",
+      "side": "over",
+      "threshold": 3.5
+    },
+    {
+      "rank": 11,
+      "player": "Jalen Coker",
+      "market": "longest reception",
+      "side": "over",
+      "threshold": 23.5
+    },
+    {
+      "rank": 12,
+      "player": "Jonathon Brooks",
+      "market": "rushing yards",
+      "side": "over",
+      "threshold": 12.5
+    }
+  ],
+  "injuries": {
+    "out": [
+      "Horn",
+      "Ekwonu",
+      "Lloyd",
+      "Jones",
+      "Franks"
+    ],
+    "questionable": [
+      "Perine",
+      "Damien Lewis"
+    ],
+    "Burrow": "expected starter",
+    "Young": "full practice"
+  },
+  "weather": {
+    "temperature_F": 50,
+    "wind_mph": 7,
+    "gust_mph": 15,
+    "rain_probability_pct": 0,
+    "condition": "sunny",
+    "venue_type": "outdoor",
+    "kickoff_ET": "13:00"
+  },
+  "kicking": {
+    "source_timestamp": "2026-12-20T07:15:28Z",
+    "McPherson": {
+      "last_five_FGM": 9,
+      "last_five_FGA": 10
+    },
+    "Fitzgerald": null
+  },
+  "missing": [
+    "verbatim transcript",
+    "independent source verification",
+    "final availability",
+    "complete logs",
+    "sportsbook prices",
+    "fractional sack settlement rules"
+  ],
+  "postgame_results": null
+}
