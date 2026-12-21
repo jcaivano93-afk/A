@@ -1,0 +1,341 @@
+{
+  "matchup": "DEN-LV",
+  "date": "2026-12-20",
+  "sources": [
+    "https://www.footballdb.com/games/boxscore/denver-broncos-vs-las-vegas-raiders-2026122009",
+    "https://static.www.nfl.com/image/upload/v1797813235/gamecenter/ac7f60fe-4feb-11f1-abca-2c54536568a9.pdf#page=3",
+    "https://www.raiders.com/game-day/2026/reg-week15/broncos-at-raiders/box-score"
+  ],
+  "score": {
+    "DEN": 31,
+    "LV": 30
+  },
+  "passing_columns": [
+    "player",
+    "att",
+    "comp",
+    "yards",
+    "TD",
+    "INT",
+    "long",
+    "sacks"
+  ],
+  "passing": [
+    [
+      "Nix",
+      42,
+      30,
+      326,
+      3,
+      2,
+      32,
+      0
+    ],
+    [
+      "Mendoza",
+      24,
+      17,
+      224,
+      2,
+      1,
+      51,
+      5
+    ]
+  ],
+  "rushing_columns": [
+    "player",
+    "att",
+    "yards",
+    "long",
+    "TD"
+  ],
+  "rushing": [
+    [
+      "Coleman",
+      10,
+      48,
+      23,
+      1
+    ],
+    [
+      "Harvey",
+      6,
+      18,
+      9,
+      0
+    ],
+    [
+      "Prentice",
+      1,
+      6,
+      6,
+      0
+    ],
+    [
+      "Nix",
+      4,
+      0,
+      2,
+      0
+    ],
+    [
+      "Mendoza",
+      4,
+      70,
+      56,
+      1
+    ],
+    [
+      "Washington",
+      12,
+      64,
+      28,
+      0
+    ],
+    [
+      "Jeanty",
+      14,
+      39,
+      10,
+      0
+    ],
+    [
+      "Tucker",
+      1,
+      5,
+      5,
+      0
+    ]
+  ],
+  "receiving_columns": [
+    "player",
+    "targets",
+    "rec",
+    "yards",
+    "long",
+    "TD"
+  ],
+  "receiving": [
+    [
+      "Bryant",
+      9,
+      7,
+      84,
+      24,
+      1
+    ],
+    [
+      "Harvey",
+      6,
+      6,
+      39,
+      15,
+      0
+    ],
+    [
+      "Coleman",
+      4,
+      4,
+      34,
+      13,
+      0
+    ],
+    [
+      "Franklin",
+      5,
+      4,
+      46,
+      17,
+      1
+    ],
+    [
+      "Trautman",
+      3,
+      3,
+      53,
+      32,
+      0
+    ],
+    [
+      "Waddle",
+      8,
+      3,
+      14,
+      7,
+      1
+    ],
+    [
+      "Engram",
+      3,
+      2,
+      30,
+      20,
+      0
+    ],
+    [
+      "Sutton",
+      1,
+      1,
+      26,
+      26,
+      0
+    ],
+    [
+      "Bowers",
+      10,
+      9,
+      110,
+      51,
+      0
+    ],
+    [
+      "Jeanty",
+      5,
+      4,
+      86,
+      31,
+      1
+    ],
+    [
+      "Mayer",
+      5,
+      2,
+      18,
+      10,
+      0
+    ],
+    [
+      "Tucker",
+      2,
+      2,
+      10,
+      8,
+      1
+    ]
+  ],
+  "kicking": {
+    "Lutz": [
+      1,
+      1
+    ],
+    "Gay": [
+      3,
+      3
+    ]
+  },
+  "team_sacks": {
+    "DEN": 5,
+    "LV": 0
+  },
+  "comparison": {
+    "rows": [
+      {
+        "player": "Nix",
+        "market": "rush yards",
+        "side": "under",
+        "line": 8.5,
+        "actual": 0,
+        "result": "hit"
+      },
+      {
+        "player": "Jeanty",
+        "market": "receiving yards",
+        "side": "over",
+        "line": 28.5,
+        "actual": 86,
+        "result": "hit"
+      },
+      {
+        "player": "Lutz",
+        "market": "FGM",
+        "side": "under",
+        "line": 2.5,
+        "actual": 1,
+        "result": "hit"
+      },
+      {
+        "player": "Harvey",
+        "market": "receiving yards",
+        "side": "over",
+        "line": 28.5,
+        "actual": 39,
+        "result": "hit"
+      },
+      {
+        "player": "Jeanty",
+        "market": "longest rush",
+        "side": "under",
+        "line": 13.5,
+        "actual": 10,
+        "result": "hit"
+      },
+      {
+        "player": "Jeanty",
+        "market": "receptions",
+        "side": "over",
+        "line": 3.5,
+        "actual": 4,
+        "result": "hit"
+      },
+      {
+        "player": "Waddle",
+        "market": "longest reception",
+        "side": "over",
+        "line": 19.5,
+        "actual": 7,
+        "result": "miss"
+      },
+      {
+        "player": "Bryant",
+        "market": "receptions",
+        "side": "over",
+        "line": 3.5,
+        "actual": 7,
+        "result": "hit"
+      },
+      {
+        "player": "Mayer",
+        "market": "receiving yards",
+        "side": "under",
+        "line": 39.5,
+        "actual": 18,
+        "result": "hit"
+      },
+      {
+        "player": "Mendoza",
+        "market": "INT",
+        "side": "under",
+        "line": 0.5,
+        "actual": 1,
+        "result": "miss"
+      },
+      {
+        "player": "Washington",
+        "market": "carries",
+        "side": "over",
+        "line": 7.5,
+        "actual": 12,
+        "result": "hit"
+      },
+      {
+        "player": "Mendoza",
+        "market": "completions",
+        "side": "under",
+        "line": 17.5,
+        "actual": 17,
+        "result": "hit"
+      }
+    ],
+    "hits": 10,
+    "misses": 2,
+    "provenance": "reported ranked list not authenticated",
+    "authenticated_grading": null
+  },
+  "holds": [
+    "individual sacks",
+    "snap counts",
+    "pregame availability",
+    "original prediction authentication"
+  ],
+  "weights_changed": false
+}
