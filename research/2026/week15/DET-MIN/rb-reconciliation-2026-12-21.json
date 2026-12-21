@@ -1,0 +1,391 @@
+{
+  "season": 2026,
+  "week": 15,
+  "matchup": "DET-MIN",
+  "audit_date": "2026-12-21",
+  "status": "provisional_reconstruction_not_frozen",
+  "original_archive": "76787f60d4cc41d2e2a0f179a57af8912dd1c336",
+  "columns": [
+    "opponent",
+    "player",
+    "carries",
+    "rush_yards",
+    "targets",
+    "receptions",
+    "receiving_yards"
+  ],
+  "min_defense": [
+    [
+      "GB",
+      "Kaleb Johnson",
+      10,
+      42,
+      0,
+      0,
+      0
+    ],
+    [
+      "GB",
+      "MarShawn Lloyd",
+      4,
+      13,
+      3,
+      3,
+      26
+    ],
+    [
+      "GB",
+      "Chris Brooks",
+      2,
+      1,
+      1,
+      1,
+      2
+    ],
+    [
+      "SF",
+      "Christian McCaffrey",
+      12,
+      49,
+      3,
+      2,
+      13
+    ],
+    [
+      "SF",
+      "Kaelon Black",
+      6,
+      8,
+      1,
+      1,
+      7
+    ],
+    [
+      "SF",
+      "Jordan James",
+      2,
+      7,
+      0,
+      0,
+      0
+    ],
+    [
+      "ATL",
+      "Bijan Robinson",
+      27,
+      151,
+      2,
+      2,
+      32
+    ],
+    [
+      "ATL",
+      "Jam Miller",
+      4,
+      18,
+      0,
+      0,
+      0
+    ],
+    [
+      "CAR",
+      "Chuba Hubbard",
+      11,
+      51,
+      6,
+      4,
+      41
+    ],
+    [
+      "CAR",
+      "Jonathon Brooks",
+      2,
+      4,
+      2,
+      2,
+      4
+    ],
+    [
+      "NE",
+      "Rhamondre Stevenson",
+      13,
+      34,
+      5,
+      4,
+      1
+    ],
+    [
+      "NE",
+      "Lan Larison",
+      2,
+      6,
+      0,
+      0,
+      0
+    ],
+    [
+      "NE",
+      "Corey Kiner",
+      5,
+      11,
+      0,
+      0,
+      0
+    ]
+  ],
+  "min_fullbacks_separate": [
+    [
+      "SF",
+      "Kyle Juszczyk",
+      0,
+      0,
+      2,
+      2,
+      13
+    ],
+    [
+      "NE",
+      "Reggie Gilliam",
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "det_defense_carried_forward": [
+    [
+      "NE",
+      "Corey Kiner",
+      10,
+      25,
+      null,
+      null,
+      null
+    ],
+    [
+      "NE",
+      "Rhamondre Stevenson",
+      6,
+      4,
+      null,
+      1,
+      1
+    ],
+    [
+      "NE",
+      "Lan Larison",
+      1,
+      2,
+      null,
+      2,
+      15
+    ],
+    [
+      "TB",
+      "Bucky Irving",
+      18,
+      68,
+      null,
+      3,
+      32
+    ],
+    [
+      "TB",
+      "Kenneth Gainwell",
+      4,
+      16,
+      null,
+      4,
+      43
+    ],
+    [
+      "CHI",
+      "D'Andre Swift",
+      9,
+      65,
+      null,
+      7,
+      97
+    ],
+    [
+      "CHI",
+      "Salvon Ahmed",
+      3,
+      50,
+      null,
+      2,
+      17
+    ],
+    [
+      "CHI",
+      "Kyle Monangai",
+      8,
+      15,
+      null,
+      1,
+      14
+    ],
+    [
+      "ATL",
+      "Bijan Robinson",
+      15,
+      18,
+      11,
+      6,
+      74
+    ],
+    [
+      "ATL",
+      "Jam Miller",
+      0,
+      0,
+      1,
+      1,
+      8
+    ],
+    [
+      "TEN",
+      "Tony Pollard",
+      18,
+      62,
+      null,
+      5,
+      16
+    ],
+    [
+      "TEN",
+      "Nicholas Singleton",
+      null,
+      null,
+      null,
+      1,
+      5
+    ]
+  ],
+  "det_fullbacks_separate": [
+    [
+      "NE",
+      "Reggie Gilliam",
+      null,
+      null,
+      null,
+      1,
+      6
+    ]
+  ],
+  "aggregate_including_fullbacks": {
+    "DET": {
+      "carries": 92,
+      "rush_yards": 325,
+      "targets": 44,
+      "receptions": 34,
+      "receiving_yards": 328
+    },
+    "MIN": {
+      "carries": 100,
+      "rush_yards": 395,
+      "targets": 25,
+      "receptions": 21,
+      "receiving_yards": 139
+    }
+  },
+  "postgame_columns": [
+    "player",
+    "carries",
+    "rush_yards",
+    "longest_rush",
+    "targets",
+    "receptions",
+    "receiving_yards"
+  ],
+  "postgame_rows": [
+    [
+      "Jahmyr Gibbs",
+      26,
+      133,
+      57,
+      4,
+      3,
+      19
+    ],
+    [
+      "Jacob Saylors",
+      2,
+      3,
+      3,
+      0,
+      0,
+      0
+    ],
+    [
+      "Aaron Jones",
+      8,
+      32,
+      7,
+      5,
+      4,
+      21
+    ],
+    [
+      "Jordan Mason",
+      8,
+      26,
+      9,
+      1,
+      1,
+      2
+    ]
+  ],
+  "preliminary_ranked_rb_comparisons": [
+    {
+      "rank": 5,
+      "player": "Aaron Jones",
+      "market": "receiving yards",
+      "side": "over",
+      "threshold": 9.5,
+      "actual": 21,
+      "result": "hit"
+    },
+    {
+      "rank": 7,
+      "player": "Jordan Mason",
+      "market": "rushing attempts",
+      "side": "over",
+      "threshold": 10.5,
+      "actual": 8,
+      "result": "miss"
+    },
+    {
+      "rank": 10,
+      "player": "Jahmyr Gibbs",
+      "market": "rushing attempts",
+      "side": "over",
+      "threshold": 15.5,
+      "actual": 26,
+      "result": "hit"
+    }
+  ],
+  "sources": [
+    "https://www.vikings.com/schedule/2026/",
+    "https://www.statmuse.com/nfl/ask/running-backs-vs-vikings-this-season-game-log",
+    "https://www.statmuse.com/nfl/ask/minnesota-vikings-defense-vs-running-backs-this-season-game-log",
+    "https://www.atlantafalcons.com/game-day/2026/reg-week13/falcons-vs-lions/",
+    "https://fantasydata.com/nfl/boxscore/19635-detroit-lions-vs-atlanta-falcons-week-13-2026",
+    "https://www.pro-football-reference.com/boxscores/202611290min.htm",
+    "https://static.www.nfl.com/image/upload/v1797826919/gamecenter/ac7f6703-4feb-11f1-abca-2c54536568a9.pdf",
+    "https://www.vikings.com/news/lions-injury-report-week-15-2026-nfl-season",
+    "https://www.vikings.com/news/inactives-detroit-lions-2026-week-15"
+  ],
+  "holds": [
+    "Detroit prior defensive rows carried forward, independent source recovery pending except Atlanta",
+    "Detroit individual targets outside Atlanta",
+    "Minnesota individual longest rush and independent gamebook checks",
+    "complete offensive participation, snaps and routes",
+    "final timestamped ESPN availability",
+    "gamebook screenshot failed; parsed final stats retrieved",
+    "preliminary selections not authenticated frozen predictions"
+  ],
+  "ranked_accuracy_change": 0,
+  "model_weights_changed": false
+}
