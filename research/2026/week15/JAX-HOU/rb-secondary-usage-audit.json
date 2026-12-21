@@ -1,0 +1,268 @@
+{
+  "date": "2026-12-21",
+  "matchup": "JAX-HOU",
+  "status": "secondary_logs_recovered_with_holds",
+  "columns": [
+    "week",
+    "team",
+    "opponent",
+    "carries",
+    "rush_yards",
+    "longest",
+    "receptions",
+    "receiving_yards"
+  ],
+  "Dobbins": [
+    [
+      7,
+      "DEN",
+      "ARI",
+      6,
+      23,
+      7,
+      null,
+      null
+    ],
+    [
+      8,
+      "DEN",
+      "KC",
+      7,
+      13,
+      6,
+      null,
+      null
+    ],
+    [
+      9,
+      "DEN",
+      "CAR",
+      4,
+      18,
+      11,
+      1,
+      4
+    ],
+    [
+      11,
+      "DEN",
+      "LV",
+      1,
+      0,
+      0,
+      null,
+      null
+    ],
+    [
+      14,
+      "JAX",
+      "PIT",
+      9,
+      47,
+      17,
+      null,
+      null
+    ]
+  ],
+  "Rodriguez": [
+    [
+      9,
+      "JAX",
+      "BAL",
+      10,
+      19,
+      5,
+      2,
+      13
+    ],
+    [
+      10,
+      "JAX",
+      "TEN",
+      4,
+      5,
+      6,
+      null,
+      null
+    ],
+    [
+      11,
+      "JAX",
+      "NYG",
+      4,
+      28,
+      21,
+      1,
+      13
+    ],
+    [
+      12,
+      "JAX",
+      "TEN",
+      12,
+      38,
+      7,
+      0,
+      0
+    ],
+    [
+      13,
+      "JAX",
+      "CHI",
+      7,
+      17,
+      8,
+      1,
+      5
+    ]
+  ],
+  "Marks": [
+    [
+      9,
+      "HOU",
+      "LAC",
+      18,
+      70,
+      14,
+      1,
+      4
+    ],
+    [
+      10,
+      "HOU",
+      "CLE",
+      12,
+      50,
+      11,
+      1,
+      15
+    ],
+    [
+      12,
+      "HOU",
+      "BAL",
+      7,
+      13,
+      4,
+      4,
+      35
+    ],
+    [
+      13,
+      "HOU",
+      "PIT",
+      10,
+      45,
+      14,
+      2,
+      14
+    ],
+    [
+      14,
+      "HOU",
+      "WAS",
+      13,
+      40,
+      9,
+      3,
+      15
+    ]
+  ],
+  "Jordan": [
+    [
+      6,
+      "HOU",
+      "JAX",
+      6,
+      43,
+      25,
+      1,
+      7
+    ],
+    [
+      14,
+      "HOU",
+      "WAS",
+      12,
+      29,
+      5,
+      3,
+      7
+    ]
+  ],
+  "Tuten_week9": {
+    "targets": 0,
+    "receptions": 0,
+    "receiving_yards": 0,
+    "source": "https://www.fftoday.com/stats/players/19531/Bhayshul_Tuten?LeagueID=54065"
+  },
+  "Tuten_L5_over_11_5": [
+    3,
+    5
+  ],
+  "opponent_windows": {
+    "JAX": [
+      [
+        10,
+        "TEN"
+      ],
+      [
+        11,
+        "NYG"
+      ],
+      [
+        12,
+        "TEN"
+      ],
+      [
+        13,
+        "CHI"
+      ],
+      [
+        14,
+        "PIT"
+      ]
+    ],
+    "HOU": [
+      [
+        10,
+        "CLE"
+      ],
+      [
+        11,
+        "IND"
+      ],
+      [
+        12,
+        "BAL"
+      ],
+      [
+        13,
+        "PIT"
+      ],
+      [
+        14,
+        "WAS"
+      ]
+    ]
+  },
+  "sources": [
+    "https://www.jaguars.com/team/players-roster/j-k-dobbins/logs/",
+    "https://www.jaguars.com/team/players-roster/chris-rodriguez-jr/logs/",
+    "https://www.nfl.com/players/woody-marks/stats/logs/2026/",
+    "https://www.nfl.com/players/jawhar-jordan/stats/logs/",
+    "https://www.nfl.com/news/nfl-week-11-injury-report-2026-season",
+    "https://www.houstontexans.com/news/houston-texans-transactions-12-19-2026",
+    "https://www.jaguars.com/news/official-jaguars-2026-schedule-released",
+    "https://www.houstontexans.com/schedule/"
+  ],
+  "holds": [
+    "blank receiving fields remain unknown",
+    "Dobbins former-team context",
+    "opponent individual allowances pending",
+    "official snap counts and timestamped final ESPN availability",
+    "original ranked selection authentication"
+  ],
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
