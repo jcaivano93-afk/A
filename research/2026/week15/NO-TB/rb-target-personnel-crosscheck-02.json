@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-21",
+  "matchup": "NO-TB",
+  "status": "target_reconciliation_provisional",
+  "prior_records": [
+    "rb-allowance-crosscheck-01.json",
+    "rb-target-personnel-crosscheck-01.json"
+  ],
+  "targets": {
+    "NO": [
+      [
+        10,
+        "CAR",
+        {
+          "Chuba Hubbard": 5,
+          "Trevor Etienne": 2
+        }
+      ],
+      [
+        11,
+        "CHI",
+        {
+          "D'Andre Swift": 2,
+          "Kyle Monangai": 1,
+          "Salvon Ahmed": 0
+        }
+      ],
+      [
+        12,
+        "CIN",
+        {
+          "Samaje Perine": 0,
+          "Chase Brown": 2
+        }
+      ],
+      [
+        13,
+        "GB",
+        {
+          "Josh Jacobs": 4,
+          "Chris Brooks": 2,
+          "Kaleb Johnson": 0
+        }
+      ],
+      [
+        14,
+        "CAR",
+        {
+          "Chuba Hubbard": 2,
+          "Jonathon Brooks": 2
+        }
+      ]
+    ],
+    "TB": [
+      [
+        9,
+        "CHI",
+        {
+          "D'Andre Swift": 1,
+          "Salvon Ahmed": 0
+        }
+      ],
+      [
+        11,
+        "DET",
+        {
+          "Jahmyr Gibbs": 5,
+          "Sione Vaki": 1
+        }
+      ],
+      [
+        12,
+        "CAR",
+        {
+          "Chuba Hubbard": 5,
+          "Trevor Etienne": 0
+        }
+      ],
+      [
+        13,
+        "LAC",
+        {
+          "Omarion Hampton": 0,
+          "Keaton Mitchell": 4
+        }
+      ],
+      [
+        14,
+        "BAL",
+        {
+          "Justice Hill": 3,
+          "Derrick Henry": 1
+        }
+      ]
+    ]
+  },
+  "totals": {
+    "NO": 22,
+    "TB": 20
+  },
+  "sources": [
+    "https://www.pro-football-reference.com/boxscores/202611150nor.htm",
+    "https://www.pro-football-reference.com/boxscores/202611290cin.htm",
+    "https://fantasydata.com/nfl/boxscore/19638-green-bay-packers-vs-new-orleans-saints-week-13-2026",
+    "https://fantasydata.com/nfl/boxscore/19650-new-orleans-saints-vs-carolina-panthers-week-14-2026",
+    "https://www.pro-football-reference.com/boxscores/202611080chi.htm",
+    "https://buccaneersfan.com/Pages/TeamZone/Gameday/Lions/2026-11-22.htm",
+    "https://fantasydata.com/nfl/boxscore/19633-carolina-panthers-vs-tampa-bay-buccaneers-week-12-2026",
+    "https://buccaneersfan.com/Pages/TeamZone/Gameday/Chargers/2026-12-06.htm",
+    "https://static.clubs.nfl.com/image/upload/ravens/us0owholmehldlknwoje"
+  ],
+  "source_notes": [
+    "Baltimore Week 14 official gamebook page 3 screenshot inspected",
+    "Hampton zero inferred from absence in complete targeted receiving table plus archived rushing participation",
+    "NO Week 11 inherited from prior record",
+    "other rows secondary sources; roster completeness not established"
+  ],
+  "holds": [
+    "official snap counts",
+    "complete roster verification",
+    "Tucker Williams participation",
+    "final timestamped ESPN availability",
+    "original predictions authentication",
+    "full blocking comparison"
+  ],
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
