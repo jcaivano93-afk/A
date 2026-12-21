@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-21",
+  "matchup": "MIA-GB",
+  "status": "partial_target_reconciliation",
+  "MIA": {
+    "week10": {
+      "Taylor": 4,
+      "McGowan": 0
+    },
+    "week11": {
+      "Ty_Johnson": 8,
+      "Ray_Davis": 2,
+      "James_Cook": 2
+    },
+    "five_game_recovered_totals": {
+      "carries": 131,
+      "rush_yards": 559,
+      "targets": 29,
+      "receptions": 21,
+      "receiving_yards": 171
+    },
+    "qualification": "Week 10 McGowan zero corroborated; Week 11 Cook target count inherited from prior archive, roster completeness remains held"
+  },
+  "GB": {
+    "week12": {
+      "Blake_Corum": 3,
+      "Kyren_Williams": 5
+    },
+    "week13": {
+      "Travis_Etienne": 1,
+      "Audric_Estime": 0,
+      "Alvin_Kamara": 1
+    },
+    "week14": {
+      "James_Cook": 3,
+      "Ty_Johnson": 1,
+      "Ray_Davis": null
+    },
+    "known_minimum_targets_in_these_three_games": 14,
+    "week9": null,
+    "week10": null
+  },
+  "personnel": {
+    "official_MIA_report": "2026-12-19 13:25",
+    "Austin_Jackson": "knee, no game designation",
+    "Ollie_Gordon": "questionable Saturday, inactive Sunday, CBS report 11:38 ET",
+    "Jonah_Savaiinaea": "in-game ankle injury reported 14:45 ET, not pregame evidence"
+  },
+  "sources": [
+    "https://www.aol.com/articles/seth-mcgowan-runs-77-yards-025838000.html",
+    "https://amp.nfl.com/news/2026-nfl-season-week-10-what-we-learned-from-sunday-s-games",
+    "https://fantasydata.com/nfl/boxscore/19619-green-bay-packers-vs-los-angeles-rams-week-12-2026",
+    "https://fantasydata.com/nfl/boxscore/19638-green-bay-packers-vs-new-orleans-saints-week-13-2026",
+    "https://fantasydata.com/nfl/boxscore/19661-buffalo-bills-vs-green-bay-packers-week-14-2026",
+    "https://www.miamidolphins.com/news/injury-report-week-15-dolphins-at-packers",
+    "https://www.cbssports.com/fantasy/football/news/dolphins-ollie-gordon-inactive-for-sundays-game-654193/",
+    "https://sports.yahoo.com/nfl/articles/dolphins-starting-offensive-lineman-questionable-194522122.html"
+  ],
+  "holds": [
+    "GB week9 and week10 targets",
+    "GB week14 Davis target count",
+    "official gamebook crosscheck MIA week10/11 not completed",
+    "ESPN timestamped final availability",
+    "blocking metrics and roster completeness",
+    "original prediction authentication"
+  ],
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
