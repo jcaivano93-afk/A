@@ -1,0 +1,173 @@
+{
+  "date": "2026-12-21",
+  "matchup": "BAL-PIT",
+  "status": "consolidated_provisional_not_authenticated",
+  "columns": [
+    "week",
+    "opponent",
+    "rb_carries",
+    "rb_rush_yards",
+    "rb_targets",
+    "rb_receptions",
+    "rb_receiving_yards"
+  ],
+  "BAL": [
+    [
+      9,
+      "JAX",
+      29,
+      78,
+      4,
+      2,
+      13
+    ],
+    [
+      10,
+      "LAC",
+      27,
+      109,
+      5,
+      3,
+      14
+    ],
+    [
+      11,
+      "CAR",
+      33,
+      149,
+      1,
+      1,
+      7
+    ],
+    [
+      12,
+      "HOU",
+      20,
+      48,
+      10,
+      6,
+      49
+    ],
+    [
+      14,
+      "TB",
+      21,
+      72,
+      7,
+      7,
+      57
+    ]
+  ],
+  "PIT": [
+    [
+      10,
+      "CIN",
+      19,
+      70,
+      13,
+      12,
+      64
+    ],
+    [
+      11,
+      "PHI",
+      21,
+      84,
+      0,
+      0,
+      0
+    ],
+    [
+      12,
+      "DEN",
+      23,
+      64,
+      10,
+      8,
+      46
+    ],
+    [
+      13,
+      "HOU",
+      17,
+      55,
+      8,
+      6,
+      43
+    ],
+    [
+      14,
+      "JAX",
+      29,
+      126,
+      2,
+      1,
+      11
+    ]
+  ],
+  "totals": {
+    "BAL": [
+      130,
+      456,
+      27,
+      19,
+      140
+    ],
+    "PIT": [
+      109,
+      399,
+      33,
+      27,
+      164
+    ]
+  },
+  "target_resolution": [
+    [
+      "JAX",
+      "Tuten",
+      0
+    ],
+    [
+      "JAX",
+      "Abdullah",
+      0
+    ],
+    [
+      "TB",
+      "Tucker",
+      0
+    ],
+    [
+      "CIN",
+      "Brooks",
+      0
+    ]
+  ],
+  "sources": [
+    "https://www.pro-football-reference.com/boxscores/202611050rav.htm",
+    "https://www.footballdb.com/games/boxscore/jacksonville-jaguars-vs-baltimore-ravens-2026110501",
+    "https://fantasydata.com/nfl/boxscore/19649-tampa-bay-buccaneers-vs-baltimore-ravens-week-14-2026",
+    "https://nextdowniq.com/games/2026/week-10/pit-at-cin/",
+    "https://www.rotowire.com/football/article/nfl-box-score-breakdown-week-10-recap-usage-stats-146792",
+    "https://www.pff.com/news/nfl-week-9-recap-immediate-fantasy-football-takeaways-from-jaguars-ravens",
+    "https://www.baltimoreravens.com/news/mike-green-active-steelers-week-15-chris-boswell-inactive",
+    "https://www.steelers.com/news/steelers-inactives-for-week-15-vs-baltimore"
+  ],
+  "prior_records": [
+    "rb-workload-audit.json",
+    "rb-personnel-snap-audit.json",
+    "rb-opponent-allowances.json",
+    "rb-allowance-crosscheck-01.json",
+    "rb-allowance-crosscheck-02.json",
+    "rb-allowance-crosscheck-03.json"
+  ],
+  "limitations": [
+    "Target totals exact within recovered participant rows, full independent roster completeness not established",
+    "ESPN timestamped final injury crosscheck unavailable in this pass",
+    "Historical blocking and opponent strength adjustment incomplete",
+    "Original selections not authenticated",
+    "Official inactive reports precede kickoff, not a new 30-minute snapshot"
+  ],
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
