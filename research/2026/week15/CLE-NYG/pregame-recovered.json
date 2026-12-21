@@ -1,0 +1,126 @@
+{
+  "season": 2026,
+  "week": 15,
+  "matchup": "CLE-NYG",
+  "recovered_date": "2026-12-21",
+  "source_timestamp": "2026-12-20T15:08:11Z",
+  "source": "Retrieved prior conversation excerpt",
+  "status": "preliminary_shortlist_not_frozen",
+  "sportsbook_verified": false,
+  "shortlist": [
+    {
+      "player": "Dylan Sampson",
+      "market": "combined yards",
+      "side": "over",
+      "threshold": 24.5,
+      "rank": null
+    },
+    {
+      "player": "K.C. Concepcion",
+      "market": "receptions",
+      "side": "over",
+      "threshold": 2.5,
+      "rank": null
+    },
+    {
+      "player": "Andre Szmyt",
+      "market": "field goals made",
+      "side": "over",
+      "threshold": 1.5,
+      "rank": null
+    },
+    {
+      "player": "Devin Singletary",
+      "market": "rushing yards",
+      "side": "under",
+      "threshold": 29.5,
+      "rank": null
+    },
+    {
+      "player": "Tyrone Tracy Jr.",
+      "market": "longest rush",
+      "side": "under",
+      "threshold": 7.5,
+      "rank": null
+    },
+    {
+      "player": "Isaiah Likely",
+      "market": "longest reception",
+      "side": "over",
+      "threshold": 18.5,
+      "rank": null
+    },
+    {
+      "player": "K.C. Concepcion",
+      "market": "receiving yards",
+      "side": "over",
+      "threshold": 47.5,
+      "rank": null
+    },
+    {
+      "player": "Malik Nabers",
+      "market": "receptions",
+      "side": "over",
+      "threshold": 3.5,
+      "rank": null
+    },
+    {
+      "player": "Dylan Sampson",
+      "market": "receiving yards",
+      "side": "over",
+      "threshold": 15.5,
+      "rank": null
+    },
+    {
+      "player": "Harold Fannin Jr.",
+      "market": "receptions",
+      "side": "over",
+      "threshold": 4.5,
+      "rank": null
+    },
+    {
+      "player": "Cam Skattebo",
+      "market": "longest rush",
+      "side": "under",
+      "threshold": 15.5,
+      "rank": null
+    },
+    {
+      "player": "Kayvon Thibodeaux",
+      "market": "sacks",
+      "side": "under",
+      "threshold": 0.5,
+      "rank": null
+    },
+    {
+      "player": "Jerry Jeudy",
+      "market": "receptions",
+      "side": "under",
+      "threshold": 4.5,
+      "rank": null
+    },
+    {
+      "player": "Malachi Fields",
+      "market": "receptions",
+      "side": "under",
+      "threshold": 3.5,
+      "rank": null
+    },
+    {
+      "player": "Micah McFadden",
+      "market": "sacks",
+      "side": "under",
+      "threshold": 0.5,
+      "rank": null
+    }
+  ],
+  "missing": [
+    "final ranked 12",
+    "raw player logs",
+    "opponent allowances",
+    "full positional audits",
+    "source URLs",
+    "final availability"
+  ],
+  "postgame_results": null
+}
