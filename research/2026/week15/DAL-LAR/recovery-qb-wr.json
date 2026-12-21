@@ -1,0 +1,127 @@
+{
+  "matchup": "DAL-LAR",
+  "status": "prior_assistant_summary_not_authenticated",
+  "kickoff_reported": "2026-12-20T21:25:00Z",
+  "checkpoints": [
+    {
+      "timestamp": "2026-12-20T17:29:54Z",
+      "group": "QB",
+      "candidates": [
+        [
+          "Prescott",
+          "passing attempts",
+          "under",
+          36.5
+        ],
+        [
+          "Prescott",
+          "interceptions",
+          "over",
+          0.5
+        ],
+        [
+          "Prescott",
+          "passing yards",
+          "over",
+          258.5
+        ],
+        [
+          "Stafford",
+          "interceptions",
+          "over",
+          0.5
+        ],
+        [
+          "Stafford",
+          "passing TDs",
+          "under",
+          1.5
+        ],
+        [
+          "Stafford",
+          "passing yards",
+          "under",
+          228.5
+        ]
+      ],
+      "longest_play_markets": "held"
+    },
+    {
+      "timestamp": "2026-12-20T17:36:34Z",
+      "group": "WR",
+      "candidates": [
+        [
+          "Lamb",
+          "longest reception",
+          "over",
+          26.5,
+          "5/5"
+        ],
+        [
+          "Pickens",
+          "longest reception",
+          "over",
+          22.5,
+          "4/5"
+        ],
+        [
+          "Mumpfield",
+          "receiving yards",
+          "over",
+          29.5,
+          "4/5"
+        ],
+        [
+          "Mumpfield",
+          "receptions",
+          "over",
+          2.5,
+          "4/5"
+        ],
+        [
+          "Flournoy",
+          "receiving yards",
+          "over",
+          28.5,
+          "3/5"
+        ],
+        [
+          "Daniels",
+          "receiving yards",
+          "under",
+          12.5,
+          "3/5"
+        ],
+        [
+          "Atwell",
+          "receiving yards",
+          "under",
+          18.5,
+          "3/5"
+        ]
+      ]
+    },
+    {
+      "timestamp": "2026-12-20T17:59:02Z",
+      "group": "provisional recap",
+      "candidates": [
+        [
+          "Kyren Williams",
+          "longest rush",
+          "under",
+          12.5
+        ]
+      ]
+    }
+  ],
+  "ranked_12": null,
+  "postgame_results": null,
+  "grading_eligible": false,
+  "missing": [
+    "verbatim transcript",
+    "raw logs",
+    "opponent allowances",
+    "final availability",
+    "verified lines"
+  ]
+}
