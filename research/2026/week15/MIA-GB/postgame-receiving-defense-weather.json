@@ -1,0 +1,121 @@
+{
+  "matchup": "MIA-GB",
+  "date": "2026-12-20",
+  "retrieved_date": "2026-12-21",
+  "sources": [
+    "https://static.clubs.nfl.com/image/upload/packers/qjltgpfz6adl5o7bppaw#page=1",
+    "https://static.clubs.nfl.com/image/upload/packers/qjltgpfz6adl5o7bppaw#page=2",
+    "https://www.footballdb.com/games/boxscore/miami-dolphins-vs-green-bay-packers-2026122001",
+    "https://www.packers.com/video/jordan-love-to-christian-watson-touchdown-packers-vs-dolphins-2026"
+  ],
+  "kickoff": "2026-12-20T18:03:00Z",
+  "weather": {
+    "temperature_F": 36,
+    "condition": "rain",
+    "wind_mph": 7,
+    "surface": "natural grass"
+  },
+  "receiving_columns": [
+    "player",
+    "targets",
+    "receptions",
+    "yards",
+    "longest",
+    "TD"
+  ],
+  "MIA_receiving": [
+    [
+      "G.Dulcich",
+      3,
+      3,
+      22,
+      12,
+      0
+    ],
+    [
+      "C.Bell",
+      4,
+      3,
+      19,
+      16,
+      0
+    ],
+    [
+      "K.Coleman",
+      2,
+      2,
+      43,
+      38,
+      1
+    ],
+    [
+      "C.Douglas",
+      1,
+      1,
+      26,
+      26,
+      0
+    ],
+    [
+      "C.Washington",
+      1,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "kicking": [
+    [
+      "Trey Smack",
+      0,
+      0
+    ],
+    [
+      "Daniel Carlson",
+      0,
+      0
+    ]
+  ],
+  "sacks": {
+    "GB": 4,
+    "MIA": 2,
+    "Van_Ness": 2
+  },
+  "team": {
+    "MIA": {
+      "plays": 40,
+      "first_downs": 9,
+      "rush_plays": 21,
+      "possession": "21:53",
+      "third_down": [
+        3,
+        11
+      ]
+    },
+    "GB": {
+      "plays": 73,
+      "first_downs": 26,
+      "rush_plays": 39,
+      "possession": "38:07",
+      "third_down": [
+        8,
+        15
+      ]
+    }
+  },
+  "comparison": {
+    "hits": 2,
+    "misses": 6,
+    "held": 4,
+    "provenance": "reported selections not authenticated",
+    "official_grading": null
+  },
+  "missing": [
+    "GB complete receiving",
+    "Parsons individual sacks",
+    "Robinson identity and sacks",
+    "snap counts"
+  ],
+  "weights_changed": false
+}
