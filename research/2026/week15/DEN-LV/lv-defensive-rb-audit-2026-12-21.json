@@ -1,0 +1,177 @@
+{
+  "season": 2026,
+  "week": 15,
+  "matchup": "DEN-LV",
+  "audit_date": "2026-12-21",
+  "status": "official_team_box_score_reconstruction_with_holds",
+  "columns": [
+    "opponent",
+    "player",
+    "carries",
+    "rush_yards",
+    "longest_rush",
+    "receptions",
+    "receiving_yards"
+  ],
+  "lv_defense": [
+    [
+      "SF",
+      "Christian McCaffrey",
+      18,
+      68,
+      11,
+      2,
+      19
+    ],
+    [
+      "SF",
+      "Kaelon Black",
+      11,
+      70,
+      18,
+      null,
+      null
+    ],
+    [
+      "SF",
+      "Jordan James",
+      3,
+      11,
+      6,
+      null,
+      null
+    ],
+    [
+      "SEA",
+      "Zach Charbonnet",
+      20,
+      94,
+      24,
+      null,
+      null
+    ],
+    [
+      "SEA",
+      "Jadarian Price",
+      9,
+      36,
+      12,
+      1,
+      8
+    ],
+    [
+      "DEN",
+      "Jonah Coleman",
+      24,
+      111,
+      14,
+      4,
+      18
+    ],
+    [
+      "DEN",
+      "Cody Schrader",
+      1,
+      3,
+      3,
+      null,
+      null
+    ],
+    [
+      "DEN",
+      "J.K. Dobbins",
+      1,
+      0,
+      0,
+      null,
+      null
+    ],
+    [
+      "CLE",
+      "Quinshon Judkins",
+      12,
+      42,
+      11,
+      2,
+      24
+    ],
+    [
+      "CLE",
+      "Dylan Sampson",
+      3,
+      11,
+      12,
+      3,
+      20
+    ],
+    [
+      "LAC",
+      "Omarion Hampton",
+      16,
+      52,
+      8,
+      1,
+      7
+    ],
+    [
+      "LAC",
+      "Keaton Mitchell",
+      1,
+      0,
+      0,
+      null,
+      null
+    ]
+  ],
+  "fullbacks_separate": [
+    [
+      "SF",
+      "Kyle Juszczyk",
+      1,
+      4,
+      4,
+      null,
+      null
+    ],
+    [
+      "DEN",
+      "Adam Prentice",
+      1,
+      3,
+      3,
+      null,
+      null
+    ]
+  ],
+  "known_totals": {
+    "carries": 119,
+    "rush_yards": 498,
+    "receptions": 13,
+    "receiving_yards": 96
+  },
+  "aggregate_targets_including_fullbacks_first_four": {
+    "SF": 3,
+    "SEA": 1,
+    "DEN": 5,
+    "CLE": 7,
+    "LAC": null
+  },
+  "sources": [
+    "https://www.raiders.com/game-day/2026/reg-week9/raiders-at-49ers/box-score",
+    "https://www.raiders.com/game-day/2026/reg-week10/seahawks-at-raiders/box-score",
+    "https://www.raiders.com/game-day/2026/reg-week11/raiders-at-broncos/box-score",
+    "https://www.raiders.com/game-day/2026/reg-week12/raiders-at-browns/box-score",
+    "https://www.raiders.com/game-day/2026/reg-week14/chargers-at-raiders/box-score",
+    "https://www.statmuse.com/nfl/ask/raiders-defense-against-running-backs-log-2026"
+  ],
+  "holds": [
+    "individual targets",
+    "blank receiving entries and complete participation",
+    "official snap counts and routes",
+    "blocking and injury evidence",
+    "DEN defense independent consolidation",
+    "ranked selection authentication"
+  ],
+  "ranked_accuracy_change": 0,
+  "model_weights_changed": false
+}
