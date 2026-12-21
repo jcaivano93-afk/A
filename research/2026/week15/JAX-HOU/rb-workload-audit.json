@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-21",
+  "matchup": "JAX-HOU",
+  "status": "partial_rb_workload_audit",
+  "prior_records": [
+    "pregame-recovered.json",
+    "postgame-qb-rb.json",
+    "postgame-receiving-kicking.json"
+  ],
+  "selection": {
+    "rank": 12,
+    "player": "Bhayshul Tuten",
+    "market": "receiving yards",
+    "side": "over",
+    "threshold": 11.5,
+    "actual": -1,
+    "result": "miss",
+    "authenticated": false
+  },
+  "columns": [
+    "week",
+    "opponent",
+    "carries",
+    "rush_yards",
+    "receptions",
+    "receiving_yards"
+  ],
+  "Tuten": [
+    [
+      8,
+      "IND",
+      16,
+      104,
+      2,
+      55
+    ],
+    [
+      9,
+      "BAL",
+      12,
+      29,
+      null,
+      null
+    ],
+    [
+      10,
+      "TEN",
+      26,
+      88,
+      3,
+      25
+    ],
+    [
+      11,
+      "NYG",
+      10,
+      33,
+      3,
+      20
+    ],
+    [
+      14,
+      "PIT",
+      20,
+      79,
+      0,
+      0
+    ]
+  ],
+  "postgame_columns": [
+    "player",
+    "carries",
+    "rush_yards",
+    "targets",
+    "receptions",
+    "receiving_yards"
+  ],
+  "postgame": [
+    [
+      "Tuten",
+      21,
+      70,
+      2,
+      1,
+      -1
+    ],
+    [
+      "Dobbins",
+      14,
+      53,
+      1,
+      1,
+      3
+    ],
+    [
+      "Rodriguez",
+      4,
+      15,
+      0,
+      0,
+      0
+    ],
+    [
+      "Jordan",
+      5,
+      7,
+      1,
+      1,
+      3
+    ],
+    [
+      "Marks",
+      4,
+      7,
+      5,
+      3,
+      9
+    ]
+  ],
+  "conflict": {
+    "player": "Woody Marks",
+    "previous_targets": 6,
+    "official_targets": 5
+  },
+  "injury_report": {
+    "Tuten": [
+      "ankle/foot",
+      "LP",
+      "LP",
+      "LP",
+      "no designation"
+    ],
+    "Rodriguez": [
+      "neck",
+      "FP",
+      "FP",
+      "FP",
+      "no designation"
+    ],
+    "Lawrence": "out concussion",
+    "Ingram": "out ankle",
+    "Barmore": "questionable knee",
+    "Hall": "questionable knee",
+    "Brown": "questionable finger",
+    "Ersery": "questionable groin"
+  },
+  "sources": [
+    "https://www.nfl.com/players/bhayshul-tuten/stats/logs/",
+    "https://www.houstontexans.com/news/week-15-injury-report-texans-vs-jaguars",
+    "https://static.www.nfl.com/image/upload/v1797801771/gamecenter/ac604e37-4feb-11f1-abca-2c54536568a9.pdf",
+    "https://www.houstontexans.com/gameday/2026/week-15-texans-vs-jaguars/box-score"
+  ],
+  "holds": [
+    "PDF screenshot failed; parsed official gamebook text used and rushing corroborated via team boxscore",
+    "Tuten W9 receiving entry",
+    "remaining RB logs",
+    "final ESPN availability and official snaps",
+    "opponent allowances",
+    "original ranked list authentication and incomplete market labels"
+  ],
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
