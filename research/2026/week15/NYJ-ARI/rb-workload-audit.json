@@ -1,0 +1,138 @@
+{
+  "date": "2026-12-21",
+  "matchup": "NYJ-ARI",
+  "status": "partial_audit_reference_screenings_not_ranked_predictions",
+  "prior_records": [
+    "pregame-recovered.json"
+  ],
+  "source_timestamp": "2026-12-20T16:55:50Z",
+  "score": {
+    "NYJ": 35,
+    "ARI": 14
+  },
+  "columns": [
+    "player",
+    "carries",
+    "rush_yards",
+    "longest_rush",
+    "targets",
+    "receptions",
+    "receiving_yards"
+  ],
+  "rows": [
+    [
+      "Braelon Allen",
+      24,
+      86,
+      28,
+      3,
+      3,
+      10
+    ],
+    [
+      "Breece Hall",
+      13,
+      40,
+      11,
+      2,
+      1,
+      9
+    ],
+    [
+      "Tyler Allgeier",
+      14,
+      48,
+      9,
+      1,
+      1,
+      6
+    ],
+    [
+      "Bam Knight",
+      6,
+      18,
+      6,
+      1,
+      1,
+      6
+    ],
+    [
+      "Evan Hull",
+      1,
+      4,
+      4,
+      0,
+      0,
+      0
+    ]
+  ],
+  "fullback_Andrew_Beck_separate": {
+    "carries": 1,
+    "rush_yards": 2
+  },
+  "Allen_archived_screenings": [
+    {
+      "market": "rushing attempts",
+      "threshold": 7.5,
+      "side": "over",
+      "last5": 5,
+      "season": 11,
+      "actual": 24,
+      "comparison": "hit"
+    },
+    {
+      "market": "rushing attempts",
+      "threshold": 9.5,
+      "side": "over",
+      "last5": 3,
+      "season": 9,
+      "actual": 24,
+      "comparison": "hit"
+    },
+    {
+      "market": "rushing yards",
+      "threshold": 29.5,
+      "side": "over",
+      "last5": 5,
+      "season": 11,
+      "actual": 86,
+      "comparison": "hit"
+    },
+    {
+      "market": "receptions",
+      "threshold": 0.5,
+      "side": "over",
+      "last5": 5,
+      "season": 12,
+      "actual": 3,
+      "comparison": "hit"
+    },
+    {
+      "market": "combined yards",
+      "threshold": 39.5,
+      "side": "over",
+      "last5": 5,
+      "season": 11,
+      "actual": 96,
+      "comparison": "hit"
+    }
+  ],
+  "Allen_historical_source": "pregame-recovered.json; not independently reverified",
+  "pregame_availability": {
+    "Jeremiyah_Love": "remained IR per Dec19 team announcement",
+    "Bam_Knight": "return announced",
+    "source": "https://www.azcardinals.com/news/jeremiyah-love-remains-on-ir-for-cardinals-ahead-of-jets-game"
+  },
+  "postgame_source": "https://static.www.nfl.com/image/upload/v1797841523/gamecenter/ac60617b-4feb-11f1-abca-2c54536568a9.pdf",
+  "verification": "parsed final individual statistics; screenshot attempted and failed",
+  "holds": [
+    "final ranked 12 missing",
+    "historical source corroboration",
+    "full roster and participation",
+    "snaps routes blocking weather ESPN final availability",
+    "reference thresholds not verified sportsbook markets"
+  ],
+  "ranked_metrics_eligible": false,
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
