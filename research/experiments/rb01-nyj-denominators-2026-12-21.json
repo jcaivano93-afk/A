@@ -1,0 +1,130 @@
+{
+  "season": 2026,
+  "targetWeek": 15,
+  "case": "NYJ Allen-Hall",
+  "retrievalDate": "2026-12-21",
+  "status": "official_box_score_rushing_denominators_reconstructed_not_asof_verified",
+  "rows": [
+    {
+      "week": 9,
+      "opponent": "KC",
+      "allen": 8,
+      "hall": 15,
+      "other": [
+        [
+          "Geno Smith",
+          "QB",
+          1
+        ],
+        [
+          "Isaiah Williams",
+          "WR",
+          1
+        ]
+      ],
+      "source": "https://www.newyorkjets.com/game-day/2026/reg-week9/jets-at-chiefs/box-score",
+      "halfbackCarries": 23,
+      "teamCarries": 25
+    },
+    {
+      "week": 10,
+      "opponent": "BUF",
+      "allen": 8,
+      "hall": 11,
+      "other": [
+        [
+          "Cade Klubnik",
+          "QB",
+          3
+        ],
+        [
+          "Andrew Beck",
+          "FB",
+          1
+        ]
+      ],
+      "source": "https://www.newyorkjets.com/game-day/2026/reg-week10/bills-at-jets/box-score",
+      "halfbackCarries": 19,
+      "teamCarries": 23
+    },
+    {
+      "week": 11,
+      "opponent": "LAC",
+      "allen": 16,
+      "hall": 20,
+      "other": [
+        [
+          "Geno Smith",
+          "QB",
+          1
+        ]
+      ],
+      "source": "https://www.chargers.com/game-day/2026/reg-week11/jets-at-chargers/box-score",
+      "halfbackCarries": 36,
+      "teamCarries": 37
+    },
+    {
+      "week": 12,
+      "opponent": "MIA",
+      "allen": 13,
+      "hall": 11,
+      "other": [
+        [
+          "Andrew Beck",
+          "FB",
+          2
+        ],
+        [
+          "Geno Smith",
+          "QB",
+          2
+        ],
+        [
+          "Isaiah Williams",
+          "WR",
+          1
+        ]
+      ],
+      "source": "https://www.newyorkjets.com/game-day/2026/reg-week12/jets-at-dolphins/box-score",
+      "halfbackCarries": 24,
+      "teamCarries": 29
+    },
+    {
+      "week": 14,
+      "opponent": "DEN",
+      "allen": 16,
+      "hall": 11,
+      "other": [
+        [
+          "Geno Smith",
+          "QB",
+          3
+        ]
+      ],
+      "source": "https://www.newyorkjets.com/game-day/2026/reg-week14/broncos-at-jets/box-score",
+      "halfbackCarries": 27,
+      "teamCarries": 30
+    }
+  ],
+  "classificationSource": "https://www.newyorkjets.com/news/andrew-beck-happily-filling-multiple-roles-for-the-jets-12-01-2026",
+  "independentPlayerCrosschecks": [
+    "https://www.pro-football-reference.com/boxscores/202611080kan.htm",
+    "https://www.pro-football-reference.com/boxscores/202611150nyj.htm",
+    "https://www.pro-football-reference.com/boxscores/202611220sdg.htm",
+    "https://www.pro-football-reference.com/boxscores/202611290mia.htm",
+    "https://www.pro-football-reference.com/boxscores/202612130nyj.htm"
+  ],
+  "shares": {
+    "earlierAllen": 0.41025641025641024,
+    "recentAllen": 0.5686274509803921,
+    "delta": 0.1583710407239819
+  },
+  "holds": [
+    "complete offensive participation including zero-carry players",
+    "historical source observation timestamps",
+    "independent full team totals not fully verified",
+    "exact final timestamps and canonical game/player IDs"
+  ],
+  "adapterExecuted": false,
+  "modelWeightsChanged": false
+}
