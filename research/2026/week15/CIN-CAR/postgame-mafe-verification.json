@@ -1,0 +1,52 @@
+{
+  "matchup": "CIN-CAR",
+  "player": "Boye Mafe",
+  "date": "2026-12-20",
+  "retrieved_date": "2026-12-21",
+  "sources": [
+    "https://www.bengals.com/team/players-roster/boye-mafe/logs/2026/reg/",
+    "https://www.profootballnetwork.com/players/boye-mafe/nfl"
+  ],
+  "previous_five": [
+    [
+      "PIT",
+      1
+    ],
+    [
+      "WAS",
+      3
+    ],
+    [
+      "NO",
+      2
+    ],
+    [
+      "CLE",
+      1
+    ],
+    [
+      "KC",
+      1
+    ]
+  ],
+  "actual": {
+    "sacks": 0,
+    "tackles": 2
+  },
+  "reported_candidate": {
+    "threshold": 0.75,
+    "side": "over",
+    "provenance": "unverified",
+    "statistical_comparison": "below threshold",
+    "official_grading": null
+  },
+  "unknown": [
+    "individual Cincinnati sack attribution",
+    "pass rush snaps",
+    "pressures",
+    "blocking assignments",
+    "injuries",
+    "remaining targets"
+  ],
+  "prediction_weights_changed": false
+}
