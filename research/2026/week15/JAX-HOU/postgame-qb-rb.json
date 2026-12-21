@@ -1,0 +1,179 @@
+{
+  "matchup": "JAX-HOU",
+  "date": "2026-12-20",
+  "retrieved_date": "2026-12-21",
+  "score": {
+    "JAX": 16,
+    "HOU": 10
+  },
+  "sources": [
+    "https://www.houstontexans.com/gameday/2026/week-15-texans-vs-jaguars/box-score",
+    "https://www.footballdb.com/games/boxscore/jacksonville-jaguars-vs-houston-texans-2026122003",
+    "https://static.www.nfl.com/image/upload/v1797801771/gamecenter/ac604e37-4feb-11f1-abca-2c54536568a9.pdf#page=2",
+    "https://www.nationalfootballpost.com/2026/12/20/nfl-roundup-jaguars-panthers-wrap-up-division-titles"
+  ],
+  "passing_columns": [
+    "player",
+    "completions",
+    "attempts",
+    "yards",
+    "TD",
+    "INT",
+    "longest",
+    "sacks"
+  ],
+  "passing": [
+    [
+      "Quinn Ewers",
+      11,
+      23,
+      80,
+      0,
+      1,
+      16,
+      1
+    ],
+    [
+      "CJ Stroud",
+      27,
+      45,
+      235,
+      1,
+      2,
+      27,
+      2
+    ]
+  ],
+  "rushing_columns": [
+    "player",
+    "attempts",
+    "yards",
+    "longest",
+    "TD"
+  ],
+  "rushing": [
+    [
+      "Bhayshul Tuten",
+      21,
+      70,
+      9,
+      1
+    ],
+    [
+      "JK Dobbins",
+      14,
+      53,
+      13,
+      0
+    ],
+    [
+      "Travis Hunter",
+      1,
+      16,
+      16,
+      0
+    ],
+    [
+      "Chris Rodriguez",
+      4,
+      15,
+      5,
+      0
+    ],
+    [
+      "Quinn Ewers",
+      4,
+      7,
+      8,
+      0
+    ],
+    [
+      "CJ Stroud",
+      3,
+      15,
+      10,
+      0
+    ],
+    [
+      "Jawhar Jordan",
+      5,
+      7,
+      5,
+      0
+    ],
+    [
+      "Woody Marks",
+      4,
+      7,
+      6,
+      0
+    ]
+  ],
+  "rb_receiving_columns": [
+    "player",
+    "targets",
+    "receptions",
+    "yards"
+  ],
+  "rb_receiving": [
+    [
+      "Tuten",
+      2,
+      1,
+      -1
+    ],
+    [
+      "Dobbins",
+      1,
+      1,
+      3
+    ],
+    [
+      "Rodriguez",
+      null,
+      0,
+      0
+    ],
+    [
+      "Jordan",
+      1,
+      1,
+      3
+    ],
+    [
+      "Marks",
+      6,
+      3,
+      9
+    ]
+  ],
+  "personnel": "Ewers started with Lawrence in concussion protocol, per Field Level Media postgame report",
+  "comparison": {
+    "reported_candidates": [
+      [
+        "Stroud passing attempts over 35.5",
+        45,
+        "hit"
+      ],
+      [
+        "Stroud interceptions over 0.5",
+        2,
+        "hit"
+      ],
+      [
+        "Tuten receiving yards over 11.5",
+        -1,
+        "miss"
+      ]
+    ],
+    "original_provenance": "unverified",
+    "official_grading": null
+  },
+  "missing": [
+    "full receiving reconciliation",
+    "individual sacks",
+    "snap counts",
+    "final availability"
+  ],
+  "weights_changed": false
+}
