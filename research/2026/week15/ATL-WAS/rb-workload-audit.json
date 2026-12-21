@@ -1,0 +1,118 @@
+{
+  "date": "2026-12-21",
+  "matchup": "ATL-WAS",
+  "status": "partial_pregame_recovery_postgame_individual_statistics_visually_verified",
+  "prior_records": [
+    "pregame-recovered.json"
+  ],
+  "score": {
+    "ATL": 22,
+    "WAS": 21
+  },
+  "columns": [
+    "team",
+    "player",
+    "carries",
+    "rush_yards",
+    "longest_rush",
+    "targets",
+    "receptions",
+    "receiving_yards"
+  ],
+  "rows": [
+    [
+      "ATL",
+      "Bijan Robinson",
+      23,
+      68,
+      7,
+      3,
+      3,
+      37
+    ],
+    [
+      "ATL",
+      "Brian Robinson Jr.",
+      11,
+      36,
+      13,
+      3,
+      2,
+      12
+    ],
+    [
+      "ATL",
+      "Khalil Herbert",
+      0,
+      0,
+      null,
+      2,
+      2,
+      19
+    ],
+    [
+      "WAS",
+      "Jacory Croskey-Merritt",
+      12,
+      34,
+      8,
+      0,
+      0,
+      0
+    ],
+    [
+      "WAS",
+      "Austin Ekeler",
+      5,
+      25,
+      8,
+      0,
+      0,
+      0
+    ],
+    [
+      "WAS",
+      "Rachaad White",
+      0,
+      0,
+      null,
+      2,
+      2,
+      34
+    ]
+  ],
+  "zero_method": "players with recorded offensive participation omitted from complete rushing or receiving category have zero listed attempts or targets; longest rush null when no carry",
+  "pregame": {
+    "Brian_Robinson_IR_activation": "2026-12-19",
+    "Brian_Robinson_active_confirmation": "2026-12-20T11:29:00-05:00"
+  },
+  "postgame": {
+    "Bijan_Robinson_knee_injury": "in-game; not pregame evidence"
+  },
+  "sources": [
+    {
+      "url": "https://static.www.nfl.com/image/upload/v1797852320/gamecenter/ac605e66-4feb-11f1-abca-2c54536568a9.pdf",
+      "page_index": 1,
+      "visual_verified": true
+    },
+    {
+      "url": "https://www.commanders.com/game-day/atlanta-falcons-at-washington-commanders/"
+    },
+    {
+      "url": "https://www.atlantafalcons.com/news/atlanta-falcons-week-15-inactives-vs-washington-commanders"
+    },
+    {
+      "url": "https://www.reuters.com/sports/falcons-bijan-robinson-day-to-day-drake-london-protocol--flm-2026-12-21/"
+    }
+  ],
+  "holds": [
+    "original ranked 12 missing; no selection grades",
+    "pregame archived averages underlying logs and denominators unverified",
+    "historical appearances and opponent allowances",
+    "full roster and snap counts",
+    "blocking and weather",
+    "final timestamped ESPN availability"
+  ],
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
