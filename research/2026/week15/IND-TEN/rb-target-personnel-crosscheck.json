@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-21",
+  "matchup": "IND-TEN",
+  "status": "partial_source_reconciliation",
+  "prior_records": [
+    "rb-workload-audit.json",
+    "rb-secondary-usage-audit.json",
+    "rb-allowance-crosscheck-01.json"
+  ],
+  "targets": {
+    "IND": {
+      "9": {
+        "Javonte Williams": 5,
+        "Tyler Goodson": 1
+      },
+      "10": {
+        "Ollie Gordon": 5,
+        "Jaylen Wright": 2,
+        "Kaytron Allen": 1
+      },
+      "11": {
+        "David Montgomery": 4,
+        "Emari Demercado": 2
+      },
+      "12": {
+        "Cam Skattebo": 1,
+        "Devin Singletary": null
+      },
+      "14": {
+        "Saquon Barkley": 1,
+        "Tank Bigsby": 0
+      }
+    },
+    "TEN": {
+      "10": {
+        "Bhayshul Tuten": null,
+        "Chris Rodriguez Jr.": null
+      },
+      "11": {
+        "Javonte Williams": 3,
+        "Jashaun Corbin": 1
+      },
+      "12": {
+        "Ameer Abdullah": 2,
+        "Chris Rodriguez Jr.": 1,
+        "LeQuint Allen": 2
+      },
+      "13": {
+        "Jacory Croskey-Merritt": 1,
+        "Austin Ekeler": 3
+      },
+      "14": {
+        "Isiah Pacheco": 1,
+        "Sione Vaki": 2,
+        "Jacob Saylors": 1
+      }
+    }
+  },
+  "snap_counts_secondary": {
+    "Taylor": 50,
+    "McGowan": 10,
+    "Pollard": 67,
+    "Singleton": 4
+  },
+  "pregame_context": {
+    "Pollard_W14_snaps": 62,
+    "Pollard_W14_share": 0.91,
+    "Singleton_W14_snaps": 6,
+    "Singleton_W14_targets": 1,
+    "Singleton_W14_receptions": 1,
+    "Singleton_W14_receiving_yards": 5,
+    "Pollard_Friday_FP": true,
+    "TEN_run_defense_rank_reported": 21
+  },
+  "source_urls": [
+    "https://www.pro-football-reference.com/boxscores/202611080clt.htm",
+    "https://fantasydata.com/nfl/javonte-williams-fantasy/22558",
+    "https://www.pro-football-reference.com/boxscores/202611150clt.htm",
+    "https://www.footballdb.com/games/boxscore/arizona-cardinals-vs-arizona-cardinals-2026111504",
+    "https://www.pro-football-reference.com/boxscores/202611190htx.htm",
+    "https://www.footballdb.com/games/boxscore/new-york-giants-vs-indianapolis-colts-2026112905",
+    "https://www.pro-football-reference.com/boxscores/202612130phi.htm",
+    "https://fantasydata.com/nfl/boxscore/19609-tennessee-titans-vs-dallas-cowboys-week-11-2026",
+    "https://fantasydata.com/nfl/boxscore/19629-tennessee-titans-vs-jacksonville-jaguars-week-12-2026",
+    "https://www.pro-football-reference.com/boxscores/202612060oti.htm",
+    "https://www.footballdb.com/games/boxscore/baltimore-ravens-vs-baltimore-ravens-2026120602",
+    "https://fantasydata.com/nfl/boxscore/19652-tennessee-titans-vs-detroit-lions-week-14-2026",
+    "https://blog.statsbench.com/nfl-snap-counts/",
+    "https://www.rotowire.com//football/article/nfl-box-score-breakdown-week-14-recap-usage-stats-151665",
+    "https://static.www.nfl.com/image/upload/v1797801471/gamecenter/ac605b63-4feb-11f1-abca-2c54536568a9.pdf",
+    "https://www.si.com/nfl/titans/onsi/4-key-matchups-that-will-decide-titans-week-15-duel-vs-colts-the-defense-carries-a-heavy-burden-01ma2ys2g3pv"
+  ],
+  "holds": [
+    "three listed player targets unknown",
+    "source URL anomalies on alternate Football Database pages; match title and date confirmed in snippet but primary corroboration required",
+    "opponent roster completeness",
+    "official gamebook screenshot failed",
+    "official snap counts",
+    "quantitative blocking grades",
+    "weather and final ESPN availability",
+    "original prediction authentication"
+  ],
+  "weights_changed": false,
+  "original_records_overwritten": false,
+  "known_target_subtotals": {
+    "IND": 22,
+    "TEN": 17
+  }
+}
