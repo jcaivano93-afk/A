@@ -1,0 +1,33 @@
+{
+  "status": "source_pinned_not_runtime_verified",
+  "baselineCommit": "e62966fc2a8d48bee74c141f2b593994329dcf39",
+  "files": {
+    "candidate-ranking.js": "d4a29b4c18b67b91f6fca71ec398dd17bc26f762",
+    "test-candidate-ranking.js": "d40c428445573ab997b72b624619d920f72d7459",
+    "test-probability-integrity.js": "bb7b65e4cd42826b7e659e858f86669370949dc6",
+    "study.js": "3926ce406aa1086548c164dc60414d2c25af7b9d",
+    "test-study-integrity.js": "0e31adf18cecdbf837790e9648243e1389fe472b",
+    "package.json": "e69c01fd8a57243532b2470931ccfeb6a5692a1f"
+  },
+  "ranking": [
+    "recent.wilsonLower",
+    "season.wilsonLower",
+    "recent.rate",
+    "season.rate",
+    "recent.n",
+    "season.n",
+    "player.full_name || player.name || player.gsis_id (ascending)"
+  ],
+  "contractClarification": {
+    "A": "Call pinned rankCandidates unchanged with original recommendedSide and original candidate input order; do not substitute scalar sort.",
+    "B_C_D": "Use recent Wilson lower bound as scalar base for signed distance increment specified in scoring v1; resolve equal adjusted scores by pinned baseline order, then canonical ID only where necessary for experimental reproducibility.",
+    "caution": "Experimental ranking changes both the primary score and tie handling; include zero-adjustment control preserving baseline order, compare same eligible candidate side universe. No retrospective side flips.",
+    "status": "clarification recorded before replay; scoring contract v1 retained unchanged"
+  },
+  "holds": [
+    "Pin candidate generator and tuning dependencies before full baseline reproduction",
+    "Reproduce unit tests in an actual runtime",
+    "Historical input provenance and authenticated lines remain unresolved"
+  ],
+  "productionChanges": false
+}
