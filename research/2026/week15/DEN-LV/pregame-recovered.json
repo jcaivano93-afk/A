@@ -1,0 +1,112 @@
+{
+  "season": 2026,
+  "week": 15,
+  "matchup": "DEN-LV",
+  "recovered_date": "2026-12-21",
+  "status": "prior_assistant_conversation_excerpt_provisional_not_frozen",
+  "source_timestamp": "2026-12-20T17:53:16Z",
+  "scheduled_kickoff": "2026-12-20T21:25:00Z",
+  "venue": "Allegiant Stadium",
+  "picks": [
+    {
+      "rank": 1,
+      "player": "Bo Nix",
+      "market": "rushing yards",
+      "side": "under",
+      "threshold": 8.5
+    },
+    {
+      "rank": 2,
+      "player": "Ashton Jeanty",
+      "market": "receiving yards",
+      "side": "over",
+      "threshold": 28.5
+    },
+    {
+      "rank": 3,
+      "player": "Wil Lutz",
+      "market": "field goals made",
+      "side": "under",
+      "threshold": 2.5
+    },
+    {
+      "rank": 4,
+      "player": "RJ Harvey",
+      "market": "receiving yards",
+      "side": "over",
+      "threshold": 28.5
+    },
+    {
+      "rank": 5,
+      "player": "Ashton Jeanty",
+      "market": "longest rush",
+      "side": "under",
+      "threshold": 13.5
+    },
+    {
+      "rank": 6,
+      "player": "Ashton Jeanty",
+      "market": "receptions",
+      "side": "over",
+      "threshold": 3.5
+    },
+    {
+      "rank": 7,
+      "player": "Waddle",
+      "market": "longest reception",
+      "side": "over",
+      "threshold": 19.5
+    },
+    {
+      "rank": 8,
+      "player": "Bryant",
+      "market": "receptions",
+      "side": "over",
+      "threshold": 3.5
+    },
+    {
+      "rank": 9,
+      "player": "Mayer",
+      "market": "receiving yards",
+      "side": "under",
+      "threshold": 39.5
+    },
+    {
+      "rank": 10,
+      "player": "Mendoza",
+      "market": "interceptions",
+      "side": "under",
+      "threshold": 0.5
+    },
+    {
+      "rank": 11,
+      "player": "Washington",
+      "market": "rushing attempts",
+      "side": "over",
+      "threshold": 7.5
+    },
+    {
+      "rank": 12,
+      "player": "Mendoza",
+      "market": "completions",
+      "side": "under",
+      "threshold": 17.5
+    }
+  ],
+  "separate_pregame_recap": {
+    "timestamp": "2026-12-20T17:55:03Z",
+    "player": "Jonah Coleman",
+    "market": "anytime TD",
+    "side": "yes",
+    "rank": null
+  },
+  "missing": [
+    "full player identities independently verified",
+    "raw game logs",
+    "opponent allowances",
+    "position audits",
+    "verified odds",
+    "final availability"
+  ],
+  "postgame_results": null
+}
