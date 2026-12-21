@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-21",
+  "status": "official_team_box_score_reconstruction_targets_pending",
+  "columns": [
+    "week",
+    "opponent",
+    "rb_carries",
+    "rb_rush_yards",
+    "max_individual_rush",
+    "rb_receptions",
+    "rb_receiving_yards"
+  ],
+  "BAL": [
+    [
+      9,
+      "JAX",
+      29,
+      78,
+      6,
+      2,
+      13
+    ],
+    [
+      10,
+      "LAC",
+      27,
+      109,
+      19,
+      3,
+      14
+    ],
+    [
+      11,
+      "CAR",
+      33,
+      149,
+      26,
+      1,
+      7
+    ],
+    [
+      12,
+      "HOU",
+      20,
+      48,
+      7,
+      6,
+      49
+    ],
+    [
+      14,
+      "TB",
+      21,
+      72,
+      10,
+      4,
+      10
+    ]
+  ],
+  "PIT": [
+    [
+      10,
+      "CIN",
+      19,
+      70,
+      11,
+      12,
+      64
+    ],
+    [
+      11,
+      "PHI",
+      21,
+      84,
+      38,
+      0,
+      0
+    ],
+    [
+      12,
+      "DEN",
+      23,
+      64,
+      11,
+      8,
+      46
+    ],
+    [
+      13,
+      "HOU",
+      17,
+      55,
+      14,
+      6,
+      43
+    ],
+    [
+      14,
+      "JAX",
+      29,
+      126,
+      17,
+      1,
+      11
+    ]
+  ],
+  "totals": {
+    "BAL": [
+      130,
+      456,
+      26,
+      16,
+      93
+    ],
+    "PIT": [
+      109,
+      399,
+      38,
+      27,
+      164
+    ]
+  },
+  "sources": {
+    "BAL": [
+      "https://www.baltimoreravens.com/game-day/2026/reg-week9/jaguars-at-ravens/",
+      "https://www.chargers.com/game-day/2026/reg-week10/chargers-at-ravens/box-score",
+      "https://www.baltimoreravens.com/game-day/2026/reg-week11/ravens-at-panthers/",
+      "https://www.houstontexans.com/gameday/2026/week-12-texans-vs-ravens/box-score",
+      "https://www.baltimoreravens.com/game-day/2026/reg-week14/buccaneers-at-ravens/"
+    ],
+    "PIT": [
+      "https://www.bengals.com/game-day/2026/regular-season/week-10-steelers/box-score",
+      "https://www.philadelphiaeagles.com/game-day/2026/reg-week11/steelers-at-eagles/box-score",
+      "https://www.denverbroncos.com/game-day/2026/reg/broncos-at-steelers",
+      "https://www.steelers.com/game-day/2026/week13/texans-at-steelers/",
+      "https://www.jaguars.com/game-day/2026/reg-week14/steelers-at-jaguars/"
+    ]
+  },
+  "method": "Sum listed RB rushing and receiving rows, exclude QB WR TE and FB. Team game maxima not individual hit rates. Missing targets not zero. Position identities not independently verified; Tampa box score header mismatch but date teams and score match.",
+  "remaining": [
+    "targets all ten games",
+    "independent box score crosscheck",
+    "individual opponent workload and season baselines",
+    "final ESPN injury crosscheck"
+  ],
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
