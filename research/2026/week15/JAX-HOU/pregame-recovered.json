@@ -1,0 +1,119 @@
+{
+  "season": 2026,
+  "week": 15,
+  "matchup": "JAX-HOU",
+  "recovered_date": "2026-12-21",
+  "status": "pregame_chat_ranked_list_recovered_partial_fields_not_frozen",
+  "source_timestamp": "2026-12-20T14:19:41Z",
+  "audit_started": "2026-12-20T08:02:00Z",
+  "source": "personal context conversation excerpt",
+  "picks": [
+    {
+      "rank": 1,
+      "player": "Meyers",
+      "market": "receiving yards",
+      "side": "over",
+      "threshold": 29.5,
+      "hit_rate": "5/5"
+    },
+    {
+      "rank": 2,
+      "player": "Cameron",
+      "market": null,
+      "side": "over",
+      "threshold": 12.5,
+      "hit_rate": "5/5"
+    },
+    {
+      "rank": 3,
+      "player": "Tank Dell",
+      "market": "receptions",
+      "side": "over",
+      "threshold": 2.5,
+      "hit_rate": "5/5"
+    },
+    {
+      "rank": 4,
+      "player": "Nico Collins",
+      "market": null,
+      "side": "over",
+      "threshold": 63.5,
+      "hit_rate": "4/5"
+    },
+    {
+      "rank": 5,
+      "player": "Brian Thomas",
+      "market": null,
+      "side": "under",
+      "threshold": 19.5,
+      "hit_rate": "4/5"
+    },
+    {
+      "rank": 6,
+      "player": "Tank Dell",
+      "market": null,
+      "side": "under",
+      "threshold": 31.5,
+      "hit_rate": "4/5"
+    },
+    {
+      "rank": 7,
+      "player": "Strange",
+      "market": null,
+      "side": "under",
+      "threshold": 23.5,
+      "hit_rate": "4/5"
+    },
+    {
+      "rank": 8,
+      "player": "Cam Little",
+      "market": "field goals made",
+      "side": "over",
+      "threshold": 1.5,
+      "hit_rate": "4/5"
+    },
+    {
+      "rank": 9,
+      "player": "Travon Walker",
+      "market": "sacks",
+      "side": "under",
+      "threshold": 0.5,
+      "hit_rate": "4/5"
+    },
+    {
+      "rank": 10,
+      "player": "Stroud",
+      "market": "passing attempts",
+      "side": "over",
+      "threshold": 35.5,
+      "hit_rate": "4/5"
+    },
+    {
+      "rank": 11,
+      "player": "Stroud",
+      "market": "interceptions",
+      "side": "over",
+      "threshold": 0.5,
+      "hit_rate": "4/5"
+    },
+    {
+      "rank": 12,
+      "player": "Tuten",
+      "market": "receiving yards",
+      "side": "over",
+      "threshold": 11.5,
+      "hit_rate": null
+    }
+  ],
+  "missing": [
+    "five market labels",
+    "Cameron full identity",
+    "Tuten complete hit rate",
+    "raw logs",
+    "position audits",
+    "source URLs",
+    "final availability"
+  ],
+  "sportsbook_verified": false,
+  "postgame_results": null
+}
