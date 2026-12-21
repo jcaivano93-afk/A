@@ -1,0 +1,215 @@
+{
+  "matchup": "CLE-NYG",
+  "date": "2026-12-20",
+  "sources": [
+    "https://www.footballdb.com/games/boxscore/cleveland-browns-vs-new-york-giants-2026122004",
+    "https://www.clevelandbrowns.com/game-day/2026/reg-week15/browns-at-giants/box-score",
+    "https://static.www.nfl.com/image/upload/v1797800871/gamecenter/ac6051b9-4feb-11f1-abca-2c54536568a9.pdf"
+  ],
+  "score": {
+    "CLE": 13,
+    "NYG": 21
+  },
+  "passing_columns": [
+    "player",
+    "attempts",
+    "completions",
+    "yards",
+    "TD",
+    "INT",
+    "longest",
+    "sacks_taken"
+  ],
+  "passing": [
+    [
+      "Shedeur Sanders",
+      25,
+      15,
+      208,
+      0,
+      2,
+      57,
+      2
+    ],
+    [
+      "JJ McCarthy",
+      18,
+      11,
+      133,
+      1,
+      0,
+      32,
+      1
+    ]
+  ],
+  "rushing_columns": [
+    "player",
+    "attempts",
+    "yards",
+    "longest",
+    "TD"
+  ],
+  "rushing": [
+    [
+      "Dylan Sampson",
+      9,
+      48,
+      15,
+      0
+    ],
+    [
+      "Raheim Sanders",
+      11,
+      28,
+      10,
+      1
+    ],
+    [
+      "Shedeur Sanders",
+      8,
+      22,
+      7,
+      0
+    ],
+    [
+      "Cam Skattebo",
+      18,
+      117,
+      41,
+      1
+    ],
+    [
+      "Tyrone Tracy",
+      12,
+      52,
+      13,
+      1
+    ],
+    [
+      "JJ McCarthy",
+      7,
+      -8,
+      3,
+      0
+    ],
+    [
+      "Jameis Winston",
+      1,
+      2,
+      2,
+      0
+    ]
+  ],
+  "receiving_columns": [
+    "player",
+    "receptions",
+    "yards",
+    "longest",
+    "TD"
+  ],
+  "receiving": [
+    [
+      "Harold Fannin",
+      7,
+      114,
+      57,
+      0
+    ],
+    [
+      "KC Concepcion",
+      2,
+      36,
+      20,
+      0
+    ],
+    [
+      "Denzel Boston",
+      1,
+      16,
+      16,
+      0
+    ],
+    [
+      "Dylan Sampson",
+      2,
+      14,
+      9,
+      0
+    ],
+    [
+      "Raheim Sanders",
+      2,
+      14,
+      9,
+      0
+    ],
+    [
+      "Jerry Jeudy",
+      1,
+      14,
+      14,
+      0
+    ],
+    [
+      "Malik Nabers",
+      6,
+      94,
+      32,
+      1
+    ],
+    [
+      "Isaiah Likely",
+      2,
+      20,
+      12,
+      0
+    ],
+    [
+      "Tyrone Tracy",
+      1,
+      9,
+      9,
+      0
+    ],
+    [
+      "Malachi Fields",
+      1,
+      5,
+      5,
+      0
+    ],
+    [
+      "Cam Skattebo",
+      1,
+      5,
+      5,
+      0
+    ]
+  ],
+  "kicking": {
+    "CLE": [
+      2,
+      2
+    ],
+    "NYG": [
+      0,
+      1
+    ]
+  },
+  "weather": {
+    "temperature_F": 40,
+    "wind_mph": 12,
+    "condition": "fair",
+    "surface": "field turf",
+    "venue": "open"
+  },
+  "holds": [
+    "original ranked 12 not authenticated",
+    "targets",
+    "individual sacks",
+    "snap counts",
+    "pregame availability"
+  ],
+  "authenticated_grading": null,
+  "weights_changed": false
+}
