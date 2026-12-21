@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-21",
+  "matchup": "JAX-HOU",
+  "status": "provisional_consolidation",
+  "prior_records": [
+    "rb-workload-audit.json",
+    "rb-secondary-usage-audit.json",
+    "rb-allowance-crosscheck-01.json",
+    "rb-allowance-crosscheck-02.json",
+    "rb-target-reconciliation-01.json"
+  ],
+  "new_targets": {
+    "JAX": {
+      "10": {
+        "Tony Pollard": 9,
+        "Tyjae Spears": 1
+      },
+      "14": {
+        "Jaylen Warren": 5,
+        "Rico Dowdle": 3
+      }
+    },
+    "HOU": {
+      "11": {
+        "Jonathan Taylor": 5,
+        "Seth McGowan": 1,
+        "DJ Giddens": 1
+      },
+      "12": {
+        "Derrick Henry": 3,
+        "Justice Hill": 3
+      },
+      "13": {
+        "Jaylen Warren": 3,
+        "Lew Nichols": 0,
+        "Rico Dowdle": 1
+      }
+    }
+  },
+  "totals": {
+    "JAX": {
+      "carries": 92,
+      "rush_yards": 318,
+      "targets": 33,
+      "receptions": 25,
+      "receiving_yards": 144
+    },
+    "HOU": {
+      "carries": 106,
+      "rush_yards": 444,
+      "targets": 31,
+      "receptions": 23,
+      "receiving_yards": 136
+    }
+  },
+  "sources": [
+    "https://www.teamrankings.com/nfl/matchup/jaguars-titans-week-10-2026/box-score",
+    "https://pro.nfl.com/games/game/ab789e15-4feb-11f1-abca-2c54536568a9",
+    "https://static.www.nfl.com/image/upload/v1797323065/gamecenter/ac413b2b-4feb-11f1-abca-2c54536568a9.pdf",
+    "https://fantasydata.com/nfl/boxscore/19605-indianapolis-colts-vs-houston-texans-week-11-2026",
+    "https://www.cbssports.com/fantasy/football/news/colts-dj-giddens-two-touches-in-week-11-loss/",
+    "https://fantasydata.com/nfl/boxscore/19625-baltimore-ravens-vs-houston-texans-week-12-2026",
+    "https://www.pro-football-reference.com/boxscores/202612060pit.htm",
+    "https://blog.statsbench.com/texans-vs-steelers-prediction-props-2026-12-06/",
+    "https://www.profootballnetwork.com/jaguars-vs-texans-pick-and-prediction-jacksonville-can-clinch-the-afc-south-against-the-team-that-beat-it-in-london/"
+  ],
+  "blocking": {
+    "HOU_run_blocking": [
+      64.5,
+      30
+    ],
+    "JAX_DL_run_defense": [
+      81.6,
+      6
+    ],
+    "JAX_run_blocking": [
+      76.3,
+      17
+    ],
+    "HOU_DL_run_defense": [
+      77.5,
+      8
+    ],
+    "provider": "PFN",
+    "published": "2026-12-20 11:34 ET"
+  },
+  "selection": {
+    "player": "Bhayshul Tuten",
+    "market": "receiving yards",
+    "side": "over",
+    "threshold": 11.5,
+    "actual": -1,
+    "recovered_L5": [
+      3,
+      5
+    ],
+    "result": "miss",
+    "authenticated": false
+  },
+  "holds": [
+    "prior five gamebooks not independently reverified in this turn",
+    "new targets mix of primary and secondary sources; roster completeness unverified",
+    "official snaps and final ESPN injury feed outstanding",
+    "original selection authentication and incomplete market labels",
+    "no causal or predictive validation"
+  ],
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
