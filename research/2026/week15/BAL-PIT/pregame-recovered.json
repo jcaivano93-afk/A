@@ -1,0 +1,168 @@
+{
+  "matchup": "BAL-PIT",
+  "season": 2026,
+  "week": 15,
+  "recovered_date": "2026-12-21",
+  "status": "recovered_pregame_chat_provisional_not_frozen",
+  "source": "Prior ChatGPT conversation excerpts; underlying statistics not independently verified",
+  "original_selection_timestamp": "2026-12-20T16:06:29Z",
+  "picks": [
+    {
+      "rank": 1,
+      "player": "DK Metcalf",
+      "market": "receptions",
+      "side": "under",
+      "threshold": 4.5
+    },
+    {
+      "rank": 2,
+      "player": "Jaylen Warren",
+      "market": "rushing yards",
+      "side": "under",
+      "threshold": 68.5
+    },
+    {
+      "rank": 3,
+      "player": "Mark Andrews",
+      "market": "receiving yards",
+      "side": "under",
+      "threshold": 29.5
+    },
+    {
+      "rank": 4,
+      "player": "Rashod Bateman",
+      "market": "receptions",
+      "side": "under",
+      "threshold": 3.5
+    },
+    {
+      "rank": 5,
+      "player": "Zay Flowers",
+      "market": "receiving yards",
+      "side": "over",
+      "threshold": 69.5
+    },
+    {
+      "rank": 6,
+      "player": "Pat Freiermuth",
+      "market": "receiving yards",
+      "side": "over",
+      "threshold": 24.5
+    },
+    {
+      "rank": 7,
+      "player": "Justice Hill",
+      "market": "receptions",
+      "side": "over",
+      "threshold": 2.5
+    },
+    {
+      "rank": 8,
+      "player": "Jacoby Brissett",
+      "market": "interceptions",
+      "side": "over",
+      "threshold": 0.5
+    },
+    {
+      "rank": 9,
+      "player": "Rico Dowdle",
+      "market": "rushing yards",
+      "side": "under",
+      "threshold": 28.5
+    },
+    {
+      "rank": 10,
+      "player": "Germie Bernard",
+      "market": "receptions",
+      "side": "under",
+      "threshold": 3.5
+    },
+    {
+      "rank": 11,
+      "player": "DK Metcalf",
+      "market": "receiving yards",
+      "side": "over",
+      "threshold": 49.5
+    },
+    {
+      "rank": 12,
+      "player": "Derrick Henry",
+      "market": "longest rush",
+      "side": "under",
+      "threshold": 14.5
+    }
+  ],
+  "qb_audit": {
+    "source_timestamp": "2026-12-20T15:22:23Z",
+    "allowances": {
+      "fields": [
+        "passing yards",
+        "completions",
+        "attempts",
+        "passing TD",
+        "interceptions",
+        "sacks"
+      ],
+      "PIT": [
+        226.4,
+        22,
+        34.4,
+        1.2,
+        0.8,
+        1.6
+      ],
+      "BAL": [
+        255.4,
+        22.2,
+        32.6,
+        1.8,
+        0.2,
+        3.8
+      ]
+    },
+    "retained": [
+      [
+        "Brissett U1.5 passing TD",
+        "3/4",
+        "4/5"
+      ],
+      [
+        "Rudolph O199.5 passing yards",
+        "2/3",
+        "4/5"
+      ],
+      [
+        "Brissett O0.5 interceptions",
+        "3/4",
+        "3/5"
+      ],
+      [
+        "Rudolph U30.5 attempts",
+        "3/3",
+        "3/5"
+      ]
+    ],
+    "conflicting": [
+      "Brissett O249.5 passing yards"
+    ],
+    "downgraded": [
+      "Rudolph O0.5 interceptions"
+    ]
+  },
+  "support": [
+    "Metcalf U4.5 receptions 5/5",
+    "Warren L5 38.8 rushing yards and 2.90 YPC",
+    "Andrews U29.5 receiving yards 4/5",
+    "Flowers 92.5 receiving yards across four Brissett starts",
+    "Freiermuth O24.5 receiving yards 9/13 season"
+  ],
+  "missing": [
+    "full position audits",
+    "raw logs",
+    "source URLs",
+    "verified sportsbook lines",
+    "final availability",
+    "final selection confirmation"
+  ],
+  "postgame_results": null
+}
