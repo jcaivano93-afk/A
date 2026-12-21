@@ -1,0 +1,360 @@
+{
+  "matchup": "DET-MIN",
+  "date": "2026-12-20",
+  "sources": [
+    "https://www.footballdb.com/games/boxscore/detroit-lions-vs-minnesota-vikings-2026122012",
+    "https://static.www.nfl.com/image/upload/v1797826919/gamecenter/ac7f6703-4feb-11f1-abca-2c54536568a9.pdf#page=3",
+    "https://www.detroitlions.com/news/recap-lions-at-vikings-goff-gibbs-reed",
+    "https://www.cbssports.com/nfl/news/vikings-vs-lions-live-updates-score-highlights/live/"
+  ],
+  "score": {
+    "DET": 27,
+    "MIN": 24
+  },
+  "passing_columns": [
+    "player",
+    "att",
+    "comp",
+    "yards",
+    "TD",
+    "INT",
+    "long",
+    "sacks"
+  ],
+  "passing": [
+    [
+      "Goff",
+      26,
+      19,
+      167,
+      0,
+      0,
+      42,
+      1
+    ],
+    [
+      "Cousins",
+      44,
+      35,
+      262,
+      3,
+      2,
+      28,
+      7
+    ]
+  ],
+  "rushing_columns": [
+    "player",
+    "att",
+    "yards",
+    "long",
+    "TD"
+  ],
+  "rushing": [
+    [
+      "Gibbs",
+      26,
+      133,
+      57,
+      2
+    ],
+    [
+      "Saylors",
+      2,
+      3,
+      3,
+      0
+    ],
+    [
+      "Goff",
+      1,
+      -1,
+      -1,
+      0
+    ],
+    [
+      "Jones",
+      8,
+      32,
+      7,
+      0
+    ],
+    [
+      "Mason",
+      8,
+      26,
+      9,
+      0
+    ],
+    [
+      "Addison",
+      1,
+      15,
+      15,
+      0
+    ],
+    [
+      "Cousins",
+      1,
+      3,
+      3,
+      0
+    ]
+  ],
+  "receiving_columns": [
+    "player",
+    "targets",
+    "rec",
+    "yards",
+    "long",
+    "TD"
+  ],
+  "receiving": [
+    [
+      "Williams",
+      8,
+      6,
+      78,
+      42,
+      0
+    ],
+    [
+      "LaPorta",
+      8,
+      5,
+      13,
+      6,
+      0
+    ],
+    [
+      "Gibbs",
+      4,
+      3,
+      19,
+      11,
+      0
+    ],
+    [
+      "St. Brown",
+      3,
+      3,
+      34,
+      17,
+      0
+    ],
+    [
+      "Conklin",
+      1,
+      1,
+      15,
+      15,
+      0
+    ],
+    [
+      "TeSlaa",
+      2,
+      1,
+      8,
+      8,
+      0
+    ],
+    [
+      "Jefferson",
+      10,
+      8,
+      54,
+      13,
+      1
+    ],
+    [
+      "Addison",
+      9,
+      7,
+      91,
+      28,
+      1
+    ],
+    [
+      "Hockenson",
+      8,
+      6,
+      32,
+      11,
+      1
+    ],
+    [
+      "Price",
+      5,
+      5,
+      20,
+      7,
+      0
+    ],
+    [
+      "Jones",
+      5,
+      4,
+      21,
+      7,
+      0
+    ],
+    [
+      "White",
+      2,
+      2,
+      16,
+      10,
+      0
+    ],
+    [
+      "Felton",
+      1,
+      1,
+      6,
+      6,
+      0
+    ],
+    [
+      "Mason",
+      1,
+      1,
+      2,
+      2,
+      0
+    ],
+    [
+      "Yurosek",
+      1,
+      1,
+      20,
+      20,
+      0
+    ]
+  ],
+  "kicking": {
+    "Bates": [
+      2,
+      2
+    ],
+    "Reichard": [
+      1,
+      1
+    ]
+  },
+  "team_sacks": {
+    "DET": 7,
+    "MIN": 1
+  },
+  "injury": "St. Brown missed second half with rib injury",
+  "comparison": {
+    "rows": [
+      {
+        "player": "Williams",
+        "market": "long rec",
+        "side": "over",
+        "line": 18.5,
+        "actual": 42,
+        "result": "hit"
+      },
+      {
+        "player": "Bates",
+        "market": "FGM",
+        "side": "under",
+        "line": 2.5,
+        "actual": 2,
+        "result": "hit"
+      },
+      {
+        "player": "Jefferson",
+        "market": "rec yards",
+        "side": "over",
+        "line": 69.5,
+        "actual": 54,
+        "result": "miss"
+      },
+      {
+        "player": "St. Brown",
+        "market": "rec",
+        "side": "over",
+        "line": 4.5,
+        "actual": 3,
+        "result": "miss"
+      },
+      {
+        "player": "Jones",
+        "market": "rec yards",
+        "side": "over",
+        "line": 9.5,
+        "actual": 21,
+        "result": "hit"
+      },
+      {
+        "player": "Goff",
+        "market": "completions",
+        "side": "under",
+        "line": 24.5,
+        "actual": 19,
+        "result": "hit"
+      },
+      {
+        "player": "Mason",
+        "market": "carries",
+        "side": "over",
+        "line": 10.5,
+        "actual": 8,
+        "result": "miss"
+      },
+      {
+        "player": "Cousins",
+        "market": "INT",
+        "side": "over",
+        "line": 0.5,
+        "actual": 2,
+        "result": "hit"
+      },
+      {
+        "player": "Jefferson",
+        "market": "rec",
+        "side": "over",
+        "line": 6.5,
+        "actual": 8,
+        "result": "hit"
+      },
+      {
+        "player": "Gibbs",
+        "market": "carries",
+        "side": "over",
+        "line": 15.5,
+        "actual": 26,
+        "result": "hit"
+      },
+      {
+        "player": "LaPorta",
+        "market": "rec",
+        "side": "over",
+        "line": 2.5,
+        "actual": 5,
+        "result": "hit"
+      },
+      {
+        "player": "Reichard",
+        "market": "FGM",
+        "side": "under",
+        "line": 2.5,
+        "actual": 1,
+        "result": "hit"
+      }
+    ],
+    "hits": 9,
+    "misses": 3,
+    "provenance": "reported list not authenticated",
+    "authenticated_grading": null
+  },
+  "holds": [
+    "individual sacks",
+    "snap counts",
+    "original prediction authentication",
+    "sportsbook settlement"
+  ],
+  "weights_changed": false
+}
