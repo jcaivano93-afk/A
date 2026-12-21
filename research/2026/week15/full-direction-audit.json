@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-21",
+  "status": "archive_arithmetic_only_not_authenticated",
+  "columns": [
+    "matchup",
+    "over_hits",
+    "over_resolved",
+    "under_hits",
+    "under_resolved",
+    "other_hits",
+    "other_resolved",
+    "held"
+  ],
+  "rows": [
+    [
+      "BAL-PIT",
+      4,
+      5,
+      4,
+      7,
+      0,
+      0,
+      0
+    ],
+    [
+      "DEN-LV",
+      5,
+      6,
+      5,
+      6,
+      0,
+      0,
+      0
+    ],
+    [
+      "IND-TEN",
+      3,
+      7,
+      4,
+      5,
+      0,
+      0,
+      0
+    ],
+    [
+      "DET-MIN",
+      6,
+      9,
+      3,
+      3,
+      0,
+      0,
+      0
+    ],
+    [
+      "ATL-WAS",
+      4,
+      7,
+      2,
+      4,
+      1,
+      1,
+      0
+    ],
+    [
+      "CIN-CAR",
+      6,
+      9,
+      2,
+      3,
+      0,
+      0,
+      0
+    ],
+    [
+      "MIA-GB",
+      0,
+      6,
+      1,
+      4,
+      1,
+      1,
+      1
+    ],
+    [
+      "JAX-HOU",
+      5,
+      8,
+      3,
+      4,
+      0,
+      0,
+      0
+    ],
+    [
+      "NO-TB",
+      4,
+      8,
+      1,
+      3,
+      0,
+      0,
+      1
+    ]
+  ],
+  "totals": {
+    "over": {
+      "hits": 37,
+      "n": 65
+    },
+    "under": {
+      "hits": 25,
+      "n": 39
+    },
+    "other": {
+      "hits": 2,
+      "n": 2
+    },
+    "held": 2,
+    "hits": 64,
+    "misses": 42,
+    "resolved": 106
+  },
+  "holds": [
+    {
+      "player": "Jordan Love",
+      "market": "interceptions",
+      "threshold": 0.5,
+      "actual_reported": 0,
+      "reason": "MIA-GB/recovery-ranked-list.json explicitly records conflicting directions"
+    },
+    {
+      "player": "Chris Olave",
+      "market": "receiving yards",
+      "threshold": 69.5,
+      "actual_reported": 104,
+      "reason": "NO-TB/pregame-recovered.json conflicting recap"
+    }
+  ],
+  "participation_note": "ATL-WAS/postgame-reconciliation.json records London with one target, zero receptions, zero yards; participation supported within archive, not independently validated.",
+  "sensitivity_excluding_MIA_GB": {
+    "overs": {
+      "hits": 37,
+      "n": 59
+    },
+    "unders": {
+      "hits": 24,
+      "n": 35
+    }
+  },
+  "coverage": {
+    "reported": 108,
+    "intended": 144,
+    "authenticated": 0
+  },
+  "caveats": [
+    "Four JAX-HOU markets inferred in prior recovery",
+    "All actuals inherited from archives, not independently rechecked",
+    "No odds or settlement validation",
+    "No causal attribution or model change"
+  ],
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
