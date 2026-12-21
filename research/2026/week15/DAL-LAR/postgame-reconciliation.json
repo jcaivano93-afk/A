@@ -1,0 +1,405 @@
+{
+  "matchup": "DAL-LAR",
+  "date": "2026-12-20",
+  "sources": [
+    "https://www.footballdb.com/games/boxscore/dallas-cowboys-vs-los-angeles-rams-2026122010",
+    "https://www.pro-football-reference.com/boxscores/202612200ram.htm",
+    "https://www.therams.com/news/game-recap-myles-garrett-s-timely-strip-sacks-blake-corum-s-150-rushing-yards-lift-rams-to-30-23-win-over-cowboys"
+  ],
+  "score": {
+    "DAL": 23,
+    "LAR": 30
+  },
+  "passing_columns": [
+    "player",
+    "comp",
+    "att",
+    "yards",
+    "TD",
+    "INT",
+    "long",
+    "sacks"
+  ],
+  "passing": [
+    [
+      "Prescott",
+      15,
+      25,
+      181,
+      0,
+      0,
+      41,
+      3
+    ],
+    [
+      "Stafford",
+      24,
+      28,
+      180,
+      2,
+      0,
+      29,
+      0
+    ]
+  ],
+  "rushing_columns": [
+    "player",
+    "att",
+    "yards",
+    "long",
+    "TD"
+  ],
+  "rushing": [
+    [
+      "Javonte Williams",
+      15,
+      65,
+      9,
+      0
+    ],
+    [
+      "Corbin",
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      "Prescott",
+      7,
+      48,
+      28,
+      3
+    ],
+    [
+      "Turpin",
+      1,
+      2,
+      2,
+      0
+    ],
+    [
+      "Corum",
+      27,
+      149,
+      22,
+      1
+    ],
+    [
+      "Kyren Williams",
+      6,
+      34,
+      11,
+      0
+    ],
+    [
+      "Stafford",
+      2,
+      -2,
+      -1,
+      0
+    ],
+    [
+      "Xavier Smith",
+      1,
+      5,
+      5,
+      1
+    ],
+    [
+      "Mumpfield",
+      1,
+      4,
+      4,
+      0
+    ]
+  ],
+  "receiving_columns": [
+    "player",
+    "targets",
+    "rec",
+    "yards",
+    "long",
+    "TD"
+  ],
+  "receiving": [
+    [
+      "Pickens",
+      11,
+      5,
+      90,
+      41,
+      0
+    ],
+    [
+      "Flournoy",
+      6,
+      5,
+      32,
+      10,
+      0
+    ],
+    [
+      "Lamb",
+      4,
+      2,
+      21,
+      12,
+      0
+    ],
+    [
+      "Spann-Ford",
+      2,
+      1,
+      25,
+      25,
+      0
+    ],
+    [
+      "Javonte Williams",
+      2,
+      2,
+      13,
+      8,
+      0
+    ],
+    [
+      "Parkinson",
+      10,
+      8,
+      71,
+      29,
+      0
+    ],
+    [
+      "Mumpfield",
+      6,
+      6,
+      45,
+      17,
+      1
+    ],
+    [
+      "Klare",
+      2,
+      2,
+      25,
+      15,
+      0
+    ],
+    [
+      "Kyren Williams",
+      4,
+      3,
+      15,
+      8,
+      1
+    ],
+    [
+      "Corum",
+      2,
+      2,
+      5,
+      3,
+      0
+    ],
+    [
+      "Daniels",
+      1,
+      1,
+      12,
+      12,
+      0
+    ],
+    [
+      "Higbee",
+      1,
+      1,
+      4,
+      4,
+      0
+    ],
+    [
+      "Xavier Smith",
+      1,
+      1,
+      3,
+      3,
+      0
+    ],
+    [
+      "Atwell",
+      1,
+      0,
+      0,
+      null,
+      0
+    ]
+  ],
+  "kicking": {
+    "Aubrey": 1,
+    "McManus": 1
+  },
+  "sacks": {
+    "Garrett": 2,
+    "LAR": 3,
+    "DAL": 0
+  },
+  "conflicts": [
+    "Corum 149 yards statistical databases vs 150 official recap"
+  ],
+  "comparison": {
+    "rows": [
+      {
+        "player": "Corum",
+        "market": "carries",
+        "side": "under",
+        "line": 19.5,
+        "actual": 27,
+        "result": "miss"
+      },
+      {
+        "player": "Javonte Williams",
+        "market": "long rush",
+        "side": "under",
+        "line": 13.5,
+        "actual": 9,
+        "result": "hit"
+      },
+      {
+        "player": "Kyren Williams",
+        "market": "long rush",
+        "side": "under",
+        "line": 12.5,
+        "actual": 11,
+        "result": "hit"
+      },
+      {
+        "player": "Javonte Williams",
+        "market": "rush yards",
+        "side": "over",
+        "line": 61.5,
+        "actual": 65,
+        "result": "hit"
+      },
+      {
+        "player": "Prescott",
+        "market": "pass attempts",
+        "side": "under",
+        "line": 36.5,
+        "actual": 25,
+        "result": "hit"
+      },
+      {
+        "player": "Prescott",
+        "market": "INT",
+        "side": "over",
+        "line": 0.5,
+        "actual": 0,
+        "result": "miss"
+      },
+      {
+        "player": "Prescott",
+        "market": "pass yards",
+        "side": "over",
+        "line": 258.5,
+        "actual": 181,
+        "result": "miss"
+      },
+      {
+        "player": "Stafford",
+        "market": "INT",
+        "side": "over",
+        "line": 0.5,
+        "actual": 0,
+        "result": "miss"
+      },
+      {
+        "player": "Stafford",
+        "market": "pass TD",
+        "side": "under",
+        "line": 1.5,
+        "actual": 2,
+        "result": "miss"
+      },
+      {
+        "player": "Stafford",
+        "market": "pass yards",
+        "side": "under",
+        "line": 228.5,
+        "actual": 180,
+        "result": "hit"
+      },
+      {
+        "player": "Lamb",
+        "market": "long rec",
+        "side": "over",
+        "line": 26.5,
+        "actual": 12,
+        "result": "miss"
+      },
+      {
+        "player": "Pickens",
+        "market": "long rec",
+        "side": "over",
+        "line": 22.5,
+        "actual": 41,
+        "result": "hit"
+      },
+      {
+        "player": "Mumpfield",
+        "market": "rec yards",
+        "side": "over",
+        "line": 29.5,
+        "actual": 45,
+        "result": "hit"
+      },
+      {
+        "player": "Mumpfield",
+        "market": "rec",
+        "side": "over",
+        "line": 2.5,
+        "actual": 6,
+        "result": "hit"
+      },
+      {
+        "player": "Flournoy",
+        "market": "rec yards",
+        "side": "over",
+        "line": 28.5,
+        "actual": 32,
+        "result": "hit"
+      },
+      {
+        "player": "Daniels",
+        "market": "rec yards",
+        "side": "under",
+        "line": 12.5,
+        "actual": 12,
+        "result": "hit"
+      },
+      {
+        "player": "Atwell",
+        "market": "rec yards",
+        "side": "under",
+        "line": 18.5,
+        "actual": 0,
+        "result": "hit"
+      }
+    ],
+    "hits": 11,
+    "misses": 6,
+    "provenance": "reported unranked candidates from prior recovery, not authenticated",
+    "exclude_from_ranked_aggregate": true,
+    "authenticated_grading": null
+  },
+  "holds": [
+    "final ranked 12",
+    "original pregame authentication",
+    "snap counts",
+    "weather",
+    "injuries",
+    "remaining individual sack attribution"
+  ],
+  "weights_changed": false
+}
