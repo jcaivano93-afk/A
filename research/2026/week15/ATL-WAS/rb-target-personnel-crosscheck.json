@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-21",
+  "matchup": "ATL-WAS",
+  "status": "partial_independent_target_crosscheck",
+  "targets": {
+    "ATL": {
+      "9": {
+        "Chase Brown": 3,
+        "Samaje Perine": 0
+      },
+      "10": {
+        "Emmett Johnson": 7,
+        "Nate Carter": null
+      },
+      "12": {
+        "Jordan Mason": 1,
+        "Aaron Jones": 3
+      },
+      "13": {
+        "Jahmyr Gibbs": 5,
+        "Sione Vaki": 1
+      },
+      "14": {
+        "Raheim Sanders": 0,
+        "Dylan Sampson": 6
+      }
+    },
+    "WAS": {
+      "10": {
+        "Cam Skattebo": null,
+        "Devin Singletary": 0
+      },
+      "11": {
+        "Samaje Perine": 4,
+        "Chase Brown": 8
+      },
+      "12": {
+        "Tyler Allgeier": 1,
+        "Bam Knight": 0,
+        "Evan Hull": null
+      },
+      "13": {
+        "Tony Pollard": 2,
+        "Nicholas Singleton": 0
+      },
+      "14": {
+        "Woody Marks": 5,
+        "Jawhar Jordan": 3
+      }
+    }
+  },
+  "corrections": {
+    "name": "Jawhar Jordan (prior archive Jahwar Jordan)",
+    "WAS_week11": {
+      "Croskey_Merritt_targets": 3,
+      "Ekeler_targets": 3,
+      "White_game_participation": "special teams confirmed; offensive snaps unknown"
+    }
+  },
+  "sources": [
+    "https://fantasydata.com/nfl/chase-brown-fantasy/24374",
+    "https://fantasydata.com/nfl/samaje-perine-fantasy/18993",
+    "https://fantasydata.com/nfl/emmett-johnson-fantasy/26835",
+    "https://fantasydata.com/nfl/boxscore/19628-atlanta-falcons-vs-minnesota-vikings-week-12-2026",
+    "https://fantasydata.com/nfl/minnesota-vikings-news",
+    "https://fantasydata.com/nfl/boxscore/19635-detroit-lions-vs-atlanta-falcons-week-13-2026",
+    "https://fantasydata.com/nfl/raheim-sanders-fantasy/26080",
+    "https://fantasydata.com/nfl/boxscore/19651-atlanta-falcons-vs-cleveland-browns-week-14-2026",
+    "https://media.washington.1rmg.com/wp-content/uploads/2026/04/23232447/Gamebook_WK11_vs._CIN_11-23-26.pdf",
+    "https://www.pro-football-reference.com/boxscores/202611120nyg.htm",
+    "https://www.pro-football-reference.com/boxscores/202611290crd.htm",
+    "https://www.cbssports.com/nfl/players/2975590/tyler-allgeier/",
+    "https://www.pro-football-reference.com/boxscores/202612060oti.htm",
+    "https://www.pro-football-reference.com/boxscores/202612130was.htm"
+  ],
+  "visual_verification": "Washington CIN gamebook page index 2 inspected",
+  "holds": [
+    "three unknown targets",
+    "some secondary source snippets only; full PFR pages blocked",
+    "offensive snaps",
+    "blocking",
+    "ranked selections absent"
+  ],
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
