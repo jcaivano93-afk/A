@@ -1,0 +1,112 @@
+{
+  "season": 2026,
+  "week": 15,
+  "matchup": "IND-TEN",
+  "recovered_date": "2026-12-21",
+  "status": "prior_assistant_excerpt_provisional_not_frozen",
+  "source_timestamp": "2026-12-20T16:28:03Z",
+  "retrieval_timestamp": "2026-12-20T16:14:17Z",
+  "espn_game_id": "401873131",
+  "picks": [
+    {
+      "rank": 1,
+      "player": "Gould",
+      "market": "receptions",
+      "side": "under",
+      "threshold": 2.5
+    },
+    {
+      "rank": 2,
+      "player": "Burks",
+      "market": "receptions",
+      "side": "under",
+      "threshold": 1.5
+    },
+    {
+      "rank": 3,
+      "player": "Bellinger",
+      "market": "receiving yards",
+      "side": "under",
+      "threshold": 9.5
+    },
+    {
+      "rank": 4,
+      "player": "Taylor",
+      "market": "rush+receiving yards",
+      "side": "over",
+      "threshold": 102.5
+    },
+    {
+      "rank": 5,
+      "player": "Treadwell",
+      "market": "receiving yards",
+      "side": "under",
+      "threshold": 30.5
+    },
+    {
+      "rank": 6,
+      "player": "Tate",
+      "market": "receptions",
+      "side": "over",
+      "threshold": 5.5
+    },
+    {
+      "rank": 7,
+      "player": "Taylor",
+      "market": "receptions",
+      "side": "over",
+      "threshold": 2.5
+    },
+    {
+      "rank": 8,
+      "player": "Ward",
+      "market": "passing TDs",
+      "side": "over",
+      "threshold": 1.5
+    },
+    {
+      "rank": 9,
+      "player": "Shrader",
+      "market": "field goals made",
+      "side": "over",
+      "threshold": 1.5
+    },
+    {
+      "rank": 10,
+      "player": "Restrepo",
+      "market": "receiving yards",
+      "side": "under",
+      "threshold": 27.5
+    },
+    {
+      "rank": 11,
+      "player": "Richardson",
+      "market": "rushing yards",
+      "side": "over",
+      "threshold": 48.5
+    },
+    {
+      "rank": 12,
+      "player": "Pollard",
+      "market": "rushing attempts",
+      "side": "over",
+      "threshold": 19.5
+    }
+  ],
+  "support": {
+    "Burks_under_1_5_receptions": "5/5",
+    "Taylor_over_102_5_combined": {
+      "average_in_Richardson_starts": 157,
+      "prior_meeting": 151
+    }
+  },
+  "missing": [
+    "full identities independently verified",
+    "raw logs",
+    "opponent allowances",
+    "odds",
+    "final availability"
+  ],
+  "verification_note": "ESPN direct access blocked by bot challenge; prior assistant excerpt only",
+  "postgame_results": null
+}
