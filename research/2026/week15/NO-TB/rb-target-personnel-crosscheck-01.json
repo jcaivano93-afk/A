@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-21",
+  "matchup": "NO-TB",
+  "status": "partial_independent_reconciliation",
+  "prior_records": [
+    "rb-workload-audit.json",
+    "rb-secondary-usage-audit.json",
+    "rb-allowance-crosscheck-01.json"
+  ],
+  "outcomes_independently_corroborated": [
+    [
+      "Etienne",
+      "receptions",
+      3
+    ],
+    [
+      "Estime",
+      "receptions",
+      2
+    ],
+    [
+      "Tucker",
+      "rushing attempts",
+      21
+    ],
+    [
+      "Williams",
+      "receiving yards",
+      35
+    ],
+    [
+      "Etienne",
+      "rushing attempts",
+      13
+    ]
+  ],
+  "historical_target_rows": [
+    [
+      "NO",
+      11,
+      "D'Andre Swift",
+      2,
+      2,
+      8
+    ],
+    [
+      "NO",
+      11,
+      "Kyle Monangai",
+      1,
+      0,
+      0
+    ],
+    [
+      "NO",
+      11,
+      "Salvon Ahmed",
+      0,
+      0,
+      0
+    ]
+  ],
+  "Estime_week14": {
+    "targets": 0,
+    "receptions": 0,
+    "receiving_yards": 0,
+    "source": "https://www.pro-football-reference.com/boxscores/202612130car.htm",
+    "corroboration": "https://fantasydata.com/nfl/boxscore/19650-new-orleans-saints-vs-carolina-panthers-week-14-2026",
+    "last5_under_0_5": [
+      3,
+      5
+    ]
+  },
+  "injury": {
+    "Irving": "out",
+    "Skule": "out",
+    "Werner": "out",
+    "Kamara": "Friday FP no designation",
+    "Anzalone": "Friday FP questionable; active per team Dec20 11:31 AM article, body timestamp inconsistent"
+  },
+  "sources": [
+    "https://www.neworleanssaints.com/game-day/2026/reg-week15/buccaneers-vs-saints/box-score",
+    "https://www.buccaneers.com/news/buccaneers-saints-injury-report-dec-18-week-15-2026",
+    "https://www.neworleanssaints.com/news/injury-report-tampa-bay-buccaneers-vs-new-orleans-saints-2026-nfl-week-15-friday",
+    "https://static.clubs.nfl.com/image/upload/saints/ducz4r3c2edate8au7ap.pdf",
+    "https://www.buccaneers.com/news/saints-bucs-inactives-alex-anzalone-cleared-to-play"
+  ],
+  "limitations": [
+    "Chicago individual table parsed; screenshots returned team and drive pages rather than individual table",
+    "nine opponent target tables pending",
+    "ESPN mirror inaccessible",
+    "official snaps and final ESPN feed pending",
+    "original selection authentication pending"
+  ],
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
