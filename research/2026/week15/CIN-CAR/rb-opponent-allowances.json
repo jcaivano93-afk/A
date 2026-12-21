@@ -1,0 +1,376 @@
+{
+  "date": "2026-12-21",
+  "matchup": "CIN-CAR",
+  "status": "prior_turn_reconstruction_provisional_not_independently_reverified",
+  "columns": [
+    "week",
+    "opponent",
+    "rb_carries",
+    "rb_rush_yards",
+    "max_rb_rush",
+    "rb_receptions",
+    "rb_receiving_yards"
+  ],
+  "CIN": [
+    [
+      10,
+      "PIT",
+      19,
+      84,
+      13,
+      8,
+      36
+    ],
+    [
+      11,
+      "WAS",
+      20,
+      95,
+      17,
+      4,
+      26
+    ],
+    [
+      12,
+      "NO",
+      21,
+      68,
+      16,
+      6,
+      35
+    ],
+    [
+      13,
+      "CLE",
+      20,
+      95,
+      23,
+      3,
+      33
+    ],
+    [
+      14,
+      "KC",
+      20,
+      63,
+      9,
+      3,
+      16
+    ]
+  ],
+  "CAR": [
+    [
+      10,
+      "NO",
+      17,
+      24,
+      5,
+      7,
+      35
+    ],
+    [
+      11,
+      "BAL",
+      19,
+      163,
+      36,
+      8,
+      44
+    ],
+    [
+      12,
+      "TB",
+      15,
+      144,
+      69,
+      7,
+      45
+    ],
+    [
+      13,
+      "MIN",
+      25,
+      111,
+      20,
+      3,
+      41
+    ],
+    [
+      14,
+      "NO",
+      14,
+      30,
+      6,
+      4,
+      42
+    ]
+  ],
+  "CIN_individual": [
+    [
+      10,
+      "Jaylen Warren",
+      7,
+      15,
+      5,
+      26
+    ],
+    [
+      10,
+      "Rico Dowdle",
+      5,
+      26,
+      2,
+      8
+    ],
+    [
+      10,
+      "Lew Nichols",
+      6,
+      43,
+      1,
+      2
+    ],
+    [
+      10,
+      "Travis Homer",
+      1,
+      0,
+      null,
+      null
+    ],
+    [
+      11,
+      "Jacory Croskey-Merritt",
+      13,
+      54,
+      2,
+      23
+    ],
+    [
+      11,
+      "Austin Ekeler",
+      7,
+      41,
+      2,
+      3
+    ],
+    [
+      12,
+      "Travis Etienne",
+      15,
+      47,
+      5,
+      22
+    ],
+    [
+      12,
+      "Audric Estime",
+      6,
+      21,
+      null,
+      null
+    ],
+    [
+      12,
+      "Alvin Kamara",
+      null,
+      null,
+      1,
+      13
+    ],
+    [
+      13,
+      "Quinshon Judkins",
+      12,
+      57,
+      2,
+      27
+    ],
+    [
+      13,
+      "Dylan Sampson",
+      4,
+      25,
+      1,
+      6
+    ],
+    [
+      13,
+      "Raheim Sanders",
+      4,
+      13,
+      null,
+      null
+    ],
+    [
+      14,
+      "Kenneth Walker",
+      19,
+      59,
+      3,
+      16
+    ],
+    [
+      14,
+      "E. Johnson",
+      1,
+      4,
+      null,
+      null
+    ]
+  ],
+  "CAR_individual": [
+    [
+      10,
+      "Travis Etienne",
+      8,
+      14,
+      3,
+      20
+    ],
+    [
+      10,
+      "Audric Estime",
+      7,
+      6,
+      1,
+      5
+    ],
+    [
+      10,
+      "Alvin Kamara",
+      2,
+      4,
+      3,
+      10
+    ],
+    [
+      11,
+      "Derrick Henry",
+      13,
+      94,
+      4,
+      17
+    ],
+    [
+      11,
+      "Justice Hill",
+      6,
+      69,
+      4,
+      27
+    ],
+    [
+      12,
+      "Bucky Irving",
+      15,
+      144,
+      2,
+      13
+    ],
+    [
+      12,
+      "Kenneth Gainwell",
+      null,
+      null,
+      4,
+      23
+    ],
+    [
+      12,
+      "Sean Tucker",
+      null,
+      null,
+      1,
+      9
+    ],
+    [
+      13,
+      "Aaron Jones",
+      11,
+      56,
+      2,
+      32
+    ],
+    [
+      13,
+      "Jordan Mason",
+      14,
+      55,
+      0,
+      0
+    ],
+    [
+      13,
+      "DeeJay Dallas",
+      null,
+      null,
+      1,
+      9
+    ],
+    [
+      14,
+      "Travis Etienne",
+      10,
+      22,
+      3,
+      37
+    ],
+    [
+      14,
+      "Audric Estime",
+      4,
+      8,
+      null,
+      null
+    ],
+    [
+      14,
+      "Alvin Kamara",
+      null,
+      null,
+      1,
+      5
+    ]
+  ],
+  "individual_columns": [
+    "week",
+    "player",
+    "carries",
+    "rush_yards",
+    "receptions",
+    "receiving_yards"
+  ],
+  "original_averages": {
+    "CIN": [
+      20,
+      81,
+      6.2,
+      4.8,
+      29.2
+    ],
+    "CAR": [
+      18,
+      94.4,
+      7.4,
+      5.8,
+      41.4
+    ]
+  },
+  "targets_verified": false,
+  "individual_receiving_max_CAR": [
+    20,
+    27,
+    23,
+    32,
+    37
+  ],
+  "individual_max_over_28_5": 2,
+  "limitations": [
+    "Prior response reported these rows; original source pages not independently retrieved in this turn",
+    "Target counts not recovered",
+    "Player identities and complete participation need independent verification"
+  ],
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
