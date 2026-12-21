@@ -1,0 +1,32 @@
+{
+  "matchup": "JAX-HOU",
+  "retrieved_date": "2026-12-21",
+  "sources": [
+    "https://www.footballdb.com/games/boxscore/jacksonville-jaguars-vs-houston-texans-2026122003",
+    "https://www.rotowire.com/football/box-score/texans-vs-jaguars-2026-12-20-2978710",
+    "https://www.houstontexans.com/gameday/2026/week-15-texans-vs-jaguars/box-score"
+  ],
+  "verified": {
+    "Walker_sacks": 0,
+    "Walker_tackles": 1,
+    "Hines_Allen_sacks": 1,
+    "J_Davis_sacks": 1,
+    "JAX_sacks": 2,
+    "HOU_sacks": 1
+  },
+  "reported_selection_comparison": {
+    "Walker": "under 0.5 sacks hit",
+    "cumulative_reported_hits": 6,
+    "cumulative_reported_misses": 2,
+    "held": 4,
+    "original_prediction_provenance": "unverified",
+    "authenticated_grading": null
+  },
+  "holds": [
+    "four ambiguous original markets",
+    "individual snap counts",
+    "final pregame availability"
+  ],
+  "prior_archive_warning": "Earlier source verification claims require independent inspection; this record verifies only the fields supported by the retrieved sources.",
+  "weights_changed": false
+}
