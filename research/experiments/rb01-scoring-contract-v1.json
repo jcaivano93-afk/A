@@ -1,0 +1,68 @@
+{
+  "id": "RB01-scoring-v1",
+  "status": "locked_experimental_design_pending_execution",
+  "scope": {
+    "season": 2026,
+    "market": "rush_attempts",
+    "position": "HB",
+    "thresholds": "authenticated pregame thresholds only for primary comparison; reference thresholds separately labelled"
+  },
+  "cohorts": {
+    "development": "weeks 1–10 subject to five prior verified appearances and five prior verified team games",
+    "historicalEvaluation": "weeks 11–14 chronological reconstruction; previously explored, not pristine holdout",
+    "diagnostic": "week 15 excluded from primary historical comparison; case studies informed design",
+    "prospective": "week 16 onward; freeze before kickoff"
+  },
+  "methods": {
+    "A": {
+      "score": "unchanged baseline Wilson lower bound for candidate side from existing production implementation; exact version and inputs must be pinned before execution"
+    },
+    "B": {
+      "estimate": "five-appearance pooled carry share plus observed share change: clamp(recentShare + 0.5*(recentShare-earlierShare),0,1) multiplied by five-appearance mean team halfback volume",
+      "note": "exploratory trend extrapolation; not probability"
+    },
+    "C": {
+      "estimate": "B share estimate multiplied by mean halfback attempts from independently verified last five team games, including games player missed"
+    },
+    "D": {
+      "estimate": "C share estimate multiplied by max(0, C team volume + 0.5*opponent attemptsResidualMean)",
+      "note": "opponent residual uses each prior opposing offense baseline computed before that historical game; injury and personnel qualitative only"
+    }
+  },
+  "ranking": {
+    "A": "original score",
+    "B_C_D": "rank candidate side by baseline score plus 0.10*tanh(signed distance between method estimate and threshold / max(1, historical sample standard deviation of player attempts)); signed distance positive for over when estimate exceeds threshold, reversed for under",
+    "ties": "canonical candidate ID ascending",
+    "weights": "0.5 trend, 0.5 defensive residual and 0.10 score increment are fixed exploratory choices, not learned or proven; no tuning on weeks 11–16",
+    "scoreMeaning": "ranking score only, not calibrated probability"
+  },
+  "eligibility": {
+    "common": "same candidates, thresholds and available records across A–D; missing any required quantitative input excludes candidate from primary paired comparison and records hold; baseline-only coverage separately reported",
+    "availability": "out and doubtful excluded; questionable unresolved held until verified final availability",
+    "sourceTiming": "no target-game or later evidence; hold missing timestamps and identities",
+    "window": "rolling chronological windows; do not silently apply production fixed week-10 cutoff to new features; report original baseline fixed holdout separately if applicable"
+  },
+  "evaluation": {
+    "primary": "paired top-12 per matchup hit-rate difference, identical eligible universe; if fewer than 12 report actual k; no fill with held candidates",
+    "secondary": [
+      "top-3 and top-6 per matchup",
+      "coverage and held reasons",
+      "overs and unders separately",
+      "mean absolute error for B/C/D estimates",
+      "game-cluster bootstrap uncertainty interval on paired hit-rate differences"
+    ],
+    "grading": "over actual > threshold; under actual < threshold; equality push separately; missing actual held; no DNP treated as zero",
+    "success": "positive paired improvement on prospective data with uncertainty interval excluding zero; otherwise inconclusive; no production adoption based solely on explored historical cases"
+  },
+  "provenance": {
+    "caseArchive": "7f200a52988bfe968f8056bfff76a6ba9c51d0aa",
+    "opponentModule": "f2ab22b57d26a82f76194b50d04fb5dea6e9561f",
+    "limitations": [
+      "source archive holds unresolved",
+      "baseline implementation exact version not pinned yet",
+      "test execution claims from prior chat not independently reproduced in this turn",
+      "no replay executed"
+    ]
+  },
+  "productionChanges": false
+}
