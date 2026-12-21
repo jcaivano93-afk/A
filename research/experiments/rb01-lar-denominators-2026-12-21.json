@@ -1,0 +1,95 @@
+{
+  "season": 2026,
+  "targetWeek": 15,
+  "case": "LAR Corum-Williams",
+  "status": "retrospective_boxscore_reconstruction_not_asof_verified",
+  "retrieved": "2026-12-21",
+  "rows": [
+    {
+      "week": 9,
+      "opponent": "WAS",
+      "corum": 11,
+      "williams": 15,
+      "rivers": 0,
+      "team": 29,
+      "source": "https://static.www.nfl.com/image/upload/v1794224919/gamecenter/ab382331-4feb-11f1-abca-2c54536568a9.pdf",
+      "note": "Official gamebook page 2 visually checked; Rivers one kickoff return, not rush.",
+      "halfback": 26
+    },
+    {
+      "week": 10,
+      "opponent": "ARI",
+      "corum": 17,
+      "williams": 12,
+      "rivers": 15,
+      "team": 46,
+      "source": "https://www.gridirontrivia.com/data/games/2026_10_LA_ARI/box-score",
+      "halfback": 44
+    },
+    {
+      "week": 12,
+      "opponent": "GB",
+      "corum": 32,
+      "williams": 12,
+      "rivers": 0,
+      "team": 47,
+      "source": "https://fantasydata.com/nfl/boxscore/19619-green-bay-packers-vs-los-angeles-rams-week-12-2026",
+      "halfback": 44
+    },
+    {
+      "week": 13,
+      "opponent": "KC",
+      "corum": 19,
+      "williams": 4,
+      "rivers": 0,
+      "team": 27,
+      "source": "https://fantasydata.com/nfl/boxscore/19634-kansas-city-chiefs-vs-los-angeles-rams-week-13-2026",
+      "halfback": 23
+    },
+    {
+      "week": 14,
+      "opponent": "SF",
+      "corum": 11,
+      "williams": 6,
+      "rivers": 0,
+      "team": 18,
+      "source": "https://fantasydata.com/nfl/boxscore/19660-los-angeles-rams-vs-san-francisco-49ers-week-14-2026",
+      "halfback": 17
+    }
+  ],
+  "earlier": {
+    "corum": 60,
+    "williams": 39,
+    "rivers": 15,
+    "halfback": 114,
+    "team": 122
+  },
+  "recent": {
+    "corum": 30,
+    "williams": 10,
+    "rivers": 0,
+    "halfback": 40,
+    "team": 45
+  },
+  "corumShare": {
+    "earlier": 0.5263157894736842,
+    "recent": 0.75,
+    "delta": 0.22368421052631582
+  },
+  "additionalSources": [
+    "https://www.nfl.com/players/blake-corum/stats/logs/",
+    "https://www.nfl.com/players/kyren-williams/stats/logs/2026/",
+    "https://www.pro-football-reference.com/boxscores/202611150crd.htm",
+    "https://www.sbnation.com/nfl/1137509/joe-milton-blake-corum-malachi-fields-nfl-awards-nfc-week-12-underrated"
+  ],
+  "holds": [
+    "independent full team totals for all games",
+    "exact historical observation and final timestamps",
+    "canonical identities and complete offensive participation",
+    "late-game role split independently reconciled",
+    "injury and blocking causation",
+    "Corum reference screening not authenticated ranked pick"
+  ],
+  "adapterVerified": false,
+  "modelWeightsChanged": false
+}
