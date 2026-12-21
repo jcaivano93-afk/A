@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-21",
+  "matchup": "BAL-PIT",
+  "status": "partial_independent_crosscheck",
+  "correction": {
+    "week": 14,
+    "opponent": "TB",
+    "omitted_player": "Josh Williams",
+    "position": "RB",
+    "targets": 3,
+    "receptions": 3,
+    "receiving_yards": 47,
+    "previous_game_receiving": [
+      4,
+      10
+    ],
+    "corrected_game_receiving": [
+      7,
+      57
+    ],
+    "previous_l5_receiving": [
+      16,
+      93
+    ],
+    "corrected_l5_receiving": [
+      19,
+      140
+    ],
+    "corrected_averages": [
+      3.8,
+      28
+    ]
+  },
+  "individual_columns": [
+    "defense",
+    "week",
+    "player",
+    "carries",
+    "rush_yards",
+    "targets",
+    "receptions",
+    "receiving_yards"
+  ],
+  "individual_rows": [
+    [
+      "BAL",
+      9,
+      "Bhayshul Tuten",
+      12,
+      29,
+      null,
+      0,
+      0
+    ],
+    [
+      "BAL",
+      9,
+      "Chris Rodriguez Jr.",
+      10,
+      19,
+      2,
+      2,
+      13
+    ],
+    [
+      "BAL",
+      9,
+      "Ameer Abdullah",
+      7,
+      30,
+      null,
+      0,
+      0
+    ],
+    [
+      "BAL",
+      9,
+      "LeQuint Allen Jr.",
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    [
+      "BAL",
+      14,
+      "Bucky Irving",
+      17,
+      48,
+      4,
+      4,
+      10
+    ],
+    [
+      "BAL",
+      14,
+      "Sean Tucker",
+      4,
+      24,
+      null,
+      0,
+      0
+    ],
+    [
+      "BAL",
+      14,
+      "Josh Williams",
+      0,
+      0,
+      3,
+      3,
+      47
+    ],
+    [
+      "PIT",
+      10,
+      "Chase Brown",
+      10,
+      44,
+      9,
+      8,
+      39
+    ],
+    [
+      "PIT",
+      10,
+      "Samaje Perine",
+      6,
+      14,
+      4,
+      4,
+      25
+    ],
+    [
+      "PIT",
+      10,
+      "Tahj Brooks",
+      3,
+      12,
+      null,
+      0,
+      0
+    ],
+    [
+      "PIT",
+      13,
+      "Woody Marks",
+      10,
+      45,
+      3,
+      2,
+      14
+    ],
+    [
+      "PIT",
+      13,
+      "David Montgomery",
+      7,
+      10,
+      5,
+      4,
+      29
+    ]
+  ],
+  "sources": [
+    "https://www.buccaneers.com/news/bucs-ravens-week-14-recap-postgame-report-2026",
+    "https://fantasydata.com/nfl/boxscore/19649-tampa-bay-buccaneers-vs-baltimore-ravens-week-14-2026",
+    "https://www.draftbuddy.com/football/2026/week-14/tampa-bay-buccaneers-at-baltimore-ravens/box-score",
+    "https://statchasers.com/nfl/baltimore-ravens-vs-jacksonville-jaguars/2026-week-9/",
+    "https://statchasers.com/nfl/cincinnati-bengals-vs-pittsburgh-steelers/2026-week-10/",
+    "https://fantasydata.com/nfl/boxscore/19646-houston-texans-vs-pittsburgh-steelers-week-13-2026"
+  ],
+  "remaining": [
+    "six remaining individual opponent game breakdowns",
+    "complete targets",
+    "historical position and personnel crosscheck",
+    "ESPN final injury crosscheck"
+  ],
+  "caveat": "Corrected aggregate remains provisional pending all ten games independently reconciled. Null targets not zeros.",
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
