@@ -1,0 +1,83 @@
+{
+  "season": 2026,
+  "week": 15,
+  "matchup": "MIA-GB",
+  "recovered_date": "2026-12-21",
+  "status": "partial_recovery_not_frozen",
+  "pregame_chat_evidence": {
+    "source_timestamp": "2026-12-20T07:28:16Z",
+    "source_type": "prior assistant conversation excerpt, independently unverified",
+    "rb_allowances": {
+      "games": 5,
+      "fields": [
+        "carries",
+        "rush_yards",
+        "yards_per_carry",
+        "receiving_yards_per_game"
+      ],
+      "MIA": [
+        131,
+        559,
+        4.27,
+        34.2
+      ],
+      "GB": [
+        139,
+        751,
+        5.4,
+        25.8
+      ]
+    },
+    "prior_checkpoint": {
+      "timestamp": "2026-12-20T07:27:53Z",
+      "note": "Miami 4/5 and Green Bay 2/5 recorded; Gordon availability outstanding"
+    }
+  },
+  "candidate_references": {
+    "source_type": "later recaps, original pregame selection not authenticated",
+    "source_timestamps": [
+      "2026-12-20T17:55:03Z",
+      "2026-12-20T18:01:11Z"
+    ],
+    "items": [
+      [
+        "Christian Watson",
+        "receptions",
+        "over",
+        2.5
+      ],
+      [
+        "Josh Jacobs",
+        "rushing yards",
+        "over",
+        66.5
+      ],
+      [
+        "Christian Watson",
+        "receiving yards",
+        "under",
+        80.5
+      ],
+      [
+        "Jordan Love",
+        "passing TD",
+        "over",
+        2.5
+      ],
+      [
+        "Josh Jacobs",
+        "anytime TD",
+        "yes",
+        null
+      ]
+    ]
+  },
+  "missing": [
+    "original ranked 12",
+    "raw logs",
+    "source URLs",
+    "remaining position audits",
+    "final availability"
+  ],
+  "postgame_results": null
+}
