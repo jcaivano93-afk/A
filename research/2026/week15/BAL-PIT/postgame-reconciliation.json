@@ -1,0 +1,253 @@
+{
+  "matchup": "BAL-PIT",
+  "date": "2026-12-20",
+  "sources": [
+    "https://www.footballdb.com/games/boxscore/baltimore-ravens-vs-pittsburgh-steelers-2026122005",
+    "https://www.baltimoreravens.com/news/game-recap-ravens-tie-steelers-pittsburgh-week-15"
+  ],
+  "score": {
+    "BAL": 13,
+    "PIT": 13
+  },
+  "passing": [
+    [
+      "Brissett",
+      23,
+      37,
+      181,
+      0,
+      1
+    ],
+    [
+      "Rudolph",
+      26,
+      43,
+      209,
+      0,
+      0
+    ]
+  ],
+  "receiving_columns": [
+    "player",
+    "targets",
+    "rec",
+    "yards",
+    "long"
+  ],
+  "receiving": [
+    [
+      "Flowers",
+      10,
+      6,
+      44,
+      15
+    ],
+    [
+      "Lane",
+      7,
+      4,
+      63,
+      23
+    ],
+    [
+      "Hill",
+      7,
+      6,
+      39,
+      12
+    ],
+    [
+      "Andrews",
+      4,
+      3,
+      23,
+      12
+    ],
+    [
+      "Henry",
+      4,
+      3,
+      4,
+      3
+    ],
+    [
+      "Bateman",
+      2,
+      0,
+      0,
+      null
+    ],
+    [
+      "Bernard",
+      9,
+      6,
+      46,
+      13
+    ],
+    [
+      "Metcalf",
+      7,
+      6,
+      67,
+      18
+    ],
+    [
+      "Freiermuth",
+      5,
+      5,
+      42,
+      16
+    ],
+    [
+      "Dowdle",
+      4,
+      3,
+      20,
+      11
+    ],
+    [
+      "Warren",
+      2,
+      2,
+      10,
+      13
+    ]
+  ],
+  "rushing": {
+    "Warren": {
+      "att": 13,
+      "yards": 19,
+      "long": 8
+    },
+    "Dowdle": null,
+    "Henry": null
+  },
+  "sacks": {
+    "Watt": 3,
+    "BAL": 1,
+    "PIT": 3
+  },
+  "kicking": {
+    "BAL": [
+      2,
+      2
+    ],
+    "PIT": [
+      2,
+      2
+    ]
+  },
+  "comparison": {
+    "rows": [
+      {
+        "player": "Metcalf",
+        "market": "rec",
+        "side": "under",
+        "line": 4.5,
+        "actual": 6,
+        "result": "miss"
+      },
+      {
+        "player": "Warren",
+        "market": "rush yards",
+        "side": "under",
+        "line": 68.5,
+        "actual": 19,
+        "result": "hit"
+      },
+      {
+        "player": "Andrews",
+        "market": "rec yards",
+        "side": "under",
+        "line": 29.5,
+        "actual": 23,
+        "result": "hit"
+      },
+      {
+        "player": "Bateman",
+        "market": "rec",
+        "side": "under",
+        "line": 3.5,
+        "actual": 0,
+        "result": "hit"
+      },
+      {
+        "player": "Flowers",
+        "market": "rec yards",
+        "side": "over",
+        "line": 69.5,
+        "actual": 44,
+        "result": "miss"
+      },
+      {
+        "player": "Freiermuth",
+        "market": "rec yards",
+        "side": "over",
+        "line": 24.5,
+        "actual": 42,
+        "result": "hit"
+      },
+      {
+        "player": "Hill",
+        "market": "rec",
+        "side": "over",
+        "line": 2.5,
+        "actual": 6,
+        "result": "hit"
+      },
+      {
+        "player": "Brissett",
+        "market": "INT",
+        "side": "over",
+        "line": 0.5,
+        "actual": 1,
+        "result": "hit"
+      },
+      {
+        "player": "Dowdle",
+        "market": "rush yards",
+        "side": "under",
+        "line": 28.5,
+        "actual": null,
+        "result": "held"
+      },
+      {
+        "player": "Bernard",
+        "market": "rec",
+        "side": "under",
+        "line": 3.5,
+        "actual": 6,
+        "result": "miss"
+      },
+      {
+        "player": "Metcalf",
+        "market": "rec yards",
+        "side": "over",
+        "line": 49.5,
+        "actual": 67,
+        "result": "hit"
+      },
+      {
+        "player": "Henry",
+        "market": "long rush",
+        "side": "under",
+        "line": 14.5,
+        "actual": null,
+        "result": "held"
+      }
+    ],
+    "counts": {
+      "hit": 7,
+      "miss": 3,
+      "held": 2
+    },
+    "authenticated_grading": null,
+    "provenance": "reported list not authenticated"
+  },
+  "holds": [
+    "complete rushing table inaccessible",
+    "snap counts",
+    "original prediction authentication"
+  ],
+  "weights_changed": false
+}
