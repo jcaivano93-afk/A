@@ -1,0 +1,49 @@
+{
+  "matchup": "MIA-GB",
+  "retrieved_date": "2026-12-21",
+  "sources": [
+    "https://static.clubs.nfl.com/image/upload/packers/qjltgpfz6adl5o7bppaw#page=1",
+    "https://www.acmepackingcompany.com/green-bay-packers-depth-chart/91309/packers-snap-counts-week-15-how-did-green-bay-replace-tucker-kraft-karl-brooks",
+    "https://www.acmepackingcompany.com/green-bay-packers-scores-results/91303/packers-dolphins-final-score-week-15-run-game-jordan-love-josh-jacobs-28-7",
+    "https://www.packers.com/game-day/2026/reg-week15/packers-vs-dolphins/"
+  ],
+  "defense": {
+    "Van_Ness": {
+      "sacks": 2
+    },
+    "Parsons": {
+      "starter": true,
+      "documented_pressure": true,
+      "sacks": null
+    },
+    "Robinson": {
+      "gamebook_name": "C.Robinson",
+      "number": 44,
+      "starter": true,
+      "sacks": null
+    }
+  },
+  "personnel": {
+    "Cisse": "inactive",
+    "Gordon": "inactive",
+    "Valentine": "every defensive snap",
+    "Williams": "slot role",
+    "nickel_dime_share_approx": 0.45,
+    "Kraft": "TE rotation adjusted",
+    "Karl_Brooks": "DL rotation adjusted"
+  },
+  "comparison": {
+    "previously_reported_hits": 2,
+    "previously_reported_misses": 8,
+    "held": 2,
+    "authenticated_grading": null
+  },
+  "missing": [
+    "Parsons total sacks",
+    "Robinson total sacks",
+    "complete individual snap counts",
+    "original pregame transcript"
+  ],
+  "status": "partial_reconciliation_with_holds",
+  "weights_changed": false
+}
