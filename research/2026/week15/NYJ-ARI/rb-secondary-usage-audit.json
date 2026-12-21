@@ -1,0 +1,635 @@
+{
+  "date": "2026-12-21",
+  "matchup": "NYJ-ARI",
+  "status": "NFL_player_log_crosscheck_with_participation_holds",
+  "columns": [
+    "week",
+    "opponent",
+    "carries",
+    "rush_yards",
+    "longest_rush",
+    "receptions",
+    "receiving_yards"
+  ],
+  "logs": {
+    "Hall": [
+      [
+        1,
+        "TEN",
+        22,
+        102,
+        13,
+        2,
+        16
+      ],
+      [
+        2,
+        "GB",
+        16,
+        29,
+        14,
+        5,
+        63
+      ],
+      [
+        3,
+        "DET",
+        13,
+        32,
+        12,
+        3,
+        23
+      ],
+      [
+        4,
+        "CHI",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        5,
+        "CLE",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        6,
+        "NE",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        7,
+        "MIA",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        8,
+        "LV",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        9,
+        "KC",
+        15,
+        61,
+        16,
+        3,
+        26
+      ],
+      [
+        10,
+        "BUF",
+        11,
+        41,
+        9,
+        4,
+        67
+      ],
+      [
+        11,
+        "LAC",
+        20,
+        86,
+        26,
+        3,
+        14
+      ],
+      [
+        12,
+        "MIA",
+        11,
+        23,
+        9,
+        0,
+        0
+      ],
+      [
+        14,
+        "DEN",
+        11,
+        41,
+        9,
+        3,
+        15
+      ]
+    ],
+    "Allen": [
+      [
+        1,
+        "TEN",
+        10,
+        40,
+        9,
+        0,
+        0
+      ],
+      [
+        2,
+        "GB",
+        5,
+        7,
+        5,
+        1,
+        8
+      ],
+      [
+        3,
+        "DET",
+        4,
+        14,
+        7,
+        3,
+        3
+      ],
+      [
+        4,
+        "CHI",
+        14,
+        59,
+        10,
+        2,
+        8
+      ],
+      [
+        5,
+        "CLE",
+        24,
+        116,
+        22,
+        1,
+        0
+      ],
+      [
+        6,
+        "NE",
+        17,
+        78,
+        16,
+        2,
+        26
+      ],
+      [
+        7,
+        "MIA",
+        17,
+        104,
+        27,
+        6,
+        30
+      ],
+      [
+        8,
+        "LV",
+        21,
+        147,
+        24,
+        2,
+        6
+      ],
+      [
+        9,
+        "KC",
+        8,
+        33,
+        12,
+        2,
+        21
+      ],
+      [
+        10,
+        "BUF",
+        8,
+        40,
+        9,
+        1,
+        6
+      ],
+      [
+        11,
+        "LAC",
+        16,
+        75,
+        15,
+        1,
+        9
+      ],
+      [
+        12,
+        "MIA",
+        13,
+        54,
+        18,
+        1,
+        20
+      ],
+      [
+        14,
+        "DEN",
+        16,
+        62,
+        15,
+        1,
+        11
+      ]
+    ],
+    "Allgeier": [
+      [
+        1,
+        "LAC",
+        17,
+        61,
+        11,
+        2,
+        9
+      ],
+      [
+        2,
+        "SEA",
+        5,
+        10,
+        5,
+        2,
+        9
+      ],
+      [
+        3,
+        "SF",
+        2,
+        -1,
+        2,
+        4,
+        10
+      ],
+      [
+        4,
+        "NYG",
+        8,
+        42,
+        22,
+        2,
+        7
+      ],
+      [
+        5,
+        "DET",
+        3,
+        7,
+        3,
+        2,
+        9
+      ],
+      [
+        6,
+        "LAR",
+        18,
+        38,
+        7,
+        1,
+        10
+      ],
+      [
+        7,
+        "DEN",
+        8,
+        19,
+        7,
+        3,
+        30
+      ],
+      [
+        8,
+        "DAL",
+        11,
+        147,
+        63,
+        5,
+        44
+      ],
+      [
+        9,
+        "SEA",
+        17,
+        46,
+        17,
+        2,
+        0
+      ],
+      [
+        10,
+        "LAR",
+        5,
+        14,
+        5,
+        0,
+        0
+      ],
+      [
+        11,
+        "KC",
+        7,
+        23,
+        6,
+        null,
+        null
+      ],
+      [
+        12,
+        "WAS",
+        21,
+        83,
+        13,
+        1,
+        13
+      ],
+      [
+        13,
+        "PHI",
+        29,
+        141,
+        12,
+        1,
+        7
+      ]
+    ],
+    "Knight": [
+      [
+        1,
+        "LAC",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        2,
+        "SEA",
+        2,
+        24,
+        18,
+        null,
+        null
+      ],
+      [
+        3,
+        "SF",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        4,
+        "NYG",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        5,
+        "DET",
+        1,
+        8,
+        8,
+        null,
+        null
+      ],
+      [
+        6,
+        "LAR",
+        15,
+        80,
+        31,
+        2,
+        18
+      ],
+      [
+        7,
+        "DEN",
+        7,
+        48,
+        29,
+        3,
+        15
+      ],
+      [
+        8,
+        "DAL",
+        3,
+        8,
+        4,
+        1,
+        10
+      ],
+      [
+        9,
+        "SEA",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        10,
+        "LAR",
+        5,
+        19,
+        6,
+        0,
+        0
+      ],
+      [
+        11,
+        "KC",
+        7,
+        35,
+        13,
+        1,
+        10
+      ],
+      [
+        12,
+        "WAS",
+        8,
+        54,
+        24,
+        null,
+        null
+      ],
+      [
+        13,
+        "PHI",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    ],
+    "Hull": [
+      [
+        6,
+        "LAR",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        7,
+        "DEN",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        8,
+        "DAL",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        9,
+        "SEA",
+        null,
+        null,
+        null,
+        0,
+        0
+      ],
+      [
+        10,
+        "LAR",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        11,
+        "KC",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        12,
+        "WAS",
+        2,
+        3,
+        3,
+        null,
+        null
+      ],
+      [
+        13,
+        "PHI",
+        4,
+        14,
+        5,
+        0,
+        0
+      ]
+    ]
+  },
+  "stats": {
+    "Hall_L5": {
+      "n": 5,
+      "carries": 68,
+      "rush_yards": 252,
+      "known_receptions": 13,
+      "known_rec_yards": 122,
+      "missing_receiving": 0
+    },
+    "Allen_L5": {
+      "n": 5,
+      "carries": 61,
+      "rush_yards": 264,
+      "known_receptions": 6,
+      "known_rec_yards": 67,
+      "missing_receiving": 0
+    },
+    "Allen_season": {
+      "n": 13,
+      "carries": 173,
+      "rush_yards": 829,
+      "known_receptions": 23,
+      "known_rec_yards": 148,
+      "missing_receiving": 0
+    },
+    "Allgeier_L5": {
+      "n": 5,
+      "carries": 79,
+      "rush_yards": 307,
+      "known_receptions": 4,
+      "known_rec_yards": 20,
+      "missing_receiving": 1
+    },
+    "Knight_last5_rushing_games": {
+      "n": 5,
+      "carries": 30,
+      "rush_yards": 164,
+      "known_receptions": 5,
+      "known_rec_yards": 35,
+      "missing_receiving": 1
+    }
+  },
+  "sources": [
+    "https://www.nfl.com/players/breece-hall/stats/logs/2026/",
+    "https://www.nfl.com/players/braelon-allen/stats/logs/2026/",
+    "https://www.nfl.com/players/tyler-allgeier/stats/logs/2026/",
+    "https://amp.nfl.com/players/bam-knight/stats/logs/",
+    "https://www.nfl.com/players/evan-hull/stats/logs/2026/",
+    "https://www.azcardinals.com/news/jeremiyah-love-remains-on-ir-for-cardinals-ahead-of-jets-game"
+  ],
+  "pregame_context": {
+    "Love_not_activated": "2026-12-19",
+    "Knight_return_as_backup": true,
+    "Allgeier_prior_two_carries": [
+      21,
+      29
+    ]
+  },
+  "holds": [
+    "Hall W4-W8 blank rows",
+    "Knight blank rows and W12 receiving",
+    "Hull insufficient confirmed appearances",
+    "Allgeier W11 receiving blank",
+    "targets routes and snaps",
+    "opponent allowances",
+    "final ranked picks missing"
+  ],
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
