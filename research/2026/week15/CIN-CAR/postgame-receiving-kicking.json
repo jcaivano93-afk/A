@@ -1,0 +1,166 @@
+{
+  "matchup": "CIN-CAR",
+  "date": "2026-12-20",
+  "retrieved_date": "2026-12-21",
+  "columns": [
+    "player",
+    "receptions",
+    "yards",
+    "longest",
+    "TD",
+    "targets"
+  ],
+  "CIN": [
+    [
+      "J. Chase",
+      9,
+      121,
+      47,
+      1,
+      16
+    ],
+    [
+      "T. Higgins",
+      6,
+      96,
+      42,
+      1,
+      8
+    ],
+    [
+      "A. Iosivas",
+      1,
+      12,
+      12,
+      0,
+      2
+    ],
+    [
+      "S. Perine",
+      2,
+      11,
+      10,
+      0,
+      2
+    ],
+    [
+      "D. Meyers",
+      1,
+      11,
+      11,
+      0,
+      2
+    ],
+    [
+      "C. Young",
+      1,
+      11,
+      11,
+      0,
+      null
+    ],
+    [
+      "D. Sample",
+      1,
+      4,
+      4,
+      0,
+      null
+    ],
+    [
+      "C. Brown",
+      2,
+      3,
+      4,
+      0,
+      null
+    ]
+  ],
+  "CAR": [
+    [
+      "T. McMillan",
+      5,
+      171,
+      56,
+      2,
+      6
+    ],
+    [
+      "J. Metchie",
+      3,
+      83,
+      36,
+      1,
+      4
+    ],
+    [
+      "T. Tremble",
+      6,
+      50,
+      19,
+      1,
+      null
+    ],
+    [
+      "M. Evans",
+      3,
+      19,
+      9,
+      0,
+      null
+    ],
+    [
+      "J. Coker",
+      3,
+      18,
+      12,
+      0,
+      null
+    ],
+    [
+      "C. Hubbard",
+      3,
+      10,
+      5,
+      0,
+      5
+    ],
+    [
+      "B. Tremayne",
+      1,
+      6,
+      6,
+      0,
+      null
+    ]
+  ],
+  "kicking": [
+    {
+      "player": "Evan McPherson",
+      "made": 2,
+      "made_distances": [
+        43,
+        41
+      ]
+    },
+    {
+      "player": "Ryan Fitzgerald",
+      "made": 1,
+      "made_distances": [
+        44
+      ]
+    }
+  ],
+  "sources": [
+    "https://www.bengals.com/game-day/2026/regular-season/week-15-panthers/box-score",
+    "https://www.pro-football-reference.com/boxscores/202612200car.htm"
+  ],
+  "missing": [
+    "remaining targets",
+    "field goal attempts",
+    "individual sacks",
+    "snaps",
+    "injuries"
+  ],
+  "grading_eligible": false
+}
