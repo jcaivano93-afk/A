@@ -1,0 +1,160 @@
+{
+  "date": "2026-12-21",
+  "status": "partial_archive_arithmetic_audit_not_independent_source_validation",
+  "subset": [
+    [
+      "BAL-PIT",
+      4,
+      5,
+      4,
+      7,
+      0,
+      0
+    ],
+    [
+      "DEN-LV",
+      5,
+      6,
+      5,
+      6,
+      0,
+      0
+    ],
+    [
+      "IND-TEN",
+      3,
+      7,
+      4,
+      5,
+      0,
+      0
+    ],
+    [
+      "DET-MIN",
+      6,
+      9,
+      3,
+      3,
+      0,
+      0
+    ],
+    [
+      "ATL-WAS",
+      4,
+      7,
+      2,
+      4,
+      1,
+      1
+    ]
+  ],
+  "columns": [
+    "matchup",
+    "over_hits",
+    "over_n",
+    "under_hits",
+    "under_n",
+    "other_hits",
+    "other_n"
+  ],
+  "totals": {
+    "overs": {
+      "hits": 22,
+      "n": 34
+    },
+    "unders": {
+      "hits": 18,
+      "n": 25
+    },
+    "other": {
+      "hits": 1,
+      "n": 1
+    },
+    "overall": {
+      "hits": 41,
+      "n": 60
+    }
+  },
+  "coverage": {
+    "intended": 144,
+    "reported": 108,
+    "disputed": 12,
+    "missing": 24,
+    "authenticated": 0
+  },
+  "recovery": {
+    "CLE_NYG": {
+      "status": "preliminary only",
+      "new_excerpt": [
+        [
+          "K.C. Concepcion",
+          "receiving yards",
+          "over",
+          45.5
+        ],
+        [
+          "Cam Skattebo",
+          "rushing yards",
+          "over",
+          49.5
+        ]
+      ],
+      "conflict": "Archived Concepcion receiving threshold 47.5; preserve both."
+    },
+    "DAL_LAR": {
+      "status": "partial only",
+      "excerpt": [
+        [
+          "CeeDee Lamb",
+          "longest reception",
+          "over",
+          26.5
+        ],
+        [
+          "Kyren Williams",
+          "longest rush",
+          "under",
+          12.5
+        ]
+      ]
+    },
+    "NYJ_ARI": {
+      "status": "ranking not authenticated",
+      "excerpt": [
+        [
+          "Garrett Wilson",
+          "receptions",
+          "over",
+          3.5
+        ],
+        [
+          "Breece Hall",
+          "longest rush",
+          "under",
+          13.5
+        ]
+      ]
+    },
+    "Olave": {
+      "status": "held",
+      "earlier": {
+        "timestamp": "2026-12-20T16:50:07Z",
+        "side": "over"
+      },
+      "later": {
+        "timestamp": "2026-12-20T17:56:41Z",
+        "side": "under"
+      },
+      "line": 69.5,
+      "actual_reported": 104
+    }
+  },
+  "caveats": [
+    "Conversation search summaries are not original transcripts; kickoff eligibility of later excerpts not independently established.",
+    "Some recovered candidates duplicate existing archive; no new ranked slots counted.",
+    "ATL London zero statistics require participation confirmation; no-play not automatically a miss.",
+    "No independent postgame validation in this pass."
+  ],
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
