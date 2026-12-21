@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-21",
+  "status": "provisional_reconciliation_not_frozen",
+  "baseline": {
+    "hits": 62,
+    "misses": 39,
+    "held": 7
+  },
+  "rows": [
+    {
+      "player": "Josh Cameron",
+      "matchup": "JAX-HOU",
+      "market": "receiving yards",
+      "side": "over",
+      "line": 12.5,
+      "actual": 25,
+      "result": "hit"
+    },
+    {
+      "player": "Nico Collins",
+      "matchup": "JAX-HOU",
+      "market": "receiving yards",
+      "side": "over",
+      "line": 63.5,
+      "actual": 37,
+      "result": "miss",
+      "archived_rate": "4/5",
+      "recalculated_rate": "3/5"
+    },
+    {
+      "player": "Brian Thomas Jr.",
+      "matchup": "JAX-HOU",
+      "market": "receiving yards",
+      "side": "under",
+      "line": 19.5,
+      "actual": 0,
+      "result": "hit"
+    },
+    {
+      "player": "Tank Dell",
+      "matchup": "JAX-HOU",
+      "market": "receiving yards",
+      "side": "under",
+      "line": 31.5,
+      "actual": 68,
+      "result": "miss"
+    },
+    {
+      "player": "Micah Parsons",
+      "matchup": "MIA-GB",
+      "market": "sacks",
+      "side": "over",
+      "line": 0.5,
+      "actual": 0,
+      "result": "miss",
+      "pressures": 5
+    },
+    {
+      "player": "Chris Godwin",
+      "matchup": "NO-TB",
+      "market": "receptions",
+      "side": "over",
+      "line": 2.5,
+      "actual": 0,
+      "targets": 1,
+      "result": "miss"
+    },
+    {
+      "player": "Chris Olave",
+      "matchup": "NO-TB",
+      "market": "receiving yards",
+      "line": 69.5,
+      "side": null,
+      "actual": 104,
+      "result": "held",
+      "reason": "conflicting original side"
+    }
+  ],
+  "sources": [
+    "https://www.houstontexans.com/gameday/2026/week-15-texans-vs-jaguars/box-score",
+    "https://www.footballdb.com/games/boxscore/jacksonville-jaguars-vs-houston-texans-2026122003",
+    "https://www.reuters.com/sports/nfl/jaguars-clinch-second-afc-south-title-row-they-outlast-texans--flm-2026-12-20/",
+    "https://static.clubs.nfl.com/image/upload/packers/qjltgpfz6adl5o7bppaw",
+    "https://fantasy-www.nfl.com/news/2026-nfl-season-week-15-what-we-learned-from-sunday-s-games",
+    "https://www.rotowire.com/football/headlines/chris-godwin-news-catchless-in-week-15-654458",
+    "https://www.neworleanssaints.com/news/injury-report-tampa-bay-buccaneers-vs-new-orleans-saints-2026-nfl-week-15-friday"
+  ],
+  "market_provenance": "Conversation retrieval reports excerpts at 2026-12-20T13:50:23Z and 13:58:51Z supporting JAX-HOU markets; original complete transcript not independently authenticated.",
+  "conflicts": "Third party JAX-HOU stats differ; official team box score preferred, Thomas zero supported by Football Database excerpt; Godwin CBS republishes RotoWire, not independent.",
+  "updated": {
+    "hits": 64,
+    "misses": 43,
+    "held": 1,
+    "resolved": 107,
+    "authenticated_frozen": 0
+  },
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
