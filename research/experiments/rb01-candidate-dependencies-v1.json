@@ -1,0 +1,25 @@
+{
+  "baselineCommit": "e62966fc2a8d48bee74c141f2b593994329dcf39",
+  "status": "candidate_generation_source_dependencies_pinned",
+  "files": {
+    "picks.js": "5586582e674a3f4c8159efd371a16ade1dade0b4",
+    "tuning.js": "f0c366a25b6358142a6d353fc8f130ffce6505f0",
+    "matchup.js": "f3254aa35dd766342970bfd90158743ae5758110",
+    "prop-catalog.js": "18c6d598f4894be5fb3c3819b9a1e6cb3f286721",
+    "td-context.js": "1087f896c2af7b1f1642b1f2c23da18125d87e3a",
+    "candidate-ranking.js": "d4a29b4c18b67b91f6fca71ec398dd17bc26f762",
+    "study.js": "3926ce406aa1086548c164dc60414d2c25af7b9d"
+  },
+  "findings": {
+    "threshold": "buildCandidate uses usualNumber from recent history, not authenticated market line",
+    "minimum": "tendency.n >= 4 and four known recent observations",
+    "side": "over on equal empirical rates, otherwise higher empirical side rate",
+    "grading": "strict threshold comparison; equality push",
+    "primary": "authenticated threshold cohort must recompute sideEvidence at exact supplied threshold using pinned function; label as baseline-at-market-line adaptation, not exact original candidate reproduction",
+    "secondary": "original buildCandidate reference threshold and original side unchanged",
+    "coverage": "report baseline full cohort and common eligible cohort separately",
+    "caution": "pickGame mutates study player _study and selected candidate; isolate inputs in replay"
+  },
+  "productionChanges": false,
+  "runtimeVerified": false
+}
