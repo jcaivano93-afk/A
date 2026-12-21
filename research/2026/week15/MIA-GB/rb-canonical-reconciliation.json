@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-21",
+  "matchup": "MIA-GB",
+  "status": "provisional_consolidation_unverified_source_claims",
+  "prior_records": [
+    "rb-workload-audit.json",
+    "rb-allowance-crosscheck-01.json",
+    "rb-allowance-crosscheck-02.json",
+    "rb-allowance-crosscheck-03.json",
+    "rb-target-personnel-crosscheck.json"
+  ],
+  "additional_targets_reported_in_previous_turn": {
+    "NE": {
+      "Stevenson": 4,
+      "Larison": 1,
+      "Kiner": 0
+    },
+    "MIN": {
+      "Jones": 1,
+      "Mason": 1
+    },
+    "BUF": {
+      "Davis": 0
+    }
+  },
+  "GB_totals_provisional": {
+    "carries": 139,
+    "rush_yards": 751,
+    "targets": 21,
+    "receptions": 16,
+    "receiving_yards": 129
+  },
+  "MIA_totals_provisional": {
+    "carries": 131,
+    "rush_yards": 559,
+    "targets": 29,
+    "receptions": 21,
+    "receiving_yards": 171
+  },
+  "comparisons": [
+    [
+      "Jacobs",
+      "receiving yards",
+      "under",
+      18.5,
+      23,
+      "miss"
+    ],
+    [
+      "Jacobs",
+      "longest rush",
+      "under",
+      15.5,
+      20,
+      "miss"
+    ]
+  ],
+  "holds": [
+    "Additional target values inherited from preceding response; original gamebooks not independently retrieved in this continuation",
+    "MIA week10/11 official gamebook corroboration",
+    "Jacobs W9 receiving entry",
+    "complete historical participation and roster identity",
+    "official snap and final ESPN availability evidence",
+    "blocking comparison independent verification",
+    "original predictions unauthenticated"
+  ],
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
