@@ -1,0 +1,277 @@
+{
+  "date": "2026-12-21",
+  "matchup": "ATL-WAS",
+  "status": "official_team_boxscore_rows_retrieved_roster_and_target_holds",
+  "columns": [
+    "week",
+    "opponent",
+    "player",
+    "carries",
+    "rush_yards",
+    "longest_rush",
+    "listed_receptions",
+    "listed_receiving_yards"
+  ],
+  "rows": {
+    "ATL": [
+      [
+        9,
+        "CIN",
+        "Chase Brown",
+        9,
+        57,
+        19,
+        3,
+        18
+      ],
+      [
+        9,
+        "CIN",
+        "Samaje Perine",
+        11,
+        43,
+        14,
+        null,
+        null
+      ],
+      [
+        10,
+        "KC",
+        "Emmett Johnson",
+        22,
+        101,
+        18,
+        6,
+        70
+      ],
+      [
+        10,
+        "KC",
+        "Nate Carter",
+        2,
+        6,
+        5,
+        null,
+        null
+      ],
+      [
+        12,
+        "MIN",
+        "Jordan Mason",
+        12,
+        58,
+        13,
+        1,
+        7
+      ],
+      [
+        12,
+        "MIN",
+        "Aaron Jones",
+        9,
+        40,
+        12,
+        3,
+        10
+      ],
+      [
+        13,
+        "DET",
+        "Jahmyr Gibbs",
+        17,
+        34,
+        19,
+        5,
+        91
+      ],
+      [
+        13,
+        "DET",
+        "Sione Vaki",
+        9,
+        50,
+        13,
+        1,
+        4
+      ],
+      [
+        14,
+        "CLE",
+        "Raheim Sanders",
+        24,
+        107,
+        33,
+        null,
+        null
+      ],
+      [
+        14,
+        "CLE",
+        "Dylan Sampson",
+        10,
+        45,
+        9,
+        6,
+        56
+      ]
+    ],
+    "WAS": [
+      [
+        10,
+        "NYG",
+        "Cam Skattebo",
+        18,
+        78,
+        14,
+        3,
+        44
+      ],
+      [
+        10,
+        "NYG",
+        "Devin Singletary",
+        1,
+        3,
+        3,
+        null,
+        null
+      ],
+      [
+        11,
+        "CIN",
+        "Samaje Perine",
+        6,
+        26,
+        11,
+        4,
+        71
+      ],
+      [
+        11,
+        "CIN",
+        "Chase Brown",
+        6,
+        6,
+        3,
+        5,
+        30
+      ],
+      [
+        12,
+        "ARI",
+        "Tyler Allgeier",
+        21,
+        83,
+        13,
+        1,
+        13
+      ],
+      [
+        12,
+        "ARI",
+        "Bam Knight",
+        8,
+        54,
+        24,
+        null,
+        null
+      ],
+      [
+        12,
+        "ARI",
+        "Evan Hull",
+        2,
+        3,
+        3,
+        null,
+        null
+      ],
+      [
+        13,
+        "TEN",
+        "Tony Pollard",
+        37,
+        105,
+        15,
+        1,
+        2
+      ],
+      [
+        13,
+        "TEN",
+        "Nicholas Singleton",
+        1,
+        4,
+        4,
+        null,
+        null
+      ],
+      [
+        14,
+        "HOU",
+        "Woody Marks",
+        13,
+        40,
+        9,
+        3,
+        15
+      ],
+      [
+        14,
+        "HOU",
+        "Jahwar Jordan",
+        12,
+        29,
+        5,
+        3,
+        7
+      ]
+    ]
+  },
+  "totals": {
+    "ATL": [
+      125,
+      541,
+      25,
+      256
+    ],
+    "WAS": [
+      125,
+      431,
+      20,
+      182
+    ]
+  },
+  "totals_columns": [
+    "listed_carries",
+    "listed_rush_yards",
+    "listed_receptions",
+    "listed_receiving_yards"
+  ],
+  "sources": {
+    "ATL": [
+      "https://www.atlantafalcons.com/game-day/2026/reg-week9/falcons-vs-bengals/",
+      "https://www.atlantafalcons.com/game-day/2026/reg-week10/falcons-vs-chiefs/",
+      "https://www.atlantafalcons.com/game-day/2026/reg-week12/falcons-at-vikings/",
+      "https://www.atlantafalcons.com/game-day/2026/reg-week13/falcons-vs-lions/",
+      "https://www.atlantafalcons.com/game-day/2026/reg-week14/falcons-at-browns/"
+    ],
+    "WAS": [
+      "https://www.commanders.com/game-day/washington-commanders-at-new-york-giants/box-score",
+      "https://www.commanders.com/game-day/cincinnati-bengals-at-washington-commanders/box-score",
+      "https://www.commanders.com/game-day/washington-commanders-at-arizona-cardinals/box-score",
+      "https://www.commanders.com/game-day/washington-commanders-at-tennessee-titans/",
+      "https://www.commanders.com/game-day/houston-texans-at-washington-commanders/"
+    ]
+  },
+  "holds": [
+    "unlisted receiving rows unknown",
+    "targets",
+    "complete roster position identity checks",
+    "Washington week14 overtime split",
+    "original ranked 12 missing",
+    "blocking and availability"
+  ],
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
