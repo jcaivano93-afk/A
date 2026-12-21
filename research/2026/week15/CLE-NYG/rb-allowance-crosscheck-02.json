@@ -1,0 +1,215 @@
+{
+  "date": "2026-12-21",
+  "matchup": "CLE-NYG",
+  "status": "five_official_gamebook_individual_pages_visually_checked",
+  "columns": [
+    "week",
+    "opponent",
+    "player",
+    "carries",
+    "rush_yards",
+    "longest",
+    "targets",
+    "receptions",
+    "receiving_yards"
+  ],
+  "rows": [
+    [
+      10,
+      "WAS",
+      "Rachaad White",
+      11,
+      47,
+      18,
+      2,
+      1,
+      5
+    ],
+    [
+      10,
+      "WAS",
+      "Austin Ekeler",
+      9,
+      26,
+      7,
+      4,
+      4,
+      26
+    ],
+    [
+      10,
+      "WAS",
+      "Robert Henry Jr.",
+      2,
+      4,
+      4,
+      0,
+      0,
+      0
+    ],
+    [
+      11,
+      "JAX",
+      "Bhayshul Tuten",
+      10,
+      33,
+      11,
+      3,
+      3,
+      20
+    ],
+    [
+      11,
+      "JAX",
+      "Chris Rodriguez Jr.",
+      4,
+      28,
+      21,
+      1,
+      1,
+      13
+    ],
+    [
+      11,
+      "JAX",
+      "LeQuint Allen Jr.",
+      0,
+      0,
+      null,
+      1,
+      1,
+      -1
+    ],
+    [
+      12,
+      "IND",
+      "Jonathan Taylor",
+      21,
+      133,
+      32,
+      4,
+      3,
+      46
+    ],
+    [
+      12,
+      "IND",
+      "DJ Giddens",
+      1,
+      2,
+      2,
+      0,
+      0,
+      0
+    ],
+    [
+      13,
+      "SF",
+      "Christian McCaffrey",
+      15,
+      95,
+      39,
+      8,
+      5,
+      43
+    ],
+    [
+      13,
+      "SF",
+      "Kaelon Black",
+      6,
+      25,
+      9,
+      1,
+      1,
+      6
+    ],
+    [
+      14,
+      "SEA",
+      "Emanuel Wilson",
+      10,
+      72,
+      47,
+      1,
+      0,
+      0
+    ],
+    [
+      14,
+      "SEA",
+      "Zach Charbonnet",
+      18,
+      65,
+      12,
+      2,
+      2,
+      24
+    ],
+    [
+      14,
+      "SEA",
+      "Velus Jones Jr.",
+      2,
+      -1,
+      1,
+      0,
+      0,
+      0
+    ]
+  ],
+  "totals": [
+    109,
+    529,
+    27,
+    21,
+    182
+  ],
+  "totals_columns": [
+    "carries",
+    "rush_yards",
+    "targets",
+    "receptions",
+    "receiving_yards"
+  ],
+  "sources": [
+    [
+      10,
+      "https://static.www.nfl.com/image/upload/v1794570519/gamecenter/ab5828d9-4feb-11f1-abca-2c54536568a9.pdf",
+      1
+    ],
+    [
+      11,
+      "https://static.www.nfl.com/gamecenter/ab999b80-4feb-11f1-abca-2c54536568a9.pdf",
+      2
+    ],
+    [
+      12,
+      "https://static.www.nfl.com/image/upload/v1796039330/gamecenter/abdfccbb-4feb-11f1-abca-2c54536568a9.pdf",
+      2
+    ],
+    [
+      13,
+      "https://static.www.nfl.com/image/upload/v1796591580/gamecenter/ac016348-4feb-11f1-abca-2c54536568a9.pdf",
+      2
+    ],
+    [
+      14,
+      "https://static.www.nfl.com/image/upload/v1797208498/gamecenter/ac413167-4feb-11f1-abca-2c54536568a9.pdf",
+      1
+    ]
+  ],
+  "position_sources": [
+    "https://www.seahawks.com/news/seahawks-sign-rb-velus-jones-jr-to-53-man-roster-sign-ls-jacob-bobenmoyer-to-practice-squad",
+    "https://www.commanders.com/news/robert-henry-new-opportunity-commanders-offense"
+  ],
+  "zero_method": "absence from complete statistical category for known offensive contributor; no-carry longest null",
+  "holds": [
+    "full participant roster completeness",
+    "CLE five target tables",
+    "final ranked list",
+    "official snaps and final availability"
+  ],
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
