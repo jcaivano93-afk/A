@@ -1,0 +1,355 @@
+{
+  "date": "2026-12-21",
+  "matchup": "MIA-GB",
+  "status": "partial_rb_workload_audit",
+  "columns": [
+    "week",
+    "opponent",
+    "carries",
+    "rush_yards",
+    "longest_rush",
+    "receptions",
+    "receiving_yards"
+  ],
+  "logs": {
+    "Jacobs": [
+      [
+        7,
+        "DET",
+        11,
+        36,
+        10,
+        5,
+        55
+      ],
+      [
+        8,
+        "CAR",
+        21,
+        39,
+        6,
+        6,
+        13
+      ],
+      [
+        9,
+        "NE",
+        4,
+        5,
+        3,
+        null,
+        null
+      ],
+      [
+        13,
+        "NO",
+        18,
+        69,
+        11,
+        3,
+        8
+      ],
+      [
+        14,
+        "BUF",
+        19,
+        76,
+        17,
+        3,
+        15
+      ]
+    ],
+    "Chris_Brooks": [
+      [
+        4,
+        "TB",
+        4,
+        30,
+        27,
+        1,
+        5
+      ],
+      [
+        10,
+        "MIN",
+        2,
+        1,
+        1,
+        1,
+        2
+      ],
+      [
+        12,
+        "LAR",
+        1,
+        4,
+        4,
+        4,
+        22
+      ],
+      [
+        13,
+        "NO",
+        2,
+        7,
+        5,
+        1,
+        29
+      ],
+      [
+        14,
+        "BUF",
+        1,
+        9,
+        9,
+        3,
+        9
+      ]
+    ],
+    "Kaleb_Johnson": [
+      [
+        9,
+        "NE",
+        14,
+        68,
+        34,
+        null,
+        null
+      ],
+      [
+        10,
+        "MIN",
+        10,
+        42,
+        9,
+        null,
+        null
+      ],
+      [
+        12,
+        "LAR",
+        8,
+        13,
+        6,
+        1,
+        19
+      ],
+      [
+        13,
+        "NO",
+        5,
+        12,
+        6,
+        null,
+        null
+      ],
+      [
+        14,
+        "BUF",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    ],
+    "Jaylen_Wright": [
+      [
+        10,
+        "IND",
+        3,
+        -2,
+        1,
+        2,
+        17
+      ],
+      [
+        11,
+        "BUF",
+        5,
+        10,
+        4,
+        null,
+        null
+      ],
+      [
+        12,
+        "NYJ",
+        2,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        13,
+        "DEN",
+        4,
+        1,
+        1,
+        2,
+        3
+      ],
+      [
+        14,
+        "CHI",
+        9,
+        21,
+        6,
+        3,
+        36
+      ]
+    ],
+    "Kaytron_Allen_rushing_entries": [
+      [
+        4,
+        "IND",
+        3,
+        1,
+        2,
+        null,
+        null
+      ],
+      [
+        9,
+        "DET",
+        1,
+        -1,
+        -1,
+        1,
+        46
+      ],
+      [
+        10,
+        "IND",
+        1,
+        0,
+        0,
+        1,
+        -4
+      ],
+      [
+        13,
+        "DEN",
+        4,
+        20,
+        12,
+        1,
+        1
+      ],
+      [
+        14,
+        "CHI",
+        15,
+        55,
+        12,
+        1,
+        10
+      ]
+    ]
+  },
+  "postgame": {
+    "Jacobs": [
+      22,
+      82,
+      20,
+      1,
+      23,
+      44
+    ],
+    "Chris_Brooks": [
+      5,
+      25,
+      9,
+      3,
+      29,
+      24
+    ],
+    "Kaleb_Johnson": [
+      2,
+      3,
+      5,
+      0,
+      0,
+      8
+    ],
+    "Wright": [
+      11,
+      36,
+      6,
+      null,
+      null,
+      null
+    ],
+    "Allen": [
+      5,
+      7,
+      5,
+      null,
+      null,
+      null
+    ],
+    "columns": [
+      "carries",
+      "rush_yards",
+      "longest",
+      "receptions",
+      "receiving_yards",
+      "snaps"
+    ],
+    "GB_team_snaps": 73
+  },
+  "pregame": {
+    "Jacobs": "illness/finger/quad, missed Thursday, returned Friday, no designation",
+    "Gordon": "inactive ankle",
+    "Banks": "inactive second consecutive game",
+    "Lloyd": "inactive",
+    "forecast": {
+      "temperature_F": 36,
+      "wind_mph_range": [
+        7,
+        12
+      ],
+      "precipitation_probability_range": [
+        20,
+        50
+      ]
+    },
+    "Jacobs_scheme": {
+      "zone": [
+        21,
+        72
+      ],
+      "gap": [
+        8,
+        43
+      ]
+    }
+  },
+  "postgame_only": {
+    "Jacobs": "reported 10-pound weight loss, IV treatment, breathing difficulty",
+    "Wright": "shoulder injury during game"
+  },
+  "sources": [
+    "https://www.nfl.com/players/josh-jacobs-x3315/stats/logs/2026/",
+    "https://www.nfl.com/players/christopher-brooks/stats/logs/2026/",
+    "https://www.nfl.com/players/kaleb-johnson-2/stats/logs/2026/",
+    "https://www.nfl.com/players/jaylen-wright/stats/logs/2026/",
+    "https://www.nfl.com/players/kaytron-allen/stats/logs/",
+    "https://www.packers.com/news/packers-list-three-questionable-rule-out-four-vs-dolphins-week-15-injury-report",
+    "https://www.packers.com/news/packers-dolphins-week-15-inactives-dec-20-2026",
+    "https://pro.nfl.com/games/game/ac604a6e-4feb-11f1-abca-2c54536568a9",
+    "https://amp.nfl.com/news/through-sickness-and-lost-teeth-packers-grind-out-win-over-dolphins-now-comes-real-test-vs-bears",
+    "https://www.acmepackingcompany.com/green-bay-packers-depth-chart/91309/packers-snap-counts-week-15-how-did-green-bay-replace-tucker-kraft-karl-brooks"
+  ],
+  "holds": [
+    "blank game log entries and actual participation for Allen and Johnson",
+    "Jacobs W9 receiving zero unverified",
+    "Miami snap counts and complete targets",
+    "opponent last-five individual allowances",
+    "ESPN final timestamped availability",
+    "original ranked transcript authentication"
+  ],
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
