@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-21",
+  "matchup": "CLE-NYG",
+  "status": "target_reconciliation_with_holds",
+  "prior_records": [
+    "rb-allowance-crosscheck-01.json",
+    "rb-allowance-crosscheck-02.json",
+    "rb-secondary-usage-audit.json"
+  ],
+  "targets": {
+    "9": {
+      "Audric Estime": 1,
+      "Alvin Kamara": 4,
+      "Zamir White": 0
+    },
+    "10": {
+      "Woody Marks": 1,
+      "Emari Demercado": 2,
+      "Dare Ogunbowale": 1
+    },
+    "12": {
+      "Ashton Jeanty": 3,
+      "Mike Washington Jr.": 1
+    },
+    "13": {
+      "Chase Brown": 5,
+      "Tahj Brooks": 0,
+      "Samaje Perine": 0
+    },
+    "14": {
+      "Bijan Robinson": 4,
+      "Khalil Herbert": 4
+    }
+  },
+  "total_targets": 26,
+  "source_quality": {
+    "9": "official screenshot",
+    "10": "secondary box score",
+    "12": "official screenshot",
+    "13": "official screenshot",
+    "14": "official screenshot"
+  },
+  "sources": [
+    "https://static.clubs.nfl.com/image/upload/saints/qrnrnc0ipcrqaifryny0.pdf",
+    "https://nflgameshub.com/game/texans-vs-browns-2026-11-15/",
+    "https://media.browns.1rmg.com/wp-content/uploads/2026/03/29232833/Gamebook_WK12_vs._LV_11-29-26.pdf",
+    "https://media.browns.1rmg.com/wp-content/uploads/2026/03/06163612/Gamebook_WK13_vs._CIN_12-6-26.pdf",
+    "https://static.www.nfl.com/image/upload/v1797236664/gamecenter/ac208bad-4feb-11f1-abca-2c54536568a9.pdf",
+    "https://www.giants.com/news/inactives-who-s-in-who-s-out-for-giants-vs-browns"
+  ],
+  "personnel": {
+    "NYG": {
+      "Mauigoa": "out",
+      "Hudson": "IR",
+      "Singletary": "not listed inactive; offensive participation not established"
+    },
+    "CLE": {
+      "Judkins": "inactive",
+      "Hall": "inactive",
+      "Haskins": "elevated"
+    }
+  },
+  "corrections": {
+    "Sanders_week14": {
+      "targets": 0,
+      "receptions": 0,
+      "receiving_yards": 0
+    },
+    "Sanders_week13": {
+      "targets": 0,
+      "receptions": 0,
+      "receiving_yards": 0
+    },
+    "Sanders_week12": {
+      "kickoff_return_fumble": true,
+      "offensive_carries": 0,
+      "targets": 0,
+      "offensive_snaps": null
+    }
+  },
+  "holds": [
+    "Houston game primary corroboration",
+    "full historical roster participation",
+    "Singletary offensive snaps and sportsbook settlement",
+    "final ranked list",
+    "ESPN final availability",
+    "blocking grades",
+    "Giants archived rows not independently reverified this pass"
+  ],
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
