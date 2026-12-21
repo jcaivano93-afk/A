@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-21",
+  "matchup": "MIA-GB",
+  "status": "partial_source_retrieval",
+  "windows": {
+    "MIA": [
+      [
+        10,
+        "IND"
+      ],
+      [
+        11,
+        "BUF"
+      ],
+      [
+        12,
+        "NYJ"
+      ],
+      [
+        13,
+        "DEN"
+      ],
+      [
+        14,
+        "CHI"
+      ]
+    ],
+    "GB": [
+      [
+        9,
+        "NE"
+      ],
+      [
+        10,
+        "MIN"
+      ],
+      [
+        12,
+        "LAR"
+      ],
+      [
+        13,
+        "NO"
+      ],
+      [
+        14,
+        "BUF"
+      ]
+    ]
+  },
+  "columns": [
+    "week",
+    "player",
+    "carries",
+    "rush_yards",
+    "longest_rush",
+    "targets",
+    "receptions",
+    "receiving_yards"
+  ],
+  "MIA_rows": [
+    [
+      10,
+      "Jonathan Taylor",
+      16,
+      83,
+      17,
+      4,
+      2,
+      20
+    ],
+    [
+      10,
+      "Seth McGowan",
+      12,
+      77,
+      23,
+      null,
+      null,
+      null
+    ],
+    [
+      11,
+      "James Cook III",
+      22,
+      89,
+      13,
+      2,
+      2,
+      3
+    ],
+    [
+      11,
+      "Ty Johnson",
+      1,
+      2,
+      2,
+      8,
+      7,
+      55
+    ],
+    [
+      11,
+      "Ray Davis",
+      1,
+      3,
+      3,
+      2,
+      1,
+      6
+    ]
+  ],
+  "sources": [
+    "https://www.packers.com/news/packers-announce-2026-schedule",
+    "https://www.miamidolphins.com/news/miami-dolphins-announce-2026-schedule-presented-by-skyscanner",
+    "https://www.carelesssports.com/NFL/miami-dolphins-vs-indianapolis-colts-401873059",
+    "https://fantasydata.com/nfl/boxscore/19606-miami-dolphins-vs-buffalo-bills-week-11-2026"
+  ],
+  "holds": [
+    "FootballDB full pages inaccessible",
+    "FantasyData unrelated kicking rows inconsistent with final score; RB rows provisional",
+    "McGowan receiving unknown",
+    "Eight remaining games and independent roster completeness pending"
+  ],
+  "weights_changed": false
+}
