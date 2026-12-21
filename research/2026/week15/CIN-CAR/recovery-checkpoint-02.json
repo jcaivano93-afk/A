@@ -1,0 +1,19 @@
+{
+  "recovered_date": "2026-12-21",
+  "status": "partial_chat_excerpt_recovery",
+  "checkpoints": [
+    {
+      "original_timestamp": "2026-12-20T07:07:15Z",
+      "observation": "QB audit covered nine markets and candidate ranking; next WR",
+      "full_table_recovered": false
+    },
+    {
+      "original_timestamp": "2026-12-20T07:15:46Z",
+      "observation": "Five primary sack logs recorded; Mafe over 0.5 sacks recorded as 5/5",
+      "full_logs_recovered": false,
+      "independently_verified": false
+    }
+  ],
+  "original_ranked_12_recovered": false,
+  "postgame_results": null
+}
