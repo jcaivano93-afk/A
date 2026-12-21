@@ -1,0 +1,68 @@
+{
+  "season": 2026,
+  "week": 15,
+  "matchup": "ATL-WAS",
+  "recovered_date": "2026-12-21",
+  "status": "partial_prior_assistant_excerpt_not_independently_verified_not_frozen",
+  "ranked_picks": null,
+  "audit": {
+    "timestamp": "2026-12-20T16:33:33Z",
+    "Daniels": {
+      "under249_5_pass_yards": "4/5",
+      "under1_5_pass_TD": "4/5",
+      "over24_5_rush_yards": "4/5"
+    },
+    "Dalton": {
+      "starts": 2,
+      "avg_pass_yards": 251.5,
+      "avg_attempts": 40.5
+    },
+    "Washington_avg_QB_pass_yards_allowed": 259.2,
+    "Bijan": {
+      "avg_carries": 17,
+      "avg_rush_yards": 74.2
+    },
+    "Croskey_Merritt": {
+      "avg_carries": 13.4,
+      "avg_rush_yards": 65
+    },
+    "backfield_note": "Ekeler/White shared workload"
+  },
+  "reusable_evidence": {
+    "timestamp": "2026-12-20T14:25:42Z",
+    "game": "WAS vs CIN week 11",
+    "Daniels": {
+      "carries": 6,
+      "rush_yards": 55,
+      "completions": 23,
+      "attempts": 35,
+      "pass_yards": 289,
+      "pass_TD": 0,
+      "INT": 0
+    },
+    "Croskey_Merritt": {
+      "carries": 13,
+      "rush_yards": 54,
+      "receptions": 2,
+      "rec_yards": 23
+    },
+    "Ekeler": {
+      "carries": 7,
+      "rush_yards": 41,
+      "receptions": 2,
+      "rec_yards": 3
+    },
+    "Okonkwo": {
+      "receptions": 4,
+      "rec_yards": 66
+    }
+  },
+  "missing": [
+    "original ranked 12",
+    "full raw logs",
+    "source URLs",
+    "remaining positional audits",
+    "final availability"
+  ],
+  "postgame_results": null
+}
