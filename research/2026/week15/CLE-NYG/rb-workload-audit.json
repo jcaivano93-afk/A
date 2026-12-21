@@ -1,0 +1,118 @@
+{
+  "date": "2026-12-21",
+  "matchup": "CLE-NYG",
+  "status": "partial_rb_shortlist_audit",
+  "prior_records": [
+    "pregame-recovered.json"
+  ],
+  "columns": [
+    "player",
+    "carries",
+    "rush_yards",
+    "longest_rush",
+    "targets",
+    "receptions",
+    "receiving_yards"
+  ],
+  "rows": [
+    [
+      "Dylan Sampson",
+      9,
+      48,
+      15,
+      3,
+      2,
+      14
+    ],
+    [
+      "Raheim Sanders",
+      11,
+      28,
+      10,
+      2,
+      2,
+      14
+    ],
+    [
+      "Cam Skattebo",
+      18,
+      117,
+      41,
+      1,
+      1,
+      5
+    ],
+    [
+      "Tyrone Tracy Jr.",
+      12,
+      52,
+      13,
+      1,
+      1,
+      9
+    ]
+  ],
+  "shortlist_comparisons": [
+    [
+      "Sampson",
+      "combined yards",
+      "over",
+      24.5,
+      62,
+      "hit"
+    ],
+    [
+      "Sampson",
+      "receiving yards",
+      "over",
+      15.5,
+      14,
+      "miss"
+    ],
+    [
+      "Singletary",
+      "rushing yards",
+      "under",
+      29.5,
+      0,
+      "held"
+    ],
+    [
+      "Tracy",
+      "longest rush",
+      "under",
+      7.5,
+      13,
+      "miss"
+    ],
+    [
+      "Skattebo",
+      "longest rush",
+      "under",
+      15.5,
+      41,
+      "miss"
+    ]
+  ],
+  "Singletary": "no recorded offensive carries or catches; offensive participation and settlement unknown",
+  "pregame_injuries": {
+    "Judkins": "out concussion",
+    "Howard": "DNP LP FP no designation",
+    "Jenkins": "DNP LP FP no designation",
+    "Hall": "out concussion",
+    "Mauigoa": "out shoulder",
+    "Eluemunor": "LP LP no designation"
+  },
+  "sources": [
+    "https://static.www.nfl.com/image/upload/v1797800871/gamecenter/ac6051b9-4feb-11f1-abca-2c54536568a9.pdf",
+    "https://www.giants.com/news/injury-report-statuses-for-giants-vs-browns-week-15-metlife-stadium",
+    "https://chroniclet.com/news/482186/notes-dylan-sampson-raheim-sanders-likely-to-get-call-again-vs-giants-with-quinshon-judkins-still-in-concussion-protocol/"
+  ],
+  "limitations": [
+    "official gamebook individual tables parsed; screenshot showed team statistics",
+    "final ranked 12 missing; shortlist excluded from cumulative ranked metrics",
+    "historical logs, snaps, opponent allowances and final ESPN availability pending"
+  ],
+  "weights_changed": false,
+  "original_records_overwritten": false
+}
