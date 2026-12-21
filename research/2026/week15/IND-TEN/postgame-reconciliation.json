@@ -1,0 +1,289 @@
+{
+  "matchup": "IND-TEN",
+  "date": "2026-12-20",
+  "sources": [
+    "https://static.www.nfl.com/image/upload/v1797801471/gamecenter/ac605b63-4feb-11f1-abca-2c54536568a9.pdf",
+    "https://www.footballdb.com/games/boxscore/indianapolis-colts-vs-tennessee-titans-2026122002",
+    "https://espntoday.pages.dev/nfl/boxscore/_/gameId/401873131",
+    "https://www.tennesseetitans.com/news/titans-break-out-the-brooms-sweep-colts-with-20-14-win"
+  ],
+  "source_note": "espntoday is an unofficial mirror, not ESPN primary",
+  "score": {
+    "IND": 14,
+    "TEN": 20
+  },
+  "passing": [
+    [
+      "Richardson",
+      18,
+      32,
+      145,
+      0,
+      0,
+      2
+    ],
+    [
+      "Ward",
+      25,
+      37,
+      249,
+      2,
+      0,
+      4
+    ]
+  ],
+  "passing_columns": [
+    "player",
+    "comp",
+    "att",
+    "yd",
+    "TD",
+    "INT",
+    "sacks"
+  ],
+  "rushing": [
+    [
+      "Taylor",
+      11,
+      16,
+      4,
+      0
+    ],
+    [
+      "McGowan",
+      4,
+      55,
+      57,
+      1
+    ],
+    [
+      "Richardson",
+      8,
+      46,
+      17,
+      1
+    ],
+    [
+      "Gould",
+      1,
+      4,
+      4,
+      0
+    ],
+    [
+      "Pollard",
+      25,
+      143,
+      25,
+      0
+    ],
+    [
+      "Ward",
+      4,
+      8,
+      8,
+      0
+    ]
+  ],
+  "rushing_columns": [
+    "player",
+    "att",
+    "yd",
+    "long",
+    "TD"
+  ],
+  "receiving": [
+    [
+      "Warren",
+      10,
+      8,
+      65,
+      19
+    ],
+    [
+      "Taylor",
+      5,
+      5,
+      30,
+      23
+    ],
+    [
+      "Gould",
+      6,
+      2,
+      26,
+      24
+    ],
+    [
+      "Treadwell",
+      5,
+      1,
+      12,
+      12
+    ],
+    [
+      "Dulin",
+      3,
+      1,
+      7,
+      7
+    ],
+    [
+      "Burks",
+      1,
+      1,
+      5,
+      5
+    ],
+    [
+      "Ayomanor",
+      6,
+      6,
+      70,
+      17
+    ],
+    [
+      "Restrepo",
+      10,
+      8,
+      66,
+      15
+    ],
+    [
+      "Helm",
+      7,
+      4,
+      56,
+      25
+    ],
+    [
+      "Tate",
+      3,
+      3,
+      21,
+      11
+    ],
+    [
+      "Pollard",
+      4,
+      2,
+      15,
+      11
+    ],
+    [
+      "Ridley",
+      2,
+      1,
+      12,
+      12
+    ],
+    [
+      "Bellinger",
+      2,
+      1,
+      9,
+      9
+    ]
+  ],
+  "receiving_columns": [
+    "player",
+    "targets",
+    "rec",
+    "yd",
+    "long"
+  ],
+  "kicking": {
+    "IND": [
+      0,
+      0
+    ],
+    "TEN": [
+      2,
+      2
+    ]
+  },
+  "team_sacks": {
+    "IND": 4,
+    "TEN": 2
+  },
+  "weather": {
+    "F": 53,
+    "wind_mph": 10,
+    "condition": "sunny"
+  },
+  "injury": "Tate ankle first quarter, settlement unknown",
+  "comparison": {
+    "rows": [
+      [
+        "Gould U2.5 rec",
+        2,
+        "hit"
+      ],
+      [
+        "Burks U1.5 rec",
+        1,
+        "hit"
+      ],
+      [
+        "Bellinger U9.5 recyd",
+        9,
+        "hit"
+      ],
+      [
+        "Taylor O102.5 combined",
+        46,
+        "miss"
+      ],
+      [
+        "Treadwell U30.5 recyd",
+        12,
+        "hit"
+      ],
+      [
+        "Tate O5.5 rec",
+        3,
+        "miss injury affected"
+      ],
+      [
+        "Taylor O2.5 rec",
+        5,
+        "hit"
+      ],
+      [
+        "Ward O1.5 passTD",
+        2,
+        "hit"
+      ],
+      [
+        "Shrader O1.5 FG",
+        0,
+        "miss"
+      ],
+      [
+        "Restrepo U27.5 recyd",
+        66,
+        "miss"
+      ],
+      [
+        "Richardson O48.5 rush",
+        46,
+        "miss"
+      ],
+      [
+        "Pollard O19.5 att",
+        25,
+        "hit"
+      ]
+    ],
+    "hits": 7,
+    "misses": 5,
+    "authenticated_grading": null
+  },
+  "holds": [
+    "original pregame list authentication",
+    "complete individual sacks and snaps",
+    "sportsbook settlement",
+    "independent primary receiving target verification"
+  ],
+  "weights_changed": false
+}
