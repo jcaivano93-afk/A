@@ -1,0 +1,1524 @@
+{
+  "schema_version": 1,
+  "season": 2026,
+  "week": 15,
+  "recovery_date": "2026-12-22",
+  "scope": "Original Library uploads; not complete chat transcript; no authenticated frozen prediction claims. Raw private screenshots and unrelated UI text excluded. Device timestamps are displayed clock readings; timezone inferred from Eastern slate context and not server attestation. Preserve capture-level price differences. A line is not a selection. Live stats are not sportsbook lines. All sources indexed by original SHA-256; no image-derived outcome or ranking changes. Library upload dates indicate ingestion, not message generation or screenshot capture.",
+  "counts": {
+    "files": 52,
+    "unique_files": 41,
+    "duplicate_copies": 11,
+    "unique_images": 40,
+    "images_by_category": {
+      "sportsbook_offer": 19,
+      "espn_box_score": 18,
+      "github_workflow_or_pull_request": 3
+    },
+    "ESPN_images_by_phase": {
+      "halftime": 3,
+      "in_game_Q2": 9,
+      "final": 6
+    },
+    "visually_transcribed_offer_rows": 32,
+    "distinct_player_market_thresholds": 28,
+    "offer_images_with_some_verified_rows": 7,
+    "authenticated_original_predictions_added": 0
+  },
+  "screenshot_manifest": [
+    {
+      "source_sha256": "fc647ce73371f54753285b4f61c3b8b5be97c7ebc13a9bc76c6a7a6160b91cb8",
+      "filenames": [
+        "IMG_0376.png"
+      ],
+      "bytes": 812743,
+      "category": "sportsbook_offer",
+      "source": "Hard Rock Bet",
+      "matchup_context": "SEA@PHI",
+      "phase": "pregame",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "16:50",
+      "market_extraction": "pending",
+      "library_upload_times_utc": [
+        {
+          "filename": "IMG_0376.png",
+          "uploaded_at": "2026-12-19T21:54:51.291380+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "0376c73e04ee69ff24bf437c27eaf02eede215421bcc80541112f58741055940",
+      "filenames": [
+        "IMG_0377(1).png",
+        "IMG_0377.png"
+      ],
+      "bytes": 1529472,
+      "category": "sportsbook_offer",
+      "source": "Hard Rock Bet",
+      "matchup_context": "CHI@BUF",
+      "phase": "pregame",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "16:51",
+      "market_extraction": "pending",
+      "library_upload_times_utc": [
+        {
+          "filename": "IMG_0377(1).png",
+          "uploaded_at": "2026-12-19T21:57:22.807572+00:00"
+        },
+        {
+          "filename": "IMG_0377.png",
+          "uploaded_at": "2026-12-19T21:54:49.983665+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "c5cc7be1b1cdf4bae4cbce4ce1d9b477b94e62331771d01fbbf31cc7675ac54a",
+      "filenames": [
+        "IMG_0378(1).png",
+        "IMG_0378.png"
+      ],
+      "bytes": 1468929,
+      "category": "sportsbook_offer",
+      "source": "Hard Rock Bet",
+      "matchup_context": "SEA@PHI",
+      "phase": "pregame",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "16:51",
+      "market_extraction": "pending",
+      "library_upload_times_utc": [
+        {
+          "filename": "IMG_0378(1).png",
+          "uploaded_at": "2026-12-19T21:57:22.788074+00:00"
+        },
+        {
+          "filename": "IMG_0378.png",
+          "uploaded_at": "2026-12-19T21:54:49.931009+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "8a332897e02091934031fe56da550f9fed4b872767a6b9072952a4d945169029",
+      "filenames": [
+        "IMG_0379(1).png",
+        "IMG_0379(2).png",
+        "IMG_0379.png"
+      ],
+      "bytes": 1513361,
+      "category": "sportsbook_offer",
+      "source": "Hard Rock Bet",
+      "matchup_context": "CHI@BUF",
+      "phase": "pregame",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "16:51",
+      "market_extraction": "pending",
+      "library_upload_times_utc": [
+        {
+          "filename": "IMG_0379(1).png",
+          "uploaded_at": "2026-12-19T21:54:49.757029+00:00"
+        },
+        {
+          "filename": "IMG_0379(2).png",
+          "uploaded_at": "2026-12-19T21:57:22.313804+00:00"
+        },
+        {
+          "filename": "IMG_0379.png",
+          "uploaded_at": "2026-12-19T21:52:34.468050+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "c2a5f29ec7ccea00989e3d1591ea378a919ee2be2b208dae0e0c0f9bea0509da",
+      "filenames": [
+        "IMG_0380(1).png",
+        "IMG_0380(2).png",
+        "IMG_0380.png"
+      ],
+      "bytes": 1459266,
+      "category": "sportsbook_offer",
+      "source": "Hard Rock Bet",
+      "matchup_context": "SEA@PHI",
+      "phase": "pregame",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "16:51",
+      "market_extraction": "pending",
+      "library_upload_times_utc": [
+        {
+          "filename": "IMG_0380(1).png",
+          "uploaded_at": "2026-12-19T21:54:49.840695+00:00"
+        },
+        {
+          "filename": "IMG_0380(2).png",
+          "uploaded_at": "2026-12-19T21:57:18.861965+00:00"
+        },
+        {
+          "filename": "IMG_0380.png",
+          "uploaded_at": "2026-12-19T21:52:34.345175+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "3a9a1f1efc472cfca22725adff3eca974f36aa47c0b030850d67a407eda47576",
+      "filenames": [
+        "IMG_0381(1).png",
+        "IMG_0381(2).png",
+        "IMG_0381.png"
+      ],
+      "bytes": 1505351,
+      "category": "sportsbook_offer",
+      "source": "Hard Rock Bet",
+      "matchup_context": "CHI@BUF",
+      "phase": "pregame",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "16:52",
+      "market_extraction": "pending",
+      "library_upload_times_utc": [
+        {
+          "filename": "IMG_0381(1).png",
+          "uploaded_at": "2026-12-19T21:54:47.950827+00:00"
+        },
+        {
+          "filename": "IMG_0381(2).png",
+          "uploaded_at": "2026-12-19T21:57:19.316220+00:00"
+        },
+        {
+          "filename": "IMG_0381.png",
+          "uploaded_at": "2026-12-19T21:52:34.031908+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "01773ba61ba17724a42c932f4758727d57896303ff2147912fe930cac3d50dca",
+      "filenames": [
+        "IMG_0382.png"
+      ],
+      "bytes": 805992,
+      "category": "sportsbook_offer",
+      "source": "Hard Rock Bet",
+      "matchup_context": "SEA@PHI; CHI@BUF",
+      "phase": "pregame",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "16:55",
+      "market_extraction": "pending",
+      "library_upload_times_utc": [
+        {
+          "filename": "IMG_0382.png",
+          "uploaded_at": "2026-12-19T21:57:19.427858+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "e3ed03d31f4edc2c8cf469c1bf4d7d19b3b18cbcf6dab37ee3725def8a5c9806",
+      "filenames": [
+        "IMG_0383.png"
+      ],
+      "bytes": 735087,
+      "category": "sportsbook_offer",
+      "source": "Hard Rock Bet",
+      "matchup_context": "SEA@PHI; CHI@BUF",
+      "phase": "pregame",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "16:56",
+      "market_extraction": "partially_transcribed_visual",
+      "library_upload_times_utc": [
+        {
+          "filename": "IMG_0383.png",
+          "uploaded_at": "2026-12-19T21:57:18.501928+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "176863d54d3ef30e611990ec693ee56de16b355a315a6f77779893d607870fc5",
+      "filenames": [
+        "IMG_0384.png"
+      ],
+      "bytes": 750188,
+      "category": "sportsbook_offer",
+      "source": "Hard Rock Bet",
+      "matchup_context": "SEA@PHI; CHI@BUF",
+      "phase": "pregame",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "16:56",
+      "market_extraction": "partially_transcribed_visual",
+      "library_upload_times_utc": [
+        {
+          "filename": "IMG_0384.png",
+          "uploaded_at": "2026-12-19T21:57:19.448204+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "66a0208152c27bbc16d02b4bfd7e81f5877de6e5b51bafb8809fed8903be637a",
+      "filenames": [
+        "IMG_0386.png"
+      ],
+      "bytes": 796066,
+      "category": "sportsbook_offer",
+      "source": "Hard Rock Bet",
+      "matchup_context": "CHI@BUF",
+      "phase": "pregame",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "19:04",
+      "market_extraction": "pending",
+      "library_upload_times_utc": [
+        {
+          "filename": "IMG_0386.png",
+          "uploaded_at": "2026-12-20T00:06:00.862872+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "6b0ae0a39d1155b02a52b031f1500ff6013ffbd39e52a32b235bba4400b10d57",
+      "filenames": [
+        "IMG_0387.png"
+      ],
+      "bytes": 794194,
+      "category": "sportsbook_offer",
+      "source": "Hard Rock Bet",
+      "matchup_context": "CHI@BUF",
+      "phase": "pregame",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "19:05",
+      "market_extraction": "pending",
+      "library_upload_times_utc": [
+        {
+          "filename": "IMG_0387.png",
+          "uploaded_at": "2026-12-20T00:06:00.548703+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "0bfdbb8cfb14b16f168e918beae4423459d2c0bd85ce4cd42c99b7da7e10f849",
+      "filenames": [
+        "IMG_0390.png"
+      ],
+      "bytes": 1221776,
+      "category": "sportsbook_offer",
+      "source": "Hard Rock Bet",
+      "matchup_context": "CHI@BUF",
+      "phase": "pregame",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "19:31",
+      "market_extraction": "partially_transcribed_visual",
+      "library_upload_times_utc": [
+        {
+          "filename": "IMG_0390.png",
+          "uploaded_at": "2026-12-20T00:33:26.865795+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "9d65272f05ca01c2e099a24eb3fbc9565122d78e6129282b95dff149f9f38ae0",
+      "filenames": [
+        "IMG_0391.png"
+      ],
+      "bytes": 1182054,
+      "category": "sportsbook_offer",
+      "source": "Hard Rock Bet",
+      "matchup_context": "CHI@BUF",
+      "phase": "pregame",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "19:32",
+      "market_extraction": "partially_transcribed_visual",
+      "library_upload_times_utc": [
+        {
+          "filename": "IMG_0391.png",
+          "uploaded_at": "2026-12-20T00:33:23.661048+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "24ad077b84e975e1edf1fff15005319c8b60841b8e896b41070fcb323e558395",
+      "filenames": [
+        "IMG_0392.png"
+      ],
+      "bytes": 1204917,
+      "category": "sportsbook_offer",
+      "source": "Hard Rock Bet",
+      "matchup_context": "CHI@BUF",
+      "phase": "pregame",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "19:32",
+      "market_extraction": "partially_transcribed_visual",
+      "library_upload_times_utc": [
+        {
+          "filename": "IMG_0392.png",
+          "uploaded_at": "2026-12-20T00:33:23.484635+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "433c85c33ad5f2d22a0016ef00be7b6f735a6eb45b5e7322754fc181f3ad955d",
+      "filenames": [
+        "IMG_0393.png"
+      ],
+      "bytes": 1274323,
+      "category": "sportsbook_offer",
+      "source": "Hard Rock Bet",
+      "matchup_context": "CHI@BUF",
+      "phase": "pregame",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "19:32",
+      "market_extraction": "pending",
+      "library_upload_times_utc": [
+        {
+          "filename": "IMG_0393.png",
+          "uploaded_at": "2026-12-20T00:33:23.932808+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "f79dbbce36748488b4bc6de668857a4d8ce0c902731443bf87d771862aced847",
+      "filenames": [
+        "IMG_0394.png"
+      ],
+      "bytes": 1398629,
+      "category": "sportsbook_offer",
+      "source": "Hard Rock Bet",
+      "matchup_context": "CHI@BUF",
+      "phase": "pregame",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "19:32",
+      "market_extraction": "partially_transcribed_visual",
+      "library_upload_times_utc": [
+        {
+          "filename": "IMG_0394.png",
+          "uploaded_at": "2026-12-20T00:33:24.068893+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "f12448678f8bcb8c2dd7bc544a677c9cf6334278458412a36099ae862d4af07b",
+      "filenames": [
+        "IMG_0395.png"
+      ],
+      "bytes": 1352459,
+      "category": "sportsbook_offer",
+      "source": "Hard Rock Bet",
+      "matchup_context": "CHI@BUF",
+      "phase": "pregame",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "19:32",
+      "market_extraction": "partially_transcribed_visual",
+      "library_upload_times_utc": [
+        {
+          "filename": "IMG_0395.png",
+          "uploaded_at": "2026-12-20T00:33:22.926382+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "8ee71d71c72f3685fa03393c4f513994c250aa0dc4a2cf41c959d30378837865",
+      "filenames": [
+        "IMG_0404.png"
+      ],
+      "bytes": 574924,
+      "category": "espn_box_score",
+      "source": "ESPN",
+      "matchup": "CHI@BUF",
+      "phase": "halftime",
+      "away_score": 14,
+      "home_score": 9,
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "21:49",
+      "header_verification": "contact_sheet_and_OCR",
+      "library_upload_times_utc": [
+        {
+          "filename": "IMG_0404.png",
+          "uploaded_at": "2026-12-20T19:10:19.367670+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "9664ea30f9f1520605a86263860c88c9b38f3fc568b43ad69716f8953da12ea3",
+      "filenames": [
+        "IMG_0408.png"
+      ],
+      "bytes": 649913,
+      "category": "espn_box_score",
+      "source": "ESPN",
+      "matchup": "ATL@WSH",
+      "phase": "in_game_Q2",
+      "game_clock_remaining": "2:00",
+      "away_score": 0,
+      "home_score": 7,
+      "displayed_device_date": "2026-12-20",
+      "displayed_device_time": "14:07",
+      "header_verification": "visual_crop_and_OCR",
+      "library_upload_times_utc": [
+        {
+          "filename": "IMG_0408.png",
+          "uploaded_at": "2026-12-20T19:10:19.314829+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "3a4e498f696b379390d5044f9afc95514fe6a0b05dd160936324da10db3ad94e",
+      "filenames": [
+        "IMG_0409.png"
+      ],
+      "bytes": 637712,
+      "category": "espn_box_score",
+      "source": "ESPN",
+      "matchup": "BAL@PIT",
+      "phase": "in_game_Q2",
+      "game_clock_remaining": "6:21",
+      "away_score": 0,
+      "home_score": 3,
+      "displayed_device_date": "2026-12-20",
+      "displayed_device_time": "14:08",
+      "header_verification": "visual_crop_and_OCR",
+      "library_upload_times_utc": [
+        {
+          "filename": "IMG_0409.png",
+          "uploaded_at": "2026-12-20T19:10:19.176016+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "96cb09b3a4d62f2ec5b6b3c1882bb37cb2c489d0c3b9dfdb3f90e7dcee58e500",
+      "filenames": [
+        "IMG_0410.png"
+      ],
+      "bytes": 653395,
+      "category": "espn_box_score",
+      "source": "ESPN",
+      "matchup": "CIN@CAR",
+      "phase": "in_game_Q2",
+      "game_clock_remaining": "8:15",
+      "away_score": 10,
+      "home_score": 17,
+      "displayed_device_date": "2026-12-20",
+      "displayed_device_time": "14:08",
+      "header_verification": "visual_crop_and_OCR",
+      "library_upload_times_utc": [
+        {
+          "filename": "IMG_0410.png",
+          "uploaded_at": "2026-12-20T19:10:19.384617+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "87af9939a9f9e50c0bb489f5ec323a02e2c74cb128d9e90fc6e1a72c467094ce",
+      "filenames": [
+        "IMG_0411.png"
+      ],
+      "bytes": 661625,
+      "category": "espn_box_score",
+      "source": "ESPN",
+      "matchup": "CLE@NYG",
+      "phase": "in_game_Q2",
+      "game_clock_remaining": "4:29",
+      "away_score": 10,
+      "home_score": 0,
+      "displayed_device_date": "2026-12-20",
+      "displayed_device_time": "14:08",
+      "header_verification": "visual_crop_and_OCR",
+      "library_upload_times_utc": [
+        {
+          "filename": "IMG_0411.png",
+          "uploaded_at": "2026-12-20T19:10:17.003077+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "6305a33e5381d17e1d6f430d54a75bca7342ca998802c45d03e8e4ee91de111a",
+      "filenames": [
+        "IMG_0412.png"
+      ],
+      "bytes": 659804,
+      "category": "espn_box_score",
+      "source": "ESPN",
+      "matchup": "IND@TEN",
+      "phase": "in_game_Q2",
+      "game_clock_remaining": "11:36",
+      "away_score": 0,
+      "home_score": 17,
+      "displayed_device_date": "2026-12-20",
+      "displayed_device_time": "14:08",
+      "header_verification": "visual_crop_and_OCR",
+      "library_upload_times_utc": [
+        {
+          "filename": "IMG_0412.png",
+          "uploaded_at": "2026-12-20T19:10:17.105385+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "73a384b35947be3c9e39f94d08bd52263ec979017edf69d0f09c1538901cf98c",
+      "filenames": [
+        "IMG_0413.png"
+      ],
+      "bytes": 652943,
+      "category": "espn_box_score",
+      "source": "ESPN",
+      "matchup": "JAX@HOU",
+      "phase": "in_game_Q2",
+      "game_clock_remaining": "9:49",
+      "away_score": 3,
+      "home_score": 0,
+      "displayed_device_date": "2026-12-20",
+      "displayed_device_time": "14:09",
+      "header_verification": "visual_crop_and_OCR",
+      "library_upload_times_utc": [
+        {
+          "filename": "IMG_0413.png",
+          "uploaded_at": "2026-12-20T19:10:17.327885+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "2709f235615e48a195539d1cc76f29b4ad1fe5f8c1fe7b23b128414ee3aac154",
+      "filenames": [
+        "IMG_0414.png"
+      ],
+      "bytes": 629132,
+      "category": "espn_box_score",
+      "source": "ESPN",
+      "matchup": "MIA@GB",
+      "phase": "in_game_Q2",
+      "game_clock_remaining": "4:52",
+      "away_score": 7,
+      "home_score": 7,
+      "displayed_device_date": "2026-12-20",
+      "displayed_device_time": "14:09",
+      "header_verification": "visual_crop_and_OCR",
+      "library_upload_times_utc": [
+        {
+          "filename": "IMG_0414.png",
+          "uploaded_at": "2026-12-20T19:10:17.105362+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "3f20ec21b10d37ad3e3fecb0da0c42d4029bd4bc8fb138985b49b339e3902e5d",
+      "filenames": [
+        "IMG_0415.png"
+      ],
+      "bytes": 662175,
+      "category": "espn_box_score",
+      "source": "ESPN",
+      "matchup": "NO@TB",
+      "phase": "in_game_Q2",
+      "game_clock_remaining": "2:33",
+      "away_score": 3,
+      "home_score": 7,
+      "displayed_device_date": "2026-12-20",
+      "displayed_device_time": "14:09",
+      "header_verification": "visual_crop_and_OCR",
+      "library_upload_times_utc": [
+        {
+          "filename": "IMG_0415.png",
+          "uploaded_at": "2026-12-20T19:10:16.595586+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "3200ea7a3a0c8953b5862bf5d9d7cad146dc35ac408b1abbb6222a4d3254f84d",
+      "filenames": [
+        "image(10).png"
+      ],
+      "bytes": 302368,
+      "category": "sportsbook_offer",
+      "source": "Hard Rock Bet",
+      "matchup_context": "CHI@BUF",
+      "phase": "unknown",
+      "displayed_device_date": null,
+      "displayed_device_time": null,
+      "market_extraction": "pending",
+      "library_upload_times_utc": [
+        {
+          "filename": "image(10).png",
+          "uploaded_at": "2026-12-20T00:22:19.110276+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "04e74ccc5bc6204661c0b920683c297e12304dac83e09da0b89a5f790d2139fb",
+      "filenames": [
+        "image(20261220-002526).png"
+      ],
+      "bytes": 878378,
+      "category": "sportsbook_offer",
+      "source": "Hard Rock Bet",
+      "matchup_context": "CHI@BUF",
+      "phase": "pregame",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "19:23",
+      "market_extraction": "pending",
+      "library_upload_times_utc": [
+        {
+          "filename": "image(20261220-002526).png",
+          "uploaded_at": "2026-12-20T00:25:25.913868+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "345b7f89c12b8ea8df877ae8caad5b94d674c0fdb20f7b0ecfda5e26a0e52762",
+      "filenames": [
+        "image(20261220-005559).png"
+      ],
+      "bytes": 646081,
+      "category": "espn_box_score",
+      "source": "ESPN",
+      "matchup": "SEA@PHI",
+      "phase": "final",
+      "away_score": 25,
+      "home_score": 17,
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "19:55",
+      "header_verification": "contact_sheet_and_OCR",
+      "library_upload_times_utc": [
+        {
+          "filename": "image(20261220-005559).png",
+          "uploaded_at": "2026-12-20T00:55:58.858746+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "c173506a8ca72b1e961f557fc318fd2ec6765537b262f6611556bc5c41c00e86",
+      "filenames": [
+        "image(20261220-005627).png",
+        "image(20261220-005644).png"
+      ],
+      "bytes": 619210,
+      "category": "espn_box_score",
+      "source": "ESPN",
+      "matchup": "SEA@PHI",
+      "phase": "final",
+      "away_score": 25,
+      "home_score": 17,
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "19:56",
+      "header_verification": "contact_sheet_and_OCR",
+      "library_upload_times_utc": [
+        {
+          "filename": "image(20261220-005627).png",
+          "uploaded_at": "2026-12-20T00:56:27.055628+00:00"
+        },
+        {
+          "filename": "image(20261220-005644).png",
+          "uploaded_at": "2026-12-20T00:56:44.514833+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "b9d71c81c93020bca54d45ccdd550533fd98e3ea9b7147bddc84931a756b97aa",
+      "filenames": [
+        "image(20261220-005701).png"
+      ],
+      "bytes": 638828,
+      "category": "espn_box_score",
+      "source": "ESPN",
+      "matchup": "SEA@PHI",
+      "phase": "final",
+      "away_score": 25,
+      "home_score": 17,
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "19:56",
+      "header_verification": "contact_sheet_and_OCR",
+      "library_upload_times_utc": [
+        {
+          "filename": "image(20261220-005701).png",
+          "uploaded_at": "2026-12-20T00:57:01.426148+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "286661e7a02fba1d480b9e8fc1757f5355248e2c76c2cdeae7095adae4774a0e",
+      "filenames": [
+        "image(20261220-024851).png"
+      ],
+      "bytes": 649414,
+      "category": "espn_box_score",
+      "source": "ESPN",
+      "matchup": "CHI@BUF",
+      "phase": "halftime",
+      "away_score": 14,
+      "home_score": 9,
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "21:48",
+      "header_verification": "contact_sheet_and_OCR",
+      "library_upload_times_utc": [
+        {
+          "filename": "image(20261220-024851).png",
+          "uploaded_at": "2026-12-20T02:48:50.983045+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "933db9c0343959bfafe2fdccfaca7b34a1ffe289375f8c7f7bd7f105193ef5f2",
+      "filenames": [
+        "image(20261220-024913).png",
+        "image(20261220-024926).png"
+      ],
+      "bytes": 615643,
+      "category": "espn_box_score",
+      "source": "ESPN",
+      "matchup": "CHI@BUF",
+      "phase": "halftime",
+      "away_score": 14,
+      "home_score": 9,
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "21:49",
+      "header_verification": "contact_sheet_and_OCR",
+      "library_upload_times_utc": [
+        {
+          "filename": "image(20261220-024913).png",
+          "uploaded_at": "2026-12-20T02:49:13.269145+00:00"
+        },
+        {
+          "filename": "image(20261220-024926).png",
+          "uploaded_at": "2026-12-20T02:49:26.002995+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "05eac48bc74ccc0cd8d360ce84ae73cdd448b8d4f7c8242d985b369d052800ea",
+      "filenames": [
+        "image(20261220-043504).png"
+      ],
+      "bytes": 642743,
+      "category": "espn_box_score",
+      "source": "ESPN",
+      "matchup": "CHI@BUF",
+      "phase": "final",
+      "away_score": 28,
+      "home_score": 34,
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "23:34",
+      "header_verification": "contact_sheet_and_OCR",
+      "library_upload_times_utc": [
+        {
+          "filename": "image(20261220-043504).png",
+          "uploaded_at": "2026-12-20T04:35:04.210336+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "8bc0234700acab5c9b04e95f3e11be09c545bbcf8131e5ebfcbaa982e8905c3c",
+      "filenames": [
+        "image(20261220-043519).png"
+      ],
+      "bytes": 647967,
+      "category": "espn_box_score",
+      "source": "ESPN",
+      "matchup": "CHI@BUF",
+      "phase": "final",
+      "away_score": 28,
+      "home_score": 34,
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "23:35",
+      "header_verification": "contact_sheet_and_OCR",
+      "library_upload_times_utc": [
+        {
+          "filename": "image(20261220-043519).png",
+          "uploaded_at": "2026-12-20T04:35:18.812008+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "148c661a09bfb75b27aac24f2e4896c80fe8380fd4e04aaf9588f686df820a8a",
+      "filenames": [
+        "image(20261220-043540).png"
+      ],
+      "bytes": 624311,
+      "category": "espn_box_score",
+      "source": "ESPN",
+      "matchup": "CHI@BUF",
+      "phase": "final",
+      "away_score": 28,
+      "home_score": 34,
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "23:35",
+      "header_verification": "contact_sheet_and_OCR",
+      "library_upload_times_utc": [
+        {
+          "filename": "image(20261220-043540).png",
+          "uploaded_at": "2026-12-20T04:35:40.527696+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "df39d8ce5782b7427c88ef766c907f67143ba9b4f8ff991cde653cc1d2d1d9f9",
+      "filenames": [
+        "image(6).png"
+      ],
+      "bytes": 856061,
+      "category": "github_workflow_or_pull_request",
+      "phase": "not_sports_evidence",
+      "library_upload_times_utc": [
+        {
+          "filename": "image(6).png",
+          "uploaded_at": "2026-12-18T16:41:59.329500+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "8a5ab177bd4a49ab59749d04678c8ce4d93f54ed886f449155729b220d0eb731",
+      "filenames": [
+        "image(7).png"
+      ],
+      "bytes": 1077032,
+      "category": "github_workflow_or_pull_request",
+      "phase": "not_sports_evidence",
+      "library_upload_times_utc": [
+        {
+          "filename": "image(7).png",
+          "uploaded_at": "2026-12-18T16:42:55.744470+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "1bb4d9c2a8f14e5743582afc5df8ef58e8ccbc2df953a9ea107a8f2287041206",
+      "filenames": [
+        "image(8).png"
+      ],
+      "bytes": 1303627,
+      "category": "github_workflow_or_pull_request",
+      "phase": "not_sports_evidence",
+      "library_upload_times_utc": [
+        {
+          "filename": "image(8).png",
+          "uploaded_at": "2026-12-18T16:43:39.230821+00:00"
+        }
+      ]
+    },
+    {
+      "source_sha256": "38e9dcf638e8a3ba0c7fda6151b1a4fb530c0a33538728f29334aa77cfe02c34",
+      "filenames": [
+        "image(9).png"
+      ],
+      "bytes": 663150,
+      "category": "espn_box_score",
+      "source": "ESPN",
+      "matchup": "SEA@PHI",
+      "phase": "in_game_Q2",
+      "game_clock_remaining": "6:41",
+      "away_score": 6,
+      "home_score": 10,
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "17:44",
+      "header_verification": "contact_sheet_and_OCR",
+      "library_upload_times_utc": [
+        {
+          "filename": "image(9).png",
+          "uploaded_at": "2026-12-19T22:45:05.412167+00:00"
+        }
+      ]
+    }
+  ],
+  "offer_rows": [
+    {
+      "source_sha256": "e3ed03d31f4edc2c8cf469c1bf4d7d19b3b18cbcf6dab37ee3725def8a5c9806",
+      "filename": "IMG_0383.png",
+      "matchup": "SEA@PHI",
+      "team": "SEA",
+      "player": "Sam Darnold",
+      "market": "passing_TDs",
+      "threshold": 1.5,
+      "american_odds_over": -115,
+      "american_odds_under": -115,
+      "under_offer_status": "displayed",
+      "displayed_kickoff_est": "2026-12-19T17:00:00-05:00",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "16:56",
+      "phase": "pregame",
+      "verification": "visual_read_of_original_pixels_and_OCR",
+      "selection_status": "offered_market_not_prediction"
+    },
+    {
+      "source_sha256": "e3ed03d31f4edc2c8cf469c1bf4d7d19b3b18cbcf6dab37ee3725def8a5c9806",
+      "filename": "IMG_0383.png",
+      "matchup": "SEA@PHI",
+      "team": "PHI",
+      "player": "Joe Milton III",
+      "market": "passing_TDs",
+      "threshold": 0.5,
+      "american_odds_over": -145,
+      "american_odds_under": 110,
+      "under_offer_status": "displayed",
+      "displayed_kickoff_est": "2026-12-19T17:00:00-05:00",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "16:56",
+      "phase": "pregame",
+      "verification": "visual_read_of_original_pixels_and_OCR",
+      "selection_status": "offered_market_not_prediction"
+    },
+    {
+      "source_sha256": "e3ed03d31f4edc2c8cf469c1bf4d7d19b3b18cbcf6dab37ee3725def8a5c9806",
+      "filename": "IMG_0383.png",
+      "matchup": "CHI@BUF",
+      "team": "CHI",
+      "player": "Caleb Williams",
+      "market": "passing_TDs",
+      "threshold": 1.5,
+      "american_odds_over": -165,
+      "american_odds_under": 120,
+      "under_offer_status": "displayed",
+      "displayed_kickoff_est": "2026-12-19T20:20:00-05:00",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "16:56",
+      "phase": "pregame",
+      "verification": "visual_read_of_original_pixels_and_OCR",
+      "selection_status": "offered_market_not_prediction"
+    },
+    {
+      "source_sha256": "e3ed03d31f4edc2c8cf469c1bf4d7d19b3b18cbcf6dab37ee3725def8a5c9806",
+      "filename": "IMG_0383.png",
+      "matchup": "CHI@BUF",
+      "team": "BUF",
+      "player": "Josh Allen",
+      "market": "passing_TDs",
+      "threshold": 1.5,
+      "american_odds_over": -130,
+      "american_odds_under": 100,
+      "under_offer_status": "displayed",
+      "displayed_kickoff_est": "2026-12-19T20:20:00-05:00",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "16:56",
+      "phase": "pregame",
+      "verification": "visual_read_of_original_pixels_and_OCR",
+      "selection_status": "offered_market_not_prediction"
+    },
+    {
+      "source_sha256": "176863d54d3ef30e611990ec693ee56de16b355a315a6f77779893d607870fc5",
+      "filename": "IMG_0384.png",
+      "matchup": "SEA@PHI",
+      "team": "SEA",
+      "player": "Sam Darnold",
+      "market": "passing_yards",
+      "threshold": 213.5,
+      "american_odds_over": -115,
+      "american_odds_under": -115,
+      "under_offer_status": "displayed",
+      "displayed_kickoff_est": "2026-12-19T17:00:00-05:00",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "16:56",
+      "phase": "pregame",
+      "verification": "visual_read_of_original_pixels_and_OCR",
+      "selection_status": "offered_market_not_prediction"
+    },
+    {
+      "source_sha256": "176863d54d3ef30e611990ec693ee56de16b355a315a6f77779893d607870fc5",
+      "filename": "IMG_0384.png",
+      "matchup": "SEA@PHI",
+      "team": "PHI",
+      "player": "Joe Milton III",
+      "market": "passing_yards",
+      "threshold": 163.5,
+      "american_odds_over": -115,
+      "american_odds_under": -115,
+      "under_offer_status": "displayed",
+      "displayed_kickoff_est": "2026-12-19T17:00:00-05:00",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "16:56",
+      "phase": "pregame",
+      "verification": "visual_read_of_original_pixels_and_OCR",
+      "selection_status": "offered_market_not_prediction"
+    },
+    {
+      "source_sha256": "176863d54d3ef30e611990ec693ee56de16b355a315a6f77779893d607870fc5",
+      "filename": "IMG_0384.png",
+      "matchup": "CHI@BUF",
+      "team": "CHI",
+      "player": "Caleb Williams",
+      "market": "passing_yards",
+      "threshold": 255.5,
+      "american_odds_over": -115,
+      "american_odds_under": -115,
+      "under_offer_status": "displayed",
+      "displayed_kickoff_est": "2026-12-19T20:20:00-05:00",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "16:56",
+      "phase": "pregame",
+      "verification": "visual_read_of_original_pixels_and_OCR",
+      "selection_status": "offered_market_not_prediction"
+    },
+    {
+      "source_sha256": "176863d54d3ef30e611990ec693ee56de16b355a315a6f77779893d607870fc5",
+      "filename": "IMG_0384.png",
+      "matchup": "CHI@BUF",
+      "team": "BUF",
+      "player": "Josh Allen",
+      "market": "passing_yards",
+      "threshold": 253.5,
+      "american_odds_over": -115,
+      "american_odds_under": -115,
+      "under_offer_status": "displayed",
+      "displayed_kickoff_est": "2026-12-19T20:20:00-05:00",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "16:56",
+      "phase": "pregame",
+      "verification": "visual_read_of_original_pixels_and_OCR",
+      "selection_status": "offered_market_not_prediction"
+    },
+    {
+      "source_sha256": "f12448678f8bcb8c2dd7bc544a677c9cf6334278458412a36099ae862d4af07b",
+      "filename": "IMG_0395.png",
+      "matchup": "CHI@BUF",
+      "team": "CHI",
+      "player": "Caleb Williams",
+      "market": "passing_yards",
+      "threshold": 255.5,
+      "american_odds_over": -115,
+      "american_odds_under": -115,
+      "under_offer_status": "displayed",
+      "displayed_kickoff_est": "2026-12-19T20:20:00-05:00",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "19:32",
+      "phase": "pregame",
+      "verification": "visual_read_of_original_pixels_and_OCR",
+      "selection_status": "offered_market_not_prediction"
+    },
+    {
+      "source_sha256": "f12448678f8bcb8c2dd7bc544a677c9cf6334278458412a36099ae862d4af07b",
+      "filename": "IMG_0395.png",
+      "matchup": "CHI@BUF",
+      "team": "BUF",
+      "player": "Josh Allen",
+      "market": "passing_yards",
+      "threshold": 253.5,
+      "american_odds_over": -115,
+      "american_odds_under": -115,
+      "under_offer_status": "displayed",
+      "displayed_kickoff_est": "2026-12-19T20:20:00-05:00",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "19:32",
+      "phase": "pregame",
+      "verification": "visual_read_of_original_pixels_and_OCR",
+      "selection_status": "offered_market_not_prediction"
+    },
+    {
+      "source_sha256": "0bfdbb8cfb14b16f168e918beae4423459d2c0bd85ce4cd42c99b7da7e10f849",
+      "filename": "IMG_0390.png",
+      "matchup": "CHI@BUF",
+      "team": "CHI",
+      "player": "Caleb Williams",
+      "market": "longest_pass_completion",
+      "threshold": 37.5,
+      "american_odds_over": -120,
+      "american_odds_under": -110,
+      "under_offer_status": "displayed",
+      "displayed_kickoff_est": "2026-12-19T20:20:00-05:00",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "19:31",
+      "phase": "pregame",
+      "verification": "visual_read_of_original_pixels_and_OCR",
+      "selection_status": "offered_market_not_prediction"
+    },
+    {
+      "source_sha256": "0bfdbb8cfb14b16f168e918beae4423459d2c0bd85ce4cd42c99b7da7e10f849",
+      "filename": "IMG_0390.png",
+      "matchup": "CHI@BUF",
+      "team": "CHI",
+      "player": "Caleb Williams",
+      "market": "passing_plus_rushing_yards",
+      "threshold": 273.5,
+      "american_odds_over": -115,
+      "american_odds_under": -115,
+      "under_offer_status": "displayed",
+      "displayed_kickoff_est": "2026-12-19T20:20:00-05:00",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "19:31",
+      "phase": "pregame",
+      "verification": "visual_read_of_original_pixels_and_OCR",
+      "selection_status": "offered_market_not_prediction"
+    },
+    {
+      "source_sha256": "0bfdbb8cfb14b16f168e918beae4423459d2c0bd85ce4cd42c99b7da7e10f849",
+      "filename": "IMG_0390.png",
+      "matchup": "CHI@BUF",
+      "team": "BUF",
+      "player": "Josh Allen",
+      "market": "longest_pass_completion",
+      "threshold": 39.5,
+      "american_odds_over": -120,
+      "american_odds_under": -110,
+      "under_offer_status": "displayed",
+      "displayed_kickoff_est": "2026-12-19T20:20:00-05:00",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "19:31",
+      "phase": "pregame",
+      "verification": "visual_read_of_original_pixels_and_OCR",
+      "selection_status": "offered_market_not_prediction"
+    },
+    {
+      "source_sha256": "0bfdbb8cfb14b16f168e918beae4423459d2c0bd85ce4cd42c99b7da7e10f849",
+      "filename": "IMG_0390.png",
+      "matchup": "CHI@BUF",
+      "team": "BUF",
+      "player": "Josh Allen",
+      "market": "passing_plus_rushing_yards",
+      "threshold": 301.5,
+      "american_odds_over": -115,
+      "american_odds_under": -115,
+      "under_offer_status": "displayed",
+      "displayed_kickoff_est": "2026-12-19T20:20:00-05:00",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "19:31",
+      "phase": "pregame",
+      "verification": "visual_read_of_original_pixels_and_OCR",
+      "selection_status": "offered_market_not_prediction"
+    },
+    {
+      "source_sha256": "9d65272f05ca01c2e099a24eb3fbc9565122d78e6129282b95dff149f9f38ae0",
+      "filename": "IMG_0391.png",
+      "matchup": "CHI@BUF",
+      "team": "BUF",
+      "player": "Josh Allen",
+      "market": "pass_attempts",
+      "threshold": 30.5,
+      "american_odds_over": -115,
+      "american_odds_under": -115,
+      "under_offer_status": "displayed",
+      "displayed_kickoff_est": "2026-12-19T20:20:00-05:00",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "19:32",
+      "phase": "pregame",
+      "verification": "visual_read_of_original_pixels_and_OCR",
+      "selection_status": "offered_market_not_prediction"
+    },
+    {
+      "source_sha256": "9d65272f05ca01c2e099a24eb3fbc9565122d78e6129282b95dff149f9f38ae0",
+      "filename": "IMG_0391.png",
+      "matchup": "CHI@BUF",
+      "team": "CHI",
+      "player": "Caleb Williams",
+      "market": "pass_completions",
+      "threshold": 21.5,
+      "american_odds_over": -110,
+      "american_odds_under": -120,
+      "under_offer_status": "displayed",
+      "displayed_kickoff_est": "2026-12-19T20:20:00-05:00",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "19:32",
+      "phase": "pregame",
+      "verification": "visual_read_of_original_pixels_and_OCR",
+      "selection_status": "offered_market_not_prediction"
+    },
+    {
+      "source_sha256": "9d65272f05ca01c2e099a24eb3fbc9565122d78e6129282b95dff149f9f38ae0",
+      "filename": "IMG_0391.png",
+      "matchup": "CHI@BUF",
+      "team": "BUF",
+      "player": "Josh Allen",
+      "market": "pass_completions",
+      "threshold": 20.5,
+      "american_odds_over": -110,
+      "american_odds_under": -120,
+      "under_offer_status": "displayed",
+      "displayed_kickoff_est": "2026-12-19T20:20:00-05:00",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "19:32",
+      "phase": "pregame",
+      "verification": "visual_read_of_original_pixels_and_OCR",
+      "selection_status": "offered_market_not_prediction"
+    },
+    {
+      "source_sha256": "24ad077b84e975e1edf1fff15005319c8b60841b8e896b41070fcb323e558395",
+      "filename": "IMG_0392.png",
+      "matchup": "CHI@BUF",
+      "team": "CHI",
+      "player": "Caleb Williams",
+      "market": "QB_interceptions",
+      "threshold": 0.5,
+      "american_odds_over": 105,
+      "american_odds_under": -130,
+      "under_offer_status": "displayed",
+      "displayed_kickoff_est": "2026-12-19T20:20:00-05:00",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "19:32",
+      "phase": "pregame",
+      "verification": "visual_read_of_original_pixels_and_OCR",
+      "selection_status": "offered_market_not_prediction"
+    },
+    {
+      "source_sha256": "24ad077b84e975e1edf1fff15005319c8b60841b8e896b41070fcb323e558395",
+      "filename": "IMG_0392.png",
+      "matchup": "CHI@BUF",
+      "team": "CHI",
+      "player": "Caleb Williams",
+      "market": "QB_interceptions",
+      "threshold": 1.5,
+      "american_odds_over": 450,
+      "american_odds_under": -900,
+      "under_offer_status": "displayed",
+      "displayed_kickoff_est": "2026-12-19T20:20:00-05:00",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "19:32",
+      "phase": "pregame",
+      "verification": "visual_read_of_original_pixels_and_OCR",
+      "selection_status": "offered_market_not_prediction"
+    },
+    {
+      "source_sha256": "24ad077b84e975e1edf1fff15005319c8b60841b8e896b41070fcb323e558395",
+      "filename": "IMG_0392.png",
+      "matchup": "CHI@BUF",
+      "team": "CHI",
+      "player": "Caleb Williams",
+      "market": "QB_interceptions",
+      "threshold": 2.5,
+      "american_odds_over": 2000,
+      "american_odds_under": -10000,
+      "under_offer_status": "displayed",
+      "displayed_kickoff_est": "2026-12-19T20:20:00-05:00",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "19:32",
+      "phase": "pregame",
+      "verification": "visual_read_of_original_pixels_and_OCR",
+      "selection_status": "offered_market_not_prediction"
+    },
+    {
+      "source_sha256": "24ad077b84e975e1edf1fff15005319c8b60841b8e896b41070fcb323e558395",
+      "filename": "IMG_0392.png",
+      "matchup": "CHI@BUF",
+      "team": "BUF",
+      "player": "Josh Allen",
+      "market": "QB_interceptions",
+      "threshold": 0.5,
+      "american_odds_over": -130,
+      "american_odds_under": 100,
+      "under_offer_status": "displayed",
+      "displayed_kickoff_est": "2026-12-19T20:20:00-05:00",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "19:32",
+      "phase": "pregame",
+      "verification": "visual_read_of_original_pixels_and_OCR",
+      "selection_status": "offered_market_not_prediction"
+    },
+    {
+      "source_sha256": "24ad077b84e975e1edf1fff15005319c8b60841b8e896b41070fcb323e558395",
+      "filename": "IMG_0392.png",
+      "matchup": "CHI@BUF",
+      "team": "BUF",
+      "player": "Josh Allen",
+      "market": "QB_interceptions",
+      "threshold": 1.5,
+      "american_odds_over": 350,
+      "american_odds_under": -600,
+      "under_offer_status": "displayed",
+      "displayed_kickoff_est": "2026-12-19T20:20:00-05:00",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "19:32",
+      "phase": "pregame",
+      "verification": "visual_read_of_original_pixels_and_OCR",
+      "selection_status": "offered_market_not_prediction"
+    },
+    {
+      "source_sha256": "24ad077b84e975e1edf1fff15005319c8b60841b8e896b41070fcb323e558395",
+      "filename": "IMG_0392.png",
+      "matchup": "CHI@BUF",
+      "team": "BUF",
+      "player": "Josh Allen",
+      "market": "QB_interceptions",
+      "threshold": 2.5,
+      "american_odds_over": 1300,
+      "american_odds_under": -5000,
+      "under_offer_status": "displayed",
+      "displayed_kickoff_est": "2026-12-19T20:20:00-05:00",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "19:32",
+      "phase": "pregame",
+      "verification": "visual_read_of_original_pixels_and_OCR",
+      "selection_status": "offered_market_not_prediction"
+    },
+    {
+      "source_sha256": "24ad077b84e975e1edf1fff15005319c8b60841b8e896b41070fcb323e558395",
+      "filename": "IMG_0392.png",
+      "matchup": "CHI@BUF",
+      "team": "CHI",
+      "player": "Caleb Williams",
+      "market": "pass_attempts",
+      "threshold": 34.5,
+      "american_odds_over": -120,
+      "american_odds_under": -110,
+      "under_offer_status": "displayed",
+      "displayed_kickoff_est": "2026-12-19T20:20:00-05:00",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "19:32",
+      "phase": "pregame",
+      "verification": "visual_read_of_original_pixels_and_OCR",
+      "selection_status": "offered_market_not_prediction"
+    },
+    {
+      "source_sha256": "f79dbbce36748488b4bc6de668857a4d8ce0c902731443bf87d771862aced847",
+      "filename": "IMG_0394.png",
+      "matchup": "CHI@BUF",
+      "team": "CHI",
+      "player": "Caleb Williams",
+      "market": "passing_TDs",
+      "threshold": 1.5,
+      "american_odds_over": -165,
+      "american_odds_under": 125,
+      "under_offer_status": "displayed",
+      "displayed_kickoff_est": "2026-12-19T20:20:00-05:00",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "19:32",
+      "phase": "pregame",
+      "verification": "visual_read_of_original_pixels_and_OCR",
+      "selection_status": "offered_market_not_prediction"
+    },
+    {
+      "source_sha256": "f79dbbce36748488b4bc6de668857a4d8ce0c902731443bf87d771862aced847",
+      "filename": "IMG_0394.png",
+      "matchup": "CHI@BUF",
+      "team": "CHI",
+      "player": "Caleb Williams",
+      "market": "passing_TDs",
+      "threshold": 2.5,
+      "american_odds_over": 210,
+      "american_odds_under": -325,
+      "under_offer_status": "displayed",
+      "displayed_kickoff_est": "2026-12-19T20:20:00-05:00",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "19:32",
+      "phase": "pregame",
+      "verification": "visual_read_of_original_pixels_and_OCR",
+      "selection_status": "offered_market_not_prediction"
+    },
+    {
+      "source_sha256": "f79dbbce36748488b4bc6de668857a4d8ce0c902731443bf87d771862aced847",
+      "filename": "IMG_0394.png",
+      "matchup": "CHI@BUF",
+      "team": "CHI",
+      "player": "Caleb Williams",
+      "market": "passing_TDs",
+      "threshold": 3.5,
+      "american_odds_over": 700,
+      "american_odds_under": -2000,
+      "under_offer_status": "displayed",
+      "displayed_kickoff_est": "2026-12-19T20:20:00-05:00",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "19:32",
+      "phase": "pregame",
+      "verification": "visual_read_of_original_pixels_and_OCR",
+      "selection_status": "offered_market_not_prediction"
+    },
+    {
+      "source_sha256": "f79dbbce36748488b4bc6de668857a4d8ce0c902731443bf87d771862aced847",
+      "filename": "IMG_0394.png",
+      "matchup": "CHI@BUF",
+      "team": "CHI",
+      "player": "Caleb Williams",
+      "market": "passing_TDs",
+      "threshold": 4.5,
+      "american_odds_over": 3000,
+      "american_odds_under": null,
+      "under_offer_status": "locked",
+      "displayed_kickoff_est": "2026-12-19T20:20:00-05:00",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "19:32",
+      "phase": "pregame",
+      "verification": "visual_read_of_original_pixels_and_OCR",
+      "selection_status": "offered_market_not_prediction"
+    },
+    {
+      "source_sha256": "f79dbbce36748488b4bc6de668857a4d8ce0c902731443bf87d771862aced847",
+      "filename": "IMG_0394.png",
+      "matchup": "CHI@BUF",
+      "team": "BUF",
+      "player": "Josh Allen",
+      "market": "passing_TDs",
+      "threshold": 0.5,
+      "american_odds_over": -800,
+      "american_odds_under": 425,
+      "under_offer_status": "displayed",
+      "displayed_kickoff_est": "2026-12-19T20:20:00-05:00",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "19:32",
+      "phase": "pregame",
+      "verification": "visual_read_of_original_pixels_and_OCR",
+      "selection_status": "offered_market_not_prediction"
+    },
+    {
+      "source_sha256": "f79dbbce36748488b4bc6de668857a4d8ce0c902731443bf87d771862aced847",
+      "filename": "IMG_0394.png",
+      "matchup": "CHI@BUF",
+      "team": "BUF",
+      "player": "Josh Allen",
+      "market": "passing_TDs",
+      "threshold": 1.5,
+      "american_odds_over": -130,
+      "american_odds_under": 100,
+      "under_offer_status": "displayed",
+      "displayed_kickoff_est": "2026-12-19T20:20:00-05:00",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "19:32",
+      "phase": "pregame",
+      "verification": "visual_read_of_original_pixels_and_OCR",
+      "selection_status": "offered_market_not_prediction"
+    },
+    {
+      "source_sha256": "f79dbbce36748488b4bc6de668857a4d8ce0c902731443bf87d771862aced847",
+      "filename": "IMG_0394.png",
+      "matchup": "CHI@BUF",
+      "team": "BUF",
+      "player": "Josh Allen",
+      "market": "passing_TDs",
+      "threshold": 2.5,
+      "american_odds_over": 250,
+      "american_odds_under": -400,
+      "under_offer_status": "displayed",
+      "displayed_kickoff_est": "2026-12-19T20:20:00-05:00",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "19:32",
+      "phase": "pregame",
+      "verification": "visual_read_of_original_pixels_and_OCR",
+      "selection_status": "offered_market_not_prediction"
+    },
+    {
+      "source_sha256": "f79dbbce36748488b4bc6de668857a4d8ce0c902731443bf87d771862aced847",
+      "filename": "IMG_0394.png",
+      "matchup": "CHI@BUF",
+      "team": "BUF",
+      "player": "Josh Allen",
+      "market": "passing_TDs",
+      "threshold": 3.5,
+      "american_odds_over": 800,
+      "american_odds_under": -3000,
+      "under_offer_status": "displayed",
+      "displayed_kickoff_est": "2026-12-19T20:20:00-05:00",
+      "displayed_device_date": "2026-12-19",
+      "displayed_device_time": "19:32",
+      "phase": "pregame",
+      "verification": "visual_read_of_original_pixels_and_OCR",
+      "selection_status": "offered_market_not_prediction"
+    }
+  ],
+  "recovered_research_document": {
+    "source_filenames": [
+      "Pasted text(4).txt",
+      "Pasted text(5).txt"
+    ],
+    "sha256": "7a3f623baee05e7631cdc650f8a39739f384fb4579fffb2720dc658811473f6f",
+    "matchup": "NYJ@ARI",
+    "type": "original uploaded research text; authenticity as complete pregame transcript and source claims unverified",
+    "prediction_status": "document explicitly reports final ranking pending and no frozen predictions",
+    "verbatim_text": "## **Matchup 9 of 12 — New York Jets at Arizona Cardinals**\n\n| Game information | Details                      |\n| ---------------- | ---------------------------- |\n| Date             | Sunday, December 20, 2026    |\n| Kickoff          | 4:05 PM ET                   |\n| Stadium          | State Farm Stadium           |\n| Roof             | Retractable                  |\n| Arizona          | Coming off Week 14 bye       |\n| New York         | Coming off Week 14 vs Denver |\n\n### **1. Important quarterback situation**\n\nArizona's Kedon Slovis is reported to be making his second consecutive start after leading the Cardinals to a 39–38 victory over Philadelphia.\n\nCarson Beck has been dealing with a back injury. His availability and starting status must be distinguished before evaluating Arizona's quarterback markets.\n\nSource: [USA Today December 20 pregame report](https://sportsbookwire.usatoday.com/story/sports/nfl/2026/12/20/jets-at-cardinals-odds-picks-and-predictions/93308811007?utm_source=chatgpt.com).\n\n### **2. Official Friday injury reports**\n\n#### **New York Jets**\n\n| Player                 | Injury     | Wed | Thu | Fri | Status          |\n| ---------------------- | ---------- | --- | --- | --- | --------------- |\n| Tyler Baron            | Knee       | LP  | LP  | LP  | Out             |\n| Anez Cooper            | Shoulder   | FP  | FP  | FP  | Out             |\n| Marcelino McCrary-Ball | Ankle      | FP  | FP  | FP  | Questionable    |\n| Max Mitchell           | Concussion | LP  | FP  | FP  | Questionable    |\n| Adonai Mitchell        | Hip        | LP  | FP  | FP  | Expected active |\n| Harrison Phillips      | Ankle      | LP  | LP  | FP  | Expected active |\n\n#### **Arizona Cardinals**\n\n| Player              | Injury        | Wed | Thu | Fri | Status          |\n| ------------------- | ------------- | --- | --- | --- | --------------- |\n| Carson Beck         | Back          | LP  | LP  | LP  | Questionable    |\n| Jeremiyah Love      | Ankle         | LP  | LP  | LP  | Questionable    |\n| Teagan Quitoriano   | Unspecified   | —   | —   | LP  | Questionable    |\n| Wydett Williams Jr. | Knee          | —   | LP  | DNP | Questionable    |\n| Budda Baker         | Rest          | DNP | FP  | —   | Expected active |\n| Hjalte Froholdt     | Rest          | DNP | FP  | FP  | Expected active |\n| Jon Gaines II       | Ankle         | LP  | LP  | FP  | Expected active |\n| Bam Knight          | Back          | LP  | LP  | FP  | Expected active |\n| Eku Leota           | Ribs          | LP  | LP  | FP  | Expected active |\n| Max Melton          | Foot          | LP  | LP  | FP  | Expected active |\n| Isaac Seumalo       | Rest          | DNP | FP  | —   | Expected active |\n| Cody Simon          | Shoulder      | LP  | LP  | FP  | Expected active |\n| Josh Sweat          | Rest/shoulder | DNP | FP  | FP  | Expected active |\n\nSource: [Official Jets–Cardinals Friday injury report](https://newyorkjets.com/news/jets-injury-report-week-15-vs-cardinals-friday-12-18-2026?utm_source=chatgpt.com).\n\n**Jeremiyah Love's ankle injury is a significant backfield consideration.** Three limited practices and a questionable designation mean we must hold his final evaluation. Bam Knight progressed to full participation Friday.\n\n### **3. Carson Beck update**\n\nA December 20 report indicates that Beck is expected to serve as Slovis's backup. Arizona's head coach has confirmed the decision to start Slovis.\n\nSource: [December 20 Cardinals quarterback update](https://si.com/nfl/cardinals/onsi/arizona-cardinals-get-last-minute-carson-beck-injury-update-new-york-jets-game?utm_source=chatgpt.com).\n\nSlovis will be the primary Arizona QB evaluated.\n\n## **4. Historical box scores — all 10 recovered**\n\n| Week | Jets opponent | Result  | Cardinals opponent | Result  |\n| ---- | ------------- | ------- | ------------------ | ------- |\n| 14   | Denver        | L 22–24 | Bye                | —       |\n| 13   | Bye           | —       | Philadelphia       | W 39–38 |\n| 12   | Miami         | W 23–12 | Washington         | L 17–27 |\n| 11   | LA Chargers   | W 27–24 | Kansas City        | L 7–34  |\n| 10   | Buffalo       | L 12–31 | LA Rams            | L 6–34  |\n| 9    | Kansas City   | L 12–35 | Seattle            | L 3–17  |\n\nSources: [Jets official schedule](https://newyorkjets.com/schedule?utm_source=chatgpt.com), [Cardinals official schedule](https://azcardinals.com/schedule?utm_source=chatgpt.com).\n\n## **5. Geno Smith — recent QB production**\n\n| Opponent    | Comp.    | Att.     | Pass yds  | TD      | INT     | Sacks   |\n| ----------- | -------- | -------- | --------- | ------- | ------- | ------- |\n| DEN         | 20       | 39       | 171       | 1       | 0       | 1       |\n| MIA         | 14       | 22       | 243       | 1       | 0       | 2       |\n| LAC         | 17       | 21       | 176       | 3       | 0       | 1       |\n| BUF         | 13       | 21       | 148       | 0       | 0       | 1       |\n| KC          | 18       | 32       | 165       | 0       | 0       | 5       |\n| **Average** | **16.4** | **27.0** | **180.6** | **1.0** | **0.0** | **2.0** |\n\nSmith has not thrown an interception in these five appearances. His Buffalo appearance involved a quarterback change, so that game's workload requires separate consideration.\n\n## **6. Kedon Slovis — recent production**\n\n| Opponent | Comp. | Att. | Pass yds | TD | INT | Rush yds |\n| -------- | ----- | ---- | -------- | -- | --- | -------- |\n| PHI      | 17    | 23   | 309      | 3  | 1   | 10       |\n| WAS      | 8     | 11   | 98       | 1  | 1   | 9        |\n\nHis Philadelphia performance was productive, but his limited starting sample prevents us from treating 309 passing yards as a reliable baseline.\n\n## **7. Opponent QB passing allowances**\n\n| Jets opponent | Pass yds  | TD      | INT     |\n| ------------- | --------- | ------- | ------- |\n| Denver        | 314       | 1       | 1       |\n| Miami         | 218       | 1       | 2       |\n| LA Chargers   | 131       | 2       | 0       |\n| Buffalo       | 196       | 1       | 1       |\n| Kansas City   | 242       | 2       | 0       |\n| **Average**   | **220.2** | **1.4** | **0.8** |\n\n| Arizona opponent | Pass yds  | TD      | INT     |\n| ---------------- | --------- | ------- | ------- |\n| Philadelphia     | 155       | 2       | 2       |\n| Washington       | 160       | 0       | 1       |\n| Kansas City      | 324       | 3       | 0       |\n| LA Rams          | 249       | 3       | 1       |\n| Seattle          | 175       | 1       | 0       |\n| **Average**      | **212.6** | **1.8** | **0.8** |\n\n0901802703605 games ago4 games ago3 games ago2 games agoLatest\n\nJets QB passing allowance\n\nCardinals QB passing allowance\n\n## **8. Running-back workload — initial evidence**\n\n### **Jets: Breece Hall and Braelon Allen**\n\n| Opponent    | Hall carries | Hall yards | Allen carries | Allen yards |\n| ----------- | ------------ | ---------- | ------------- | ----------- |\n| DEN         | 11           | 41         | 16            | 62          |\n| MIA         | 11           | 23         | 13            | 54          |\n| LAC         | 20           | 86         | 16            | 75          |\n| BUF         | 11           | 41         | 8             | 40          |\n| KC          | 15           | 61         | 8             | 33          |\n| **Average** | **13.6**     | **50.4**   | **12.2**      | **52.8**    |\n\n06121824KCBUFLACMIADEN\n\nHall carries\n\nAllen carries\n\n**Important workload change:** Allen has received more carries than Hall in each of their two most recent games. We must evaluate both as substantial contributors.\n\n### **Arizona: Tyler Allgeier and Bam Knight**\n\n| Opponent | Allgeier carries/yds | Knight carries/yds |\n| -------- | -------------------- | ------------------ |\n| PHI      | 29/141               | —                  |\n| WAS      | 21/83                | 8/54               |\n| KC       | 7/23                 | 7/35               |\n| LAR      | 5/14                 | 5/19               |\n| SEA      | 17/46                | —                  |\n\nAllgeier's workload has increased sharply in Arizona's last two games. Jeremiyah Love's questionable status and Knight's return to full practice are important factors in determining whether that workload continues.\n\n## **9. Braelon Allen — complete season production**\n\n| Opponent | Carries | Rush yds | Rec. | Rec. yds | Combined |\n| -------- | ------- | -------- | ---- | -------- | -------- |\n| DEN      | 16      | 62       | 1    | 11       | 73       |\n| MIA      | 13      | 54       | 1    | 20       | 74       |\n| LAC      | 16      | 75       | 1    | 9        | 84       |\n| BUF      | 8       | 40       | 1    | 6        | 46       |\n| KC       | 8       | 33       | 2    | 21       | 54       |\n| LV       | 21      | 147      | 2    | 6        | 153      |\n| MIA      | 17      | 104      | 6    | 30       | 134      |\n| NE       | 17      | 78       | 2    | 26       | 104      |\n| CLE      | 24      | 116      | 1    | 0        | 116      |\n| CHI      | 14      | 59       | 2    | 8        | 67       |\n| DET      | 4       | 14       | 3    | 3        | 17       |\n| GB       | 5       | 7        | 1    | 8        | 15       |\n| TEN      | 10      | 40       | 0    | 0        | 40       |\n\nSource: [NFL Braelon Allen game logs](https://nfl.com/players/braelon-allen/stats/logs/2026?utm_source=chatgpt.com).\n\n### **Historical market screening**\n\n| Reference market          | L5  | Season |\n| ------------------------- | --- | ------ |\n| Over 7.5 rushing attempts | 5/5 | 11/13  |\n| Over 9.5 rushing attempts | 3/5 | 9/13   |\n| Over 29.5 rushing yards   | 5/5 | 11/13  |\n| Over 0.5 receptions       | 5/5 | 12/13  |\n| Over 39.5 combined yards  | 5/5 | 11/13  |\n\nAllen is an important research candidate given his sustained involvement alongside Hall.\n\n## **Updated research ledger**\n\nKickoff and stadium\n\nComplete\n\nFriday injury reports\n\nComplete\n\nHistorical box scores — 10/10\n\nComplete\n\nStarting QB identification\n\nComplete\n\nQB recent production\n\nComplete\n\nQB passing allowances\n\nComplete\n\nQB complete season reconciliation\n\nPartial\n\nPrimary RB workload histories\n\nPartial\n\nAllen complete season history\n\nComplete\n\nRB receiving and opponent allowances\n\nPending\n\nWR and TE research\n\nPending\n\nKicking and sacks\n\nPending\n\nFinal availability and market lines\n\nPending\n\nRanked 12 props\n\nPending\n\nSeveral NFL individual game-log pages returned stale records. We will supplement them using the recovered box scores and ESPN rather than interpreting missing entries as zero production.\n\n**Overall progress: 8/12 matchups — 96/144 provisional candidates.**\n\nNo predictions have been frozen.",
+    "library_upload_times_utc": [
+      {
+        "filename": "Pasted text(4).txt",
+        "uploaded_at": "2026-12-20T16:55:50.681082+00:00"
+      },
+      {
+        "filename": "Pasted text(5).txt",
+        "uploaded_at": "2026-12-20T16:56:20.815382+00:00"
+      }
+    ]
+  },
+  "public_context_crosscheck": {
+    "source": "Tavily",
+    "matchup": "CLE@NYG",
+    "note": "Public halftime report is not a replacement for the original Q2 screenshot timestamp and does not verify any sportsbook offer or prediction.",
+    "urls": [
+      "https://www.vavel.com/en-us/nfl/2026/12/20/1284624-browns-vs-giants-live-nfl-score-updates-and-touchdowns.html",
+      "https://www.clevelandbrowns.com/news/harold-fannin-jr-records-114-receiving-yards-in-week-15-by-the-numbers"
+    ]
+  },
+  "remaining_work": [
+    "Visually transcribe and validate remaining screenshot offers (especially RB, WR, TE markets) without guessing headings hidden by scrolling.",
+    "Extract specific ESPN stat rows only where useful to evaluating the recovered live requests.",
+    "Restore original chat messages (including pregame final ranked selections and live requests) using authenticated transcript export if available.",
+    "Join by matchup, player, market, exact threshold, phase and original selection; no score updates until selection provenance resolved.",
+    "Do not change the prediction engine from this evidence alone."
+  ]
+}
