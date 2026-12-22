@@ -70,6 +70,25 @@ async function main(){
  console.log('QB_OPPONENT_COVERAGE '+id+' '+JSON.stringify(opponentProfiles.map(p=>({defense:p.defense,season:p.season.length,lastFive:p.lastFive.length,missing:p.season.filter(g=>!g.qbs.length).length}))));
  report.push({id,opponentProfiles,status:'provisional_stats_only',sourceSha256:sr.sha256,diagnostics,players:rows,holds:['participation','identity','longest_play_completeness','opponent_allowances','market_origin']});
  }catch(err){report.push({id,status:'held',reason:String(err.message)});}}}finally{fs.rmSync(dir,{recursive:true,force:true});}
+ const assert=require('node:assert/strict');
+ let summaries=0,observations=0,missing=0;
+ for(const matchup of report){if(matchup.status==='held')continue;assert.equal(matchup.opponentProfiles.length,2);
+ for(const p of matchup.opponentProfiles){assert.equal(p.lastFive.length,5);assert.deepEqual(p.lastFive,p.season.slice(0,5));
+ for(const window of ['season','lastFive']){assert.equal(Object.keys(p.allowances[window]).length,9);
+ for(const [market,s] of Object.entries(p.allowances[window])){
+ assert.equal(s.total,p[window].length);assert.equal(s.observations.length,s.total);
+ const values=[];
+ for(let i=0;i<s.total;i++){const g=p[window][i],o=s.observations[i];assert.equal(o.gameId,g.gameId);
+ let expected=null;const raw=g.qbs.map(q=>market.startsWith('longest_')?q.provisionalLongest[market]:q.values[market]);
+ if(raw.length&&raw.every(Number.isFinite))expected=market.startsWith('longest_')?raw.reduce((a,b)=>a>b?a:b):raw.reduce((a,b)=>a+b,0);
+ assert.equal(o.value,expected);if(expected!==null)values.push(expected);}
+ values.sort((a,b)=>a-b);assert.equal(s.n,values.length);assert.equal(s.missing,s.total-s.n);
+ assert.equal(s.mean,values.length?values.reduce((a,b)=>a+b,0)/values.length:null);
+ assert.equal(s.median,values.length?(values[Math.floor((values.length-1)/2)]+values[Math.floor(values.length/2)])/2:null);
+ summaries++;observations+=s.total;missing+=s.missing;
+ }}}}
+ if(!report.some(r=>r.status==='held'))assert.equal(summaries,432);
+ console.log('QB_ALLOWANCE_VALIDATION '+JSON.stringify({summaries,observations,missing}));
  fs.mkdirSync('research-output',{recursive:true});fs.writeFileSync('research-output/qb-week15-provisional.json',JSON.stringify(report,null,2));if(report.some(r=>r.status==='held'))process.exitCode=1;
 }
 main().catch(e=>{console.error(e.message);process.exitCode=1;});
