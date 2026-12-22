@@ -1,0 +1,79 @@
+name: QB independent source reconciliation
+on:
+  push:
+    branches: [research/qb-week15-unattended]
+    paths: [.github/workflows/qb-independent-source.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: qb-recovered-verified
+          run-id: 51025816842
+          github-token: ${{ github.token }}
+          path: recovered
+      - name: Retrieve independent game records
+        run: |
+          set -euo pipefail
+          echo '0f34283536bd2816c1f3abaeac7c05b79194366895894f3c4fc2909b9003be0c  recovered/qb-week15-provisional.json' | sha256sum -c -
+          mkdir -p independent
+          node <<'JS'
+          const fs=require('fs'),crypto=require('crypto'),assert=require('assert/strict');
+          const a=JSON.parse(fs.readFileSync('recovered/qb-week15-provisional.json'));
+          const ids=new Set(a.map(m=>m.id));
+          for(const m of a){for(const p of m.comparisons)for(const o of p.markets.attempts.season.observations)ids.add(o.gameId);for(const p of m.opponentProfiles)for(const g of p.season)ids.add(g.gameId);}
+          const manifest=[],index=new Map(),holds=[];
+          const base='https://site.api.espn.com/apis/site/v2/sports/football/nfl/';
+          async function get(url,file){
+            const r=await fetch(url,{signal:AbortSignal.timeout(25000)});
+            if(!r.ok)throw Error('HTTP '+r.status);
+            const b=Buffer.from(await r.arrayBuffer()),j=JSON.parse(b);
+            fs.writeFileSync('independent/'+file,b);
+            manifest.push({file,url,sha256:crypto.createHash('sha256').update(b).digest('hex'),bytes:b.length,retrievedAt:new Date().toISOString(),eligibleAsHistoricalPregameInput:false});
+            return j;
+          }
+          const norm=x=>({JAC:'JAX',LAR:'LA',WSH:'WAS'}[x]||x);
+          (async()=>{
+            for(let week=1;week<=15;week++){
+              try{
+                const j=await get(base+'scoreboard?dates=2026&seasontype=2&week='+week+'&limit=100','schedule-'+week+'.json');
+                for(const e of j.events||[]){
+                  if(e.season?.year!==2026||e.season?.type!==2||e.week?.number!==week)continue;
+                  const c=e.competitions?.[0],away=c?.competitors?.find(t=>t.homeAway==='away'),home=c?.competitors?.find(t=>t.homeAway==='home');
+                  if(!away||!home||!e.status?.type?.completed)continue;
+                  const key='2026_'+String(week).padStart(2,'0')+'_'+norm(away.team.abbreviation)+'_'+norm(home.team.abbreviation);
+                  if(index.has(key))index.set(key,null);else index.set(key,e.id);
+                }
+              }catch(e){holds.push({week,reason:String(e.message)});}
+            }
+            const records=[];
+            for(const id of ids){
+              const event=index.get(id);
+              if(!event){holds.push({id,reason:'missing_or_ambiguous_independent_game'});continue;}
+              try{
+                const j=await get(base+'summary?event='+encodeURIComponent(event),'game-'+id+'.json');
+                const c=j.header?.competitions?.[0],away=c?.competitors?.find(t=>t.homeAway==='away'),home=c?.competitors?.find(t=>t.homeAway==='home');
+                assert.equal(String(j.header?.id),String(event));assert.equal(j.header?.season?.year,2026);assert.ok(c?.status?.type?.completed);
+                assert.equal(id.split('_').slice(2).join('_'),norm(away?.team?.abbreviation)+'_'+norm(home?.team?.abbreviation));
+                const groups=(j.boxscore?.players||[]).flatMap(t=>(t.statistics||[]).map(s=>({team:norm(t.team?.abbreviation),category:s.name,labels:s.labels,athletes:(s.athletes||[]).map(x=>({id:x.athlete?.id,name:x.athlete?.displayName,stats:x.stats}))})));
+                const plays=(j.drives?.previous||[]).flatMap(d=>d.plays||[]);
+                records.push({id,event,groups,playCount:plays.length,playIds:plays.map(p=>p.id),participationStatus:'held_pending_identity_and_snap_or_play_confirmation',completenessStatus:'held_pending_official_gamebook_and_play_reconciliation'});
+              }catch(e){holds.push({id,reason:String(e.message)});}
+            }
+            fs.writeFileSync('independent/index.json',JSON.stringify({requested:[...ids],records,holds,manifest},null,2));
+            console.log('QB_INDEPENDENT_SOURCE '+JSON.stringify({requested:ids.size,retrieved:records.length,holds:holds.length,verifiedParticipation:0,verifiedCompleteness:0}));
+            if(records.length!==ids.size)process.exitCode=1;
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qb-independent-espn-evidence
+          path: independent
+          if-no-files-found: error
