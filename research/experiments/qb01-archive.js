@@ -7,6 +7,17 @@ const {longest}=require('./qb01-longest');
 const pairs=['CIN_CAR','MIA_GB','JAX_HOU','CLE_NYG','BAL_PIT','NO_TB','IND_TEN','ATL_WAS','NYJ_ARI','DAL_LA','DEN_LV','DET_MIN'];
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 async function read(p,ref){const r=await get(p,{access:'private',token:process.env.BLOB_READ_WRITE_TOKEN,useCache:false});if(r?.statusCode!==200||!r.stream)throw Error('missing blob');const chunks=[];let n=0;for await(const c of r.stream){n+=c.length;if(n>900*1024*1024)throw Error('size limit');chunks.push(Buffer.from(c));}const b=Buffer.concat(chunks);if(ref&&(b.length!==ref.bytes||sha(b)!==ref.sha256))throw Error('digest mismatch');return b;}
+function kickoff(g){
+ const explicit=g.kickoff_iso||g.kickoff;
+ if(typeof explicit==='string'&&/(Z|[+-]\d{2}:\d{2})$/.test(explicit)&&Number.isFinite(Date.parse(explicit)))return explicit;
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(g.gameday||'')||!/^([01]\d|2[0-3]):[0-5]\d$/.test(g.gametime||''))return null;
+ // Schedule gametime is Eastern; use IANA DST rules, not a fixed offset.
+ const local=g.gameday+'T'+g.gametime+':00';
+ const base=Date.parse(local+'Z');
+ const fmt=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+ const matches=[4,5].map(h=>new Date(base+h*3600000)).filter(d=>fmt.format(d).replace(' ','T')===local);
+ return matches.length===1?matches[0].toISOString():null;
+}
 async function main(){
  const state=JSON.parse(await read('gridiron-edge/state/automation-state.json'));
  const report=[];const dir=fs.mkdtempSync(path.join(os.tmpdir(),'qb-'));
@@ -20,7 +31,7 @@ async function main(){
  const file=path.join(dir,'source.tar.gz');fs.writeFileSync(file,await read(sr.pathname,sr));
  const extract=k=>JSON.parse(execFileSync('tar',['-xOzf',file,'data/'+k+'.json'],{maxBuffer:512*1024*1024}));
  const stats=extract('stats_player').filter(r=>Number(r.season)===2026&&Number(r.week)<15&&r.season_type==='REG');
- const schedules=new Map(extract('schedules').map(g=>[g.game_id,{kickoff:g.kickoff_iso||g.kickoff}]));
+ const schedules=new Map(extract('schedules').map(g=>[g.game_id,{kickoff:kickoff(g)}]));
  const teams=pair.split('_');const players=[...new Set(stats.filter(r=>r.position==='QB'&&teams.includes(r.team)).map(r=>r.player_id))];
  const rows=players.map(p=>({playerId:p,history:history(stats,p,a.targetKickoffIso,schedules)}));
  report.push({id,status:'provisional_stats_only',sourceSha256:sr.sha256,players:rows,holds:['participation','identity','longest_play_completeness','opponent_allowances','market_origin']});
