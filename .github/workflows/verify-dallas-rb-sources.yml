@@ -47,8 +47,9 @@ jobs:
             pdfinfo "$f" | head -20
             pdftotext -layout "$f" "$f.txt"
             echo "SOURCE $f"
-            head -60 "$f.txt"
-            grep -inE 'Charbonnet|Emanuel Wilson|Velus Jones|Shipley|Barkley|V\\.Jones|Z\\.Charbonnet|E\\.Wilson|W\\.Shipley|S\\.Barkley' "$f.txt" | head -65 || true
+            head -115 "$f.txt"
+            grep -in -A 45 "Playtime Percentage" "$f.txt" || true
+            grep -inE 'Charbonnet|Wilson|Jones|Shipley|Barkley|V\\.Jones|Z\\.Charbonnet|E\\.Wilson|W\\.Shipley|S\\.Barkley' "$f.txt" | head -180 || true
           done
           python3 - <<'PY'
           from html.parser import HTMLParser
