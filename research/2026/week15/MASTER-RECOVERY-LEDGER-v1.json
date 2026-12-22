@@ -1,0 +1,2739 @@
+{
+  "schema_version": 1,
+  "project": "Gridiron Edge",
+  "season": 2026,
+  "week": 15,
+  "record_date": "2026-12-22",
+  "scope": "Week 15 Sunday original ChatGPT research recovery and postgame comparison; separately indexed engine reference and halftime records",
+  "status": "recovery_index_not_authenticated_performance_or_production_integration",
+  "source_snapshot": {
+    "repository": "jcaivano93-afk/A",
+    "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+    "branch": "research/week15-recovery",
+    "file_count": 102,
+    "all_paths": [
+      "research/2026/week15/ATL-WAS/postgame-reconciliation.json",
+      "research/2026/week15/ATL-WAS/pregame-recovered.json",
+      "research/2026/week15/ATL-WAS/rb-allowance-crosscheck-01.json",
+      "research/2026/week15/ATL-WAS/rb-canonical-reconciliation.json",
+      "research/2026/week15/ATL-WAS/rb-secondary-usage-audit.json",
+      "research/2026/week15/ATL-WAS/rb-target-personnel-crosscheck.json",
+      "research/2026/week15/ATL-WAS/rb-workload-audit.json",
+      "research/2026/week15/ATL-WAS/recovery-ranked-list.json",
+      "research/2026/week15/BAL-PIT/postgame-reconciliation.json",
+      "research/2026/week15/BAL-PIT/postgame-rushing-correction.json",
+      "research/2026/week15/BAL-PIT/pregame-recovered.json",
+      "research/2026/week15/BAL-PIT/rb-allowance-crosscheck-01.json",
+      "research/2026/week15/BAL-PIT/rb-allowance-crosscheck-02.json",
+      "research/2026/week15/BAL-PIT/rb-allowance-crosscheck-03.json",
+      "research/2026/week15/BAL-PIT/rb-canonical-reconciliation.json",
+      "research/2026/week15/BAL-PIT/rb-independent-crosscheck.json",
+      "research/2026/week15/BAL-PIT/rb-opponent-allowances.json",
+      "research/2026/week15/BAL-PIT/rb-personnel-snap-audit.json",
+      "research/2026/week15/BAL-PIT/rb-workload-audit.json",
+      "research/2026/week15/CIN-CAR/postgame-mafe-verification.json",
+      "research/2026/week15/CIN-CAR/postgame-pressure-workload.json",
+      "research/2026/week15/CIN-CAR/postgame-provisional-comparison.json",
+      "research/2026/week15/CIN-CAR/postgame-receiving-kicking.json",
+      "research/2026/week15/CIN-CAR/postgame-results.json",
+      "research/2026/week15/CIN-CAR/postgame-source-reconciliation.json",
+      "research/2026/week15/CIN-CAR/pregame-recovered.json",
+      "research/2026/week15/CIN-CAR/rb-canonical-reconciliation.json",
+      "research/2026/week15/CIN-CAR/rb-opponent-allowances.json",
+      "research/2026/week15/CIN-CAR/rb-secondary-usage-audit.json",
+      "research/2026/week15/CIN-CAR/rb-target-personnel-crosscheck.json",
+      "research/2026/week15/CIN-CAR/rb-workload-audit.json",
+      "research/2026/week15/CIN-CAR/recovery-checkpoint-02.json",
+      "research/2026/week15/CIN-CAR/recovery-checkpoint-03.json",
+      "research/2026/week15/CIN-CAR/recovery-checkpoint-04.json",
+      "research/2026/week15/CIN-CAR/recovery-checkpoint-05.json",
+      "research/2026/week15/CLE-NYG/postgame-defensive-reconciliation.json",
+      "research/2026/week15/CLE-NYG/postgame-offense-kicking.json",
+      "research/2026/week15/CLE-NYG/pregame-recovered.json",
+      "research/2026/week15/CLE-NYG/rb-allowance-crosscheck-01.json",
+      "research/2026/week15/CLE-NYG/rb-allowance-crosscheck-02.json",
+      "research/2026/week15/CLE-NYG/rb-canonical-reconciliation.json",
+      "research/2026/week15/CLE-NYG/rb-secondary-usage-audit.json",
+      "research/2026/week15/CLE-NYG/rb-target-personnel-crosscheck.json",
+      "research/2026/week15/CLE-NYG/rb-workload-audit.json",
+      "research/2026/week15/CLE-NYG/recovery-provenance.json",
+      "research/2026/week15/DAL-LAR/postgame-reconciliation.json",
+      "research/2026/week15/DAL-LAR/pregame-recovered.json",
+      "research/2026/week15/DAL-LAR/recovery-qb-wr.json",
+      "research/2026/week15/DEN-LV/postgame-reconciliation.json",
+      "research/2026/week15/DEN-LV/pregame-recovered.json",
+      "research/2026/week15/DET-MIN/postgame-reconciliation.json",
+      "research/2026/week15/DET-MIN/pregame-recovered.json",
+      "research/2026/week15/IND-TEN/postgame-reconciliation.json",
+      "research/2026/week15/IND-TEN/pregame-recovered.json",
+      "research/2026/week15/IND-TEN/rb-allowance-crosscheck-01.json",
+      "research/2026/week15/IND-TEN/rb-canonical-reconciliation.json",
+      "research/2026/week15/IND-TEN/rb-secondary-usage-audit.json",
+      "research/2026/week15/IND-TEN/rb-target-personnel-crosscheck.json",
+      "research/2026/week15/IND-TEN/rb-workload-audit.json",
+      "research/2026/week15/JAX-HOU/postgame-defensive-verification.json",
+      "research/2026/week15/JAX-HOU/postgame-qb-rb.json",
+      "research/2026/week15/JAX-HOU/postgame-receiving-kicking.json",
+      "research/2026/week15/JAX-HOU/pregame-recovered.json",
+      "research/2026/week15/JAX-HOU/rb-allowance-crosscheck-01.json",
+      "research/2026/week15/JAX-HOU/rb-allowance-crosscheck-02.json",
+      "research/2026/week15/JAX-HOU/rb-canonical-reconciliation.json",
+      "research/2026/week15/JAX-HOU/rb-secondary-usage-audit.json",
+      "research/2026/week15/JAX-HOU/rb-target-reconciliation-01.json",
+      "research/2026/week15/JAX-HOU/rb-workload-audit.json",
+      "research/2026/week15/JAX-HOU/recovery-receiving-reconciliation.json",
+      "research/2026/week15/MIA-GB/postgame-final-reconciliation.json",
+      "research/2026/week15/MIA-GB/postgame-gb-receiving-reconciliation.json",
+      "research/2026/week15/MIA-GB/postgame-qb-rb.json",
+      "research/2026/week15/MIA-GB/postgame-receiving-defense-weather.json",
+      "research/2026/week15/MIA-GB/pregame-recovered.json",
+      "research/2026/week15/MIA-GB/rb-allowance-crosscheck-01.json",
+      "research/2026/week15/MIA-GB/rb-allowance-crosscheck-02.json",
+      "research/2026/week15/MIA-GB/rb-allowance-crosscheck-03.json",
+      "research/2026/week15/MIA-GB/rb-canonical-reconciliation.json",
+      "research/2026/week15/MIA-GB/rb-target-personnel-crosscheck.json",
+      "research/2026/week15/MIA-GB/rb-workload-audit.json",
+      "research/2026/week15/MIA-GB/recovery-ranked-list.json",
+      "research/2026/week15/NO-TB/postgame-reconciliation.json",
+      "research/2026/week15/NO-TB/pregame-recovered.json",
+      "research/2026/week15/NO-TB/rb-allowance-crosscheck-01.json",
+      "research/2026/week15/NO-TB/rb-canonical-reconciliation.json",
+      "research/2026/week15/NO-TB/rb-secondary-usage-audit.json",
+      "research/2026/week15/NO-TB/rb-target-personnel-crosscheck-01.json",
+      "research/2026/week15/NO-TB/rb-target-personnel-crosscheck-02.json",
+      "research/2026/week15/NO-TB/rb-workload-audit.json",
+      "research/2026/week15/NYJ-ARI/postgame-reconciliation.json",
+      "research/2026/week15/NYJ-ARI/pregame-recovered.json",
+      "research/2026/week15/NYJ-ARI/rb-secondary-usage-audit.json",
+      "research/2026/week15/NYJ-ARI/rb-workload-audit.json",
+      "research/2026/week15/NYJ-ARI/recovery-misattributed-shortlist.json",
+      "research/2026/week15/NYJ-ARI/recovery-recap.json",
+      "research/2026/week15/PROVENANCE-AUDIT.json",
+      "research/2026/week15/full-direction-audit.json",
+      "research/2026/week15/market-position-arithmetic-audit.json",
+      "research/2026/week15/partial-direction-audit.json",
+      "research/2026/week15/remaining-holds-reconciliation.json",
+      "research/2026/week15/sack-holds-reconciliation.json"
+    ],
+    "selected_file_hashes": [
+      {
+        "path": "research/2026/week15/ATL-WAS/postgame-reconciliation.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "d5673f43fcc1647445f65d9e289c158eaea5bbdb"
+      },
+      {
+        "path": "research/2026/week15/ATL-WAS/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "c0817309fd34b34aa37be6a8954e7cb0fed09491"
+      },
+      {
+        "path": "research/2026/week15/ATL-WAS/recovery-ranked-list.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "8469bd97865b8e8703179644e66886d6ee625d79"
+      },
+      {
+        "path": "research/2026/week15/BAL-PIT/postgame-reconciliation.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "e3de578f8d1646ab244f44089ea0964a67a4b6cb"
+      },
+      {
+        "path": "research/2026/week15/BAL-PIT/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "a6df4a0d3594eea3ce43e9001b703033da600b38"
+      },
+      {
+        "path": "research/2026/week15/CIN-CAR/postgame-provisional-comparison.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "ba2d7fbcb655e86903d9f2db039d5a161e491ebf"
+      },
+      {
+        "path": "research/2026/week15/CIN-CAR/postgame-results.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "834ed0f0da82206385cff1d6f973af3a695b0284"
+      },
+      {
+        "path": "research/2026/week15/CIN-CAR/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "1a5239a00272f4590435c0ee77d9e50f267f3923"
+      },
+      {
+        "path": "research/2026/week15/CLE-NYG/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "c751dc72c02eb5cae4890157611f1ab9e6da873b"
+      },
+      {
+        "path": "research/2026/week15/CLE-NYG/recovery-provenance.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "64b41b418e9b36307fcbc1b94169fe2a0ba0c397"
+      },
+      {
+        "path": "research/2026/week15/DAL-LAR/postgame-reconciliation.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "4405a9020cbf586443ca636fe57a73a22c35ed44"
+      },
+      {
+        "path": "research/2026/week15/DAL-LAR/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "d541e2cc2dfb811a35879e46d88d69a08d1b78ca"
+      },
+      {
+        "path": "research/2026/week15/DAL-LAR/recovery-qb-wr.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "95c1042da65b852051536850c248d79ec2249cbc"
+      },
+      {
+        "path": "research/2026/week15/DEN-LV/postgame-reconciliation.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "bd571c0d3c7fe2cd5e078d934a09bf53d8bb54bf"
+      },
+      {
+        "path": "research/2026/week15/DEN-LV/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "90698be192f2b19edbf413d40c266469a796aded"
+      },
+      {
+        "path": "research/2026/week15/DET-MIN/postgame-reconciliation.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "fc534eb7a564d4180b1d942d243cedd300c9a477"
+      },
+      {
+        "path": "research/2026/week15/DET-MIN/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "a63c3e3b1608979b916186ff5459799f2bffe7b7"
+      },
+      {
+        "path": "research/2026/week15/IND-TEN/postgame-reconciliation.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "77344eb9bb0f1794dc0a615702ba432a8e32f170"
+      },
+      {
+        "path": "research/2026/week15/IND-TEN/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "6d161eb8d77d7a5fcc967724ba1ccd26a05d0028"
+      },
+      {
+        "path": "research/2026/week15/JAX-HOU/postgame-qb-rb.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "7d61e61bad356875e83e81a8638448e5b5ededf6"
+      },
+      {
+        "path": "research/2026/week15/JAX-HOU/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "ad51b885db9f78ea6b234d5c3f857df29ce8a9d6"
+      },
+      {
+        "path": "research/2026/week15/JAX-HOU/recovery-receiving-reconciliation.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "cf62bc8ada72623994140c16af8b8df48147763d"
+      },
+      {
+        "path": "research/2026/week15/MIA-GB/postgame-final-reconciliation.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "efb1e48314fb58456ddd34ac4567e2e633beb5c5"
+      },
+      {
+        "path": "research/2026/week15/MIA-GB/postgame-qb-rb.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "f78fce35e5dc0299b36fddca54d9b1aced3338cd"
+      },
+      {
+        "path": "research/2026/week15/MIA-GB/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "db35100a2453c4a016f8ccb7c5d23f2fd74206e4"
+      },
+      {
+        "path": "research/2026/week15/MIA-GB/recovery-ranked-list.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "72b1ae0c771422406919e771844bc8453eba657e"
+      },
+      {
+        "path": "research/2026/week15/NO-TB/postgame-reconciliation.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "eb037d96fc82fd58a67bd306c60ed447a0e1ecec"
+      },
+      {
+        "path": "research/2026/week15/NO-TB/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "81847df904488b2695cd10f543c7a030b906c4a9"
+      },
+      {
+        "path": "research/2026/week15/NYJ-ARI/postgame-reconciliation.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "6e5102c8412813ac4d1bf568d2c15fc7c448667d"
+      },
+      {
+        "path": "research/2026/week15/NYJ-ARI/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "680bf809f8cb2f0bd73615c0c82686209e7141a5"
+      },
+      {
+        "path": "research/2026/week15/NYJ-ARI/recovery-misattributed-shortlist.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "eb82017a21b7d3362d420e64f2400c18dee8eed7"
+      },
+      {
+        "path": "research/2026/week15/NYJ-ARI/recovery-recap.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "719c184808ab4bb699cb1bb8383959eb9f9c0e36"
+      },
+      {
+        "path": "research/2026/week15/PROVENANCE-AUDIT.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "8adddbfd4218c9f1315c020a8c8805b22abe29f5"
+      },
+      {
+        "path": "research/2026/week15/full-direction-audit.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "5b126e583862b385add847a4023024d7b3618b72"
+      },
+      {
+        "path": "research/2026/week15/market-position-arithmetic-audit.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "b29a9158b8d5c81e06d462f98f23de749f1733b0"
+      },
+      {
+        "path": "research/2026/week15/remaining-holds-reconciliation.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "9ba5ea6ec874692fccb5f198130c8a8d83110abe"
+      },
+      {
+        "path": "research/2026/week15/sack-holds-reconciliation.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "4dd25756d6cc1c2891fe101e51ac4c24df903c50"
+      },
+      {
+        "path": "research/2026/week15/CIN-CAR/recovery-checkpoint-02.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "e8c121572cc30755ad9affbe0bff96b86133c559"
+      },
+      {
+        "path": "research/2026/week15/CIN-CAR/recovery-checkpoint-03.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "cf967954fc5c103aaff0ebd67efc9fc081a54607"
+      },
+      {
+        "path": "research/2026/week15/CIN-CAR/recovery-checkpoint-04.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "ff5bbac5b6613333389a362474788ba1b1bf6e0d"
+      },
+      {
+        "path": "research/2026/week15/CIN-CAR/recovery-checkpoint-05.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "89c42c97791bec7fb1660a6855bc3a183cf0ba2f"
+      }
+    ]
+  },
+  "counts": {
+    "matchups": 12,
+    "intended_original_ranked_slots": 144,
+    "reported_ranked_slots_unverified": 108,
+    "missing_final_slots": 24,
+    "disputed_final_slots": 12,
+    "authenticated_original_frozen_slots": 0,
+    "additional_provisional_ranked_candidate_rows": 24,
+    "additional_preliminary_unranked_candidate_rows": 15
+  },
+  "matchups": {
+    "CIN-CAR": {
+      "original_rank_status": "reported_ranked_list_unverified",
+      "authenticated_frozen": false,
+      "official_grading_eligible": false,
+      "intended_final_slots": 12,
+      "reported_ranked_slots": 12,
+      "missing_or_disputed_final_slots": 0,
+      "reported_ranked_list": {
+        "source": {
+          "path": "research/2026/week15/CIN-CAR/recovery-checkpoint-05.json",
+          "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+          "blob_sha": "89c42c97791bec7fb1660a6855bc3a183cf0ba2f"
+        },
+        "source_status": "recovered_ranked_list_not_frozen_not_independently_verified",
+        "reported_timestamp": "2026-12-20T07:16:30Z",
+        "rows": [
+          {
+            "rank": 1,
+            "player": "Boye Mafe",
+            "market": "sacks",
+            "side": "over",
+            "threshold": 0.75
+          },
+          {
+            "rank": 2,
+            "player": "Chase Brown",
+            "market": "receiving yards",
+            "side": "over",
+            "threshold": 28.5
+          },
+          {
+            "rank": 3,
+            "player": "Tetairoa McMillan",
+            "market": "receptions",
+            "side": "over",
+            "threshold": 4.5
+          },
+          {
+            "rank": 4,
+            "player": "Chuba Hubbard",
+            "market": "rushing attempts",
+            "side": "over",
+            "threshold": 18.5
+          },
+          {
+            "rank": 5,
+            "player": "Bryce Young",
+            "market": "passing attempts",
+            "side": "under",
+            "threshold": 34.5
+          },
+          {
+            "rank": 6,
+            "player": "Chuba Hubbard",
+            "market": "rushing yards",
+            "side": "over",
+            "threshold": 83.5
+          },
+          {
+            "rank": 7,
+            "player": "Bryce Young",
+            "market": "interceptions",
+            "side": "under",
+            "threshold": 0.5
+          },
+          {
+            "rank": 8,
+            "player": "Bryce Young",
+            "market": "rushing yards",
+            "side": "under",
+            "threshold": 4.5
+          },
+          {
+            "rank": 9,
+            "player": "Bryce Young",
+            "market": "completions",
+            "side": "over",
+            "threshold": 21.5
+          },
+          {
+            "rank": 10,
+            "player": "Tommy Tremble",
+            "market": "receptions",
+            "side": "over",
+            "threshold": 3.5
+          },
+          {
+            "rank": 11,
+            "player": "Jalen Coker",
+            "market": "longest reception",
+            "side": "over",
+            "threshold": 23.5
+          },
+          {
+            "rank": 12,
+            "player": "Jonathon Brooks",
+            "market": "rushing yards",
+            "side": "over",
+            "threshold": 12.5
+          }
+        ],
+        "source_verbatim_transcript_recovered": false
+      },
+      "source_paths": [
+        "research/2026/week15/CIN-CAR/postgame-mafe-verification.json",
+        "research/2026/week15/CIN-CAR/postgame-pressure-workload.json",
+        "research/2026/week15/CIN-CAR/postgame-provisional-comparison.json",
+        "research/2026/week15/CIN-CAR/postgame-receiving-kicking.json",
+        "research/2026/week15/CIN-CAR/postgame-results.json",
+        "research/2026/week15/CIN-CAR/postgame-source-reconciliation.json",
+        "research/2026/week15/CIN-CAR/pregame-recovered.json",
+        "research/2026/week15/CIN-CAR/rb-canonical-reconciliation.json",
+        "research/2026/week15/CIN-CAR/rb-opponent-allowances.json",
+        "research/2026/week15/CIN-CAR/rb-secondary-usage-audit.json",
+        "research/2026/week15/CIN-CAR/rb-target-personnel-crosscheck.json",
+        "research/2026/week15/CIN-CAR/rb-workload-audit.json",
+        "research/2026/week15/CIN-CAR/recovery-checkpoint-02.json",
+        "research/2026/week15/CIN-CAR/recovery-checkpoint-03.json",
+        "research/2026/week15/CIN-CAR/recovery-checkpoint-04.json",
+        "research/2026/week15/CIN-CAR/recovery-checkpoint-05.json"
+      ],
+      "postgame_comparison_refs": [
+        {
+          "path": "research/2026/week15/CIN-CAR/postgame-provisional-comparison.json",
+          "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+          "blob_sha": "ba2d7fbcb655e86903d9f2db039d5a161e491ebf"
+        }
+      ]
+    },
+    "MIA-GB": {
+      "original_rank_status": "reported_ranked_list_unverified",
+      "authenticated_frozen": false,
+      "official_grading_eligible": false,
+      "intended_final_slots": 12,
+      "reported_ranked_slots": 12,
+      "missing_or_disputed_final_slots": 0,
+      "reported_ranked_list": {
+        "source": {
+          "path": "research/2026/week15/MIA-GB/recovery-ranked-list.json",
+          "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+          "blob_sha": "72b1ae0c771422406919e771844bc8453eba657e"
+        },
+        "source_status": "conversation_search_summary_not_frozen_not_independently_verified",
+        "reported_timestamp": "2026-12-20T07:58:55Z",
+        "rows": [
+          {
+            "rank": 1,
+            "player": "Golden",
+            "market": "longest reception",
+            "side": "over",
+            "threshold": 29.5
+          },
+          {
+            "rank": 2,
+            "player": "Love",
+            "market": "passing attempts",
+            "side": "under",
+            "threshold": 32.5
+          },
+          {
+            "rank": 3,
+            "player": "Jacobs",
+            "market": "receiving yards",
+            "side": "under",
+            "threshold": 18.5
+          },
+          {
+            "rank": 4,
+            "player": "Parsons",
+            "market": "sacks",
+            "side": "over",
+            "threshold": 0.5
+          },
+          {
+            "rank": 5,
+            "player": "Willis",
+            "market": "interceptions",
+            "side": "over",
+            "threshold": 0.5
+          },
+          {
+            "rank": 6,
+            "player": "Van Ness",
+            "market": "sacks",
+            "side": "under",
+            "threshold": 0.5
+          },
+          {
+            "rank": 7,
+            "player": "Watson",
+            "market": "anytime TD",
+            "side": "yes",
+            "threshold": null
+          },
+          {
+            "rank": 8,
+            "player": "Jacobs",
+            "market": "longest rush",
+            "side": "under",
+            "threshold": 15.5
+          },
+          {
+            "rank": 9,
+            "player": "Smack",
+            "market": "field goals made",
+            "side": "over",
+            "threshold": 1.5
+          },
+          {
+            "rank": 10,
+            "player": "Carlson",
+            "market": "field goals made",
+            "side": "over",
+            "threshold": 1.5
+          },
+          {
+            "rank": 11,
+            "player": "Love",
+            "market": "interceptions",
+            "side": "over",
+            "threshold": 0.5
+          },
+          {
+            "rank": 12,
+            "player": "Robinson",
+            "market": "sacks",
+            "side": "over",
+            "threshold": 0.5
+          }
+        ],
+        "source_verbatim_transcript_recovered": false
+      },
+      "source_paths": [
+        "research/2026/week15/MIA-GB/postgame-final-reconciliation.json",
+        "research/2026/week15/MIA-GB/postgame-gb-receiving-reconciliation.json",
+        "research/2026/week15/MIA-GB/postgame-qb-rb.json",
+        "research/2026/week15/MIA-GB/postgame-receiving-defense-weather.json",
+        "research/2026/week15/MIA-GB/pregame-recovered.json",
+        "research/2026/week15/MIA-GB/rb-allowance-crosscheck-01.json",
+        "research/2026/week15/MIA-GB/rb-allowance-crosscheck-02.json",
+        "research/2026/week15/MIA-GB/rb-allowance-crosscheck-03.json",
+        "research/2026/week15/MIA-GB/rb-canonical-reconciliation.json",
+        "research/2026/week15/MIA-GB/rb-target-personnel-crosscheck.json",
+        "research/2026/week15/MIA-GB/rb-workload-audit.json",
+        "research/2026/week15/MIA-GB/recovery-ranked-list.json"
+      ],
+      "postgame_comparison_refs": [
+        {
+          "path": "research/2026/week15/MIA-GB/postgame-final-reconciliation.json",
+          "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+          "blob_sha": "efb1e48314fb58456ddd34ac4567e2e633beb5c5"
+        }
+      ]
+    },
+    "JAX-HOU": {
+      "original_rank_status": "reported_ranked_list_unverified",
+      "authenticated_frozen": false,
+      "official_grading_eligible": false,
+      "intended_final_slots": 12,
+      "reported_ranked_slots": 12,
+      "missing_or_disputed_final_slots": 0,
+      "reported_ranked_list": {
+        "source": {
+          "path": "research/2026/week15/JAX-HOU/pregame-recovered.json",
+          "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+          "blob_sha": "ad51b885db9f78ea6b234d5c3f857df29ce8a9d6"
+        },
+        "source_status": "pregame_chat_ranked_list_recovered_partial_fields_not_frozen",
+        "reported_timestamp": "2026-12-20T14:19:41Z",
+        "rows": [
+          {
+            "rank": 1,
+            "player": "Meyers",
+            "market": "receiving yards",
+            "side": "over",
+            "threshold": 29.5,
+            "hit_rate": "5/5"
+          },
+          {
+            "rank": 2,
+            "player": "Cameron",
+            "market": null,
+            "side": "over",
+            "threshold": 12.5,
+            "hit_rate": "5/5"
+          },
+          {
+            "rank": 3,
+            "player": "Tank Dell",
+            "market": "receptions",
+            "side": "over",
+            "threshold": 2.5,
+            "hit_rate": "5/5"
+          },
+          {
+            "rank": 4,
+            "player": "Nico Collins",
+            "market": null,
+            "side": "over",
+            "threshold": 63.5,
+            "hit_rate": "4/5"
+          },
+          {
+            "rank": 5,
+            "player": "Brian Thomas",
+            "market": null,
+            "side": "under",
+            "threshold": 19.5,
+            "hit_rate": "4/5"
+          },
+          {
+            "rank": 6,
+            "player": "Tank Dell",
+            "market": null,
+            "side": "under",
+            "threshold": 31.5,
+            "hit_rate": "4/5"
+          },
+          {
+            "rank": 7,
+            "player": "Strange",
+            "market": null,
+            "side": "under",
+            "threshold": 23.5,
+            "hit_rate": "4/5"
+          },
+          {
+            "rank": 8,
+            "player": "Cam Little",
+            "market": "field goals made",
+            "side": "over",
+            "threshold": 1.5,
+            "hit_rate": "4/5"
+          },
+          {
+            "rank": 9,
+            "player": "Travon Walker",
+            "market": "sacks",
+            "side": "under",
+            "threshold": 0.5,
+            "hit_rate": "4/5"
+          },
+          {
+            "rank": 10,
+            "player": "Stroud",
+            "market": "passing attempts",
+            "side": "over",
+            "threshold": 35.5,
+            "hit_rate": "4/5"
+          },
+          {
+            "rank": 11,
+            "player": "Stroud",
+            "market": "interceptions",
+            "side": "over",
+            "threshold": 0.5,
+            "hit_rate": "4/5"
+          },
+          {
+            "rank": 12,
+            "player": "Tuten",
+            "market": "receiving yards",
+            "side": "over",
+            "threshold": 11.5,
+            "hit_rate": null
+          }
+        ],
+        "source_verbatim_transcript_recovered": false
+      },
+      "source_paths": [
+        "research/2026/week15/JAX-HOU/postgame-defensive-verification.json",
+        "research/2026/week15/JAX-HOU/postgame-qb-rb.json",
+        "research/2026/week15/JAX-HOU/postgame-receiving-kicking.json",
+        "research/2026/week15/JAX-HOU/pregame-recovered.json",
+        "research/2026/week15/JAX-HOU/rb-allowance-crosscheck-01.json",
+        "research/2026/week15/JAX-HOU/rb-allowance-crosscheck-02.json",
+        "research/2026/week15/JAX-HOU/rb-canonical-reconciliation.json",
+        "research/2026/week15/JAX-HOU/rb-secondary-usage-audit.json",
+        "research/2026/week15/JAX-HOU/rb-target-reconciliation-01.json",
+        "research/2026/week15/JAX-HOU/rb-workload-audit.json",
+        "research/2026/week15/JAX-HOU/recovery-receiving-reconciliation.json"
+      ],
+      "postgame_comparison_refs": [
+        {
+          "path": "research/2026/week15/JAX-HOU/postgame-qb-rb.json",
+          "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+          "blob_sha": "7d61e61bad356875e83e81a8638448e5b5ededf6"
+        }
+      ]
+    },
+    "CLE-NYG": {
+      "original_rank_status": "missing_final_ranking",
+      "authenticated_frozen": false,
+      "official_grading_eligible": false,
+      "intended_final_slots": 12,
+      "reported_ranked_slots": 0,
+      "missing_or_disputed_final_slots": 12,
+      "reported_ranked_list": null,
+      "source_paths": [
+        "research/2026/week15/CLE-NYG/postgame-defensive-reconciliation.json",
+        "research/2026/week15/CLE-NYG/postgame-offense-kicking.json",
+        "research/2026/week15/CLE-NYG/pregame-recovered.json",
+        "research/2026/week15/CLE-NYG/rb-allowance-crosscheck-01.json",
+        "research/2026/week15/CLE-NYG/rb-allowance-crosscheck-02.json",
+        "research/2026/week15/CLE-NYG/rb-canonical-reconciliation.json",
+        "research/2026/week15/CLE-NYG/rb-secondary-usage-audit.json",
+        "research/2026/week15/CLE-NYG/rb-target-personnel-crosscheck.json",
+        "research/2026/week15/CLE-NYG/rb-workload-audit.json",
+        "research/2026/week15/CLE-NYG/recovery-provenance.json"
+      ],
+      "postgame_comparison_refs": [],
+      "alternative_recovered_research": {
+        "status": "15_preliminary_unranked_candidates_not_final",
+        "source": {
+          "path": "research/2026/week15/CLE-NYG/pregame-recovered.json",
+          "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+          "blob_sha": "c751dc72c02eb5cae4890157611f1ab9e6da873b"
+        },
+        "reported_timestamp": "2026-12-20T15:08:11Z",
+        "rows": [
+          {
+            "player": "Dylan Sampson",
+            "market": "combined yards",
+            "side": "over",
+            "threshold": 24.5,
+            "rank": null
+          },
+          {
+            "player": "K.C. Concepcion",
+            "market": "receptions",
+            "side": "over",
+            "threshold": 2.5,
+            "rank": null
+          },
+          {
+            "player": "Andre Szmyt",
+            "market": "field goals made",
+            "side": "over",
+            "threshold": 1.5,
+            "rank": null
+          },
+          {
+            "player": "Devin Singletary",
+            "market": "rushing yards",
+            "side": "under",
+            "threshold": 29.5,
+            "rank": null
+          },
+          {
+            "player": "Tyrone Tracy Jr.",
+            "market": "longest rush",
+            "side": "under",
+            "threshold": 7.5,
+            "rank": null
+          },
+          {
+            "player": "Isaiah Likely",
+            "market": "longest reception",
+            "side": "over",
+            "threshold": 18.5,
+            "rank": null
+          },
+          {
+            "player": "K.C. Concepcion",
+            "market": "receiving yards",
+            "side": "over",
+            "threshold": 47.5,
+            "rank": null
+          },
+          {
+            "player": "Malik Nabers",
+            "market": "receptions",
+            "side": "over",
+            "threshold": 3.5,
+            "rank": null
+          },
+          {
+            "player": "Dylan Sampson",
+            "market": "receiving yards",
+            "side": "over",
+            "threshold": 15.5,
+            "rank": null
+          },
+          {
+            "player": "Harold Fannin Jr.",
+            "market": "receptions",
+            "side": "over",
+            "threshold": 4.5,
+            "rank": null
+          },
+          {
+            "player": "Cam Skattebo",
+            "market": "longest rush",
+            "side": "under",
+            "threshold": 15.5,
+            "rank": null
+          },
+          {
+            "player": "Kayvon Thibodeaux",
+            "market": "sacks",
+            "side": "under",
+            "threshold": 0.5,
+            "rank": null
+          },
+          {
+            "player": "Jerry Jeudy",
+            "market": "receptions",
+            "side": "under",
+            "threshold": 4.5,
+            "rank": null
+          },
+          {
+            "player": "Malachi Fields",
+            "market": "receptions",
+            "side": "under",
+            "threshold": 3.5,
+            "rank": null
+          },
+          {
+            "player": "Micah McFadden",
+            "market": "sacks",
+            "side": "under",
+            "threshold": 0.5,
+            "rank": null
+          }
+        ],
+        "notes": [
+          "Do not promote any subset to the final 12.",
+          "18:01:11Z recap follows reported 18:00Z scheduled kickoff; 18:24:04Z interception candidate and 19:10Z halftime candidate must not be included in pregame ranking."
+        ]
+      }
+    },
+    "BAL-PIT": {
+      "original_rank_status": "reported_ranked_list_unverified",
+      "authenticated_frozen": false,
+      "official_grading_eligible": false,
+      "intended_final_slots": 12,
+      "reported_ranked_slots": 12,
+      "missing_or_disputed_final_slots": 0,
+      "reported_ranked_list": {
+        "source": {
+          "path": "research/2026/week15/BAL-PIT/pregame-recovered.json",
+          "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+          "blob_sha": "a6df4a0d3594eea3ce43e9001b703033da600b38"
+        },
+        "source_status": "recovered_pregame_chat_provisional_not_frozen",
+        "reported_timestamp": "2026-12-20T16:06:29Z",
+        "rows": [
+          {
+            "rank": 1,
+            "player": "DK Metcalf",
+            "market": "receptions",
+            "side": "under",
+            "threshold": 4.5
+          },
+          {
+            "rank": 2,
+            "player": "Jaylen Warren",
+            "market": "rushing yards",
+            "side": "under",
+            "threshold": 68.5
+          },
+          {
+            "rank": 3,
+            "player": "Mark Andrews",
+            "market": "receiving yards",
+            "side": "under",
+            "threshold": 29.5
+          },
+          {
+            "rank": 4,
+            "player": "Rashod Bateman",
+            "market": "receptions",
+            "side": "under",
+            "threshold": 3.5
+          },
+          {
+            "rank": 5,
+            "player": "Zay Flowers",
+            "market": "receiving yards",
+            "side": "over",
+            "threshold": 69.5
+          },
+          {
+            "rank": 6,
+            "player": "Pat Freiermuth",
+            "market": "receiving yards",
+            "side": "over",
+            "threshold": 24.5
+          },
+          {
+            "rank": 7,
+            "player": "Justice Hill",
+            "market": "receptions",
+            "side": "over",
+            "threshold": 2.5
+          },
+          {
+            "rank": 8,
+            "player": "Jacoby Brissett",
+            "market": "interceptions",
+            "side": "over",
+            "threshold": 0.5
+          },
+          {
+            "rank": 9,
+            "player": "Rico Dowdle",
+            "market": "rushing yards",
+            "side": "under",
+            "threshold": 28.5
+          },
+          {
+            "rank": 10,
+            "player": "Germie Bernard",
+            "market": "receptions",
+            "side": "under",
+            "threshold": 3.5
+          },
+          {
+            "rank": 11,
+            "player": "DK Metcalf",
+            "market": "receiving yards",
+            "side": "over",
+            "threshold": 49.5
+          },
+          {
+            "rank": 12,
+            "player": "Derrick Henry",
+            "market": "longest rush",
+            "side": "under",
+            "threshold": 14.5
+          }
+        ],
+        "source_verbatim_transcript_recovered": false
+      },
+      "source_paths": [
+        "research/2026/week15/BAL-PIT/postgame-reconciliation.json",
+        "research/2026/week15/BAL-PIT/postgame-rushing-correction.json",
+        "research/2026/week15/BAL-PIT/pregame-recovered.json",
+        "research/2026/week15/BAL-PIT/rb-allowance-crosscheck-01.json",
+        "research/2026/week15/BAL-PIT/rb-allowance-crosscheck-02.json",
+        "research/2026/week15/BAL-PIT/rb-allowance-crosscheck-03.json",
+        "research/2026/week15/BAL-PIT/rb-canonical-reconciliation.json",
+        "research/2026/week15/BAL-PIT/rb-independent-crosscheck.json",
+        "research/2026/week15/BAL-PIT/rb-opponent-allowances.json",
+        "research/2026/week15/BAL-PIT/rb-personnel-snap-audit.json",
+        "research/2026/week15/BAL-PIT/rb-workload-audit.json"
+      ],
+      "postgame_comparison_refs": [
+        {
+          "path": "research/2026/week15/BAL-PIT/postgame-reconciliation.json",
+          "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+          "blob_sha": "e3de578f8d1646ab244f44089ea0964a67a4b6cb"
+        }
+      ]
+    },
+    "NO-TB": {
+      "original_rank_status": "reported_ranked_list_unverified",
+      "authenticated_frozen": false,
+      "official_grading_eligible": false,
+      "intended_final_slots": 12,
+      "reported_ranked_slots": 12,
+      "missing_or_disputed_final_slots": 0,
+      "reported_ranked_list": {
+        "source": {
+          "path": "research/2026/week15/NO-TB/pregame-recovered.json",
+          "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+          "blob_sha": "81847df904488b2695cd10f543c7a030b906c4a9"
+        },
+        "source_status": "provisional_pregame_chat_recovery_not_frozen",
+        "reported_timestamp": "2026-12-20T16:50:07Z",
+        "rows": [
+          {
+            "rank": 1,
+            "player": "Baker Mayfield",
+            "market": "passing yards",
+            "side": "over",
+            "threshold": 227.5,
+            "recorded_american_odds": -115
+          },
+          {
+            "rank": 2,
+            "player": "Tyson",
+            "market": "receptions",
+            "side": "under",
+            "threshold": 3.5,
+            "recorded_american_odds": -133
+          },
+          {
+            "rank": 3,
+            "player": "Chris Godwin",
+            "market": "receptions",
+            "side": "over",
+            "threshold": 2.5,
+            "recorded_american_odds": -139
+          },
+          {
+            "rank": 4,
+            "player": "Chris Olave",
+            "market": "receiving yards",
+            "side": "over",
+            "threshold": 69.5,
+            "recorded_american_odds": -115
+          },
+          {
+            "rank": 5,
+            "player": "Travis Etienne",
+            "market": "receptions",
+            "side": "over",
+            "threshold": 1.5,
+            "recorded_american_odds": -182
+          },
+          {
+            "rank": 6,
+            "player": "Audric Estime",
+            "market": "receptions",
+            "side": "under",
+            "threshold": 0.5,
+            "recorded_american_odds": -123
+          },
+          {
+            "rank": 7,
+            "player": "Emeka Egbuka",
+            "market": "receiving yards",
+            "side": "under",
+            "threshold": 46.5,
+            "recorded_american_odds": -125
+          },
+          {
+            "rank": 8,
+            "player": "Sean Tucker",
+            "market": "rushing attempts",
+            "side": "over",
+            "threshold": 17.5,
+            "recorded_american_odds": 110
+          },
+          {
+            "rank": 9,
+            "player": "Baker Mayfield",
+            "market": "passing TDs",
+            "side": "over",
+            "threshold": 1.5,
+            "recorded_american_odds": -120
+          },
+          {
+            "rank": 10,
+            "player": "Spencer Rattler",
+            "market": "passing yards",
+            "side": "over",
+            "threshold": 208.5,
+            "recorded_american_odds": -115
+          },
+          {
+            "rank": 11,
+            "player": "Josh Williams",
+            "market": "receiving yards",
+            "side": "over",
+            "threshold": 12.5,
+            "recorded_american_odds": -116
+          },
+          {
+            "rank": 12,
+            "player": "Travis Etienne",
+            "market": "rushing attempts",
+            "side": "over",
+            "threshold": 13.5,
+            "recorded_american_odds": -110
+          }
+        ],
+        "source_verbatim_transcript_recovered": false
+      },
+      "source_paths": [
+        "research/2026/week15/NO-TB/postgame-reconciliation.json",
+        "research/2026/week15/NO-TB/pregame-recovered.json",
+        "research/2026/week15/NO-TB/rb-allowance-crosscheck-01.json",
+        "research/2026/week15/NO-TB/rb-canonical-reconciliation.json",
+        "research/2026/week15/NO-TB/rb-secondary-usage-audit.json",
+        "research/2026/week15/NO-TB/rb-target-personnel-crosscheck-01.json",
+        "research/2026/week15/NO-TB/rb-target-personnel-crosscheck-02.json",
+        "research/2026/week15/NO-TB/rb-workload-audit.json"
+      ],
+      "postgame_comparison_refs": [
+        {
+          "path": "research/2026/week15/NO-TB/postgame-reconciliation.json",
+          "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+          "blob_sha": "eb037d96fc82fd58a67bd306c60ed447a0e1ecec"
+        }
+      ]
+    },
+    "IND-TEN": {
+      "original_rank_status": "reported_ranked_list_unverified",
+      "authenticated_frozen": false,
+      "official_grading_eligible": false,
+      "intended_final_slots": 12,
+      "reported_ranked_slots": 12,
+      "missing_or_disputed_final_slots": 0,
+      "reported_ranked_list": {
+        "source": {
+          "path": "research/2026/week15/IND-TEN/pregame-recovered.json",
+          "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+          "blob_sha": "6d161eb8d77d7a5fcc967724ba1ccd26a05d0028"
+        },
+        "source_status": "prior_assistant_excerpt_provisional_not_frozen",
+        "reported_timestamp": "2026-12-20T16:28:03Z",
+        "rows": [
+          {
+            "rank": 1,
+            "player": "Gould",
+            "market": "receptions",
+            "side": "under",
+            "threshold": 2.5
+          },
+          {
+            "rank": 2,
+            "player": "Burks",
+            "market": "receptions",
+            "side": "under",
+            "threshold": 1.5
+          },
+          {
+            "rank": 3,
+            "player": "Bellinger",
+            "market": "receiving yards",
+            "side": "under",
+            "threshold": 9.5
+          },
+          {
+            "rank": 4,
+            "player": "Taylor",
+            "market": "rush+receiving yards",
+            "side": "over",
+            "threshold": 102.5
+          },
+          {
+            "rank": 5,
+            "player": "Treadwell",
+            "market": "receiving yards",
+            "side": "under",
+            "threshold": 30.5
+          },
+          {
+            "rank": 6,
+            "player": "Tate",
+            "market": "receptions",
+            "side": "over",
+            "threshold": 5.5
+          },
+          {
+            "rank": 7,
+            "player": "Taylor",
+            "market": "receptions",
+            "side": "over",
+            "threshold": 2.5
+          },
+          {
+            "rank": 8,
+            "player": "Ward",
+            "market": "passing TDs",
+            "side": "over",
+            "threshold": 1.5
+          },
+          {
+            "rank": 9,
+            "player": "Shrader",
+            "market": "field goals made",
+            "side": "over",
+            "threshold": 1.5
+          },
+          {
+            "rank": 10,
+            "player": "Restrepo",
+            "market": "receiving yards",
+            "side": "under",
+            "threshold": 27.5
+          },
+          {
+            "rank": 11,
+            "player": "Richardson",
+            "market": "rushing yards",
+            "side": "over",
+            "threshold": 48.5
+          },
+          {
+            "rank": 12,
+            "player": "Pollard",
+            "market": "rushing attempts",
+            "side": "over",
+            "threshold": 19.5
+          }
+        ],
+        "source_verbatim_transcript_recovered": false
+      },
+      "source_paths": [
+        "research/2026/week15/IND-TEN/postgame-reconciliation.json",
+        "research/2026/week15/IND-TEN/pregame-recovered.json",
+        "research/2026/week15/IND-TEN/rb-allowance-crosscheck-01.json",
+        "research/2026/week15/IND-TEN/rb-canonical-reconciliation.json",
+        "research/2026/week15/IND-TEN/rb-secondary-usage-audit.json",
+        "research/2026/week15/IND-TEN/rb-target-personnel-crosscheck.json",
+        "research/2026/week15/IND-TEN/rb-workload-audit.json"
+      ],
+      "postgame_comparison_refs": [
+        {
+          "path": "research/2026/week15/IND-TEN/postgame-reconciliation.json",
+          "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+          "blob_sha": "77344eb9bb0f1794dc0a615702ba432a8e32f170"
+        }
+      ]
+    },
+    "ATL-WAS": {
+      "original_rank_status": "reported_ranked_list_unverified",
+      "authenticated_frozen": false,
+      "official_grading_eligible": false,
+      "intended_final_slots": 12,
+      "reported_ranked_slots": 12,
+      "missing_or_disputed_final_slots": 0,
+      "reported_ranked_list": {
+        "source": {
+          "path": "research/2026/week15/ATL-WAS/recovery-ranked-list.json",
+          "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+          "blob_sha": "8469bd97865b8e8703179644e66886d6ee625d79"
+        },
+        "source_status": "reported_ranked_list_not_authenticated_not_frozen",
+        "reported_timestamp": "2026-12-20T16:38:09Z",
+        "rows": [
+          {
+            "rank": 1,
+            "player": "Drake London",
+            "market": "receptions",
+            "side": "over",
+            "threshold": 4.5
+          },
+          {
+            "rank": 2,
+            "player": "Stefon Diggs",
+            "market": "receptions",
+            "side": "over",
+            "threshold": 2.5
+          },
+          {
+            "rank": 3,
+            "player": "Drake London",
+            "market": "receiving yards",
+            "side": "over",
+            "threshold": 64.5
+          },
+          {
+            "rank": 4,
+            "player": "Jacory Croskey-Merritt",
+            "market": "rushing attempts",
+            "side": "over",
+            "threshold": 10.5
+          },
+          {
+            "rank": 5,
+            "player": "Jahan Dotson",
+            "market": "receptions",
+            "side": "under",
+            "threshold": 3.5
+          },
+          {
+            "rank": 6,
+            "player": "Bijan Robinson",
+            "market": "receptions",
+            "side": "over",
+            "threshold": 2.5
+          },
+          {
+            "rank": 7,
+            "player": "Austin Ekeler",
+            "market": "rushing attempts",
+            "side": "under",
+            "threshold": 7.5
+          },
+          {
+            "rank": 8,
+            "player": "Stefon Diggs",
+            "market": "receiving yards",
+            "side": "under",
+            "threshold": 69.5
+          },
+          {
+            "rank": 9,
+            "player": "Jayden Daniels",
+            "market": "passing yards",
+            "side": "under",
+            "threshold": 249.5
+          },
+          {
+            "rank": 10,
+            "player": "Drew Stevens",
+            "market": "field goals made",
+            "side": "over",
+            "threshold": 1.5
+          },
+          {
+            "rank": 11,
+            "player": "Bijan Robinson",
+            "market": "receiving yards",
+            "side": "at_least",
+            "threshold": 30
+          },
+          {
+            "rank": 12,
+            "player": "Kyle Pitts",
+            "market": "receptions",
+            "side": "over",
+            "threshold": 2.5
+          }
+        ],
+        "source_verbatim_transcript_recovered": false
+      },
+      "source_paths": [
+        "research/2026/week15/ATL-WAS/postgame-reconciliation.json",
+        "research/2026/week15/ATL-WAS/pregame-recovered.json",
+        "research/2026/week15/ATL-WAS/rb-allowance-crosscheck-01.json",
+        "research/2026/week15/ATL-WAS/rb-canonical-reconciliation.json",
+        "research/2026/week15/ATL-WAS/rb-secondary-usage-audit.json",
+        "research/2026/week15/ATL-WAS/rb-target-personnel-crosscheck.json",
+        "research/2026/week15/ATL-WAS/rb-workload-audit.json",
+        "research/2026/week15/ATL-WAS/recovery-ranked-list.json"
+      ],
+      "postgame_comparison_refs": [
+        {
+          "path": "research/2026/week15/ATL-WAS/postgame-reconciliation.json",
+          "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+          "blob_sha": "d5673f43fcc1647445f65d9e289c158eaea5bbdb"
+        }
+      ]
+    },
+    "NYJ-ARI": {
+      "original_rank_status": "disputed_attribution",
+      "authenticated_frozen": false,
+      "official_grading_eligible": false,
+      "intended_final_slots": 12,
+      "reported_ranked_slots": 0,
+      "missing_or_disputed_final_slots": 12,
+      "reported_ranked_list": null,
+      "source_paths": [
+        "research/2026/week15/NYJ-ARI/postgame-reconciliation.json",
+        "research/2026/week15/NYJ-ARI/pregame-recovered.json",
+        "research/2026/week15/NYJ-ARI/rb-secondary-usage-audit.json",
+        "research/2026/week15/NYJ-ARI/rb-workload-audit.json",
+        "research/2026/week15/NYJ-ARI/recovery-misattributed-shortlist.json",
+        "research/2026/week15/NYJ-ARI/recovery-recap.json"
+      ],
+      "postgame_comparison_refs": [
+        {
+          "path": "research/2026/week15/NYJ-ARI/postgame-reconciliation.json",
+          "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+          "blob_sha": "6e5102c8412813ac4d1bf568d2c15fc7c448667d"
+        }
+      ],
+      "alternative_recovered_research": {
+        "status": "12_ranked_research_candidates_provisional_attribution_conflict",
+        "source": {
+          "path": "research/2026/week15/NYJ-ARI/recovery-misattributed-shortlist.json",
+          "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+          "blob_sha": "eb82017a21b7d3362d420e64f2400c18dee8eed7"
+        },
+        "reported_timestamp": "2026-12-20T17:16:15Z",
+        "rows": [
+          {
+            "rank": 1,
+            "player": "Geno Smith",
+            "market": "interceptions",
+            "side": "under",
+            "threshold": 0.5
+          },
+          {
+            "rank": 2,
+            "player": "Breece Hall",
+            "market": "receptions",
+            "side": "over",
+            "threshold": 2.5
+          },
+          {
+            "rank": 3,
+            "player": "Jason Sanders",
+            "market": "field goals made",
+            "side": "over",
+            "threshold": 1.5
+          },
+          {
+            "rank": 4,
+            "player": "David Bailey",
+            "market": "sacks",
+            "side": "over",
+            "threshold": 0.5
+          },
+          {
+            "rank": 5,
+            "player": "Garrett Wilson",
+            "market": "receptions",
+            "side": "over",
+            "threshold": 3.5
+          },
+          {
+            "rank": 6,
+            "player": "Geno Smith",
+            "market": "passing yards",
+            "side": "under",
+            "threshold": 225.5
+          },
+          {
+            "rank": 7,
+            "player": "Kenyon Sadiq",
+            "market": "receptions",
+            "side": "over",
+            "threshold": 1.5
+          },
+          {
+            "rank": 8,
+            "player": "Trey McBride",
+            "market": "receptions",
+            "side": "under",
+            "threshold": 7.5
+          },
+          {
+            "rank": 9,
+            "player": "Braelon Allen",
+            "market": "receptions",
+            "side": "under",
+            "threshold": 1.5
+          },
+          {
+            "rank": 10,
+            "player": "Geno Smith",
+            "market": "passing TDs",
+            "side": "under",
+            "threshold": 1.5
+          },
+          {
+            "rank": 11,
+            "player": "Breece Hall",
+            "market": "longest rush",
+            "side": "under",
+            "threshold": 13.5
+          },
+          {
+            "rank": 12,
+            "player": "Chad Ryland",
+            "market": "field goals made",
+            "side": "under",
+            "threshold": 1.5
+          }
+        ],
+        "notes": [
+          "New prior-assistant summary also described this 17:16:15Z list as the consolidated provisional NYJ-ARI shortlist, never final or approved; original archived source label DAL-LAR remains a conflict.",
+          "Reported matchup title and 16:53:30Z checkpoint identify NYJ at Arizona, 16:05 ET kickoff; not an original transcript of the list.",
+          "Existing timestamped research document (16:55:50Z) supports partial research, not the final ranking."
+        ]
+      }
+    },
+    "DAL-LAR": {
+      "original_rank_status": "missing_final_ranking",
+      "authenticated_frozen": false,
+      "official_grading_eligible": false,
+      "intended_final_slots": 12,
+      "reported_ranked_slots": 0,
+      "missing_or_disputed_final_slots": 12,
+      "reported_ranked_list": null,
+      "source_paths": [
+        "research/2026/week15/DAL-LAR/postgame-reconciliation.json",
+        "research/2026/week15/DAL-LAR/pregame-recovered.json",
+        "research/2026/week15/DAL-LAR/recovery-qb-wr.json"
+      ],
+      "postgame_comparison_refs": [
+        {
+          "path": "research/2026/week15/DAL-LAR/postgame-reconciliation.json",
+          "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+          "blob_sha": "4405a9020cbf586443ca636fe57a73a22c35ed44"
+        }
+      ],
+      "alternative_recovered_research": {
+        "status": "12_ranked_research_candidates_explicitly_provisional_not_final",
+        "source": {
+          "type": "prior_assistant_summary_via_personal_context",
+          "reported_conversation_title": "Matchup 10 of 12 — Dallas Cowboys",
+          "reported_timestamp": "2026-12-20T17:39:46Z",
+          "reported_scheduled_kickoff": "2026-12-20T21:25:00Z",
+          "original_transcript_recovered": false
+        },
+        "reported_timestamp": "2026-12-20T17:39:46Z",
+        "rows": [
+          {
+            "rank": 1,
+            "player": "Lamb",
+            "market": "longest reception",
+            "side": "over",
+            "threshold": 26.5
+          },
+          {
+            "rank": 2,
+            "player": "Parkinson",
+            "market": "receptions",
+            "side": "over",
+            "threshold": 1.5
+          },
+          {
+            "rank": 3,
+            "player": "Aubrey",
+            "market": "field goals made",
+            "side": "under",
+            "threshold": 2.5
+          },
+          {
+            "rank": 4,
+            "player": "Stafford",
+            "market": "interceptions",
+            "side": "over",
+            "threshold": 0.5
+          },
+          {
+            "rank": 5,
+            "player": "Stafford",
+            "market": "passing TDs",
+            "side": "under",
+            "threshold": 1.5
+          },
+          {
+            "rank": 6,
+            "player": "Corum",
+            "market": "rushing attempts",
+            "side": "under",
+            "threshold": 19.5
+          },
+          {
+            "rank": 7,
+            "player": "Javonte",
+            "market": "receiving yards",
+            "side": "over",
+            "threshold": 12.5
+          },
+          {
+            "rank": 8,
+            "player": "Javonte",
+            "market": "longest rush",
+            "side": "under",
+            "threshold": 13.5
+          },
+          {
+            "rank": 9,
+            "player": "Kyren",
+            "market": "longest rush",
+            "side": "under",
+            "threshold": 12.5
+          },
+          {
+            "rank": 10,
+            "player": "Pickens",
+            "market": "longest reception",
+            "side": "over",
+            "threshold": 22.5
+          },
+          {
+            "rank": 11,
+            "player": "Prescott",
+            "market": "passing attempts",
+            "side": "under",
+            "threshold": 36.5
+          },
+          {
+            "rank": 12,
+            "player": "McManus",
+            "market": "field goals made",
+            "side": "over",
+            "threshold": 1.5
+          }
+        ],
+        "notes": [
+          "Name spelling and rank preserved as recovered; full player identities not independently verified.",
+          "McManus is also listed in archived DAL-LAR postgame kicking totals; this is not independent identity or roster verification.",
+          "Later 18:01:11Z four-pick recap was provisional, not an original final 12.",
+          "Earlier RB screening from 2026-12-19T21:40:47Z reported Corum five rushing yard totals 93,107,184,100,58 (108.4 average), around 18 carries per game; Dallas allowed 121.3 RB rushing and 53.3 receiving yards over four games. This was explicitly a screening audit; unverified."
+        ]
+      }
+    },
+    "DEN-LV": {
+      "original_rank_status": "reported_ranked_list_unverified",
+      "authenticated_frozen": false,
+      "official_grading_eligible": false,
+      "intended_final_slots": 12,
+      "reported_ranked_slots": 12,
+      "missing_or_disputed_final_slots": 0,
+      "reported_ranked_list": {
+        "source": {
+          "path": "research/2026/week15/DEN-LV/pregame-recovered.json",
+          "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+          "blob_sha": "90698be192f2b19edbf413d40c266469a796aded"
+        },
+        "source_status": "prior_assistant_conversation_excerpt_provisional_not_frozen",
+        "reported_timestamp": "2026-12-20T17:53:16Z",
+        "rows": [
+          {
+            "rank": 1,
+            "player": "Bo Nix",
+            "market": "rushing yards",
+            "side": "under",
+            "threshold": 8.5
+          },
+          {
+            "rank": 2,
+            "player": "Ashton Jeanty",
+            "market": "receiving yards",
+            "side": "over",
+            "threshold": 28.5
+          },
+          {
+            "rank": 3,
+            "player": "Wil Lutz",
+            "market": "field goals made",
+            "side": "under",
+            "threshold": 2.5
+          },
+          {
+            "rank": 4,
+            "player": "RJ Harvey",
+            "market": "receiving yards",
+            "side": "over",
+            "threshold": 28.5
+          },
+          {
+            "rank": 5,
+            "player": "Ashton Jeanty",
+            "market": "longest rush",
+            "side": "under",
+            "threshold": 13.5
+          },
+          {
+            "rank": 6,
+            "player": "Ashton Jeanty",
+            "market": "receptions",
+            "side": "over",
+            "threshold": 3.5
+          },
+          {
+            "rank": 7,
+            "player": "Waddle",
+            "market": "longest reception",
+            "side": "over",
+            "threshold": 19.5
+          },
+          {
+            "rank": 8,
+            "player": "Bryant",
+            "market": "receptions",
+            "side": "over",
+            "threshold": 3.5
+          },
+          {
+            "rank": 9,
+            "player": "Mayer",
+            "market": "receiving yards",
+            "side": "under",
+            "threshold": 39.5
+          },
+          {
+            "rank": 10,
+            "player": "Mendoza",
+            "market": "interceptions",
+            "side": "under",
+            "threshold": 0.5
+          },
+          {
+            "rank": 11,
+            "player": "Washington",
+            "market": "rushing attempts",
+            "side": "over",
+            "threshold": 7.5
+          },
+          {
+            "rank": 12,
+            "player": "Mendoza",
+            "market": "completions",
+            "side": "under",
+            "threshold": 17.5
+          }
+        ],
+        "source_verbatim_transcript_recovered": false
+      },
+      "source_paths": [
+        "research/2026/week15/DEN-LV/postgame-reconciliation.json",
+        "research/2026/week15/DEN-LV/pregame-recovered.json"
+      ],
+      "postgame_comparison_refs": [
+        {
+          "path": "research/2026/week15/DEN-LV/postgame-reconciliation.json",
+          "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+          "blob_sha": "bd571c0d3c7fe2cd5e078d934a09bf53d8bb54bf"
+        }
+      ]
+    },
+    "DET-MIN": {
+      "original_rank_status": "reported_ranked_list_unverified",
+      "authenticated_frozen": false,
+      "official_grading_eligible": false,
+      "intended_final_slots": 12,
+      "reported_ranked_slots": 12,
+      "missing_or_disputed_final_slots": 0,
+      "reported_ranked_list": {
+        "source": {
+          "path": "research/2026/week15/DET-MIN/pregame-recovered.json",
+          "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+          "blob_sha": "a63c3e3b1608979b916186ff5459799f2bffe7b7"
+        },
+        "source_status": "prior_assistant_conversation_excerpt_not_frozen",
+        "reported_timestamp": "2026-12-20T21:24:57Z",
+        "rows": [
+          {
+            "rank": 1,
+            "player": "Jameson Williams",
+            "market": "longest reception",
+            "side": "over",
+            "threshold": 18.5
+          },
+          {
+            "rank": 2,
+            "player": "Jake Bates",
+            "market": "field goals made",
+            "side": "under",
+            "threshold": 2.5
+          },
+          {
+            "rank": 3,
+            "player": "Justin Jefferson",
+            "market": "receiving yards",
+            "side": "over",
+            "threshold": 69.5
+          },
+          {
+            "rank": 4,
+            "player": "Amon-Ra St. Brown",
+            "market": "receptions",
+            "side": "over",
+            "threshold": 4.5
+          },
+          {
+            "rank": 5,
+            "player": "Aaron Jones",
+            "market": "receiving yards",
+            "side": "over",
+            "threshold": 9.5
+          },
+          {
+            "rank": 6,
+            "player": "Jared Goff",
+            "market": "completions",
+            "side": "under",
+            "threshold": 24.5
+          },
+          {
+            "rank": 7,
+            "player": "Jordan Mason",
+            "market": "rushing attempts",
+            "side": "over",
+            "threshold": 10.5
+          },
+          {
+            "rank": 8,
+            "player": "Kirk Cousins",
+            "market": "interceptions",
+            "side": "over",
+            "threshold": 0.5
+          },
+          {
+            "rank": 9,
+            "player": "Justin Jefferson",
+            "market": "receptions",
+            "side": "over",
+            "threshold": 6.5
+          },
+          {
+            "rank": 10,
+            "player": "Jahmyr Gibbs",
+            "market": "rushing attempts",
+            "side": "over",
+            "threshold": 15.5
+          },
+          {
+            "rank": 11,
+            "player": "Sam LaPorta",
+            "market": "receptions",
+            "side": "over",
+            "threshold": 2.5
+          },
+          {
+            "rank": 12,
+            "player": "Will Reichard",
+            "market": "field goals made",
+            "side": "under",
+            "threshold": 2.5
+          }
+        ],
+        "source_verbatim_transcript_recovered": false
+      },
+      "source_paths": [
+        "research/2026/week15/DET-MIN/postgame-reconciliation.json",
+        "research/2026/week15/DET-MIN/pregame-recovered.json"
+      ],
+      "postgame_comparison_refs": [
+        {
+          "path": "research/2026/week15/DET-MIN/postgame-reconciliation.json",
+          "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+          "blob_sha": "fc534eb7a564d4180b1d942d243cedd300c9a477"
+        }
+      ]
+    }
+  },
+  "postgame_archives": {
+    "comparison_status": "provisional retrospective arithmetic, not certified selections or actual participation",
+    "initial_reported_baseline": {
+      "hits": 61,
+      "misses": 36,
+      "held": 11,
+      "source": "previous Week 15 audit conversation"
+    },
+    "subsequent_snapshots": [
+      {
+        "source": {
+          "path": "research/2026/week15/sack-holds-reconciliation.json",
+          "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+          "blob_sha": "4dd25756d6cc1c2891fe101e51ac4c24df903c50"
+        },
+        "reported": {
+          "hits": 62,
+          "misses": 39,
+          "held": 7
+        }
+      },
+      {
+        "source": {
+          "path": "research/2026/week15/full-direction-audit.json",
+          "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+          "blob_sha": "5b126e583862b385add847a4023024d7b3618b72"
+        },
+        "reported": {
+          "over": {
+            "hits": 37,
+            "n": 65
+          },
+          "under": {
+            "hits": 25,
+            "n": 39
+          },
+          "other": {
+            "hits": 2,
+            "n": 2
+          },
+          "held": 2,
+          "hits": 64,
+          "misses": 42,
+          "resolved": 106
+        }
+      },
+      {
+        "source": {
+          "path": "research/2026/week15/remaining-holds-reconciliation.json",
+          "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+          "blob_sha": "9ba5ea6ec874692fccb5f198130c8a8d83110abe"
+        },
+        "reported": {
+          "hits": 64,
+          "misses": 43,
+          "held": 1,
+          "resolved": 107,
+          "authenticated_frozen": 0
+        }
+      }
+    ],
+    "market_arithmetic": {
+      "source": {
+        "path": "research/2026/week15/market-position-arithmetic-audit.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "b29a9158b8d5c81e06d462f98f23de749f1733b0"
+      },
+      "columns": [
+        "position_provisional",
+        "market",
+        "direction",
+        "threshold",
+        "actual_archived"
+      ],
+      "groups": {
+        "BAL-PIT": [
+          [
+            "WR",
+            "receptions",
+            "U",
+            4.5,
+            6
+          ],
+          [
+            "RB",
+            "rushing yards",
+            "U",
+            68.5,
+            19
+          ],
+          [
+            "TE",
+            "receiving yards",
+            "U",
+            29.5,
+            23
+          ],
+          [
+            "WR",
+            "receptions",
+            "U",
+            3.5,
+            0
+          ],
+          [
+            "WR",
+            "receiving yards",
+            "O",
+            69.5,
+            44
+          ],
+          [
+            "TE",
+            "receiving yards",
+            "O",
+            24.5,
+            42
+          ],
+          [
+            "RB",
+            "receptions",
+            "O",
+            2.5,
+            6
+          ],
+          [
+            "QB",
+            "interceptions",
+            "O",
+            0.5,
+            1
+          ],
+          [
+            "RB",
+            "rushing yards",
+            "U",
+            28.5,
+            38
+          ],
+          [
+            "WR",
+            "receptions",
+            "U",
+            3.5,
+            6
+          ],
+          [
+            "WR",
+            "receiving yards",
+            "O",
+            49.5,
+            67
+          ],
+          [
+            "RB",
+            "longest rush",
+            "U",
+            14.5,
+            12
+          ]
+        ],
+        "DEN-LV": [
+          [
+            "QB",
+            "rushing yards",
+            "U",
+            8.5,
+            0
+          ],
+          [
+            "RB",
+            "receiving yards",
+            "O",
+            28.5,
+            86
+          ],
+          [
+            "K",
+            "field goals made",
+            "U",
+            2.5,
+            1
+          ],
+          [
+            "RB",
+            "receiving yards",
+            "O",
+            28.5,
+            39
+          ],
+          [
+            "RB",
+            "longest rush",
+            "U",
+            13.5,
+            10
+          ],
+          [
+            "RB",
+            "receptions",
+            "O",
+            3.5,
+            4
+          ],
+          [
+            "WR",
+            "longest reception",
+            "O",
+            19.5,
+            7
+          ],
+          [
+            "WR",
+            "receptions",
+            "O",
+            3.5,
+            7
+          ],
+          [
+            "TE",
+            "receiving yards",
+            "U",
+            39.5,
+            18
+          ],
+          [
+            "QB",
+            "interceptions",
+            "U",
+            0.5,
+            1
+          ],
+          [
+            "Unknown",
+            "rushing attempts",
+            "O",
+            7.5,
+            12
+          ],
+          [
+            "QB",
+            "completions",
+            "U",
+            17.5,
+            17
+          ]
+        ],
+        "IND-TEN": [
+          [
+            "WR",
+            "receptions",
+            "U",
+            2.5,
+            2
+          ],
+          [
+            "WR",
+            "receptions",
+            "U",
+            1.5,
+            1
+          ],
+          [
+            "TE",
+            "receiving yards",
+            "U",
+            9.5,
+            9
+          ],
+          [
+            "RB",
+            "combined yards",
+            "O",
+            102.5,
+            46
+          ],
+          [
+            "WR",
+            "receiving yards",
+            "U",
+            30.5,
+            12
+          ],
+          [
+            "WR",
+            "receptions",
+            "O",
+            5.5,
+            3
+          ],
+          [
+            "RB",
+            "receptions",
+            "O",
+            2.5,
+            5
+          ],
+          [
+            "QB",
+            "passing TDs",
+            "O",
+            1.5,
+            2
+          ],
+          [
+            "K",
+            "field goals made",
+            "O",
+            1.5,
+            0
+          ],
+          [
+            "WR",
+            "receiving yards",
+            "U",
+            27.5,
+            66
+          ],
+          [
+            "QB",
+            "rushing yards",
+            "O",
+            48.5,
+            46
+          ],
+          [
+            "RB",
+            "rushing attempts",
+            "O",
+            19.5,
+            25
+          ]
+        ],
+        "DET-MIN": [
+          [
+            "WR",
+            "longest reception",
+            "O",
+            18.5,
+            42
+          ],
+          [
+            "K",
+            "field goals made",
+            "U",
+            2.5,
+            2
+          ],
+          [
+            "WR",
+            "receiving yards",
+            "O",
+            69.5,
+            54
+          ],
+          [
+            "WR",
+            "receptions",
+            "O",
+            4.5,
+            3
+          ],
+          [
+            "RB",
+            "receiving yards",
+            "O",
+            9.5,
+            21
+          ],
+          [
+            "QB",
+            "completions",
+            "U",
+            24.5,
+            19
+          ],
+          [
+            "RB",
+            "rushing attempts",
+            "O",
+            10.5,
+            8
+          ],
+          [
+            "QB",
+            "interceptions",
+            "O",
+            0.5,
+            2
+          ],
+          [
+            "WR",
+            "receptions",
+            "O",
+            6.5,
+            8
+          ],
+          [
+            "RB",
+            "rushing attempts",
+            "O",
+            15.5,
+            26
+          ],
+          [
+            "TE",
+            "receptions",
+            "O",
+            2.5,
+            5
+          ],
+          [
+            "K",
+            "field goals made",
+            "U",
+            2.5,
+            1
+          ]
+        ],
+        "ATL-WAS": [
+          [
+            "WR",
+            "receptions",
+            "O",
+            4.5,
+            0
+          ],
+          [
+            "WR",
+            "receptions",
+            "O",
+            2.5,
+            5
+          ],
+          [
+            "WR",
+            "receiving yards",
+            "O",
+            64.5,
+            0
+          ],
+          [
+            "RB",
+            "rushing attempts",
+            "O",
+            10.5,
+            12
+          ],
+          [
+            "WR",
+            "receptions",
+            "U",
+            3.5,
+            4
+          ],
+          [
+            "RB",
+            "receptions",
+            "O",
+            2.5,
+            3
+          ],
+          [
+            "RB",
+            "rushing attempts",
+            "U",
+            7.5,
+            5
+          ],
+          [
+            "WR",
+            "receiving yards",
+            "U",
+            69.5,
+            74
+          ],
+          [
+            "QB",
+            "passing yards",
+            "U",
+            249.5,
+            192
+          ],
+          [
+            "K",
+            "field goals made",
+            "O",
+            1.5,
+            0
+          ],
+          [
+            "RB",
+            "receiving yards",
+            "A",
+            30,
+            37
+          ],
+          [
+            "TE",
+            "receptions",
+            "O",
+            2.5,
+            6
+          ]
+        ],
+        "CIN-CAR": [
+          [
+            "DEF",
+            "sacks",
+            "O",
+            0.75,
+            0
+          ],
+          [
+            "RB",
+            "receiving yards",
+            "O",
+            28.5,
+            3
+          ],
+          [
+            "WR",
+            "receptions",
+            "O",
+            4.5,
+            5
+          ],
+          [
+            "RB",
+            "rushing attempts",
+            "O",
+            18.5,
+            19
+          ],
+          [
+            "QB",
+            "passing attempts",
+            "U",
+            34.5,
+            31
+          ],
+          [
+            "RB",
+            "rushing yards",
+            "O",
+            83.5,
+            100
+          ],
+          [
+            "QB",
+            "interceptions",
+            "U",
+            0.5,
+            0
+          ],
+          [
+            "QB",
+            "rushing yards",
+            "U",
+            4.5,
+            9
+          ],
+          [
+            "QB",
+            "completions",
+            "O",
+            21.5,
+            23
+          ],
+          [
+            "TE",
+            "receptions",
+            "O",
+            3.5,
+            6
+          ],
+          [
+            "WR",
+            "longest reception",
+            "O",
+            23.5,
+            12
+          ],
+          [
+            "RB",
+            "rushing yards",
+            "O",
+            12.5,
+            45
+          ]
+        ],
+        "MIA-GB": [
+          [
+            "WR",
+            "longest reception",
+            "O",
+            29.5,
+            13
+          ],
+          [
+            "QB",
+            "passing attempts",
+            "U",
+            32.5,
+            31
+          ],
+          [
+            "RB",
+            "receiving yards",
+            "U",
+            18.5,
+            23
+          ],
+          [
+            "DEF",
+            "sacks",
+            "O",
+            0.5,
+            0
+          ],
+          [
+            "QB",
+            "interceptions",
+            "O",
+            0.5,
+            0
+          ],
+          [
+            "DEF",
+            "sacks",
+            "U",
+            0.5,
+            2
+          ],
+          [
+            "WR",
+            "anytime TD",
+            "Y",
+            null,
+            1
+          ],
+          [
+            "RB",
+            "longest rush",
+            "U",
+            15.5,
+            20
+          ],
+          [
+            "K",
+            "field goals made",
+            "O",
+            1.5,
+            0
+          ],
+          [
+            "K",
+            "field goals made",
+            "O",
+            1.5,
+            0
+          ],
+          [
+            "QB",
+            "interceptions",
+            "H",
+            0.5,
+            0
+          ],
+          [
+            "DEF",
+            "sacks",
+            "O",
+            0.5,
+            0
+          ]
+        ],
+        "JAX-HOU": [
+          [
+            "WR",
+            "receiving yards",
+            "O",
+            29.5,
+            0
+          ],
+          [
+            "WR",
+            "receiving yards",
+            "O",
+            12.5,
+            25
+          ],
+          [
+            "WR",
+            "receptions",
+            "O",
+            2.5,
+            5
+          ],
+          [
+            "WR",
+            "receiving yards",
+            "O",
+            63.5,
+            37
+          ],
+          [
+            "WR",
+            "receiving yards",
+            "U",
+            19.5,
+            0
+          ],
+          [
+            "WR",
+            "receiving yards",
+            "U",
+            31.5,
+            68
+          ],
+          [
+            "TE",
+            "receiving yards",
+            "U",
+            23.5,
+            20
+          ],
+          [
+            "K",
+            "field goals made",
+            "O",
+            1.5,
+            3
+          ],
+          [
+            "DEF",
+            "sacks",
+            "U",
+            0.5,
+            0
+          ],
+          [
+            "QB",
+            "passing attempts",
+            "O",
+            35.5,
+            45
+          ],
+          [
+            "QB",
+            "interceptions",
+            "O",
+            0.5,
+            2
+          ],
+          [
+            "RB",
+            "receiving yards",
+            "O",
+            11.5,
+            -1
+          ]
+        ],
+        "NO-TB": [
+          [
+            "QB",
+            "passing yards",
+            "O",
+            227.5,
+            167
+          ],
+          [
+            "WR",
+            "receptions",
+            "U",
+            3.5,
+            4
+          ],
+          [
+            "WR",
+            "receptions",
+            "O",
+            2.5,
+            0
+          ],
+          [
+            "WR",
+            "receiving yards",
+            "H",
+            69.5,
+            104
+          ],
+          [
+            "RB",
+            "receptions",
+            "O",
+            1.5,
+            3
+          ],
+          [
+            "RB",
+            "receptions",
+            "U",
+            0.5,
+            2
+          ],
+          [
+            "WR",
+            "receiving yards",
+            "U",
+            46.5,
+            21
+          ],
+          [
+            "RB",
+            "rushing attempts",
+            "O",
+            17.5,
+            21
+          ],
+          [
+            "QB",
+            "passing TDs",
+            "O",
+            1.5,
+            0
+          ],
+          [
+            "QB",
+            "passing yards",
+            "O",
+            208.5,
+            241
+          ],
+          [
+            "RB",
+            "receiving yards",
+            "O",
+            12.5,
+            35
+          ],
+          [
+            "RB",
+            "rushing attempts",
+            "O",
+            13.5,
+            13
+          ]
+        ]
+      },
+      "warning": "Rows lack player names. Do not join to ranked picks by row order. Use named source comparison and exact player/market/side/threshold, preserve conflicts and unknowns, verify participation and timing."
+    },
+    "overall_provenance": {
+      "path": "research/2026/week15/PROVENANCE-AUDIT.json",
+      "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+      "blob_sha": "8adddbfd4218c9f1315c020a8c8805b22abe29f5"
+    }
+  },
+  "separate_records": [
+    {
+      "path": "research/2026/week15/recovered-frozen-selection-ledger-v1.json",
+      "sha": "805ae451fc9b6318d478f719112bc89931103e0a",
+      "url": "https://github.com/jcaivano93-afk/A/blob/research/qb-week15-unattended/research/2026/week15/recovered-frozen-selection-ledger-v1.json",
+      "commit": "dd4c52fc78fc1bd663f053f3201f2664c6b77514",
+      "type": "engine_reference_selections_not_authenticated_chat_predictions",
+      "row_count": 150,
+      "notes": "Reference thresholds not authenticated sportsbook lines; 134 Sunday and 16 Saturday; independent from 108 reported original conversation selections."
+    },
+    {
+      "path": "research/2026/week15/recovered-halftime-ledger-v1.json",
+      "sha": "09017b5b81f92d812bb02cd7910a15ba748cc659",
+      "url": "https://github.com/jcaivano93-afk/A/blob/research/qb-week15-unattended/research/2026/week15/recovered-halftime-ledger-v1.json",
+      "commit": "dd4c52fc78fc1bd663f053f3201f2664c6b77514",
+      "type": "halftime_selections_not_pregame",
+      "row_count": 8,
+      "notes": "User supplied halftime box scores and requested halftime props. Keep first-half/second-half or full-game settlement scope and timestamp separately; do not silently resolve lines against pregame thresholds."
+    }
+  ],
+  "constraints": [
+    "No invented certainty or missing-to-zero conversions.",
+    "Do not rewrite pregame explanation or selection using outcome data.",
+    "Do not use the 108 provisional retrospective comparisons as authenticated hit-rate evidence.",
+    "Prior assistant summary is a recovery lead, not independently matched original transcript.",
+    "No hosted interface, separate AI, production logic changes or deployment required.",
+    "Public search only for precise unresolved public evidence, not private ChatGPT transcripts.",
+    "Keep PR #72 draft and unmerged; preserve existing source files."
+  ],
+  "next_steps": [
+    "Load stable recovered ranks into one normalized research table with exact identity and market keys; preserve raw originals and provenance.",
+    "Join named postgame outcomes by exact player/market/side/threshold/phase, not rank/order; hold unresolved rows.",
+    "Prioritize controlled workload/availability and opponent-evidence experiments by market on pre-kickoff inputs; don't adopt unproven changes.",
+    "Only recover original missing final lists if source transcript becomes available; avoid repeating broad searches."
+  ]
+}
