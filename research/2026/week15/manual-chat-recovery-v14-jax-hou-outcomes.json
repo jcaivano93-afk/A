@@ -1,0 +1,159 @@
+{
+  "status": "external_box_score_outcomes_retrieved_original_prediction_provenance_held",
+  "source": "https://www.footballdb.com/games/boxscore/jacksonville-jaguars-vs-houston-texans-2026122003",
+  "sourceTool": "Firecrawl full markdown scrape",
+  "gameDate": "2026-12-20",
+  "identityEvidence": "Josh Cameron explicitly named in receiving table: 2 receptions 25 yards 2 targets; covers also names Josh Cameron in return table",
+  "rows": [
+    {
+      "rank": 1,
+      "player": "Jakobi Meyers",
+      "market": "receiving_yards",
+      "side": "over",
+      "threshold": 29.5,
+      "actual": 0,
+      "conditionalGrade": "miss",
+      "marketLabelHeld": false,
+      "authenticatedPrediction": false
+    },
+    {
+      "rank": 2,
+      "player": "Josh Cameron",
+      "market": "receiving_yards",
+      "side": "over",
+      "threshold": 12.5,
+      "actual": 25,
+      "conditionalGrade": "hit",
+      "marketLabelHeld": true,
+      "authenticatedPrediction": false
+    },
+    {
+      "rank": 3,
+      "player": "Tank Dell",
+      "market": "receptions",
+      "side": "over",
+      "threshold": 2.5,
+      "actual": 5,
+      "conditionalGrade": "hit",
+      "marketLabelHeld": false,
+      "authenticatedPrediction": false
+    },
+    {
+      "rank": 4,
+      "player": "Nico Collins",
+      "market": "receiving_yards",
+      "side": "over",
+      "threshold": 63.5,
+      "actual": 37,
+      "conditionalGrade": "miss",
+      "marketLabelHeld": true,
+      "authenticatedPrediction": false
+    },
+    {
+      "rank": 5,
+      "player": "Brian Thomas Jr.",
+      "market": "receiving_yards",
+      "side": "under",
+      "threshold": 19.5,
+      "actual": 0,
+      "conditionalGrade": "hit",
+      "marketLabelHeld": true,
+      "authenticatedPrediction": false
+    },
+    {
+      "rank": 6,
+      "player": "Tank Dell",
+      "market": "receiving_yards",
+      "side": "under",
+      "threshold": 31.5,
+      "actual": 68,
+      "conditionalGrade": "miss",
+      "marketLabelHeld": true,
+      "authenticatedPrediction": false
+    },
+    {
+      "rank": 7,
+      "player": "Brenton Strange",
+      "market": "receiving_yards",
+      "side": "under",
+      "threshold": 23.5,
+      "actual": 20,
+      "conditionalGrade": "hit",
+      "marketLabelHeld": true,
+      "authenticatedPrediction": false
+    },
+    {
+      "rank": 8,
+      "player": "Cam Little",
+      "market": "field_goals_made",
+      "side": "over",
+      "threshold": 1.5,
+      "actual": 3,
+      "conditionalGrade": "hit",
+      "marketLabelHeld": false,
+      "authenticatedPrediction": false
+    },
+    {
+      "rank": 9,
+      "player": "Travon Walker",
+      "market": "sacks",
+      "side": "under",
+      "threshold": 0.5,
+      "actual": 0,
+      "conditionalGrade": "hit",
+      "marketLabelHeld": false,
+      "authenticatedPrediction": false
+    },
+    {
+      "rank": 10,
+      "player": "C.J. Stroud",
+      "market": "passing_attempts",
+      "side": "over",
+      "threshold": 35.5,
+      "actual": 45,
+      "conditionalGrade": "hit",
+      "marketLabelHeld": false,
+      "authenticatedPrediction": false
+    },
+    {
+      "rank": 11,
+      "player": "C.J. Stroud",
+      "market": "interceptions",
+      "side": "over",
+      "threshold": 0.5,
+      "actual": 2,
+      "conditionalGrade": "hit",
+      "marketLabelHeld": false,
+      "authenticatedPrediction": false
+    },
+    {
+      "rank": 12,
+      "player": "Bhayshul Tuten",
+      "market": "receiving_yards",
+      "side": "over",
+      "threshold": 11.5,
+      "actual": -1,
+      "conditionalGrade": "miss",
+      "marketLabelHeld": false,
+      "authenticatedPrediction": false
+    }
+  ],
+  "summary": {
+    "conditional": {
+      "hits": 8,
+      "misses": 4
+    },
+    "excludingUnconfirmedMarkets": {
+      "hits": 5,
+      "misses": 2,
+      "held": 5
+    },
+    "authenticatedFinal": 0
+  },
+  "holds": [
+    "Original pregame message and five inferred labels",
+    "Independent ESPN/NFL DOB identity crosscheck not performed",
+    "Sportsbook settlement not authenticated"
+  ],
+  "decision": "Do not pool with automated frozen ledger or report authenticated performance"
+}
