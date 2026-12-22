@@ -1,0 +1,42 @@
+name: QB ESPN evidence contract audit
+on:
+  push:
+    branches: [research/qb-week15-unattended]
+    paths: [.github/workflows/qb-espn-evidence-audit.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: qb-independent-espn-evidence
+          run-id: 51118310065
+          github-token: ${{ github.token }}
+          path: independent
+      - name: Verify bytes and inventory evidence
+        run: |
+          node <<'JS'
+          const fs=require('fs'),crypto=require('crypto'),assert=require('assert/strict');
+          const idx=JSON.parse(fs.readFileSync('independent/index.json'));
+          for(const m of idx.manifest){const b=fs.readFileSync('independent/'+m.file);assert.equal(b.length,m.bytes);assert.equal(crypto.createHash('sha256').update(b).digest('hex'),m.sha256);}
+          const report=[],schemas={};
+          for(const r of idx.records){
+            const j=JSON.parse(fs.readFileSync('independent/game-'+r.id+'.json'));
+            const plays=(j.drives?.previous||[]).flatMap(d=>d.plays||[]);
+            const ids=plays.map(p=>p.id),unique=new Set(ids);
+            const groups=(j.boxscore?.players||[]).flatMap(t=>(t.statistics||[]).map(s=>({team:t.team?.abbreviation,category:s.name,labels:s.labels,athletes:s.athletes})));
+            for(const g of groups){const k=g.category+':'+JSON.stringify(g.labels);schemas[k]=(schemas[k]||0)+1;}
+            const participantKeys=[...new Set(plays.flatMap(p=>Object.keys(p).filter(k=>/athlete|participant|player/i.test(k))))];
+            report.push({id:r.id,plays:plays.length,missingPlayIds:ids.filter(x=>!x).length,duplicatePlayIds:ids.length-unique.size,participantKeys,topLevelKeys:Object.keys(j),boxscoreKeys:Object.keys(j.boxscore||{}),passingGroups:groups.filter(g=>g.category==='passing').length,rushingGroups:groups.filter(g=>g.category==='rushing').length,participationStatus:'held',completenessStatus:'held'});
+          }
+          console.log('QB_ESPN_SCHEMA '+JSON.stringify({filesVerified:idx.manifest.length,games:report.length,withPlays:report.filter(r=>r.plays>0).length,duplicateGames:report.filter(r=>r.duplicatePlayIds>0).length,missingIdGames:report.filter(r=>r.missingPlayIds>0).length,participantKeys:[...new Set(report.flatMap(r=>r.participantKeys))],schemas,example:report[0]}));
+          fs.writeFileSync('espn-evidence-audit.json',JSON.stringify({report,schemas},null,2));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qb-espn-evidence-audit
+          path: espn-evidence-audit.json
