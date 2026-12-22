@@ -1,7 +1,5 @@
 name: QB Week 15 archive extraction
 on:
-  push:
-    branches: [research/qb-week15-unattended]
   workflow_dispatch:
 permissions:
   contents: read
