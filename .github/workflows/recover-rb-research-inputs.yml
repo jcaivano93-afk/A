@@ -1,0 +1,33 @@
+name: Recover RB research inputs
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/week15-ledger-contract]
+    paths: ['.github/workflows/recover-rb-research-inputs.yml']
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Download statistical sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p research-inputs
+          cd research-inputs
+          date -u +%FT%TZ > retrieved-at.txt
+          curl --fail --location --retry 2 --max-time 180 https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv.gz -o stats_player.csv.gz
+          curl --fail --location --retry 2 --max-time 180 https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz -o pbp.csv.gz
+          curl --fail --location --retry 2 --max-time 180 https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.csv.gz -o snap_counts.csv.gz
+          curl --fail --location --retry 2 --max-time 180 https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv -o schedules.csv
+          gzip -t *.gz
+          sha256sum *.gz schedules.csv retrieved-at.txt > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rb-research-source-vintage-new
+          path: research-inputs/
+          retention-days: 30
+          if-no-files-found: error
