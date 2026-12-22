@@ -1,0 +1,120 @@
+{
+  "status": "partial_recovery_not_authenticated",
+  "supersedesClassification": "manual-chat-rb-scope-reconciliation-v1.json: BAL-PIT ranked entries are provisional, not final",
+  "records": [
+    {
+      "game": "BAL-PIT",
+      "sourceTimestamp": "2026-12-20T16:06:29Z",
+      "classification": "explicitly provisional, not frozen",
+      "picks": [
+        [
+          "Warren",
+          "rush yards",
+          "under",
+          68.5,
+          2
+        ],
+        [
+          "Hill",
+          "receptions",
+          "over",
+          2.5,
+          7
+        ],
+        [
+          "Dowdle",
+          "rush yards",
+          "under",
+          28.5,
+          9
+        ],
+        [
+          "Henry",
+          "longest rush",
+          "under",
+          14.5,
+          12
+        ]
+      ]
+    },
+    {
+      "game": "BAL-PIT",
+      "sourceTimestamp": "2026-12-21T03:23:07Z",
+      "classification": "retrospective recovery reported as pregame; original not authenticated",
+      "picks": [
+        [
+          "Henry",
+          "rush yards",
+          "under",
+          60.5
+        ],
+        [
+          "Henry",
+          "anytime TD",
+          "yes",
+          null
+        ]
+      ]
+    },
+    {
+      "game": "CLE-NYG",
+      "sourceTimestamp": "2026-12-20T15:08:11Z",
+      "classification": "preliminary",
+      "picks": [
+        [
+          "Sampson",
+          "rush+rec yards",
+          "over",
+          24.5
+        ],
+        [
+          "Singletary",
+          "rush yards",
+          "under",
+          29.5
+        ]
+      ]
+    },
+    {
+      "game": "CLE-NYG",
+      "sourceTimestamp": "2026-12-21T01:17:04Z",
+      "classification": "retrospective recovery reported as pregame; original not authenticated",
+      "picks": [
+        [
+          "Skattebo",
+          "rush yards",
+          "over",
+          49.5
+        ],
+        [
+          "Skattebo",
+          "anytime TD",
+          "yes",
+          null
+        ]
+      ]
+    },
+    {
+      "game": "CLE-NYG",
+      "classification": "halftime excluded from pregame",
+      "picks": [
+        [
+          "Sampson",
+          "receptions",
+          "over",
+          3.5
+        ]
+      ]
+    },
+    {
+      "game": "SEA-PHI",
+      "classification": "not recovered"
+    }
+  ],
+  "holds": [
+    "Final ranked lists and original timestamps for recovered pregame candidates",
+    "TinyFish not connected to ChatGPT",
+    "Library search returned retrospective compilations rather than original transcripts"
+  ],
+  "decision": "Do not pool with automated ledger or final ranked grades."
+}
