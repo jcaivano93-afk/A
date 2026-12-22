@@ -38,12 +38,15 @@ jobs:
             const offense=lines.findIndex(l=>/Offense\s+Defense\s+Offense\s+Defense/.test(l));
             assert.ok(offense>0&&offense<sub);
             const starts=[...lines[offense].matchAll(/Offense/g)].map(m=>m.index);
+            const defenses=[...lines[offense].matchAll(/Defense/g)].map(m=>m.index);
+            const boundary=(defenses[0]+starts[1])/2;
+            assert.ok(Number.isFinite(boundary));
             for(const l of lines.slice(offense+1,sub)){
               const q=[...l.matchAll(/\bQB\s+(\d+)\s+([\w.'-]+)/g)];
-              for(const m of q)out.push({side:m.index<starts[1]-10?'away':'home',number:Number(m[1]),name:m[2],status:'started'});
+              for(const m of q)out.push({side:m.index<boundary?'away':'home',number:Number(m[1]),name:m[2],status:'started'});
             }
             for(const [from,to,status,label] of [[sub,dnp,'substitute','Substitutions'],[dnp,inactive,'did_not_play','Did Not Play'],[inactive,end,'inactive','Not Active']]){
-              const boundary=lines[from].lastIndexOf(label)-25;
+              const boundary=(lines[from].indexOf(label)+lines[from].lastIndexOf(label))/2;
               assert.ok(boundary>40);
               for(const l of lines.slice(from+1,to))for(const m of l.matchAll(/\b(?:3QB|QB)\s+(\d+)\s+([\w.'-]+)/g))out.push({side:m.index<boundary?'away':'home',number:Number(m[1]),name:m[2],status});
             }
@@ -61,6 +64,10 @@ jobs:
             const expected=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'numeric',day:'numeric',year:'numeric'}).format(new Date(c.date));
             const context=!!date&&[date[1],date[2],date[3]].map(Number).join('/')===expected&&norm(b.header).includes(norm(teams.away.displayName+' at '+teams.home.displayName));
             const rows=parse(b.header);
+            assert.equal(rows.filter(p=>p.side==='away'&&p.status==='started').length,1);
+            assert.equal(rows.filter(p=>p.side==='home'&&p.status==='started').length,1);
+            const expectedSides={'2026_15_MIA_GB':{'J.Love':'home','T.Taylor':'home','M.Willis':'away','K.McCord':'away'},'2026_15_DET_MIN':{'K.Cousins':'home','K.Murray':'home','J.Goff':'away','J.Dobbs':'away'},'2026_10_PIT_CIN':{'J.Burrow':'home','A.Rodgers':'away'},'2026_11_TB_DET':{'J.Goff':'home','J.Dobbs':'home','B.Mayfield':'away'}};
+            for(const [name,side] of Object.entries(expectedSides[id]||{})){const matches=rows.filter(p=>p.name===name);assert.equal(matches.length,1,name);assert.equal(matches[0].side,side,name);}
             for(const p of rows){
               const team=teams[p.side].abbreviation,groups=rec.groups.filter(g=>g.team===({JAC:'JAX',LAR:'LA',WSH:'WAS'}[team]||team)&&g.category==='passing');
               const matches=groups.flatMap(g=>g.athletes).filter(a=>short(a.name)===norm(p.name));
