@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "status": "chat_recovery_partial_not_authenticated_frozen",
+  "date": "2026-12-20",
+  "scope": "Manual Sunday research distinct from automated frozen archive",
+  "matchups": [
+    {
+      "game": "BAL-PIT",
+      "reportedOriginalCheckpoint": "2026-12-20 11:06 ET",
+      "provenance": "Prior conversation recovery; original message not directly authenticated",
+      "selections": [
+        {
+          "player": "Jaylen Warren",
+          "prop": "rushing_yards",
+          "side": "under",
+          "threshold": 68.5,
+          "rank": 2
+        },
+        {
+          "player": "Justice Hill",
+          "prop": "receptions",
+          "side": "over",
+          "threshold": 2.5,
+          "rank": 7
+        },
+        {
+          "player": "Rico Dowdle",
+          "prop": "rushing_yards",
+          "side": "under",
+          "threshold": 28.5,
+          "rank": 9
+        },
+        {
+          "player": "Derrick Henry",
+          "prop": "longest_rush",
+          "side": "under",
+          "threshold": 14.5,
+          "rank": 12
+        }
+      ],
+      "previouslyReportedGrades": {
+        "hits": 3,
+        "misses": 1,
+        "miss": "Rico Dowdle",
+        "status": "not independently regraded"
+      }
+    },
+    {
+      "game": "CLE-NYG",
+      "status": "preliminary_candidates_only_final_rank_unknown",
+      "selections": [
+        {
+          "player": "Cam Skattebo",
+          "prop": "rushing_yards",
+          "side": "over",
+          "threshold": 49.5
+        },
+        {
+          "player": "Dylan Sampson",
+          "prop": "rush_rec_yards",
+          "side": "over",
+          "threshold": 24.5
+        }
+      ]
+    },
+    {
+      "game": "SEA-PHI",
+      "status": "exact_chat_picks_not_recovered_in_current_search",
+      "selections": []
+    }
+  ],
+  "decision": "Do not interpret zero automated eligible RBs as absence of manual research. Maintain separate ledgers, recover original chat evidence and independently grade without changing frozen archive."
+}
