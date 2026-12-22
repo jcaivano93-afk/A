@@ -1,0 +1,94 @@
+{
+  "status": "partial_independent_reconciliation",
+  "gameId": "2026_15_CHI_BUF",
+  "parent": "research/2026/week15/chi-buf-rb-opponent-archive-audit-v1.json",
+  "corrections": [
+    {
+      "week": 10,
+      "player": "Andrew Beck",
+      "classification": "FB",
+      "carries": 1,
+      "rushingYards": 2,
+      "sources": [
+        "https://www.nfl.com/players/andrew-beck/stats/logs/",
+        "https://www.newyorkjets.com/team/players-roster/andrew-beck/"
+      ]
+    },
+    {
+      "week": 11,
+      "player": "DJ Herman",
+      "classification": "FB reported by Yahoo",
+      "receptions": 1,
+      "receivingYards": 7,
+      "targets": 1,
+      "sources": [
+        "https://sports.yahoo.com/nfl/miami-dolphins-buffalo-bills-20261122002/",
+        "https://www.statmuse.com/nfl/game/11-22-2026-buf-vs-mia-19216"
+      ]
+    }
+  ],
+  "greenBay": {
+    "carries": 20,
+    "rushingYards": 85,
+    "receptions": 6,
+    "receivingYards": 24,
+    "source": "https://fantasydata.com/nfl/boxscore/19661-buffalo-bills-vs-green-bay-packers-week-14-2026"
+  },
+  "adjustedRows": [
+    {
+      "week": 10,
+      "carries": 19,
+      "rushYards": 81,
+      "recYards": 73
+    },
+    {
+      "week": 11,
+      "carries": 16,
+      "rushYards": 79,
+      "recYards": -2
+    },
+    {
+      "week": 12,
+      "carries": 17,
+      "rushYards": 72,
+      "recYards": 24
+    },
+    {
+      "week": 13,
+      "carries": 23,
+      "rushYards": 108,
+      "recYards": 24
+    },
+    {
+      "week": 14,
+      "carries": 20,
+      "rushYards": 85,
+      "recYards": 24
+    }
+  ],
+  "adjustedTotals": {
+    "carries": 95,
+    "rushYards": 425,
+    "recYards": 143
+  },
+  "personnel": {
+    "KC": {
+      "Walker": "out",
+      "JaylonMoore": "out",
+      "sources": [
+        "https://www.reuters.com/sports/chiefs-rb-kenneth-walker-iii-groin-out-vs-bills--flm-2026-11-25/",
+        "https://www.buffalobills.com/news/it-s-always-a-challenge-how-the-bills-are-preparing-for-a-high-powered-kansas-city-chiefs-offense"
+      ]
+    }
+  },
+  "holds": [
+    "Complete independent HB classification including KC Emmett Johnson conflicting position reports",
+    "All five independent complete box scores",
+    "Opponent offensive line participation and run blocking metrics",
+    "Pregame final availability and chat selection reconciliation"
+  ],
+  "notes": [
+    "Do not treat position-adjusted totals as authenticated complete HB denominator",
+    "No weights changed; original archive unchanged"
+  ]
+}
