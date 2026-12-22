@@ -1,0 +1,425 @@
+name: QB participation identity and play evidence pilot
+on:
+  push:
+    branches: [research/qb-week15-unattended]
+    paths: [.github/workflows/qb-participation-identity-pilot.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: qb-official-evidence-pilot
+          run-id: 51120144807
+          github-token: ${{ github.token }}
+          path: audit/official
+      - uses: actions/download-artifact@v4
+        with:
+          name: qb-participation-pilot
+          run-id: 51121635578
+          github-token: ${{ github.token }}
+          path: audit/part
+      - uses: actions/download-artifact@v4
+        with:
+          name: qb-independent-espn-evidence
+          run-id: 51118310065
+          github-token: ${{ github.token }}
+          path: audit/espn
+      - uses: actions/download-artifact@v4
+        with:
+          name: qb-espn-athlete-identities
+          run-id: 51119554337
+          github-token: ${{ github.token }}
+          path: audit/profiles
+      - uses: actions/download-artifact@v4
+        with:
+          name: qb-recovered-verified
+          run-id: 51025816842
+          github-token: ${{ github.token }}
+          path: audit/recovered
+      - run: |
+          sudo apt-get update && sudo apt-get install -y poppler-utils
+          cat > nfl-sources.json <<'JSON'
+          [
+            {"name":"Malik Willis","dob":"1999-05-25","team":"MIA","jersey":2,"source":"https://static.clubs.nfl.com/image/upload/dolphins/qkhgtqyur76aqav96lsy#page=1","sourceType":"2026 team player guide"},
+            {"name":"Jordan Love","dob":"1998-11-02","team":"GB","jersey":10,"source":"https://static.clubs.nfl.com/image/upload/packers/fuopgmpyrj6hqmtkoatm.pdf#page=146","sourceType":"2026 team player guide"},
+            {"name":"Tyrod Taylor","dob":"1989-08-03","team":"GB","jersey":6,"source":"https://static.clubs.nfl.com/image/upload/packers/fuopgmpyrj6hqmtkoatm.pdf#page=184","sourceType":"2026 team player guide"},
+            {"name":"Jared Goff","dob":"1994-10-14","team":"DET","jersey":16,"source":"https://static.www.nfl.com/image/upload/league/apps/league-site/media-guides/2026/2026-Record-and-Fact-Book.pdf#page=176","sourceType":"2026 official league fact book"},
+            {"name":"Kirk Cousins","dob":"1988-08-19","team":"MIN","jersey":8,"source":"https://pro.nfl.com/players/player/38632","sourceType":"NFL Pro player profile"},
+            {"name":"Aaron Rodgers","dob":"1983-12-02","team":"PIT","jersey":8,"source":"https://pro.nfl.com/players/player/29851/?campaign=nfl-nfl-nr-vu-mq-3005899","sourceType":"NFL Pro player profile"},
+            {"name":"Mason Rudolph","dob":"1995-07-17","team":"PIT","jersey":2,"source":"https://pro.nfl.com/players/player/46145","sourceType":"NFL Pro player profile"},
+            {"name":"Joe Burrow","dob":"1996-12-10","team":"CIN","jersey":9,"source":"https://static.www.nfl.com/league/apps/league-site/media-guides/2025/CIN.pdf#page=45","sourceType":"2025 team media guide"},
+            {"name":"Joe Flacco","dob":"1985-01-16","team":"CIN","jersey":16,"source":"https://www.bengals.com/team/players-roster/joe-flacco/","sourceType":"2026 team roster biography"},
+            {"name":"Baker Mayfield","dob":"1995-04-14","team":"TB","jersey":6,"source":"https://pro.nfl.com/players/player/00-0034855","sourceType":"NFL Pro player profile","independentGsisId":"00-0034855"}
+          ]
+          JSON
+          cat > qb-pilot.py <<'PY'
+          """Retrospective evidence only. Run with the five retained, verified artifacts extracted.
+          Inputs: official/, espn/, profiles/, part/, recovered/ and reviewed NFL source facts.
+          Do not treat this pilot as a pregame snapshot or proof of full play-by-play completeness.
+          """
+          import argparse
+          from collections import Counter
+          from datetime import datetime
+          import hashlib
+          import json
+          from pathlib import Path
+          import re
+          import subprocess
+          
+          RETAINED_INDEX_HASHES = {'part/qb-participation-pilot.json': 'd144fd392933351f3229c5d3bc316d13ac2731d51eeeab478763db17793f37cc', 'official/manifest.json': 'aada23c0e393479547e2525e7239753f27b65c56285b83370c9c3f0dbe65f36f', 'espn/index.json': 'd205e63d0a20c1aaadc89729aaadd3a28dae6375a5f5e97de1901ac1856f138f', 'profiles/index.json': '59370065978d0a37c61d11c47aa21b6c45235afe707f7ecc3750b7d499050473', 'official/2026_10_PIT_CIN.txt': 'fb83fa3a54a5f7efec467740388a3b227436e61932f4079dc11f86b109a73be5', 'official/2026_11_TB_DET.txt': '7cab69cec21e8de165be24962418af71bc3ce32f369a0e2a36b55ae12791bf48', 'official/2026_15_MIA_GB.txt': '15233be908ea43664670a4c323ec3e53f3a7cfe0e748d728a90cb0dfa6b6b03d', 'official/2026_15_DET_MIN.txt': '6f777599b96cb7b3a070c7fcb1c25021fa40bc883970bd224702e1370a78d16a'}
+          
+          def read(path):
+              return json.loads(path.read_text())
+          
+          def digest(path):
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+          
+          def verified(path, record):
+              assert path.stat().st_size == record["bytes"], path
+              assert digest(path) == record["sha256"], path
+          
+          def norm(s):
+              return " ".join(s.casefold().split())
+          
+          def abbrev(name):
+              first, last = name.split(" ", 1)
+              return first[0] + "." + last
+          
+          def profile_dob(a):
+              # This endpoint's retained responses use day/month/year (e.g., 19/8/1988).
+              # Reject malformed dates; never guess from age or swap individual ambiguous dates.
+              source = a["displayDOB"]
+              assert re.fullmatch(r"\d{1,2}/\d{1,2}/\d{4}", source), source
+              return datetime.strptime(source, "%d/%m/%Y").date().isoformat()
+          
+          def snaps(pages, teams):
+              rows = []
+              tables = []
+              pattern = re.compile(r"(?<!\S)([A-Za-z]\.\S+)\s+QB\s+(\d+)\s+(\d+)\s*%")
+              for page, pg in enumerate(pages, 1):
+                  lines = pg.splitlines()
+                  if not any(re.fullmatch(r"\s*Playtime Percentage\s*", line, re.I) for line in lines):
+                      continue
+                  hdr = next((line for line in lines[:8] if all(t in line for t in teams)), None)
+                  assert hdr is not None and hdr.index(teams[0]) < hdr.index(teams[1]), "unexpected team columns"
+                  col = next(line for line in lines[:8] if line.count("Offense") == 2)
+                  positions = [m.start() for m in re.finditer(r"\bOffense\b", col)]
+                  left, right = positions
+                  boundary = (left + right) // 2
+                  tables.append(page)
+                  for ln, line in enumerate(lines, 1):
+                      for m in pattern.finditer(line):
+                          side = 0 if m.start(1) < boundary else 1
+                          # Offense count must land near its own offense header, not defense/ST.
+                          assert abs(m.start(2) - positions[side]) <= 9, (page, ln, line)
+                          count, pct = int(m[2]), int(m[3])
+                          assert count > 0 and 0 <= pct <= 100, (page, ln, line)
+                          rows.append(dict(side=side, name=m[1], offenseSnaps=count, offensePct=pct, page=page, line=ln,
+                                           sourceLabel="NFL gamebook Playtime Percentage (Unofficial)"))
+              assert len({(r["side"],r["name"]) for r in rows}) == len(rows), "duplicate snap rows"
+              return tables, rows
+          
+          def qb_plays(pages, names):
+              """Compare named primary actions, including potentially nullified plays.
+              Counts are lexical evidence only, not an assertion of valid credited statistical plays.
+              """
+              quarter = None
+              out = []
+              quarter_map = {"First":1,"Second":2,"Third":3,"Fourth":4,"Overtime":5}
+              clock = r"\((\d*:\d{2})\)"
+              for page, pg in enumerate(pages, 1):
+                  if "Miscellaneous Statistics Report" in pg: break
+                  m = re.search(r"Play By Play\s+(First|Second|Third|Fourth) Quarter", pg)
+                  if m: quarter = quarter_map[m[1]]
+                  if not quarter: continue
+                  for ln,line in enumerate(pg.splitlines(),1):
+                      # Require a down/distance and a clock, so roster/summary lines cannot qualify.
+                      d = re.match(r"^\s*[1-4]-(?:\d+|G)-\S+(?:\s+\d+)?\s+"+clock+r"\s+(.*)",line)
+                      if not d: continue
+                      action = primary_action(d[2], names)
+                      if action:
+                          out.append((quarter, time_key(d[1]), *action, page, ln, d[2]))
+              return out
+          
+          def time_key(clock):
+              minute, sec = clock.split(":")
+              return int(minute or 0)*60 + int(sec)
+          
+          def primary_action(text, names):
+              text = re.sub(r"^(?:\([^)]*\)\s*)+", "", text.strip()).strip()
+              for name in names:
+                  if not text.startswith(name+" "): continue
+                  tail = text[len(name)+1:].lower()
+                  action = re.match(r"(pass|sacked|scrambles|kneels|left|right|up the middle)\b", tail)
+                  if action: return name, action[1]
+              return None
+          
+          def scoring_signature(text, names_by_full):
+              """Strict compact scoring signature. Only used for unmatched scoring events.
+              ESPN uses either an abbreviated NFL description or a full-name scoring summary.
+              """
+              text = re.sub(r"^(?:\([^)]*\)\s*)+", "", text.strip()).strip()
+              short = re.match(r"^(\S+) pass (?:short|deep) (?:left|middle|right) to (.+?) for (-?\d+) yards?, TOUCHDOWN",text)
+              if short: return ("pass_td",short[1],short[2],int(short[3]))
+              short = re.match(r"^(\S+) (scrambles|left|right|up the middle) .*?for (-?\d+) yards?, TOUCHDOWN",text)
+              if short: return ("rush_td",short[1],int(short[3]))
+              # Interception return TD descriptions can be wrapped before the score.
+              short = re.match(r"^(\S+) pass .*?intended for (\S+) INTERCEPTED by (\S+)",text)
+              if short: return ("interception",short[1],short[2],short[3])
+              summary=re.match(r"^(.+?) (\d+) Yd pass from (.+?) \(",text)
+              if summary and summary[1] in names_by_full and summary[3] in names_by_full:
+                  return ("pass_td",names_by_full[summary[3]],names_by_full[summary[1]],int(summary[2]))
+              return None
+          
+          def shifted_matches(official, espn, names_by_full):
+              o=Counter(x[:4] for x in official); e=Counter(x[:4] for x in espn)
+              o_unmatched=[x for x in official if (o-e)[x[:4]]==1 and o[x[:4]]==1]
+              e_unmatched=[x for x in espn if (e-o)[x[:4]]==1 and e[x[:4]]==1]
+              matches=[]
+              for a in o_unmatched:
+                  sig=scoring_signature(a[-1],names_by_full)
+                  if sig is None: continue
+                  possible=[b for b in e_unmatched if a[0]==b[0] and a[2:4]==b[2:4] and
+                            0<a[1]-b[1]<=10 and sig==scoring_signature(b[-1],names_by_full)]
+                  if len(possible)!=1: continue
+                  b=possible[0]
+                  # Avoid ambiguous many-to-one joins even if individual candidate sets are unique.
+                  reverse=[v for v in o_unmatched if v[0]==b[0] and v[2:4]==b[2:4] and
+                           0<v[1]-b[1]<=10 and scoring_signature(v[-1],names_by_full)==sig]
+                  if len(reverse)!=1: continue
+                  matches.append(dict(quarter=a[0],name=a[2],action=a[3],signature=sig,
+                      officialClockSeconds=a[1],espnClockSeconds=b[1],officialPage=a[4],officialLine=a[5],espnPlayId=b[4]))
+              return matches
+          
+          def normalized_description(text, harmonize_oob=False):
+              text=re.sub(r"\s{2,}[PRX]\d+\s*$","",text.strip())
+              if harmonize_oob: text=re.sub(r"\b(?:ran|pushed) ob\b","out of bounds",text,flags=re.I)
+              return re.sub(r"[^a-z0-9-]","",text.casefold())
+          
+          def compatible_prefix(a,b,harmonize_oob=False):
+              x,y=normalized_description(a,harmonize_oob),normalized_description(b,harmonize_oob)
+              return bool(x and y and (x.startswith(y) or y.startswith(x)))
+          
+          def same_clock_content(official,espn):
+              out=[]
+              for a in official:
+                  os=[v for v in official if v[:4]==a[:4]]
+                  es=[v for v in espn if v[:4]==a[:4]]
+                  if len(os)!=1 or len(es)!=1: continue
+                  b=es[0]
+                  if compatible_prefix(a[-1],b[-1]): status="description_prefix_agrees"
+                  elif compatible_prefix(a[-1],b[-1],True): status="out_of_bounds_wording_diff"
+                  else: status="held_content_disagreement"
+                  # Extract one explicit gain only; other yardage contexts are not auto-graded.
+                  y1=re.search(r"\bfor (-?\d+) yards?\b",a[-1])
+                  y2=re.search(r"\bfor (-?\d+) yards?\b",b[-1])
+                  out.append(dict(quarter=a[0],clockSeconds=a[1],name=a[2],action=a[3],
+                                  officialPage=a[4],officialLine=a[5],espnPlayId=b[4],status=status,
+                                  officialFirstGain=int(y1[1]) if y1 else None,espnFirstGain=int(y2[1]) if y2 else None))
+              return out
+          
+          def run(root, source_file):
+              for name, expected in RETAINED_INDEX_HASHES.items():
+                  assert digest(root/name)==expected, name
+              profiles_index = read(root/"profiles/index.json")
+              profiles = []
+              for rec in profiles_index["records"]:
+                  path = root/"profiles"/(rec["id"]+".json")
+                  verified(path, rec)
+                  a = read(path)["athlete"]
+                  assert a["id"] == rec["id"] and a["fullName"] == rec["name"], rec
+                  assert a["position"]["abbreviation"] == rec["position"]
+                  profiles.append(dict(espnId=a["id"], name=a["fullName"], dob=profile_dob(a), displayDOB=a["displayDOB"],
+                                       position=a["position"]["abbreviation"], team=a.get("team",{}).get("abbreviation"),
+                                       jersey=a.get("jersey"), source=rec["url"], sha256=rec["sha256"],
+                                       retrievedAt=rec["retrievedAt"], pregameEligible=False))
+              quarterbacks = [p for p in profiles if p["position"]=="QB"]
+              assert len(profiles)==96 and len(quarterbacks)==76
+              assert len({p["espnId"] for p in quarterbacks})==76
+              assert len({(norm(p["name"]),p["dob"]) for p in quarterbacks})==76
+              assert any(int(p["displayDOB"].split("/")[0])>12 for p in quarterbacks)
+              reviewed = read(source_file)
+              assert len({(norm(p["name"]),p["dob"]) for p in reviewed}) == len(reviewed)
+              crosswalk = []
+              for nfl in reviewed:
+                  hits = [p for p in quarterbacks if norm(p["name"])==norm(nfl["name"]) and p["dob"]==nfl["dob"]]
+                  assert len(hits)==1, nfl
+                  p = hits[0]
+                  assert p["team"]==nfl["team"] and int(p["jersey"])==nfl["jersey"], (p,nfl)
+                  crosswalk.append(dict(espn=p, nfl=nfl, status="matched_name_dob_team_jersey",
+                                        nflFactsMethod="manually reviewed official league/team source; not automated raw-source ingestion",
+                                        sourceReviewedDate="2026-12-22", historicTeamMustBeCheckedPerGame=True))
+              archive_path=root/"recovered/qb-week15-provisional.json"
+              assert digest(archive_path)=="0f34283536bd2816c1f3abaeac7c05b79194366895894f3c4fc2909b9003be0c"
+              arch = read(archive_path)
+              for row in crosswalk:
+                  p,nfl=row["espn"],row["nfl"]
+                  matches = {c["playerId"] for g in arch for c in g["comparisons"]
+                             if any(norm(r["name"])==norm(p["name"]) and r["team"]==p["team"]
+                                    for r in c["rosterMatches"])}
+                  row["archiveCandidateIdMatches"]=sorted(matches)
+                  official_id=nfl.get("independentGsisId")
+                  row["archiveIdentityStatus"]=("matched_independent_official_id" if official_id and matches=={official_id}
+                                                else "held_no_independent_archived_id_or_dob")
+              espn_index=read(root/"espn/index.json")
+              for rec in espn_index["manifest"]: verified(root/"espn"/rec["file"],rec)
+              official_manifest=read(root/"official/manifest.json")["manifest"]
+              results=[]
+              for part in read(root/"part/qb-participation-pilot.json"):
+                  gid=part["id"]
+                  assert part["context"] and not part["hold"]
+                  f=next(r for r in official_manifest if r["file"]==gid+".pdf")
+                  pdf=root/"official"/f["file"]; verified(pdf,f)
+                  pages=(root/"official"/(gid+".txt")).read_text().split("\f")
+                  regenerated=subprocess.check_output(["pdftotext","-layout",str(pdf),"-"],text=True).split("\f")
+                  # Poppler versions may lay out the unrelated miscellaneous summary differently.
+                  relevant=lambda pp:[p for p in pp if "Miscellaneous Statistics Report" not in p]
+                  assert relevant(pages)==relevant(regenerated), (gid,"PDF re-extraction differs on an audited page")
+                  if pages[-1].strip()=="": pages.pop()
+                  espn=read(root/"espn"/("game-"+gid+".json"))
+                  competition=espn["header"]["competitions"][0]
+                  assert espn["header"]["season"]["year"]==2026 and competition["status"]["type"]["completed"]
+                  sides=[next(c["team"] for c in competition["competitors"] if c["homeAway"]==side) for side in ("away","home")]
+                  names=[s["displayName"] for s in sides]
+                  codes=[s["abbreviation"] for s in sides]
+                  assert gid.split("_")[2:]==codes
+                  assert re.search(re.escape(names[0])+r"\s+at\s+"+re.escape(names[1]),pages[0]),gid
+                  tab, snaprows=snaps(pages,names)
+                  partrows=part["rows"]
+                  assert all(r["team"]==codes[0 if r["side"]=="away" else 1] and not r["statusConflict"] for r in partrows)
+                  participating=[r for r in partrows if r["status"] in ("started","substitute")]
+                  all_names=[r["name"] for r in partrows]
+                  official_actions=qb_plays(pages,all_names)
+                  espn_plays=[p for d in espn["drives"]["previous"] for p in d["plays"]]
+                  assert len({p["id"] for p in espn_plays})==len(espn_plays)
+                  espn_actions=[]
+                  full_names={}
+                  for box in espn["boxscore"]["players"]:
+                      for group in box["statistics"]:
+                          for entry in group["athletes"]:
+                              athlete=entry["athlete"]
+                              name=athlete["displayName"]
+                              if " " in name: full_names[name]=abbrev(name)
+                  for p in espn_plays:
+                      action=primary_action(p.get("text",""),all_names)
+                      if not action and p["type"]["text"]=="Passing Touchdown":
+                          sig=scoring_signature(p["text"],full_names)
+                          if sig and sig[0]=="pass_td" and sig[1] in all_names: action=(sig[1],"pass")
+                      if action: espn_actions.append((p["period"]["number"],time_key(p["clock"]["displayValue"]),*action,p["id"],p["text"]))
+                  # This lexical comparison is a lower bound: penalty text, substitutions, exchanges,
+                  # clock corrections, non-primary actors and valid-stat classification need separate audits.
+                  o=Counter(x[:4] for x in official_actions); e=Counter(x[:4] for x in espn_actions)
+                  for row in partrows:
+                      side=0 if row["side"]=="away" else 1
+                      s=[r for r in snaprows if r["side"]==side and r["name"]==row["name"]]
+                      assert len(s)<=1
+                      a=[r for r in official_actions if r[2]==row["name"]]
+                      ep=[r for r in espn_actions if r[2]==row["name"]]
+                      matches=[r for r in crosswalk if abbrev(r["espn"]["name"])==row["name"] and
+                               r["nfl"]["team"]==row["team"] and row["number"]==r["nfl"]["jersey"]]
+                      assert len(matches)<=1
+                      identity=matches[0] if matches else None
+                      is_part=row in participating
+                      if is_part:
+                          assert identity, row
+                          if row["espnMatches"]:
+                              assert row["espnMatches"]==[{"id":identity["espn"]["espnId"],"name":identity["espn"]["name"]}],row
+                          assert s or a, row
+                      else:
+                          assert not s and not a and not ep, row
+                      row.update(officialSnapEvidence=s[0] if s else None,
+                                 snapStatus="positive_reported" if s else ("not_listed_no_zero_inferred" if tab else "snap_page_absent"),
+                                 officialNamedPrimaryActionCount=len(a),espnNamedPrimaryActionCount=len(ep),
+                                 firstOfficialNamedAction={"quarter":a[0][0],"clockSeconds":a[0][1],"action":a[0][3],"pdfPage":a[0][4],"line":a[0][5]} if a else None,
+                                 identityStatus="ESPN_NFL_profile_match" if identity else "held_no_independent_profile",
+                                 espnProfileId=identity["espn"]["espnId"] if identity else None,
+                                 participationStatus=("corroborated_by_positive_official_snap" if s else
+                                                      "corroborated_by_official_named_action" if is_part and a else
+                                                      "official_"+row["status"]+"_not_in_history"))
+                  match_count=sum((o&e).values())
+                  shifted=shifted_matches(official_actions,espn_actions,full_names)
+                  content=same_clock_content(official_actions,espn_actions)
+                  assert len(content)==match_count, "nonunique exact key must be reviewed"
+                  content_status=Counter(x["status"] for x in content)
+                  results.append(dict(gameId=gid,officialPdfSha256=f["sha256"],snapPages=tab,participation=partrows,
+                                      lexicalActionCoverage=dict(officialCount=sum(o.values()),espnCount=sum(e.values()),
+                                          exactKeyMatches=match_count,exactKeyContentCounts=content_status,
+                                          exactKeyContentExceptions=[v for v in content if v["status"]!="description_prefix_agrees"],
+                                          shiftedScoringContentMatches=shifted,
+                                          remainingOfficialUnmatched=sum(o.values())-match_count-len(shifted),
+                                          remainingEspnUnmatched=sum(e.values())-match_count-len(shifted),officialOnly=[[*k,v] for k,v in (o-e).items()],
+                                          espnOnly=[[*k,v] for k,v in (e-o).items()],status="diagnostic_not_full_play_by_play_completeness")))
+              assert len(results)==4
+              coverage=[g["lexicalActionCoverage"] for g in results]
+              assert sum(c["officialCount"] for c in coverage)==311
+              assert sum(c["espnCount"] for c in coverage)==311
+              assert sum(c["exactKeyMatches"] for c in coverage)==293
+              assert sum(len(c["shiftedScoringContentMatches"]) for c in coverage)==18
+              assert all(c["remainingOfficialUnmatched"]==c["remainingEspnUnmatched"]==0 for c in coverage)
+              discrepancies=[r for c in coverage for r in c["exactKeyContentExceptions"]]
+              assert Counter(r["status"] for r in discrepancies)=={"out_of_bounds_wording_diff":2,"held_content_disagreement":1}
+              yardage=next(r for r in discrepancies if r["status"]=="held_content_disagreement")
+              retained=read(root/"espn/game-2026_11_TB_DET.json")
+              plays=[p for d in retained["drives"]["previous"] for p in d["plays"]]
+              index=next(i for i,p in enumerate(plays) if p["id"]==yardage["espnPlayId"])
+              previous,current=plays[index-1],plays[index]
+              assert previous["end"]["possessionText"]=="DET 48"
+              assert current["start"]["possessionText"]=="DET 49"
+              assert current["end"]["possessionText"]=="DET 41"
+              yardage["espnPreviousPlayId"]=previous["id"]
+              yardage["espnPreviousEnd"]=previous["end"]["possessionText"]
+              yardage["espnCurrentStart"]=current["start"]["possessionText"]
+              yardage["espnCurrentEnd"]=current["end"]["possessionText"]
+              yardage["officialCurrentStart"]="DET 48"
+              yardage["officialCurrentEnd"]="DET 41"
+              yardage["resolution"]="Official gamebook has internally consistent 7 yards. ESPN play reports 8 with a discontinuous starting spot; retain official value for this event, hold cross-source reconciliation and investigate final stat corrections."
+              yardage["espnModified"]=current["modified"]
+              assert yardage["name"]=="B.Mayfield" and yardage["officialFirstGain"]==7 and yardage["espnFirstGain"]==8
+          
+              rows=[r for g in results for r in g["participation"]]
+              assert len(rows)==22
+              assert sum(r["officialSnapEvidence"] is not None for r in rows)==6
+              assert sum(r["identityStatus"]=="ESPN_NFL_profile_match" for r in rows)==11
+              assert sum(r["participationStatus"].startswith("corroborated") for r in rows)==11
+              assert Counter(r["status"] for r in rows)=={"started":8,"substitute":3,"did_not_play":5,"inactive":6}
+              flacco=next(r for r in rows if r["name"]=="J.Flacco")
+              assert flacco["officialSnapEvidence"]["offenseSnaps"]==3 and flacco["officialSnapEvidence"]["offensePct"]==5
+              assert flacco["team"]=="CIN" and not flacco["espnMatches"]
+              return dict(scope="retrospective four-game pilot",pregameEligible=False,
+                          profileCounts={"all":len(profiles),"quarterbacks":len(quarterbacks),"quarterbackDOBs":len(quarterbacks)},
+                          espnProfiles=profiles,independentIdentityMatches=crosswalk,games=results,
+                          unresolved=["76-QB full-cohort independent NFL source matching","archived GSIS IDs without official crosswalk",
+                                      "full independent event-level play-by-play completeness","full 207-game actual participation coverage",
+                                      "all-market statistical reconciliation and pregame provenance"])
+          
+          if __name__=="__main__":
+              ap=argparse.ArgumentParser()
+              ap.add_argument("root",type=Path); ap.add_argument("nfl_sources",type=Path); ap.add_argument("output",type=Path)
+              args=ap.parse_args()
+              report=run(args.root,args.nfl_sources)
+              args.output.write_text(json.dumps(report,indent=2)+"\n")
+              print("Profiles:",report["profileCounts"])
+              for game in report["games"]:
+                  print(game["gameId"],"snap pages",game["snapPages"],"lexical coverage", {k:v for k,v in game["lexicalActionCoverage"].items() if k.endswith("Count") or k=="exactKeyMatches"})
+                  for row in game["participation"]:
+                      if row["participationStatus"].startswith("corroborated"):
+                          s=row["officialSnapEvidence"]
+                          print(row["team"],row["name"],row["status"],s["offenseSnaps"] if s else None,row["officialNamedPrimaryActionCount"],row["espnNamedPrimaryActionCount"])
+              print("Independent identity matches:",len(report["independentIdentityMatches"]))
+          PY
+          python qb-pilot.py audit nfl-sources.json report.json
+          python qb-pilot.py audit nfl-sources.json report-reproduce.json
+          cmp report.json report-reproduce.json
+          echo 'bd15c3cee46dfdfbd1e3dc0e4e6235e782631d48b0dbdf282998036a02420622  report.json' | sha256sum -c -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qb-participation-identity-play-evidence
+          path: |
+            report.json
+            nfl-sources.json
+            qb-pilot.py
