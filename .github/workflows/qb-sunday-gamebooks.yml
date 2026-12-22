@@ -1,0 +1,79 @@
+name: QB full Sunday official gamebook collection
+on:
+  push:
+    branches: [research/qb-week15-unattended]
+    paths: [.github/workflows/qb-sunday-gamebooks.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: qb-official-evidence-pilot
+          run-id: 51120144807
+          github-token: ${{ github.token }}
+          path: pilot
+      - uses: actions/download-artifact@v4
+        with:
+          name: qb-independent-espn-evidence
+          run-id: 51118310065
+          github-token: ${{ github.token }}
+          path: espn
+      - run: |
+          sudo apt-get update && sudo apt-get install -y poppler-utils
+          mkdir -p sunday
+          python <<'PY'
+          import json, hashlib, pathlib, subprocess, datetime, re, shutil, urllib.request, concurrent.futures
+          sources={"2026_15_CIN_CAR":"https://static.www.nfl.com/image/upload/v1797852322/gamecenter/ac6046a8-4feb-11f1-abca-2c54536568a9.pdf","2026_15_JAX_HOU":"https://static.www.nfl.com/image/upload/v1797801771/gamecenter/ac604e37-4feb-11f1-abca-2c54536568a9.pdf","2026_15_CLE_NYG":"https://static.www.nfl.com/image/upload/v1797800871/gamecenter/ac6051b9-4feb-11f1-abca-2c54536568a9.pdf","2026_15_BAL_PIT":"https://static.www.nfl.com/image/upload/v1797852322/gamecenter/ac60550d-4feb-11f1-abca-2c54536568a9.pdf","2026_15_NO_TB":"https://static.www.nfl.com/image/upload/v1797841524/gamecenter/ac60584b-4feb-11f1-abca-2c54536568a9.pdf","2026_15_IND_TEN":"https://static.www.nfl.com/image/upload/v1797801471/gamecenter/ac605b63-4feb-11f1-abca-2c54536568a9.pdf","2026_15_ATL_WAS":"https://static.www.nfl.com/image/upload/v1797852320/gamecenter/ac605e66-4feb-11f1-abca-2c54536568a9.pdf","2026_15_NYJ_ARI":"https://static.www.nfl.com/image/upload/v1797841523/gamecenter/ac60617b-4feb-11f1-abca-2c54536568a9.pdf","2026_15_DAL_LA":"https://static.www.nfl.com/image/upload/v1797841524/gamecenter/ac7f5336-4feb-11f1-abca-2c54536568a9.pdf","2026_15_DEN_LV":"https://static.www.nfl.com/image/upload/v1797813235/gamecenter/ac7f60fe-4feb-11f1-abca-2c54536568a9.pdf"}
+          root=pathlib.Path("sunday")
+          def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+          pilot=json.loads(pathlib.Path("pilot/manifest.json").read_text())["manifest"]
+          idx=json.loads(pathlib.Path("espn/index.json").read_text())
+          assert hashlib.sha256(pathlib.Path("espn/index.json").read_bytes()).hexdigest()=="d205e63d0a20c1aaadc89729aaadd3a28dae6375a5f5e97de1901ac1856f138f"
+          slate=[r for r in idx["requested"] if r.startswith("2026_15_")]
+          assert len(slate)==12 and len(set(slate))==12
+          def retrieve(gid):
+              try:
+                  f=root/(gid+".pdf")
+                  if gid in sources:
+                      req=urllib.request.Request(sources[gid],headers={"User-Agent":"Mozilla/5.0"})
+                      with urllib.request.urlopen(req,timeout=40) as resp: data=resp.read()
+                      assert data.startswith(b"%PDF"), "not PDF"
+                      f.write_bytes(data)
+                      record={"url":sources[gid],"file":f.name,"retrievedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"sha256":sha(f),"bytes":f.stat().st_size}
+                  else:
+                      record=next(m for m in pilot if m["file"]==f.name)
+                      source=pathlib.Path("pilot")/f.name
+                      assert sha(source)==record["sha256"] and source.stat().st_size==record["bytes"]
+                      shutil.copyfile(source,f)
+                  out=root/(gid+".txt")
+                  subprocess.run(["pdftotext","-layout",str(f),str(out)],check=True)
+                  raw=pathlib.Path("espn")/("game-"+gid+".json")
+                  manifest=next(m for m in idx["manifest"] if m["file"]==raw.name)
+                  assert sha(raw)==manifest["sha256"]
+                  j=json.loads(raw.read_text())
+                  comp=j["header"]["competitions"][0]
+                  teams={c["homeAway"]:c["team"] for c in comp["competitors"]}
+                  codes=lambda code:{"JAC":"JAX","WSH":"WAS","LAR":"LA"}.get(code,code)
+                  assert gid.split("_")[2:]==[codes(teams[s]["abbreviation"]) for s in ("away","home")]
+                  header=out.read_text().split("\\f")[0]
+                  norm=lambda t:"".join(c.lower() for c in t if c.isalnum())
+                  assert "Date: Sunday, 12/20/2026" in header and norm(teams["away"]["displayName"]+" at "+teams["home"]["displayName"]) in norm(header)
+                  record.update({"gameId":gid,"textSha256":sha(out),"espnEventId":j["header"]["id"],"espnGameSha256":sha(raw),"contextVerified":True,"pregameEligible":False})
+                  print("SUNDAY_BOOK",gid,record["sha256"],flush=True)
+                  return record
+              except Exception as ex: return {"gameId":gid,"hold":str(ex),"contextVerified":False}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool: manifest=list(pool.map(retrieve,slate))
+          (root/"manifest.json").write_text(json.dumps({"slate":slate,"records":manifest},indent=2))
+          print("SUNDAY_COLLECTION",json.dumps({"verified":sum(r.get("contextVerified",False) for r in manifest),"held":[r for r in manifest if not r.get("contextVerified")]}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qb-sunday-official-gamebooks
+          path: sunday/
+      - run: |
+          python -c 'import json; r=json.load(open("sunday/manifest.json")); assert len(r["records"])==12 and all(x["contextVerified"] for x in r["records"]), r'
