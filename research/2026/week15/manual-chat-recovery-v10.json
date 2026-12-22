@@ -1,0 +1,244 @@
+{
+  "status": "partial_recovery_outcome_corroboration",
+  "run": "https://agent.tinyfish.ai/runs/e87bde24-8715-4230-8ca6-77726dca3e28",
+  "conversation": "https://chatgpt.com/c/6b280895-c134-83ea-b3b3-5543297c64e7",
+  "topFourMessageId": "473c7b71-e278-4937-b978-e1e3f008d430",
+  "topFourScopeReported": "44 selections 11 matchups; only excerpts extracted; original pregame timestamp not authenticated",
+  "DAL_LA": {
+    "checkpointReported": "2026-12-20 12:22 ET",
+    "messageId": "afe045ad-b1ac-4372-b63a-d45f55272b52",
+    "rows": [
+      [
+        "Blake Corum",
+        "rush_attempts",
+        "under",
+        19.5
+      ],
+      [
+        "Javonte Williams",
+        "longest_rush",
+        "under",
+        13.5
+      ],
+      [
+        "Kyren Williams",
+        "longest_rush",
+        "under",
+        12.5
+      ],
+      [
+        "Javonte Williams",
+        "rushing_yards",
+        "over",
+        61.5
+      ]
+    ],
+    "topFour": [
+      [
+        "CeeDee Lamb",
+        "longest_reception",
+        "over",
+        26.5
+      ],
+      [
+        "Colby Parkinson",
+        "receptions",
+        "over",
+        1.5
+      ],
+      [
+        "Brandon Aubrey",
+        "field_goals_made",
+        "under",
+        2.5
+      ],
+      [
+        "Matthew Stafford",
+        "interceptions",
+        "over",
+        0.5
+      ]
+    ],
+    "source": "https://www.nytimes.com/athletic/nfl/game/stats/dallas-cowboys-vs-los-angeles-rams/5otp0jHkEvRs7TXa/",
+    "grades": [
+      [
+        "Javonte Williams",
+        "longest_rush",
+        9,
+        "hit"
+      ],
+      [
+        "Javonte Williams",
+        "rushing_yards",
+        65,
+        "hit"
+      ]
+    ]
+  },
+  "MIA_GB": {
+    "messageId": "f9346f11-4b85-49da-8ffd-25a47a327fab",
+    "classification": "retrospective unranked",
+    "rows": [
+      [
+        "Matthew Golden",
+        "longest_reception",
+        "over",
+        29.5,
+        13
+      ],
+      [
+        "Josh Jacobs",
+        "receiving_yards",
+        "under",
+        18.5,
+        23
+      ],
+      [
+        "Parsons",
+        "sacks",
+        "over",
+        0.5,
+        null
+      ],
+      [
+        "Robinson",
+        "sacks",
+        "over",
+        0.5,
+        null
+      ],
+      [
+        "Jordan Love",
+        "passing_attempts",
+        "under",
+        32.5,
+        31
+      ],
+      [
+        "Christian Watson",
+        "anytime_td",
+        "yes",
+        null,
+        1
+      ],
+      [
+        "Willis",
+        "interceptions",
+        "over",
+        0.5,
+        0
+      ],
+      [
+        "Josh Jacobs",
+        "longest_rush",
+        "under",
+        15.5,
+        20
+      ],
+      [
+        "Jordan Love",
+        "interceptions",
+        "over",
+        0.5,
+        0
+      ],
+      [
+        "Lukas Van Ness",
+        "sacks",
+        "under",
+        0.5,
+        2
+      ],
+      [
+        "Trey Smack",
+        "field_goals_made",
+        "over",
+        1.5,
+        0
+      ],
+      [
+        "Daniel Carlson",
+        "field_goals_made",
+        "over",
+        1.5,
+        0
+      ]
+    ],
+    "conflicts": [
+      "Love attempts U32.5 versus U33.5 earlier shortlist",
+      "Love INT O0.5 versus U0.5 earlier recovered candidate"
+    ],
+    "source": "https://www.cbssports.com/nfl/gametracker/preview/NFL_20261220_MIA@GB/",
+    "grades": [
+      [
+        "Jacobs O66.5 rush yards",
+        82,
+        "hit"
+      ],
+      [
+        "Jacobs U18.5 rec yards",
+        23,
+        "miss"
+      ],
+      [
+        "Jacobs U15.5 longest rush",
+        20,
+        "miss"
+      ],
+      [
+        "Jacobs anytime TD",
+        1,
+        "hit"
+      ]
+    ]
+  },
+  "JAX_HOU": {
+    "classification": "preliminary top-four",
+    "rows": [
+      [
+        "Bhayshul Tuten",
+        "rushing_yards",
+        "over",
+        29.5
+      ],
+      [
+        "Parker Washington",
+        "receptions",
+        "over",
+        4.5
+      ],
+      [
+        "Woody Marks",
+        "rush_attempts",
+        "under",
+        11.5
+      ],
+      [
+        "Parker Washington",
+        "anytime_td",
+        "yes",
+        null
+      ]
+    ],
+    "source": "https://www.footballdb.com/games/boxscore/jacksonville-jaguars-vs-houston-texans-2026122003",
+    "grades": [
+      [
+        "Tuten O29.5 rushing yards",
+        70,
+        "hit"
+      ],
+      [
+        "Marks U11.5 attempts",
+        4,
+        "hit"
+      ]
+    ]
+  },
+  "holds": [
+    "All original final rankings unresolved",
+    "Dallas Corum/Kyren independent outcomes unresolved",
+    "Top-four source message ID also reported for unrelated Denver table in prior run; verify message identity before promotion",
+    "Source excerpts not complete box scores",
+    "No pooling with automated predictions"
+  ]
+}
