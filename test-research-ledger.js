@@ -1,0 +1,12 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+const {validate,appendLocal,readLocal}=require('./research-ledger');
+const base={schemaVersion:1,gameId:'test-game',capturedAt:'2026-12-20T17:00:00Z'};
+const recovered={...base,kind:'recovered',sourceLocator:'fixture',representation:'summary',evidence:'synthetic test only'};
+const pre={...base,kind:'pregame',cutoff:'2026-12-20T16:59:00Z',kickoff:'2026-12-20T18:00:00Z',playerId:'fixture',market:'rush_attempts',threshold:10.5,side:'over',modelVersion:'fixture',sources:[{locator:'fixture',sha256:'a'.repeat(64),availableAt:'2026-12-20T16:00:00Z',retrievedAt:'2026-12-20T16:30:00Z'}],supporting:['fixture'],opposing:[],sampleCount:5};
+test('recovered evidence remains distinct',()=>{assert.equal(validate(recovered),true);assert.throws(()=>validate({...recovered,authenticated:true}));assert.throws(()=>validate({...recovered,kind:'pregame'}));});
+test('pregame cutoff and evidence timestamps',()=>{assert.equal(validate(pre),true);assert.throws(()=>validate({...pre,capturedAt:pre.kickoff}));assert.throws(()=>validate({...pre,sources:[{...pre.sources[0],retrievedAt:pre.kickoff}]}));assert.throws(()=>validate({...pre,threshold:null}));});
+test('append-only and digest verification',()=>{const dir=fs.mkdtempSync(path.join(os.tmpdir(),'ledger-'));try{const ref=appendLocal(dir,recovered);assert.deepEqual(readLocal(dir,ref),recovered);assert.throws(()=>appendLocal(dir,recovered));fs.appendFileSync(path.join(dir,ref.sha256+'.json'),' ');assert.throws(()=>readLocal(dir,ref),/integrity/);}finally{fs.rmSync(dir,{recursive:true,force:true});}});
+test('phase records require parent and timing',()=>{assert.throws(()=>validate({...base,kind:'halftime'}));assert.throws(()=>validate({...base,kind:'postgame',parentDigest:'a'.repeat(64),grade:'hit'}));assert.throws(()=>validate({...base,kind:'correction',parentDigest:'a'.repeat(64)}));});
