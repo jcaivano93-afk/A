@@ -1,0 +1,77 @@
+name: QB count market replay
+on:
+  push:
+    branches: [research/qb-week15-unattended]
+    paths: [.github/workflows/qb-week15-count-markets.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: qb-recovered-verified
+          run-id: 51025816842
+          github-token: ${{ github.token }}
+          path: recovered
+      - name: Replay count markets
+        run: |
+          set -euo pipefail
+          echo '0f34283536bd2816c1f3abaeac7c05b79194366895894f3c4fc2909b9003be0c  recovered/qb-week15-provisional.json' | sha256sum -c -
+          node <<'JS'
+          const fs=require('fs'),assert=require('assert/strict');
+          const a=JSON.parse(fs.readFileSync('recovered/qb-week15-provisional.json'));
+          const markets=['attempts','rush_attempts','passing_tds','interceptions'];
+          const players=new Map(),conflicts=new Set();
+          for(const m of a)for(const p of m.comparisons){
+            if(!players.has(p.playerId))players.set(p.playerId,new Map());
+            const games=players.get(p.playerId);
+            for(const k of markets)for(const o of p.markets[k].season.observations){
+              if(!Number.isFinite(o.value))continue;
+              assert.ok(Number.isInteger(o.value)&&o.value>=0);
+              if(!games.has(o.gameId))games.set(o.gameId,{});
+              const g=games.get(o.gameId);
+              if(k in g&&g[k]!==o.value)conflicts.add(p.playerId);
+              g[k]=o.value;
+            }
+          }
+          const mean=v=>v.reduce((s,x)=>s+x,0)/v.length;
+          const median=v=>{const s=[...v].sort((a,b)=>a-b),i=Math.floor(s.length/2);return s.length%2?s[i]:(s[i-1]+s[i])/2;};
+          const side=(v,t)=>Math.abs(v-t)<1e-12?'hold':v>t?'over':'under';
+          const rows=[],holds=[];
+          for(const [id,games] of players){
+            if(conflicts.has(id))continue;
+            const all=[...games].map(([gameId,v])=>({gameId,week:Number(gameId.split('_')[1]),...v})).sort((a,b)=>a.week-b.week);
+            assert.ok(all.every(g=>g.week>=1&&g.week<=14));
+            for(const k of markets)for(const g of all){
+              const prior=all.filter(x=>x.week<g.week&&Number.isFinite(x[k]));
+              if(prior.length<5||!Number.isFinite(g[k]))continue;
+              const s=prior.map(x=>x[k]),r=s.slice(-5),t=Math.floor(median(s))+0.5;
+              const estimates={seasonMean:mean(s),recentMean:mean(r),recentMedian:median(r)};
+              if(k==='passing_tds'||k==='interceptions'){
+                if(prior.every(x=>Number.isFinite(x.attempts))&&prior.reduce((n,x)=>n+x.attempts,0)>0){
+                  estimates.volumeRate=mean(prior.slice(-5).map(x=>x.attempts))*s.reduce((n,x)=>n+x,0)/prior.reduce((n,x)=>n+x.attempts,0);
+                }else holds.push({id,k,gameId:g.gameId,reason:'missing_or_zero_attempts'});
+              }
+              rows.push({id,market:k,gameId:g.gameId,priorGameIds:prior.map(x=>x.gameId),threshold:t,actual:g[k],estimates});
+            }
+          }
+          const results={};
+          for(const k of markets){
+            const all=rows.filter(r=>r.market===k);
+            for(const method of ['seasonMean','recentMean','recentMedian',...(['passing_tds','interceptions'].includes(k)?['volumeRate']:[])]){
+              const available=all.filter(r=>Number.isFinite(r.estimates[method])),graded=available.filter(r=>side(r.estimates[method],r.threshold)!=='hold');
+              results[k+'|'+method]={hits:graded.filter(r=>side(r.estimates[method],r.threshold)===side(r.actual,r.threshold)).length,graded:graded.length,held:all.length-graded.length,overs:graded.filter(r=>side(r.estimates[method],r.threshold)==='over').length,mae:available.length?mean(available.map(r=>Math.abs(r.estimates[method]-r.actual))):null};
+            }
+          }
+          const report={status:'retrospective_synthetic_reference_not_holdout',threshold:'floor prior median + 0.5',rows,holds,conflicts:[...conflicts],results};
+          console.log('QB_COUNT_SUMMARY '+JSON.stringify({rows:rows.length,holds:holds.length,conflicts:[...conflicts],results}));fs.writeFileSync('qb-count-markets.json',JSON.stringify(report,null,2));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qb-count-market-replay
+          path: qb-count-markets.json
+          if-no-files-found: error
