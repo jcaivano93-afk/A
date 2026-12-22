@@ -17,6 +17,8 @@ jobs:
           run-id: 51119554337
           github-token: ${{ github.token }}
           path: identities
+      - name: Install PDF extraction utility
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - name: Acquire official PDFs and alternate identity fields
         run: |
           set -euo pipefail
@@ -38,7 +40,7 @@ jobs:
               try{const b=await get('https://sports.core.api.espn.com/v2/sports/football/nfl/athletes/'+p.id,'espn-'+p.id+'.json');const j=JSON.parse(b);if(String(j.id)!==String(p.id))throw Error('ID mismatch');profiles.push({id:p.id,name:j.fullName||j.displayName,dob:j.dateOfBirth||null,position:j.position?.abbreviation||null});}catch(e){holds.push({id:p.id,reason:String(e.message)});}
             }
             fs.writeFileSync('official/manifest.json',JSON.stringify({manifest,holds,profiles},null,2));
-            console.log('QB_OFFICIAL_ACQUISITION '+JSON.stringify({pdfs:manifest.filter(m=>m.file.endsWith('.pdf')).length,profiles:profiles.length,withDOB:profiles.filter(p=>p.dob).length,holds:holds.length}));
+            console.log('QB_OFFICIAL_ACQUISITION '+JSON.stringify({pdfs:manifest.filter(m=>m.file.endsWith('.pdf')).length,profiles:profiles.length,withDOB:profiles.filter(p=>p.dob).length,holds:holds.length,holdReasons:holds.reduce((a,h)=>(a[h.reason]=(a[h.reason]||0)+1,a),{})}));
           })().catch(e=>{console.error(e);process.exitCode=1;});
           JS
           for f in official/*.pdf; do
