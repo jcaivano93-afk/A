@@ -1,0 +1,48 @@
+name: QB ESPN athlete identity evidence
+on:
+  push:
+    branches: [research/qb-week15-unattended]
+    paths: [.github/workflows/qb-espn-identity.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  identities:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: qb-espn-normalized
+          run-id: 51119143838
+          github-token: ${{ github.token }}
+          path: normalized
+      - name: Retrieve independent athlete profiles
+        run: |
+          mkdir -p identities
+          node <<'JS'
+          const fs=require('fs'),crypto=require('crypto');
+          const a=JSON.parse(fs.readFileSync('normalized/qb-espn-normalized.json'));
+          const ids=[...new Set(a.rows.map(r=>String(r.espnId)))],records=[],holds=[];
+          (async()=>{
+            for(const id of ids){
+              try{
+                const url='https://site.api.espn.com/apis/common/v3/sports/football/nfl/athletes/'+encodeURIComponent(id);
+                const r=await fetch(url,{signal:AbortSignal.timeout(20000)});
+                if(!r.ok)throw Error('HTTP '+r.status);
+                const b=Buffer.from(await r.arrayBuffer()),j=JSON.parse(b),p=j.athlete;
+                fs.writeFileSync('identities/'+id+'.json',b);
+                if(String(p?.id)!==id)throw Error('identity mismatch');
+                records.push({id,name:p.displayName||p.fullName||null,dob:p.dateOfBirth||null,position:p.position?.abbreviation||null,team:p.team?.abbreviation||null,url,sha256:crypto.createHash('sha256').update(b).digest('hex'),bytes:b.length,retrievedAt:new Date().toISOString(),status:'held_pending_NFL_crosscheck'});
+              }catch(e){holds.push({id,reason:String(e.message)});}
+            }
+            console.log('QB_ESPN_IDENTITY '+JSON.stringify({requested:ids.length,retrieved:records.length,withDOB:records.filter(r=>r.dob).length,qb:records.filter(r=>r.position==='QB').length,nonQB:records.filter(r=>r.position&&r.position!=='QB').length,holds:holds.length}));
+            fs.writeFileSync('identities/index.json',JSON.stringify({records,holds},null,2));
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qb-espn-athlete-identities
+          path: identities
