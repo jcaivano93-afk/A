@@ -1,0 +1,105 @@
+{
+  "status": "official_outcomes_verified_historical_context_partial",
+  "gameId": "2026_15_CHI_BUF",
+  "supersedesProvisionalGradesOnly": "research/2026/week15/chi-buf-rb-archive-audit-v1.json",
+  "sources": [
+    {
+      "url": "https://static.www.nfl.com/image/upload/v1797755120/gamecenter/ac603d57-4feb-11f1-abca-2c54536568a9.pdf",
+      "type": "official_postgame_gamebook",
+      "pages": "final individual statistics page 3; participation report",
+      "retrievalDate": "2026-12-22"
+    },
+    {
+      "url": "https://www.chicagobears.com/news/injury-update-4-players-out-for-saturday-night-s-game-in-buffalo",
+      "type": "official_pregame_injury_report",
+      "published": "2026-12-17",
+      "updated": "2026-12-19"
+    },
+    {
+      "url": "https://www.chicagobears.com/team/depth-chart",
+      "asOf": "2026-12-16",
+      "type": "team_depth_chart"
+    },
+    {
+      "url": "https://www.chicagobears.com/news/chicago-bears-announce-roster-moves-12-19-2026",
+      "published": "2026-12-19",
+      "type": "official_roster_moves"
+    },
+    {
+      "url": "https://www.buffalobills.com/news/buffalo-bills-injury-report-vs-bears-week-15",
+      "type": "official_pregame_injury_report"
+    },
+    {
+      "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/bills-olb-greg-rousseau-is-officially-inactive-vs-bears",
+      "published": "2026-12-19T19:02:00-05:00",
+      "type": "pregame_inactive_reporting"
+    }
+  ],
+  "players": [
+    {
+      "name": "D'Andre Swift",
+      "carries": 9,
+      "rushYards": 25,
+      "longestRush": 10,
+      "rushTD": 1,
+      "targets": 4,
+      "receptions": 4,
+      "receivingYards": 40,
+      "longestReception": 15,
+      "offensiveSnaps": 44
+    },
+    {
+      "name": "Kyle Monangai",
+      "carries": 9,
+      "rushYards": 42,
+      "longestRush": 18,
+      "rushTD": 1,
+      "targets": 1,
+      "receptions": 1,
+      "receivingYards": 17,
+      "longestReception": 17,
+      "offensiveSnaps": 27
+    }
+  ],
+  "grades": [
+    {
+      "player": "D'Andre Swift",
+      "prop": "receiving_yards",
+      "threshold": 8,
+      "side": "over",
+      "actual": 40,
+      "result": "hit"
+    },
+    {
+      "player": "D'Andre Swift",
+      "prop": "longest_reception",
+      "threshold": 5,
+      "side": "over",
+      "actual": 15,
+      "result": "hit"
+    },
+    {
+      "player": "D'Andre Swift",
+      "prop": "rushing_yards",
+      "threshold": 51,
+      "side": "over",
+      "actual": 25,
+      "result": "miss"
+    }
+  ],
+  "personnel": [
+    "Trapilo and Loveland out; Trapilo listed behind Benedet on Dec 16 depth chart",
+    "Rousseau questionable then reported inactive"
+  ],
+  "holds": [
+    "Independent prior-five opponent box scores and line quality",
+    "Independent archived pregame identity and final availability",
+    "Market line authentication",
+    "Original chat selections reconciliation"
+  ],
+  "notes": [
+    "Original frozen records unchanged",
+    "Official outcome verification does not authenticate pregame sources",
+    "No causal injury inference or weights changed"
+  ]
+}
