@@ -1,0 +1,294 @@
+{
+  "status": "retrospective_chat_recovery_not_original_authenticated",
+  "source": "conversation search; user-reported prior checkpoints in December 21 messages",
+  "matchups": [
+    {
+      "game": "CIN-CAR",
+      "reportedCheckpoint": "2026-12-20 02:16:30 ET",
+      "rows": [
+        [
+          "Boye Mafe",
+          "sacks",
+          "over",
+          0.75
+        ],
+        [
+          "Chase Brown",
+          "receiving yards",
+          "over",
+          28.5
+        ],
+        [
+          "Tetairoa McMillan",
+          "receptions",
+          "over",
+          4.5
+        ],
+        [
+          "Chuba Hubbard",
+          "rushing attempts",
+          "over",
+          18.5
+        ],
+        [
+          "Bryce Young",
+          "passing attempts",
+          "under",
+          34.5
+        ],
+        [
+          "Chuba Hubbard",
+          "rushing yards",
+          "over",
+          83.5
+        ],
+        [
+          "Bryce Young",
+          "interceptions",
+          "under",
+          0.5
+        ],
+        [
+          "Bryce Young",
+          "rushing yards",
+          "under",
+          4.5
+        ],
+        [
+          "Bryce Young",
+          "completions",
+          "over",
+          21.5
+        ],
+        [
+          "Tommy Tremble",
+          "receptions",
+          "over",
+          3.5
+        ],
+        [
+          "Jalen Coker",
+          "longest reception",
+          "over",
+          23.5
+        ],
+        [
+          "Brooks",
+          "rushing yards",
+          "over",
+          12.5
+        ]
+      ],
+      "holds": [
+        "Brooks full identity",
+        "Mafe threshold conflicts with earlier O0.5 candidate; preserve both separately",
+        "original message authentication"
+      ]
+    },
+    {
+      "game": "ATL-WAS",
+      "reportedCheckpoint": "2026-12-20 11:38:09 ET",
+      "rows": [
+        [
+          "Drake London",
+          "receptions",
+          "over",
+          4.5
+        ],
+        [
+          "Stefon Diggs",
+          "receptions",
+          "over",
+          2.5
+        ],
+        [
+          "Drake London",
+          "receiving yards",
+          "over",
+          64.5
+        ],
+        [
+          "Jacory Croskey-Merritt",
+          "rushing attempts",
+          "over",
+          10.5
+        ],
+        [
+          "Dotson",
+          "receptions",
+          "under",
+          3.5
+        ],
+        [
+          "Bijan Robinson",
+          "receptions",
+          "over",
+          2.5
+        ],
+        [
+          "Austin Ekeler",
+          "rushing attempts",
+          "under",
+          7.5
+        ],
+        [
+          "Stefon Diggs",
+          "receiving yards",
+          "under",
+          69.5
+        ],
+        [
+          "Jayden Daniels",
+          "passing yards",
+          "under",
+          249.5
+        ],
+        [
+          "Drew Stevens",
+          "field goals made",
+          "over",
+          1
+        ]
+      ],
+      "holds": [
+        "two missing rows",
+        "rank unknown",
+        "Dotson identity",
+        "original message authentication"
+      ]
+    },
+    {
+      "game": "MIA-GB",
+      "rows": [
+        [
+          "Josh Jacobs",
+          "receiving yards",
+          "under",
+          18.5,
+          3
+        ],
+        [
+          "Josh Jacobs",
+          "longest rush",
+          "under",
+          15.5,
+          8
+        ]
+      ],
+      "classification": "previous assistant reported ranked entries; original not reopened"
+    },
+    {
+      "game": "JAX-HOU",
+      "rows": [
+        [
+          "Cameron",
+          "receiving yards",
+          "over",
+          12.5,
+          2
+        ],
+        [
+          "Nico Collins",
+          "receiving yards",
+          "over",
+          63.5,
+          4
+        ],
+        [
+          "Brian Thomas Jr.",
+          "receiving yards",
+          "under",
+          19.5,
+          5
+        ],
+        [
+          "Tank Dell",
+          "receiving yards",
+          "under",
+          31.5,
+          6
+        ]
+      ],
+      "classification": "previous assistant reported ranked entries; Cameron identity unresolved"
+    },
+    {
+      "game": "CLE-NYG",
+      "rows": [
+        [
+          "Concepcion",
+          "receiving yards",
+          "over",
+          45.5
+        ],
+        [
+          "Skattebo",
+          "rushing yards",
+          "over",
+          49.5
+        ],
+        [
+          "Sampson",
+          "rush+receiving yards",
+          "over",
+          24.5
+        ],
+        [
+          "Concepcion",
+          "receptions",
+          "over",
+          2.5
+        ],
+        [
+          "Szmyt",
+          "field goals made",
+          "over",
+          1.5
+        ],
+        [
+          "Thibodeaux",
+          "sacks",
+          "under",
+          0.5
+        ]
+      ],
+      "classification": "shortlist not final"
+    },
+    {
+      "game": "DAL-LA",
+      "rows": [
+        [
+          "Lamb",
+          "longest reception",
+          "over",
+          26.5
+        ],
+        [
+          "Williams",
+          "longest rush",
+          "under",
+          12.5
+        ]
+      ],
+      "classification": "shortlist"
+    },
+    {
+      "game": "NYJ-ARI",
+      "rows": [
+        [
+          "Wilson",
+          "receptions",
+          "over",
+          3.5
+        ],
+        [
+          "Hall",
+          "longest rush",
+          "under",
+          13.5
+        ]
+      ],
+      "classification": "shortlist"
+    }
+  ],
+  "decision": "Separate from automated selections; no grading until provenance and outcomes reconciled."
+}
