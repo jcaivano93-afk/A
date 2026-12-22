@@ -1,0 +1,68 @@
+name: Verify Dallas RB source restoration
+on:
+  push:
+    branches: [research/week15-ledger-contract]
+    paths: [.github/workflows/verify-dallas-rb-sources.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download exact archive and verify ZIP digest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/${{ github.repository }}/actions/artifacts/17600629352/zip > recovered.zip
+          echo '15639ead9686dab1a3edbdd3112ba6d912d598c12964fc4bcddd1a9b9f58d61c  recovered.zip' | sha256sum -c -
+          unzip -t recovered.zip
+          unzip -q recovered.zip -d restored
+      - name: Verify manifest and original file digests
+        run: |
+          cd restored
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          rows=json.loads(Path('manifest.json').read_text())
+          assert len(rows)==11
+          ok=[r for r in rows if r['status']=='downloaded_unreviewed']
+          assert len(ok)==6
+          for r in ok:
+              b=Path(r['name']).read_bytes()
+              assert len(b)==r['bytes']
+              assert hashlib.sha256(b).hexdigest()==r['sha256']
+              print(r['name'],r['sha256'],len(b))
+          for r in rows:
+              if r['status']=='failed': print('UNRESOLVED',r['name'],r['error'])
+          PY
+      - name: Inspect recovered source contents
+        run: |
+          command -v pdftotext
+          for f in restored/*.pdf; do
+            pdfinfo "$f" | head -20
+            pdftotext -layout "$f" "$f.txt"
+            echo "SOURCE $f"
+            head -60 "$f.txt"
+            grep -inE 'Charbonnet|Emanuel Wilson|Velus Jones|Shipley|Barkley|V\\.Jones|Z\\.Charbonnet|E\\.Wilson|W\\.Shipley|S\\.Barkley' "$f.txt" | head -65 || true
+          done
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class P(HTMLParser):
+              def __init__(self): super().__init__(); self.parts=[]; self.skip=0
+              def handle_starttag(self,t,a):
+                  if t in ('script','style'): self.skip+=1
+              def handle_endtag(self,t):
+                  if t in ('script','style'): self.skip=max(0,self.skip-1)
+              def handle_data(self,d):
+                  if not self.skip and d.strip(): self.parts.append(d.strip())
+          for f in Path('restored').glob('*.html'):
+              p=P(); p.feed(f.read_text(errors='replace'))
+              print('SOURCE',f)
+              for i,s in enumerate(p.parts):
+                  if any(k in s.lower() for k in ('velus','running back','dallas','dec 02','december 2','12/07','cowboys')):
+                      print(' | '.join(p.parts[max(0,i-3):i+15])[:1000])
+          PY
