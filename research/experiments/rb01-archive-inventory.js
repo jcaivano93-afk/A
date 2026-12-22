@@ -13,6 +13,11 @@ const timestamp=v=>typeof v==='string'&&/(?:Z|[+-]\d{2}:\d{2})$/.test(v)?Date.pa
 const validDigest=v=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
 const report={schemaVersion:1,generatedAt:new Date().toISOString(),status:'inventory_only',objects:{},weeks:{},games:[],unmatchedFrozenIds:[],warnings:[]};
 const limit=900*1024*1024;
+const selections=[];
+const marketCounts={};
+const list=p=>Array.isArray(p?.candidateProps)&&p.candidateProps.length?p.candidateProps:(p?[p]:[]);
+const fields=c=>({playerId:c?.player?.gsis_id??c?.playerId??null,player:c?.player?.full_name??c?.player?.name??c?.player?.display_name??(typeof c?.player==='string'?c.player:null),team:c?.player?.team??c?.team??null,position:c?.player?.position??c?.position??null,prop:c?.prop??null,market:c?.market??null,threshold:c?.usualNumber??null,side:c?.recommendedSide??null,rank:c?.historicalEvidenceRank??null});
+const candidateKey=c=>JSON.stringify(fields(c));
 async function read(name,max=limit){
  const r=await get(name,{access:'private',token,useCache:false});
  if(!r||r.statusCode!==200||!r.stream)throw Error('unavailable');
@@ -56,6 +61,7 @@ async function main(){
    const scorePresent=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v));
    const scored=scorePresent(g.home_score)&&scorePresent(g.away_score);if(scored)w.scored++;
    const e=frozen[id],p=e?.pick,ref=e?.evidenceArchive;
+   let archivePick=null;
    const row={gameId:id,week:Number(g.week),kickoff:g.kickoff_iso||g.kickoff||null,scored,statRows:statCounts.get(id)||0,frozenEntry:Boolean(e),frozenAt:e?.frozenAt||null,candidates:0,rushAttemptCandidates:0,archiveStatus:'no_reference',holds:[]};
    if(e)w.frozenEntries++;
    if(p){w.withPick++;const cs=Array.isArray(p.candidateProps)&&p.candidateProps.length?p.candidateProps:[p];row.candidates=cs.length;row.rushAttemptCandidates=cs.filter(c=>c?.prop==='rush_attempts').length;w.candidates+=row.candidates;w.rushAttemptCandidates+=row.rushAttemptCandidates;}
@@ -64,6 +70,7 @@ async function main(){
     try{
      if(!verifiedRef(ref,'gridiron-edge/pregame-evidence/'+encodeURIComponent(id)+'/'+ref.sha256+'.json.gz')||String(ref.gameId)!==id)throw Error('invalid_reference');
      const b=await checkRef(ref),a=parse(zlib.gunzipSync(b,{maxOutputLength:128*1024*1024}));
+     archivePick=a.decision?.pick??null;
      const sr=ref.sourceArchive;
      if(!verifiedRef(sr,'gridiron-edge/pregame-source/'+sr?.sha256+'.tar.gz'))throw Error('invalid_source_reference');
      if(!sourceCache.has(sr.pathname)){try{await checkRef(sr);sourceCache.set(sr.pathname,{status:'verified',bytes:sr.bytes});}catch{sourceCache.set(sr.pathname,{status:'unavailable_or_mismatch',bytes:sr.bytes});}}
@@ -78,10 +85,20 @@ async function main(){
      const required=['stats_player','pbp','snap_counts','schedules','weekly_rosters','depth_charts','injuries','ftn_charting','players'];
      if(Number.isFinite(kickoff)&&timestamp(e.frozenAt)<kickoff&&timestamp(a.capturedAt)<kickoff&&timestamp(a.pregameCutoff?.targetKickoffIso)===kickoff&&String(a.pregameCutoff?.targetGameId)===id&&a.pregameCutoff?.sourceAsOfKickoff===true&&a.sourceManifest?.ok===true&&Number(a.sourceManifest.season)===2026&&required.every(k=>Object.hasOwn(a.sourceManifest.sources||{},k))&&times.length&&times.every(t=>Number.isFinite(t)&&t<kickoff)){
       row.archiveStatus='byte_verified_pregame_timestamps';w.byteVerifiedPregameArchives++;
+      row.archiveKickoff=a.targetKickoffIso;row.archiveCapturedAt=a.capturedAt;
      }else row.holds.push('pregame_timing_or_manifest_incomplete');
     }catch(err){row.archiveStatus='held';row.holds.push('archive_verification_failed');}
    }
    row.holds.push('independent_player_participation_and_line_audit_not_performed');
+   if(Number(g.week)===15&&p){
+    const original=list(p),archived=list(archivePick);
+    const matched=row.archiveStatus==='byte_verified_pregame_timestamps'&&original.length===archived.length&&original.every((c,i)=>candidateKey(c)===candidateKey(archived[i]));
+    row.candidateArchiveMatch=matched;row.archiveCandidateCount=archived.length;
+    for(const [i,c] of original.entries()){
+     const f=fields(c);const k=JSON.stringify([f.prop,f.market]);marketCounts[k]=(marketCounts[k]||0)+1;
+     selections.push({gameId:id,week:15,frozenAt:row.frozenAt,kickoff:row.archiveKickoff??row.kickoff,archiveCapturedAt:row.archiveCapturedAt??null,archiveSha256:ref?.sha256??null,archiveStatus:row.archiveStatus,archiveSelectionMatch:matched,originalIndex:i,...f,originalCandidate:c,thresholdStatus:'unverified_market_origin',gradingStatus:'not_graded'});
+    }
+   }
    report.games.push(row);
   }
   report.unmatchedFrozenIds=Object.keys(frozen).filter(id=>!ids.has(id));
@@ -92,6 +109,9 @@ async function main(){
 main().catch(()=>{report.status='incomplete_inventory_error';process.exitCode=1;}).finally(()=>{
  fs.mkdirSync('research-output',{recursive:true});
  fs.writeFileSync('research-output/rb01-archive-inventory.json',JSON.stringify(report,null,2)+'\n');
+ fs.writeFileSync('research-output/rb01-week15-selections.json',JSON.stringify({schemaVersion:1,generatedAt:report.generatedAt,stateObject:report.objects['gridiron-edge/state/automation-state.json']??null,status:report.status,marketCounts,selections},null,2)+'\n');
+ console.log('RB01_WEEK15_SELECTION_SUMMARY '+JSON.stringify({count:selections.length,matched:selections.filter(s=>s.archiveSelectionMatch).length,marketCounts}));
+ for(const s of selections){const {originalCandidate,...summary}=s;console.log('RB01_WEEK15_SELECTION '+JSON.stringify(summary));}
  console.log('RB01_INVENTORY_SUMMARY '+JSON.stringify({status:report.status,weeks:report.weeks,objects:report.objects,unmatchedFrozenCount:report.unmatchedFrozenIds.length,warnings:report.warnings}));
  if(report.status!=='inventory_only')process.exitCode=1;
 });
