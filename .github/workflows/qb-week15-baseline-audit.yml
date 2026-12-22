@@ -1,0 +1,59 @@
+name: QB matched baseline audit
+on:
+  push:
+    branches: [research/qb-week15-unattended]
+    paths: [.github/workflows/qb-week15-baseline-audit.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: qb-volume-efficiency
+          run-id: 51028156721
+          github-token: ${{ github.token }}
+          path: volume
+      - uses: actions/download-artifact@v4
+        with:
+          name: qb-count-market-replay
+          run-id: 51116415788
+          github-token: ${{ github.token }}
+          path: count
+      - name: Compare matched samples and directional accuracy
+        run: |
+          set -euo pipefail
+          sha256sum volume/qb-volume.json count/qb-count-markets.json
+          node <<'JS'
+          const fs=require('fs'),assert=require('assert/strict');
+          const rows=[...JSON.parse(fs.readFileSync('volume/qb-volume.json')).rows,...JSON.parse(fs.readFileSync('count/qb-count-markets.json')).rows];
+          assert.equal(rows.length,1113);
+          const side=(v,t)=>Math.abs(v-t)<1e-12?'hold':v>t?'over':'under';
+          const results={};
+          for(const market of new Set(rows.map(r=>r.market))){
+            const all=rows.filter(r=>r.market===market),methods=Object.keys(all[0].estimates);
+            const matched=all.filter(r=>side(r.actual,r.threshold)!=='hold'&&methods.every(m=>Number.isFinite(r.estimates[m])&&side(r.estimates[m],r.threshold)!=='hold'));
+            const grade=(sample,predict)=>{
+              const pairs=sample.map(r=>[predict(r),side(r.actual,r.threshold)]).filter(([p,a])=>p!=='hold'&&a!=='hold');
+              const n=pairs.length,over=pairs.filter(([p])=>p==='over'),under=pairs.filter(([p])=>p==='under');
+              return {n,hits:pairs.filter(([p,a])=>p===a).length,overN:over.length,overHits:over.filter(([p,a])=>p===a).length,underN:under.length,underHits:under.filter(([p,a])=>p===a).length};
+            };
+            const report={total:all.length,matched:matched.length,actualOvers:all.filter(r=>side(r.actual,r.threshold)==='over').length,actualUnders:all.filter(r=>side(r.actual,r.threshold)==='under').length,methods:{}};
+            for(const m of methods){
+              const predict=r=>Number.isFinite(r.estimates[m])?side(r.estimates[m],r.threshold):'hold';
+              const eligible=all.filter(r=>predict(r)!=='hold'&&side(r.actual,r.threshold)!=='hold');
+              report.methods[m]={own:grade(eligible,predict),ownAlwaysOver:grade(eligible,()=> 'over'),ownAlwaysUnder:grade(eligible,()=> 'under'),matched:grade(matched,predict)};
+            }
+            report.matchedAlwaysOver=grade(matched,()=> 'over');report.matchedAlwaysUnder=grade(matched,()=> 'under');
+            results[market]=report;
+          }
+          console.log('QB_BASELINE_SUMMARY '+JSON.stringify(results));fs.writeFileSync('qb-baseline-audit.json',JSON.stringify({status:'retrospective_not_holdout',results},null,2));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qb-matched-baseline-audit
+          path: qb-baseline-audit.json
+          if-no-files-found: error
