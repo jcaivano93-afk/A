@@ -1,0 +1,46 @@
+name: QB push and Stafford audit
+on:
+  push:
+    branches: [research/qb-week15-unattended]
+    paths: [.github/workflows/qb-week15-push-audit.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: qb-recovered-verified
+          run-id: 51025816842
+          github-token: ${{ github.token }}
+          path: recovered
+      - name: Audit raw rows and push sensitivity
+        run: |
+          set -euo pipefail
+          echo '0f34283536bd2816c1f3abaeac7c05b79194366895894f3c4fc2909b9003be0c  recovered/qb-week15-provisional.json' | sha256sum -c -
+          node <<'JS'
+          const fs=require('fs'),assert=require('assert/strict');
+          const a=JSON.parse(fs.readFileSync('recovered/qb-week15-provisional.json'));
+          const picks=[['CIN_CAR','00-0039150','passing_yards',255,340],['CIN_CAR','00-0036442','passing_yards',300,257],['CIN_CAR','00-0036442','rushing_yards',8,-1],['ATL_WAS','00-0039910','passing_yards',160,192],['ATL_WAS','00-0039910','rushing_yards',28,21],['DAL_LA','00-0026498','passing_yards',228,180]];
+          function counts(obs,line){assert.ok(obs.length&&obs.every(o=>Number.isFinite(o.value)));const over=obs.filter(o=>o.value>line).length,under=obs.filter(o=>o.value<line).length;return {over,under,push:obs.length-over-under,n:obs.length};}
+          function score(c,mode){return mode==='exclude'?((c.over+c.under)?c.over/(c.over+c.under):null):mode==='half'?(c.over+c.push/2)/c.n:c.over/c.n;}
+          function side(s){return s===null||Math.abs(s-.5)<1e-12?'hold':s>.5?'over':'under';}
+          const rows=picks.map(([pair,id,market,line,actual])=>{
+            const w=a.find(x=>x.id==='2026_15_'+pair).comparisons.find(x=>x.playerId===id).markets[market];
+            const obs=[w.lastFive.observations,w.season.observations,w.lastFive.opponent.observations];
+            const c=obs.map(o=>counts(o,line));const modes={};
+            for(const mode of ['include','exclude','half']){const [r,s,o]=c.map(x=>score(x,mode));const p=r===null||s===null?null:(r+s)/2;modes[mode]={player:side(p),opponent:side(o),combined:side(p===null||o===null?null:(p+o)/2)};}
+            if(id==='00-0026498')console.log('STAFFORD_RAW '+JSON.stringify(obs[1]));
+            return {pair,id,market,line,counts:c,modes,actualSide:actual>line?'over':actual<line?'under':'push'};
+          });
+          const results={};for(const mode of ['include','exclude','half']){results[mode]={};for(const method of ['player','opponent','combined']){const g=rows.filter(r=>r.modes[mode][method]!=='hold'&&r.actualSide!=='push');results[mode][method]={hits:g.filter(r=>r.modes[mode][method]===r.actualSide).length,graded:g.length,held:rows.length-g.length};}}
+          const report={status:'exploratory_known_unverified_outcomes',rows,results};console.log('QB_PUSH_AUDIT '+JSON.stringify(report));fs.writeFileSync('qb-push-audit.json',JSON.stringify(report,null,2));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qb-push-audit
+          path: qb-push-audit.json
+          if-no-files-found: error
