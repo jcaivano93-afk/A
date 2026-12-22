@@ -71,6 +71,17 @@ async function main(){
      if(!verifiedRef(ref,'gridiron-edge/pregame-evidence/'+encodeURIComponent(id)+'/'+ref.sha256+'.json.gz')||String(ref.gameId)!==id)throw Error('invalid_reference');
      const b=await checkRef(ref),a=parse(zlib.gunzipSync(b,{maxOutputLength:128*1024*1024}));
      archivePick=a.decision?.pick??null;
+     if(id==='2026_15_CHI_BUF'){
+      const wanted=x=>/swift|monangai/i.test(JSON.stringify(x?.player??x?.full_name??x?.name??x?.player_name??x?.display_name??x?.gsis_id??''));
+      const identity=a.inputs?.playerIdentity||{};
+      const people=Object.entries(identity).filter(([k,v])=>/swift|monangai/i.test(JSON.stringify(v)));
+      const playerIds=new Set(people.map(([k])=>k));
+      playerIds.add('00-0036275');
+      const relevant=x=>wanted(x)||playerIds.has(String(x?.gsis_id??x?.player?.gsis_id??x?.playerId??''));
+      const study=a.decision?.targetStudy?.players||{};
+      const compactStats=x=>({gameId:x.game_id??null,week:x.week??null,team:x.team??null,position:x.position??null,playerId:x.player_id??x.gsis_id??null,player:x.player_display_name??x.player_name??null,carries:x.carries??x.stats?.rush_attempts??null,rushingYards:x.rushing_yards??x.stats?.rushing_yards??null,receivingYards:x.receiving_yards??x.stats?.receiving_yards??null,receptions:x.receptions??x.stats?.receptions??null,targets:x.targets??x.stats?.targets??null,receivingLong:x.receiving_long??null});
+      report.chiBufRb={archiveSha256:ref.sha256,identity:people,roster:(a.inputs?.targetWeekRoster||[]).filter(relevant),injuries:(a.inputs?.targetWeekInjuries||[]).filter(relevant),audits:(a.decision?.playerAudits||[]).filter(relevant),eligible:(a.decision?.eligiblePlayers||[]).filter(relevant),study:Object.fromEntries(Object.entries(study).filter(([k,v])=>playerIds.has(k)||wanted(v)).map(([k,v])=>[k,{position:v.position??null,recentGames:v.recentGames??null,tendencies:Object.fromEntries(Object.entries(v.tendencies||{}).filter(([p])=>['rush_attempts','rushing_yards','receiving_yards','receptions','longest_reception'].includes(p)))}])),actualRows:stats.filter(x=>x.game_id===id&&(playerIds.has(String(x.player_id??x.gsis_id))||/swift|monangai/i.test(String(x.player_display_name??x.player_name??'')))).map(compactStats),status:'archived_evidence_and_latest_stats_not_independently_verified'};
+     }
      const sr=ref.sourceArchive;
      if(!verifiedRef(sr,'gridiron-edge/pregame-source/'+sr?.sha256+'.tar.gz'))throw Error('invalid_source_reference');
      if(!sourceCache.has(sr.pathname)){try{await checkRef(sr);sourceCache.set(sr.pathname,{status:'verified',bytes:sr.bytes});}catch{sourceCache.set(sr.pathname,{status:'unavailable_or_mismatch',bytes:sr.bytes});}}
@@ -112,6 +123,7 @@ main().catch(()=>{report.status='incomplete_inventory_error';process.exitCode=1;
  fs.writeFileSync('research-output/rb01-week15-selections.json',JSON.stringify({schemaVersion:1,generatedAt:report.generatedAt,stateObject:report.objects['gridiron-edge/state/automation-state.json']??null,status:report.status,marketCounts,selections},null,2)+'\n');
  console.log('RB01_WEEK15_SELECTION_SUMMARY '+JSON.stringify({count:selections.length,matched:selections.filter(s=>s.archiveSelectionMatch).length,marketCounts}));
  for(const s of selections){const {originalCandidate,...summary}=s;console.log('RB01_WEEK15_SELECTION '+JSON.stringify(summary));}
+ if(report.chiBufRb)console.log('RB01_CHI_BUF_RB '+JSON.stringify(report.chiBufRb));
  console.log('RB01_INVENTORY_SUMMARY '+JSON.stringify({status:report.status,weeks:report.weeks,objects:report.objects,unmatchedFrozenCount:report.unmatchedFrozenIds.length,warnings:report.warnings}));
  if(report.status!=='inventory_only')process.exitCode=1;
 });
