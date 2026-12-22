@@ -68,7 +68,21 @@ async function main(){
  return {defense,season:games,lastFive:games.slice(0,5),allowances:{season:summarize(games),lastFive:summarize(games.slice(0,5))},status:'held_pending_independent_participation_and_stat_reconciliation'};
  });
  console.log('QB_OPPONENT_COVERAGE '+id+' '+JSON.stringify(opponentProfiles.map(p=>({defense:p.defense,season:p.season.length,lastFive:p.lastFive.length,missing:p.season.filter(g=>!g.qbs.length).length}))));
- report.push({id,opponentProfiles,status:'provisional_stats_only',sourceSha256:sr.sha256,diagnostics,players:rows,holds:['participation','identity','longest_play_completeness','opponent_allowances','market_origin']});
+ const comparisons=rows.map(p=>{
+ const team=p.history[0]?.team;
+ const defense=teams.includes(team)?teams.find(t=>t!==team):null;
+ const profile=opponentProfiles.find(x=>x.defense===defense);
+ const windows={season:p.history,lastFive:p.history.slice(0,5)};
+ const marketsCompared=Object.fromEntries(markets.map(k=>[k,Object.fromEntries(Object.entries(windows).map(([window,records])=>{
+ const observations=records.map(h=>({gameId:h.game_id,value:k.startsWith('longest_')?h.provisionalLongest[k]:h.values[k]}));
+ const vals=observations.map(x=>x.value).filter(Number.isFinite).sort((a,b)=>a-b);
+ const n=vals.length;
+ return [window,{observations,n,missing:records.length-n,mean:n?vals.reduce((a,b)=>a+b,0)/n:null,median:n?(vals[Math.floor((n-1)/2)]+vals[Math.floor(n/2)])/2:null,opponent:profile?.allowances[window][k]??null}];
+ }))]));
+ return {playerId:p.playerId,historicalTeam:team,defense,markets:marketsCompared,status:'held_pending_current_team_identity_actual_appearances_and_market_origin'};
+ });
+ console.log('QB_COMPARISON_COVERAGE '+id+' '+JSON.stringify({candidates:comparisons.length,matched:comparisons.filter(p=>p.defense).length}));
+ report.push({id,opponentProfiles,comparisons,status:'provisional_stats_only',sourceSha256:sr.sha256,diagnostics,players:rows,holds:['participation','identity','longest_play_completeness','opponent_allowances','market_origin']});
  }catch(err){report.push({id,status:'held',reason:String(err.message)});}}}finally{fs.rmSync(dir,{recursive:true,force:true});}
  const assert=require('node:assert/strict');
  let summaries=0,observations=0,missing=0;
