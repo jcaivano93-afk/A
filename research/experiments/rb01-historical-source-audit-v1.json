@@ -1,0 +1,54 @@
+{
+  "status": "source_schema_audit_complete_actual_data_not_inspected",
+  "ref": "d65c8ab9c25e22fa3c64df792f3283f32f6c552f",
+  "files": {
+    "build-snapshot.js": "0e439c90517926d23d4c20b71fe8f5ba32ecb2a6",
+    "normalize.js": "d3df4b0df6a88f36cfacfe55a642a42c3de48eff",
+    "fetch-data.js": "61ced00692d2e0bd42ca769633077f02b2e3a0d3",
+    "study.js": "3926ce406aa1086548c164dc60414d2c25af7b9d"
+  },
+  "findings": [
+    {
+      "source": "fetch-data.js",
+      "lines": "9-155",
+      "finding": "nflverse downloads; dataset-level fetchedAt, not individual record availability; no authenticated sportsbook lines in URLS"
+    },
+    {
+      "source": "normalize.js",
+      "lines": "52-87",
+      "finding": "normalizes position and permits fallback team; raw carries map to rush_attempts; null preserved; historical team and HB/FB subtype independently required"
+    },
+    {
+      "source": "study.js",
+      "lines": "786-852",
+      "finding": "weeks 11–14 capped at week 10; prior kickoff and nonblank scores do not prove final status before target kickoff"
+    },
+    {
+      "source": "gaps.js",
+      "finding": "injury rows can be accepted without date_modified under legacy week policy; not sufficient for stricter RB01 as-of contract; modelSourceCutoff uses dataset fetch times"
+    },
+    {
+      "source": "build-snapshot.js",
+      "finding": "distinguishes verified_pregame_source_snapshot from retrospective_reconstruction"
+    }
+  ],
+  "integration": {
+    "next": "inspect actual retained data manifests and archived snapshots; inventory available game IDs, independent sources, observation times and missingness; do not promote archive flags automatically",
+    "cohorts": [
+      "exact original fixed-cutoff baseline",
+      "rolling common-information-set control and experimental methods",
+      "retrospective reference-only diagnostics"
+    ],
+    "requirements": [
+      "independent ESPN/NFL identity and participation",
+      "exact final timestamp",
+      "complete halfback denominator",
+      "source artifact and observation time",
+      "authenticated line and final availability",
+      "verified schedule manifest"
+    ]
+  },
+  "runtimeValidation": "Prior chat and committed report claim 55 passes; raw runtime output not independently reproduced in this turn.",
+  "productionChanges": false,
+  "replayExecuted": false
+}
