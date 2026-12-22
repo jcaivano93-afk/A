@@ -1,0 +1,73 @@
+name: QB longest play evidence audit
+on:
+  push:
+    branches: [research/qb-week15-unattended]
+    paths: [.github/workflows/qb-week15-longest-audit.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: qb-recovered-verified
+          run-id: 51025816842
+          github-token: ${{ github.token }}
+          path: recovered
+      - name: Inventory evidence and provisional replay
+        run: |
+          set -euo pipefail
+          echo '0f34283536bd2816c1f3abaeac7c05b79194366895894f3c4fc2909b9003be0c  recovered/qb-week15-provisional.json' | sha256sum -c -
+          node <<'JS'
+          const fs=require('fs'),assert=require('assert/strict');
+          const a=JSON.parse(fs.readFileSync('recovered/qb-week15-provisional.json'));
+          const markets=['longest_pass','longest_rush'],series=new Map(),conflicts=[],rows=[],holds=[];
+          for(const m of a)for(const p of m.comparisons)for(const market of markets){
+            const key=p.playerId+'|'+market;
+            if(!series.has(key))series.set(key,new Map());
+            const g=series.get(key);
+            for(const o of p.markets[market].season.observations){
+              const v=Number.isFinite(o.value)?o.value:null;
+              if(g.has(o.gameId)&&g.get(o.gameId)!==v)conflicts.push({key,gameId:o.gameId});
+              g.set(o.gameId,v);
+            }
+          }
+          const mean=v=>v.reduce((s,x)=>s+x,0)/v.length;
+          const median=v=>{const s=[...v].sort((a,b)=>a-b),i=Math.floor(s.length/2);return s.length%2?s[i]:(s[i-1]+s[i])/2;};
+          const coverage={};
+          for(const market of markets){
+            const c=coverage[market]={observations:0,numeric:0,missing:0,independentlyVerified:0};
+            for(const [key,g] of series){
+              if(!key.endsWith('|'+market))continue;
+              const all=[...g].map(([gameId,value])=>({gameId,value,week:Number(gameId.split('_')[1])})).sort((a,b)=>a.week-b.week);
+              assert.ok(all.every(x=>x.week>=1&&x.week<=14));
+              for(const x of all){
+                c.observations++;if(x.value===null){c.missing++;holds.push({key,gameId:x.gameId,reason:'missing_longest'});}else c.numeric++;
+                if(conflicts.some(z=>z.key===key))continue;
+                const prior=all.filter(z=>z.week<x.week);
+                if(prior.length<5)continue;
+                if(x.value===null||prior.some(z=>z.value===null)){holds.push({key,gameId:x.gameId,reason:'incomplete_history_or_outcome'});continue;}
+                const s=prior.map(z=>z.value),r=s.slice(-5),threshold=Math.floor(median(s))+0.5;
+                rows.push({key,market,gameId:x.gameId,priorGameIds:prior.map(z=>z.gameId),threshold,actual:x.value,estimates:{seasonMean:mean(s),recentMean:mean(r),recentMedian:median(r)},status:'provisional_not_independently_verified'});
+              }
+            }
+          }
+          const results={};
+          for(const market of markets){
+            const all=rows.filter(r=>r.market===market),matched=all.filter(r=>Object.values(r.estimates).every(v=>Math.abs(v-r.threshold)>1e-12));
+            for(const method of ['seasonMean','recentMean','recentMedian']){
+              const n=matched.length,overs=matched.filter(r=>r.estimates[method]>r.threshold),unders=matched.filter(r=>r.estimates[method]<r.threshold);
+              results[market+'|'+method]={n,hits:matched.filter(r=>(r.estimates[method]>r.threshold)===(r.actual>r.threshold)).length,overN:overs.length,overHits:overs.filter(r=>r.actual>r.threshold).length,underN:unders.length,underHits:unders.filter(r=>r.actual<r.threshold).length,alwaysOver:matched.filter(r=>r.actual>r.threshold).length,alwaysUnder:matched.filter(r=>r.actual<r.threshold).length};
+            }
+          }
+          const report={coverage,conflicts,holds,rows,results,verifiedReplayRows:0,status:'all_longest_evidence_held_for_independent_reconciliation'};
+          console.log('QB_LONGEST_SUMMARY '+JSON.stringify({coverage,conflicts,holds:holds.length,rows:rows.length,results,verifiedReplayRows:0}));fs.writeFileSync('qb-longest-audit.json',JSON.stringify(report,null,2));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qb-longest-evidence-audit
+          path: qb-longest-audit.json
+          if-no-files-found: error
