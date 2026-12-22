@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "status": "manual_chat_recovery_provisional",
+  "source": {
+    "tool": "TinyFish",
+    "runId": "42d0fecb-f23c-4980-97d0-d599bfcbd795",
+    "runUrl": "https://agent.tinyfish.ai/runs/42d0fecb-f23c-4980-97d0-d599bfcbd795",
+    "conversation": "https://chatgpt.com/c/6b27f41e-f37c-83ea-a8a9-49f0ab72ad51",
+    "title": "Continue Baltimore Pittsburgh Research",
+    "messageTimestamp": null
+  },
+  "gameId": "2026_15_NO_TB",
+  "selections": [
+    {
+      "rank": 1,
+      "player": "Baker Mayfield",
+      "prop": "passing_yards",
+      "side": "over",
+      "threshold": 227.5,
+      "position": "QB",
+      "classification": "provisional",
+      "gradingStatus": "not_graded"
+    },
+    {
+      "rank": 2,
+      "player": "Jordyn Tyson",
+      "prop": "receptions",
+      "side": "under",
+      "threshold": 3.5,
+      "position": "WR",
+      "classification": "provisional",
+      "gradingStatus": "not_graded"
+    },
+    {
+      "rank": 3,
+      "player": "Chris Godwin",
+      "prop": "receptions",
+      "side": "over",
+      "threshold": 2.5,
+      "position": "WR",
+      "classification": "provisional",
+      "gradingStatus": "not_graded"
+    },
+    {
+      "rank": 4,
+      "player": "Chris Olave",
+      "prop": "receiving_yards",
+      "side": "over",
+      "threshold": 69.5,
+      "position": "WR",
+      "classification": "provisional",
+      "gradingStatus": "not_graded"
+    },
+    {
+      "rank": 5,
+      "player": "Travis Etienne",
+      "prop": "receptions",
+      "side": "over",
+      "threshold": 1.5,
+      "position": "RB",
+      "classification": "provisional",
+      "gradingStatus": "not_graded"
+    },
+    {
+      "rank": 6,
+      "player": "Audric Estime",
+      "prop": "receptions",
+      "side": "under",
+      "threshold": 0.5,
+      "position": "RB",
+      "classification": "provisional",
+      "gradingStatus": "not_graded"
+    },
+    {
+      "rank": 7,
+      "player": "Emeka Egbuka",
+      "prop": "receiving_yards",
+      "side": "under",
+      "threshold": 46.5,
+      "position": "WR",
+      "classification": "provisional",
+      "gradingStatus": "not_graded"
+    },
+    {
+      "rank": 8,
+      "player": "Sean Tucker",
+      "prop": "rush_attempts",
+      "side": "over",
+      "threshold": 17.5,
+      "position": "RB",
+      "classification": "provisional",
+      "gradingStatus": "not_graded"
+    },
+    {
+      "rank": 9,
+      "player": "Baker Mayfield",
+      "prop": "passing_tds",
+      "side": "over",
+      "threshold": 1.5,
+      "position": "QB",
+      "classification": "provisional",
+      "gradingStatus": "not_graded"
+    },
+    {
+      "rank": 10,
+      "player": "Spencer Rattler",
+      "prop": "passing_yards",
+      "side": "over",
+      "threshold": 208.5,
+      "position": "QB",
+      "classification": "provisional",
+      "gradingStatus": "not_graded"
+    },
+    {
+      "rank": 11,
+      "player": "Josh Williams",
+      "prop": "receiving_yards",
+      "side": "over",
+      "threshold": 12.5,
+      "position": "RB",
+      "classification": "provisional",
+      "gradingStatus": "not_graded"
+    },
+    {
+      "rank": 12,
+      "player": "Travis Etienne",
+      "prop": "rush_attempts",
+      "side": "over",
+      "threshold": 13.5,
+      "position": "RB",
+      "classification": "provisional",
+      "gradingStatus": "not_graded"
+    }
+  ],
+  "otherRecovery": {
+    "BAL_PIT": "Previously recovered lines repeated from retrospective audit; original final list not located",
+    "CLE_NYG": "Previously recovered lines repeated from retrospective audit; original final list not located",
+    "SEA_PHI": "Pregame Props search results encountered loading issues; no selections extracted"
+  },
+  "holds": [
+    "Original message timestamp not returned",
+    "Final ranking not confirmed",
+    "Market authentication and independent outcome grading pending"
+  ],
+  "decision": "Preserve separately from automated frozen ledger; no promotion to authenticated predictions."
+}
