@@ -1,0 +1,418 @@
+{
+  "status": "external_outcome_comparison_original_pregame_provenance_unresolved",
+  "sourceBranch": "research/week15-recovery",
+  "sourceTool": "Firecrawl markdown scrape",
+  "gameDate": "2026-12-20",
+  "records": [
+    {
+      "matchup": "MIA-GB",
+      "archive": "MIA-GB/recovery-ranked-list.json",
+      "archiveSha": "72b1ae0c771422406919e771844bc8453eba657e",
+      "source": "https://www.footballdb.com/games/boxscore/arizona-cardinals-vs-arizona-cardinals-2026122001",
+      "rows": [
+        {
+          "rank": 1,
+          "player": "Golden",
+          "market": "longest reception",
+          "side": "over",
+          "threshold": 29.5,
+          "actual": 13,
+          "grade": "miss",
+          "hold": null
+        },
+        {
+          "rank": 2,
+          "player": "Love",
+          "market": "passing attempts",
+          "side": "under",
+          "threshold": 32.5,
+          "actual": 31,
+          "grade": "hit",
+          "hold": null
+        },
+        {
+          "rank": 3,
+          "player": "Jacobs",
+          "market": "receiving yards",
+          "side": "under",
+          "threshold": 18.5,
+          "actual": 23,
+          "grade": "miss",
+          "hold": null
+        },
+        {
+          "rank": 4,
+          "player": "Parsons",
+          "market": "sacks",
+          "side": "over",
+          "threshold": 0.5,
+          "actual": null,
+          "grade": "held",
+          "hold": "Parsons individual sack count unresolved; incompatible-score source rejected"
+        },
+        {
+          "rank": 5,
+          "player": "Willis",
+          "market": "interceptions",
+          "side": "over",
+          "threshold": 0.5,
+          "actual": 0,
+          "grade": "miss",
+          "hold": null
+        },
+        {
+          "rank": 6,
+          "player": "Van Ness",
+          "market": "sacks",
+          "side": "under",
+          "threshold": 0.5,
+          "actual": 2,
+          "grade": "miss",
+          "hold": null
+        },
+        {
+          "rank": 7,
+          "player": "Watson",
+          "market": "anytime TD",
+          "side": "yes",
+          "threshold": null,
+          "actual": 1,
+          "grade": "hit",
+          "hold": null
+        },
+        {
+          "rank": 8,
+          "player": "Jacobs",
+          "market": "longest rush",
+          "side": "under",
+          "threshold": 15.5,
+          "actual": 20,
+          "grade": "miss",
+          "hold": null
+        },
+        {
+          "rank": 9,
+          "player": "Smack",
+          "market": "field goals made",
+          "side": "over",
+          "threshold": 1.5,
+          "actual": 0,
+          "grade": "miss",
+          "hold": null
+        },
+        {
+          "rank": 10,
+          "player": "Carlson",
+          "market": "field goals made",
+          "side": "over",
+          "threshold": 1.5,
+          "actual": 0,
+          "grade": "miss",
+          "hold": null
+        },
+        {
+          "rank": 11,
+          "player": "Love",
+          "market": "interceptions",
+          "side": "over",
+          "threshold": 0.5,
+          "actual": 0,
+          "grade": "miss",
+          "hold": null
+        },
+        {
+          "rank": 12,
+          "player": "Robinson",
+          "market": "sacks",
+          "side": "over",
+          "threshold": 0.5,
+          "actual": null,
+          "grade": "held",
+          "hold": "Robinson surname ambiguous; Demeioun Robinson box score lists zero sacks but original identity unresolved"
+        }
+      ],
+      "counts": {
+        "hit": 2,
+        "miss": 8,
+        "held": 2,
+        "push": 0
+      }
+    },
+    {
+      "matchup": "ATL-WAS",
+      "archive": "ATL-WAS/recovery-ranked-list.json",
+      "archiveSha": "8469bd97865b8e8703179644e66886d6ee625d79",
+      "source": "https://www.footballdb.com/games/boxscore/atlanta-falcons-vs-washington-commanders-2026122007",
+      "rows": [
+        {
+          "rank": 1,
+          "player": "Drake London",
+          "market": "receptions",
+          "side": "over",
+          "threshold": 4.5,
+          "actual": 0,
+          "grade": "miss",
+          "hold": null
+        },
+        {
+          "rank": 2,
+          "player": "Stefon Diggs",
+          "market": "receptions",
+          "side": "over",
+          "threshold": 2.5,
+          "actual": 5,
+          "grade": "hit",
+          "hold": null
+        },
+        {
+          "rank": 3,
+          "player": "Drake London",
+          "market": "receiving yards",
+          "side": "over",
+          "threshold": 64.5,
+          "actual": 0,
+          "grade": "miss",
+          "hold": null
+        },
+        {
+          "rank": 4,
+          "player": "Jacory Croskey-Merritt",
+          "market": "rushing attempts",
+          "side": "over",
+          "threshold": 10.5,
+          "actual": 12,
+          "grade": "hit",
+          "hold": null
+        },
+        {
+          "rank": 5,
+          "player": "Jahan Dotson",
+          "market": "receptions",
+          "side": "under",
+          "threshold": 3.5,
+          "actual": 4,
+          "grade": "miss",
+          "hold": null
+        },
+        {
+          "rank": 6,
+          "player": "Bijan Robinson",
+          "market": "receptions",
+          "side": "over",
+          "threshold": 2.5,
+          "actual": 3,
+          "grade": "hit",
+          "hold": null
+        },
+        {
+          "rank": 7,
+          "player": "Austin Ekeler",
+          "market": "rushing attempts",
+          "side": "under",
+          "threshold": 7.5,
+          "actual": 5,
+          "grade": "hit",
+          "hold": null
+        },
+        {
+          "rank": 8,
+          "player": "Stefon Diggs",
+          "market": "receiving yards",
+          "side": "under",
+          "threshold": 69.5,
+          "actual": 74,
+          "grade": "miss",
+          "hold": null
+        },
+        {
+          "rank": 9,
+          "player": "Jayden Daniels",
+          "market": "passing yards",
+          "side": "under",
+          "threshold": 249.5,
+          "actual": 192,
+          "grade": "hit",
+          "hold": null
+        },
+        {
+          "rank": 10,
+          "player": "Drew Stevens",
+          "market": "field goals made",
+          "side": "over",
+          "threshold": 1.5,
+          "actual": 0,
+          "grade": "miss",
+          "hold": null
+        },
+        {
+          "rank": 11,
+          "player": "Bijan Robinson",
+          "market": "receiving yards",
+          "side": "at_least",
+          "threshold": 30,
+          "actual": 37,
+          "grade": "hit",
+          "hold": null
+        },
+        {
+          "rank": 12,
+          "player": "Kyle Pitts",
+          "market": "receptions",
+          "side": "over",
+          "threshold": 2.5,
+          "actual": 6,
+          "grade": "hit",
+          "hold": null
+        }
+      ],
+      "counts": {
+        "hit": 7,
+        "miss": 5,
+        "held": 0,
+        "push": 0
+      }
+    },
+    {
+      "matchup": "DEN-LV",
+      "archive": "DEN-LV/pregame-recovered.json",
+      "archiveSha": "90698be192f2b19edbf413d40c266469a796aded",
+      "source": "https://www.footballdb.com/games/boxscore/denver-broncos-vs-las-vegas-raiders-2026122009",
+      "rows": [
+        {
+          "rank": 1,
+          "player": "Bo Nix",
+          "market": "rushing yards",
+          "side": "under",
+          "threshold": 8.5,
+          "actual": 0,
+          "grade": "hit",
+          "hold": null
+        },
+        {
+          "rank": 2,
+          "player": "Ashton Jeanty",
+          "market": "receiving yards",
+          "side": "over",
+          "threshold": 28.5,
+          "actual": 86,
+          "grade": "hit",
+          "hold": null
+        },
+        {
+          "rank": 3,
+          "player": "Wil Lutz",
+          "market": "field goals made",
+          "side": "under",
+          "threshold": 2.5,
+          "actual": 1,
+          "grade": "hit",
+          "hold": null
+        },
+        {
+          "rank": 4,
+          "player": "RJ Harvey",
+          "market": "receiving yards",
+          "side": "over",
+          "threshold": 28.5,
+          "actual": 39,
+          "grade": "hit",
+          "hold": null
+        },
+        {
+          "rank": 5,
+          "player": "Ashton Jeanty",
+          "market": "longest rush",
+          "side": "under",
+          "threshold": 13.5,
+          "actual": 10,
+          "grade": "hit",
+          "hold": null
+        },
+        {
+          "rank": 6,
+          "player": "Ashton Jeanty",
+          "market": "receptions",
+          "side": "over",
+          "threshold": 3.5,
+          "actual": 4,
+          "grade": "hit",
+          "hold": null
+        },
+        {
+          "rank": 7,
+          "player": "Waddle",
+          "market": "longest reception",
+          "side": "over",
+          "threshold": 19.5,
+          "actual": 7,
+          "grade": "miss",
+          "hold": null
+        },
+        {
+          "rank": 8,
+          "player": "Bryant",
+          "market": "receptions",
+          "side": "over",
+          "threshold": 3.5,
+          "actual": 7,
+          "grade": "hit",
+          "hold": null
+        },
+        {
+          "rank": 9,
+          "player": "Mayer",
+          "market": "receiving yards",
+          "side": "under",
+          "threshold": 39.5,
+          "actual": 18,
+          "grade": "hit",
+          "hold": null
+        },
+        {
+          "rank": 10,
+          "player": "Mendoza",
+          "market": "interceptions",
+          "side": "under",
+          "threshold": 0.5,
+          "actual": 1,
+          "grade": "miss",
+          "hold": null
+        },
+        {
+          "rank": 11,
+          "player": "Washington",
+          "market": "rushing attempts",
+          "side": "over",
+          "threshold": 7.5,
+          "actual": 12,
+          "grade": "hit",
+          "hold": null
+        },
+        {
+          "rank": 12,
+          "player": "Mendoza",
+          "market": "completions",
+          "side": "under",
+          "threshold": 17.5,
+          "actual": 17,
+          "grade": "hit",
+          "hold": null
+        }
+      ],
+      "counts": {
+        "hit": 10,
+        "miss": 2,
+        "held": 0,
+        "push": 0
+      }
+    }
+  ],
+  "holds": [
+    "Miami two sack selections unresolved",
+    "Original pregame final rankings not authenticated",
+    "Sportsbook settlement not independently verified",
+    "Miami source URL slug mismatched but returned heading/date/teams correct",
+    "No original records overwritten or weights changed"
+  ],
+  "excludeFromAuthenticatedAggregate": true
+}
