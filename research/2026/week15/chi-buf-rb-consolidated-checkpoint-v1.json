@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "gameId": "2026_15_CHI_BUF",
+  "status": "diagnostic_checkpoint_complete_with_unresolved_holds",
+  "sourceRecords": [
+    "chi-buf-rb-archive-audit-v1.json",
+    "chi-buf-rb-opponent-archive-audit-v1.json",
+    "chi-buf-rb-official-outcomes-v1.json",
+    "chi-buf-rb-positional-reconciliation-v1.json",
+    "chi-buf-rb-personnel-context-v1.json"
+  ],
+  "referenceGrades": {
+    "reportedHits": 2,
+    "reportedMisses": 1,
+    "thresholdOrigin": "model_reference_not_authenticated_market",
+    "verification": "prior official-outcome record; external source not independently reopened in this consolidation"
+  },
+  "findings": {
+    "sharedBackfield": {
+      "weeks": [
+        11,
+        12,
+        13
+      ],
+      "recordedCarries": 71,
+      "swift": 34,
+      "monangai": 28,
+      "other": 9
+    },
+    "opponentAdjusted": {
+      "games": 5,
+      "carries": 95,
+      "yards": 425,
+      "receivingYards": 143,
+      "classification": "provisional HB adjustment"
+    },
+    "eligibility": "Monangai held for availability despite archived ESPN active status and ACT roster; do not bypass independent identity or inactive verification",
+    "injury": "Swift full practice after missed game does not prove expected workload"
+  },
+  "hypotheses": [
+    "Separate shared and replacement workloads",
+    "Separate rushing share from snap share and receiving opportunity",
+    "Separate opponent attempt volume from efficiency",
+    "Resolve availability independently",
+    "Test outlier sensitivity and ranking imbalance"
+  ],
+  "holds": [
+    "Game-specific OL participation and blocking grades",
+    "Complete independent HB classification and prior-five box scores",
+    "Week 15 HB-specific defensive rank",
+    "Archived final availability",
+    "Original chat selections and authenticated sportsbook thresholds"
+  ],
+  "decision": "Close diagnostic pass with explicit holds, not a fully verified case. No causal claims, no production weight changes, no retroactive side changes. Exclude held evidence from authenticated experiment cohort.",
+  "next": "Cincinnati–Carolina RB diagnostic after recording unresolved Chicago–Buffalo checks"
+}
