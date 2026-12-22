@@ -27,7 +27,7 @@ async function main(){
  const a=JSON.parse(zlib.gunzipSync(await read(ref.pathname,ref)));
  const cutoff=Date.parse(a.targetKickoffIso),mh=sha(Buffer.from(JSON.stringify(a.sourceManifest)));
  if(!Number.isFinite(cutoff)||!(Date.parse(e.frozenAt)<cutoff&&Date.parse(a.capturedAt)<cutoff)||a.game?.game_id!==id||a.pregameCutoff?.targetGameId!==id||Date.parse(a.pregameCutoff?.targetKickoffIso)!==cutoff||a.pregameCutoff?.sourceAsOfKickoff!==true||a.sourceManifest?.ok!==true||Number(a.sourceManifest.season)!==2026||mh!==ref.sourceManifestSha256||mh!==sr.sourceManifestSha256||a.sourceArchive?.sha256!==sr.sha256)throw Error('archive contract');
- for(const k of ['stats_player','pbp','schedules'])if(!(Date.parse(a.sourceManifest.sources?.[k]?.fetchedAt)<cutoff))throw Error('source timing');
+ for(const k of ['stats_player','pbp','schedules','weekly_rosters'])if(!(Date.parse(a.sourceManifest.sources?.[k]?.fetchedAt)<cutoff))throw Error('source timing');
  const file=path.join(dir,'source.tar.gz');fs.writeFileSync(file,await read(sr.pathname,sr));
  const extract=k=>JSON.parse(execFileSync('tar',['-xOzf',file,'data/'+k+'.json'],{maxBuffer:512*1024*1024}));
  const stats=extract('stats_player').filter(r=>Number(r.season)===2026&&Number(r.week)<15&&r.season_type==='REG');
@@ -68,6 +68,8 @@ async function main(){
  return {defense,season:games,lastFive:games.slice(0,5),allowances:{season:summarize(games),lastFive:summarize(games.slice(0,5))},status:'held_pending_independent_participation_and_stat_reconciliation'};
  });
  console.log('QB_OPPONENT_COVERAGE '+id+' '+JSON.stringify(opponentProfiles.map(p=>({defense:p.defense,season:p.season.length,lastFive:p.lastFive.length,missing:p.season.filter(g=>!g.qbs.length).length}))));
+ const rosterRows=extract('weekly_rosters');
+ const rosterEvidence=rosterRows.filter(r=>Number(r.season)===2026&&Number(r.week)===15&&teams.includes(r.team)&&r.position==='QB');
  const comparisons=rows.map(p=>{
  const team=p.history[0]?.team;
  const defense=teams.includes(team)?teams.find(t=>t!==team):null;
@@ -79,7 +81,9 @@ async function main(){
  const n=vals.length;
  return [window,{observations,n,missing:records.length-n,mean:n?vals.reduce((a,b)=>a+b,0)/n:null,median:n?(vals[Math.floor((n-1)/2)]+vals[Math.floor(n/2)])/2:null,opponent:profile?.allowances[window][k]??null}];
  }))]));
- return {playerId:p.playerId,historicalTeam:team,defense,markets:marketsCompared,status:'held_pending_current_team_identity_actual_appearances_and_market_origin'};
+ const rosterMatches=rosterEvidence.filter(r=>[r.player_id,r.gsis_id].includes(p.playerId)).map(r=>({team:r.team,week:r.week,position:r.position,status:r.status,name:r.full_name||r.player_name||null}));
+ if(!defense||rosterMatches.length!==1||rosterMatches[0].team!==team)console.log('QB_ROSTER_HOLD '+JSON.stringify({id,playerId:p.playerId,historicalTeam:team,rosterMatches}));
+ return {playerId:p.playerId,historicalTeam:team,defense,rosterMatches,markets:marketsCompared,status:'held_pending_current_team_identity_actual_appearances_and_market_origin'};
  });
  console.log('QB_COMPARISON_COVERAGE '+id+' '+JSON.stringify({candidates:comparisons.length,matched:comparisons.filter(p=>p.defense).length}));
  report.push({id,opponentProfiles,comparisons,status:'provisional_stats_only',sourceSha256:sr.sha256,diagnostics,players:rows,holds:['participation','identity','longest_play_completeness','opponent_allowances','market_origin']});
