@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "gameId": "2026_15_ATL_WAS",
+  "status": "diagnostic_checkpoint_complete_with_unresolved_holds",
+  "archivePath": "research/2026/week15/batch-archive/2026_15_ATL_WAS.json",
+  "archiveBlob": "8569bec687aac80df1d278ef9ea0828650667b97",
+  "sourceRun": 50980420607,
+  "grades": [
+    {
+      "gameId": "2026_15_ATL_WAS",
+      "week": 15,
+      "frozenAt": "2026-12-20T17:46:01.315Z",
+      "kickoff": "2026-12-20T18:00:00.000Z",
+      "archiveCapturedAt": "2026-12-20T17:45:58.590Z",
+      "archiveSha256": "c8d616fc23e2bf959c588f519e243ad59cf723bea16a6f7187dfa4b98a95dfdb",
+      "archiveStatus": "byte_verified_pregame_timestamps",
+      "archiveSelectionMatch": true,
+      "originalIndex": 6,
+      "playerId": "00-0037256",
+      "player": "Rachaad White",
+      "team": "WAS",
+      "position": "RB",
+      "prop": "longest_reception",
+      "market": null,
+      "threshold": 4,
+      "side": "under",
+      "rank": 7,
+      "thresholdStatus": "unverified_market_origin",
+      "gradingStatus": "not_graded",
+      "actual": 35,
+      "result": "miss",
+      "verification": "external_outcome_corroborated",
+      "historicalValues": [
+        5,
+        0,
+        4,
+        0,
+        4
+      ],
+      "historicalGrades": {
+        "hits": 2,
+        "misses": 1,
+        "pushes": 2,
+        "unknown": 0
+      },
+      "historicalCaution": "Longest values and participation require independent validation; archived zero is not necessarily a verified play."
+    },
+    {
+      "gameId": "2026_15_ATL_WAS",
+      "week": 15,
+      "frozenAt": "2026-12-20T17:46:01.315Z",
+      "kickoff": "2026-12-20T18:00:00.000Z",
+      "archiveCapturedAt": "2026-12-20T17:45:58.590Z",
+      "archiveSha256": "c8d616fc23e2bf959c588f519e243ad59cf723bea16a6f7187dfa4b98a95dfdb",
+      "archiveStatus": "byte_verified_pregame_timestamps",
+      "archiveSelectionMatch": true,
+      "originalIndex": 7,
+      "playerId": "00-0037256",
+      "player": "Rachaad White",
+      "team": "WAS",
+      "position": "RB",
+      "prop": "receiving_yards",
+      "market": null,
+      "threshold": 4,
+      "side": "under",
+      "rank": 8,
+      "thresholdStatus": "unverified_market_origin",
+      "gradingStatus": "not_graded",
+      "actual": 34,
+      "result": "miss",
+      "verification": "external_outcome_corroborated",
+      "historicalValues": [
+        5,
+        0,
+        4,
+        0,
+        4
+      ],
+      "historicalGrades": {
+        "hits": 2,
+        "misses": 1,
+        "pushes": 2,
+        "unknown": 0
+      },
+      "historicalCaution": "Longest values and participation require independent validation; archived zero is not necessarily a verified play."
+    },
+    {
+      "gameId": "2026_15_ATL_WAS",
+      "week": 15,
+      "frozenAt": "2026-12-20T17:46:01.315Z",
+      "kickoff": "2026-12-20T18:00:00.000Z",
+      "archiveCapturedAt": "2026-12-20T17:45:58.590Z",
+      "archiveSha256": "c8d616fc23e2bf959c588f519e243ad59cf723bea16a6f7187dfa4b98a95dfdb",
+      "archiveStatus": "byte_verified_pregame_timestamps",
+      "archiveSelectionMatch": true,
+      "originalIndex": 8,
+      "playerId": "00-0037256",
+      "player": "Rachaad White",
+      "team": "WAS",
+      "position": "RB",
+      "prop": "rushing_yards",
+      "market": null,
+      "threshold": 12,
+      "side": "over",
+      "rank": 9,
+      "thresholdStatus": "unverified_market_origin",
+      "gradingStatus": "not_graded",
+      "actual": 0,
+      "result": "miss",
+      "verification": "external_outcome_corroborated",
+      "historicalValues": [
+        47,
+        0,
+        12,
+        0,
+        21
+      ],
+      "historicalGrades": {
+        "hits": 2,
+        "misses": 2,
+        "pushes": 1,
+        "unknown": 0
+      },
+      "historicalCaution": "Longest values and participation require independent validation; archived zero is not necessarily a verified play."
+    }
+  ],
+  "windows": {
+    "ATL": {
+      "team": {
+        "games": 5,
+        "carries": 90,
+        "rushing_yards": 396,
+        "receiving_yards": 228,
+        "targets": 40,
+        "receptions": 29
+      },
+      "allowed": {
+        "games": 5,
+        "carries": 125,
+        "rushing_yards": 541,
+        "receiving_yards": 256,
+        "targets": 26,
+        "receptions": 25
+      },
+      "playerCarryShares": [
+        {
+          "player": "Khalil Herbert",
+          "carries": 1,
+          "unknown": 0,
+          "share": 0.011111111111111112
+        },
+        {
+          "player": "Bijan Robinson",
+          "carries": 85,
+          "unknown": 0,
+          "share": 0.9444444444444444
+        },
+        {
+          "player": "Jam Miller",
+          "carries": 4,
+          "unknown": 0,
+          "share": 0.044444444444444446
+        }
+      ]
+    },
+    "WAS": {
+      "team": {
+        "games": 5,
+        "carries": 107,
+        "rushing_yards": 455,
+        "receiving_yards": 114,
+        "targets": 29,
+        "receptions": 20
+      },
+      "allowed": {
+        "games": 5,
+        "carries": 125,
+        "rushing_yards": 431,
+        "receiving_yards": 182,
+        "targets": 27,
+        "receptions": 20
+      },
+      "playerCarryShares": [
+        {
+          "player": "Austin Ekeler",
+          "carries": 29,
+          "unknown": 0,
+          "share": 0.27102803738317754
+        },
+        {
+          "player": "Rachaad White",
+          "carries": 20,
+          "unknown": 0,
+          "share": 0.18691588785046728
+        },
+        {
+          "player": "Robert Henry Jr.",
+          "carries": 2,
+          "unknown": 0,
+          "share": 0.018691588785046728
+        },
+        {
+          "player": "Jacory Croskey-Merritt",
+          "carries": 56,
+          "unknown": 0,
+          "share": 0.5233644859813084
+        }
+      ]
+    }
+  },
+  "findings": [
+    "White had 20/107 prior five team carries, 0/17 actual; receiving exceeded total despite only two catches (35 and -1)",
+    "Brian Robinson return known before freeze; 11 of Atlanta 34 recorded carries, Bijan 23",
+    "Croskey-Merritt 12 carries and Ekeler five; both held"
+  ],
+  "sources": [
+    {
+      "url": "https://qa.img.cbssports.com/nfl/players/3169147/rachaad-white/game-log/",
+      "observed": "0 carries, 2 receptions 34 yards longest 35",
+      "retrieved": "2026-12-22"
+    },
+    {
+      "url": "https://www.atlantafalcons.com/game-day/2026/reg-week15/falcons-at-commanders/",
+      "observed": "White receiving totals corroborated",
+      "retrieved": "2026-12-22"
+    },
+    {
+      "url": "https://www.atlantafalcons.com/news/atlanta-falcons-week-15-inactives-vs-washington-commanders",
+      "observed": "11:29 AM: Brian Robinson active after IR activation; defensive players cleared",
+      "retrieved": "2026-12-22"
+    },
+    {
+      "url": "https://www.atlantafalcons.com/news/kevin-stefanski-updates-drake-london-concussion-bijan-robinson-knee-injury",
+      "observed": "Postgame injury context, not pregame feature",
+      "retrieved": "2026-12-22"
+    }
+  ],
+  "holds": [
+    "Independent historical game logs and complete HB classification",
+    "Game-specific OL/DL blocking, coverage and verified pregame weather",
+    "Independent final identity and availability reconciliation",
+    "Original chat selections and sportsbook threshold authentication",
+    "No-reception longest market convention"
+  ],
+  "decision": "Diagnostic pass only; archive evidence and external corroboration kept separate. No model changes."
+}
