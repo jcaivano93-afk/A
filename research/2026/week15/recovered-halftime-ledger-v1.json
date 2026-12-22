@@ -1,0 +1,131 @@
+{
+  "season": 2026,
+  "week": 15,
+  "source": "recovered conversation summary; original screenshot bytes not retrieved",
+  "instruction": {
+    "timestamp": "2026-12-20T19:10:57Z",
+    "text": "nO unders",
+    "scope": "halftime shortlist"
+  },
+  "originalResponseTimestamp": "2026-12-20T19:11:06Z",
+  "authenticatedFrozen": false,
+  "rows": [
+    {
+      "game": "2026_15_NO_TB",
+      "player": "Sean Tucker",
+      "market": "rushing_yards",
+      "threshold": 69.5,
+      "side": "over",
+      "halftimeReported": 46,
+      "remainingNeeded": 24,
+      "predictionPhase": "halftime",
+      "marketScope": "full_game_reference",
+      "sportsbookLineVerified": false,
+      "gradingStatus": "held_pending_source_and_outcome_verification"
+    },
+    {
+      "game": "2026_15_MIA_GB",
+      "player": "Josh Jacobs",
+      "market": "receiving_yards",
+      "threshold": 29.5,
+      "side": "over",
+      "halftimeReported": 23,
+      "remainingNeeded": 7,
+      "predictionPhase": "halftime",
+      "marketScope": "full_game_reference",
+      "sportsbookLineVerified": false,
+      "gradingStatus": "held_pending_source_and_outcome_verification"
+    },
+    {
+      "game": "2026_15_JAX_HOU",
+      "player": "Bhayshul Tuten",
+      "market": "rushing_yards",
+      "threshold": 49.5,
+      "side": "over",
+      "halftimeReported": 33,
+      "remainingNeeded": 17,
+      "predictionPhase": "halftime",
+      "marketScope": "full_game_reference",
+      "sportsbookLineVerified": false,
+      "gradingStatus": "held_pending_source_and_outcome_verification"
+    },
+    {
+      "game": "2026_15_IND_TEN",
+      "player": "Tony Pollard",
+      "market": "rushing_yards",
+      "threshold": 89.5,
+      "side": "over",
+      "halftimeReported": 64,
+      "remainingNeeded": 26,
+      "predictionPhase": "halftime",
+      "marketScope": "full_game_reference",
+      "sportsbookLineVerified": false,
+      "gradingStatus": "held_pending_source_and_outcome_verification"
+    },
+    {
+      "game": "2026_15_CLE_NYG",
+      "player": "Harold Fannin Jr.",
+      "market": "receiving_yards",
+      "threshold": 69.5,
+      "side": "over",
+      "halftimeReported": 59,
+      "remainingNeeded": 11,
+      "predictionPhase": "halftime",
+      "marketScope": "full_game_reference",
+      "sportsbookLineVerified": false,
+      "gradingStatus": "held_pending_source_and_outcome_verification"
+    },
+    {
+      "game": "2026_15_CIN_CAR",
+      "player": "Ja'Marr Chase",
+      "market": "receiving_yards",
+      "threshold": 99.5,
+      "side": "over",
+      "halftimeReported": 64,
+      "remainingNeeded": 36,
+      "predictionPhase": "halftime",
+      "marketScope": "full_game_reference",
+      "sportsbookLineVerified": false,
+      "gradingStatus": "held_pending_source_and_outcome_verification"
+    },
+    {
+      "game": "2026_15_BAL_PIT",
+      "player": "Mark Andrews",
+      "market": "receiving_yards",
+      "threshold": 29.5,
+      "side": "over",
+      "halftimeReported": 18,
+      "remainingNeeded": 12,
+      "predictionPhase": "halftime",
+      "marketScope": "full_game_reference",
+      "sportsbookLineVerified": false,
+      "gradingStatus": "held_pending_source_and_outcome_verification"
+    },
+    {
+      "game": "2026_15_ATL_WAS",
+      "player": "Stefon Diggs",
+      "market": "receiving_yards",
+      "threshold": 49.5,
+      "side": "over",
+      "halftimeReported": 34,
+      "remainingNeeded": 16,
+      "predictionPhase": "halftime",
+      "marketScope": "full_game_reference",
+      "sportsbookLineVerified": false,
+      "gradingStatus": "held_pending_source_and_outcome_verification"
+    }
+  ],
+  "unresolved": [
+    {
+      "game": "2026_15_CIN_CAR",
+      "player": "Jalen Coker",
+      "side": "under",
+      "threshold": 59,
+      "market": null,
+      "source": "retrospective conversation reference",
+      "predictionPhase": "unverified_halftime",
+      "gradingStatus": "held"
+    }
+  ],
+  "policy": "Do not overwrite pregame ledger or infer original timing from outcome. Link only with source evidence. Grade separate phases and market scopes."
+}
