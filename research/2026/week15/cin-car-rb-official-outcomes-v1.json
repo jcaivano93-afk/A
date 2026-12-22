@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "status": "official_outcomes_corroborated_pregame_context_partial",
+  "gameId": "2026_15_CIN_CAR",
+  "parent": "research/2026/week15/cin-car-rb-archive-audit-v1.json",
+  "sources": [
+    "https://www.nfl.com/players/chuba-hubbard/stats/logs/2026/",
+    "https://www.bengals.com/game-day/2026/regular-season/week-15-panthers/box-score",
+    "https://www.cbssports.com/nfl/players/2865693/chuba-hubbard/game-log/",
+    "https://www.bengals.com/news/bengals-panthers-inactives-week-15-2026",
+    "https://www.panthers.com/news/week-15-inactives-vs-cincinnati-darren-waller-out-again-this-week",
+    "https://www.bengals.com/news/week-15-2026-injury-report-panthers-bengals",
+    "https://www.wlwt.com/article/bengals-panthers-week-15-inactives-joe-burrow-2026/74743865",
+    "https://www.cincyjungle.com/cincinnati-bengals-news/208956/bengals-vs-panthers-inactives-samaje-perine-in-darren-waller-out"
+  ],
+  "retrievedAt": "2026-12-22",
+  "grades": [
+    {
+      "prop": "receiving_yards",
+      "threshold": 22,
+      "side": "over",
+      "actual": 10,
+      "result": "miss"
+    },
+    {
+      "prop": "longest_reception",
+      "threshold": 18,
+      "side": "over",
+      "actual": 5,
+      "result": "miss"
+    },
+    {
+      "prop": "rushing_yards",
+      "threshold": 120,
+      "side": "over",
+      "actual": 100,
+      "result": "miss"
+    }
+  ],
+  "pregame": {
+    "bengalsInactivesPublished": "2026-12-20T11:32:00-05:00",
+    "panthersInactivesPublished": "2026-12-20T11:33:00-05:00",
+    "perine": "reported active after questionable hip designation",
+    "lewis": "reported active after questionable ankle designation; actual participation not yet verified",
+    "lloyd": "out groin",
+    "jones": "out ankle"
+  },
+  "holds": [
+    "Independent player identities, participation and final availability",
+    "Independent box scores and longest reception",
+    "Complete HB classification and historical final timestamps",
+    "Opponent offensive line and defensive personnel",
+    "Authenticated sportsbook lines and chat selection reconciliation"
+  ],
+  "notes": [
+    "Reference thresholds are not authenticated sportsbook lines",
+    "Prior hold on longest reception resolved for outcome only",
+    "No change to original frozen predictions or model weights",
+    "Independent archived identity and final availability still need reconciliation"
+  ]
+}
