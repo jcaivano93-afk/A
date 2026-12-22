@@ -1,0 +1,42 @@
+name: QB target allowance report
+on:
+  push:
+    branches: [research/qb-week15-unattended]
+    paths: [.github/workflows/qb-week15-allowance-report.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: qb-recovered-verified
+          run-id: 51025816842
+          github-token: ${{ github.token }}
+          path: recovered
+      - name: Verify and extract target profiles
+        run: |
+          echo '0f34283536bd2816c1f3abaeac7c05b79194366895894f3c4fc2909b9003be0c  recovered/qb-week15-provisional.json' | sha256sum -c -
+          node <<'JS'
+          const fs=require('fs'),assert=require('assert/strict');
+          const a=JSON.parse(fs.readFileSync('recovered/qb-week15-provisional.json'));
+          const out=[];
+          for(const d of ['CIN','CAR','ATL','DAL']){
+            const m=a.find(x=>x.opponentProfiles?.some(p=>p.defense===d));
+            const p=m.opponentProfiles.find(p=>p.defense===d);
+            assert.equal(p.lastFive.length,5);
+            const rows=p.lastFive.map(g=>({gameId:g.gameId,opponent:g.opponent,kickoff:g.kickoff,qbs:g.qbs.map(q=>({playerId:q.playerId||q.player_id||null,values:q.values})),passing_yards:p.allowances.lastFive.passing_yards.observations.find(o=>o.gameId===g.gameId).value,rushing_yards:p.allowances.lastFive.rushing_yards.observations.find(o=>o.gameId===g.gameId).value}));
+            const result={defense:d,sourceSha256:m.sourceSha256,rows,allowances:p.allowances,status:'provisional_not_independently_reconciled'};
+            out.push(result);console.log('QB_TARGET_ALLOWANCE '+JSON.stringify({defense:d,rows}));
+          }
+          assert.equal(out.length,4);
+          fs.writeFileSync('qb-target-allowances.json',JSON.stringify(out,null,2));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qb-target-allowances
+          path: qb-target-allowances.json
+          if-no-files-found: error
