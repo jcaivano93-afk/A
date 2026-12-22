@@ -1,0 +1,53 @@
+{
+  "season": 2026,
+  "week": 15,
+  "pregame": {
+    "ATL": {
+      "source": "https://media.nfl.com/content/dam/communications/football-communications/2026/capsules/Week%2015%20Capsules.pdf#page=11",
+      "publicationDate": "2026-12-16",
+      "netPassAllowedPerGame": 234.4,
+      "rushAllowedPerGame": 120.2,
+      "sacks": 25,
+      "interceptions": 4,
+      "passRank": 27,
+      "rushRank": 20
+    },
+    "DAL": null
+  },
+  "postgame": {
+    "ATL_WAS": {
+      "source": "https://www.commanders.com/game-day/atlanta-falcons-at-washington-commanders/",
+      "Daniels": {
+        "passYards": 192,
+        "rushYards": 21,
+        "attempts": 22,
+        "completions": 15,
+        "rushAttempts": 6
+      },
+      "Mariota": {
+        "passYards": 23,
+        "attempts": 2,
+        "completions": 1
+      }
+    },
+    "DAL_LA": {
+      "source": "https://static.www.nfl.com/image/upload/v1797812814/gamecenter/ac7f5336-4feb-11f1-abca-2c54536568a9.pdf#page=4",
+      "LA": {
+        "grossPassYards": 180,
+        "netPassYards": 180,
+        "rushYards": 190,
+        "rushAttempts": 37,
+        "offensivePlays": 65,
+        "sacksAllowed": 0
+      }
+    }
+  },
+  "holds": [
+    "Dallas pregame baseline",
+    "individual Stafford final passing line independent check",
+    "last five QB-specific allowances",
+    "source bytes and hashes",
+    "controlled experiments"
+  ],
+  "productionChanges": false
+}
