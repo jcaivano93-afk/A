@@ -1,0 +1,5819 @@
+{
+  "schema_version": 1,
+  "season": 2026,
+  "week": 15,
+  "scope": "108 reported ranked-list rows, nine Sunday matchups",
+  "status": "provisional_named_statistical_comparison_not_authenticated_or_sportsbook_settlement",
+  "generated_date": "2026-12-22",
+  "input": {
+    "path": "research/2026/week15/MASTER-RECOVERY-LEDGER-v1.json",
+    "commit": "4f329ee22e4d3e19e48f8233851b6bf26c662ac4",
+    "archive_commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd"
+  },
+  "method": [
+    "Match within same matchup, using explicit player aliases or unique corresponding name in the market-specific archived stat table; no arbitrary position or rank join.",
+    "Use exact reported side and threshold. Strict over/under; equality push; at_least inclusive; yes means positive TD count.",
+    "Require a named statistic and documented participation indicator such as attempt, reception, target, tackle, or specific recorded play. Zero is never inferred from omission.",
+    "Hold missing market labels, side conflicts, missing participation, conflicting actuals, or incomplete primary Parsons evidence. Alternative hypothetical arithmetic is separate.",
+    "Per-player named matches are not independent player registry identity verification. Most raw statistics come from already archived summaries; new targeted public player-log searches corroborate specified gaps."
+  ],
+  "summary": {
+    "total": {
+      "n": 108,
+      "hit": 61,
+      "miss": 39,
+      "held": 8,
+      "push": 0,
+      "resolved": 100,
+      "hit_rate": 61
+    },
+    "by_matchup": {
+      "CIN-CAR": {
+        "n": 12,
+        "hit": 8,
+        "miss": 4,
+        "held": 0,
+        "push": 0,
+        "resolved": 12,
+        "hit_rate": 66.7
+      },
+      "MIA-GB": {
+        "n": 12,
+        "hit": 2,
+        "miss": 8,
+        "held": 2,
+        "push": 0,
+        "resolved": 10,
+        "hit_rate": 20
+      },
+      "JAX-HOU": {
+        "n": 12,
+        "hit": 5,
+        "miss": 2,
+        "held": 5,
+        "push": 0,
+        "resolved": 7,
+        "hit_rate": 71.4
+      },
+      "BAL-PIT": {
+        "n": 12,
+        "hit": 8,
+        "miss": 4,
+        "held": 0,
+        "push": 0,
+        "resolved": 12,
+        "hit_rate": 66.7
+      },
+      "NO-TB": {
+        "n": 12,
+        "hit": 5,
+        "miss": 6,
+        "held": 1,
+        "push": 0,
+        "resolved": 11,
+        "hit_rate": 45.5
+      },
+      "IND-TEN": {
+        "n": 12,
+        "hit": 7,
+        "miss": 5,
+        "held": 0,
+        "push": 0,
+        "resolved": 12,
+        "hit_rate": 58.3
+      },
+      "ATL-WAS": {
+        "n": 12,
+        "hit": 7,
+        "miss": 5,
+        "held": 0,
+        "push": 0,
+        "resolved": 12,
+        "hit_rate": 58.3
+      },
+      "DEN-LV": {
+        "n": 12,
+        "hit": 10,
+        "miss": 2,
+        "held": 0,
+        "push": 0,
+        "resolved": 12,
+        "hit_rate": 83.3
+      },
+      "DET-MIN": {
+        "n": 12,
+        "hit": 9,
+        "miss": 3,
+        "held": 0,
+        "push": 0,
+        "resolved": 12,
+        "hit_rate": 75
+      }
+    },
+    "by_direction": {
+      "over": {
+        "n": 67,
+        "hit": 36,
+        "miss": 26,
+        "held": 5,
+        "push": 0,
+        "resolved": 62,
+        "hit_rate": 58.1
+      },
+      "under": {
+        "n": 39,
+        "hit": 23,
+        "miss": 13,
+        "held": 3,
+        "push": 0,
+        "resolved": 36,
+        "hit_rate": 63.9
+      },
+      "yes": {
+        "n": 1,
+        "hit": 1,
+        "miss": 0,
+        "held": 0,
+        "push": 0,
+        "resolved": 1,
+        "hit_rate": 100
+      },
+      "at_least": {
+        "n": 1,
+        "hit": 1,
+        "miss": 0,
+        "held": 0,
+        "push": 0,
+        "resolved": 1,
+        "hit_rate": 100
+      }
+    },
+    "by_market": {
+      "sacks": {
+        "n": 5,
+        "hit": 1,
+        "miss": 3,
+        "held": 1,
+        "push": 0,
+        "resolved": 4,
+        "hit_rate": 25
+      },
+      "receiving yards": {
+        "n": 22,
+        "hit": 12,
+        "miss": 9,
+        "held": 1,
+        "push": 0,
+        "resolved": 21,
+        "hit_rate": 57.1
+      },
+      "receptions": {
+        "n": 25,
+        "hit": 16,
+        "miss": 9,
+        "held": 0,
+        "push": 0,
+        "resolved": 25,
+        "hit_rate": 64
+      },
+      "rushing attempts": {
+        "n": 9,
+        "hit": 7,
+        "miss": 2,
+        "held": 0,
+        "push": 0,
+        "resolved": 9,
+        "hit_rate": 77.8
+      },
+      "passing attempts": {
+        "n": 3,
+        "hit": 3,
+        "miss": 0,
+        "held": 0,
+        "push": 0,
+        "resolved": 3,
+        "hit_rate": 100
+      },
+      "rushing yards": {
+        "n": 7,
+        "hit": 4,
+        "miss": 3,
+        "held": 0,
+        "push": 0,
+        "resolved": 7,
+        "hit_rate": 57.1
+      },
+      "interceptions": {
+        "n": 7,
+        "hit": 4,
+        "miss": 2,
+        "held": 1,
+        "push": 0,
+        "resolved": 6,
+        "hit_rate": 66.7
+      },
+      "completions": {
+        "n": 3,
+        "hit": 3,
+        "miss": 0,
+        "held": 0,
+        "push": 0,
+        "resolved": 3,
+        "hit_rate": 100
+      },
+      "longest reception": {
+        "n": 4,
+        "hit": 1,
+        "miss": 3,
+        "held": 0,
+        "push": 0,
+        "resolved": 4,
+        "hit_rate": 25
+      },
+      "anytime TD": {
+        "n": 1,
+        "hit": 1,
+        "miss": 0,
+        "held": 0,
+        "push": 0,
+        "resolved": 1,
+        "hit_rate": 100
+      },
+      "longest rush": {
+        "n": 3,
+        "hit": 2,
+        "miss": 1,
+        "held": 0,
+        "push": 0,
+        "resolved": 3,
+        "hit_rate": 66.7
+      },
+      "field goals made": {
+        "n": 8,
+        "hit": 4,
+        "miss": 4,
+        "held": 0,
+        "push": 0,
+        "resolved": 8,
+        "hit_rate": 50
+      },
+      "missing": {
+        "n": 5,
+        "hit": 0,
+        "miss": 0,
+        "held": 5,
+        "push": 0,
+        "resolved": 0,
+        "hit_rate": null
+      },
+      "passing yards": {
+        "n": 3,
+        "hit": 2,
+        "miss": 1,
+        "held": 0,
+        "push": 0,
+        "resolved": 3,
+        "hit_rate": 66.7
+      },
+      "passing TDs": {
+        "n": 2,
+        "hit": 1,
+        "miss": 1,
+        "held": 0,
+        "push": 0,
+        "resolved": 2,
+        "hit_rate": 50
+      },
+      "rush+receiving yards": {
+        "n": 1,
+        "hit": 0,
+        "miss": 1,
+        "held": 0,
+        "push": 0,
+        "resolved": 1,
+        "hit_rate": 0
+      }
+    },
+    "by_rank_band": {
+      "1-4": {
+        "n": 36,
+        "hit": 18,
+        "miss": 14,
+        "held": 4,
+        "push": 0,
+        "resolved": 32,
+        "hit_rate": 56.3
+      },
+      "5-8": {
+        "n": 36,
+        "hit": 22,
+        "miss": 11,
+        "held": 3,
+        "push": 0,
+        "resolved": 33,
+        "hit_rate": 66.7
+      },
+      "9-12": {
+        "n": 36,
+        "hit": 21,
+        "miss": 14,
+        "held": 1,
+        "push": 0,
+        "resolved": 35,
+        "hit_rate": 60
+      }
+    }
+  },
+  "sensitivity": {
+    "all_eight_held_if_using_reported_or_hypothetical_fields": {
+      "miss": 43,
+      "hit": 65
+    },
+    "warning": "Not part of the primary provisional totals; depends on assumptions, direction choices and incomplete evidence."
+  },
+  "earlier_reported_totals": [
+    {
+      "hit": 61,
+      "miss": 36,
+      "held": 11
+    },
+    {
+      "hit": 64,
+      "miss": 43,
+      "held": 1
+    }
+  ],
+  "explanation": "New strict comparison holds five originally missing market labels and two side conflicts; Parsons primary log has blank defensive fields. Prior totals are preserved separately, not overwritten.",
+  "tests": {
+    "exactly108": true,
+    "unique_keys": true,
+    "rankCoverage": true,
+    "allResolvedHaveFiniteActualAndParticipation": true,
+    "allMissingMarketsHeld": true,
+    "noAuthenticatedPrediction": true,
+    "arithmetic": true,
+    "sum": true
+  },
+  "rows": [
+    {
+      "matchup": "CIN-CAR",
+      "rank": 1,
+      "original": {
+        "rank": 1,
+        "player": "Boye Mafe",
+        "market": "sacks",
+        "side": "over",
+        "threshold": 0.75
+      },
+      "selection_source": {
+        "path": "research/2026/week15/CIN-CAR/recovery-checkpoint-05.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "89c42c97791bec7fb1660a6855bc3a183cf0ba2f"
+      },
+      "stat_market": "sacks",
+      "matched_outcome_name": "Boye Mafe",
+      "actual": 0,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Boye Mafe",
+          "market": "sacks",
+          "actual": 0,
+          "path": "research/2026/week15/CIN-CAR/postgame-mafe-verification.json",
+          "blob_sha": "ee846820cff7daf447184df88b4d487e2d39c794",
+          "field": "named player stat corroboration",
+          "participation": "2 tackles",
+          "public_recheck_urls": [
+            "https://www.nfl.com/players/boye-mafe/stats/logs/",
+            "https://www.bengals.com/team/players-roster/boye-mafe/logs/"
+          ],
+          "public_recheck_status": "retrieved public search excerpts corroborate archive"
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "CIN-CAR",
+      "rank": 2,
+      "original": {
+        "rank": 2,
+        "player": "Chase Brown",
+        "market": "receiving yards",
+        "side": "over",
+        "threshold": 28.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/CIN-CAR/recovery-checkpoint-05.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "89c42c97791bec7fb1660a6855bc3a183cf0ba2f"
+      },
+      "stat_market": "receiving yards",
+      "matched_outcome_name": "C. Brown",
+      "actual": 3,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "C. Brown",
+          "market": "receiving yards",
+          "actual": 3,
+          "path": "research/2026/week15/CIN-CAR/postgame-receiving-kicking.json",
+          "blob_sha": "61ca0c10313d32dcc1751f82ae0f0894e16e9f82",
+          "field": "CIN",
+          "participation": "reception",
+          "raw_row": [
+            "C. Brown",
+            2,
+            3,
+            4,
+            0,
+            null
+          ],
+          "columns": [
+            "player",
+            "receptions",
+            "yards",
+            "longest",
+            "TD",
+            "targets"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "CIN-CAR",
+      "rank": 3,
+      "original": {
+        "rank": 3,
+        "player": "Tetairoa McMillan",
+        "market": "receptions",
+        "side": "over",
+        "threshold": 4.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/CIN-CAR/recovery-checkpoint-05.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "89c42c97791bec7fb1660a6855bc3a183cf0ba2f"
+      },
+      "stat_market": "receptions",
+      "matched_outcome_name": "T. McMillan",
+      "actual": 5,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "T. McMillan",
+          "market": "receptions",
+          "actual": 5,
+          "path": "research/2026/week15/CIN-CAR/postgame-receiving-kicking.json",
+          "blob_sha": "61ca0c10313d32dcc1751f82ae0f0894e16e9f82",
+          "field": "CAR",
+          "participation": "reception",
+          "raw_row": [
+            "T. McMillan",
+            5,
+            171,
+            56,
+            2,
+            6
+          ],
+          "columns": [
+            "player",
+            "receptions",
+            "yards",
+            "longest",
+            "TD",
+            "targets"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "CIN-CAR",
+      "rank": 4,
+      "original": {
+        "rank": 4,
+        "player": "Chuba Hubbard",
+        "market": "rushing attempts",
+        "side": "over",
+        "threshold": 18.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/CIN-CAR/recovery-checkpoint-05.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "89c42c97791bec7fb1660a6855bc3a183cf0ba2f"
+      },
+      "stat_market": "rushing attempts",
+      "matched_outcome_name": "Chuba Hubbard",
+      "actual": 19,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Chuba Hubbard",
+          "market": "rushing attempts",
+          "actual": 19,
+          "path": "research/2026/week15/CIN-CAR/postgame-results.json",
+          "blob_sha": "834ed0f0da82206385cff1d6f973af3a695b0284",
+          "field": "rushing",
+          "participation": "rushing attempt",
+          "raw_row": [
+            "Chuba Hubbard",
+            19,
+            100,
+            32,
+            2
+          ],
+          "columns": [
+            "player",
+            "attempts",
+            "yards",
+            "longest",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "CIN-CAR",
+      "rank": 5,
+      "original": {
+        "rank": 5,
+        "player": "Bryce Young",
+        "market": "passing attempts",
+        "side": "under",
+        "threshold": 34.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/CIN-CAR/recovery-checkpoint-05.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "89c42c97791bec7fb1660a6855bc3a183cf0ba2f"
+      },
+      "stat_market": "passing attempts",
+      "matched_outcome_name": "Bryce Young",
+      "actual": 31,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Bryce Young",
+          "market": "passing attempts",
+          "actual": 31,
+          "path": "research/2026/week15/CIN-CAR/postgame-results.json",
+          "blob_sha": "834ed0f0da82206385cff1d6f973af3a695b0284",
+          "field": "passing",
+          "participation": "passing attempt",
+          "raw_row": [
+            "Bryce Young",
+            23,
+            31,
+            340,
+            4,
+            0
+          ],
+          "columns": [
+            "player",
+            "completions",
+            "attempts",
+            "yards",
+            "TD",
+            "INT"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "CIN-CAR",
+      "rank": 6,
+      "original": {
+        "rank": 6,
+        "player": "Chuba Hubbard",
+        "market": "rushing yards",
+        "side": "over",
+        "threshold": 83.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/CIN-CAR/recovery-checkpoint-05.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "89c42c97791bec7fb1660a6855bc3a183cf0ba2f"
+      },
+      "stat_market": "rushing yards",
+      "matched_outcome_name": "Chuba Hubbard",
+      "actual": 100,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Chuba Hubbard",
+          "market": "rushing yards",
+          "actual": 100,
+          "path": "research/2026/week15/CIN-CAR/postgame-results.json",
+          "blob_sha": "834ed0f0da82206385cff1d6f973af3a695b0284",
+          "field": "rushing",
+          "participation": "rushing attempt",
+          "raw_row": [
+            "Chuba Hubbard",
+            19,
+            100,
+            32,
+            2
+          ],
+          "columns": [
+            "player",
+            "attempts",
+            "yards",
+            "longest",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "CIN-CAR",
+      "rank": 7,
+      "original": {
+        "rank": 7,
+        "player": "Bryce Young",
+        "market": "interceptions",
+        "side": "under",
+        "threshold": 0.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/CIN-CAR/recovery-checkpoint-05.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "89c42c97791bec7fb1660a6855bc3a183cf0ba2f"
+      },
+      "stat_market": "interceptions",
+      "matched_outcome_name": "Bryce Young",
+      "actual": 0,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Bryce Young",
+          "market": "interceptions",
+          "actual": 0,
+          "path": "research/2026/week15/CIN-CAR/postgame-results.json",
+          "blob_sha": "834ed0f0da82206385cff1d6f973af3a695b0284",
+          "field": "passing",
+          "participation": "passing attempt",
+          "raw_row": [
+            "Bryce Young",
+            23,
+            31,
+            340,
+            4,
+            0
+          ],
+          "columns": [
+            "player",
+            "completions",
+            "attempts",
+            "yards",
+            "TD",
+            "INT"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "CIN-CAR",
+      "rank": 8,
+      "original": {
+        "rank": 8,
+        "player": "Bryce Young",
+        "market": "rushing yards",
+        "side": "under",
+        "threshold": 4.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/CIN-CAR/recovery-checkpoint-05.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "89c42c97791bec7fb1660a6855bc3a183cf0ba2f"
+      },
+      "stat_market": "rushing yards",
+      "matched_outcome_name": "Bryce Young",
+      "actual": 9,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Bryce Young",
+          "market": "rushing yards",
+          "actual": 9,
+          "path": "research/2026/week15/CIN-CAR/postgame-results.json",
+          "blob_sha": "834ed0f0da82206385cff1d6f973af3a695b0284",
+          "field": "rushing",
+          "participation": "rushing attempt",
+          "raw_row": [
+            "Bryce Young",
+            1,
+            9,
+            9,
+            0
+          ],
+          "columns": [
+            "player",
+            "attempts",
+            "yards",
+            "longest",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "CIN-CAR",
+      "rank": 9,
+      "original": {
+        "rank": 9,
+        "player": "Bryce Young",
+        "market": "completions",
+        "side": "over",
+        "threshold": 21.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/CIN-CAR/recovery-checkpoint-05.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "89c42c97791bec7fb1660a6855bc3a183cf0ba2f"
+      },
+      "stat_market": "completions",
+      "matched_outcome_name": "Bryce Young",
+      "actual": 23,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Bryce Young",
+          "market": "completions",
+          "actual": 23,
+          "path": "research/2026/week15/CIN-CAR/postgame-results.json",
+          "blob_sha": "834ed0f0da82206385cff1d6f973af3a695b0284",
+          "field": "passing",
+          "participation": "passing attempt",
+          "raw_row": [
+            "Bryce Young",
+            23,
+            31,
+            340,
+            4,
+            0
+          ],
+          "columns": [
+            "player",
+            "completions",
+            "attempts",
+            "yards",
+            "TD",
+            "INT"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "CIN-CAR",
+      "rank": 10,
+      "original": {
+        "rank": 10,
+        "player": "Tommy Tremble",
+        "market": "receptions",
+        "side": "over",
+        "threshold": 3.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/CIN-CAR/recovery-checkpoint-05.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "89c42c97791bec7fb1660a6855bc3a183cf0ba2f"
+      },
+      "stat_market": "receptions",
+      "matched_outcome_name": "T. Tremble",
+      "actual": 6,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "T. Tremble",
+          "market": "receptions",
+          "actual": 6,
+          "path": "research/2026/week15/CIN-CAR/postgame-receiving-kicking.json",
+          "blob_sha": "61ca0c10313d32dcc1751f82ae0f0894e16e9f82",
+          "field": "CAR",
+          "participation": "reception",
+          "raw_row": [
+            "T. Tremble",
+            6,
+            50,
+            19,
+            1,
+            null
+          ],
+          "columns": [
+            "player",
+            "receptions",
+            "yards",
+            "longest",
+            "TD",
+            "targets"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "CIN-CAR",
+      "rank": 11,
+      "original": {
+        "rank": 11,
+        "player": "Jalen Coker",
+        "market": "longest reception",
+        "side": "over",
+        "threshold": 23.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/CIN-CAR/recovery-checkpoint-05.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "89c42c97791bec7fb1660a6855bc3a183cf0ba2f"
+      },
+      "stat_market": "longest reception",
+      "matched_outcome_name": "J. Coker",
+      "actual": 12,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "J. Coker",
+          "market": "longest reception",
+          "actual": 12,
+          "path": "research/2026/week15/CIN-CAR/postgame-receiving-kicking.json",
+          "blob_sha": "61ca0c10313d32dcc1751f82ae0f0894e16e9f82",
+          "field": "CAR",
+          "participation": "reception",
+          "raw_row": [
+            "J. Coker",
+            3,
+            18,
+            12,
+            0,
+            null
+          ],
+          "columns": [
+            "player",
+            "receptions",
+            "yards",
+            "longest",
+            "TD",
+            "targets"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "CIN-CAR",
+      "rank": 12,
+      "original": {
+        "rank": 12,
+        "player": "Jonathon Brooks",
+        "market": "rushing yards",
+        "side": "over",
+        "threshold": 12.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/CIN-CAR/recovery-checkpoint-05.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "89c42c97791bec7fb1660a6855bc3a183cf0ba2f"
+      },
+      "stat_market": "rushing yards",
+      "matched_outcome_name": "Jonathon Brooks",
+      "actual": 45,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Jonathon Brooks",
+          "market": "rushing yards",
+          "actual": 45,
+          "path": "research/2026/week15/CIN-CAR/postgame-results.json",
+          "blob_sha": "834ed0f0da82206385cff1d6f973af3a695b0284",
+          "field": "rushing",
+          "participation": "rushing attempt",
+          "raw_row": [
+            "Jonathon Brooks",
+            10,
+            45,
+            15,
+            0
+          ],
+          "columns": [
+            "player",
+            "attempts",
+            "yards",
+            "longest",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "MIA-GB",
+      "rank": 1,
+      "original": {
+        "rank": 1,
+        "player": "Golden",
+        "market": "longest reception",
+        "side": "over",
+        "threshold": 29.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/MIA-GB/recovery-ranked-list.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "72b1ae0c771422406919e771844bc8453eba657e"
+      },
+      "stat_market": "longest reception",
+      "matched_outcome_name": "Matthew Golden",
+      "actual": 13,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Matthew Golden",
+          "market": "longest reception",
+          "actual": 13,
+          "path": "research/2026/week15/MIA-GB/postgame-gb-receiving-reconciliation.json",
+          "blob_sha": "9fcc07d210f4ff9596c338ec6615ffe238861a90",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Matthew Golden",
+            5,
+            4,
+            38,
+            13,
+            0
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "receptions",
+            "yards",
+            "longest",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "MIA-GB",
+      "rank": 2,
+      "original": {
+        "rank": 2,
+        "player": "Love",
+        "market": "passing attempts",
+        "side": "under",
+        "threshold": 32.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/MIA-GB/recovery-ranked-list.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "72b1ae0c771422406919e771844bc8453eba657e"
+      },
+      "stat_market": "passing attempts",
+      "matched_outcome_name": "Jordan Love",
+      "actual": 31,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Jordan Love",
+          "market": "passing attempts",
+          "actual": 31,
+          "path": "research/2026/week15/MIA-GB/postgame-qb-rb.json",
+          "blob_sha": "f78fce35e5dc0299b36fddca54d9b1aced3338cd",
+          "field": "passing",
+          "participation": "passing attempt",
+          "raw_row": [
+            "Jordan Love",
+            21,
+            31,
+            215,
+            2,
+            0,
+            24,
+            2
+          ],
+          "columns": [
+            "player",
+            "completions",
+            "attempts",
+            "yards",
+            "TD",
+            "INT",
+            "longest",
+            "sacks_taken"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "MIA-GB",
+      "rank": 3,
+      "original": {
+        "rank": 3,
+        "player": "Jacobs",
+        "market": "receiving yards",
+        "side": "under",
+        "threshold": 18.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/MIA-GB/recovery-ranked-list.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "72b1ae0c771422406919e771844bc8453eba657e"
+      },
+      "stat_market": "receiving yards",
+      "matched_outcome_name": "Josh Jacobs",
+      "actual": 23,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Josh Jacobs",
+          "market": "receiving yards",
+          "actual": 23,
+          "path": "research/2026/week15/MIA-GB/postgame-gb-receiving-reconciliation.json",
+          "blob_sha": "9fcc07d210f4ff9596c338ec6615ffe238861a90",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Josh Jacobs",
+            2,
+            1,
+            23,
+            23,
+            0
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "receptions",
+            "yards",
+            "longest",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "MIA-GB",
+      "rank": 4,
+      "original": {
+        "rank": 4,
+        "player": "Parsons",
+        "market": "sacks",
+        "side": "over",
+        "threshold": 0.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/MIA-GB/recovery-ranked-list.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "72b1ae0c771422406919e771844bc8453eba657e"
+      },
+      "stat_market": "sacks",
+      "matched_outcome_name": "Micah Parsons",
+      "actual": 0,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "held",
+      "issues": [
+        "primary NFL/team defensive game-log fields blank; secondary explicit zero unverified against complete official defense table"
+      ],
+      "observations": [
+        {
+          "name": "Micah Parsons",
+          "market": "sacks",
+          "actual": 0,
+          "path": "research/2026/week15/remaining-holds-reconciliation.json",
+          "blob_sha": "9ba5ea6ec874692fccb5f198130c8a8d83110abe",
+          "field": "named player stat corroboration",
+          "participation": "starter and reported pressure; archived evidence plus explicit secondary sack log",
+          "public_recheck_urls": [
+            "https://www.statmuse.com/nfl/ask/micah-parsons-sacks-game-log",
+            "https://www.packers.com/team/players-roster/micah-parsons/logs/"
+          ],
+          "public_recheck_status": "secondary value, primary game log blank; conflicting completeness hold"
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "MIA-GB",
+      "rank": 5,
+      "original": {
+        "rank": 5,
+        "player": "Willis",
+        "market": "interceptions",
+        "side": "over",
+        "threshold": 0.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/MIA-GB/recovery-ranked-list.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "72b1ae0c771422406919e771844bc8453eba657e"
+      },
+      "stat_market": "interceptions",
+      "matched_outcome_name": "Malik Willis",
+      "actual": 0,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Malik Willis",
+          "market": "interceptions",
+          "actual": 0,
+          "path": "research/2026/week15/MIA-GB/postgame-qb-rb.json",
+          "blob_sha": "f78fce35e5dc0299b36fddca54d9b1aced3338cd",
+          "field": "passing",
+          "participation": "passing attempt",
+          "raw_row": [
+            "Malik Willis",
+            9,
+            15,
+            110,
+            1,
+            0,
+            38,
+            4
+          ],
+          "columns": [
+            "player",
+            "completions",
+            "attempts",
+            "yards",
+            "TD",
+            "INT",
+            "longest",
+            "sacks_taken"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "MIA-GB",
+      "rank": 6,
+      "original": {
+        "rank": 6,
+        "player": "Van Ness",
+        "market": "sacks",
+        "side": "under",
+        "threshold": 0.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/MIA-GB/recovery-ranked-list.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "72b1ae0c771422406919e771844bc8453eba657e"
+      },
+      "stat_market": "sacks",
+      "matched_outcome_name": "Lukas Van Ness",
+      "actual": 2,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Lukas Van Ness",
+          "market": "sacks",
+          "actual": 2,
+          "path": "research/2026/week15/MIA-GB/postgame-final-reconciliation.json",
+          "blob_sha": "efb1e48314fb58456ddd34ac4567e2e633beb5c5",
+          "field": "named player stat corroboration",
+          "participation": "two sacks",
+          "public_recheck_urls": [],
+          "public_recheck_status": "archive only"
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "MIA-GB",
+      "rank": 7,
+      "original": {
+        "rank": 7,
+        "player": "Watson",
+        "market": "anytime TD",
+        "side": "yes",
+        "threshold": null
+      },
+      "selection_source": {
+        "path": "research/2026/week15/MIA-GB/recovery-ranked-list.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "72b1ae0c771422406919e771844bc8453eba657e"
+      },
+      "stat_market": "anytime TD",
+      "matched_outcome_name": "Christian Watson",
+      "actual": 1,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Christian Watson",
+          "market": "anytime TD",
+          "actual": 1,
+          "path": "research/2026/week15/MIA-GB/postgame-gb-receiving-reconciliation.json",
+          "blob_sha": "9fcc07d210f4ff9596c338ec6615ffe238861a90",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Christian Watson",
+            11,
+            6,
+            56,
+            14,
+            1
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "receptions",
+            "yards",
+            "longest",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "MIA-GB",
+      "rank": 8,
+      "original": {
+        "rank": 8,
+        "player": "Jacobs",
+        "market": "longest rush",
+        "side": "under",
+        "threshold": 15.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/MIA-GB/recovery-ranked-list.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "72b1ae0c771422406919e771844bc8453eba657e"
+      },
+      "stat_market": "longest rush",
+      "matched_outcome_name": "Josh Jacobs",
+      "actual": 20,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Josh Jacobs",
+          "market": "longest rush",
+          "actual": 20,
+          "path": "research/2026/week15/MIA-GB/postgame-qb-rb.json",
+          "blob_sha": "f78fce35e5dc0299b36fddca54d9b1aced3338cd",
+          "field": "rushing",
+          "participation": "rushing attempt",
+          "raw_row": [
+            "Josh Jacobs",
+            22,
+            82,
+            20,
+            1
+          ],
+          "columns": [
+            "player",
+            "attempts",
+            "yards",
+            "longest",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "MIA-GB",
+      "rank": 9,
+      "original": {
+        "rank": 9,
+        "player": "Smack",
+        "market": "field goals made",
+        "side": "over",
+        "threshold": 1.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/MIA-GB/recovery-ranked-list.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "72b1ae0c771422406919e771844bc8453eba657e"
+      },
+      "stat_market": "field goals made",
+      "matched_outcome_name": "Trey Smack",
+      "actual": 0,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Trey Smack",
+          "market": "field goals made",
+          "actual": 0,
+          "path": "research/2026/week15/MIA-GB/postgame-receiving-defense-weather.json",
+          "blob_sha": "02a64d1a49c4ceccb3261a87e646d0805535dce9",
+          "field": "named player stat corroboration",
+          "participation": "4 PAT attempts",
+          "public_recheck_urls": [
+            "https://www.nfl.com/players/trey-smack/stats/logs/"
+          ],
+          "public_recheck_status": "retrieved public search excerpts corroborate archive"
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "MIA-GB",
+      "rank": 10,
+      "original": {
+        "rank": 10,
+        "player": "Carlson",
+        "market": "field goals made",
+        "side": "over",
+        "threshold": 1.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/MIA-GB/recovery-ranked-list.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "72b1ae0c771422406919e771844bc8453eba657e"
+      },
+      "stat_market": "field goals made",
+      "matched_outcome_name": "Daniel Carlson",
+      "actual": 0,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Daniel Carlson",
+          "market": "field goals made",
+          "actual": 0,
+          "path": "research/2026/week15/MIA-GB/postgame-receiving-defense-weather.json",
+          "blob_sha": "02a64d1a49c4ceccb3261a87e646d0805535dce9",
+          "field": "named player stat corroboration",
+          "participation": "1 PAT attempt",
+          "public_recheck_urls": [
+            "https://www.nfl.com/players/daniel-carlson/stats/logs/2026/"
+          ],
+          "public_recheck_status": "retrieved public search excerpts corroborate archive"
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "MIA-GB",
+      "rank": 11,
+      "original": {
+        "rank": 11,
+        "player": "Love",
+        "market": "interceptions",
+        "side": "over",
+        "threshold": 0.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/MIA-GB/recovery-ranked-list.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "72b1ae0c771422406919e771844bc8453eba657e"
+      },
+      "stat_market": "interceptions",
+      "matched_outcome_name": "Jordan Love",
+      "actual": 0,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "held",
+      "issues": [
+        "conflicting later under direction; original rank reports over"
+      ],
+      "observations": [
+        {
+          "name": "Jordan Love",
+          "market": "interceptions",
+          "actual": 0,
+          "path": "research/2026/week15/MIA-GB/postgame-qb-rb.json",
+          "blob_sha": "f78fce35e5dc0299b36fddca54d9b1aced3338cd",
+          "field": "passing",
+          "participation": "passing attempt",
+          "raw_row": [
+            "Jordan Love",
+            21,
+            31,
+            215,
+            2,
+            0,
+            24,
+            2
+          ],
+          "columns": [
+            "player",
+            "completions",
+            "attempts",
+            "yards",
+            "TD",
+            "INT",
+            "longest",
+            "sacks_taken"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "MIA-GB",
+      "rank": 12,
+      "original": {
+        "rank": 12,
+        "player": "Robinson",
+        "market": "sacks",
+        "side": "over",
+        "threshold": 0.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/MIA-GB/recovery-ranked-list.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "72b1ae0c771422406919e771844bc8453eba657e"
+      },
+      "stat_market": "sacks",
+      "matched_outcome_name": "Chop Robinson",
+      "actual": 0,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Chop Robinson",
+          "market": "sacks",
+          "actual": 0,
+          "path": "research/2026/week15/sack-holds-reconciliation.json",
+          "blob_sha": "4dd25756d6cc1c2891fe101e51ac4c24df903c50",
+          "field": "named player stat corroboration",
+          "participation": "5 reported total tackles",
+          "public_recheck_urls": [
+            "https://www.nfl.com/players/chop-robinson/stats/logs/2026/"
+          ],
+          "public_recheck_status": "retrieved public search excerpts corroborate archive"
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "JAX-HOU",
+      "rank": 1,
+      "original": {
+        "rank": 1,
+        "player": "Meyers",
+        "market": "receiving yards",
+        "side": "over",
+        "threshold": 29.5,
+        "hit_rate": "5/5"
+      },
+      "selection_source": {
+        "path": "research/2026/week15/JAX-HOU/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "ad51b885db9f78ea6b234d5c3f857df29ce8a9d6"
+      },
+      "stat_market": "receiving yards",
+      "matched_outcome_name": "Jakobi Meyers",
+      "actual": 0,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Jakobi Meyers",
+          "market": "receiving yards",
+          "actual": 0,
+          "path": "research/2026/week15/JAX-HOU/postgame-receiving-kicking.json",
+          "blob_sha": "7a01b0aa0413cbbe6e490f7cac434e17abca0c46",
+          "field": "JAX",
+          "participation": "target",
+          "raw_row": [
+            "Jakobi Meyers",
+            5,
+            0,
+            0,
+            null,
+            0
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "receptions",
+            "yards",
+            "longest",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "JAX-HOU",
+      "rank": 2,
+      "original": {
+        "rank": 2,
+        "player": "Cameron",
+        "market": null,
+        "side": "over",
+        "threshold": 12.5,
+        "hit_rate": "5/5"
+      },
+      "selection_source": {
+        "path": "research/2026/week15/JAX-HOU/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "ad51b885db9f78ea6b234d5c3f857df29ce8a9d6"
+      },
+      "stat_market": "receiving yards (hypothetical only)",
+      "matched_outcome_name": "Josh Cameron",
+      "actual": 25,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "held",
+      "issues": [
+        "original market absent; receiving yards is a scenario only"
+      ],
+      "observations": [
+        {
+          "name": "Josh Cameron",
+          "market": "receiving yards",
+          "actual": 25,
+          "path": "research/2026/week15/JAX-HOU/postgame-receiving-kicking.json",
+          "blob_sha": "7a01b0aa0413cbbe6e490f7cac434e17abca0c46",
+          "field": "JAX",
+          "participation": "reception",
+          "raw_row": [
+            "Josh Cameron",
+            2,
+            2,
+            25,
+            16,
+            0
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "receptions",
+            "yards",
+            "longest",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "JAX-HOU",
+      "rank": 3,
+      "original": {
+        "rank": 3,
+        "player": "Tank Dell",
+        "market": "receptions",
+        "side": "over",
+        "threshold": 2.5,
+        "hit_rate": "5/5"
+      },
+      "selection_source": {
+        "path": "research/2026/week15/JAX-HOU/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "ad51b885db9f78ea6b234d5c3f857df29ce8a9d6"
+      },
+      "stat_market": "receptions",
+      "matched_outcome_name": "Tank Dell",
+      "actual": 5,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Tank Dell",
+          "market": "receptions",
+          "actual": 5,
+          "path": "research/2026/week15/JAX-HOU/postgame-receiving-kicking.json",
+          "blob_sha": "7a01b0aa0413cbbe6e490f7cac434e17abca0c46",
+          "field": "HOU",
+          "participation": "reception",
+          "raw_row": [
+            "Tank Dell",
+            7,
+            5,
+            68,
+            24,
+            0
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "receptions",
+            "yards",
+            "longest",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "JAX-HOU",
+      "rank": 4,
+      "original": {
+        "rank": 4,
+        "player": "Nico Collins",
+        "market": null,
+        "side": "over",
+        "threshold": 63.5,
+        "hit_rate": "4/5"
+      },
+      "selection_source": {
+        "path": "research/2026/week15/JAX-HOU/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "ad51b885db9f78ea6b234d5c3f857df29ce8a9d6"
+      },
+      "stat_market": "receiving yards (hypothetical only)",
+      "matched_outcome_name": "Nico Collins",
+      "actual": 37,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "held",
+      "issues": [
+        "original market absent; receiving yards is a scenario only"
+      ],
+      "observations": [
+        {
+          "name": "Nico Collins",
+          "market": "receiving yards",
+          "actual": 37,
+          "path": "research/2026/week15/JAX-HOU/postgame-receiving-kicking.json",
+          "blob_sha": "7a01b0aa0413cbbe6e490f7cac434e17abca0c46",
+          "field": "HOU",
+          "participation": "reception",
+          "raw_row": [
+            "Nico Collins",
+            7,
+            5,
+            37,
+            14,
+            0
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "receptions",
+            "yards",
+            "longest",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "JAX-HOU",
+      "rank": 5,
+      "original": {
+        "rank": 5,
+        "player": "Brian Thomas",
+        "market": null,
+        "side": "under",
+        "threshold": 19.5,
+        "hit_rate": "4/5"
+      },
+      "selection_source": {
+        "path": "research/2026/week15/JAX-HOU/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "ad51b885db9f78ea6b234d5c3f857df29ce8a9d6"
+      },
+      "stat_market": "receiving yards (hypothetical only)",
+      "matched_outcome_name": "Brian Thomas Jr.",
+      "actual": 0,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "held",
+      "issues": [
+        "original market absent; receiving yards is a scenario only"
+      ],
+      "observations": [
+        {
+          "name": "Brian Thomas Jr.",
+          "market": "receiving yards",
+          "actual": 0,
+          "path": "research/2026/week15/JAX-HOU/postgame-receiving-kicking.json",
+          "blob_sha": "7a01b0aa0413cbbe6e490f7cac434e17abca0c46",
+          "field": "JAX",
+          "participation": "target",
+          "raw_row": [
+            "Brian Thomas Jr.",
+            2,
+            0,
+            0,
+            null,
+            0
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "receptions",
+            "yards",
+            "longest",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "JAX-HOU",
+      "rank": 6,
+      "original": {
+        "rank": 6,
+        "player": "Tank Dell",
+        "market": null,
+        "side": "under",
+        "threshold": 31.5,
+        "hit_rate": "4/5"
+      },
+      "selection_source": {
+        "path": "research/2026/week15/JAX-HOU/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "ad51b885db9f78ea6b234d5c3f857df29ce8a9d6"
+      },
+      "stat_market": "receiving yards (hypothetical only)",
+      "matched_outcome_name": "Tank Dell",
+      "actual": 68,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "held",
+      "issues": [
+        "original market absent; receiving yards is a scenario only"
+      ],
+      "observations": [
+        {
+          "name": "Tank Dell",
+          "market": "receiving yards",
+          "actual": 68,
+          "path": "research/2026/week15/JAX-HOU/postgame-receiving-kicking.json",
+          "blob_sha": "7a01b0aa0413cbbe6e490f7cac434e17abca0c46",
+          "field": "HOU",
+          "participation": "reception",
+          "raw_row": [
+            "Tank Dell",
+            7,
+            5,
+            68,
+            24,
+            0
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "receptions",
+            "yards",
+            "longest",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "JAX-HOU",
+      "rank": 7,
+      "original": {
+        "rank": 7,
+        "player": "Strange",
+        "market": null,
+        "side": "under",
+        "threshold": 23.5,
+        "hit_rate": "4/5"
+      },
+      "selection_source": {
+        "path": "research/2026/week15/JAX-HOU/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "ad51b885db9f78ea6b234d5c3f857df29ce8a9d6"
+      },
+      "stat_market": "receiving yards (hypothetical only)",
+      "matched_outcome_name": "Brenton Strange",
+      "actual": 20,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "held",
+      "issues": [
+        "original market absent; receiving yards is a scenario only"
+      ],
+      "observations": [
+        {
+          "name": "Brenton Strange",
+          "market": "receiving yards",
+          "actual": 20,
+          "path": "research/2026/week15/JAX-HOU/postgame-receiving-kicking.json",
+          "blob_sha": "7a01b0aa0413cbbe6e490f7cac434e17abca0c46",
+          "field": "JAX",
+          "participation": "reception",
+          "raw_row": [
+            "Brenton Strange",
+            2,
+            2,
+            20,
+            10,
+            0
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "receptions",
+            "yards",
+            "longest",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "JAX-HOU",
+      "rank": 8,
+      "original": {
+        "rank": 8,
+        "player": "Cam Little",
+        "market": "field goals made",
+        "side": "over",
+        "threshold": 1.5,
+        "hit_rate": "4/5"
+      },
+      "selection_source": {
+        "path": "research/2026/week15/JAX-HOU/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "ad51b885db9f78ea6b234d5c3f857df29ce8a9d6"
+      },
+      "stat_market": "field goals made",
+      "matched_outcome_name": "Cam Little",
+      "actual": 3,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Cam Little",
+          "market": "field goals made",
+          "actual": 3,
+          "path": "research/2026/week15/JAX-HOU/postgame-receiving-kicking.json",
+          "blob_sha": "7a01b0aa0413cbbe6e490f7cac434e17abca0c46",
+          "field": "kicking.Cam_Little",
+          "participation": "3 field goal attempts"
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "JAX-HOU",
+      "rank": 9,
+      "original": {
+        "rank": 9,
+        "player": "Travon Walker",
+        "market": "sacks",
+        "side": "under",
+        "threshold": 0.5,
+        "hit_rate": "4/5"
+      },
+      "selection_source": {
+        "path": "research/2026/week15/JAX-HOU/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "ad51b885db9f78ea6b234d5c3f857df29ce8a9d6"
+      },
+      "stat_market": "sacks",
+      "matched_outcome_name": "Travon Walker",
+      "actual": 0,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Travon Walker",
+          "market": "sacks",
+          "actual": 0,
+          "path": "research/2026/week15/JAX-HOU/postgame-defensive-verification.json",
+          "blob_sha": "12df31fd11575f33615264b4d17afce3af18f6dd",
+          "field": "named player stat corroboration",
+          "participation": "one tackle",
+          "public_recheck_urls": [
+            "https://www.nfl.com/players/travon-walker/stats/logs/2026/",
+            "https://www.jaguars.com/team/players-roster/travon-walker/logs/2026/reg/"
+          ],
+          "public_recheck_status": "retrieved public search excerpts corroborate archive"
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "JAX-HOU",
+      "rank": 10,
+      "original": {
+        "rank": 10,
+        "player": "Stroud",
+        "market": "passing attempts",
+        "side": "over",
+        "threshold": 35.5,
+        "hit_rate": "4/5"
+      },
+      "selection_source": {
+        "path": "research/2026/week15/JAX-HOU/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "ad51b885db9f78ea6b234d5c3f857df29ce8a9d6"
+      },
+      "stat_market": "passing attempts",
+      "matched_outcome_name": "CJ Stroud",
+      "actual": 45,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "CJ Stroud",
+          "market": "passing attempts",
+          "actual": 45,
+          "path": "research/2026/week15/JAX-HOU/postgame-qb-rb.json",
+          "blob_sha": "7d61e61bad356875e83e81a8638448e5b5ededf6",
+          "field": "passing",
+          "participation": "passing attempt",
+          "raw_row": [
+            "CJ Stroud",
+            27,
+            45,
+            235,
+            1,
+            2,
+            27,
+            2
+          ],
+          "columns": [
+            "player",
+            "completions",
+            "attempts",
+            "yards",
+            "TD",
+            "INT",
+            "longest",
+            "sacks"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "JAX-HOU",
+      "rank": 11,
+      "original": {
+        "rank": 11,
+        "player": "Stroud",
+        "market": "interceptions",
+        "side": "over",
+        "threshold": 0.5,
+        "hit_rate": "4/5"
+      },
+      "selection_source": {
+        "path": "research/2026/week15/JAX-HOU/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "ad51b885db9f78ea6b234d5c3f857df29ce8a9d6"
+      },
+      "stat_market": "interceptions",
+      "matched_outcome_name": "CJ Stroud",
+      "actual": 2,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "CJ Stroud",
+          "market": "interceptions",
+          "actual": 2,
+          "path": "research/2026/week15/JAX-HOU/postgame-qb-rb.json",
+          "blob_sha": "7d61e61bad356875e83e81a8638448e5b5ededf6",
+          "field": "passing",
+          "participation": "passing attempt",
+          "raw_row": [
+            "CJ Stroud",
+            27,
+            45,
+            235,
+            1,
+            2,
+            27,
+            2
+          ],
+          "columns": [
+            "player",
+            "completions",
+            "attempts",
+            "yards",
+            "TD",
+            "INT",
+            "longest",
+            "sacks"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "JAX-HOU",
+      "rank": 12,
+      "original": {
+        "rank": 12,
+        "player": "Tuten",
+        "market": "receiving yards",
+        "side": "over",
+        "threshold": 11.5,
+        "hit_rate": null
+      },
+      "selection_source": {
+        "path": "research/2026/week15/JAX-HOU/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "ad51b885db9f78ea6b234d5c3f857df29ce8a9d6"
+      },
+      "stat_market": "receiving yards",
+      "matched_outcome_name": "Bhayshul Tuten",
+      "actual": -1,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Bhayshul Tuten",
+          "market": "receiving yards",
+          "actual": -1,
+          "path": "research/2026/week15/JAX-HOU/postgame-receiving-kicking.json",
+          "blob_sha": "7a01b0aa0413cbbe6e490f7cac434e17abca0c46",
+          "field": "JAX",
+          "participation": "reception",
+          "raw_row": [
+            "Bhayshul Tuten",
+            2,
+            1,
+            -1,
+            -1,
+            0
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "receptions",
+            "yards",
+            "longest",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "BAL-PIT",
+      "rank": 1,
+      "original": {
+        "rank": 1,
+        "player": "DK Metcalf",
+        "market": "receptions",
+        "side": "under",
+        "threshold": 4.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/BAL-PIT/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "a6df4a0d3594eea3ce43e9001b703033da600b38"
+      },
+      "stat_market": "receptions",
+      "matched_outcome_name": "Metcalf",
+      "actual": 6,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Metcalf",
+          "market": "receptions",
+          "actual": 6,
+          "path": "research/2026/week15/BAL-PIT/postgame-reconciliation.json",
+          "blob_sha": "e3de578f8d1646ab244f44089ea0964a67a4b6cb",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Metcalf",
+            7,
+            6,
+            67,
+            18
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "rec",
+            "yards",
+            "long"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "BAL-PIT",
+      "rank": 2,
+      "original": {
+        "rank": 2,
+        "player": "Jaylen Warren",
+        "market": "rushing yards",
+        "side": "under",
+        "threshold": 68.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/BAL-PIT/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "a6df4a0d3594eea3ce43e9001b703033da600b38"
+      },
+      "stat_market": "rushing yards",
+      "matched_outcome_name": "Jaylen Warren",
+      "actual": 19,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Jaylen Warren",
+          "market": "rushing yards",
+          "actual": 19,
+          "path": "research/2026/week15/BAL-PIT/postgame-rushing-correction.json",
+          "blob_sha": "2e373eb51479adca4794b0d25479b955bb30b16c",
+          "field": "rushing",
+          "participation": "rushing attempt",
+          "raw_row": [
+            "Jaylen Warren",
+            13,
+            19,
+            8
+          ],
+          "columns": [
+            "player",
+            "att",
+            "yards",
+            "long"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "BAL-PIT",
+      "rank": 3,
+      "original": {
+        "rank": 3,
+        "player": "Mark Andrews",
+        "market": "receiving yards",
+        "side": "under",
+        "threshold": 29.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/BAL-PIT/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "a6df4a0d3594eea3ce43e9001b703033da600b38"
+      },
+      "stat_market": "receiving yards",
+      "matched_outcome_name": "Andrews",
+      "actual": 23,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Andrews",
+          "market": "receiving yards",
+          "actual": 23,
+          "path": "research/2026/week15/BAL-PIT/postgame-reconciliation.json",
+          "blob_sha": "e3de578f8d1646ab244f44089ea0964a67a4b6cb",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Andrews",
+            4,
+            3,
+            23,
+            12
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "rec",
+            "yards",
+            "long"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "BAL-PIT",
+      "rank": 4,
+      "original": {
+        "rank": 4,
+        "player": "Rashod Bateman",
+        "market": "receptions",
+        "side": "under",
+        "threshold": 3.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/BAL-PIT/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "a6df4a0d3594eea3ce43e9001b703033da600b38"
+      },
+      "stat_market": "receptions",
+      "matched_outcome_name": "Bateman",
+      "actual": 0,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Bateman",
+          "market": "receptions",
+          "actual": 0,
+          "path": "research/2026/week15/BAL-PIT/postgame-reconciliation.json",
+          "blob_sha": "e3de578f8d1646ab244f44089ea0964a67a4b6cb",
+          "field": "receiving",
+          "participation": "target",
+          "raw_row": [
+            "Bateman",
+            2,
+            0,
+            0,
+            null
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "rec",
+            "yards",
+            "long"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "BAL-PIT",
+      "rank": 5,
+      "original": {
+        "rank": 5,
+        "player": "Zay Flowers",
+        "market": "receiving yards",
+        "side": "over",
+        "threshold": 69.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/BAL-PIT/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "a6df4a0d3594eea3ce43e9001b703033da600b38"
+      },
+      "stat_market": "receiving yards",
+      "matched_outcome_name": "Flowers",
+      "actual": 44,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Flowers",
+          "market": "receiving yards",
+          "actual": 44,
+          "path": "research/2026/week15/BAL-PIT/postgame-reconciliation.json",
+          "blob_sha": "e3de578f8d1646ab244f44089ea0964a67a4b6cb",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Flowers",
+            10,
+            6,
+            44,
+            15
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "rec",
+            "yards",
+            "long"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "BAL-PIT",
+      "rank": 6,
+      "original": {
+        "rank": 6,
+        "player": "Pat Freiermuth",
+        "market": "receiving yards",
+        "side": "over",
+        "threshold": 24.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/BAL-PIT/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "a6df4a0d3594eea3ce43e9001b703033da600b38"
+      },
+      "stat_market": "receiving yards",
+      "matched_outcome_name": "Freiermuth",
+      "actual": 42,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Freiermuth",
+          "market": "receiving yards",
+          "actual": 42,
+          "path": "research/2026/week15/BAL-PIT/postgame-reconciliation.json",
+          "blob_sha": "e3de578f8d1646ab244f44089ea0964a67a4b6cb",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Freiermuth",
+            5,
+            5,
+            42,
+            16
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "rec",
+            "yards",
+            "long"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "BAL-PIT",
+      "rank": 7,
+      "original": {
+        "rank": 7,
+        "player": "Justice Hill",
+        "market": "receptions",
+        "side": "over",
+        "threshold": 2.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/BAL-PIT/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "a6df4a0d3594eea3ce43e9001b703033da600b38"
+      },
+      "stat_market": "receptions",
+      "matched_outcome_name": "Hill",
+      "actual": 6,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Hill",
+          "market": "receptions",
+          "actual": 6,
+          "path": "research/2026/week15/BAL-PIT/postgame-reconciliation.json",
+          "blob_sha": "e3de578f8d1646ab244f44089ea0964a67a4b6cb",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Hill",
+            7,
+            6,
+            39,
+            12
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "rec",
+            "yards",
+            "long"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "BAL-PIT",
+      "rank": 8,
+      "original": {
+        "rank": 8,
+        "player": "Jacoby Brissett",
+        "market": "interceptions",
+        "side": "over",
+        "threshold": 0.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/BAL-PIT/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "a6df4a0d3594eea3ce43e9001b703033da600b38"
+      },
+      "stat_market": "interceptions",
+      "matched_outcome_name": "Brissett",
+      "actual": 1,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Brissett",
+          "market": "interceptions",
+          "actual": 1,
+          "path": "research/2026/week15/BAL-PIT/postgame-reconciliation.json",
+          "blob_sha": "e3de578f8d1646ab244f44089ea0964a67a4b6cb",
+          "field": "passing",
+          "participation": "passing attempt",
+          "raw_row": [
+            "Brissett",
+            23,
+            37,
+            181,
+            0,
+            1
+          ],
+          "columns": [
+            "player",
+            "comp",
+            "att",
+            "yards",
+            "TD",
+            "INT"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "BAL-PIT",
+      "rank": 9,
+      "original": {
+        "rank": 9,
+        "player": "Rico Dowdle",
+        "market": "rushing yards",
+        "side": "under",
+        "threshold": 28.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/BAL-PIT/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "a6df4a0d3594eea3ce43e9001b703033da600b38"
+      },
+      "stat_market": "rushing yards",
+      "matched_outcome_name": "Rico Dowdle",
+      "actual": 38,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Rico Dowdle",
+          "market": "rushing yards",
+          "actual": 38,
+          "path": "research/2026/week15/BAL-PIT/postgame-rushing-correction.json",
+          "blob_sha": "2e373eb51479adca4794b0d25479b955bb30b16c",
+          "field": "rushing",
+          "participation": "rushing attempt",
+          "raw_row": [
+            "Rico Dowdle",
+            12,
+            38,
+            8
+          ],
+          "columns": [
+            "player",
+            "att",
+            "yards",
+            "long"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "BAL-PIT",
+      "rank": 10,
+      "original": {
+        "rank": 10,
+        "player": "Germie Bernard",
+        "market": "receptions",
+        "side": "under",
+        "threshold": 3.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/BAL-PIT/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "a6df4a0d3594eea3ce43e9001b703033da600b38"
+      },
+      "stat_market": "receptions",
+      "matched_outcome_name": "Bernard",
+      "actual": 6,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Bernard",
+          "market": "receptions",
+          "actual": 6,
+          "path": "research/2026/week15/BAL-PIT/postgame-reconciliation.json",
+          "blob_sha": "e3de578f8d1646ab244f44089ea0964a67a4b6cb",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Bernard",
+            9,
+            6,
+            46,
+            13
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "rec",
+            "yards",
+            "long"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "BAL-PIT",
+      "rank": 11,
+      "original": {
+        "rank": 11,
+        "player": "DK Metcalf",
+        "market": "receiving yards",
+        "side": "over",
+        "threshold": 49.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/BAL-PIT/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "a6df4a0d3594eea3ce43e9001b703033da600b38"
+      },
+      "stat_market": "receiving yards",
+      "matched_outcome_name": "Metcalf",
+      "actual": 67,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Metcalf",
+          "market": "receiving yards",
+          "actual": 67,
+          "path": "research/2026/week15/BAL-PIT/postgame-reconciliation.json",
+          "blob_sha": "e3de578f8d1646ab244f44089ea0964a67a4b6cb",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Metcalf",
+            7,
+            6,
+            67,
+            18
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "rec",
+            "yards",
+            "long"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "BAL-PIT",
+      "rank": 12,
+      "original": {
+        "rank": 12,
+        "player": "Derrick Henry",
+        "market": "longest rush",
+        "side": "under",
+        "threshold": 14.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/BAL-PIT/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "a6df4a0d3594eea3ce43e9001b703033da600b38"
+      },
+      "stat_market": "longest rush",
+      "matched_outcome_name": "Derrick Henry",
+      "actual": 12,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Derrick Henry",
+          "market": "longest rush",
+          "actual": 12,
+          "path": "research/2026/week15/BAL-PIT/postgame-rushing-correction.json",
+          "blob_sha": "2e373eb51479adca4794b0d25479b955bb30b16c",
+          "field": "rushing",
+          "participation": "rushing attempt",
+          "raw_row": [
+            "Derrick Henry",
+            10,
+            40,
+            12
+          ],
+          "columns": [
+            "player",
+            "att",
+            "yards",
+            "long"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "NO-TB",
+      "rank": 1,
+      "original": {
+        "rank": 1,
+        "player": "Baker Mayfield",
+        "market": "passing yards",
+        "side": "over",
+        "threshold": 227.5,
+        "recorded_american_odds": -115
+      },
+      "selection_source": {
+        "path": "research/2026/week15/NO-TB/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "81847df904488b2695cd10f543c7a030b906c4a9"
+      },
+      "stat_market": "passing yards",
+      "matched_outcome_name": "Mayfield",
+      "actual": 167,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Mayfield",
+          "market": "passing yards",
+          "actual": 167,
+          "path": "research/2026/week15/NO-TB/postgame-reconciliation.json",
+          "blob_sha": "eb037d96fc82fd58a67bd306c60ed447a0e1ecec",
+          "field": "passing",
+          "participation": "passing attempt",
+          "raw_row": [
+            "Mayfield",
+            17,
+            34,
+            167,
+            0,
+            2,
+            19,
+            3
+          ],
+          "columns": [
+            "player",
+            "comp",
+            "att",
+            "yd",
+            "TD",
+            "INT",
+            "long",
+            "sacks"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "NO-TB",
+      "rank": 2,
+      "original": {
+        "rank": 2,
+        "player": "Tyson",
+        "market": "receptions",
+        "side": "under",
+        "threshold": 3.5,
+        "recorded_american_odds": -133
+      },
+      "selection_source": {
+        "path": "research/2026/week15/NO-TB/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "81847df904488b2695cd10f543c7a030b906c4a9"
+      },
+      "stat_market": "receptions",
+      "matched_outcome_name": "Tyson",
+      "actual": 4,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Tyson",
+          "market": "receptions",
+          "actual": 4,
+          "path": "research/2026/week15/NO-TB/postgame-reconciliation.json",
+          "blob_sha": "eb037d96fc82fd58a67bd306c60ed447a0e1ecec",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Tyson",
+            4,
+            38,
+            25,
+            0
+          ],
+          "columns": [
+            "player",
+            "rec",
+            "yd",
+            "long",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "NO-TB",
+      "rank": 3,
+      "original": {
+        "rank": 3,
+        "player": "Chris Godwin",
+        "market": "receptions",
+        "side": "over",
+        "threshold": 2.5,
+        "recorded_american_odds": -139
+      },
+      "selection_source": {
+        "path": "research/2026/week15/NO-TB/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "81847df904488b2695cd10f543c7a030b906c4a9"
+      },
+      "stat_market": "receptions",
+      "matched_outcome_name": "Chris Godwin",
+      "actual": 0,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Chris Godwin",
+          "market": "receptions",
+          "actual": 0,
+          "path": "research/2026/week15/remaining-holds-reconciliation.json",
+          "blob_sha": "9ba5ea6ec874692fccb5f198130c8a8d83110abe",
+          "field": "named player stat corroboration",
+          "participation": "1 target and 11 snaps reported",
+          "public_recheck_urls": [
+            "https://www.nfl.com/players/chris-godwin/stats/logs/",
+            "https://www.rotowire.com/football/headlines/chris-godwin-news-catchless-in-week-15-654458",
+            "https://www.footballguys.com/player/Chris%2BGodwin/GodwCh00"
+          ],
+          "public_recheck_status": "retrieved public search excerpts corroborate archive"
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "NO-TB",
+      "rank": 4,
+      "original": {
+        "rank": 4,
+        "player": "Chris Olave",
+        "market": "receiving yards",
+        "side": "over",
+        "threshold": 69.5,
+        "recorded_american_odds": -115
+      },
+      "selection_source": {
+        "path": "research/2026/week15/NO-TB/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "81847df904488b2695cd10f543c7a030b906c4a9"
+      },
+      "stat_market": "receiving yards",
+      "matched_outcome_name": "Olave",
+      "actual": 104,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "held",
+      "issues": [
+        "conflicting later under direction; original rank reports over"
+      ],
+      "observations": [
+        {
+          "name": "Olave",
+          "market": "receiving yards",
+          "actual": 104,
+          "path": "research/2026/week15/NO-TB/postgame-reconciliation.json",
+          "blob_sha": "eb037d96fc82fd58a67bd306c60ed447a0e1ecec",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Olave",
+            3,
+            104,
+            65,
+            1
+          ],
+          "columns": [
+            "player",
+            "rec",
+            "yd",
+            "long",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "NO-TB",
+      "rank": 5,
+      "original": {
+        "rank": 5,
+        "player": "Travis Etienne",
+        "market": "receptions",
+        "side": "over",
+        "threshold": 1.5,
+        "recorded_american_odds": -182
+      },
+      "selection_source": {
+        "path": "research/2026/week15/NO-TB/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "81847df904488b2695cd10f543c7a030b906c4a9"
+      },
+      "stat_market": "receptions",
+      "matched_outcome_name": "Etienne",
+      "actual": 3,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Etienne",
+          "market": "receptions",
+          "actual": 3,
+          "path": "research/2026/week15/NO-TB/postgame-reconciliation.json",
+          "blob_sha": "eb037d96fc82fd58a67bd306c60ed447a0e1ecec",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Etienne",
+            3,
+            8,
+            4,
+            0
+          ],
+          "columns": [
+            "player",
+            "rec",
+            "yd",
+            "long",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "NO-TB",
+      "rank": 6,
+      "original": {
+        "rank": 6,
+        "player": "Audric Estime",
+        "market": "receptions",
+        "side": "under",
+        "threshold": 0.5,
+        "recorded_american_odds": -123
+      },
+      "selection_source": {
+        "path": "research/2026/week15/NO-TB/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "81847df904488b2695cd10f543c7a030b906c4a9"
+      },
+      "stat_market": "receptions",
+      "matched_outcome_name": "Estime",
+      "actual": 2,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Estime",
+          "market": "receptions",
+          "actual": 2,
+          "path": "research/2026/week15/NO-TB/postgame-reconciliation.json",
+          "blob_sha": "eb037d96fc82fd58a67bd306c60ed447a0e1ecec",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Estime",
+            2,
+            16,
+            11,
+            0
+          ],
+          "columns": [
+            "player",
+            "rec",
+            "yd",
+            "long",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "NO-TB",
+      "rank": 7,
+      "original": {
+        "rank": 7,
+        "player": "Emeka Egbuka",
+        "market": "receiving yards",
+        "side": "under",
+        "threshold": 46.5,
+        "recorded_american_odds": -125
+      },
+      "selection_source": {
+        "path": "research/2026/week15/NO-TB/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "81847df904488b2695cd10f543c7a030b906c4a9"
+      },
+      "stat_market": "receiving yards",
+      "matched_outcome_name": "Egbuka",
+      "actual": 21,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Egbuka",
+          "market": "receiving yards",
+          "actual": 21,
+          "path": "research/2026/week15/NO-TB/postgame-reconciliation.json",
+          "blob_sha": "eb037d96fc82fd58a67bd306c60ed447a0e1ecec",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Egbuka",
+            2,
+            21,
+            19,
+            0
+          ],
+          "columns": [
+            "player",
+            "rec",
+            "yd",
+            "long",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "NO-TB",
+      "rank": 8,
+      "original": {
+        "rank": 8,
+        "player": "Sean Tucker",
+        "market": "rushing attempts",
+        "side": "over",
+        "threshold": 17.5,
+        "recorded_american_odds": 110
+      },
+      "selection_source": {
+        "path": "research/2026/week15/NO-TB/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "81847df904488b2695cd10f543c7a030b906c4a9"
+      },
+      "stat_market": "rushing attempts",
+      "matched_outcome_name": "Tucker",
+      "actual": 21,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Tucker",
+          "market": "rushing attempts",
+          "actual": 21,
+          "path": "research/2026/week15/NO-TB/postgame-reconciliation.json",
+          "blob_sha": "eb037d96fc82fd58a67bd306c60ed447a0e1ecec",
+          "field": "rushing",
+          "participation": "rushing attempt",
+          "raw_row": [
+            "Tucker",
+            21,
+            93,
+            18,
+            2
+          ],
+          "columns": [
+            "player",
+            "att",
+            "yd",
+            "long",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "NO-TB",
+      "rank": 9,
+      "original": {
+        "rank": 9,
+        "player": "Baker Mayfield",
+        "market": "passing TDs",
+        "side": "over",
+        "threshold": 1.5,
+        "recorded_american_odds": -120
+      },
+      "selection_source": {
+        "path": "research/2026/week15/NO-TB/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "81847df904488b2695cd10f543c7a030b906c4a9"
+      },
+      "stat_market": "passing TDs",
+      "matched_outcome_name": "Mayfield",
+      "actual": 0,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Mayfield",
+          "market": "passing TDs",
+          "actual": 0,
+          "path": "research/2026/week15/NO-TB/postgame-reconciliation.json",
+          "blob_sha": "eb037d96fc82fd58a67bd306c60ed447a0e1ecec",
+          "field": "passing",
+          "participation": "passing attempt",
+          "raw_row": [
+            "Mayfield",
+            17,
+            34,
+            167,
+            0,
+            2,
+            19,
+            3
+          ],
+          "columns": [
+            "player",
+            "comp",
+            "att",
+            "yd",
+            "TD",
+            "INT",
+            "long",
+            "sacks"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "NO-TB",
+      "rank": 10,
+      "original": {
+        "rank": 10,
+        "player": "Spencer Rattler",
+        "market": "passing yards",
+        "side": "over",
+        "threshold": 208.5,
+        "recorded_american_odds": -115
+      },
+      "selection_source": {
+        "path": "research/2026/week15/NO-TB/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "81847df904488b2695cd10f543c7a030b906c4a9"
+      },
+      "stat_market": "passing yards",
+      "matched_outcome_name": "Rattler",
+      "actual": 241,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Rattler",
+          "market": "passing yards",
+          "actual": 241,
+          "path": "research/2026/week15/NO-TB/postgame-reconciliation.json",
+          "blob_sha": "eb037d96fc82fd58a67bd306c60ed447a0e1ecec",
+          "field": "passing",
+          "participation": "passing attempt",
+          "raw_row": [
+            "Rattler",
+            24,
+            35,
+            241,
+            1,
+            1,
+            65,
+            4
+          ],
+          "columns": [
+            "player",
+            "comp",
+            "att",
+            "yd",
+            "TD",
+            "INT",
+            "long",
+            "sacks"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "NO-TB",
+      "rank": 11,
+      "original": {
+        "rank": 11,
+        "player": "Josh Williams",
+        "market": "receiving yards",
+        "side": "over",
+        "threshold": 12.5,
+        "recorded_american_odds": -116
+      },
+      "selection_source": {
+        "path": "research/2026/week15/NO-TB/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "81847df904488b2695cd10f543c7a030b906c4a9"
+      },
+      "stat_market": "receiving yards",
+      "matched_outcome_name": "Josh Williams",
+      "actual": 35,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Josh Williams",
+          "market": "receiving yards",
+          "actual": 35,
+          "path": "research/2026/week15/NO-TB/postgame-reconciliation.json",
+          "blob_sha": "eb037d96fc82fd58a67bd306c60ed447a0e1ecec",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Josh Williams",
+            4,
+            35,
+            12,
+            0
+          ],
+          "columns": [
+            "player",
+            "rec",
+            "yd",
+            "long",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "NO-TB",
+      "rank": 12,
+      "original": {
+        "rank": 12,
+        "player": "Travis Etienne",
+        "market": "rushing attempts",
+        "side": "over",
+        "threshold": 13.5,
+        "recorded_american_odds": -110
+      },
+      "selection_source": {
+        "path": "research/2026/week15/NO-TB/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "81847df904488b2695cd10f543c7a030b906c4a9"
+      },
+      "stat_market": "rushing attempts",
+      "matched_outcome_name": "Etienne",
+      "actual": 13,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Etienne",
+          "market": "rushing attempts",
+          "actual": 13,
+          "path": "research/2026/week15/NO-TB/postgame-reconciliation.json",
+          "blob_sha": "eb037d96fc82fd58a67bd306c60ed447a0e1ecec",
+          "field": "rushing",
+          "participation": "rushing attempt",
+          "raw_row": [
+            "Etienne",
+            13,
+            46,
+            14,
+            1
+          ],
+          "columns": [
+            "player",
+            "att",
+            "yd",
+            "long",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "IND-TEN",
+      "rank": 1,
+      "original": {
+        "rank": 1,
+        "player": "Gould",
+        "market": "receptions",
+        "side": "under",
+        "threshold": 2.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/IND-TEN/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "6d161eb8d77d7a5fcc967724ba1ccd26a05d0028"
+      },
+      "stat_market": "receptions",
+      "matched_outcome_name": "Gould",
+      "actual": 2,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Gould",
+          "market": "receptions",
+          "actual": 2,
+          "path": "research/2026/week15/IND-TEN/postgame-reconciliation.json",
+          "blob_sha": "77344eb9bb0f1794dc0a615702ba432a8e32f170",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Gould",
+            6,
+            2,
+            26,
+            24
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "rec",
+            "yd",
+            "long"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "IND-TEN",
+      "rank": 2,
+      "original": {
+        "rank": 2,
+        "player": "Burks",
+        "market": "receptions",
+        "side": "under",
+        "threshold": 1.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/IND-TEN/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "6d161eb8d77d7a5fcc967724ba1ccd26a05d0028"
+      },
+      "stat_market": "receptions",
+      "matched_outcome_name": "Burks",
+      "actual": 1,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Burks",
+          "market": "receptions",
+          "actual": 1,
+          "path": "research/2026/week15/IND-TEN/postgame-reconciliation.json",
+          "blob_sha": "77344eb9bb0f1794dc0a615702ba432a8e32f170",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Burks",
+            1,
+            1,
+            5,
+            5
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "rec",
+            "yd",
+            "long"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "IND-TEN",
+      "rank": 3,
+      "original": {
+        "rank": 3,
+        "player": "Bellinger",
+        "market": "receiving yards",
+        "side": "under",
+        "threshold": 9.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/IND-TEN/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "6d161eb8d77d7a5fcc967724ba1ccd26a05d0028"
+      },
+      "stat_market": "receiving yards",
+      "matched_outcome_name": "Bellinger",
+      "actual": 9,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Bellinger",
+          "market": "receiving yards",
+          "actual": 9,
+          "path": "research/2026/week15/IND-TEN/postgame-reconciliation.json",
+          "blob_sha": "77344eb9bb0f1794dc0a615702ba432a8e32f170",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Bellinger",
+            2,
+            1,
+            9,
+            9
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "rec",
+            "yd",
+            "long"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "IND-TEN",
+      "rank": 4,
+      "original": {
+        "rank": 4,
+        "player": "Taylor",
+        "market": "rush+receiving yards",
+        "side": "over",
+        "threshold": 102.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/IND-TEN/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "6d161eb8d77d7a5fcc967724ba1ccd26a05d0028"
+      },
+      "stat_market": "rush+receiving yards",
+      "matched_outcome_name": "Taylor",
+      "actual": 46,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Taylor",
+          "market": "rush+receiving yards",
+          "actual": 46,
+          "path": "research/2026/week15/IND-TEN/postgame-reconciliation.json",
+          "blob_sha": "77344eb9bb0f1794dc0a615702ba432a8e32f170",
+          "field": "rushing + receiving",
+          "participation": "rushing attempt and reception",
+          "component_actuals": [
+            16,
+            30
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "IND-TEN",
+      "rank": 5,
+      "original": {
+        "rank": 5,
+        "player": "Treadwell",
+        "market": "receiving yards",
+        "side": "under",
+        "threshold": 30.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/IND-TEN/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "6d161eb8d77d7a5fcc967724ba1ccd26a05d0028"
+      },
+      "stat_market": "receiving yards",
+      "matched_outcome_name": "Treadwell",
+      "actual": 12,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Treadwell",
+          "market": "receiving yards",
+          "actual": 12,
+          "path": "research/2026/week15/IND-TEN/postgame-reconciliation.json",
+          "blob_sha": "77344eb9bb0f1794dc0a615702ba432a8e32f170",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Treadwell",
+            5,
+            1,
+            12,
+            12
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "rec",
+            "yd",
+            "long"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "IND-TEN",
+      "rank": 6,
+      "original": {
+        "rank": 6,
+        "player": "Tate",
+        "market": "receptions",
+        "side": "over",
+        "threshold": 5.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/IND-TEN/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "6d161eb8d77d7a5fcc967724ba1ccd26a05d0028"
+      },
+      "stat_market": "receptions",
+      "matched_outcome_name": "Tate",
+      "actual": 3,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Tate",
+          "market": "receptions",
+          "actual": 3,
+          "path": "research/2026/week15/IND-TEN/postgame-reconciliation.json",
+          "blob_sha": "77344eb9bb0f1794dc0a615702ba432a8e32f170",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Tate",
+            3,
+            3,
+            21,
+            11
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "rec",
+            "yd",
+            "long"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "IND-TEN",
+      "rank": 7,
+      "original": {
+        "rank": 7,
+        "player": "Taylor",
+        "market": "receptions",
+        "side": "over",
+        "threshold": 2.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/IND-TEN/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "6d161eb8d77d7a5fcc967724ba1ccd26a05d0028"
+      },
+      "stat_market": "receptions",
+      "matched_outcome_name": "Taylor",
+      "actual": 5,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Taylor",
+          "market": "receptions",
+          "actual": 5,
+          "path": "research/2026/week15/IND-TEN/postgame-reconciliation.json",
+          "blob_sha": "77344eb9bb0f1794dc0a615702ba432a8e32f170",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Taylor",
+            5,
+            5,
+            30,
+            23
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "rec",
+            "yd",
+            "long"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "IND-TEN",
+      "rank": 8,
+      "original": {
+        "rank": 8,
+        "player": "Ward",
+        "market": "passing TDs",
+        "side": "over",
+        "threshold": 1.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/IND-TEN/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "6d161eb8d77d7a5fcc967724ba1ccd26a05d0028"
+      },
+      "stat_market": "passing TDs",
+      "matched_outcome_name": "Ward",
+      "actual": 2,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Ward",
+          "market": "passing TDs",
+          "actual": 2,
+          "path": "research/2026/week15/IND-TEN/postgame-reconciliation.json",
+          "blob_sha": "77344eb9bb0f1794dc0a615702ba432a8e32f170",
+          "field": "passing",
+          "participation": "passing attempt",
+          "raw_row": [
+            "Ward",
+            25,
+            37,
+            249,
+            2,
+            0,
+            4
+          ],
+          "columns": [
+            "player",
+            "comp",
+            "att",
+            "yd",
+            "TD",
+            "INT",
+            "sacks"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "IND-TEN",
+      "rank": 9,
+      "original": {
+        "rank": 9,
+        "player": "Shrader",
+        "market": "field goals made",
+        "side": "over",
+        "threshold": 1.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/IND-TEN/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "6d161eb8d77d7a5fcc967724ba1ccd26a05d0028"
+      },
+      "stat_market": "field goals made",
+      "matched_outcome_name": "Spencer Shrader",
+      "actual": 0,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Spencer Shrader",
+          "market": "field goals made",
+          "actual": 0,
+          "path": "research/2026/week15/IND-TEN/postgame-reconciliation.json",
+          "blob_sha": "77344eb9bb0f1794dc0a615702ba432a8e32f170",
+          "field": "named player stat corroboration",
+          "participation": "2 PAT attempts",
+          "public_recheck_urls": [
+            "https://fantasy-www.nfl.com/players/spencer-shrader/stats/logs/",
+            "https://www.fantasypros.com/nfl/news/628060/spencer-shrader-makes-two-xps-week-15.php"
+          ],
+          "public_recheck_status": "retrieved public search excerpts corroborate archive"
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "IND-TEN",
+      "rank": 10,
+      "original": {
+        "rank": 10,
+        "player": "Restrepo",
+        "market": "receiving yards",
+        "side": "under",
+        "threshold": 27.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/IND-TEN/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "6d161eb8d77d7a5fcc967724ba1ccd26a05d0028"
+      },
+      "stat_market": "receiving yards",
+      "matched_outcome_name": "Restrepo",
+      "actual": 66,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Restrepo",
+          "market": "receiving yards",
+          "actual": 66,
+          "path": "research/2026/week15/IND-TEN/postgame-reconciliation.json",
+          "blob_sha": "77344eb9bb0f1794dc0a615702ba432a8e32f170",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Restrepo",
+            10,
+            8,
+            66,
+            15
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "rec",
+            "yd",
+            "long"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "IND-TEN",
+      "rank": 11,
+      "original": {
+        "rank": 11,
+        "player": "Richardson",
+        "market": "rushing yards",
+        "side": "over",
+        "threshold": 48.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/IND-TEN/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "6d161eb8d77d7a5fcc967724ba1ccd26a05d0028"
+      },
+      "stat_market": "rushing yards",
+      "matched_outcome_name": "Richardson",
+      "actual": 46,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Richardson",
+          "market": "rushing yards",
+          "actual": 46,
+          "path": "research/2026/week15/IND-TEN/postgame-reconciliation.json",
+          "blob_sha": "77344eb9bb0f1794dc0a615702ba432a8e32f170",
+          "field": "rushing",
+          "participation": "rushing attempt",
+          "raw_row": [
+            "Richardson",
+            8,
+            46,
+            17,
+            1
+          ],
+          "columns": [
+            "player",
+            "att",
+            "yd",
+            "long",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "IND-TEN",
+      "rank": 12,
+      "original": {
+        "rank": 12,
+        "player": "Pollard",
+        "market": "rushing attempts",
+        "side": "over",
+        "threshold": 19.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/IND-TEN/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "6d161eb8d77d7a5fcc967724ba1ccd26a05d0028"
+      },
+      "stat_market": "rushing attempts",
+      "matched_outcome_name": "Pollard",
+      "actual": 25,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Pollard",
+          "market": "rushing attempts",
+          "actual": 25,
+          "path": "research/2026/week15/IND-TEN/postgame-reconciliation.json",
+          "blob_sha": "77344eb9bb0f1794dc0a615702ba432a8e32f170",
+          "field": "rushing",
+          "participation": "rushing attempt",
+          "raw_row": [
+            "Pollard",
+            25,
+            143,
+            25,
+            0
+          ],
+          "columns": [
+            "player",
+            "att",
+            "yd",
+            "long",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "ATL-WAS",
+      "rank": 1,
+      "original": {
+        "rank": 1,
+        "player": "Drake London",
+        "market": "receptions",
+        "side": "over",
+        "threshold": 4.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/ATL-WAS/recovery-ranked-list.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "8469bd97865b8e8703179644e66886d6ee625d79"
+      },
+      "stat_market": "receptions",
+      "matched_outcome_name": "London",
+      "actual": 0,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "London",
+          "market": "receptions",
+          "actual": 0,
+          "path": "research/2026/week15/ATL-WAS/postgame-reconciliation.json",
+          "blob_sha": "d5673f43fcc1647445f65d9e289c158eaea5bbdb",
+          "field": "receiving",
+          "participation": "target",
+          "raw_row": [
+            "London",
+            1,
+            0,
+            0,
+            null
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "rec",
+            "yards",
+            "longest"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "ATL-WAS",
+      "rank": 2,
+      "original": {
+        "rank": 2,
+        "player": "Stefon Diggs",
+        "market": "receptions",
+        "side": "over",
+        "threshold": 2.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/ATL-WAS/recovery-ranked-list.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "8469bd97865b8e8703179644e66886d6ee625d79"
+      },
+      "stat_market": "receptions",
+      "matched_outcome_name": "Diggs",
+      "actual": 5,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Diggs",
+          "market": "receptions",
+          "actual": 5,
+          "path": "research/2026/week15/ATL-WAS/postgame-reconciliation.json",
+          "blob_sha": "d5673f43fcc1647445f65d9e289c158eaea5bbdb",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Diggs",
+            6,
+            5,
+            74,
+            25
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "rec",
+            "yards",
+            "longest"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "ATL-WAS",
+      "rank": 3,
+      "original": {
+        "rank": 3,
+        "player": "Drake London",
+        "market": "receiving yards",
+        "side": "over",
+        "threshold": 64.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/ATL-WAS/recovery-ranked-list.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "8469bd97865b8e8703179644e66886d6ee625d79"
+      },
+      "stat_market": "receiving yards",
+      "matched_outcome_name": "London",
+      "actual": 0,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "London",
+          "market": "receiving yards",
+          "actual": 0,
+          "path": "research/2026/week15/ATL-WAS/postgame-reconciliation.json",
+          "blob_sha": "d5673f43fcc1647445f65d9e289c158eaea5bbdb",
+          "field": "receiving",
+          "participation": "target",
+          "raw_row": [
+            "London",
+            1,
+            0,
+            0,
+            null
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "rec",
+            "yards",
+            "longest"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "ATL-WAS",
+      "rank": 4,
+      "original": {
+        "rank": 4,
+        "player": "Jacory Croskey-Merritt",
+        "market": "rushing attempts",
+        "side": "over",
+        "threshold": 10.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/ATL-WAS/recovery-ranked-list.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "8469bd97865b8e8703179644e66886d6ee625d79"
+      },
+      "stat_market": "rushing attempts",
+      "matched_outcome_name": "Croskey-Merritt",
+      "actual": 12,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Croskey-Merritt",
+          "market": "rushing attempts",
+          "actual": 12,
+          "path": "research/2026/week15/ATL-WAS/postgame-reconciliation.json",
+          "blob_sha": "d5673f43fcc1647445f65d9e289c158eaea5bbdb",
+          "field": "rushing",
+          "participation": "rushing attempt",
+          "raw_row": [
+            "Croskey-Merritt",
+            12,
+            34,
+            8
+          ],
+          "columns": [
+            "player",
+            "att",
+            "yards",
+            "longest"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "ATL-WAS",
+      "rank": 5,
+      "original": {
+        "rank": 5,
+        "player": "Jahan Dotson",
+        "market": "receptions",
+        "side": "under",
+        "threshold": 3.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/ATL-WAS/recovery-ranked-list.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "8469bd97865b8e8703179644e66886d6ee625d79"
+      },
+      "stat_market": "receptions",
+      "matched_outcome_name": "Dotson",
+      "actual": 4,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Dotson",
+          "market": "receptions",
+          "actual": 4,
+          "path": "research/2026/week15/ATL-WAS/postgame-reconciliation.json",
+          "blob_sha": "d5673f43fcc1647445f65d9e289c158eaea5bbdb",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Dotson",
+            7,
+            4,
+            80,
+            38
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "rec",
+            "yards",
+            "longest"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "ATL-WAS",
+      "rank": 6,
+      "original": {
+        "rank": 6,
+        "player": "Bijan Robinson",
+        "market": "receptions",
+        "side": "over",
+        "threshold": 2.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/ATL-WAS/recovery-ranked-list.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "8469bd97865b8e8703179644e66886d6ee625d79"
+      },
+      "stat_market": "receptions",
+      "matched_outcome_name": "Bijan Robinson",
+      "actual": 3,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Bijan Robinson",
+          "market": "receptions",
+          "actual": 3,
+          "path": "research/2026/week15/ATL-WAS/postgame-reconciliation.json",
+          "blob_sha": "d5673f43fcc1647445f65d9e289c158eaea5bbdb",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Bijan Robinson",
+            3,
+            3,
+            37,
+            17
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "rec",
+            "yards",
+            "longest"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "ATL-WAS",
+      "rank": 7,
+      "original": {
+        "rank": 7,
+        "player": "Austin Ekeler",
+        "market": "rushing attempts",
+        "side": "under",
+        "threshold": 7.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/ATL-WAS/recovery-ranked-list.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "8469bd97865b8e8703179644e66886d6ee625d79"
+      },
+      "stat_market": "rushing attempts",
+      "matched_outcome_name": "Ekeler",
+      "actual": 5,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Ekeler",
+          "market": "rushing attempts",
+          "actual": 5,
+          "path": "research/2026/week15/ATL-WAS/postgame-reconciliation.json",
+          "blob_sha": "d5673f43fcc1647445f65d9e289c158eaea5bbdb",
+          "field": "rushing",
+          "participation": "rushing attempt",
+          "raw_row": [
+            "Ekeler",
+            5,
+            25,
+            8
+          ],
+          "columns": [
+            "player",
+            "att",
+            "yards",
+            "longest"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "ATL-WAS",
+      "rank": 8,
+      "original": {
+        "rank": 8,
+        "player": "Stefon Diggs",
+        "market": "receiving yards",
+        "side": "under",
+        "threshold": 69.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/ATL-WAS/recovery-ranked-list.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "8469bd97865b8e8703179644e66886d6ee625d79"
+      },
+      "stat_market": "receiving yards",
+      "matched_outcome_name": "Diggs",
+      "actual": 74,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Diggs",
+          "market": "receiving yards",
+          "actual": 74,
+          "path": "research/2026/week15/ATL-WAS/postgame-reconciliation.json",
+          "blob_sha": "d5673f43fcc1647445f65d9e289c158eaea5bbdb",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Diggs",
+            6,
+            5,
+            74,
+            25
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "rec",
+            "yards",
+            "longest"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "ATL-WAS",
+      "rank": 9,
+      "original": {
+        "rank": 9,
+        "player": "Jayden Daniels",
+        "market": "passing yards",
+        "side": "under",
+        "threshold": 249.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/ATL-WAS/recovery-ranked-list.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "8469bd97865b8e8703179644e66886d6ee625d79"
+      },
+      "stat_market": "passing yards",
+      "matched_outcome_name": "Daniels",
+      "actual": 192,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Daniels",
+          "market": "passing yards",
+          "actual": 192,
+          "path": "research/2026/week15/ATL-WAS/postgame-reconciliation.json",
+          "blob_sha": "d5673f43fcc1647445f65d9e289c158eaea5bbdb",
+          "field": "passing",
+          "participation": "passing attempt",
+          "raw_row": [
+            "Daniels",
+            15,
+            22,
+            192,
+            2,
+            2,
+            2
+          ],
+          "columns": [
+            "player",
+            "comp",
+            "att",
+            "yards",
+            "TD",
+            "INT",
+            "sacks"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "ATL-WAS",
+      "rank": 10,
+      "original": {
+        "rank": 10,
+        "player": "Drew Stevens",
+        "market": "field goals made",
+        "side": "over",
+        "threshold": 1.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/ATL-WAS/recovery-ranked-list.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "8469bd97865b8e8703179644e66886d6ee625d79"
+      },
+      "stat_market": "field goals made",
+      "matched_outcome_name": "Drew Stevens",
+      "actual": 0,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Drew Stevens",
+          "market": "field goals made",
+          "actual": 0,
+          "path": "research/2026/week15/ATL-WAS/postgame-reconciliation.json",
+          "blob_sha": "d5673f43fcc1647445f65d9e289c158eaea5bbdb",
+          "field": "named player stat corroboration",
+          "participation": "3 PAT attempts and 1 field goal attempt",
+          "public_recheck_urls": [
+            "https://www.commanders.com/team/players-roster/drew-stevens/logs/2026/reg/",
+            "https://www.pro-football-reference.com/players/S/StevDr00.htm"
+          ],
+          "public_recheck_status": "retrieved public search excerpts corroborate archive"
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "ATL-WAS",
+      "rank": 11,
+      "original": {
+        "rank": 11,
+        "player": "Bijan Robinson",
+        "market": "receiving yards",
+        "side": "at_least",
+        "threshold": 30
+      },
+      "selection_source": {
+        "path": "research/2026/week15/ATL-WAS/recovery-ranked-list.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "8469bd97865b8e8703179644e66886d6ee625d79"
+      },
+      "stat_market": "receiving yards",
+      "matched_outcome_name": "Bijan Robinson",
+      "actual": 37,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Bijan Robinson",
+          "market": "receiving yards",
+          "actual": 37,
+          "path": "research/2026/week15/ATL-WAS/postgame-reconciliation.json",
+          "blob_sha": "d5673f43fcc1647445f65d9e289c158eaea5bbdb",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Bijan Robinson",
+            3,
+            3,
+            37,
+            17
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "rec",
+            "yards",
+            "longest"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "ATL-WAS",
+      "rank": 12,
+      "original": {
+        "rank": 12,
+        "player": "Kyle Pitts",
+        "market": "receptions",
+        "side": "over",
+        "threshold": 2.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/ATL-WAS/recovery-ranked-list.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "8469bd97865b8e8703179644e66886d6ee625d79"
+      },
+      "stat_market": "receptions",
+      "matched_outcome_name": "Pitts",
+      "actual": 6,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Pitts",
+          "market": "receptions",
+          "actual": 6,
+          "path": "research/2026/week15/ATL-WAS/postgame-reconciliation.json",
+          "blob_sha": "d5673f43fcc1647445f65d9e289c158eaea5bbdb",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Pitts",
+            8,
+            6,
+            57,
+            14
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "rec",
+            "yards",
+            "longest"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "DEN-LV",
+      "rank": 1,
+      "original": {
+        "rank": 1,
+        "player": "Bo Nix",
+        "market": "rushing yards",
+        "side": "under",
+        "threshold": 8.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/DEN-LV/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "90698be192f2b19edbf413d40c266469a796aded"
+      },
+      "stat_market": "rushing yards",
+      "matched_outcome_name": "Nix",
+      "actual": 0,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Nix",
+          "market": "rushing yards",
+          "actual": 0,
+          "path": "research/2026/week15/DEN-LV/postgame-reconciliation.json",
+          "blob_sha": "bd571c0d3c7fe2cd5e078d934a09bf53d8bb54bf",
+          "field": "rushing",
+          "participation": "rushing attempt",
+          "raw_row": [
+            "Nix",
+            4,
+            0,
+            2,
+            0
+          ],
+          "columns": [
+            "player",
+            "att",
+            "yards",
+            "long",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "DEN-LV",
+      "rank": 2,
+      "original": {
+        "rank": 2,
+        "player": "Ashton Jeanty",
+        "market": "receiving yards",
+        "side": "over",
+        "threshold": 28.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/DEN-LV/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "90698be192f2b19edbf413d40c266469a796aded"
+      },
+      "stat_market": "receiving yards",
+      "matched_outcome_name": "Jeanty",
+      "actual": 86,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Jeanty",
+          "market": "receiving yards",
+          "actual": 86,
+          "path": "research/2026/week15/DEN-LV/postgame-reconciliation.json",
+          "blob_sha": "bd571c0d3c7fe2cd5e078d934a09bf53d8bb54bf",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Jeanty",
+            5,
+            4,
+            86,
+            31,
+            1
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "rec",
+            "yards",
+            "long",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "DEN-LV",
+      "rank": 3,
+      "original": {
+        "rank": 3,
+        "player": "Wil Lutz",
+        "market": "field goals made",
+        "side": "under",
+        "threshold": 2.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/DEN-LV/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "90698be192f2b19edbf413d40c266469a796aded"
+      },
+      "stat_market": "field goals made",
+      "matched_outcome_name": "Lutz",
+      "actual": 1,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Lutz",
+          "market": "field goals made",
+          "actual": 1,
+          "path": "research/2026/week15/DEN-LV/postgame-reconciliation.json",
+          "blob_sha": "bd571c0d3c7fe2cd5e078d934a09bf53d8bb54bf",
+          "field": "kicking",
+          "participation": "field goal attempt",
+          "raw_row": [
+            1,
+            1
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "DEN-LV",
+      "rank": 4,
+      "original": {
+        "rank": 4,
+        "player": "RJ Harvey",
+        "market": "receiving yards",
+        "side": "over",
+        "threshold": 28.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/DEN-LV/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "90698be192f2b19edbf413d40c266469a796aded"
+      },
+      "stat_market": "receiving yards",
+      "matched_outcome_name": "Harvey",
+      "actual": 39,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Harvey",
+          "market": "receiving yards",
+          "actual": 39,
+          "path": "research/2026/week15/DEN-LV/postgame-reconciliation.json",
+          "blob_sha": "bd571c0d3c7fe2cd5e078d934a09bf53d8bb54bf",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Harvey",
+            6,
+            6,
+            39,
+            15,
+            0
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "rec",
+            "yards",
+            "long",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "DEN-LV",
+      "rank": 5,
+      "original": {
+        "rank": 5,
+        "player": "Ashton Jeanty",
+        "market": "longest rush",
+        "side": "under",
+        "threshold": 13.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/DEN-LV/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "90698be192f2b19edbf413d40c266469a796aded"
+      },
+      "stat_market": "longest rush",
+      "matched_outcome_name": "Jeanty",
+      "actual": 10,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Jeanty",
+          "market": "longest rush",
+          "actual": 10,
+          "path": "research/2026/week15/DEN-LV/postgame-reconciliation.json",
+          "blob_sha": "bd571c0d3c7fe2cd5e078d934a09bf53d8bb54bf",
+          "field": "rushing",
+          "participation": "rushing attempt",
+          "raw_row": [
+            "Jeanty",
+            14,
+            39,
+            10,
+            0
+          ],
+          "columns": [
+            "player",
+            "att",
+            "yards",
+            "long",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "DEN-LV",
+      "rank": 6,
+      "original": {
+        "rank": 6,
+        "player": "Ashton Jeanty",
+        "market": "receptions",
+        "side": "over",
+        "threshold": 3.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/DEN-LV/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "90698be192f2b19edbf413d40c266469a796aded"
+      },
+      "stat_market": "receptions",
+      "matched_outcome_name": "Jeanty",
+      "actual": 4,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Jeanty",
+          "market": "receptions",
+          "actual": 4,
+          "path": "research/2026/week15/DEN-LV/postgame-reconciliation.json",
+          "blob_sha": "bd571c0d3c7fe2cd5e078d934a09bf53d8bb54bf",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Jeanty",
+            5,
+            4,
+            86,
+            31,
+            1
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "rec",
+            "yards",
+            "long",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "DEN-LV",
+      "rank": 7,
+      "original": {
+        "rank": 7,
+        "player": "Waddle",
+        "market": "longest reception",
+        "side": "over",
+        "threshold": 19.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/DEN-LV/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "90698be192f2b19edbf413d40c266469a796aded"
+      },
+      "stat_market": "longest reception",
+      "matched_outcome_name": "Waddle",
+      "actual": 7,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Waddle",
+          "market": "longest reception",
+          "actual": 7,
+          "path": "research/2026/week15/DEN-LV/postgame-reconciliation.json",
+          "blob_sha": "bd571c0d3c7fe2cd5e078d934a09bf53d8bb54bf",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Waddle",
+            8,
+            3,
+            14,
+            7,
+            1
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "rec",
+            "yards",
+            "long",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "DEN-LV",
+      "rank": 8,
+      "original": {
+        "rank": 8,
+        "player": "Bryant",
+        "market": "receptions",
+        "side": "over",
+        "threshold": 3.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/DEN-LV/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "90698be192f2b19edbf413d40c266469a796aded"
+      },
+      "stat_market": "receptions",
+      "matched_outcome_name": "Bryant",
+      "actual": 7,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Bryant",
+          "market": "receptions",
+          "actual": 7,
+          "path": "research/2026/week15/DEN-LV/postgame-reconciliation.json",
+          "blob_sha": "bd571c0d3c7fe2cd5e078d934a09bf53d8bb54bf",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Bryant",
+            9,
+            7,
+            84,
+            24,
+            1
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "rec",
+            "yards",
+            "long",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "DEN-LV",
+      "rank": 9,
+      "original": {
+        "rank": 9,
+        "player": "Mayer",
+        "market": "receiving yards",
+        "side": "under",
+        "threshold": 39.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/DEN-LV/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "90698be192f2b19edbf413d40c266469a796aded"
+      },
+      "stat_market": "receiving yards",
+      "matched_outcome_name": "Mayer",
+      "actual": 18,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Mayer",
+          "market": "receiving yards",
+          "actual": 18,
+          "path": "research/2026/week15/DEN-LV/postgame-reconciliation.json",
+          "blob_sha": "bd571c0d3c7fe2cd5e078d934a09bf53d8bb54bf",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Mayer",
+            5,
+            2,
+            18,
+            10,
+            0
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "rec",
+            "yards",
+            "long",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "DEN-LV",
+      "rank": 10,
+      "original": {
+        "rank": 10,
+        "player": "Mendoza",
+        "market": "interceptions",
+        "side": "under",
+        "threshold": 0.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/DEN-LV/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "90698be192f2b19edbf413d40c266469a796aded"
+      },
+      "stat_market": "interceptions",
+      "matched_outcome_name": "Mendoza",
+      "actual": 1,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Mendoza",
+          "market": "interceptions",
+          "actual": 1,
+          "path": "research/2026/week15/DEN-LV/postgame-reconciliation.json",
+          "blob_sha": "bd571c0d3c7fe2cd5e078d934a09bf53d8bb54bf",
+          "field": "passing",
+          "participation": "passing attempt",
+          "raw_row": [
+            "Mendoza",
+            24,
+            17,
+            224,
+            2,
+            1,
+            51,
+            5
+          ],
+          "columns": [
+            "player",
+            "att",
+            "comp",
+            "yards",
+            "TD",
+            "INT",
+            "long",
+            "sacks"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "DEN-LV",
+      "rank": 11,
+      "original": {
+        "rank": 11,
+        "player": "Washington",
+        "market": "rushing attempts",
+        "side": "over",
+        "threshold": 7.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/DEN-LV/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "90698be192f2b19edbf413d40c266469a796aded"
+      },
+      "stat_market": "rushing attempts",
+      "matched_outcome_name": "Washington",
+      "actual": 12,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Washington",
+          "market": "rushing attempts",
+          "actual": 12,
+          "path": "research/2026/week15/DEN-LV/postgame-reconciliation.json",
+          "blob_sha": "bd571c0d3c7fe2cd5e078d934a09bf53d8bb54bf",
+          "field": "rushing",
+          "participation": "rushing attempt",
+          "raw_row": [
+            "Washington",
+            12,
+            64,
+            28,
+            0
+          ],
+          "columns": [
+            "player",
+            "att",
+            "yards",
+            "long",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "DEN-LV",
+      "rank": 12,
+      "original": {
+        "rank": 12,
+        "player": "Mendoza",
+        "market": "completions",
+        "side": "under",
+        "threshold": 17.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/DEN-LV/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "90698be192f2b19edbf413d40c266469a796aded"
+      },
+      "stat_market": "completions",
+      "matched_outcome_name": "Mendoza",
+      "actual": 17,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Mendoza",
+          "market": "completions",
+          "actual": 17,
+          "path": "research/2026/week15/DEN-LV/postgame-reconciliation.json",
+          "blob_sha": "bd571c0d3c7fe2cd5e078d934a09bf53d8bb54bf",
+          "field": "passing",
+          "participation": "passing attempt",
+          "raw_row": [
+            "Mendoza",
+            24,
+            17,
+            224,
+            2,
+            1,
+            51,
+            5
+          ],
+          "columns": [
+            "player",
+            "att",
+            "comp",
+            "yards",
+            "TD",
+            "INT",
+            "long",
+            "sacks"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "DET-MIN",
+      "rank": 1,
+      "original": {
+        "rank": 1,
+        "player": "Jameson Williams",
+        "market": "longest reception",
+        "side": "over",
+        "threshold": 18.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/DET-MIN/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "a63c3e3b1608979b916186ff5459799f2bffe7b7"
+      },
+      "stat_market": "longest reception",
+      "matched_outcome_name": "Williams",
+      "actual": 42,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Williams",
+          "market": "longest reception",
+          "actual": 42,
+          "path": "research/2026/week15/DET-MIN/postgame-reconciliation.json",
+          "blob_sha": "fc534eb7a564d4180b1d942d243cedd300c9a477",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Williams",
+            8,
+            6,
+            78,
+            42,
+            0
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "rec",
+            "yards",
+            "long",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "DET-MIN",
+      "rank": 2,
+      "original": {
+        "rank": 2,
+        "player": "Jake Bates",
+        "market": "field goals made",
+        "side": "under",
+        "threshold": 2.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/DET-MIN/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "a63c3e3b1608979b916186ff5459799f2bffe7b7"
+      },
+      "stat_market": "field goals made",
+      "matched_outcome_name": "Bates",
+      "actual": 2,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Bates",
+          "market": "field goals made",
+          "actual": 2,
+          "path": "research/2026/week15/DET-MIN/postgame-reconciliation.json",
+          "blob_sha": "fc534eb7a564d4180b1d942d243cedd300c9a477",
+          "field": "kicking",
+          "participation": "field goal attempt",
+          "raw_row": [
+            2,
+            2
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "DET-MIN",
+      "rank": 3,
+      "original": {
+        "rank": 3,
+        "player": "Justin Jefferson",
+        "market": "receiving yards",
+        "side": "over",
+        "threshold": 69.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/DET-MIN/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "a63c3e3b1608979b916186ff5459799f2bffe7b7"
+      },
+      "stat_market": "receiving yards",
+      "matched_outcome_name": "Jefferson",
+      "actual": 54,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Jefferson",
+          "market": "receiving yards",
+          "actual": 54,
+          "path": "research/2026/week15/DET-MIN/postgame-reconciliation.json",
+          "blob_sha": "fc534eb7a564d4180b1d942d243cedd300c9a477",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Jefferson",
+            10,
+            8,
+            54,
+            13,
+            1
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "rec",
+            "yards",
+            "long",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "DET-MIN",
+      "rank": 4,
+      "original": {
+        "rank": 4,
+        "player": "Amon-Ra St. Brown",
+        "market": "receptions",
+        "side": "over",
+        "threshold": 4.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/DET-MIN/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "a63c3e3b1608979b916186ff5459799f2bffe7b7"
+      },
+      "stat_market": "receptions",
+      "matched_outcome_name": "St. Brown",
+      "actual": 3,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "St. Brown",
+          "market": "receptions",
+          "actual": 3,
+          "path": "research/2026/week15/DET-MIN/postgame-reconciliation.json",
+          "blob_sha": "fc534eb7a564d4180b1d942d243cedd300c9a477",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "St. Brown",
+            3,
+            3,
+            34,
+            17,
+            0
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "rec",
+            "yards",
+            "long",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "DET-MIN",
+      "rank": 5,
+      "original": {
+        "rank": 5,
+        "player": "Aaron Jones",
+        "market": "receiving yards",
+        "side": "over",
+        "threshold": 9.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/DET-MIN/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "a63c3e3b1608979b916186ff5459799f2bffe7b7"
+      },
+      "stat_market": "receiving yards",
+      "matched_outcome_name": "Jones",
+      "actual": 21,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Jones",
+          "market": "receiving yards",
+          "actual": 21,
+          "path": "research/2026/week15/DET-MIN/postgame-reconciliation.json",
+          "blob_sha": "fc534eb7a564d4180b1d942d243cedd300c9a477",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Jones",
+            5,
+            4,
+            21,
+            7,
+            0
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "rec",
+            "yards",
+            "long",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "DET-MIN",
+      "rank": 6,
+      "original": {
+        "rank": 6,
+        "player": "Jared Goff",
+        "market": "completions",
+        "side": "under",
+        "threshold": 24.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/DET-MIN/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "a63c3e3b1608979b916186ff5459799f2bffe7b7"
+      },
+      "stat_market": "completions",
+      "matched_outcome_name": "Goff",
+      "actual": 19,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Goff",
+          "market": "completions",
+          "actual": 19,
+          "path": "research/2026/week15/DET-MIN/postgame-reconciliation.json",
+          "blob_sha": "fc534eb7a564d4180b1d942d243cedd300c9a477",
+          "field": "passing",
+          "participation": "passing attempt",
+          "raw_row": [
+            "Goff",
+            26,
+            19,
+            167,
+            0,
+            0,
+            42,
+            1
+          ],
+          "columns": [
+            "player",
+            "att",
+            "comp",
+            "yards",
+            "TD",
+            "INT",
+            "long",
+            "sacks"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "DET-MIN",
+      "rank": 7,
+      "original": {
+        "rank": 7,
+        "player": "Jordan Mason",
+        "market": "rushing attempts",
+        "side": "over",
+        "threshold": 10.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/DET-MIN/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "a63c3e3b1608979b916186ff5459799f2bffe7b7"
+      },
+      "stat_market": "rushing attempts",
+      "matched_outcome_name": "Mason",
+      "actual": 8,
+      "statistical_comparison_as_reported_or_hypothetical": "miss",
+      "status": "miss",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Mason",
+          "market": "rushing attempts",
+          "actual": 8,
+          "path": "research/2026/week15/DET-MIN/postgame-reconciliation.json",
+          "blob_sha": "fc534eb7a564d4180b1d942d243cedd300c9a477",
+          "field": "rushing",
+          "participation": "rushing attempt",
+          "raw_row": [
+            "Mason",
+            8,
+            26,
+            9,
+            0
+          ],
+          "columns": [
+            "player",
+            "att",
+            "yards",
+            "long",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "DET-MIN",
+      "rank": 8,
+      "original": {
+        "rank": 8,
+        "player": "Kirk Cousins",
+        "market": "interceptions",
+        "side": "over",
+        "threshold": 0.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/DET-MIN/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "a63c3e3b1608979b916186ff5459799f2bffe7b7"
+      },
+      "stat_market": "interceptions",
+      "matched_outcome_name": "Cousins",
+      "actual": 2,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Cousins",
+          "market": "interceptions",
+          "actual": 2,
+          "path": "research/2026/week15/DET-MIN/postgame-reconciliation.json",
+          "blob_sha": "fc534eb7a564d4180b1d942d243cedd300c9a477",
+          "field": "passing",
+          "participation": "passing attempt",
+          "raw_row": [
+            "Cousins",
+            44,
+            35,
+            262,
+            3,
+            2,
+            28,
+            7
+          ],
+          "columns": [
+            "player",
+            "att",
+            "comp",
+            "yards",
+            "TD",
+            "INT",
+            "long",
+            "sacks"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "DET-MIN",
+      "rank": 9,
+      "original": {
+        "rank": 9,
+        "player": "Justin Jefferson",
+        "market": "receptions",
+        "side": "over",
+        "threshold": 6.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/DET-MIN/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "a63c3e3b1608979b916186ff5459799f2bffe7b7"
+      },
+      "stat_market": "receptions",
+      "matched_outcome_name": "Jefferson",
+      "actual": 8,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Jefferson",
+          "market": "receptions",
+          "actual": 8,
+          "path": "research/2026/week15/DET-MIN/postgame-reconciliation.json",
+          "blob_sha": "fc534eb7a564d4180b1d942d243cedd300c9a477",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "Jefferson",
+            10,
+            8,
+            54,
+            13,
+            1
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "rec",
+            "yards",
+            "long",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "DET-MIN",
+      "rank": 10,
+      "original": {
+        "rank": 10,
+        "player": "Jahmyr Gibbs",
+        "market": "rushing attempts",
+        "side": "over",
+        "threshold": 15.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/DET-MIN/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "a63c3e3b1608979b916186ff5459799f2bffe7b7"
+      },
+      "stat_market": "rushing attempts",
+      "matched_outcome_name": "Gibbs",
+      "actual": 26,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Gibbs",
+          "market": "rushing attempts",
+          "actual": 26,
+          "path": "research/2026/week15/DET-MIN/postgame-reconciliation.json",
+          "blob_sha": "fc534eb7a564d4180b1d942d243cedd300c9a477",
+          "field": "rushing",
+          "participation": "rushing attempt",
+          "raw_row": [
+            "Gibbs",
+            26,
+            133,
+            57,
+            2
+          ],
+          "columns": [
+            "player",
+            "att",
+            "yards",
+            "long",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "DET-MIN",
+      "rank": 11,
+      "original": {
+        "rank": 11,
+        "player": "Sam LaPorta",
+        "market": "receptions",
+        "side": "over",
+        "threshold": 2.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/DET-MIN/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "a63c3e3b1608979b916186ff5459799f2bffe7b7"
+      },
+      "stat_market": "receptions",
+      "matched_outcome_name": "LaPorta",
+      "actual": 5,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "LaPorta",
+          "market": "receptions",
+          "actual": 5,
+          "path": "research/2026/week15/DET-MIN/postgame-reconciliation.json",
+          "blob_sha": "fc534eb7a564d4180b1d942d243cedd300c9a477",
+          "field": "receiving",
+          "participation": "reception",
+          "raw_row": [
+            "LaPorta",
+            8,
+            5,
+            13,
+            6,
+            0
+          ],
+          "columns": [
+            "player",
+            "targets",
+            "rec",
+            "yards",
+            "long",
+            "TD"
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    },
+    {
+      "matchup": "DET-MIN",
+      "rank": 12,
+      "original": {
+        "rank": 12,
+        "player": "Will Reichard",
+        "market": "field goals made",
+        "side": "under",
+        "threshold": 2.5
+      },
+      "selection_source": {
+        "path": "research/2026/week15/DET-MIN/pregame-recovered.json",
+        "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd",
+        "blob_sha": "a63c3e3b1608979b916186ff5459799f2bffe7b7"
+      },
+      "stat_market": "field goals made",
+      "matched_outcome_name": "Reichard",
+      "actual": 1,
+      "statistical_comparison_as_reported_or_hypothetical": "hit",
+      "status": "hit",
+      "issues": [],
+      "observations": [
+        {
+          "name": "Reichard",
+          "market": "field goals made",
+          "actual": 1,
+          "path": "research/2026/week15/DET-MIN/postgame-reconciliation.json",
+          "blob_sha": "fc534eb7a564d4180b1d942d243cedd300c9a477",
+          "field": "kicking",
+          "participation": "field goal attempt",
+          "raw_row": [
+            1,
+            1
+          ]
+        }
+      ],
+      "authentication": "not_frozen_not_independently_matched_identity",
+      "sportsbook_settlement": "unknown"
+    }
+  ],
+  "diagnostic_findings": [
+    {
+      "hypothesis": "Separate rushing volume from efficiency and role share instead of relying on yardage trend alone.",
+      "evidence": [
+        {
+          "matchup": "BAL-PIT",
+          "player": "Rico Dowdle",
+          "original": "under 28.5 rushing yards",
+          "actual": 38,
+          "pregame_carries": [
+            5,
+            5,
+            11,
+            2,
+            6
+          ],
+          "pregame_rush_yards": [
+            26,
+            15,
+            71,
+            0,
+            8
+          ],
+          "postgame_carries": 12,
+          "postgame_yards_per_carry": 3.1666666666666665,
+          "prior_aggregate_yards_per_carry": 4.137931034482759,
+          "interpretation": "Volume exceeded all five preceding archived appearances despite lower efficiency. Not evidence of a predictable role change on its own.",
+          "source": {
+            "path": "research/2026/week15/BAL-PIT/rb-workload-audit.json",
+            "blob_sha": "6c7b19d20bdd0d5810e225e045e0217ab2bfe093",
+            "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd"
+          }
+        },
+        {
+          "matchup": "IND-TEN",
+          "player": "Jonathan Taylor",
+          "original": "over 102.5 combined yards",
+          "actual": 46,
+          "pregame_previous_two_carries": [
+            21,
+            31
+          ],
+          "postgame_carries": 11,
+          "postgame_rushing_yards": 16,
+          "postgame_receiving_yards": 30,
+          "interpretation": "Both lower volume and efficiency; same player over 2.5 receptions was a hit (5).",
+          "source": {
+            "path": "research/2026/week15/IND-TEN/rb-workload-audit.json",
+            "blob_sha": "6b09bf474ce39e3c0480fed9ce89150d3ae3c8a3",
+            "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd"
+          }
+        },
+        {
+          "matchup": "CIN-CAR",
+          "player": "Jonathon Brooks",
+          "original": "over 12.5 rushing yards",
+          "actual": 45,
+          "pregame_report": "Team preview suggested increased involvement; only four known earlier appearances.",
+          "prior_carries": [
+            4,
+            5,
+            2,
+            8
+          ],
+          "postgame_carries": 10,
+          "interpretation": "An example of why verified personnel/role change can matter; not a proven forecasting rule.",
+          "source": {
+            "path": "research/2026/week15/CIN-CAR/rb-workload-audit.json",
+            "blob_sha": "5256f97985920f868ba4acbf8520a14006bc31c5",
+            "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd"
+          }
+        }
+      ]
+    },
+    {
+      "hypothesis": "Evaluate injury context and participation as distinct features; do not classify player ability from a missed prop.",
+      "evidence": [
+        {
+          "matchup": "DET-MIN",
+          "player": "Amon-Ra St. Brown",
+          "original": "over 4.5 receptions",
+          "actual": 3,
+          "context": "Archived outcome reports second-half rib injury; settlement not verified.",
+          "source": {
+            "path": "research/2026/week15/DET-MIN/postgame-reconciliation.json",
+            "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd"
+          }
+        },
+        {
+          "matchup": "IND-TEN",
+          "player": "Tate",
+          "original": "over 5.5 receptions",
+          "actual": 3,
+          "context": "Archived outcome reports first-quarter ankle injury; settlement not verified.",
+          "source": {
+            "path": "research/2026/week15/IND-TEN/postgame-reconciliation.json",
+            "commit": "6eb25d42ce4c50248e48a3676e0b7fcc1033fcdd"
+          }
+        },
+        {
+          "matchup": "NO-TB",
+          "player": "Chris Godwin",
+          "original": "over 2.5 receptions",
+          "actual": 0,
+          "context": "Reported 11 snaps, one target. Participation verified by target and corroborating named game log; limited opportunity is consistent with the outcome, not proof of pregame predictability.",
+          "sources": [
+            "https://www.footballguys.com/player/Chris%2BGodwin/GodwCh00",
+            "https://www.rotowire.com/football/headlines/chris-godwin-news-catchless-in-week-15-654458",
+            "https://www.nfl.com/players/chris-godwin/stats/logs/"
+          ]
+        }
+      ]
+    },
+    {
+      "hypothesis": "Investigate longest receptions and sacks by opportunity and opposing personnel; do not infer permanent weakness from four resolved examples per market.",
+      "evidence": [
+        {
+          "market": "longest reception",
+          "n": 4,
+          "hits": 1
+        },
+        {
+          "market": "sacks",
+          "n": 4,
+          "hits": 1,
+          "held": 1
+        },
+        {
+          "market": "rushing attempts",
+          "n": 9,
+          "hits": 7
+        },
+        {
+          "market": "passing attempts",
+          "n": 3,
+          "hits": 3
+        }
+      ],
+      "interpretation": "Market breakdown is a descriptive signal for future tests, not a causal effect or a ranking rule."
+    }
+  ],
+  "experiment_guardrail": "Hypotheses are exploratory, generated after observing Week 15 outcomes. Do not use this slate to validate or tune the proposed changes, and do not claim causal proof. Run rolling-origin unseen/holdout validation next using pre-kickoff-only inputs, identical market thresholds and candidate cohort, a fixed baseline, and paired outcomes.",
+  "engine_weights_changed": false,
+  "original_records_overwritten": false,
+  "authenticated_predictions": 0
+}
