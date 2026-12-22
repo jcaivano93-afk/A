@@ -1,0 +1,28 @@
+{
+  "gameId": "2026_15_MIA_GB",
+  "source": "https://static.clubs.nfl.com/image/upload/packers/qjltgpfz6adl5o7bppaw#page=2",
+  "phase": "postgame",
+  "sourceBytesVerified": false,
+  "player": "Malik Willis",
+  "team": "MIA",
+  "values": {
+    "passing_yards": 110,
+    "passing_tds": 1,
+    "completions": 9,
+    "attempts": 15,
+    "interceptions": 0,
+    "rushing_yards": 38,
+    "rush_attempts": 5,
+    "longest_pass": 38,
+    "longest_rush": 17
+  },
+  "sacksTaken": 4,
+  "sackYards": 30,
+  "derivedNetPassingYards": 80,
+  "holds": [
+    "independent identity",
+    "source byte digest",
+    "historical participation"
+  ],
+  "eligibleAsWeek15PregameInput": false
+}
