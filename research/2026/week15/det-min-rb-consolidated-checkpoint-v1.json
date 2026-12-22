@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "gameId": "2026_15_DET_MIN",
+  "status": "diagnostic_checkpoint_complete_with_unresolved_holds",
+  "archivePath": "research/2026/week15/batch-archive/2026_15_DET_MIN.json",
+  "archiveBlob": "e247cd6fd8014eb5aa7a6b358c6b44c1d61cb9fc",
+  "sourceRun": 50980420607,
+  "grades": [
+    {
+      "gameId": "2026_15_DET_MIN",
+      "week": 15,
+      "frozenAt": "2026-12-21T00:34:56.812Z",
+      "kickoff": "2026-12-21T01:20:00.000Z",
+      "archiveCapturedAt": "2026-12-21T00:34:54.416Z",
+      "archiveSha256": "6d0f86369310d5b957ab78971e2ac3c5fdef245c0b1167b02257a09a9189b75b",
+      "archiveStatus": "byte_verified_pregame_timestamps",
+      "archiveSelectionMatch": true,
+      "originalIndex": 0,
+      "playerId": "00-0039139",
+      "player": "Jahmyr Gibbs",
+      "team": "DET",
+      "position": "RB",
+      "prop": "rushing_yards",
+      "market": null,
+      "threshold": 98,
+      "side": "over",
+      "rank": 1,
+      "thresholdStatus": "unverified_market_origin",
+      "gradingStatus": "not_graded",
+      "actual": 133,
+      "result": "hit",
+      "verification": "external_outcome_corroborated",
+      "historicalValues": [
+        74,
+        153,
+        98,
+        205,
+        34
+      ],
+      "historicalGrades": {
+        "hits": 2,
+        "misses": 2,
+        "pushes": 1,
+        "unknown": 0
+      },
+      "historicalCaution": "Longest values and participation require independent validation; archived zero is not necessarily a verified play."
+    },
+    {
+      "gameId": "2026_15_DET_MIN",
+      "week": 15,
+      "frozenAt": "2026-12-21T00:34:56.812Z",
+      "kickoff": "2026-12-21T01:20:00.000Z",
+      "archiveCapturedAt": "2026-12-21T00:34:54.416Z",
+      "archiveSha256": "6d0f86369310d5b957ab78971e2ac3c5fdef245c0b1167b02257a09a9189b75b",
+      "archiveStatus": "byte_verified_pregame_timestamps",
+      "archiveSelectionMatch": true,
+      "originalIndex": 1,
+      "playerId": "00-0039139",
+      "player": "Jahmyr Gibbs",
+      "team": "DET",
+      "position": "RB",
+      "prop": "receiving_yards",
+      "market": null,
+      "threshold": 47,
+      "side": "over",
+      "rank": 2,
+      "thresholdStatus": "unverified_market_origin",
+      "gradingStatus": "not_graded",
+      "actual": 19,
+      "result": "miss",
+      "verification": "external_outcome_corroborated",
+      "historicalValues": [
+        0,
+        99,
+        20,
+        47,
+        91
+      ],
+      "historicalGrades": {
+        "hits": 2,
+        "misses": 2,
+        "pushes": 1,
+        "unknown": 0
+      },
+      "historicalCaution": "Longest values and participation require independent validation; archived zero is not necessarily a verified play."
+    },
+    {
+      "gameId": "2026_15_DET_MIN",
+      "week": 15,
+      "frozenAt": "2026-12-21T00:34:56.812Z",
+      "kickoff": "2026-12-21T01:20:00.000Z",
+      "archiveCapturedAt": "2026-12-21T00:34:54.416Z",
+      "archiveSha256": "6d0f86369310d5b957ab78971e2ac3c5fdef245c0b1167b02257a09a9189b75b",
+      "archiveStatus": "byte_verified_pregame_timestamps",
+      "archiveSelectionMatch": true,
+      "originalIndex": 3,
+      "playerId": "00-0039139",
+      "player": "Jahmyr Gibbs",
+      "team": "DET",
+      "position": "RB",
+      "prop": "longest_reception",
+      "market": null,
+      "threshold": 14,
+      "side": "over",
+      "rank": 4,
+      "thresholdStatus": "unverified_market_origin",
+      "gradingStatus": "not_graded",
+      "actual": 11,
+      "result": "miss",
+      "verification": "external_outcome_corroborated",
+      "historicalValues": [
+        0,
+        50,
+        10,
+        14,
+        42
+      ],
+      "historicalGrades": {
+        "hits": 2,
+        "misses": 2,
+        "pushes": 1,
+        "unknown": 0
+      },
+      "historicalCaution": "Longest values and participation require independent validation; archived zero is not necessarily a verified play."
+    }
+  ],
+  "windows": {
+    "DET": {
+      "team": {
+        "games": 5,
+        "carries": 130,
+        "rushing_yards": 689,
+        "receiving_yards": 313,
+        "targets": 33,
+        "receptions": 30
+      },
+      "allowed": {
+        "games": 5,
+        "carries": 92,
+        "rushing_yards": 325,
+        "receiving_yards": 328,
+        "targets": 44,
+        "receptions": 34
+      },
+      "playerCarryShares": [
+        {
+          "player": "Jacob Saylors",
+          "carries": 3,
+          "unknown": 0,
+          "share": 0.023076923076923078
+        },
+        {
+          "player": "Jahmyr Gibbs",
+          "carries": 83,
+          "unknown": 0,
+          "share": 0.6384615384615384
+        },
+        {
+          "player": "Sione Vaki",
+          "carries": 29,
+          "unknown": 0,
+          "share": 0.2230769230769231
+        },
+        {
+          "player": "Isiah Pacheco",
+          "carries": 15,
+          "unknown": 0,
+          "share": 0.11538461538461539
+        }
+      ]
+    },
+    "MIN": {
+      "team": {
+        "games": 5,
+        "carries": 114,
+        "rushing_yards": 455,
+        "receiving_yards": 135,
+        "targets": 22,
+        "receptions": 16
+      },
+      "allowed": {
+        "games": 5,
+        "carries": 100,
+        "rushing_yards": 395,
+        "receiving_yards": 139,
+        "targets": 25,
+        "receptions": 21
+      },
+      "playerCarryShares": [
+        {
+          "player": "Aaron Jones",
+          "carries": 49,
+          "unknown": 0,
+          "share": 0.4298245614035088
+        },
+        {
+          "player": "DeeJay Dallas",
+          "carries": 0,
+          "unknown": 0,
+          "share": 0
+        },
+        {
+          "player": "Jordan Mason",
+          "carries": 65,
+          "unknown": 0,
+          "share": 0.5701754385964912
+        },
+        {
+          "player": "Max Bredeson",
+          "carries": 0,
+          "unknown": 0,
+          "share": 0
+        }
+      ]
+    }
+  },
+  "findings": [
+    "Gibbs had 83/107 recorded DET backfield carries W10–13; absent W14; actual 26/28 carries",
+    "Pacheco and Vaki out, Saylors projected RB2; return and opportunity supported rushing over",
+    "Receiving over 47 and longest over 14 missed; rushing and receiving workload should not be coupled"
+  ],
+  "sources": [
+    {
+      "url": "https://fantasy-www.nfl.com/players/jahmyr-gibbs/stats/logs/",
+      "observed": "26/133 rush, 3/19 rec, longest 11",
+      "retrieved": "2026-12-22"
+    },
+    {
+      "url": "https://www.pro-football-reference.com/boxscores/202612200min.htm",
+      "observed": "Gibbs totals corroborated",
+      "retrieved": "2026-12-22"
+    },
+    {
+      "url": "https://www.detroitlions.com/news/inactives-lions-at-vikings-vaki-pacheco-miller",
+      "observed": "Pacheco ankle, Vaki concussion, Blake Miller and Devin Cochran out; Small elevated",
+      "retrieved": "2026-12-22"
+    },
+    {
+      "url": "https://www.vikings.com/news/detroit-lions-game-preview-nfl-week-15-2026",
+      "observed": "Pregame prior meetings context",
+      "retrieved": "2026-12-22"
+    }
+  ],
+  "holds": [
+    "Independent historical game logs and complete HB classification",
+    "Game-specific OL/DL blocking, coverage and verified pregame weather",
+    "Independent final identity and availability reconciliation",
+    "Original chat selections and sportsbook threshold authentication",
+    "No-reception longest market convention"
+  ],
+  "decision": "Diagnostic pass only; archive evidence and external corroboration kept separate. No model changes."
+}
