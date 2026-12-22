@@ -38,6 +38,8 @@ jobs:
           for r in rows:
               if r['status']=='failed': print('UNRESOLVED',r['name'],r['error'])
           PY
+      - name: Install PDF extraction dependency
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - name: Inspect recovered source contents
         run: |
           command -v pdftotext
