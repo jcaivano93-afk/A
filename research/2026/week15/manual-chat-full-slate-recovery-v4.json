@@ -1,0 +1,175 @@
+{
+  "status": "partial_original_chat_recovery",
+  "sourceRun": "fcbbb86b-c79e-4eb9-af9f-aaf5f748515d",
+  "sourceUrl": "https://agent.tinyfish.ai/runs/fcbbb86b-c79e-4eb9-af9f-aaf5f748515d",
+  "sourceConversation": "https://chatgpt.com/c/6b27f41e-f37c-83ea-a8a9-49f0ab72ad51",
+  "noTb": {
+    "classification": "provisional",
+    "timestamp": null,
+    "priorRecord": "manual-chat-tinyfish-recovery-v3.json",
+    "oddsAndHistoricalRates": [
+      {
+        "rank": 1,
+        "odds": -115,
+        "lastFive": "4/5"
+      },
+      {
+        "rank": 2,
+        "odds": -133,
+        "lastFive": "4/5"
+      },
+      {
+        "rank": 3,
+        "odds": -139,
+        "lastFive": "3/5"
+      },
+      {
+        "rank": 4,
+        "odds": -115,
+        "lastFive": "3/5"
+      },
+      {
+        "rank": 5,
+        "odds": -182,
+        "lastFive": "3/5"
+      },
+      {
+        "rank": 6,
+        "odds": -123,
+        "lastFive": "3/5"
+      },
+      {
+        "rank": 7,
+        "odds": -125,
+        "lastFive": "3/5"
+      },
+      {
+        "rank": 8,
+        "odds": 110,
+        "lastFive": "Changed role"
+      },
+      {
+        "rank": 9,
+        "odds": -120,
+        "lastFive": "2/5"
+      },
+      {
+        "rank": 10,
+        "odds": -115,
+        "lastFive": "1/2 starts"
+      },
+      {
+        "rank": 11,
+        "odds": -116,
+        "lastFive": "Limited sample"
+      },
+      {
+        "rank": 12,
+        "odds": -110,
+        "lastFive": "3/5"
+      }
+    ],
+    "context": "Raymond James Stadium open air, 63–68°F, approximately 5 mph wind; Winfield unavailable; Godwin full practice Friday; Etienne expected active. Reported by browser agent; external sources not independently checked."
+  },
+  "balPit": {
+    "classification": "retrospective comparison, not authenticated original",
+    "source": "https://chatgpt.com/c/6b280895-c134-83ea-b3b3-5543297c64e7",
+    "rows": [
+      [
+        "Metcalf",
+        "receptions",
+        "under",
+        4.5
+      ],
+      [
+        "Warren",
+        "rush yards",
+        "under",
+        68.5
+      ],
+      [
+        "Andrews",
+        "receiving yards",
+        "under",
+        29.5
+      ],
+      [
+        "Bateman",
+        "receptions",
+        "under",
+        3.5
+      ],
+      [
+        "Flowers",
+        "receiving yards",
+        "over",
+        69.5
+      ],
+      [
+        "Freiermuth",
+        "receiving yards",
+        "over",
+        24.5
+      ],
+      [
+        "Hill",
+        "receptions",
+        "over",
+        2.5
+      ],
+      [
+        "Brissett",
+        "interceptions",
+        "over",
+        0.5
+      ],
+      [
+        "Dowdle",
+        "rush yards",
+        "under",
+        28.5
+      ],
+      [
+        "Bernard",
+        "receptions",
+        "under",
+        3.5
+      ],
+      [
+        "Metcalf",
+        "receiving yards",
+        "over",
+        49.5
+      ],
+      [
+        "Henry",
+        "longest rush",
+        "under",
+        14.5
+      ]
+    ]
+  },
+  "holds": [
+    "Older messages failed to render",
+    "No absolute original timestamps",
+    "Extractor produced unverified plausible rows on empty chat; exclude",
+    "Do not infer existence of final lists from retrospective summaries"
+  ],
+  "matchups": {
+    "CIN_CAR": "referenced",
+    "MIA_GB": "referenced",
+    "JAX_HOU": "referenced",
+    "CLE_NYG": "partial",
+    "BAL_PIT": "partial retrospective",
+    "NO_TB": "complete provisional",
+    "IND_TEN": "referenced",
+    "ATL_WAS": "referenced",
+    "NYJ_ARI": "research only",
+    "DAL_LA": "retrospective",
+    "DEN_LV": "retrospective",
+    "DET_MIN": "retrospective",
+    "SEA_PHI": "missing",
+    "CHI_BUF": "inaccessible",
+    "NE_KC": "missing"
+  }
+}
