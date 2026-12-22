@@ -1,0 +1,47 @@
+name: Verify private research ledger storage
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Upload or independently restore synthetic record
+        required: true
+        type: choice
+        options: [upload, restore]
+      fixture_id:
+        description: Unique nonprivate fixture identifier (same for both runs)
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - name: Verify synthetic object
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+          MODE: ${{ inputs.mode }}
+          FIXTURE_ID: ${{ inputs.fixture_id }}
+        run: |
+          node <<'JS'
+          const {put,get}=require('@vercel/blob');
+          const {upload,restore}=require('./research-ledger-storage');
+          const {createHash}=require('node:crypto');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            if(!/^[a-zA-Z0-9-]{1,80}$/.test(process.env.FIXTURE_ID))throw Error('invalid fixture id');
+            const record={schemaVersion:1,kind:'recovered',gameId:'synthetic-'+process.env.FIXTURE_ID,capturedAt:'2026-12-22T00:00:00Z',sourceLocator:'synthetic fixture',representation:'summary',evidence:'Synthetic storage verification only'};
+            const body=Buffer.from(JSON.stringify(record));
+            const ref={sha256:createHash('sha256').update(body).digest('hex'),bytes:body.length};
+            const opts={put,get,token:process.env.BLOB_READ_WRITE_TOKEN};
+            if(process.env.MODE==='upload')assert.deepEqual(await upload(record,opts),ref);
+            else if(process.env.MODE==='restore')assert.deepEqual(await restore(ref,opts),record);
+            else throw Error('invalid mode');
+            console.log(JSON.stringify({mode:process.env.MODE,...ref,runId:process.env.GITHUB_RUN_ID}));
+          })().catch(e=>{console.error(e.message);process.exitCode=1;});
+          JS
