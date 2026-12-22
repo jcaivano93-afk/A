@@ -1,0 +1,56 @@
+name: Recover Detroit RB official evidence
+on:
+  push:
+    branches: [research/week15-ledger-contract]
+    paths: [.github/workflows/recover-detroit-rb.yml]
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Discover games and archive ESPN and NFL sources
+        run: |
+          mkdir raw
+          python3 - <<'PY'
+          import urllib.request,json,hashlib,datetime,re
+          from pathlib import Path
+          manifest=[]
+          def get(name,url):
+              try:
+                  with urllib.request.urlopen(url,timeout=60) as r: b=r.read()
+                  Path('raw',name).write_bytes(b)
+                  manifest.append(dict(name=name,url=url,sha256=hashlib.sha256(b).hexdigest(),bytes=len(b),retrievedAt=datetime.datetime.now(datetime.timezone.utc).isoformat()))
+                  return b
+              except Exception as e:
+                  manifest.append(dict(name=name,url=url,error=str(e)))
+                  return b''
+          for date,opp in [('20261115','NE'),('20261122','TB'),('20261126','CHI'),('20261206','ATL'),('20261213','TEN')]:
+              b=get(opp+'-scoreboard.json','https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates='+date)
+              if not b: continue
+              for event in json.loads(b).get('events',[]):
+                  c=event['competitions'][0]
+                  teams={x['team']['abbreviation'] for x in c['competitors']}
+                  if teams!={'DET',opp}: continue
+                  print('MATCH',date,opp,event['id'],event.get('name'))
+                  get(opp+'-summary.json','https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event='+event['id'])
+                  home=next(x['team']['abbreviation'] for x in c['competitors'] if x['homeAway']=='home')
+                  away=next(x['team']['abbreviation'] for x in c['competitors'] if x['homeAway']=='away')
+                  names={'DET':'lions','NE':'patriots','TB':'buccaneers','CHI':'bears','ATL':'falcons','TEN':'titans'}
+                  week=event.get('week',{}).get('number') or {'NE':10,'TB':11,'CHI':12,'ATL':13,'TEN':14}[opp]
+                  url=f"https://www.nfl.com/games/{names[away]}-at-{names[home]}-2026-reg-{week}"
+                  html=get(opp+'-nfl.html',url)
+                  links=set(re.findall(rb'https://static[.]www[.]nfl[.]com/[^"<>\s\\]+[.]pdf',html))
+                  for i,link in enumerate(sorted(links)):
+                      get(f'{opp}-candidate-{i}.pdf',link.decode())
+          Path('raw/manifest.json').write_text(json.dumps(manifest,indent=2))
+          print(json.dumps(manifest,indent=2))
+          PY
+          cd raw
+          sha256sum * > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: detroit-rb-source-candidates
+          path: raw/
+          retention-days: 30
