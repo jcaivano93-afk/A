@@ -1,0 +1,79 @@
+{
+  "status": "partial_personnel_context_verified",
+  "gameId": "2026_15_CHI_BUF",
+  "parent": "research/2026/week15/chi-buf-rb-positional-reconciliation-v1.json",
+  "opponents": [
+    {
+      "week": 10,
+      "team": "NYJ",
+      "finding": "Official inactive list contains no offensive linemen; actual starting lineup and blocking performance unverified",
+      "url": "https://www.newyorkjets.com/news/jets-vs-bills-nfl-game-inactives-11-15-2026",
+      "published": "2026-11-15"
+    },
+    {
+      "week": 11,
+      "team": "MIA",
+      "finding": "Center Aaron Brewer returned; expected starting line restored according to reporting",
+      "url": "https://sports.yahoo.com/articles/aaron-brewer-returns-dolphins-o-163537597.html",
+      "published": "2026-11-22"
+    },
+    {
+      "week": 13,
+      "team": "NE",
+      "finding": "Three starting linemen questionable entering weekend; available starting unit cleared according to reporting",
+      "url": "https://www.patspulpit.com/new-england-patriots-news/146232/patriots-vs-bills-inactives-nfl-week-13",
+      "published": "2026-12-06"
+    },
+    {
+      "week": 14,
+      "team": "GB",
+      "finding": "Aaron Banks inactive; Sean Rhyan active",
+      "url": "https://www.packers.com/news/packers-bills-week-14-inactives-dec-13-2026",
+      "published": "2026-12-13"
+    }
+  ],
+  "buffalo": [
+    {
+      "week": 11,
+      "findings": [
+        "Ed Oliver active with oblique issue",
+        "Dorian Williams inactive",
+        "T.J. Sanders inactive"
+      ],
+      "url": "https://www.buffalobills.com/news/buffalo-bills-inactives-vs-dolphins-week-11",
+      "published": "2026-11-22"
+    },
+    {
+      "week": 12,
+      "findings": [
+        "Overall run defense ranked eighth, 94.1 yards per game before Week 12; not HB-only or Week 15 rank"
+      ],
+      "url": "https://www.buffalobills.com/news/top-storylines-for-bills-vs-chiefs-week-12-thanksgiving",
+      "published": "2026-11-24"
+    },
+    {
+      "week": 14,
+      "findings": [
+        "Greg Rousseau out"
+      ],
+      "url": "https://www.buffalobills.com/news/buffalo-bills-injury-report-vs-packers-week-14",
+      "published": "2026-12-11"
+    },
+    {
+      "week": 15,
+      "findings": [
+        "Rousseau missed second consecutive game; retrospective confirmation only"
+      ],
+      "url": "https://www.buffalobills.com/news/bills-coaching-notes-rousseau-s-status-brady-s-play-calling-leonhard-s-denver-connections",
+      "published": "2026-12-20"
+    }
+  ],
+  "holds": [
+    "Complete game-specific OL starting lineups and blocking grades",
+    "Week 12 opponent personnel source recheck",
+    "Week 15 HB-specific defensive rank",
+    "Archived final availability reconciliation",
+    "Original chat selection reconciliation"
+  ],
+  "decision": "Availability context only; no causal blocking claims, no model changes."
+}
