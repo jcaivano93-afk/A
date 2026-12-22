@@ -1,0 +1,49 @@
+name: QB Week 15 archive verification
+on:
+  push:
+    branches: [research/qb-week15-unattended]
+    paths:
+      - '.github/workflows/qb-week15-archive-verification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: qb-week15-archive-verification
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/research/qb-week15-unattended'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: node --check research/experiments/rb01-archive-inventory.js
+      - name: Recompute archive and source digests
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+        run: node research/experiments/rb01-archive-inventory.js
+      - name: Check Week 15 scope and archive integrity
+        if: always()
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const r = JSON.parse(fs.readFileSync('research-output/rb01-archive-inventory.json'));
+          const games = r.games.filter(g => g.week === 15);
+          const verified = games.filter(g => g.archiveStatus === 'byte_verified_pregame_timestamps' && g.candidateArchiveMatch);
+          const report = {status:'archive_stage_only', games:games.map(g=>({gameId:g.gameId,archiveStatus:g.archiveStatus,candidateArchiveMatch:g.candidateArchiveMatch,holds:g.holds})),verifiedCount:verified.length,scopeCount:games.length,inventoryStatus:r.status};
+          fs.writeFileSync('research-output/qb-week15-archive-status.json',JSON.stringify(report,null,2));
+          if(r.status !== 'inventory_only' || verified.length < 12) process.exitCode=1;
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qb-week15-archive-status
+          path: |
+            research-output/qb-week15-archive-status.json
+            research-output/rb01-archive-inventory.json
+          if-no-files-found: error
+          retention-days: 7
