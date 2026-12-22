@@ -1,0 +1,79 @@
+name: QB official participation reconciliation
+on:
+  push:
+    branches: [research/qb-week15-unattended]
+    paths: [.github/workflows/qb-gamebook-participation.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: qb-gamebook-structure
+          run-id: 51120916591
+          github-token: ${{ github.token }}
+          path: books
+      - uses: actions/download-artifact@v4
+        with:
+          name: qb-independent-espn-evidence
+          run-id: 51118310065
+          github-token: ${{ github.token }}
+          path: independent
+      - name: Parse official participation and match game context
+        run: |
+          node <<'JS'
+          const fs=require('fs'),assert=require('assert/strict'),crypto=require('crypto');
+          const books=JSON.parse(fs.readFileSync('books/gamebook-structure.json'));
+          const idx=JSON.parse(fs.readFileSync('independent/index.json'));
+          const norm=s=>String(s||'').toLowerCase().replace(/[^a-z]/g,'');
+          const short=s=>{const a=s.trim().split(/\s+/);return norm(a[0][0]+a.slice(1).join(' '));};
+          function parse(header){
+            const lines=header.split('\n'),out=[];
+            const sub=lines.findIndex(l=>l.includes('Substitutions')),dnp=lines.findIndex(l=>l.includes('Did Not Play')),inactive=lines.findIndex(l=>l.includes('Not Active')),end=lines.findIndex(l=>l.includes('Field Goals'));
+            assert.ok(sub>0&&dnp>sub&&inactive>dnp&&end>inactive);
+            const offense=lines.findIndex(l=>/Offense\s+Defense\s+Offense\s+Defense/.test(l));
+            assert.ok(offense>0&&offense<sub);
+            const starts=[...lines[offense].matchAll(/Offense/g)].map(m=>m.index);
+            for(const l of lines.slice(offense+1,sub)){
+              const q=[...l.matchAll(/\bQB\s+(\d+)\s+([\w.'-]+)/g)];
+              for(const m of q)out.push({side:m.index<starts[1]-10?'away':'home',number:Number(m[1]),name:m[2],status:'started'});
+            }
+            for(const [from,to,status,label] of [[sub,dnp,'substitute','Substitutions'],[dnp,inactive,'did_not_play','Did Not Play'],[inactive,end,'inactive','Not Active']]){
+              const boundary=lines[from].lastIndexOf(label)-25;
+              assert.ok(boundary>40);
+              for(const l of lines.slice(from+1,to))for(const m of l.matchAll(/\b(?:3QB|QB)\s+(\d+)\s+([\w.'-]+)/g))out.push({side:m.index<boundary?'away':'home',number:Number(m[1]),name:m[2],status});
+            }
+            return out;
+          }
+          const reports=[];
+          for(const b of books){
+            const id=b.file.replace(/\.pdf$/,'');
+            const rec=idx.records.find(r=>r.id===id);
+            if(!rec){reports.push({id,hold:'missing independent game'});continue;}
+            const f='game-'+id+'.json',ref=idx.manifest.find(m=>m.file===f),bytes=fs.readFileSync('independent/'+f);
+            assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),ref.sha256);
+            const j=JSON.parse(bytes),c=j.header.competitions[0],teams=Object.fromEntries(c.competitors.map(t=>[t.homeAway,t.team]));
+            const date=/Date:\s+\w+,\s+(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(b.header);
+            const expected=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'numeric',day:'numeric',year:'numeric'}).format(new Date(c.date));
+            const context=!!date&&[date[1],date[2],date[3]].map(Number).join('/')===expected&&norm(b.header).includes(norm(teams.away.displayName+' at '+teams.home.displayName));
+            const rows=parse(b.header);
+            for(const p of rows){
+              const team=teams[p.side].abbreviation,groups=rec.groups.filter(g=>g.team===({JAC:'JAX',LAR:'LA',WSH:'WAS'}[team]||team)&&g.category==='passing');
+              const matches=groups.flatMap(g=>g.athletes).filter(a=>short(a.name)===norm(p.name));
+              p.team=team;p.espnMatches=matches.map(a=>({id:a.id,name:a.name}));
+              p.statusConflict=matches.length>0&&['did_not_play','inactive'].includes(p.status);
+              p.identityStatus='held_pending_full_name_DOB';
+            }
+            reports.push({id,context,rows,hold:!context?'game context mismatch':null});
+          }
+          console.log('QB_PARTICIPATION_PILOT '+JSON.stringify(reports));
+          fs.writeFileSync('qb-participation-pilot.json',JSON.stringify(reports,null,2));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qb-participation-pilot
+          path: qb-participation-pilot.json
