@@ -34,6 +34,11 @@ async function main(){
  const schedules=new Map(extract('schedules').map(g=>[g.game_id,{kickoff:kickoff(g)}]));
  const teams=pair.split('_');const players=[...new Set(stats.filter(r=>r.position==='QB'&&teams.includes(r.team)).map(r=>r.player_id))];
  const pbp=extract('pbp');
+ const diagnostics={rows:pbp.length,fields:Object.keys(pbp[0]||{}),values:{}};
+ for(const k of ['no_play','play_type','two_point_attempt','complete_pass','rush_attempt','lateral_reception','yards_gained','passer_player_id','rusher_player_id','game_id']){
+ const counts={};for(const r of pbp){const v=r[k];const key=v===undefined?'undefined':v===null?'null':(['yards_gained','passer_player_id','rusher_player_id','game_id'].includes(k)?typeof v:typeof v+':'+String(v));counts[key]=(counts[key]||0)+1;}diagnostics.values[k]=counts;
+ }
+ console.log('QB_PBP_DIAGNOSTICS '+id+' '+JSON.stringify(diagnostics));
  const byGame=new Map();
  for(const play of pbp){if(!schedules.has(play.game_id))continue;if(!byGame.has(play.game_id))byGame.set(play.game_id,[]);byGame.get(play.game_id).push(play);}
  const rows=players.map(p=>({playerId:p,history:history(stats,p,a.targetKickoffIso,schedules).map(h=>{
@@ -42,7 +47,7 @@ async function main(){
  const provisional=longest(plays,p,h.game_id,plays.length>0);
  return {...h,provisionalLongest:provisional,playByPlayRows:plays.length,longestStatus:'held_pending_completeness_and_official_reconciliation'};
  })}));
- report.push({id,status:'provisional_stats_only',sourceSha256:sr.sha256,players:rows,holds:['participation','identity','longest_play_completeness','opponent_allowances','market_origin']});
+ report.push({id,status:'provisional_stats_only',sourceSha256:sr.sha256,diagnostics,players:rows,holds:['participation','identity','longest_play_completeness','opponent_allowances','market_origin']});
  }catch(err){report.push({id,status:'held',reason:String(err.message)});}}}finally{fs.rmSync(dir,{recursive:true,force:true});}
  fs.mkdirSync('research-output',{recursive:true});fs.writeFileSync('research-output/qb-week15-provisional.json',JSON.stringify(report,null,2));if(report.some(r=>r.status==='held'))process.exitCode=1;
 }
