@@ -31,7 +31,8 @@ async function main(){
  const file=path.join(dir,'source.tar.gz');fs.writeFileSync(file,await read(sr.pathname,sr));
  const extract=k=>JSON.parse(execFileSync('tar',['-xOzf',file,'data/'+k+'.json'],{maxBuffer:512*1024*1024}));
  const stats=extract('stats_player').filter(r=>Number(r.season)===2026&&Number(r.week)<15&&r.season_type==='REG');
- const schedules=new Map(extract('schedules').map(g=>[g.game_id,{kickoff:kickoff(g)}]));
+ const scheduleRows=extract('schedules');
+ const schedules=new Map(scheduleRows.map(g=>[g.game_id,{kickoff:kickoff(g)}]));
  const teams=pair.split('_');const players=[...new Set(stats.filter(r=>r.position==='QB'&&teams.includes(r.team)).map(r=>r.player_id))];
  const pbp=extract('pbp');
  const diagnostics={rows:pbp.length,fields:Object.keys(pbp[0]||{}),values:{}};
@@ -47,7 +48,17 @@ async function main(){
  const provisional=longest(plays,p,h.game_id,plays.length>0);
  return {...h,provisionalLongest:provisional,playByPlayRows:plays.length,longestStatus:'held_pending_completeness_and_official_reconciliation'};
  })}));
- report.push({id,status:'provisional_stats_only',sourceSha256:sr.sha256,diagnostics,players:rows,holds:['participation','identity','longest_play_completeness','opponent_allowances','market_origin']});
+ const opponentProfiles=teams.map(defense=>{
+ const games=scheduleRows.filter(g=>Number(g.season)===2026&&Number(g.week)<15&&g.game_type==='REG'&&(g.home_team===defense||g.away_team===defense)&&Number.isFinite(Date.parse(kickoff(g)))&&Date.parse(kickoff(g))<cutoff).sort((a,b)=>Date.parse(kickoff(b))-Date.parse(kickoff(a))).map(g=>{
+ const opponent=g.home_team===defense?g.away_team:g.home_team;
+ const ids=[...new Set(stats.filter(r=>r.game_id===g.game_id&&r.team===opponent&&r.position==='QB').map(r=>r.player_id))];
+ const qbs=ids.map(p=>{const h=history(stats.filter(r=>r.game_id===g.game_id),p,a.targetKickoffIso,schedules)[0];return {...h,provisionalLongest:longest(byGame.get(g.game_id)||[],p,g.game_id,(byGame.get(g.game_id)||[]).length>0)};});
+ return {gameId:g.game_id,opponent,kickoff:kickoff(g),qbs,status:qbs.length?'provisional':'held_missing_qb_rows'};
+ });
+ return {defense,season:games,lastFive:games.slice(0,5),status:'held_pending_independent_participation_and_stat_reconciliation'};
+ });
+ console.log('QB_OPPONENT_COVERAGE '+id+' '+JSON.stringify(opponentProfiles.map(p=>({defense:p.defense,season:p.season.length,lastFive:p.lastFive.length,missing:p.season.filter(g=>!g.qbs.length).length}))));
+ report.push({id,opponentProfiles,status:'provisional_stats_only',sourceSha256:sr.sha256,diagnostics,players:rows,holds:['participation','identity','longest_play_completeness','opponent_allowances','market_origin']});
  }catch(err){report.push({id,status:'held',reason:String(err.message)});}}}finally{fs.rmSync(dir,{recursive:true,force:true});}
  fs.mkdirSync('research-output',{recursive:true});fs.writeFileSync('research-output/qb-week15-provisional.json',JSON.stringify(report,null,2));if(report.some(r=>r.status==='held'))process.exitCode=1;
 }
