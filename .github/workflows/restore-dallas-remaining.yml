@@ -1,0 +1,50 @@
+name: Restore remaining Dallas archive
+on:
+  push:
+    branches: [research/week15-ledger-contract]
+    paths: [.github/workflows/restore-dallas-remaining.yml]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Restore exact archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/${{ github.repository }}/actions/artifacts/17603680579/zip > restored.zip
+          echo '6c2e0b9d475bbf3dd2a5b84ebdb5d5a879865c1ffd0a8558a2f363807375c5a8  restored.zip' | sha256sum -c -
+          unzip -t restored.zip
+          unzip -q restored.zip -d restored
+          cd restored
+          sha256sum -c SHA256SUMS
+          echo 'c5378c33a7fcac7cc0c2dde42e6a89640252f86325f192692a577d37b4cdc651  sf.pdf
+          1d2d1bd9f7c386f7fbb9fbb976efae3b1466423fe4afb5f1177fb9b12dd31ca7  ten.pdf
+          6099c939332bc8d05a13a625bc7482529a5c7f15243aa0625dbfb1882f28548b  sf-team.html
+          019258dba227f87a17c724a7d6ba7757cf4502670bec192e2438530b7b73e960  ten-team.html
+          455b55f390d8da9c55e0ec1b25850bf11a1dc0574fc806326ddf54f14e3aadf8  ind-team.html' | sha256sum -c -
+      - name: Inspect participation and final statistics
+        run: |
+          sudo apt-get update && sudo apt-get install -y poppler-utils
+          for f in restored/*.pdf; do
+            pdftotext -layout "$f" "$f.txt"
+            head -115 "$f.txt"
+            grep -in -A 100 'Playtime Percentage' "$f.txt"
+          done
+      - name: Retrieve Indianapolis official gamebook separately
+        run: |
+          mkdir ind
+          curl --fail --location 'https://static.www.nfl.com/image/upload/v1794224921/gamecenter/ab38123a-4feb-11f1-abca-2c54536568a9.pdf' -o ind/ind.pdf
+          cd ind
+          sha256sum ind.pdf > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          pdftotext -layout ind.pdf /tmp/ind.txt
+          head -115 /tmp/ind.txt
+          grep -in -A 100 'Playtime Percentage' /tmp/ind.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dallas-ind-official-gamebook
+          path: ind/
+          retention-days: 30
