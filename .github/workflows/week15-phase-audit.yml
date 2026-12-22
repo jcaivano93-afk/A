@@ -1,0 +1,48 @@
+name: Week 15 prediction phase audit
+on:
+  push:
+    branches: [research/qb-week15-unattended]
+    paths: [.github/workflows/week15-phase-audit.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: qb-independent-espn-evidence
+          run-id: 51118310065
+          github-token: ${{ github.token }}
+          path: independent
+      - run: |
+          node <<'JS'
+          const fs=require('fs'),crypto=require('crypto'),assert=require('assert/strict');
+          const h=JSON.parse(fs.readFileSync('research/2026/week15/recovered-halftime-ledger-v1.json'));
+          const pre=JSON.parse(fs.readFileSync('research/2026/week15/recovered-frozen-selection-ledger-v1.json'));
+          const idx=JSON.parse(fs.readFileSync('independent/index.json'));
+          const norm=s=>String(s||'').toLowerCase().replace(/[^a-z]/g,'').replace(/jr$/,'');
+          const rows=[];
+          for(const r of h.rows){
+            const file='game-'+r.game+'.json',raw=fs.readFileSync('independent/'+file);
+            const source=idx.manifest.find(m=>m.file===file);assert.ok(source);
+            assert.equal(crypto.createHash('sha256').update(raw).digest('hex'),source.sha256);
+            const j=JSON.parse(raw),category=r.market==='rushing_yards'?'rushing':'receiving',matches=[];
+            for(const t of j.boxscore.players||[])for(const c of t.statistics||[])if(c.name===category)for(const a of c.athletes||[])if(norm(a.athlete.displayName)===norm(r.player)){
+              const v=a.stats[c.labels.indexOf('YDS')];if(v!=null&&String(v).trim()!==''&&Number.isFinite(Number(v)))matches.push({name:a.athlete.displayName,id:a.athlete.id,team:t.team.abbreviation,value:Number(v)});
+            }
+            const actual=matches.length===1?matches[0].value:null;
+            rows.push({...r,sourceHash:source.sha256,matches,actual,referenceComparison:actual===null?'held':actual>r.threshold?'hit':actual===r.threshold?'push':'miss',authenticatedGrade:false});
+          }
+          const candidates=Array.isArray(pre)?pre:pre.rows||pre.selections||[];
+          const overlaps=rows.map(r=>({game:r.game,player:r.player,market:r.market,candidates:candidates.filter(p=>norm(p.playerName||p.player||p.name)===norm(r.player)&&String(p.gameId||p.game||p.matchup||'').includes(r.game.replace('2026_15_','')))}));
+          console.log('PHASE_AUDIT '+JSON.stringify({rows,preLedgerKeys:Object.keys(pre),preCandidateCount:candidates.length,overlaps}));
+          fs.writeFileSync('phase-audit.json',JSON.stringify({rows,overlaps,unresolved:h.unresolved,policy:'Reference comparisons only; no authenticated grading or pregame ledger mutation'},null,2));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: week15-phase-audit
+          path: phase-audit.json
