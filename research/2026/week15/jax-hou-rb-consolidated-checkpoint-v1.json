@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "gameId": "2026_15_JAX_HOU",
+  "status": "diagnostic_checkpoint_complete_with_unresolved_holds",
+  "archivePath": "research/2026/week15/batch-archive/2026_15_JAX_HOU.json",
+  "archiveBlob": "3f2d10cca95a877f44a38fbba0edcb2a55e9aba4",
+  "sourceRun": 50980420607,
+  "sources": [
+    {
+      "url": "https://www.houstontexans.com/gameday/2026/week-15-texans-vs-jaguars/box-score",
+      "type": "official_postgame",
+      "retrieved": "2026-12-22"
+    },
+    {
+      "url": "https://www.jaguars.com/news/in-and-out-2026-week-15-lawrence-out",
+      "type": "official_pregame",
+      "published": "2026-12-20 11:30 ET"
+    },
+    {
+      "url": "https://www.houstontexans.com/news/inactives-week-15-vs-jacksonville-jaguars",
+      "type": "official_pregame",
+      "published": "2026-12-20 10:30 CT"
+    },
+    {
+      "url": "https://www.houstontexans.com/news/week-15-injury-report-texans-vs-jaguars",
+      "type": "official_pregame",
+      "updated": "2026-12-18 14:47 site time"
+    }
+  ],
+  "grades": [
+    {
+      "player": "Bhayshul Tuten",
+      "prop": "longest_reception",
+      "side": "under",
+      "threshold": 11,
+      "actual": -1,
+      "result": "hit"
+    },
+    {
+      "player": "Chris Rodriguez Jr.",
+      "prop": "rushing_yards",
+      "side": "over",
+      "threshold": 19,
+      "actual": 15,
+      "result": "miss"
+    },
+    {
+      "player": "Bhayshul Tuten",
+      "prop": "receiving_yards",
+      "side": "over",
+      "threshold": 20,
+      "actual": -1,
+      "result": "miss"
+    },
+    {
+      "player": "Chris Rodriguez Jr.",
+      "prop": "receiving_yards",
+      "side": "over",
+      "threshold": 5,
+      "actual": 0,
+      "result": "miss"
+    },
+    {
+      "player": "Chris Rodriguez Jr.",
+      "prop": "longest_reception",
+      "side": "over",
+      "threshold": 5,
+      "actual": null,
+      "result": "held_no_reception_grading_convention"
+    },
+    {
+      "player": "Bhayshul Tuten",
+      "prop": "rushing_yards",
+      "side": "over",
+      "threshold": 79,
+      "actual": 70,
+      "result": "miss"
+    }
+  ],
+  "defense": {
+    "JAX": {
+      "carries": 92,
+      "rushYards": 318,
+      "recYards": 144
+    },
+    "HOU": {
+      "carries": 106,
+      "rushYards": 444,
+      "recYards": 136
+    }
+  },
+  "workload": {
+    "week14": {
+      "tuten": 20,
+      "dobbins": 9,
+      "rodriguez": null,
+      "total": 29
+    },
+    "week15": {
+      "tuten": 21,
+      "dobbins": 14,
+      "rodriguez": 4,
+      "total": 39
+    }
+  },
+  "personnel": {
+    "tuten": "LP LP LP ankle/foot no designation",
+    "rodriguez": "FP FP FP neck no designation",
+    "lawrence": "out concussion",
+    "houstonInactive": [
+      "Ed Ingram",
+      "Wyatt Teller",
+      "Logan Hall",
+      "Jake Hansen"
+    ],
+    "houstonTackles": "Trent Brown and Aireontae Ersery questionable Friday, not listed inactive"
+  },
+  "findings": [
+    "Returning Dobbins and Tuten change replacement workload context for Rodriguez",
+    "Archived ESPN note December 17 anticipated diminished Rodriguez role",
+    "Marks and Jordan held despite ESPN active evidence; official inactive lists do not list either, box score confirms participation retrospectively",
+    "Tuten single reception -1; preserve signed longest reception",
+    "No-reception longest market held pending convention"
+  ],
+  "holds": [
+    "Independent historical box scores and complete HB classification",
+    "Game-specific blocking/coverage metrics and actual roof status",
+    "Independent pregame identity and active roster reconciliation",
+    "Authenticated sportsbook lines and original chat selection reconciliation",
+    "No-reception market grading convention"
+  ],
+  "decision": "No model changes; append only. Reference thresholds not authenticated markets.",
+  "next": "New Orleans Tampa Bay per current diagnostic queue"
+}
