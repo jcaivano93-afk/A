@@ -1,0 +1,68 @@
+name: QB chronological reference pilot
+on:
+  push:
+    branches: [research/qb-week15-unattended]
+    paths: [.github/workflows/qb-week15-walk-forward.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: qb-recovered-verified
+          run-id: 51025816842
+          github-token: ${{ github.token }}
+          path: recovered
+      - name: Chronological reference simulation
+        run: |
+          set -euo pipefail
+          echo '0f34283536bd2816c1f3abaeac7c05b79194366895894f3c4fc2909b9003be0c  recovered/qb-week15-provisional.json' | sha256sum -c -
+          node <<'JS'
+          const fs=require('fs'),assert=require('assert/strict');
+          const a=JSON.parse(fs.readFileSync('recovered/qb-week15-provisional.json'));
+          const series=new Map(),conflicts=new Set();
+          for(const m of a)for(const p of m.comparisons)for(const [market,w] of Object.entries(p.markets)){
+            if(!['passing_yards','rushing_yards'].includes(market))continue;
+            const key=p.playerId+'|'+market;
+            if(!series.has(key))series.set(key,new Map());
+            const s=series.get(key);
+            for(const o of w.season.observations){
+              if(!Number.isFinite(o.value))continue;
+              if(s.has(o.gameId)&&s.get(o.gameId)!==o.value)conflicts.add(key);
+              s.set(o.gameId,o.value);
+            }
+          }
+          const median=v=>{const s=[...v].sort((a,b)=>a-b),i=Math.floor(s.length/2);return s.length%2?s[i]:(s[i-1]+s[i])/2;};
+          const mean=v=>v.reduce((a,b)=>a+b,0)/v.length;
+          const week=id=>Number(id.split('_')[1]);
+          const side=(v,t)=>v>t?'over':v<t?'under':'hold';
+          const rows=[];
+          for(const [key,s] of series){
+            if(conflicts.has(key))continue;
+            const [playerId,market]=key.split('|'),games=[...s].map(([id,value])=>({id,value,week:week(id)})).sort((a,b)=>a.week-b.week);
+            assert.ok(games.every(g=>g.week>=1&&g.week<=14));
+            for(const g of games){
+              const prior=games.filter(x=>x.week<g.week);
+              if(prior.length<5)continue;
+              const season=prior.map(x=>x.value),recent=season.slice(-5);
+              const threshold=median(season)+0.5;
+              const predictions={seasonMean:side(mean(season),threshold),recentMean:side(mean(recent),threshold),recentMedian:side(median(recent),threshold),combinedMean:side((mean(season)+mean(recent))/2,threshold)};
+              rows.push({playerId,market,gameId:g.id,week:g.week,priorGameIds:prior.map(x=>x.id),threshold,predictions,actual:g.value,actualSide:side(g.value,threshold)});
+            }
+          }
+          const results={};for(const market of ['passing_yards','rushing_yards'])for(const method of ['seasonMean','recentMean','recentMedian','combinedMean']){
+            const all=rows.filter(r=>r.market===market),graded=all.filter(r=>r.predictions[method]!=='hold'&&r.actualSide!=='hold');
+            results[market+'|'+method]={hits:graded.filter(r=>r.predictions[method]===r.actualSide).length,graded:graded.length,held:all.length-graded.length,overs:graded.filter(r=>r.predictions[method]==='over').length};
+          }
+          const report={status:'retrospective_chronological_simulation_not_authenticated_pregame',threshold:'prior season median + 0.5 synthetic reference',limitations:['week15 survivor cohort','historical source publication timestamps and participation not independently verified','not sportsbook lines','not unseen holdout'],conflicts:[...conflicts],rows,results};
+          console.log('QB_REPLAY_SUMMARY '+JSON.stringify({series:series.size,conflicts:[...conflicts],rows:rows.length,results}));fs.writeFileSync('qb-walk-forward.json',JSON.stringify(report,null,2));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qb-chronological-reference-pilot
+          path: qb-walk-forward.json
+          if-no-files-found: error
