@@ -1,0 +1,60 @@
+name: QB ESPN stat reconciliation
+on:
+  push:
+    branches: [research/qb-week15-unattended]
+    paths: [.github/workflows/qb-espn-stat-reconciliation.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: qb-independent-espn-evidence
+          run-id: 51118310065
+          github-token: ${{ github.token }}
+          path: independent
+      - name: Normalize independent individual statistics
+        run: |
+          node <<'JS'
+          const fs=require('fs'),crypto=require('crypto'),assert=require('assert/strict');
+          const idx=JSON.parse(fs.readFileSync('independent/index.json'));
+          for(const m of idx.manifest){const b=fs.readFileSync('independent/'+m.file);assert.equal(b.length,m.bytes);assert.equal(crypto.createHash('sha256').update(b).digest('hex'),m.sha256);}
+          const integer=x=>/^-?\d+$/.test(String(x))?Number(x):null;
+          const rows=[],holds=[];
+          for(const r of idx.records){
+            const people=new Map();
+            for(const g of r.groups.filter(g=>['passing','rushing'].includes(g.category)))for(const a of g.athletes){
+              if(!a.id||!a.name||!Array.isArray(a.stats)||a.stats.length!==g.labels.length){holds.push({game:r.id,athlete:a,reason:'invalid_row'});continue;}
+              const key=g.team+'|'+a.id;
+              if(!people.has(key))people.set(key,{game:r.id,team:g.team,espnId:a.id,name:a.name,values:{},categories:[]});
+              const p=people.get(key),s=Object.fromEntries(g.labels.map((k,i)=>[k,a.stats[i]]));
+              if(p.categories.includes(g.category)){holds.push({game:r.id,key,reason:'duplicate_category'});p.conflict=true;continue;}
+              p.categories.push(g.category);
+              if(g.category==='passing'){
+                const ca=/^(\d+)\/(\d+)$/.exec(String(s['C/ATT']));
+                Object.assign(p.values,{completions:ca?Number(ca[1]):null,attempts:ca?Number(ca[2]):null,passing_yards:integer(s.YDS),passing_tds:integer(s.TD),interceptions:integer(s.INT)});
+              }else Object.assign(p.values,{rush_attempts:integer(s.CAR),rushing_yards:integer(s.YDS),longest_rush:integer(s.LONG)});
+            }
+            for(const p of people.values()){
+              if(p.categories.includes('passing')){
+                p.values.longest_pass=null;
+                p.statParticipationEvidence=!p.conflict&&((p.values.attempts??0)>0||(p.values.rush_attempts??0)>0);
+                p.identityStatus='held_pending_independent_NFL_identity';
+                p.completenessStatus='held_pending_official_gamebook';
+                rows.push(p);
+              }
+            }
+          }
+          const markets=['completions','attempts','passing_yards','passing_tds','interceptions','rush_attempts','rushing_yards','longest_rush','longest_pass'];
+          const coverage=Object.fromEntries(markets.map(k=>[k,rows.filter(r=>!r.conflict&&Number.isFinite(r.values[k])).length]));
+          console.log('QB_ESPN_NORMALIZED '+JSON.stringify({passingParticipantRows:rows.length,statParticipationEvidence:rows.filter(r=>r.statParticipationEvidence).length,coverage,holds:holds.length,verifiedIdentity:0,verifiedCompleteness:0}));
+          fs.writeFileSync('qb-espn-normalized.json',JSON.stringify({rows,holds,coverage,scope:'all ESPN passing-category athletes, not verified QB-only cohort'},null,2));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qb-espn-normalized
+          path: qb-espn-normalized.json
