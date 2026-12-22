@@ -15,3 +15,4 @@ jobs:
           node-version: '20'
       - run: node research/experiments/qb01-normalize.js
       - run: node research/experiments/qb01-longest.js
+      - run: node research/experiments/qb01-allowance-unit.js
