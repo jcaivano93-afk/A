@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "gameId": "2026_15_CIN_CAR",
+  "status": "diagnostic_checkpoint_complete_with_unresolved_holds",
+  "records": [
+    {
+      "name": "cin-car-rb-archive-audit-v1",
+      "sha": "5f050ae099acccdd1ecdde882107e60b4d4b36ca",
+      "status": "archived_source_only"
+    },
+    {
+      "name": "cin-car-rb-official-outcomes-v1",
+      "sha": "56806493716a8a0330412ed43c5b04584c46a9c3",
+      "status": "official_outcomes_corroborated_pregame_context_partial"
+    },
+    {
+      "name": "cin-car-rb-opponent-reconciliation-v1",
+      "sha": "234908df4688f838e979daad8fbf7bb5e42d4a75",
+      "status": "partial_independent_opponent_reconciliation"
+    },
+    {
+      "name": "cin-car-rb-reconciliation-addendum-v1",
+      "sha": "0097c7678d7e72f1d8c21ff1aa0b114a67ad8088",
+      "status": "specific_discrepancies_resolved_personnel_partial"
+    }
+  ],
+  "referenceGrades": {
+    "hits": 0,
+    "misses": 3,
+    "thresholdOrigin": "model_reference_not_authenticated_market",
+    "verification": "Prior official-outcomes record; external sources not independently reopened in this consolidation"
+  },
+  "findings": {
+    "hubbard": {
+      "recentCarries": 121,
+      "recentRushingYards": 635,
+      "teamCarries": 142,
+      "sharedAfterBrooksReturn": {
+        "hubbard": 42,
+        "brooks": 10,
+        "total": 52
+      },
+      "week15": {
+        "hubbard": 19,
+        "brooks": 10,
+        "other": 1,
+        "total": 30
+      }
+    },
+    "cincinnati": {
+      "brownCarries": 49,
+      "perineCarries": 39,
+      "otherCarries": 8,
+      "total": 96,
+      "brownTargets": 29,
+      "totalTargets": 38
+    },
+    "opponentAllowances": {
+      "CIN": {
+        "carries": 100,
+        "rushYards": 405,
+        "receivingYards": 146
+      },
+      "CAR": {
+        "carries": 90,
+        "rushYards": 472,
+        "receivingYards": 207
+      }
+    },
+    "eligibility": "Only Hubbard eligible in archived RB audit; Brown, Jonathon Brooks and Perine held despite ESPN active evidence",
+    "positionalCorrections": "Two WR rushing contributions excluded; Minnesota totals reported reconciled in addendum"
+  },
+  "hypotheses": [
+    "Separate workload competition from availability",
+    "Evaluate coach-reported workload changes prospectively",
+    "Compare recent opponent allowances against season context",
+    "Separate receiving and rushing opportunity",
+    "Separate explosive runs from base efficiency",
+    "Audit candidate threshold selection and overs imbalance"
+  ],
+  "holds": [
+    "Complete independent HB classification and participation",
+    "Game-specific OL starters and run-blocking metrics",
+    "Independent pregame identity and final availability reconciliation",
+    "Authenticated sportsbook lines and original chat selections",
+    "Historical final timestamps"
+  ],
+  "decision": "Diagnostic pass closed with holds; not a fully verified experiment case. No production changes or retroactive side changes.",
+  "next": "Miami–Green Bay RB diagnostic"
+}
