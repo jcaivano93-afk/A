@@ -1,0 +1,55 @@
+name: QB official statistical pilot
+on:
+  push:
+    branches: [research/qb-week15-unattended]
+    paths: [.github/workflows/qb-gamebook-stat-pilot.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: qb-official-evidence-pilot
+          run-id: 51120144807
+          github-token: ${{ github.token }}
+          path: official
+      - uses: actions/download-artifact@v4
+        with:
+          name: qb-independent-espn-evidence
+          run-id: 51118310065
+          github-token: ${{ github.token }}
+          path: independent
+      - name: Locate individual statistics and play records
+        run: |
+          sudo apt-get update && sudo apt-get install -y poppler-utils
+          node <<'JS'
+          const fs=require('fs'),crypto=require('crypto'),assert=require('assert/strict'),cp=require('child_process');
+          const manifest=JSON.parse(fs.readFileSync('official/manifest.json')).manifest;
+          const idx=JSON.parse(fs.readFileSync('independent/index.json')),report=[];
+          for(const f of manifest.filter(f=>f.file.endsWith('.pdf'))){
+            const path='official/'+f.file,b=fs.readFileSync(path);
+            assert.equal(crypto.createHash('sha256').update(b).digest('hex'),f.sha256);
+            const id=f.file.replace(/\.pdf$/,''),pages=cp.execFileSync('pdftotext',['-layout',path,'-'],{encoding:'utf8'}).split('\f');
+            const rec=idx.records.find(r=>r.id===id);assert.ok(rec);
+            const file='game-'+id+'.json',raw=fs.readFileSync('independent/'+file);
+            assert.equal(crypto.createHash('sha256').update(raw).digest('hex'),idx.manifest.find(m=>m.file===file).sha256);
+            const j=JSON.parse(raw);
+            const tables=pages.flatMap((p,i)=>/Individual Statistics/i.test(p)?[{page:i+1,text:p}]:[]);
+            const candidates=pages.flatMap((p,i)=>p.split('\n').filter(l=>/\b(?:Flacco|Willis|Love|Goff|Cousins|Burrow|Rodgers|Rudolph|Mayfield|Taylor)\b/i.test(l)).map(l=>({page:i+1,line:l.trim()})));
+            const flacco=rec.groups.flatMap(g=>g.athletes.filter(a=>/Flacco/i.test(a.name)).map(a=>({team:g.team,category:g.category,labels:g.labels,athlete:a})));
+            const plays=(j.drives?.previous||[]).flatMap(d=>d.plays||[]);
+            const flaccoPlays=plays.filter(p=>/Flacco/i.test(p.text||'')).map(p=>({id:p.id,text:p.text}));
+            console.log('QB_STAT_TABLE '+id+' '+JSON.stringify(tables.map(t=>({page:t.page,lines:t.text.split('\n').filter(l=>/Passing|Rushing|ATT|LG|LONG|Flacco|Willis|Love|Goff|Cousins|Burrow|Rodgers|Rudolph|Mayfield|Taylor/i.test(l))}))));
+            if(id.includes('PIT_CIN'))console.log('QB_FLACCO_EVIDENCE '+JSON.stringify({official:candidates.filter(x=>/Flacco/i.test(x.line)),espn:flacco,plays:flaccoPlays}));
+            report.push({id,tables,candidates,flacco,flaccoPlays,status:'held_pending_stat_and_event_reconciliation'});
+          }
+          fs.writeFileSync('qb-stat-pilot.json',JSON.stringify(report,null,2));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qb-stat-pilot
+          path: qb-stat-pilot.json
