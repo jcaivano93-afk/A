@@ -13,5 +13,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: sha256sum research-ledger.js test-research-ledger.js
-      - run: node --test test-research-ledger.js
+      - run: sha256sum research-ledger.js test-research-ledger.js research-ledger-storage.js test-research-ledger-storage.js
+      - run: node --test test-research-ledger.js test-research-ledger-storage.js
