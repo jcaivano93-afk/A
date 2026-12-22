@@ -1,0 +1,170 @@
+{
+  "status": "partial_recovery_retrospective_not_authenticated",
+  "source": "Prior conversation search retrieved December 20 and 21 assistant messages; original final ranked lists not retrieved",
+  "records": [
+    {
+      "game": "MIA-GB",
+      "sourceMessage": "2026-12-21T00:30:01Z",
+      "classification": "retrospective report of original selections, ranks unknown",
+      "rows": [
+        [
+          "Christian Watson",
+          "receptions",
+          "over",
+          2.5
+        ],
+        [
+          "Josh Jacobs",
+          "rushing yards",
+          "over",
+          66.5
+        ],
+        [
+          "Christian Watson",
+          "receiving yards",
+          "under",
+          80.5
+        ],
+        [
+          "Jordan Love",
+          "passing TDs",
+          "over",
+          2.5
+        ],
+        [
+          "Josh Jacobs",
+          "anytime TD",
+          "yes",
+          null
+        ],
+        [
+          "Jordan Love",
+          "interceptions",
+          "under",
+          0.5
+        ]
+      ]
+    },
+    {
+      "game": "MIA-GB",
+      "sourceMessage": "2026-12-20T07:42:05Z",
+      "classification": "pregame preliminary shortlist",
+      "rows": [
+        [
+          "Golden",
+          "longest reception",
+          "over",
+          29.5
+        ],
+        [
+          "Jordan Love",
+          "passing attempts",
+          "under",
+          33.5
+        ],
+        [
+          "Josh Jacobs",
+          "receiving yards",
+          "under",
+          18.5
+        ],
+        [
+          "Uche",
+          "sacks",
+          "under",
+          0.5
+        ],
+        [
+          "Christian Watson",
+          "anytime TD",
+          "yes",
+          null
+        ],
+        [
+          "Smack",
+          "field goals made",
+          "over",
+          1.5
+        ]
+      ]
+    },
+    {
+      "game": "JAX-HOU",
+      "sourceMessage": "2026-12-21T00:48:44Z",
+      "classification": "retrospective report of original selections, ranks unknown",
+      "rows": [
+        [
+          "Bhayshul Tuten",
+          "rushing yards",
+          "over",
+          29.5
+        ],
+        [
+          "Parker Washington",
+          "receptions",
+          "over",
+          4.5
+        ],
+        [
+          "Woody Marks",
+          "rushing attempts",
+          "under",
+          11.5
+        ],
+        [
+          "Quinn Ewers",
+          "interceptions",
+          "over",
+          0.5
+        ],
+        [
+          "Parker Washington",
+          "anytime TD",
+          "yes",
+          null
+        ]
+      ]
+    },
+    {
+      "game": "NYJ-ARI",
+      "source": "Pasted text(6).txt retrospective compilation of reported December 20 11:55 ET document",
+      "classification": "reference screenings, not ranked predictions",
+      "rows": [
+        [
+          "Braelon Allen",
+          "rush attempts",
+          "over",
+          7.5
+        ],
+        [
+          "Braelon Allen",
+          "rush attempts",
+          "over",
+          9.5
+        ],
+        [
+          "Braelon Allen",
+          "rushing yards",
+          "over",
+          29.5
+        ],
+        [
+          "Braelon Allen",
+          "receptions",
+          "over",
+          0.5
+        ],
+        [
+          "Braelon Allen",
+          "rush+rec yards",
+          "over",
+          39.5
+        ]
+      ]
+    }
+  ],
+  "holds": [
+    "No original complete ranked lists recovered for MIA GB, JAX HOU, IND TEN, DAL LA, DEN LV, DET MIN or NYJ ARI",
+    "No grading or pooling with frozen automated selections"
+  ]
+}
