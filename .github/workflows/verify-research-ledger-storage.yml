@@ -1,5 +1,8 @@
 name: Verify private research ledger storage
 on:
+  push:
+    branches: [research/week15-ledger-contract]
+    paths: [.github/workflows/verify-research-ledger-storage.yml]
   workflow_dispatch:
     inputs:
       mode:
@@ -25,8 +28,8 @@ jobs:
       - name: Verify synthetic object
         env:
           BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
-          MODE: ${{ inputs.mode }}
-          FIXTURE_ID: ${{ inputs.fixture_id }}
+          MODE: ${{ inputs.mode || 'upload' }}
+          FIXTURE_ID: ${{ inputs.fixture_id || 'week15-ledger-proof-01' }}
         run: |
           node <<'JS'
           const {put,get}=require('@vercel/blob');
