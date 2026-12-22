@@ -17,7 +17,9 @@ function longest(rows,player,game,complete=false){
  if(number(r.no_play)===1||r.play_type==='no_play'||number(r.two_point_attempt)===1)continue;
  for(const [key,match] of [['longest_pass',pass],['longest_rush',rush]]){
  if(!match)continue;
- if(!((number(r.no_play)===0)||(r.no_play===undefined&&((key==='longest_pass'&&r.play_type==='pass')||(key==='longest_rush'&&['run','qb_kneel'].includes(r.play_type)))))||number(r.two_point_attempt)!==0||number(r.yards_gained)===null||number(r.lateral_reception)===1){holds.add(key);continue;}
+ if(!((number(r.no_play)===0)||(r.no_play===undefined&&((key==='longest_pass'&&r.play_type==='pass')||(key==='longest_rush'&&['run','qb_kneel'].includes(r.play_type)))))||number(r.two_point_attempt)!==0||number(r.yards_gained)===null||number(r.lateral_reception)===1){holds.add(key);
+ console.log('QB_LONGEST_HOLD '+JSON.stringify({game,player,key,play_id:r.play_id,play_type:r.play_type,no_play:r.no_play,two_point_attempt:r.two_point_attempt,yards_gained:r.yards_gained,lateral_reception:r.lateral_reception,passing_yards:r.passing_yards,rushing_yards:r.rushing_yards,description:r.desc}));
+ continue;}
  values[key].push(number(r.yards_gained));
  }
  }
