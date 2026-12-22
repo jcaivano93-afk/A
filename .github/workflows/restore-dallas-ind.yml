@@ -1,0 +1,23 @@
+name: Verify Indianapolis gamebook restoration
+on:
+  push:
+    branches: [research/week15-ledger-contract]
+    paths: [.github/workflows/restore-dallas-ind.yml]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Restore and verify exact bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/${{ github.repository }}/actions/artifacts/17603077059/zip > restored.zip
+          echo '8f81573da8f51b8e49b502f6b3a79163d078cf539eebcc1784352807ca622de5  restored.zip' | sha256sum -c -
+          unzip -t restored.zip
+          unzip -q restored.zip -d restored
+          cd restored
+          cat SHA256SUMS
+          sha256sum -c SHA256SUMS
