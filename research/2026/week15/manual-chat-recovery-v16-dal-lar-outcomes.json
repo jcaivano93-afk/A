@@ -1,0 +1,234 @@
+{
+  "status": "external_box_score_corroboration_unranked_candidates",
+  "source": "https://www.footballdb.com/games/boxscore/dallas-cowboys-vs-los-angeles-rams-2026122010",
+  "sourceTool": "Firecrawl markdown scrape",
+  "gameDate": "2026-12-20",
+  "candidateArchive": "research/week15-recovery:research/2026/week15/DAL-LAR/postgame-reconciliation.json",
+  "rows": [
+    {
+      "player": "Blake Corum",
+      "market": "rush_attempts",
+      "side": "under",
+      "threshold": 19.5,
+      "actual": 27,
+      "position": "RB",
+      "rank": null,
+      "statisticalGrade": "miss"
+    },
+    {
+      "player": "Javonte Williams",
+      "market": "longest_rush",
+      "side": "under",
+      "threshold": 13.5,
+      "actual": 9,
+      "position": "RB",
+      "rank": null,
+      "statisticalGrade": "hit"
+    },
+    {
+      "player": "Kyren Williams",
+      "market": "longest_rush",
+      "side": "under",
+      "threshold": 12.5,
+      "actual": 11,
+      "position": "RB",
+      "rank": null,
+      "statisticalGrade": "hit"
+    },
+    {
+      "player": "Javonte Williams",
+      "market": "rushing_yards",
+      "side": "over",
+      "threshold": 61.5,
+      "actual": 65,
+      "position": "RB",
+      "rank": null,
+      "statisticalGrade": "hit"
+    },
+    {
+      "player": "Dak Prescott",
+      "market": "passing_attempts",
+      "side": "under",
+      "threshold": 36.5,
+      "actual": 25,
+      "position": "QB",
+      "rank": null,
+      "statisticalGrade": "hit"
+    },
+    {
+      "player": "Dak Prescott",
+      "market": "interceptions",
+      "side": "over",
+      "threshold": 0.5,
+      "actual": 0,
+      "position": "QB",
+      "rank": null,
+      "statisticalGrade": "miss"
+    },
+    {
+      "player": "Dak Prescott",
+      "market": "passing_yards",
+      "side": "over",
+      "threshold": 258.5,
+      "actual": 181,
+      "position": "QB",
+      "rank": null,
+      "statisticalGrade": "miss"
+    },
+    {
+      "player": "Matthew Stafford",
+      "market": "interceptions",
+      "side": "over",
+      "threshold": 0.5,
+      "actual": 0,
+      "position": "QB",
+      "rank": null,
+      "statisticalGrade": "miss"
+    },
+    {
+      "player": "Matthew Stafford",
+      "market": "passing_tds",
+      "side": "under",
+      "threshold": 1.5,
+      "actual": 2,
+      "position": "QB",
+      "rank": null,
+      "statisticalGrade": "miss"
+    },
+    {
+      "player": "Matthew Stafford",
+      "market": "passing_yards",
+      "side": "under",
+      "threshold": 228.5,
+      "actual": 180,
+      "position": "QB",
+      "rank": null,
+      "statisticalGrade": "hit"
+    },
+    {
+      "player": "CeeDee Lamb",
+      "market": "longest_reception",
+      "side": "over",
+      "threshold": 26.5,
+      "actual": 12,
+      "position": "WR",
+      "rank": null,
+      "statisticalGrade": "miss"
+    },
+    {
+      "player": "George Pickens",
+      "market": "longest_reception",
+      "side": "over",
+      "threshold": 22.5,
+      "actual": 41,
+      "position": "WR",
+      "rank": null,
+      "statisticalGrade": "hit"
+    },
+    {
+      "player": "Konata Mumpfield",
+      "market": "receiving_yards",
+      "side": "over",
+      "threshold": 29.5,
+      "actual": 45,
+      "position": "WR",
+      "rank": null,
+      "statisticalGrade": "hit"
+    },
+    {
+      "player": "Konata Mumpfield",
+      "market": "receptions",
+      "side": "over",
+      "threshold": 2.5,
+      "actual": 6,
+      "position": "WR",
+      "rank": null,
+      "statisticalGrade": "hit"
+    },
+    {
+      "player": "Ryan Flournoy",
+      "market": "receiving_yards",
+      "side": "over",
+      "threshold": 28.5,
+      "actual": 32,
+      "position": "WR",
+      "rank": null,
+      "statisticalGrade": "hit"
+    },
+    {
+      "player": "CJ Daniels",
+      "market": "receiving_yards",
+      "side": "under",
+      "threshold": 12.5,
+      "actual": 12,
+      "position": "WR",
+      "rank": null,
+      "statisticalGrade": "hit"
+    },
+    {
+      "player": "Tutu Atwell",
+      "market": "receiving_yards",
+      "side": "under",
+      "threshold": 18.5,
+      "actual": 0,
+      "position": "WR",
+      "rank": null,
+      "statisticalGrade": "hit"
+    }
+  ],
+  "counts": {
+    "hits": 11,
+    "misses": 6
+  },
+  "workload": {
+    "Corum": {
+      "carries": 27,
+      "rushYards": 149,
+      "targets": 2,
+      "receptions": 2,
+      "receivingYards": 5
+    },
+    "KyrenWilliams": {
+      "carries": 6,
+      "rushYards": 34,
+      "targets": 4,
+      "receptions": 3,
+      "receivingYards": 15
+    },
+    "JavonteWilliams": {
+      "carries": 15,
+      "rushYards": 65,
+      "targets": 2,
+      "receptions": 2,
+      "receivingYards": 13
+    },
+    "CorumShareOfCorumAndWilliamsCarries": 0.8181818181818182
+  },
+  "sourceConflict": "Corum rushing yards 149 in box score versus 150 in earlier recap; does not affect candidate grading",
+  "separateShortlistOutcomes": [
+    {
+      "player": "Colby Parkinson",
+      "market": "receptions",
+      "side": "over",
+      "threshold": 1.5,
+      "actual": 8,
+      "statisticalGrade": "hit"
+    },
+    {
+      "player": "Brandon Aubrey",
+      "market": "field_goals_made",
+      "side": "under",
+      "threshold": 2.5,
+      "actual": 1,
+      "statisticalGrade": "hit"
+    }
+  ],
+  "holds": [
+    "Original ranked 12 absent from retrieved records",
+    "Original pregame authentication",
+    "Sportsbook settlement",
+    "Separate top-four candidates not added to 17 denominator"
+  ],
+  "excludeFromRankedAggregate": true,
+  "weightsChanged": false
+}
