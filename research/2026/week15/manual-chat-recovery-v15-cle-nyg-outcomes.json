@@ -1,0 +1,174 @@
+{
+  "status": "external_box_score_comparison_preliminary_shortlist_not_authenticated",
+  "source": "https://www.footballdb.com/games/boxscore/cleveland-browns-vs-new-york-giants-2026122004",
+  "sourceTool": "Firecrawl markdown",
+  "originalCandidateArchive": "research/week15-recovery:research/2026/week15/CLE-NYG/pregame-recovered.json",
+  "rows": [
+    {
+      "player": "Dylan Sampson",
+      "market": "combined yards",
+      "side": "over",
+      "threshold": 24.5,
+      "actual": 62,
+      "grade": "hit",
+      "rank": null,
+      "settlementHeld": false
+    },
+    {
+      "player": "K.C. Concepcion",
+      "market": "receptions",
+      "side": "over",
+      "threshold": 2.5,
+      "actual": 2,
+      "grade": "miss",
+      "rank": null,
+      "settlementHeld": false
+    },
+    {
+      "player": "Andre Szmyt",
+      "market": "field goals made",
+      "side": "over",
+      "threshold": 1.5,
+      "actual": 2,
+      "grade": "hit",
+      "rank": null,
+      "settlementHeld": false
+    },
+    {
+      "player": "Devin Singletary",
+      "market": "rushing yards",
+      "side": "under",
+      "threshold": 29.5,
+      "actual": 0,
+      "grade": "hit",
+      "rank": null,
+      "settlementHeld": true
+    },
+    {
+      "player": "Tyrone Tracy Jr.",
+      "market": "longest rush",
+      "side": "under",
+      "threshold": 7.5,
+      "actual": 13,
+      "grade": "miss",
+      "rank": null,
+      "settlementHeld": false
+    },
+    {
+      "player": "Isaiah Likely",
+      "market": "longest reception",
+      "side": "over",
+      "threshold": 18.5,
+      "actual": 12,
+      "grade": "miss",
+      "rank": null,
+      "settlementHeld": false
+    },
+    {
+      "player": "K.C. Concepcion",
+      "market": "receiving yards",
+      "side": "over",
+      "threshold": 47.5,
+      "actual": 36,
+      "grade": "miss",
+      "rank": null,
+      "settlementHeld": false
+    },
+    {
+      "player": "Malik Nabers",
+      "market": "receptions",
+      "side": "over",
+      "threshold": 3.5,
+      "actual": 6,
+      "grade": "hit",
+      "rank": null,
+      "settlementHeld": false
+    },
+    {
+      "player": "Dylan Sampson",
+      "market": "receiving yards",
+      "side": "over",
+      "threshold": 15.5,
+      "actual": 14,
+      "grade": "miss",
+      "rank": null,
+      "settlementHeld": false
+    },
+    {
+      "player": "Harold Fannin Jr.",
+      "market": "receptions",
+      "side": "over",
+      "threshold": 4.5,
+      "actual": 7,
+      "grade": "hit",
+      "rank": null,
+      "settlementHeld": false
+    },
+    {
+      "player": "Cam Skattebo",
+      "market": "longest rush",
+      "side": "under",
+      "threshold": 15.5,
+      "actual": 41,
+      "grade": "miss",
+      "rank": null,
+      "settlementHeld": false
+    },
+    {
+      "player": "Kayvon Thibodeaux",
+      "market": "sacks",
+      "side": "under",
+      "threshold": 0.5,
+      "actual": 1,
+      "grade": "miss",
+      "rank": null,
+      "settlementHeld": false
+    },
+    {
+      "player": "Jerry Jeudy",
+      "market": "receptions",
+      "side": "under",
+      "threshold": 4.5,
+      "actual": 1,
+      "grade": "hit",
+      "rank": null,
+      "settlementHeld": false
+    },
+    {
+      "player": "Malachi Fields",
+      "market": "receptions",
+      "side": "under",
+      "threshold": 3.5,
+      "actual": 1,
+      "grade": "hit",
+      "rank": null,
+      "settlementHeld": false
+    },
+    {
+      "player": "Micah McFadden",
+      "market": "sacks",
+      "side": "under",
+      "threshold": 0.5,
+      "actual": 0,
+      "grade": "hit",
+      "rank": null,
+      "settlementHeld": false
+    }
+  ],
+  "participationEvidence": "Singletary listed with one kickoff return for 24 yards; absent from complete rushing table whose attempts sum to team total 38. Zero rushing production derived from reconciled team totals, not a missing player row alone. No offensive snap or sportsbook action verification.",
+  "counts": {
+    "statisticalHits": 8,
+    "statisticalMisses": 7,
+    "excludingSettlementHold": {
+      "hits": 7,
+      "misses": 7,
+      "held": 1
+    }
+  },
+  "holds": [
+    "Original final ranked 12 missing",
+    "Original pregame message authentication outstanding",
+    "Singletary settlement held"
+  ],
+  "excludeFromRankedAggregate": true
+}
