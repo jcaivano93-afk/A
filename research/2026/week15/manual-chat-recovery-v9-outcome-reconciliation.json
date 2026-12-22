@@ -1,0 +1,203 @@
+{
+  "status": "independent_outcome_corroboration_original_pregame_provenance_unresolved",
+  "tinyfish": {
+    "runId": "ce457ca1-98e2-4cad-a20d-a0f9804c231d",
+    "source": "https://chatgpt.com/c/6b280895-c134-83ea-b3b3-5543297c64e7",
+    "secondarySource": "https://chatgpt.com/c/6b299341-d4d8-83e8-8d08-27009e8b3b4d",
+    "originalPregameMessageFound": false
+  },
+  "denLv": {
+    "messageId": "473c7b71-e278-4937-b978-e1e3f008d430",
+    "retrospectiveRows": [
+      [
+        1,
+        "Bo Nix",
+        "U8.5 rushing yards",
+        0
+      ],
+      [
+        2,
+        "Ashton Jeanty",
+        "O28.5 receiving yards",
+        86
+      ],
+      [
+        3,
+        "Ashton Jeanty",
+        "U13.5 longest rush",
+        10
+      ],
+      [
+        4,
+        "Wil Lutz",
+        "U2.5 field goals",
+        1
+      ],
+      [
+        5,
+        "RJ Harvey",
+        "O28.5 receiving yards",
+        39
+      ],
+      [
+        6,
+        "Jonah Coleman",
+        "Anytime TD",
+        1
+      ],
+      [
+        7,
+        "Fernando Mendoza",
+        "U0.5 interceptions",
+        1
+      ]
+    ],
+    "rankConflicts": [
+      "Jeanty longest 3 vs 5",
+      "Harvey receiving 5 vs 4",
+      "Ranks 4,5,6 collide across recovered versions"
+    ],
+    "independentSource": "https://www.footballdb.com/games/boxscore/denver-broncos-vs-las-vegas-raiders-2026122009",
+    "grades": [
+      [
+        "Ashton Jeanty",
+        "O28.5 receiving yards",
+        86,
+        "hit"
+      ],
+      [
+        "RJ Harvey",
+        "O28.5 receiving yards",
+        39,
+        "hit"
+      ],
+      [
+        "Ashton Jeanty",
+        "U13.5 longest rush",
+        10,
+        "hit"
+      ],
+      [
+        "Ashton Jeanty",
+        "O3.5 receptions",
+        4,
+        "hit"
+      ],
+      [
+        "Mike Washington",
+        "O7.5 rushing attempts",
+        12,
+        "hit"
+      ]
+    ]
+  },
+  "detMin": {
+    "messageId": "3386e385-482e-4143-8f86-9434cd114995",
+    "retrospectiveRows": [
+      [
+        1,
+        "Jameson Williams",
+        "O18.5 longest rec",
+        42
+      ],
+      [
+        2,
+        "Jake Bates",
+        "U2.5 FGM",
+        2
+      ],
+      [
+        3,
+        "Justin Jefferson",
+        "O69.5 rec yards",
+        54
+      ],
+      [
+        4,
+        "Amon-Ra St. Brown",
+        "O4.5 receptions",
+        3
+      ],
+      [
+        5,
+        "Aaron Jones",
+        "O9.5 rec yards",
+        21
+      ],
+      [
+        6,
+        "Jared Goff",
+        "U24.5 completions",
+        19
+      ],
+      [
+        7,
+        "Jordan Mason",
+        "O10.5 carries",
+        8
+      ],
+      [
+        8,
+        "Kirk Cousins",
+        "O0.5 INT",
+        2
+      ],
+      [
+        9,
+        "Justin Jefferson",
+        "O6.5 receptions",
+        8
+      ],
+      [
+        10,
+        "Jahmyr Gibbs",
+        "O15.5 carries",
+        26
+      ],
+      [
+        11,
+        "Sam LaPorta",
+        "O2.5 receptions",
+        5
+      ],
+      [
+        12,
+        "Will Reichard",
+        "U2.5 FGM",
+        1
+      ]
+    ],
+    "independentSource": "https://www.footballdb.com/games/boxscore/detroit-lions-vs-minnesota-vikings-2026122012",
+    "grades": [
+      [
+        "Aaron Jones",
+        "O9.5 receiving yards",
+        21,
+        "hit"
+      ],
+      [
+        "Jordan Mason",
+        "O10.5 rushing attempts",
+        8,
+        "miss"
+      ],
+      [
+        "Jahmyr Gibbs",
+        "O15.5 rushing attempts",
+        26,
+        "hit"
+      ]
+    ]
+  },
+  "summary": {
+    "hits": 7,
+    "misses": 1,
+    "scope": "selected recovered RB subset only; Firecrawl search excerpts corroborate actuals; not authenticated predictive accuracy"
+  },
+  "holds": [
+    "Original timestamps unavailable",
+    "Denver rank conflicts",
+    "Non-RB outcomes not independently graded in this pass",
+    "Do not pool with automated frozen ledger"
+  ]
+}
