@@ -1,0 +1,62 @@
+name: QB official snap count pilot
+on:
+  push:
+    branches: [research/qb-week15-unattended]
+    paths: [.github/workflows/qb-snap-count-pilot.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: qb-official-evidence-pilot
+          run-id: 51120144807
+          github-token: ${{ github.token }}
+          path: official
+      - uses: actions/download-artifact@v4
+        with:
+          name: qb-participation-pilot
+          run-id: 51121635578
+          github-token: ${{ github.token }}
+          path: participation
+      - run: |
+          sudo apt-get update && sudo apt-get install -y poppler-utils
+          node <<'JS'
+          const fs=require('fs'),crypto=require('crypto'),assert=require('assert/strict'),cp=require('child_process');
+          const manifest=JSON.parse(fs.readFileSync('official/manifest.json')).manifest;
+          const part=JSON.parse(fs.readFileSync('participation/qb-participation-pilot.json'));
+          const rows=[];
+          for(const g of part){
+            assert.ok(g.context);
+            const f=manifest.find(x=>x.file===g.id+'.pdf');assert.ok(f);
+            const path='official/'+f.file,b=fs.readFileSync(path);
+            assert.equal(crypto.createHash('sha256').update(b).digest('hex'),f.sha256);
+            const pages=cp.execFileSync('pdftotext',['-layout',path,'-'],{encoding:'utf8'}).split('\f');
+            for(const q of g.rows){
+              const candidates=[];
+              for(const [i,p] of pages.entries()){
+                if(!/play time|snap counts|participation/i.test(p))continue;
+                for(const l of p.split('\n')){
+                  const re=/([^\s]+)\s+QB\s+(\d+)\s+(\d+)%/g;
+                  for(const m of l.matchAll(re))if(m[1]===q.name)candidates.push({page:i+1,line:l.trim(),snaps:Number(m[2]),share:Number(m[3])});
+                }
+              }
+              const unique=candidates.length===1?candidates[0]:null;
+              const conflict=unique&&unique.snaps>0&&['inactive','did_not_play'].includes(q.status);
+              rows.push({game:g.id,team:q.team,name:q.name,participation:q.status,candidates,offensiveSnaps:unique?.snaps??null,offensiveShare:unique?.share??null,status:conflict?'conflict':unique?'provisional_snap_match':'held_missing_or_ambiguous',identityStatus:'held',teamColumnStatus:'held_pending_snap_table_layout'});
+            }
+          }
+          assert.equal(rows.length,22);
+          const flacco=rows.find(r=>r.game==='2026_10_PIT_CIN'&&r.name==='J.Flacco');
+          console.log('QB_SNAP_FLACCO '+JSON.stringify(flacco));
+          console.log('QB_SNAP_PILOT '+JSON.stringify(rows));
+          fs.writeFileSync('qb-snap-pilot.json',JSON.stringify(rows,null,2));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qb-snap-pilot
+          path: qb-snap-pilot.json
