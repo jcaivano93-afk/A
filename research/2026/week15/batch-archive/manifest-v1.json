@@ -1,0 +1,138 @@
+{
+  "sourceRun": 50980420607,
+  "sourceJob": 157386925933,
+  "records": [
+    {
+      "gameId": "2026_15_SEA_PHI",
+      "path": "research/2026/week15/batch-archive/2026_15_SEA_PHI.json",
+      "blob": "bb7db5a14ccea0df9c144af6c7b54f09fde1b7b9",
+      "actualRows": 7,
+      "readbackMatches": true,
+      "verification": "archive-derived only",
+      "studyOriginalCount": 11,
+      "studyExcludedOutOfScope": 0
+    },
+    {
+      "gameId": "2026_15_MIA_GB",
+      "path": "research/2026/week15/batch-archive/2026_15_MIA_GB.json",
+      "blob": "a3972f2208e9a1f4d53602a57e87e6369ef1e631",
+      "actualRows": 6,
+      "readbackMatches": true,
+      "verification": "archive-derived only",
+      "studyOriginalCount": 10,
+      "studyExcludedOutOfScope": 0
+    },
+    {
+      "gameId": "2026_15_JAX_HOU",
+      "path": "research/2026/week15/batch-archive/2026_15_JAX_HOU.json",
+      "blob": "3f2d10cca95a877f44a38fbba0edcb2a55e9aba4",
+      "actualRows": 5,
+      "readbackMatches": true,
+      "verification": "archive-derived only",
+      "studyOriginalCount": 11,
+      "studyExcludedOutOfScope": 0
+    },
+    {
+      "gameId": "2026_15_CLE_NYG",
+      "path": "research/2026/week15/batch-archive/2026_15_CLE_NYG.json",
+      "blob": "d5fa32ff2cf26a6d083931615116f6b07a1479ae",
+      "actualRows": 5,
+      "readbackMatches": true,
+      "verification": "archive-derived only",
+      "studyOriginalCount": 9,
+      "studyExcludedOutOfScope": 0
+    },
+    {
+      "gameId": "2026_15_BAL_PIT",
+      "path": "research/2026/week15/batch-archive/2026_15_BAL_PIT.json",
+      "blob": "923b50e979fc81da4e35a682a74c1d7ba519aadc",
+      "actualRows": 5,
+      "readbackMatches": true,
+      "verification": "archive-derived only",
+      "studyOriginalCount": 10,
+      "studyExcludedOutOfScope": 0
+    },
+    {
+      "gameId": "2026_15_NO_TB",
+      "path": "research/2026/week15/batch-archive/2026_15_NO_TB.json",
+      "blob": "74fb5658cafe2fbb4a51f0233a36a67bcbc0427f",
+      "actualRows": 6,
+      "readbackMatches": true,
+      "verification": "archive-derived only",
+      "studyOriginalCount": 11,
+      "studyExcludedOutOfScope": 0
+    },
+    {
+      "gameId": "2026_15_IND_TEN",
+      "path": "research/2026/week15/batch-archive/2026_15_IND_TEN.json",
+      "blob": "48b863f882aa48493eab6aa167daed9711000717",
+      "actualRows": 4,
+      "readbackMatches": true,
+      "verification": "archive-derived only",
+      "studyOriginalCount": 10,
+      "studyExcludedOutOfScope": 0
+    },
+    {
+      "gameId": "2026_15_ATL_WAS",
+      "path": "research/2026/week15/batch-archive/2026_15_ATL_WAS.json",
+      "blob": "8569bec687aac80df1d278ef9ea0828650667b97",
+      "actualRows": 6,
+      "readbackMatches": true,
+      "verification": "archive-derived only",
+      "studyOriginalCount": 9,
+      "studyExcludedOutOfScope": 0
+    },
+    {
+      "gameId": "2026_15_NYJ_ARI",
+      "path": "research/2026/week15/batch-archive/2026_15_NYJ_ARI.json",
+      "blob": "609399d45f99988e4af158371f0f064c36751aaf",
+      "actualRows": 8,
+      "readbackMatches": true,
+      "verification": "archive-derived only",
+      "studyOriginalCount": 1957,
+      "studyExcludedOutOfScope": 1947
+    },
+    {
+      "gameId": "2026_15_DAL_LA",
+      "path": "research/2026/week15/batch-archive/2026_15_DAL_LA.json",
+      "blob": "5179d6a18c272bf34409027ec8f66cc70e1eda0f",
+      "actualRows": 6,
+      "readbackMatches": true,
+      "verification": "archive-derived only",
+      "studyOriginalCount": 10,
+      "studyExcludedOutOfScope": 0
+    },
+    {
+      "gameId": "2026_15_DEN_LV",
+      "path": "research/2026/week15/batch-archive/2026_15_DEN_LV.json",
+      "blob": "9c86962b41ba6ba3a6edc387483f4317e42587f2",
+      "actualRows": 8,
+      "readbackMatches": true,
+      "verification": "archive-derived only",
+      "studyOriginalCount": 9,
+      "studyExcludedOutOfScope": 0
+    },
+    {
+      "gameId": "2026_15_DET_MIN",
+      "path": "research/2026/week15/batch-archive/2026_15_DET_MIN.json",
+      "blob": "e247cd6fd8014eb5aa7a6b358c6b44c1d61cb9fc",
+      "actualRows": 6,
+      "readbackMatches": true,
+      "verification": "archive-derived only",
+      "studyOriginalCount": 10,
+      "studyExcludedOutOfScope": 0
+    },
+    {
+      "gameId": "2026_15_NE_KC",
+      "path": "research/2026/week15/batch-archive/2026_15_NE_KC.json",
+      "blob": "761ed3e555d2b32a6aef52873eea6dc12cb0fa5b",
+      "actualRows": 0,
+      "readbackMatches": true,
+      "verification": "archive-derived only",
+      "studyOriginalCount": 11,
+      "studyExcludedOutOfScope": 0
+    }
+  ],
+  "verification": "archive preservation and readback only; independent corroboration pending",
+  "scopeNote": "Study entries restricted to roster IDs; NYJ ARI extraction included unrelated league-wide study entries, excluded from matchup record."
+}
