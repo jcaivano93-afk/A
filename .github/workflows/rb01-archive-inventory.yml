@@ -1,0 +1,39 @@
+name: RB01 read-only archive inventory
+
+on:
+  push:
+    branches: [research/rb01-workload-redistribution]
+    paths:
+      - '.github/workflows/rb01-archive-inventory.yml'
+      - 'research/experiments/rb01-archive-inventory.js'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inventory:
+    if: github.ref == 'refs/heads/research/rb01-workload-redistribution'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check inventory syntax
+        run: node --check research/experiments/rb01-archive-inventory.js
+      - name: Inventory private archives without storage writes
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+        run: node research/experiments/rb01-archive-inventory.js
+      - name: Retain inventory metadata report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rb01-archive-inventory
+          path: research-output/rb01-archive-inventory.json
+          if-no-files-found: warn
+          retention-days: 7
