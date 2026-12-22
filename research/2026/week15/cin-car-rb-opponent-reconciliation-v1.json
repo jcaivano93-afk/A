@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "status": "partial_independent_opponent_reconciliation",
+  "gameId": "2026_15_CIN_CAR",
+  "parent": "research/2026/week15/cin-car-rb-archive-audit-v1.json",
+  "verifiedScheduleSources": [
+    "https://www.nfl.com/schedules/2026/by-team/cincinnati-bengals",
+    "https://www.nfl.com/schedules/2026/by-team/carolina-panthers"
+  ],
+  "rows": [
+    {
+      "defense": "CIN",
+      "week": 10,
+      "opponent": "PIT",
+      "carries": 19,
+      "rushYards": 84,
+      "recYards": 36,
+      "verification": "individual_rows_match_extra_rusher_unclassified",
+      "url": "https://www.bengals.com/game-day/2026/regular-season/week-10-steelers/box-score"
+    },
+    {
+      "defense": "CIN",
+      "week": 11,
+      "opponent": "WAS",
+      "carries": 20,
+      "rushYards": 95,
+      "recYards": 26,
+      "verification": "matched_recorded_contributors",
+      "url": "https://www.bengals.com/game-day/2026/regular-season/week-11-commanders/box-score"
+    },
+    {
+      "defense": "CIN",
+      "week": 12,
+      "opponent": "NO",
+      "carries": 21,
+      "rushYards": 68,
+      "recYards": 35,
+      "verification": "individual_rows_match_extra_rusher_unclassified",
+      "url": "https://www.bengals.com/game-day/2026/regular-season/week-12-saints/box-score"
+    },
+    {
+      "defense": "CIN",
+      "week": 13,
+      "opponent": "CLE",
+      "carries": 20,
+      "rushYards": 95,
+      "recYards": 33,
+      "verification": "matched_recorded_contributors",
+      "url": "https://www.bengals.com/game-day/2026/regular-season/week-13-browns/box-score"
+    },
+    {
+      "defense": "CIN",
+      "week": 14,
+      "opponent": "KC",
+      "carries": 20,
+      "rushYards": 63,
+      "recYards": 16,
+      "verification": "matched_recorded_contributors",
+      "url": "https://www.bengals.com/game-day/2026/regular-season/week-14-chiefs/box-score"
+    },
+    {
+      "defense": "CAR",
+      "week": 10,
+      "opponent": "NO",
+      "carries": 17,
+      "rushYards": 24,
+      "recYards": 35,
+      "verification": "matched_recorded_contributors",
+      "url": "https://www.neworleanssaints.com/game-day/2026/reg-week10/panthers-at-saints/box-score"
+    },
+    {
+      "defense": "CAR",
+      "week": 11,
+      "opponent": "BAL",
+      "carries": 19,
+      "rushYards": 163,
+      "recYards": 44,
+      "verification": "matched_recorded_contributors",
+      "url": "https://pro.nfl.com/games/game/ab998b7f-4feb-11f1-abca-2c54536568a9"
+    },
+    {
+      "defense": "CAR",
+      "week": 12,
+      "opponent": "TB",
+      "carries": 15,
+      "rushYards": 144,
+      "recYards": 45,
+      "verification": "matched_recorded_contributors",
+      "url": "https://www.buccaneers.com/game-day/2026/reg-week12/panthers-at-buccaneers/box-score"
+    },
+    {
+      "defense": "CAR",
+      "week": 13,
+      "opponent": "MIN",
+      "carries": 25,
+      "rushYards": 111,
+      "recYards": 41,
+      "verification": "held_not_verified",
+      "url": null
+    },
+    {
+      "defense": "CAR",
+      "week": 14,
+      "opponent": "NO",
+      "carries": 14,
+      "rushYards": 30,
+      "recYards": 42,
+      "verification": "matched_recorded_contributors",
+      "url": "https://www.neworleanssaints.com/game-day/2026/reg-week14/panthers-vs-saints/box-score"
+    }
+  ],
+  "discrepancies": [
+    {
+      "week": 10,
+      "defense": "CIN",
+      "player": "G. Bernard",
+      "carries": 1,
+      "yards": 10,
+      "status": "position_unverified"
+    },
+    {
+      "week": 12,
+      "defense": "CIN",
+      "player": "B. Brown",
+      "carries": 1,
+      "yards": 2,
+      "status": "position_unverified"
+    }
+  ],
+  "explosiveCase": {
+    "player": "Bucky Irving",
+    "week": 12,
+    "carries": 15,
+    "yards": 144,
+    "longest": 69,
+    "ypc": 9.6,
+    "excludingLongestYpc": 5.357142857142857
+  },
+  "holds": [
+    "MIN box score inaccessible in attempted lookup",
+    "Independent fullback classification and complete participation",
+    "Targets not independently checked",
+    "Game-specific OL participation and run blocking",
+    "Final availability reconciliation",
+    "Original chat lines"
+  ],
+  "decision": "Preserve archived totals and extra-rusher discrepancies; no production change or promotion to verified experimental cohort."
+}
