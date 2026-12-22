@@ -1,0 +1,57 @@
+{
+  "season": 2026,
+  "week": 15,
+  "pregame": {
+    "source": "https://media.nfl.com/content/dam/communications/football-communications/2026/capsules/Week%2015%20Capsules.pdf#page=4",
+    "publicationDate": "2026-12-16",
+    "kickoff": "2026-12-20T18:00:00Z",
+    "metric": "team net passing defense, not individual QB gross yards",
+    "CIN": {
+      "passDefense": 221.6,
+      "rank": 15,
+      "sacks": 35
+    },
+    "CAR": {
+      "passDefense": 236.6,
+      "rank": 29,
+      "sacks": 28
+    }
+  },
+  "postgame": [
+    {
+      "source": "https://www.bengals.com/game-day/2026/regular-season/week-15-panthers/box-score",
+      "game": "CIN_CAR",
+      "players": [
+        {
+          "name": "Bryce Young",
+          "passing_yards": 340
+        },
+        {
+          "name": "Joe Burrow",
+          "passing_yards": 257,
+          "rushing_yards": -1
+        }
+      ]
+    },
+    {
+      "source": "https://www.atlantafalcons.com/game-day/2026/reg-week15/falcons-at-commanders/",
+      "game": "ATL_WAS",
+      "players": [
+        {
+          "name": "Jayden Daniels",
+          "passing_yards": 192,
+          "rushing_yards": 21
+        }
+      ]
+    }
+  ],
+  "holds": [
+    "independent historical game-level allowances",
+    "identity and participation",
+    "market origin",
+    "Stafford independent outcome in this evidence file",
+    "source bytes and digest not retained",
+    "controlled replay"
+  ],
+  "productionChanges": false
+}
