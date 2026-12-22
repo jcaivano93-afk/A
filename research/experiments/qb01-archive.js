@@ -48,6 +48,16 @@ async function main(){
  const provisional=longest(plays,p,h.game_id,plays.length>0);
  return {...h,provisionalLongest:provisional,playByPlayRows:plays.length,longestStatus:'held_pending_completeness_and_official_reconciliation'};
  })}));
+ const markets=['passing_yards','passing_tds','completions','attempts','interceptions','rushing_yards','rush_attempts','longest_pass','longest_rush'];
+ const summarize=games=>Object.fromEntries(markets.map(k=>{
+ const observations=games.map(g=>{
+ const vals=g.qbs.map(q=>k.startsWith('longest_')?q.provisionalLongest[k]:q.values[k]);
+ return {gameId:g.gameId,value:vals.length&&vals.every(Number.isFinite)?(k.startsWith('longest_')?Math.max(...vals):vals.reduce((a,b)=>a+b,0)):null};
+ });
+ const valid=observations.map(x=>x.value).filter(Number.isFinite).sort((a,b)=>a-b);
+ const n=valid.length;
+ return [k,{observations,n,total:games.length,missing:games.length-n,mean:n?valid.reduce((a,b)=>a+b,0)/n:null,median:n?(valid[Math.floor((n-1)/2)]+valid[Math.floor(n/2)])/2:null,status:'provisional_team_qb_aggregate'}];
+ }));
  const opponentProfiles=teams.map(defense=>{
  const games=scheduleRows.filter(g=>Number(g.season)===2026&&Number(g.week)<15&&g.game_type==='REG'&&(g.home_team===defense||g.away_team===defense)&&Number.isFinite(Date.parse(kickoff(g)))&&Date.parse(kickoff(g))<cutoff).sort((a,b)=>Date.parse(kickoff(b))-Date.parse(kickoff(a))).map(g=>{
  const opponent=g.home_team===defense?g.away_team:g.home_team;
@@ -55,7 +65,7 @@ async function main(){
  const qbs=ids.map(p=>{const h=history(stats.filter(r=>r.game_id===g.game_id),p,a.targetKickoffIso,schedules)[0];return {...h,provisionalLongest:longest(byGame.get(g.game_id)||[],p,g.game_id,(byGame.get(g.game_id)||[]).length>0)};});
  return {gameId:g.game_id,opponent,kickoff:kickoff(g),qbs,status:qbs.length?'provisional':'held_missing_qb_rows'};
  });
- return {defense,season:games,lastFive:games.slice(0,5),status:'held_pending_independent_participation_and_stat_reconciliation'};
+ return {defense,season:games,lastFive:games.slice(0,5),allowances:{season:summarize(games),lastFive:summarize(games.slice(0,5))},status:'held_pending_independent_participation_and_stat_reconciliation'};
  });
  console.log('QB_OPPONENT_COVERAGE '+id+' '+JSON.stringify(opponentProfiles.map(p=>({defense:p.defense,season:p.season.length,lastFive:p.lastFive.length,missing:p.season.filter(g=>!g.qbs.length).length}))));
  report.push({id,opponentProfiles,status:'provisional_stats_only',sourceSha256:sr.sha256,diagnostics,players:rows,holds:['participation','identity','longest_play_completeness','opponent_allowances','market_origin']});
