@@ -1,0 +1,35 @@
+{
+  "status": "local_runtime_verified",
+  "commitUnderTest": "a9919168d304a76fa5ce22cd353b24d574bb0194",
+  "node": "v22.16.0",
+  "command": "node --test research/experiments/*.test.js",
+  "results": {
+    "tests": 55,
+    "pass": 55,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "durationMs": 195.595691
+  },
+  "verifiedGitBlobHashes": {
+    "candidate-ranking.js": "d4a29b4c18b67b91f6fca71ec398dd17bc26f762",
+    "research/experiments/rb01-comparative-scoring.js": "6da5f2ef6aae2369da1f80d62bf343006b73a413",
+    "research/experiments/rb01-comparative-scoring.test.js": "170a8f162f05fc7fec2d50c8308ccb2d4ad375b5",
+    "research/experiments/rb01-history-adapter.js": "526631582181ff4d817f66b33dd2ab0bccb2c326",
+    "research/experiments/rb01-history-adapter.test.js": "8c81c56ef20fd73cf7ebe0f2783747c570f33c2a",
+    "research/experiments/rb01-opponent-opportunity.js": "0a56cbba98e5f7500efe34c1ae42285dbeeee6f3",
+    "research/experiments/rb01-opponent-opportunity.test.js": "210bd6bca46da6ef2e7e51177196441e86526d8a",
+    "research/experiments/rb01-team-opportunity.js": "a9d1f1d20d9373a4dcaa4248396942f5289eab85",
+    "research/experiments/rb01-team-opportunity.test.js": "41064438d5ce11974c3fe7ca0ff28723a3de280f",
+    "research/experiments/rb01-workload.js": "b6a168e99301ab7377c551c33304186bfe8d2f4b",
+    "research/experiments/rb01-workload.test.js": "fed00ec5967e94bd109b65f95c1cfd786370b915"
+  },
+  "limitations": [
+    "Synthetic fixtures only; real historical input verification not complete",
+    "Direct git remote DNS failed; connector retrieval and local Git blob hashes used instead",
+    "Full production regression and GitHub Actions not run",
+    "No predictive accuracy measured"
+  ],
+  "productionChanges": false
+}
