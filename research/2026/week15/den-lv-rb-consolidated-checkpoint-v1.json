@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "gameId": "2026_15_DEN_LV",
+  "status": "diagnostic_checkpoint_complete_with_unresolved_holds",
+  "archivePath": "research/2026/week15/batch-archive/2026_15_DEN_LV.json",
+  "archiveBlob": "9c86962b41ba6ba3a6edc387483f4317e42587f2",
+  "sourceRun": 50980420607,
+  "grades": [
+    {
+      "gameId": "2026_15_DEN_LV",
+      "week": 15,
+      "frozenAt": "2026-12-20T20:47:34.367Z",
+      "kickoff": "2026-12-20T21:25:00.000Z",
+      "archiveCapturedAt": "2026-12-20T20:47:31.996Z",
+      "archiveSha256": "3ed118061d8623d9b4b345ad8e8422fff8fcec2a84d44c4d66f7a527d0ce66d8",
+      "archiveStatus": "byte_verified_pregame_timestamps",
+      "archiveSelectionMatch": true,
+      "originalIndex": 11,
+      "playerId": "00-0037304",
+      "player": "Connor Heyward",
+      "team": "LV",
+      "position": "RB",
+      "prop": "receiving_yards",
+      "market": null,
+      "threshold": 6.5,
+      "side": "over",
+      "rank": 12,
+      "thresholdStatus": "unverified_market_origin",
+      "gradingStatus": "not_graded",
+      "actual": 0,
+      "result": "miss",
+      "verification": "archive_only_or_held",
+      "historicalValues": [
+        null,
+        6,
+        0,
+        8,
+        7
+      ],
+      "historicalGrades": {
+        "hits": 2,
+        "misses": 2,
+        "pushes": 0,
+        "unknown": 1
+      },
+      "historicalCaution": "Longest values and participation require independent validation; archived zero is not necessarily a verified play."
+    },
+    {
+      "gameId": "2026_15_DEN_LV",
+      "week": 15,
+      "frozenAt": "2026-12-20T20:47:34.367Z",
+      "kickoff": "2026-12-20T21:25:00.000Z",
+      "archiveCapturedAt": "2026-12-20T20:47:31.996Z",
+      "archiveSha256": "3ed118061d8623d9b4b345ad8e8422fff8fcec2a84d44c4d66f7a527d0ce66d8",
+      "archiveStatus": "byte_verified_pregame_timestamps",
+      "archiveSelectionMatch": true,
+      "originalIndex": 12,
+      "playerId": "00-0037304",
+      "player": "Connor Heyward",
+      "team": "LV",
+      "position": "RB",
+      "prop": "longest_reception",
+      "market": null,
+      "threshold": 6,
+      "side": "over",
+      "rank": 13,
+      "thresholdStatus": "unverified_market_origin",
+      "gradingStatus": "not_graded",
+      "actual": null,
+      "result": "held",
+      "verification": "archive_only_or_held",
+      "historicalValues": [
+        null,
+        5,
+        0,
+        8,
+        7
+      ],
+      "historicalGrades": {
+        "hits": 2,
+        "misses": 2,
+        "pushes": 0,
+        "unknown": 1
+      },
+      "historicalCaution": "Longest values and participation require independent validation; archived zero is not necessarily a verified play."
+    }
+  ],
+  "windows": {
+    "DEN": {
+      "team": {
+        "games": 5,
+        "carries": 119,
+        "rushing_yards": 448,
+        "receiving_yards": 217,
+        "targets": 35,
+        "receptions": 31
+      },
+      "allowed": {
+        "games": 5,
+        "carries": 111,
+        "rushing_yards": 480,
+        "receiving_yards": 144,
+        "targets": 32,
+        "receptions": 20
+      },
+      "playerCarryShares": [
+        {
+          "player": "J.K. Dobbins",
+          "carries": 5,
+          "unknown": 0,
+          "share": 0.04201680672268908
+        },
+        {
+          "player": "Adam Prentice",
+          "carries": 3,
+          "unknown": 0,
+          "share": 0.025210084033613446
+        },
+        {
+          "player": "Cody Schrader",
+          "carries": 8,
+          "unknown": 0,
+          "share": 0.06722689075630252
+        },
+        {
+          "player": "Jonah Coleman",
+          "carries": 88,
+          "unknown": 0,
+          "share": 0.7394957983193278
+        },
+        {
+          "player": "Tyler Badie",
+          "carries": 9,
+          "unknown": 0,
+          "share": 0.07563025210084033
+        },
+        {
+          "player": "RJ Harvey",
+          "carries": 6,
+          "unknown": 0,
+          "share": 0.05042016806722689
+        }
+      ]
+    },
+    "LV": {
+      "team": {
+        "games": 5,
+        "carries": 99,
+        "rushing_yards": 361,
+        "receiving_yards": 257,
+        "targets": 39,
+        "receptions": 27
+      },
+      "allowed": {
+        "games": 5,
+        "carries": 121,
+        "rushing_yards": 505,
+        "receiving_yards": 96,
+        "targets": 17,
+        "receptions": 13
+      },
+      "playerCarryShares": [
+        {
+          "player": "Dylan Laube",
+          "carries": 1,
+          "unknown": 0,
+          "share": 0.010101010101010102
+        },
+        {
+          "player": "Ashton Jeanty",
+          "carries": 57,
+          "unknown": 0,
+          "share": 0.5757575757575758
+        },
+        {
+          "player": "Mike Washington Jr.",
+          "carries": 40,
+          "unknown": 0,
+          "share": 0.40404040404040403
+        },
+        {
+          "player": "Connor Heyward",
+          "carries": 1,
+          "unknown": 0,
+          "share": 0.010101010101010102
+        }
+      ]
+    }
+  },
+  "findings": [
+    "Only Heyward selected; all conventional lead backs held",
+    "Heyward archive zero catches; official receiving table omission and blank log do not independently establish offensive participation",
+    "Jeanty 86 receiving vs 39 rushing; Harvey 39 receiving on six catches, Coleman 34 on four; distinct receiving roles",
+    "Heyward positional classification and grading convention require reconciliation"
+  ],
+  "sources": [
+    {
+      "url": "https://www.raiders.com/game-day/2026/reg-week15/broncos-at-raiders/box-score",
+      "observed": "Jeanty 14/39 rush and 4/86 rec; Washington 12/64; Coleman 10/48; Harvey 6/39 rec; Heyward absent from production tables",
+      "retrieved": "2026-12-22"
+    },
+    {
+      "url": "https://www.raiders.com/team/players-roster/connor-heyward/logs/2026/reg/",
+      "observed": "Heyward Week 15 blank game log; no independent numeric zero or participation established",
+      "retrieved": "2026-12-22"
+    },
+    {
+      "url": "https://www.raiders.com/news/las-vegas-raiders-week-15-inactives-vs-denver-broncos",
+      "observed": "Official inactive list located; full list not independently inspected",
+      "retrieved": "2026-12-22"
+    }
+  ],
+  "holds": [
+    "Independent historical game logs and complete HB classification",
+    "Game-specific OL/DL blocking, coverage and verified pregame weather",
+    "Independent final identity and availability reconciliation",
+    "Original chat selections and sportsbook threshold authentication",
+    "No-reception longest market convention",
+    "Heyward actual participation, position and receiving-yard zero not independently confirmed"
+  ],
+  "decision": "Diagnostic pass only; archive evidence and external corroboration kept separate. No model changes."
+}
