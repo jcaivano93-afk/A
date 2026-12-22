@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "gameId": "2026_15_NYJ_ARI",
+  "status": "diagnostic_checkpoint_complete_with_unresolved_holds",
+  "archivePath": "research/2026/week15/batch-archive/2026_15_NYJ_ARI.json",
+  "archiveBlob": "609399d45f99988e4af158371f0f064c36751aaf",
+  "sourceRun": 50980420607,
+  "grades": [
+    {
+      "gameId": "2026_15_NYJ_ARI",
+      "week": 15,
+      "frozenAt": "2026-12-20T20:47:23.888Z",
+      "kickoff": "2026-12-20T21:05:00.000Z",
+      "archiveCapturedAt": "2026-12-20T20:47:21.603Z",
+      "archiveSha256": "bc8019604ec4869a1e15548831fd567063d5a98598db717cd520592064257714",
+      "archiveStatus": "byte_verified_pregame_timestamps",
+      "archiveSelectionMatch": true,
+      "originalIndex": 0,
+      "playerId": "00-0037157",
+      "player": "Bam Knight",
+      "team": "ARI",
+      "position": "RB",
+      "prop": "receiving_yards",
+      "market": null,
+      "threshold": 10,
+      "side": "under",
+      "rank": 1,
+      "thresholdStatus": "unverified_market_origin",
+      "gradingStatus": "not_graded",
+      "actual": 6,
+      "result": "hit",
+      "verification": "external_outcome_corroborated",
+      "historicalValues": [
+        15,
+        10,
+        0,
+        10,
+        0
+      ],
+      "historicalGrades": {
+        "hits": 2,
+        "misses": 1,
+        "pushes": 2,
+        "unknown": 0
+      },
+      "historicalCaution": "Longest values and participation require independent validation; archived zero is not necessarily a verified play."
+    },
+    {
+      "gameId": "2026_15_NYJ_ARI",
+      "week": 15,
+      "frozenAt": "2026-12-20T20:47:23.888Z",
+      "kickoff": "2026-12-20T21:05:00.000Z",
+      "archiveCapturedAt": "2026-12-20T20:47:21.603Z",
+      "archiveSha256": "bc8019604ec4869a1e15548831fd567063d5a98598db717cd520592064257714",
+      "archiveStatus": "byte_verified_pregame_timestamps",
+      "archiveSelectionMatch": true,
+      "originalIndex": 4,
+      "playerId": "00-0037157",
+      "player": "Bam Knight",
+      "team": "ARI",
+      "position": "RB",
+      "prop": "rushing_yards",
+      "market": null,
+      "threshold": 35,
+      "side": "over",
+      "rank": 5,
+      "thresholdStatus": "unverified_market_origin",
+      "gradingStatus": "not_graded",
+      "actual": 18,
+      "result": "miss",
+      "verification": "external_outcome_corroborated",
+      "historicalValues": [
+        48,
+        8,
+        19,
+        35,
+        54
+      ],
+      "historicalGrades": {
+        "hits": 2,
+        "misses": 2,
+        "pushes": 1,
+        "unknown": 0
+      },
+      "historicalCaution": "Longest values and participation require independent validation; archived zero is not necessarily a verified play."
+    },
+    {
+      "gameId": "2026_15_NYJ_ARI",
+      "week": 15,
+      "frozenAt": "2026-12-20T20:47:23.888Z",
+      "kickoff": "2026-12-20T21:05:00.000Z",
+      "archiveCapturedAt": "2026-12-20T20:47:21.603Z",
+      "archiveSha256": "bc8019604ec4869a1e15548831fd567063d5a98598db717cd520592064257714",
+      "archiveStatus": "byte_verified_pregame_timestamps",
+      "archiveSelectionMatch": true,
+      "originalIndex": 5,
+      "playerId": "00-0037157",
+      "player": "Bam Knight",
+      "team": "ARI",
+      "position": "RB",
+      "prop": "longest_reception",
+      "market": null,
+      "threshold": 4,
+      "side": "over",
+      "rank": 6,
+      "thresholdStatus": "unverified_market_origin",
+      "gradingStatus": "not_graded",
+      "actual": 6,
+      "result": "hit",
+      "verification": "external_outcome_corroborated",
+      "historicalValues": [
+        4,
+        10,
+        0,
+        10,
+        0
+      ],
+      "historicalGrades": {
+        "hits": 2,
+        "misses": 2,
+        "pushes": 1,
+        "unknown": 0
+      },
+      "historicalCaution": "Longest values and participation require independent validation; archived zero is not necessarily a verified play."
+    }
+  ],
+  "windows": {
+    "NYJ": {
+      "team": {
+        "games": 5,
+        "carries": 132,
+        "rushing_yards": 521,
+        "receiving_yards": 189,
+        "targets": 29,
+        "receptions": 19
+      },
+      "allowed": {
+        "games": 5,
+        "carries": 103,
+        "rushing_yards": 564,
+        "receiving_yards": 206,
+        "targets": 29,
+        "receptions": 27
+      },
+      "playerCarryShares": [
+        {
+          "player": "Andrew Beck",
+          "carries": 3,
+          "unknown": 0,
+          "share": 0.022727272727272728
+        },
+        {
+          "player": "Kene Nwangwu",
+          "carries": 0,
+          "unknown": 0,
+          "share": 0
+        },
+        {
+          "player": "Breece Hall",
+          "carries": 68,
+          "unknown": 0,
+          "share": 0.5151515151515151
+        },
+        {
+          "player": "Braelon Allen",
+          "carries": 61,
+          "unknown": 0,
+          "share": 0.4621212121212121
+        },
+        {
+          "player": "Isaiah Davis",
+          "carries": 0,
+          "unknown": 0,
+          "share": 0
+        }
+      ]
+    },
+    "ARI": {
+      "team": {
+        "games": 5,
+        "carries": 108,
+        "rushing_yards": 441,
+        "receiving_yards": 30,
+        "targets": 12,
+        "receptions": 5
+      },
+      "allowed": {
+        "games": 5,
+        "carries": 139,
+        "rushing_yards": 612,
+        "receiving_yards": 169,
+        "targets": 33,
+        "receptions": 21
+      },
+      "playerCarryShares": [
+        {
+          "player": "Tyler Allgeier",
+          "carries": 79,
+          "unknown": 0,
+          "share": 0.7314814814814815
+        },
+        {
+          "player": "Evan Hull",
+          "carries": 6,
+          "unknown": 0,
+          "share": 0.05555555555555555
+        },
+        {
+          "player": "Bam Knight",
+          "carries": 20,
+          "unknown": 0,
+          "share": 0.18518518518518517
+        },
+        {
+          "player": "Jerome Ford",
+          "carries": 3,
+          "unknown": 0,
+          "share": 0.027777777777777776
+        }
+      ]
+    }
+  },
+  "findings": [
+    "Knight role was explicitly backup, despite original rushing over 35",
+    "Allen 61/129 prior five recorded non-FB carries, Hall 68/129; actual Allen 24/37 non-FB carries",
+    "Allen and Hall both held despite active ESPN evidence",
+    "Fullback Andrew Beck excluded only from stated two-halfback share; complete classification still held"
+  ],
+  "sources": [
+    {
+      "url": "https://www.azcardinals.com/game-day/2026/week15/jets-at-cardinals/box-score",
+      "observed": "Knight 6/18 rush 1/6 rec; Allen 24/86 Hall 13/40; Allgeier 14/48",
+      "retrieved": "2026-12-22"
+    },
+    {
+      "url": "https://www.azcardinals.com/news/jeremiyah-love-remains-on-ir-for-cardinals-ahead-of-jets-game",
+      "observed": "Dec 19: Knight returning from back injury as backup to Allgeier; Love not activated",
+      "retrieved": "2026-12-22"
+    },
+    {
+      "url": "https://www.newyorkjets.com/news/jets-vs-cardinals-nfl-game-inactives-12-20-2026",
+      "observed": "2:35 PM inactive report",
+      "retrieved": "2026-12-22"
+    }
+  ],
+  "holds": [
+    "Independent historical game logs and complete HB classification",
+    "Game-specific OL/DL blocking, coverage and verified pregame weather",
+    "Independent final identity and availability reconciliation",
+    "Original chat selections and sportsbook threshold authentication",
+    "No-reception longest market convention"
+  ],
+  "decision": "Diagnostic pass only; archive evidence and external corroboration kept separate. No model changes."
+}
