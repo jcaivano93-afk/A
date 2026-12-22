@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "status": "specific_discrepancies_resolved_personnel_partial",
+  "gameId": "2026_15_CIN_CAR",
+  "parent": "research/2026/week15/cin-car-rb-opponent-reconciliation-v1.json",
+  "minnesota": {
+    "source": "https://static.www.nfl.com/image/upload/v1796640531/gamecenter/ac017212-4feb-11f1-abca-2c54536568a9.pdf",
+    "page": 3,
+    "screenshotInspected": true,
+    "players": [
+      {
+        "name": "Aaron Jones",
+        "carries": 11,
+        "rushYards": 56,
+        "rec": 2,
+        "recYards": 32,
+        "targets": 3
+      },
+      {
+        "name": "Jordan Mason",
+        "carries": 14,
+        "rushYards": 55,
+        "rec": 0,
+        "recYards": 0,
+        "targets": 2
+      },
+      {
+        "name": "DeeJay Dallas",
+        "carries": 0,
+        "rushYards": 0,
+        "rec": 1,
+        "recYards": 9,
+        "targets": 1
+      }
+    ],
+    "totals": {
+      "carries": 25,
+      "rushYards": 111,
+      "rec": 3,
+      "recYards": 41,
+      "targets": 6
+    }
+  },
+  "resolved": [
+    {
+      "name": "Germie Bernard",
+      "position": "WR",
+      "carries": 1,
+      "rushYards": 10,
+      "excludeFromRB": true,
+      "sources": [
+        "https://www.bengals.com/news/week-10-2026-steelers-scouting-report-preview",
+        "https://www.steelers.com/team/players-roster/germie-bernard/logs/"
+      ]
+    },
+    {
+      "name": "Barion Brown",
+      "position": "WR",
+      "carries": 1,
+      "rushYards": 2,
+      "excludeFromRB": true,
+      "sources": [
+        "https://www.neworleanssaints.com/team/players-roster/barion-brown/logs/",
+        "https://www.neworleanssaints.com/news/cincinnati-bengals-vs-new-orleans-saints-2026-week-12-game-notes"
+      ]
+    }
+  ],
+  "personnel": {
+    "source": "https://www.profootballnetwork.com/bengals-panthers-pick-prediction-week-15-2026/",
+    "published": "2026-12-20T11:20:00-05:00",
+    "access": "search excerpt only; full page inaccessible",
+    "reportedGrades": {
+      "cinRunOffense": [
+        74.4,
+        19
+      ],
+      "cinRunBlocking": [
+        73.7,
+        21
+      ],
+      "carRunDefense": [
+        69.5,
+        27
+      ],
+      "carDLRunDefense": [
+        64,
+        32
+      ]
+    },
+    "injurySources": [
+      "https://www.bengals.com/news/week-15-2026-injury-report-panthers-bengals",
+      "https://www.bengals.com/news/bengals-panthers-inactives-week-15-2026"
+    ],
+    "holds": [
+      "Complete game-specific OL participation and blocking grades",
+      "Independent complete HB classifications across windows",
+      "Final availability reconciliation",
+      "Original chat selection and market authentication"
+    ]
+  },
+  "decision": "No original archive adjustment for resolved WR contributions; no weights changed."
+}
