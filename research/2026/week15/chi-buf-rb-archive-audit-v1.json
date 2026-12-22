@@ -1,0 +1,741 @@
+{
+  "status": "partial_audit_archived_source_only",
+  "sourceRun": 50976128312,
+  "sourceJob": 157372926179,
+  "archiveSha256": "89c4b4a036a86316ec20247b83d064835c2936089caec67c55926e9ee4b621bb",
+  "players": [
+    {
+      "id": "00-0036275",
+      "recentGames": [
+        {
+          "week": "8",
+          "opponent": "SEA",
+          "gameId": "2026_08_CHI_SEA",
+          "carries": 27,
+          "rushYards": 69,
+          "receivingYards": 10,
+          "receptions": 2,
+          "targets": 3
+        },
+        {
+          "week": "9",
+          "opponent": "TB",
+          "gameId": "2026_09_TB_CHI",
+          "carries": 12,
+          "rushYards": 31,
+          "receivingYards": 0,
+          "receptions": 0,
+          "targets": 1
+        },
+        {
+          "week": "11",
+          "opponent": "NO",
+          "gameId": "2026_11_NO_CHI",
+          "carries": 13,
+          "rushYards": 51,
+          "receivingYards": 8,
+          "receptions": 2,
+          "targets": 2
+        },
+        {
+          "week": "12",
+          "opponent": "DET",
+          "gameId": "2026_12_CHI_DET",
+          "carries": 9,
+          "rushYards": 65,
+          "receivingYards": 97,
+          "receptions": 7,
+          "targets": 8
+        },
+        {
+          "week": "13",
+          "opponent": "JAX",
+          "gameId": "2026_13_JAX_CHI",
+          "carries": 12,
+          "rushYards": 35,
+          "receivingYards": 0,
+          "receptions": 0,
+          "targets": 1
+        }
+      ],
+      "tendencies": {
+        "rushing_yards": {
+          "n": 12,
+          "mean": 60.58,
+          "weightedMean": 55.77,
+          "median": 54.5,
+          "low": 31,
+          "high": 124,
+          "last5": [
+            69,
+            31,
+            51,
+            65,
+            35
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 50.2,
+          "last5vsSeason": -0.171,
+          "trend": "down",
+          "slope": -3.4,
+          "roleChange": false,
+          "recentSnapShare": 0.47333333333333333,
+          "earlierSnapShare": 0.6444444444444444,
+          "vsBuckets": {
+            "top8": {
+              "n": 4,
+              "mean": 50
+            },
+            "mid": {
+              "n": 3,
+              "mean": 82.33
+            },
+            "bot8": {
+              "n": 5,
+              "mean": 56
+            }
+          }
+        },
+        "rush_attempts": {
+          "n": 12,
+          "mean": 15.75,
+          "weightedMean": 14.86,
+          "median": 15.5,
+          "low": 9,
+          "high": 27,
+          "last5": [
+            27,
+            12,
+            13,
+            9,
+            12
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 14.6,
+          "last5vsSeason": -0.073,
+          "trend": "down",
+          "slope": -3.3,
+          "roleChange": false,
+          "recentSnapShare": 0.47333333333333333,
+          "earlierSnapShare": 0.6444444444444444,
+          "vsBuckets": {
+            "top8": {
+              "n": 3,
+              "mean": 11
+            },
+            "mid": {
+              "n": 4,
+              "mean": 20.75
+            },
+            "bot8": {
+              "n": 5,
+              "mean": 14.6
+            }
+          }
+        },
+        "receiving_yards": {
+          "n": 12,
+          "mean": 22.25,
+          "weightedMean": 23.75,
+          "median": 11,
+          "low": 0,
+          "high": 97,
+          "last5": [
+            10,
+            0,
+            8,
+            97,
+            0
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 23,
+          "last5vsSeason": 0.034,
+          "trend": "up",
+          "slope": 7.7,
+          "roleChange": false,
+          "recentSnapShare": 0.47333333333333333,
+          "earlierSnapShare": 0.6444444444444444,
+          "vsBuckets": {
+            "top8": {
+              "n": 4,
+              "mean": 17
+            },
+            "mid": {
+              "n": 4,
+              "mean": 14
+            },
+            "bot8": {
+              "n": 4,
+              "mean": 35.75
+            }
+          }
+        },
+        "receptions": {
+          "n": 12,
+          "mean": 2.75,
+          "weightedMean": 2.7,
+          "median": 2,
+          "low": 0,
+          "high": 7,
+          "last5": [
+            2,
+            0,
+            2,
+            7,
+            0
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 2.2,
+          "last5vsSeason": -0.2,
+          "trend": "up",
+          "slope": 0.3,
+          "roleChange": false,
+          "recentSnapShare": 0.47333333333333333,
+          "earlierSnapShare": 0.6444444444444444,
+          "vsBuckets": {
+            "top8": {
+              "n": 2,
+              "mean": 3.5
+            },
+            "mid": {
+              "n": 6,
+              "mean": 2.33
+            },
+            "bot8": {
+              "n": 4,
+              "mean": 3
+            }
+          }
+        },
+        "longest_reception": {
+          "n": 12,
+          "mean": 11.33,
+          "weightedMean": 10.76,
+          "median": 9,
+          "low": 0,
+          "high": 33,
+          "last5": [
+            8,
+            0,
+            5,
+            33,
+            0
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "fullGameValues": [
+            10,
+            32,
+            4,
+            12,
+            13,
+            8,
+            11,
+            8,
+            0,
+            5,
+            33,
+            0
+          ],
+          "last5Mean": 9.2,
+          "last5vsSeason": -0.188,
+          "trend": "up",
+          "slope": 1.7,
+          "roleChange": false,
+          "recentSnapShare": 0.473,
+          "earlierSnapShare": 0.584,
+          "vsBuckets": {
+            "top8": {
+              "n": 0,
+              "mean": null
+            },
+            "mid": {
+              "n": 0,
+              "mean": null
+            },
+            "bot8": {
+              "n": 0,
+              "mean": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "00-0040236",
+      "recentGames": [
+        {
+          "week": "4",
+          "opponent": "NYJ",
+          "gameId": "2026_04_NYJ_CHI",
+          "carries": 30,
+          "rushYards": 146,
+          "receivingYards": 4,
+          "receptions": 1,
+          "targets": 1
+        },
+        {
+          "week": "11",
+          "opponent": "NO",
+          "gameId": "2026_11_NO_CHI",
+          "carries": 8,
+          "rushYards": 18,
+          "receivingYards": 0,
+          "receptions": 0,
+          "targets": 1
+        },
+        {
+          "week": "12",
+          "opponent": "DET",
+          "gameId": "2026_12_CHI_DET",
+          "carries": 8,
+          "rushYards": 15,
+          "receivingYards": 14,
+          "receptions": 1,
+          "targets": 2
+        },
+        {
+          "week": "13",
+          "opponent": "JAX",
+          "gameId": "2026_13_JAX_CHI",
+          "carries": 12,
+          "rushYards": 55,
+          "receivingYards": 13,
+          "receptions": 1,
+          "targets": 1
+        },
+        {
+          "week": "14",
+          "opponent": "MIA",
+          "gameId": "2026_14_CHI_MIA",
+          "carries": 21,
+          "rushYards": 82,
+          "receivingYards": 10,
+          "receptions": 1,
+          "targets": 2
+        }
+      ],
+      "tendencies": {
+        "rushing_yards": {
+          "n": 8,
+          "mean": 61.75,
+          "weightedMean": 54.78,
+          "median": 51,
+          "low": 15,
+          "high": 146,
+          "last5": [
+            146,
+            18,
+            15,
+            55,
+            82
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 63.2,
+          "last5vsSeason": 0.023,
+          "trend": "down",
+          "slope": -9.1,
+          "roleChange": false,
+          "recentSnapShare": 0.52,
+          "earlierSnapShare": 0.4,
+          "vsBuckets": {
+            "top8": {
+              "n": 2,
+              "mean": 35
+            },
+            "mid": {
+              "n": 2,
+              "mean": 73.5
+            },
+            "bot8": {
+              "n": 4,
+              "mean": 69.25
+            }
+          }
+        },
+        "rush_attempts": {
+          "n": 8,
+          "mean": 13.63,
+          "weightedMean": 13.61,
+          "median": 10,
+          "low": 8,
+          "high": 30,
+          "last5": [
+            30,
+            8,
+            8,
+            12,
+            21
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 15.8,
+          "last5vsSeason": 0.16,
+          "trend": "down",
+          "slope": -1.4,
+          "roleChange": false,
+          "recentSnapShare": 0.52,
+          "earlierSnapShare": 0.4,
+          "vsBuckets": {
+            "top8": {
+              "n": 2,
+              "mean": 10
+            },
+            "mid": {
+              "n": 2,
+              "mean": 10
+            },
+            "bot8": {
+              "n": 4,
+              "mean": 17.25
+            }
+          }
+        },
+        "receiving_yards": {
+          "n": 8,
+          "mean": 9.5,
+          "weightedMean": 9.43,
+          "median": 10.5,
+          "low": 0,
+          "high": 24,
+          "last5": [
+            4,
+            0,
+            14,
+            13,
+            10
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 8.2,
+          "last5vsSeason": -0.137,
+          "trend": "up",
+          "slope": 2.5,
+          "roleChange": false,
+          "recentSnapShare": 0.52,
+          "earlierSnapShare": 0.4,
+          "vsBuckets": {
+            "top8": {
+              "n": 2,
+              "mean": 5.5
+            },
+            "mid": {
+              "n": 4,
+              "mean": 12.75
+            },
+            "bot8": {
+              "n": 2,
+              "mean": 7
+            }
+          }
+        },
+        "receptions": {
+          "n": 8,
+          "mean": 1,
+          "weightedMean": 0.88,
+          "median": 1,
+          "low": 0,
+          "high": 2,
+          "last5": [
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 0.8,
+          "last5vsSeason": -0.2,
+          "trend": "up",
+          "slope": 0.1,
+          "roleChange": false,
+          "recentSnapShare": 0.52,
+          "earlierSnapShare": 0.4,
+          "vsBuckets": {
+            "top8": {
+              "n": 2,
+              "mean": 1
+            },
+            "mid": {
+              "n": 3,
+              "mean": 0.67
+            },
+            "bot8": {
+              "n": 3,
+              "mean": 1.33
+            }
+          }
+        },
+        "longest_reception": {
+          "n": 8,
+          "mean": 8.38,
+          "weightedMean": 8.95,
+          "median": 8.5,
+          "low": 0,
+          "high": 19,
+          "last5": [
+            4,
+            0,
+            14,
+            13,
+            10
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "fullGameValues": [
+            19,
+            7,
+            0,
+            4,
+            0,
+            14,
+            13,
+            10
+          ],
+          "last5Mean": 8.2,
+          "last5vsSeason": -0.021,
+          "trend": "up",
+          "slope": 2.5,
+          "roleChange": false,
+          "recentSnapShare": 0.52,
+          "earlierSnapShare": 0.482,
+          "vsBuckets": {
+            "top8": {
+              "n": 0,
+              "mean": null
+            },
+            "mid": {
+              "n": 0,
+              "mean": null
+            },
+            "bot8": {
+              "n": 0,
+              "mean": null
+            }
+          }
+        }
+      }
+    }
+  ],
+  "audits": [
+    {
+      "gsis_id": "00-0036275",
+      "name": "D'Andre Swift",
+      "position": "RB",
+      "team": "CHI",
+      "week": 15,
+      "gamesInStudy": 12,
+      "lastAppearanceWeek": 13,
+      "appearanceGapWeeks": 2,
+      "recentSnapShare": 0.47333333333333333,
+      "earlierSnapShare": 0.6444444444444444,
+      "depthRank": 1,
+      "injury": {
+        "playable": true,
+        "status": "available",
+        "label": "no game designation on official report",
+        "report": null,
+        "game": null,
+        "rosterStatus": "ACT",
+        "source": "injuries",
+        "injuryRecordFound": true,
+        "rosterRecordFound": true,
+        "dateModified": null,
+        "timingEvidence": "target_week_nfl_injury_report_pre_kickoff_policy"
+      },
+      "espnInjury": {
+        "source": "ESPN",
+        "feedTimestamp": "2026-12-20T01:01:00.000Z",
+        "fetchedAt": "2026-12-20T01:01:08.446Z",
+        "status": "matched",
+        "match": "unique_name_and_team",
+        "injury": {
+          "athleteId": null,
+          "name": "D'Andre Swift",
+          "position": "RB",
+          "status": "Active",
+          "statusCategory": "active",
+          "injuryType": "active",
+          "injuryDetails": null,
+          "noteDate": "2026-12-17T19:36Z",
+          "shortComment": "Swift (knee) doesn't have a designation for Saturday's game at Buffalo.",
+          "longComment": "Swift missed his first game of the season this past Sunday at Miami due to a knee injury, but his ability to log three consecutive full listings during Week 15 prep has him in the clear ahead of the weekend. Since fellow RB Kyle Monangai returned to action following a Week 10 bye, he and Swift worked in tandem again from Weeks 11-13, with the latter tallying 34 carries for 151 yards and one touchdown and nine catches (on 11 targets) for 105 yards and another TD during that span.",
+          "playerUrl": "https://www.espn.com/nfl/player/_/id/4259545/dandre-swift"
+        }
+      },
+      "flags": [
+        {
+          "code": "return_after_absence",
+          "severity": "warning",
+          "detail": "Last recorded appearance was week 13; 1 team game(s) occurred before week 15."
+        }
+      ],
+      "researchFlags": [
+        {
+          "code": "return_after_absence",
+          "severity": "warning",
+          "detail": "Last recorded appearance was week 13; 1 team game(s) occurred before week 15."
+        }
+      ],
+      "hardOut": false,
+      "availabilityHold": false,
+      "reviewRequired": false,
+      "needsIndividualReview": true,
+      "status": "eligible_with_research_cautions",
+      "externalSearchStatus": "pending",
+      "searchQueries": [
+        "\"D'Andre Swift\" CHI NFL injury practice status 2026 week 15",
+        "\"D'Andre Swift\" CHI NFL roster practice squad elevation depth chart 2026 week 15"
+      ],
+      "decision": "eligible_for_candidate_generation_with_research_cautions"
+    },
+    {
+      "gsis_id": "00-0040236",
+      "name": "Kyle Monangai",
+      "position": "RB",
+      "team": "CHI",
+      "week": 15,
+      "gamesInStudy": 8,
+      "lastAppearanceWeek": 14,
+      "appearanceGapWeeks": 1,
+      "recentSnapShare": 0.52,
+      "earlierSnapShare": 0.4,
+      "depthRank": 2,
+      "injury": {
+        "playable": null,
+        "status": "unknown",
+        "label": "status unknown",
+        "report": null,
+        "game": null,
+        "rosterStatus": "ACT",
+        "source": "none",
+        "injuryRecordFound": false,
+        "rosterRecordFound": true,
+        "dateModified": null,
+        "timingEvidence": null
+      },
+      "espnInjury": {
+        "source": "ESPN",
+        "feedTimestamp": "2026-12-20T01:01:00.000Z",
+        "fetchedAt": "2026-12-20T01:01:08.446Z",
+        "status": "matched",
+        "match": "unique_name_and_team",
+        "injury": {
+          "athleteId": null,
+          "name": "Kyle Monangai",
+          "position": "RB",
+          "status": "Active",
+          "statusCategory": "active",
+          "injuryType": "active",
+          "injuryDetails": null,
+          "noteDate": "2026-12-17T20:29Z",
+          "shortComment": "Monangai is expected to move back into the No. 2 role out of the Bears backfield during Saturday's game in Buffalo with D'Andre Swift (knee) having been cleared to play in Week 15, Patrick Finley of the Chicago Sun-Times reports.",
+          "longComment": "Listed as a full participant for all three of the Bears' practices this week, Swift isn't expected to face any major workload restrictions as he returns to action Saturday following a one-game absence. While Swift was sidelined for this past Sunday's 29-23 win over the Dolphins, Monangai started and played a season-high 82 percent of the offensive snaps on his way to finishing with 21 carries for 82 yards and a touchdown and one catch for 10 yards on two targets. In his prior seven appearances this season when Swift was available, Monangai didn't clear 60 percent of snaps in any of those contests and averaged 13.4 touches per game.",
+          "playerUrl": "https://www.espn.com/nfl/player/_/id/4608686/kyle-monangai"
+        }
+      },
+      "flags": [
+        {
+          "code": "no_current_injury_record",
+          "severity": "review",
+          "detail": "No verified current-week active/inactive status was found; hold until verified."
+        }
+      ],
+      "researchFlags": [],
+      "hardOut": false,
+      "availabilityHold": true,
+      "reviewRequired": true,
+      "needsIndividualReview": true,
+      "status": "needs_individual_verification",
+      "externalSearchStatus": "pending",
+      "searchQueries": [
+        "\"Kyle Monangai\" CHI NFL injury practice status 2026 week 15",
+        "\"Kyle Monangai\" CHI NFL roster practice squad elevation depth chart 2026 week 15"
+      ],
+      "decision": "hold_for_availability_confirmation"
+    }
+  ],
+  "actualRows": [
+    {
+      "gameId": "2026_15_CHI_BUF",
+      "week": "15",
+      "team": "CHI",
+      "position": "RB",
+      "playerId": "00-0036275",
+      "player": "D'Andre Swift",
+      "carries": "9",
+      "rushingYards": "25",
+      "receivingYards": "40",
+      "receptions": "4",
+      "targets": "4",
+      "receivingLong": null
+    },
+    {
+      "gameId": "2026_15_CHI_BUF",
+      "week": "15",
+      "team": "CHI",
+      "position": "RB",
+      "playerId": "00-0040236",
+      "player": "Kyle Monangai",
+      "carries": "9",
+      "rushingYards": "42",
+      "receivingYards": "17",
+      "receptions": "1",
+      "targets": "1",
+      "receivingLong": null
+    }
+  ],
+  "originalReferenceGrades": [
+    {
+      "prop": "receiving_yards",
+      "side": "over",
+      "threshold": 8,
+      "actual": 40,
+      "status": "provisional_hit"
+    },
+    {
+      "prop": "longest_reception",
+      "side": "over",
+      "threshold": 5,
+      "actual": null,
+      "status": "held"
+    },
+    {
+      "prop": "rushing_yards",
+      "side": "over",
+      "threshold": 51,
+      "actual": 25,
+      "status": "provisional_miss"
+    }
+  ],
+  "holds": [
+    "Independent box score verification",
+    "Longest reception reconciliation",
+    "Buffalo last five halfback allowances",
+    "Offensive and defensive personnel",
+    "Independent final availability",
+    "Original chat selection reconciliation"
+  ],
+  "notes": [
+    "Monangai excluded by availability hold, not ranking",
+    "Shared Weeks 11–13 two-player carry subtotal 34 Swift / 28 Monangai; not complete team denominator",
+    "Historical reference thresholds not authenticated sportsbook lines",
+    "No causal injury conclusion or retroactive side change"
+  ]
+}
