@@ -1,0 +1,48 @@
+name: QB official gamebook structure
+on:
+  push:
+    branches: [research/qb-week15-unattended]
+    paths: [.github/workflows/qb-gamebook-structure.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: qb-official-evidence-pilot
+          run-id: 51120144807
+          github-token: ${{ github.token }}
+          path: official
+      - name: Validate source bytes and expose exact participation sections
+        run: |
+          sudo apt-get update && sudo apt-get install -y poppler-utils
+          node <<'JS'
+          const fs=require('fs'),crypto=require('crypto'),assert=require('assert/strict'),cp=require('child_process');
+          const m=JSON.parse(fs.readFileSync('official/manifest.json')),report=[];
+          for(const f of m.manifest.filter(f=>f.file.endsWith('.pdf'))){
+            const path='official/'+f.file,b=fs.readFileSync(path);
+            assert.equal(b.length,f.bytes);assert.equal(crypto.createHash('sha256').update(b).digest('hex'),f.sha256);
+            const text=cp.execFileSync('pdftotext',['-layout',path,'-'],{encoding:'utf8',maxBuffer:20000000});
+            const pages=text.split('\f'),first=pages[0],lines=first.split('\n');
+            const sections={};
+            for(const label of ['Substitutions','Did Not Play','Not Active']){
+              const i=lines.findIndex(l=>l.includes(label));sections[label]=i<0?null:i;
+            }
+            const header=lines.slice(0,65).join('\n');
+            console.log('QB_GAMEBOOK_HEADER '+f.file+'\n'+header);
+            const statisticalPages=pages.map((p,i)=>({page:i+1,passing:/Passing/i.test(p),rushing:/Rushing/i.test(p),long:/\bLong\b/i.test(p)})).filter(p=>p.passing&&p.rushing&&p.long);
+            for(const p of statisticalPages.slice(0,2))console.log('QB_GAMEBOOK_STATS '+f.file+' page '+p.page+'\n'+pages[p.page-1].split('\n').slice(0,100).join('\n'));
+            report.push({file:f.file,sha256:f.sha256,header,sections,statisticalPages,pages:pages.length,identityStatus:'held',participationStatus:'held',completenessStatus:'held'});
+          }
+          assert.equal(report.length,4);
+          fs.writeFileSync('gamebook-structure.json',JSON.stringify(report,null,2));
+          console.log('QB_GAMEBOOK_STRUCTURE '+JSON.stringify(report.map(({header,...r})=>r)));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qb-gamebook-structure
+          path: gamebook-structure.json
