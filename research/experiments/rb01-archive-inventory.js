@@ -97,6 +97,33 @@ async function main(){
      if(Number.isFinite(kickoff)&&timestamp(e.frozenAt)<kickoff&&timestamp(a.capturedAt)<kickoff&&timestamp(a.pregameCutoff?.targetKickoffIso)===kickoff&&String(a.pregameCutoff?.targetGameId)===id&&a.pregameCutoff?.sourceAsOfKickoff===true&&a.sourceManifest?.ok===true&&Number(a.sourceManifest.season)===2026&&required.every(k=>Object.hasOwn(a.sourceManifest.sources||{},k))&&times.length&&times.every(t=>Number.isFinite(t)&&t<kickoff)){
       row.archiveStatus='byte_verified_pregame_timestamps';w.byteVerifiedPregameArchives++;
       row.archiveKickoff=a.targetKickoffIso;row.archiveCapturedAt=a.capturedAt;
+      if(id==='2026_15_CIN_CAR'){
+       try{
+        const sourceFile=path.join(dir,'cin-car-pregame.tar.gz');
+        fs.writeFileSync(sourceFile,await checkRef(sr));
+        const priorSchedule=extractJson(sourceFile,'data/schedules.json');
+        const priorStats=extractJson(sourceFile,'data/stats_player.json');
+        const eligible=new Set(a.pregameCutoff.eligibleGameIds||[]);
+        const teams=['CIN','CAR'];
+        const isBack=x=>['RB','HB','FB'].includes(String(x?.position??x?.player?.position??'').toUpperCase());
+        const roster=(a.inputs?.targetWeekRoster||[]).filter(x=>teams.includes(x.team)&&isBack(x));
+        const ids=new Set(roster.map(x=>String(x.gsis_id)));
+        const relevant=x=>ids.has(String(x?.gsis_id??x?.player?.gsis_id??x?.playerId??''));
+        const statFields=['carries','rushing_yards','receptions','receiving_yards','targets'];
+        const num=x=>x===null||x===undefined||String(x).trim()===''?null:Number.isFinite(Number(x))?Number(x):null;
+        const compact=r=>({playerId:r.player_id??r.gsis_id??null,player:r.player_display_name??r.player_name??null,position:r.position??null,team:r.team??null,...Object.fromEntries(statFields.map(k=>[k,num(r[k])]))});
+        const summarize=(g,team)=>{
+         const rows=priorStats.filter(r=>String(r.game_id)===String(g.game_id)&&r.team===team&&Number(r.season)===2026&&isBack(r)).map(compact);
+         return {gameId:g.game_id,week:Number(g.week),team,rows,totals:Object.fromEntries(statFields.map(k=>[k,rows.length&&rows.every(r=>r[k]!==null)?rows.reduce((n,r)=>n+r[k],0):null]))};
+        };
+        const windows=Object.fromEntries(teams.map(team=>{
+         const games=priorSchedule.filter(g=>Number(g.season)===2026&&String(g.season_type||g.game_type)==='REG'&&eligible.has(g.game_id)&&(g.home_team===team||g.away_team===team)&&Number(g.week)<15).sort((x,y)=>Number(y.week)-Number(x.week)).slice(0,5).reverse();
+         return [team,{teamBackfield:games.map(g=>summarize(g,team)),opposingBackfields:games.map(g=>summarize(g,g.home_team===team?g.away_team:g.home_team))}];
+        }));
+        const study=Object.fromEntries(Object.entries(a.decision?.targetStudy?.players||{}).filter(([k,v])=>ids.has(k)||relevant(v)).map(([k,v])=>[k,{position:v.position??null,recentGames:v.recentGames??null,tendencies:Object.fromEntries(Object.entries(v.tendencies||{}).filter(([p])=>['rush_attempts','rushing_yards','receiving_yards','receptions','longest_reception','longest_rush','rush_rec_yards'].includes(p)))}]));
+        report.cinCarRb={status:teams.every(t=>windows[t].teamBackfield.length===5)?'archived_source_only':'incomplete_window',archiveSha256:ref.sha256,sourceArchiveSha256:sr.sha256,sourceFetchedAt:a.sourceManifest.sources.stats_player?.fetchedAt??null,roster,injuries:(a.inputs?.targetWeekInjuries||[]).filter(relevant),audits:(a.decision?.playerAudits||[]).filter(relevant),eligible:(a.decision?.eligiblePlayers||[]).filter(relevant),study,windows,actualRows:stats.filter(r=>r.game_id===id&&teams.includes(r.team)&&isBack(r)).map(compact),warnings:['RB/HB/FB combined; independent classification, participation, historical final timestamps and outcomes not verified','No missing stat converted to zero. Longest reception actual requires independent box score or play-by-play.']};
+       }catch{report.cinCarRb={status:'held_archive_extraction_error'};}
+      }
       if(id==='2026_15_CHI_BUF'){
        try{
         const sourceFile=path.join(dir,'chi-buf-pregame.tar.gz');
@@ -146,6 +173,7 @@ main().catch(()=>{report.status='incomplete_inventory_error';process.exitCode=1;
  for(const s of selections){const {originalCandidate,...summary}=s;console.log('RB01_WEEK15_SELECTION '+JSON.stringify(summary));}
  if(report.chiBufRb)console.log('RB01_CHI_BUF_RB '+JSON.stringify(report.chiBufRb));
  if(report.chiBufOpponent)console.log('RB01_CHI_BUF_OPPONENT '+JSON.stringify(report.chiBufOpponent));
+ if(report.cinCarRb)console.log('RB01_CIN_CAR_RB '+JSON.stringify(report.cinCarRb));
  console.log('RB01_INVENTORY_SUMMARY '+JSON.stringify({status:report.status,weeks:report.weeks,objects:report.objects,unmatchedFrozenCount:report.unmatchedFrozenIds.length,warnings:report.warnings}));
  if(report.status!=='inventory_only')process.exitCode=1;
 });
