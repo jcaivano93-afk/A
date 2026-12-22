@@ -1,0 +1,293 @@
+name: QB full Sunday participation and market reconciliation
+on:
+  push:
+    branches: [research/qb-week15-unattended]
+    paths: [.github/workflows/qb-sunday-participation.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: qb-sunday-official-gamebooks
+          run-id: 51134194134
+          github-token: ${{ github.token }}
+          path: audit/sunday
+      - uses: actions/download-artifact@v4
+        with:
+          name: qb-independent-espn-evidence
+          run-id: 51118310065
+          github-token: ${{ github.token }}
+          path: audit/espn
+      - uses: actions/download-artifact@v4
+        with:
+          name: qb-espn-athlete-identities
+          run-id: 51119554337
+          github-token: ${{ github.token }}
+          path: audit/profiles
+      - run: |
+          sudo apt-get update && sudo apt-get install -y poppler-utils
+          cat > qb-sunday.py <<'PY'
+          """Retrospective Sunday QB census from hash-verified official gamebooks and ESPN.
+          An official substitute is not inferred from a roster or absent passing statistic.
+          Identity reconciliation here is a game-specific name/jersey/team join, not independent DOB or GSIS certification.
+          """
+          import json,hashlib,re,collections,subprocess,xml.etree.ElementTree as ET
+          from pathlib import Path
+          import argparse
+          
+          EXPECTED_MANIFEST="f414323677b38b71b42cf51df993b4a473299811da03d9ad6cfbb9e12e0f3a42"
+          
+          def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+          def read(p):return json.loads(p.read_text())
+          def canonical(s):return re.sub(r"[^a-z0-9]","",s.casefold())
+          def code(s):return {"JAC":"JAX","LAR":"LA","WSH":"WAS"}.get(s,s)
+          def names(full):
+              parts=full.split()
+              if parts[-1].rstrip(".").lower() in {"jr","sr","ii","iii","iv","v"}:parts.pop()
+              initials=parts[0]
+              surname=" ".join(parts[1:])
+              return {canonical(full),canonical(initials[0]+"."+surname),canonical(initials+"."+surname)}
+          def parse_pdf(file):
+              xml=subprocess.check_output(["pdftotext","-f","1","-l","1","-bbox-layout",str(file),"-"])
+              page=ET.fromstring(xml).find(".//{*}page")
+              midpoint=float(page.attrib["width"])/2
+              lines=[]
+              for l in page.findall(".//{*}line"):
+                  w=l.findall("{*}word")
+                  lines.append((" ".join(x.text or "" for x in w),float(l.attrib["yMin"]),float(l.attrib["xMin"])))
+              heads={}
+              for h in ["Offense","Defense","Substitutions","Did Not Play","Not Active","Field Goals (made ( ) & missed)"]:
+                  hits=[(y,x) for s,y,x in lines if s==h]
+                  if not hits and h.startswith("Field Goals"):hits=[(y,x) for s,y,x in lines if s.startswith("Field Goals")]
+                  assert len(hits)==(1 if h.startswith("Field Goals") else 2), (file,h,hits)
+                  if len(hits)==2: assert len({int(x>midpoint) for y,x in hits})==2 and abs(hits[0][0]-hits[1][0])<=1,(file,h,hits)
+                  heads[h]=min(y for y,x in hits)
+              periods=[heads["Offense"],heads["Substitutions"],heads["Did Not Play"],heads["Not Active"],heads["Field Goals (made ( ) & missed)"]]
+              assert periods==sorted(set(periods)), (file,periods)
+              words=[]
+              for w in page.findall(".//{*}word"):
+                  words.append((float(w.attrib["yMin"]),float(w.attrib["xMin"]),float(w.attrib["xMax"]),w.text or ""))
+              result=[]
+              for y,x,xmax,t in words:
+                  if t not in ("QB","3QB") or not periods[0]<y<periods[-1]:continue
+                  assert not x<midpoint<xmax,(file,t,x,xmax)
+                  status=next(status for lo,hi,status in zip(periods,periods[1:],["started","substitute","did_not_play","inactive"]) if lo<y<hi)
+                  side="away" if x<midpoint else "home"
+                  tail=sorted((v for v in words if abs(v[0]-y)<0.8 and v[1]>x and (v[1]<midpoint)==(x<midpoint)),key=lambda v:v[1])
+                  if len(tail)<2 and status!="started":
+                      hi=next(hi for lo,hi in zip(periods,periods[1:]) if lo<y<hi)
+                      later=[v for v in words if y+0.8<v[0]<hi and (v[1]<midpoint)==(x<midpoint)]
+                      if later:
+                          next_y=min(v[0] for v in later)
+                          assert next_y-y<20,(file, y, next_y, status)
+                          tail+=sorted([v for v in later if abs(v[0]-next_y)<0.8],key=lambda v:v[1])
+                  assert len(tail)>=2 and tail[0][3].isdigit(),(file,y,x,t,tail[:3])
+                  number=int(tail[0][3]);name=tail[1][3].rstrip(",")
+                  assert re.match(r"^[A-Za-z][A-Za-z.'-]+$",name),(file,name)
+                  result.append(dict(side=side,number=number,name=name,status=status,position=t,pdfPage=1,x=round(x,3),y=round(y,3)))
+              for side in ("away","home"):assert sum(r["side"]==side and r["status"]=="started" for r in result)==1,(file,side,result)
+              assert len({(r["side"],r["number"],r["name"]) for r in result})==len(result),(file,result)
+              return sorted(result,key=lambda r:(r["side"],["started","substitute","did_not_play","inactive"].index(r["status"]),r["number"]))
+          
+          def snaps(pages, teams):
+              rows = []
+              tables = []
+              pattern = re.compile(r"(?<!\S)([A-Za-z]\.\S+)\s+QB\s+(\d+)\s+(\d+)\s*%")
+              for page, pg in enumerate(pages, 1):
+                  lines = pg.splitlines()
+                  if not any(re.fullmatch(r"\s*Playtime Percentage\s*", line, re.I) for line in lines):
+                      continue
+                  hdr = next((line for line in lines[:8] if all(t in line for t in teams)), None)
+                  assert hdr is not None and hdr.index(teams[0]) < hdr.index(teams[1]), "unexpected team columns"
+                  col = next(line for line in lines[:8] if line.count("Offense") == 2)
+                  positions = [m.start() for m in re.finditer(r"\bOffense\b", col)]
+                  left, right = positions
+                  boundary = (left + right) // 2
+                  tables.append(page)
+                  for ln, line in enumerate(lines, 1):
+                      for m in pattern.finditer(line):
+                          side = 0 if m.start(1) < boundary else 1
+                          # Offense count must land near its own offense header, not defense/ST.
+                          assert abs(m.start(2) - positions[side]) <= 9, (page, ln, line)
+                          count, pct = int(m[2]), int(m[3])
+                          assert count > 0 and 0 <= pct <= 100, (page, ln, line)
+                          rows.append(dict(side=side, name=m[1], offenseSnaps=count, offensePct=pct, page=page, line=ln,
+                                           sourceLabel="NFL gamebook Playtime Percentage (Unofficial)"))
+              assert len({(r["side"],r["name"]) for r in rows}) == len(rows), "duplicate snap rows"
+              return tables, rows
+          
+          
+          def official_stats(path):
+              pages=path.read_text().split("\f")
+              candidates=[(i+1,pg) for i,pg in enumerate(pages) if "Final Individual Statistics" in pg and "RUSHING" in pg and "PASSING" in pg and "PASS RECEIVING" in pg]
+              assert len(candidates)==1,(path,len(candidates))
+              page,pg=candidates[0];lines=pg.splitlines()
+              heads=[next(i for i,v in enumerate(lines) if len(list(re.finditer(r"\b"+section+r"\b",v)))==2) for section in ("RUSHING","PASSING","PASS RECEIVING")]
+              assert heads==sorted(set(heads))
+              result={}
+              for start,end,section in zip(heads,heads[1:],("rushing","passing")):
+                  term=section.upper()
+                  matches=list(re.finditer(r"\b"+term+r"\b",lines[start]))
+                  boundary=matches[1].start()
+                  for line_no in range(start+1,end):
+                      line=lines[line_no]
+                      for side,value in (("away",line[:boundary]),("home",line[boundary:])):
+                          parts=value.split()
+                          if not parts or parts[0]=="Total":continue
+                          if section=="rushing":
+                              if len(parts)!=6 or not re.fullmatch(r"-?\d+",parts[1]):continue
+                              name,attempts,yards,avg,long,td=parts
+                              fields={"rush_attempts":int(attempts),"rushing_yards":int(yards),"longest_rush":int(long)}
+                          else:
+                              if len(parts)!=9 or not re.fullmatch(r"-?\d+",parts[1]):continue
+                              name,attempts,completions,yards,sacks,td,long,ints,rating=parts
+                              fields={"attempts":int(attempts),"completions":int(completions),"passing_yards":int(yards),"passing_tds":int(td),"longest_pass":int(long),"interceptions":int(ints)}
+                          key=(side,name,section)
+                          assert key not in result,(path,key)
+                          result[key]=dict(values=fields,page=page,line=line_no+1)
+              return result
+          
+          def espn_stats(j,team,aid):
+              rec={}
+              for box in j["boxscore"]["players"]:
+                  if code(box["team"]["abbreviation"])!=team:continue
+                  for cat in box["statistics"]:
+                      if cat["name"] not in ("passing","rushing"):continue
+                      for a in cat["athletes"]:
+                          if a["athlete"]["id"]!=aid:continue
+                          raw=dict(zip(cat["labels"],a["stats"]))
+                          if cat["name"]=="passing":
+                              comp,att=map(int,raw["C/ATT"].split("/"))
+                              vals={"attempts":att,"completions":comp,"passing_yards":int(raw["YDS"]),"passing_tds":int(raw["TD"]),"interceptions":int(raw["INT"])}
+                          else:
+                              vals={"rush_attempts":int(raw["CAR"]),"rushing_yards":int(raw["YDS"]),"longest_rush":int(raw["LONG"])}
+                          assert cat["name"] not in rec
+                          rec[cat["name"]]=vals
+              return rec
+          
+          def reconcile_stat_rows(rows,nfl,j):
+              for r in rows:
+                  if r["status"] not in ("started","substitute"):continue
+                  identity=r["espnGameMatches"]
+                  e=espn_stats(j,r["team"],identity[0]["id"]) if len(identity)==1 else {}
+                  r["marketEvidence"]={}
+                  for section,market_names in [("passing",("attempts","completions","passing_yards","passing_tds","interceptions","longest_pass")),("rushing",("rush_attempts","rushing_yards","longest_rush"))]:
+                      n=nfl.get((r["side"],r["name"],section))
+                      for market in market_names:
+                          ov=n["values"].get(market) if n else None
+                          ev=e.get(section,{}).get(market)
+                          status=("exact_match" if ov==ev else "conflict") if ov is not None and ev is not None else ("held_ESPN_missing" if ov is not None else ("held_official_missing" if ev is not None else "both_stat_rows_or_fields_missing"))
+                          r["marketEvidence"][market]=dict(official=ov,espn=ev,status=status,officialPage=n["page"] if n else None,officialLine=n["line"] if n else None)
+                  assert any(x["status"]=="exact_match" for x in r["marketEvidence"].values()),r
+          
+          def main(root,out):
+              sd=root/"sunday"; manifest=read(sd/"manifest.json")
+              assert sha(sd/"manifest.json")==EXPECTED_MANIFEST
+              assert len(manifest["slate"])==12 and len(set(manifest["slate"]))==12
+              idx=read(root/"espn/index.json");assert sha(root/"espn/index.json")=="d205e63d0a20c1aaadc89729aaadd3a28dae6375a5f5e97de1901ac1856f138f"
+              prof_index=read(root/"profiles/index.json");assert sha(root/"profiles/index.json")=="59370065978d0a37c61d11c47aa21b6c45235afe707f7ecc3750b7d499050473"
+              profiles={}
+              for r in prof_index["records"]:
+                  p=root/"profiles"/(r["id"]+".json")
+                  assert sha(p)==r["sha256"]
+                  a=read(p)["athlete"]
+                  assert a["id"]==r["id"]
+                  profiles[r["id"]]=a
+              reports=[]
+              for rec in manifest["records"]:
+                  gid=rec["gameId"]; pdf=sd/rec["file"];txt=sd/(gid+".txt");raw=root/"espn"/("game-"+gid+".json")
+                  assert rec["contextVerified"] and sha(pdf)==rec["sha256"] and sha(txt)==rec["textSha256"] and sha(raw)==rec["espnGameSha256"]
+                  j=read(raw);c=j["header"]["competitions"][0]
+                  assert c["status"]["type"]["completed"]
+                  teams={k["homeAway"]:k["team"] for k in c["competitors"]}
+                  assert [code(teams[s]["abbreviation"]) for s in ("away","home")]==gid.split("_")[2:]
+                  rows=parse_pdf(pdf)
+                  b=[]
+                  for t in j["boxscore"]["players"]:
+                      team=code(t["team"]["abbreviation"])
+                      store={}
+                      for cat in t["statistics"]:
+                          for entry in cat["athletes"]:
+                              a=entry["athlete"];aid=a["id"]
+                              x=store.setdefault(aid,dict(id=aid,team=team,name=a["displayName"],number=a.get("jersey"),categories=[],position=profiles.get(aid,{}).get("position",{}).get("abbreviation")))
+                              x["categories"].append(cat["name"])
+                      b.extend(store.values())
+                  espn_qbs=[x for x in b if x["position"]=="QB" and set(x["categories"]) & {"passing","rushing","receiving","fumbles"}]
+                  participants=[];holds=[];used=set()
+                  for r in rows:
+                      r["team"]=code(teams[r["side"]]["abbreviation"])
+                      hit=[x for x in espn_qbs if x["team"]==r["team"] and canonical(r["name"]) in names(x["name"]) and str(r["number"])==str(x["number"])]
+                      r["espnGameMatches"]=hit
+                      r["identityStatus"]="held_independent_NFL_DOB_GSIS"
+                      if r["status"] in ("started","substitute"):
+                          participants.append(r)
+                          if len(hit)==1:
+                              assert hit[0]["id"] not in used
+                              used.add(hit[0]["id"])
+                              r["participationStatus"]="official_gamebook_plus_ESPN_statistical_appearance"
+                          else:
+                              r["participationStatus"]="official_listed_participant_held_ESPN_stat_match"
+                              holds.append(dict(type="participant_missing_or_ambiguous_ESPN_game_join",name=r["name"],team=r["team"],matches=hit))
+                      else:
+                          if hit: holds.append(dict(type="nonparticipant_conflict",name=r["name"],team=r["team"],matches=hit))
+                          r["participationStatus"]="official_"+r["status"]
+                  unmatched=[x for x in espn_qbs if x["id"] not in used]
+                  if unmatched:holds.append(dict(type="unmatched_espn_qbs",rows=unmatched))
+                  nonqbs=[x for x in b if "passing" in x["categories"] and x["position"]!="QB"]
+                  reconcile_stat_rows(rows,official_stats(txt),j)
+                  pages=txt.read_text().split("\f")
+                  table_pages,snaprows=snaps(pages,[teams["away"]["displayName"],teams["home"]["displayName"]])
+                  for r in rows:
+                      hit=[x for x in snaprows if x["name"]==r["name"] and x["side"]==(0 if r["side"]=="away" else 1)]
+                      assert len(hit)<=1
+                      r["officialSnapEvidence"]=hit[0] if hit else None
+                      r["officialSnapStatus"]="positive_reported" if hit else ("not_listed_no_zero_inferred" if table_pages else "snap_page_absent")
+                      if r["status"] in ("started","substitute") and table_pages: assert hit,(gid,r)
+                      if r["status"] not in ("started","substitute"): assert not hit,(gid,r)
+                  reports.append(dict(gameId=gid,officialPdfSha256=rec["sha256"],espnSha256=rec["espnGameSha256"],rows=rows,snapPages=table_pages,nonQbPassers=nonqbs,holds=holds))
+                  print(gid,"START",[(r["team"],r["name"]) for r in participants if r["status"]=="started"],"SUB",[(r["team"],r["name"]) for r in participants if r["status"]=="substitute"],"HELD",len(holds))
+                  if holds:print(json.dumps(holds))
+              totals=collections.Counter(r["status"] for g in reports for r in g["rows"])
+              result=dict(scope="12 Sunday 2026 Week 15 matchups only",pregameEligible=False,counts=totals,
+                  participatingRecords=totals["started"]+totals["substitute"],
+                  espnAppearanceCorroborated=sum(r["participationStatus"]=="official_gamebook_plus_ESPN_statistical_appearance" for g in reports for r in g["rows"]),
+                  heldGameJoins=sum(len(g["holds"]) for g in reports),games=reports)
+              assert len(reports)==12 and totals["started"]==24
+              result["reportedPositiveSnapRecords"]=sum(r["officialSnapEvidence"] is not None for g in reports for r in g["rows"])
+              result["gamesWithSnapPages"]=sum(bool(g["snapPages"]) for g in reports)
+              assert result["reportedPositiveSnapRecords"]==17 and result["gamesWithSnapPages"]==6
+              result["marketCounts"]=collections.Counter(m["status"] for g in reports for r in g["rows"] for m in r.get("marketEvidence",{}).values())
+              result["marketConflicts"]=[{"gameId":g["gameId"],"name":r["name"],"team":r["team"],"market":k,**m} for g in reports for r in g["rows"] for k,m in r.get("marketEvidence",{}).items() if m["status"]=="conflict"]
+              # Regression acceptance criteria for this exact retained Sunday slate.
+              assert totals=={"started":24,"substitute":7,"did_not_play":17,"inactive":16}
+              assert result["espnAppearanceCorroborated"]==31 and result["heldGameJoins"]==0
+              assert len({r["espnGameMatches"][0]["id"] for g in reports for r in g["rows"] if "marketEvidence" in r})==31
+              assert result["marketCounts"]=={"exact_match":237,"held_ESPN_missing":30,"both_stat_rows_or_fields_missing":12}
+              assert not result["marketConflicts"]
+              winston=next(r for g in reports for r in g["rows"] if r["name"]=="J.Winston" and r["team"]=="NYG")
+              assert winston["status"]=="substitute" and winston["marketEvidence"]["rush_attempts"]["official"]==1 and winston["marketEvidence"]["rushing_yards"]["official"]==2
+              assert winston["marketEvidence"]["attempts"]["status"]=="both_stat_rows_or_fields_missing"
+              arizona=next(g for g in reports if g["gameId"]=="2026_15_NYJ_ARI")
+              assert any(r["team"]=="ARI" and r["name"]=="K.Slovis" and r["status"]=="started" for r in arizona["rows"])
+              assert len(arizona["nonQbPassers"])==1 and arizona["nonQbPassers"][0]["name"]=="Blake Gillikin" and arizona["nonQbPassers"][0]["position"]=="P"
+              out.write_text(json.dumps(result,indent=2)+"\n")
+              print("TOTAL",json.dumps({k:v for k,v in result.items() if k!="games"}))
+          if __name__=="__main__":
+              ap=argparse.ArgumentParser();ap.add_argument("root",type=Path);ap.add_argument("output",type=Path);a=ap.parse_args()
+              main(a.root,a.output)
+          PY
+          python qb-sunday.py audit report.json
+          python qb-sunday.py audit report-reproduction.json
+          cmp report.json report-reproduction.json
+          echo '59f411c46ecfa433a0e6d96615a6513cb2eb8189e39aa6e12faa0157f101af47  report.json' | sha256sum -c -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qb-full-sunday-participation-statistical-reconciliation
+          path: |
+            report.json
+            qb-sunday.py
