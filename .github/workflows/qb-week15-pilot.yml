@@ -1,0 +1,54 @@
+name: QB fixed-rule exploratory pilot
+on:
+  push:
+    branches: [research/qb-week15-unattended]
+    paths: [.github/workflows/qb-week15-pilot.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: qb-recovered-verified
+          run-id: 51025816842
+          github-token: ${{ github.token }}
+          path: recovered
+      - name: Compare fixed rules without changing production
+        run: |
+          set -euo pipefail
+          echo '0f34283536bd2816c1f3abaeac7c05b79194366895894f3c4fc2909b9003be0c  recovered/qb-week15-provisional.json' | sha256sum -c -
+          node <<'JS'
+          const fs=require('fs'),assert=require('assert/strict');
+          const archive=JSON.parse(fs.readFileSync('recovered/qb-week15-provisional.json'));
+          const picks=[
+            ['CIN_CAR','00-0039150','passing_yards',255,340],
+            ['CIN_CAR','00-0036442','passing_yards',300,257],
+            ['CIN_CAR','00-0036442','rushing_yards',8,-1],
+            ['ATL_WAS','00-0039910','passing_yards',160,192],
+            ['ATL_WAS','00-0039910','rushing_yards',28,21],
+            ['DAL_LA','00-0026498','passing_yards',228,180]
+          ];
+          const freq=(obs,line)=>{const v=obs.map(o=>o.value);if(!v.length||!v.every(Number.isFinite))return null;return {n:v.length,over:v.filter(x=>x>line).length,under:v.filter(x=>x<line).length,push:v.filter(x=>x===line).length,score:v.filter(x=>x>line).length/v.length};};
+          const side=s=>s===null||s===0.5?'hold':s>0.5?'over':'under';
+          const rows=picks.map(([pair,id,market,line,actual])=>{
+            const m=archive.find(x=>x.id==='2026_15_'+pair),p=m?.comparisons.find(x=>x.playerId===id),w=p?.markets[market];
+            assert.ok(w,'missing player market '+id);
+            const recent=freq(w.lastFive.observations,line),season=freq(w.season.observations,line),opp=freq(w.lastFive.opponent.observations,line);
+            const player=recent&&season?(recent.score+season.score)/2:null;
+            const opponent=opp?.score??null;
+            const combined=player!==null&&opponent!==null?(player+opponent)/2:null;
+            return {pair,id,market,line,actual,recent,season,opp,predictions:{original:'over',player:side(player),opponent:side(opponent),combined:side(combined)},actualSide:actual>line?'over':actual<line?'under':'push'};
+          });
+          const results={};for(const method of Object.keys(rows[0].predictions)){const graded=rows.filter(r=>r.predictions[method]!=='hold'&&r.actualSide!=='push');results[method]={hits:graded.filter(r=>r.predictions[method]===r.actualSide).length,graded:graded.length,held:rows.length-graded.length};}
+          const report={status:'exploratory_outcomes_previously_known_not_holdout',outcomeProvenance:'prior reported outcomes not independently byte verified',marketOrigin:'unverified_reference_thresholds',rules:'equal weight recent and season; equal weight player and opponent; exact 0.5 abstain; pushes included in frequency denominator',rows,results};
+          console.log('QB_PILOT '+JSON.stringify(report));fs.writeFileSync('qb-pilot.json',JSON.stringify(report,null,2));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qb-fixed-rule-pilot
+          path: qb-pilot.json
+          if-no-files-found: error
