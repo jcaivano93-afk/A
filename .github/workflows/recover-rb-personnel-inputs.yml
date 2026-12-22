@@ -1,0 +1,31 @@
+name: Recover RB personnel inputs
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/week15-ledger-contract]
+    paths: ['.github/workflows/recover-rb-personnel-inputs.yml']
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Download personnel evidence
+        run: |
+          set -euo pipefail
+          mkdir -p personnel-inputs
+          cd personnel-inputs
+          date -u +%FT%TZ > retrieved-at.txt
+          curl --fail --location --retry 2 --max-time 180 https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.csv.gz -o injuries.csv.gz
+          curl --fail --location --retry 2 --max-time 180 https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.csv.gz -o weekly_rosters.csv.gz
+          curl --fail --location --retry 2 --max-time 180 https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.csv.gz -o depth_charts.csv.gz
+          gzip -t *.gz
+          sha256sum *.gz retrieved-at.txt > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rb-personnel-source-vintage-new
+          path: personnel-inputs/
+          retention-days: 30
+          if-no-files-found: error
