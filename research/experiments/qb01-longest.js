@@ -17,7 +17,7 @@ function longest(rows,player,game,complete=false){
  if(number(r.no_play)===1||r.play_type==='no_play'||number(r.two_point_attempt)===1)continue;
  for(const [key,match] of [['longest_pass',pass],['longest_rush',rush]]){
  if(!match)continue;
- if(number(r.no_play)!==0||number(r.two_point_attempt)!==0||number(r.yards_gained)===null||number(r.lateral_reception)===1){holds.add(key);continue;}
+ if(!((number(r.no_play)===0)||(r.no_play===undefined&&((key==='longest_pass'&&r.play_type==='pass')||(key==='longest_rush'&&['run','qb_kneel'].includes(r.play_type)))))||number(r.two_point_attempt)!==0||number(r.yards_gained)===null||number(r.lateral_reception)===1){holds.add(key);continue;}
  values[key].push(number(r.yards_gained));
  }
  }
@@ -35,5 +35,9 @@ if(require.main===module){
  assert.equal(longest([{...p,no_play:null}],'p','g',true).longest_pass,null);
  assert.equal(longest([{...r,two_point_attempt:1}],'p','g',true).longest_rush,null);
  assert.throws(()=>longest([p,p],'p','g',true),/duplicate/);
+ assert.equal(longest([{...p,no_play:undefined,play_type:'pass'}],'p','g',true).longest_pass,15);
+ assert.equal(longest([{...p,no_play:undefined,play_type:'no_play'}],'p','g',true).longest_pass,null);
+ assert.equal(longest([{...p,no_play:undefined,play_type:''}],'p','g',true).longest_pass,null);
+ assert.equal(longest([{...r,no_play:undefined,play_type:'run'}],'p','g',true).longest_rush,-2);
  console.log('QB longest-play self-tests passed');
 }
