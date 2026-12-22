@@ -1,0 +1,6193 @@
+{
+  "schemaVersion": 1,
+  "sourceRun": 50978875133,
+  "sourceJob": 157381876872,
+  "status": "archived_source_only",
+  "archiveSha256": "65f43335865db1c3452928e6cf0ebde114ab992884bd92ba36e2cfc8601a4fbc",
+  "sourceArchiveSha256": "2ff861770716f9d51d5c05542138f1b419cabb28d160f9620195e8656e33799c",
+  "sourceFetchedAt": "2026-12-20T11:43:28.356Z",
+  "roster": [
+    {
+      "season": 2026,
+      "team": "CAR",
+      "position": "RB",
+      "depth_chart_position": "RB",
+      "jersey_number": "30",
+      "status": "ACT",
+      "full_name": "Chuba Hubbard",
+      "first_name": "Chuba",
+      "last_name": "Hubbard",
+      "birth_date": "1999-06-11",
+      "height": "73",
+      "weight": "216",
+      "college": "Oklahoma State",
+      "gsis_id": "00-0036555",
+      "espn_id": "4241416",
+      "sportradar_id": "32205e74-b23f-420a-b312-465b29260745",
+      "yahoo_id": "33514",
+      "rotowire_id": "15242",
+      "pff_id": "57373",
+      "pfr_id": "HubbCh01",
+      "fantasy_data_id": "21691",
+      "sleeper_id": "7594",
+      "years_exp": "5",
+      "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/rzsvnt0pxsaize2ndhxm",
+      "ngs_position": "",
+      "week": 15,
+      "game_type": "REG",
+      "status_description_abbr": "A01",
+      "football_name": "Chuba",
+      "esb_id": "HUB179324",
+      "gsis_it_id": "53555",
+      "smart_id": "32004855-4217-9324-a63d-319921de85bb",
+      "entry_year": "2021",
+      "rookie_year": "2021",
+      "draft_club": "CAR",
+      "draft_number": "126",
+      "depth_rank": 1
+    },
+    {
+      "season": 2026,
+      "team": "CAR",
+      "position": "RB",
+      "depth_chart_position": "RB",
+      "jersey_number": "25",
+      "status": "ACT",
+      "full_name": "Jonathon Brooks",
+      "first_name": "Jonathon",
+      "last_name": "Brooks",
+      "birth_date": "2003-07-21",
+      "height": "72",
+      "weight": "216",
+      "college": "Texas",
+      "gsis_id": "00-0039344",
+      "espn_id": "4678008",
+      "sportradar_id": "5c842941-844b-4f6a-bce4-26b377146674",
+      "yahoo_id": "40926",
+      "rotowire_id": "17747",
+      "pff_id": "144721",
+      "pfr_id": "BrooJo02",
+      "fantasy_data_id": "24944",
+      "sleeper_id": "11583",
+      "years_exp": "2",
+      "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/txl39rwjrs2fkm1shtxh",
+      "ngs_position": "",
+      "week": 15,
+      "game_type": "REG",
+      "status_description_abbr": "A01",
+      "football_name": "Jonathon",
+      "esb_id": "BRO131669",
+      "gsis_it_id": "57167",
+      "smart_id": "32004252-4f13-1669-de2f-e975d31892d1",
+      "entry_year": "2024",
+      "rookie_year": "2024",
+      "draft_club": "CAR",
+      "draft_number": "46",
+      "depth_rank": 2
+    },
+    {
+      "season": 2026,
+      "team": "CAR",
+      "position": "RB",
+      "depth_chart_position": "RB",
+      "jersey_number": "37",
+      "status": "DEV",
+      "full_name": "Ahmani Marshall",
+      "first_name": "Ahmani",
+      "last_name": "Marshall",
+      "birth_date": "2002-03-21",
+      "height": "73",
+      "weight": "225",
+      "college": "Appalachian State; Wake Forest",
+      "gsis_id": "00-0040260",
+      "espn_id": "4432374",
+      "sportradar_id": "c18cabc0-2321-11f0-80a0-bb24566134d1",
+      "yahoo_id": "",
+      "rotowire_id": "18943",
+      "pff_id": "123391",
+      "pfr_id": "MarsAh00",
+      "fantasy_data_id": "26414",
+      "sleeper_id": "12797",
+      "years_exp": "1",
+      "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/rmzxp0obmznym5hv5ndh",
+      "ngs_position": "",
+      "week": 15,
+      "game_type": "REG",
+      "status_description_abbr": "P01",
+      "football_name": "Ahmani",
+      "esb_id": "MAR360274",
+      "gsis_it_id": "58696",
+      "smart_id": "32004d41-5236-0274-3678-b7e35b40283e",
+      "entry_year": "2025",
+      "rookie_year": "2025",
+      "draft_club": "",
+      "draft_number": "",
+      "depth_rank": null
+    },
+    {
+      "season": 2026,
+      "team": "CAR",
+      "position": "RB",
+      "depth_chart_position": "RB",
+      "jersey_number": "34",
+      "status": "ACT",
+      "full_name": "Anthony Tyus III",
+      "first_name": "Anthony",
+      "last_name": "Tyus",
+      "birth_date": "2003-03-20",
+      "height": "73",
+      "weight": "222",
+      "college": "Ohio",
+      "gsis_id": "00-0040394",
+      "espn_id": "4709392",
+      "sportradar_id": "ddfc3ea0-2507-11f0-be8f-f5c6930b3c52",
+      "yahoo_id": "",
+      "rotowire_id": "18946",
+      "pff_id": "145037",
+      "pfr_id": "TyusAn00",
+      "fantasy_data_id": "26528",
+      "sleeper_id": "12939",
+      "years_exp": "1",
+      "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ycph0v6jfxwkcycuztk0",
+      "ngs_position": "",
+      "week": 15,
+      "game_type": "REG",
+      "status_description_abbr": "A01",
+      "football_name": "Anthony",
+      "esb_id": "TYU415291",
+      "gsis_it_id": "58835",
+      "smart_id": "32005459-5541-5291-a8ba-f4b18137ddd8",
+      "entry_year": "2025",
+      "rookie_year": "2025",
+      "draft_club": "",
+      "draft_number": "",
+      "depth_rank": 4
+    },
+    {
+      "season": 2026,
+      "team": "CAR",
+      "position": "RB",
+      "depth_chart_position": "RB",
+      "jersey_number": "23",
+      "status": "ACT",
+      "full_name": "Trevor Etienne",
+      "first_name": "Trevor",
+      "last_name": "Etienne",
+      "birth_date": "2004-07-09",
+      "height": "69",
+      "weight": "204",
+      "college": "Georgia; Florida",
+      "gsis_id": "00-0040644",
+      "espn_id": "4685350",
+      "sportradar_id": "39e2d13c-0fb7-465f-ad8b-0b4bb73e1124",
+      "yahoo_id": "",
+      "rotowire_id": "18506",
+      "pff_id": "157730",
+      "pfr_id": "EtieTr01",
+      "fantasy_data_id": "25948",
+      "sleeper_id": "12531",
+      "years_exp": "1",
+      "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/pcuzq84x7ia5yvmikltb",
+      "ngs_position": "",
+      "week": 15,
+      "game_type": "REG",
+      "status_description_abbr": "A01",
+      "football_name": "Trevor",
+      "esb_id": "ETI437791",
+      "gsis_it_id": "58319",
+      "smart_id": "32004554-4943-7791-4962-5844d8327012",
+      "entry_year": "2025",
+      "rookie_year": "2025",
+      "draft_club": "CAR",
+      "draft_number": "114",
+      "depth_rank": 3
+    },
+    {
+      "season": 2026,
+      "team": "CIN",
+      "position": "RB",
+      "depth_chart_position": "RB",
+      "jersey_number": "34",
+      "status": "ACT",
+      "full_name": "Samaje Perine",
+      "first_name": "Samaje",
+      "last_name": "Perine",
+      "birth_date": "1995-09-16",
+      "height": "70",
+      "weight": "240",
+      "college": "Oklahoma",
+      "gsis_id": "00-0033526",
+      "espn_id": "3116389",
+      "sportradar_id": "e601812f-ce24-4e99-bee0-e33c1e9014e4",
+      "yahoo_id": "30227",
+      "rotowire_id": "11698",
+      "pff_id": "11869",
+      "pfr_id": "PeriSa00",
+      "fantasy_data_id": "18993",
+      "sleeper_id": "4147",
+      "years_exp": "9",
+      "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/fllwhcdovol5i7xxahf6",
+      "ngs_position": "",
+      "week": 15,
+      "game_type": "REG",
+      "status_description_abbr": "A01",
+      "football_name": "Samaje",
+      "esb_id": "PER095343",
+      "gsis_it_id": "44927",
+      "smart_id": "32005045-5209-5343-a8b2-b2085b20ed79",
+      "entry_year": "2017",
+      "rookie_year": "2017",
+      "draft_club": "WAS",
+      "draft_number": "114",
+      "depth_rank": 2
+    },
+    {
+      "season": 2026,
+      "team": "CIN",
+      "position": "RB",
+      "depth_chart_position": "RB",
+      "jersey_number": "30",
+      "status": "ACT",
+      "full_name": "Chase Brown",
+      "first_name": "Chase",
+      "last_name": "Brown",
+      "birth_date": "2000-03-21",
+      "height": "70",
+      "weight": "210",
+      "college": "Illinois; Western Michigan",
+      "gsis_id": "00-0038597",
+      "espn_id": "4362238",
+      "sportradar_id": "d74ff06d-905d-4fed-8f98-b5f6d4549333",
+      "yahoo_id": "40196",
+      "rotowire_id": "16934",
+      "pff_id": "77787",
+      "pfr_id": "BrowCh10",
+      "fantasy_data_id": "24374",
+      "sleeper_id": "9224",
+      "years_exp": "3",
+      "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/tch3y6jlj7khvyi9jg0c",
+      "ngs_position": "",
+      "week": 15,
+      "game_type": "REG",
+      "status_description_abbr": "A01",
+      "football_name": "Chase",
+      "esb_id": "BRO340581",
+      "gsis_it_id": "56028",
+      "smart_id": "32004252-4f34-0581-a205-5f41836f80e9",
+      "entry_year": "2023",
+      "rookie_year": "2023",
+      "draft_club": "CIN",
+      "draft_number": "163",
+      "depth_rank": 1
+    },
+    {
+      "season": 2026,
+      "team": "CIN",
+      "position": "RB",
+      "depth_chart_position": "RB",
+      "jersey_number": "36",
+      "status": "DEV",
+      "full_name": "Kendall Milton",
+      "first_name": "Kendall",
+      "last_name": "Milton",
+      "birth_date": "2002-02-10",
+      "height": "73",
+      "weight": "230",
+      "college": "Georgia",
+      "gsis_id": "00-0039266",
+      "espn_id": "4429012",
+      "sportradar_id": "d0dd8a70-072c-11ef-a49f-41e71daeb2e1",
+      "yahoo_id": "",
+      "rotowire_id": "17970",
+      "pff_id": "124031",
+      "pfr_id": "MiltKe01",
+      "fantasy_data_id": "23213",
+      "sleeper_id": "11649",
+      "years_exp": "2",
+      "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/zz9yrqh5ep6o5hvtwzkq",
+      "ngs_position": "",
+      "week": 15,
+      "game_type": "REG",
+      "status_description_abbr": "P01",
+      "football_name": "Kendall",
+      "esb_id": "MIL818306",
+      "gsis_it_id": "57410",
+      "smart_id": "32004d49-4c81-8306-5a37-f9ad0a72cb92",
+      "entry_year": "2024",
+      "rookie_year": "2024",
+      "draft_club": "",
+      "draft_number": "",
+      "depth_rank": 5
+    },
+    {
+      "season": 2026,
+      "team": "CIN",
+      "position": "RB",
+      "depth_chart_position": "RB",
+      "jersey_number": "25",
+      "status": "ACT",
+      "full_name": "Tahj Brooks",
+      "first_name": "Tahj",
+      "last_name": "Brooks",
+      "birth_date": "2002-05-13",
+      "height": "69",
+      "weight": "220",
+      "college": "Texas Tech",
+      "gsis_id": "00-0040208",
+      "espn_id": "4429299",
+      "sportradar_id": "8d50af87-f6dc-42cb-a7e7-11716667a1dc",
+      "yahoo_id": "",
+      "rotowire_id": "18519",
+      "pff_id": "123133",
+      "pfr_id": "BrooTa00",
+      "fantasy_data_id": "25949",
+      "sleeper_id": "12543",
+      "years_exp": "1",
+      "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/s89clgkij0ytcmrkdydt",
+      "ngs_position": "",
+      "week": 15,
+      "game_type": "REG",
+      "status_description_abbr": "A01",
+      "football_name": "Tahj",
+      "esb_id": "BRO168325",
+      "gsis_it_id": "58398",
+      "smart_id": "32004252-4f16-8325-38e7-d7fab363c600",
+      "entry_year": "2025",
+      "rookie_year": "2025",
+      "draft_club": "CIN",
+      "draft_number": "193",
+      "depth_rank": 3
+    },
+    {
+      "season": 2026,
+      "team": "CIN",
+      "position": "RB",
+      "depth_chart_position": "RB",
+      "jersey_number": "31",
+      "status": "DEV",
+      "full_name": "Kentrel Bullock",
+      "first_name": "Kentrel",
+      "last_name": "Bullock",
+      "birth_date": "2002-03-31",
+      "height": "70",
+      "weight": "205",
+      "college": "South Alabama; Mississippi",
+      "gsis_id": "00-0041241",
+      "espn_id": "4430992",
+      "sportradar_id": "",
+      "yahoo_id": "",
+      "rotowire_id": "",
+      "pff_id": "124129",
+      "pfr_id": "BullKe01",
+      "fantasy_data_id": "",
+      "sleeper_id": "",
+      "years_exp": "0",
+      "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/knfwlw5u1poz75qfyuy5",
+      "ngs_position": "",
+      "week": 15,
+      "game_type": "REG",
+      "status_description_abbr": "P01",
+      "football_name": "Kentrel",
+      "esb_id": "BUL521409",
+      "gsis_it_id": "63309",
+      "smart_id": "32004255-4c52-1409-d480-36c98897cf6f",
+      "entry_year": "2026",
+      "rookie_year": "2026",
+      "draft_club": "",
+      "draft_number": "",
+      "depth_rank": 7
+    }
+  ],
+  "injuries": [
+    {
+      "season": "2026",
+      "season_type": "REG",
+      "game_type": "REG",
+      "team": "CAR",
+      "week": "15",
+      "gsis_id": "00-0036555",
+      "position": "RB",
+      "full_name": "Chuba Hubbard",
+      "first_name": "Chuba",
+      "last_name": "Hubbard",
+      "report_primary_injury": "",
+      "report_secondary_injury": "",
+      "report_status": "",
+      "practice_primary_injury": "Not injury related - resting player",
+      "practice_secondary_injury": "",
+      "practice_status": "Full Participation in Practice"
+    },
+    {
+      "season": "2026",
+      "season_type": "REG",
+      "game_type": "REG",
+      "team": "CIN",
+      "week": "15",
+      "gsis_id": "00-0033526",
+      "position": "RB",
+      "full_name": "Samaje Perine",
+      "first_name": "Samaje",
+      "last_name": "Perine",
+      "report_primary_injury": "Hip",
+      "report_secondary_injury": "",
+      "report_status": "Questionable",
+      "practice_primary_injury": "Hip",
+      "practice_secondary_injury": "",
+      "practice_status": "Did Not Participate In Practice"
+    }
+  ],
+  "audits": [
+    {
+      "gsis_id": "00-0036555",
+      "name": "Chuba Hubbard",
+      "position": "RB",
+      "team": "CAR",
+      "week": 15,
+      "gamesInStudy": 13,
+      "lastAppearanceWeek": 14,
+      "appearanceGapWeeks": 1,
+      "recentSnapShare": 0.8333333333333334,
+      "earlierSnapShare": 0.8059999999999998,
+      "depthRank": 1,
+      "injury": {
+        "playable": true,
+        "status": "available",
+        "label": "no game designation on official report",
+        "report": null,
+        "game": null,
+        "rosterStatus": "ACT",
+        "source": "injuries",
+        "injuryRecordFound": true,
+        "rosterRecordFound": true,
+        "dateModified": null,
+        "timingEvidence": "target_week_nfl_injury_report_pre_kickoff_policy"
+      },
+      "espnInjury": {
+        "source": "ESPN",
+        "feedTimestamp": "2026-12-20T17:43:43.000Z",
+        "fetchedAt": "2026-12-20T17:43:48.852Z",
+        "status": "matched",
+        "match": "unique_name_and_team",
+        "injury": {
+          "athleteId": null,
+          "name": "Chuba Hubbard",
+          "position": "RB",
+          "status": "Active",
+          "statusCategory": "active",
+          "injuryType": "active",
+          "injuryDetails": null,
+          "noteDate": "2026-12-13T23:36Z",
+          "shortComment": "Hubbard carried the ball 31 times for 174 yards and three touchdowns in Sunday's 52-35 win over New Orleans. He also caught both his targets for 21 yards.",
+          "longComment": "It was another massive performance for Hubbard, as he set a new career high in rushing yards in a single game. The 27-year-old RB has found the end zone multiple times in four of the last five games, a ridiculously productive stretch in which he's piled up 635 rushing yards and 10 scores while averaging 5.2 yards per carry. Hubbard will look to keep rolling in Week 15 against the Bengals.",
+          "playerUrl": "https://www.espn.com/nfl/player/_/id/4241416/chuba-hubbard"
+        }
+      },
+      "flags": [],
+      "researchFlags": [],
+      "hardOut": false,
+      "availabilityHold": false,
+      "reviewRequired": false,
+      "needsIndividualReview": false,
+      "status": "data_reconciled",
+      "externalSearchStatus": "not_required",
+      "searchQueries": [],
+      "decision": "eligible_for_candidate_generation_with_research_cautions"
+    },
+    {
+      "gsis_id": "00-0039344",
+      "name": "Jonathon Brooks",
+      "position": "RB",
+      "team": "CAR",
+      "week": 15,
+      "gamesInStudy": 4,
+      "lastAppearanceWeek": 14,
+      "appearanceGapWeeks": 1,
+      "recentSnapShare": 0.24,
+      "earlierSnapShare": 0.19,
+      "depthRank": 2,
+      "injury": {
+        "playable": null,
+        "status": "unknown",
+        "label": "status unknown",
+        "report": null,
+        "game": null,
+        "rosterStatus": "ACT",
+        "source": "none",
+        "injuryRecordFound": false,
+        "rosterRecordFound": true,
+        "dateModified": null,
+        "timingEvidence": null
+      },
+      "espnInjury": {
+        "source": "ESPN",
+        "feedTimestamp": "2026-12-20T17:43:43.000Z",
+        "fetchedAt": "2026-12-20T17:43:48.852Z",
+        "status": "matched",
+        "match": "unique_name_and_team",
+        "injury": {
+          "athleteId": null,
+          "name": "Jonathon Brooks",
+          "position": "RB",
+          "status": "Active",
+          "statusCategory": "active",
+          "injuryType": "active",
+          "injuryDetails": null,
+          "noteDate": "2026-12-18T23:26Z",
+          "shortComment": "Head coach Dave Canales said Friday that Brooks will be \"slightly more involved\" in the offense for Sunday's game against the Bengals, Joe Person of The Athletic reports.",
+          "longComment": "Chuba Hubbard will continue to lead the Panthers' backfield, but Brooks could see a little more work Sunday against a Bengals defense that ranks 22nd in the NFL in rushing yards allowed per game (123.6). Brooks played 20 offensive snaps during Carolina's 52-35 win over New Orleans in Week 14, when he turned eight carries into 35 yards and brought in both of his targets for 34 yards, including a 12-yard touchdown pass from Bryce Young in the third quarter.",
+          "playerUrl": "https://www.espn.com/nfl/player/_/id/4678008/jonathon-brooks"
+        }
+      },
+      "flags": [
+        {
+          "code": "low_recent_snap_share",
+          "severity": "warning",
+          "detail": "Recent three-appearance offensive snap share is 24%."
+        },
+        {
+          "code": "no_current_injury_record",
+          "severity": "review",
+          "detail": "No verified current-week active/inactive status was found; hold until verified."
+        }
+      ],
+      "researchFlags": [
+        {
+          "code": "low_recent_snap_share",
+          "severity": "warning",
+          "detail": "Recent three-appearance offensive snap share is 24%."
+        }
+      ],
+      "hardOut": false,
+      "availabilityHold": true,
+      "reviewRequired": true,
+      "needsIndividualReview": true,
+      "status": "needs_individual_verification",
+      "externalSearchStatus": "pending",
+      "searchQueries": [
+        "\"Jonathon Brooks\" CAR NFL injury practice status 2026 week 15",
+        "\"Jonathon Brooks\" CAR NFL roster practice squad elevation depth chart 2026 week 15"
+      ],
+      "decision": "hold_for_availability_confirmation"
+    },
+    {
+      "gsis_id": "00-0040394",
+      "name": "Anthony Tyus III",
+      "position": "RB",
+      "team": "CAR",
+      "week": 15,
+      "gamesInStudy": 11,
+      "lastAppearanceWeek": 14,
+      "appearanceGapWeeks": 1,
+      "recentSnapShare": 0,
+      "earlierSnapShare": 0.0225,
+      "depthRank": 4,
+      "injury": {
+        "playable": null,
+        "status": "unknown",
+        "label": "status unknown",
+        "report": null,
+        "game": null,
+        "rosterStatus": "ACT",
+        "source": "none",
+        "injuryRecordFound": false,
+        "rosterRecordFound": true,
+        "dateModified": null,
+        "timingEvidence": null
+      },
+      "espnInjury": {
+        "source": "ESPN",
+        "feedTimestamp": "2026-12-20T17:43:43.000Z",
+        "fetchedAt": "2026-12-20T17:43:48.852Z",
+        "status": "not_listed",
+        "match": "none",
+        "injury": null
+      },
+      "flags": [
+        {
+          "code": "low_recent_snap_share",
+          "severity": "warning",
+          "detail": "Recent three-appearance offensive snap share is 0%."
+        },
+        {
+          "code": "depth_chart_change_or_depth",
+          "severity": "warning",
+          "detail": "Listed depth rank is 4; verify current role against snaps."
+        },
+        {
+          "code": "no_current_injury_record",
+          "severity": "review",
+          "detail": "No verified current-week active/inactive status was found; hold until verified."
+        }
+      ],
+      "researchFlags": [
+        {
+          "code": "low_recent_snap_share",
+          "severity": "warning",
+          "detail": "Recent three-appearance offensive snap share is 0%."
+        },
+        {
+          "code": "depth_chart_change_or_depth",
+          "severity": "warning",
+          "detail": "Listed depth rank is 4; verify current role against snaps."
+        }
+      ],
+      "hardOut": false,
+      "availabilityHold": true,
+      "reviewRequired": true,
+      "needsIndividualReview": true,
+      "status": "needs_individual_verification",
+      "externalSearchStatus": "pending",
+      "searchQueries": [
+        "\"Anthony Tyus III\" CAR NFL injury practice status 2026 week 15",
+        "\"Anthony Tyus III\" CAR NFL roster practice squad elevation depth chart 2026 week 15"
+      ],
+      "decision": "hold_for_availability_confirmation"
+    },
+    {
+      "gsis_id": "00-0040644",
+      "name": "Trevor Etienne",
+      "position": "RB",
+      "team": "CAR",
+      "week": 15,
+      "gamesInStudy": 9,
+      "lastAppearanceWeek": 14,
+      "appearanceGapWeeks": 1,
+      "recentSnapShare": 0.03333333333333333,
+      "earlierSnapShare": 0.13833333333333334,
+      "depthRank": 3,
+      "injury": {
+        "playable": null,
+        "status": "unknown",
+        "label": "status unknown",
+        "report": null,
+        "game": null,
+        "rosterStatus": "ACT",
+        "source": "none",
+        "injuryRecordFound": false,
+        "rosterRecordFound": true,
+        "dateModified": null,
+        "timingEvidence": null
+      },
+      "espnInjury": {
+        "source": "ESPN",
+        "feedTimestamp": "2026-12-20T17:43:43.000Z",
+        "fetchedAt": "2026-12-20T17:43:48.852Z",
+        "status": "matched",
+        "match": "unique_name_and_team",
+        "injury": {
+          "athleteId": null,
+          "name": "Trevor Etienne",
+          "position": "RB",
+          "status": "Active",
+          "statusCategory": "active",
+          "injuryType": "active",
+          "injuryDetails": null,
+          "noteDate": "2026-12-16T03:28Z",
+          "shortComment": "Etienne didn't log any offensive snaps in Sunday's 52-35 win over the Saints.",
+          "longComment": "With Jonathon Brooks back in action for the Panthers, Etienne played zero offensive snaps for the second straight game. He did log 10 snaps on special teams and returned five kicks for 109 yards and a pair of punts for eight yards. Etienne has produced just 75 yards on 26 offensive touches across nine appearances this season.",
+          "playerUrl": "https://www.espn.com/nfl/player/_/id/4685350/trevor-etienne"
+        }
+      },
+      "flags": [
+        {
+          "code": "low_recent_snap_share",
+          "severity": "warning",
+          "detail": "Recent three-appearance offensive snap share is 3%."
+        },
+        {
+          "code": "depth_chart_change_or_depth",
+          "severity": "warning",
+          "detail": "Listed depth rank is 3; verify current role against snaps."
+        },
+        {
+          "code": "no_current_injury_record",
+          "severity": "review",
+          "detail": "No verified current-week active/inactive status was found; hold until verified."
+        }
+      ],
+      "researchFlags": [
+        {
+          "code": "low_recent_snap_share",
+          "severity": "warning",
+          "detail": "Recent three-appearance offensive snap share is 3%."
+        },
+        {
+          "code": "depth_chart_change_or_depth",
+          "severity": "warning",
+          "detail": "Listed depth rank is 3; verify current role against snaps."
+        }
+      ],
+      "hardOut": false,
+      "availabilityHold": true,
+      "reviewRequired": true,
+      "needsIndividualReview": true,
+      "status": "needs_individual_verification",
+      "externalSearchStatus": "pending",
+      "searchQueries": [
+        "\"Trevor Etienne\" CAR NFL injury practice status 2026 week 15",
+        "\"Trevor Etienne\" CAR NFL roster practice squad elevation depth chart 2026 week 15"
+      ],
+      "decision": "hold_for_availability_confirmation"
+    },
+    {
+      "gsis_id": "00-0033526",
+      "name": "Samaje Perine",
+      "position": "RB",
+      "team": "CIN",
+      "week": 15,
+      "gamesInStudy": 13,
+      "lastAppearanceWeek": 14,
+      "appearanceGapWeeks": 1,
+      "recentSnapShare": 0.37999999999999995,
+      "earlierSnapShare": 0.365,
+      "depthRank": 2,
+      "injury": {
+        "playable": null,
+        "status": "questionable",
+        "label": "questionable",
+        "report": "Questionable",
+        "game": null,
+        "rosterStatus": "ACT",
+        "source": "injuries",
+        "injuryRecordFound": true,
+        "rosterRecordFound": true,
+        "dateModified": null,
+        "timingEvidence": "target_week_nfl_injury_report_pre_kickoff_policy"
+      },
+      "espnInjury": {
+        "source": "ESPN",
+        "feedTimestamp": "2026-12-20T17:43:43.000Z",
+        "fetchedAt": "2026-12-20T17:43:48.852Z",
+        "status": "matched",
+        "match": "unique_name_and_team",
+        "injury": {
+          "athleteId": null,
+          "name": "Samaje Perine",
+          "position": "RB",
+          "status": "Active",
+          "statusCategory": "active",
+          "injuryType": "active",
+          "injuryDetails": null,
+          "noteDate": "2026-12-20T16:42Z",
+          "shortComment": "Perine (hip) is listed as active for Sunday's game against the Panthers.",
+          "longComment": "Pre-game reports suggested that Perine, who was added to the Bengals' Week 15 injury report Thursday and listed as questionable for the game was trending in the right direction. His availability Sunday was foreshadowed by the fact that Cincinnati didn't elevate a running back from the practice squad Saturday, which sets the stage for Chase Brown, Perine and Tahj Brooks to handle backfield duties versus Carolina. In his team's 30-20 win over the Chiefs in Week 14, Perine recorded just 21 yards from scrimmage, while Brown turned in one of his more productive efforts of the season. With that context, plus the injury he's managing in mind, Perine profiles as a speculative fantasy lineup option Sunday.",
+          "playerUrl": "https://www.espn.com/nfl/player/_/id/3116389/samaje-perine"
+        }
+      },
+      "flags": [
+        {
+          "code": "low_recent_snap_share",
+          "severity": "warning",
+          "detail": "Recent three-appearance offensive snap share is 38%."
+        },
+        {
+          "code": "questionable_medical_status",
+          "severity": "review",
+          "detail": "Player has a questionable medical designation; hold until game availability is confirmed."
+        }
+      ],
+      "researchFlags": [
+        {
+          "code": "low_recent_snap_share",
+          "severity": "warning",
+          "detail": "Recent three-appearance offensive snap share is 38%."
+        }
+      ],
+      "hardOut": false,
+      "availabilityHold": true,
+      "reviewRequired": true,
+      "needsIndividualReview": true,
+      "status": "needs_individual_verification",
+      "externalSearchStatus": "pending",
+      "searchQueries": [
+        "\"Samaje Perine\" CIN NFL injury practice status 2026 week 15",
+        "\"Samaje Perine\" CIN NFL roster practice squad elevation depth chart 2026 week 15"
+      ],
+      "decision": "hold_for_availability_confirmation"
+    },
+    {
+      "gsis_id": "00-0038597",
+      "name": "Chase Brown",
+      "position": "RB",
+      "team": "CIN",
+      "week": 15,
+      "gamesInStudy": 13,
+      "lastAppearanceWeek": 14,
+      "appearanceGapWeeks": 1,
+      "recentSnapShare": 0.6833333333333332,
+      "earlierSnapShare": 0.6899999999999998,
+      "depthRank": 1,
+      "injury": {
+        "playable": null,
+        "status": "unknown",
+        "label": "status unknown",
+        "report": null,
+        "game": null,
+        "rosterStatus": "ACT",
+        "source": "none",
+        "injuryRecordFound": false,
+        "rosterRecordFound": true,
+        "dateModified": null,
+        "timingEvidence": null
+      },
+      "espnInjury": {
+        "source": "ESPN",
+        "feedTimestamp": "2026-12-20T17:43:43.000Z",
+        "fetchedAt": "2026-12-20T17:43:48.852Z",
+        "status": "matched",
+        "match": "unique_name_and_team",
+        "injury": {
+          "athleteId": null,
+          "name": "Chase Brown",
+          "position": "RB",
+          "status": "Active",
+          "statusCategory": "active",
+          "injuryType": "active",
+          "injuryDetails": null,
+          "noteDate": "2026-12-13T23:13Z",
+          "shortComment": "Brown rushed 17 times for 80 yards and a touchdown and brought in four of five targets for 30 yards in the Bengals' 30-20 win over the Chiefs on Sunday.",
+          "longComment": "Brown tied his season high in rushing yards and averaged a crisp 4.7 yards per carry while contributing his second straight four-catch tally as well. Brown was back in a clear lead role Sunday while outpacing Samaje Perine by 11 carries, but given the fairly erratic fluctuations of the former's production and usage, it's difficult to trust Brown to replicate the performance despite the favorable Week 15 road matchup against the Panthers next Sunday.",
+          "playerUrl": "https://www.espn.com/nfl/player/_/id/4362238/chase-brown"
+        }
+      },
+      "flags": [
+        {
+          "code": "no_current_injury_record",
+          "severity": "review",
+          "detail": "No verified current-week active/inactive status was found; hold until verified."
+        }
+      ],
+      "researchFlags": [],
+      "hardOut": false,
+      "availabilityHold": true,
+      "reviewRequired": true,
+      "needsIndividualReview": true,
+      "status": "needs_individual_verification",
+      "externalSearchStatus": "pending",
+      "searchQueries": [
+        "\"Chase Brown\" CIN NFL injury practice status 2026 week 15",
+        "\"Chase Brown\" CIN NFL roster practice squad elevation depth chart 2026 week 15"
+      ],
+      "decision": "hold_for_availability_confirmation"
+    },
+    {
+      "gsis_id": "00-0040208",
+      "name": "Tahj Brooks",
+      "position": "RB",
+      "team": "CIN",
+      "week": 15,
+      "gamesInStudy": 11,
+      "lastAppearanceWeek": 14,
+      "appearanceGapWeeks": 1,
+      "recentSnapShare": 0.02666666666666667,
+      "earlierSnapShare": 0.016,
+      "depthRank": 3,
+      "injury": {
+        "playable": null,
+        "status": "unknown",
+        "label": "status unknown",
+        "report": null,
+        "game": null,
+        "rosterStatus": "ACT",
+        "source": "none",
+        "injuryRecordFound": false,
+        "rosterRecordFound": true,
+        "dateModified": null,
+        "timingEvidence": null
+      },
+      "espnInjury": {
+        "source": "ESPN",
+        "feedTimestamp": "2026-12-20T17:43:43.000Z",
+        "fetchedAt": "2026-12-20T17:43:48.852Z",
+        "status": "matched",
+        "match": "unique_name_and_team",
+        "injury": {
+          "athleteId": null,
+          "name": "Tahj Brooks",
+          "position": "RB",
+          "status": "Active",
+          "statusCategory": "active",
+          "injuryType": "active",
+          "injuryDetails": null,
+          "noteDate": "2026-12-09T01:57Z",
+          "shortComment": "Brooks finished with 18 yards from five carries in Sunday's 27-10 loss to Cleveland.",
+          "longComment": "Brooks logged a season-high six offensive snaps in the Week 13 meeting with the Browns. He also tied his career-best of five carries. However, all of them came late in the fourth quarter with the game well out of reach. The 24-year-old hasn't done anything relevant in his 12 appearances during the 2026 campaign, amassing just 36 yards off 11 attempts. In addition, Brooks' role on special teams has significantly declined since his rookie year.",
+          "playerUrl": "https://www.espn.com/nfl/player/_/id/4429299/tahj-brooks"
+        }
+      },
+      "flags": [
+        {
+          "code": "low_recent_snap_share",
+          "severity": "warning",
+          "detail": "Recent three-appearance offensive snap share is 3%."
+        },
+        {
+          "code": "depth_chart_change_or_depth",
+          "severity": "warning",
+          "detail": "Listed depth rank is 3; verify current role against snaps."
+        },
+        {
+          "code": "no_current_injury_record",
+          "severity": "review",
+          "detail": "No verified current-week active/inactive status was found; hold until verified."
+        }
+      ],
+      "researchFlags": [
+        {
+          "code": "low_recent_snap_share",
+          "severity": "warning",
+          "detail": "Recent three-appearance offensive snap share is 3%."
+        },
+        {
+          "code": "depth_chart_change_or_depth",
+          "severity": "warning",
+          "detail": "Listed depth rank is 3; verify current role against snaps."
+        }
+      ],
+      "hardOut": false,
+      "availabilityHold": true,
+      "reviewRequired": true,
+      "needsIndividualReview": true,
+      "status": "needs_individual_verification",
+      "externalSearchStatus": "pending",
+      "searchQueries": [
+        "\"Tahj Brooks\" CIN NFL injury practice status 2026 week 15",
+        "\"Tahj Brooks\" CIN NFL roster practice squad elevation depth chart 2026 week 15"
+      ],
+      "decision": "hold_for_availability_confirmation"
+    }
+  ],
+  "eligible": [
+    {
+      "season": 2026,
+      "team": "CAR",
+      "position": "RB",
+      "depth_chart_position": "RB",
+      "jersey_number": "30",
+      "status": "ACT",
+      "full_name": "Chuba Hubbard",
+      "first_name": "Chuba",
+      "last_name": "Hubbard",
+      "birth_date": "1999-06-11",
+      "height": "73",
+      "weight": "216",
+      "college": "Oklahoma State",
+      "gsis_id": "00-0036555",
+      "espn_id": "4241416",
+      "sportradar_id": "32205e74-b23f-420a-b312-465b29260745",
+      "yahoo_id": "33514",
+      "rotowire_id": "15242",
+      "pff_id": "57373",
+      "pfr_id": "HubbCh01",
+      "fantasy_data_id": "21691",
+      "sleeper_id": "7594",
+      "years_exp": "5",
+      "headshot_url": "https://static.www.nfl.com/image/upload/f_auto,q_auto/league/rzsvnt0pxsaize2ndhxm",
+      "ngs_position": "",
+      "week": 15,
+      "game_type": "REG",
+      "status_description_abbr": "A01",
+      "football_name": "Chuba",
+      "esb_id": "HUB179324",
+      "gsis_it_id": "53555",
+      "smart_id": "32004855-4217-9324-a63d-319921de85bb",
+      "entry_year": "2021",
+      "rookie_year": "2021",
+      "draft_club": "CAR",
+      "draft_number": "126",
+      "depth_rank": 1,
+      "bettingRole": "offensive_skill_player",
+      "bettingRoleEvidence": "positive_offensive_snaps_in_prior_five_appearances",
+      "priorOffensiveSnaps": 279,
+      "injury": {
+        "playable": true,
+        "status": "available",
+        "label": "no game designation on official report",
+        "report": null,
+        "game": null,
+        "rosterStatus": "ACT",
+        "source": "injuries",
+        "injuryRecordFound": true,
+        "rosterRecordFound": true,
+        "dateModified": null,
+        "timingEvidence": "target_week_nfl_injury_report_pre_kickoff_policy"
+      },
+      "playerAudit": {
+        "gsis_id": "00-0036555",
+        "name": "Chuba Hubbard",
+        "position": "RB",
+        "team": "CAR",
+        "week": 15,
+        "gamesInStudy": 13,
+        "lastAppearanceWeek": 14,
+        "appearanceGapWeeks": 1,
+        "recentSnapShare": 0.8333333333333334,
+        "earlierSnapShare": 0.8059999999999998,
+        "depthRank": 1,
+        "injury": {
+          "playable": true,
+          "status": "available",
+          "label": "no game designation on official report",
+          "report": null,
+          "game": null,
+          "rosterStatus": "ACT",
+          "source": "injuries",
+          "injuryRecordFound": true,
+          "rosterRecordFound": true,
+          "dateModified": null,
+          "timingEvidence": "target_week_nfl_injury_report_pre_kickoff_policy"
+        },
+        "espnInjury": {
+          "source": "ESPN",
+          "feedTimestamp": "2026-12-20T17:43:43.000Z",
+          "fetchedAt": "2026-12-20T17:43:48.852Z",
+          "status": "matched",
+          "match": "unique_name_and_team",
+          "injury": {
+            "athleteId": null,
+            "name": "Chuba Hubbard",
+            "position": "RB",
+            "status": "Active",
+            "statusCategory": "active",
+            "injuryType": "active",
+            "injuryDetails": null,
+            "noteDate": "2026-12-13T23:36Z",
+            "shortComment": "Hubbard carried the ball 31 times for 174 yards and three touchdowns in Sunday's 52-35 win over New Orleans. He also caught both his targets for 21 yards.",
+            "longComment": "It was another massive performance for Hubbard, as he set a new career high in rushing yards in a single game. The 27-year-old RB has found the end zone multiple times in four of the last five games, a ridiculously productive stretch in which he's piled up 635 rushing yards and 10 scores while averaging 5.2 yards per carry. Hubbard will look to keep rolling in Week 15 against the Bengals.",
+            "playerUrl": "https://www.espn.com/nfl/player/_/id/4241416/chuba-hubbard"
+          }
+        },
+        "flags": [],
+        "researchFlags": [],
+        "hardOut": false,
+        "availabilityHold": false,
+        "reviewRequired": false,
+        "needsIndividualReview": false,
+        "status": "data_reconciled",
+        "externalSearchStatus": "not_required",
+        "searchQueries": [],
+        "decision": "eligible_for_candidate_generation_with_research_cautions"
+      }
+    }
+  ],
+  "study": {
+    "00-0033526": {
+      "position": "RB",
+      "recentGames": [
+        {
+          "game_id": "2026_10_PIT_CIN",
+          "week": "10",
+          "opponent": "PIT",
+          "appearanceSource": "player_stats",
+          "stats": {
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "pass_tds": 0,
+            "interceptions": 0,
+            "completions": 0,
+            "attempts": 0,
+            "sacks_suffered": 0,
+            "passing_air_yards": 0,
+            "passing_yards_after_catch": 0,
+            "rushing_yards": 14,
+            "rush_attempts": 6,
+            "rushing_tds": 1,
+            "rushing_epa": 2.35885879727519,
+            "receiving_yards": 25,
+            "receptions": 4,
+            "targets": 4,
+            "receiving_tds": 0,
+            "receiving_air_yards": -7,
+            "receiving_yards_after_catch": 32,
+            "receiving_epa": 0.0353222516743324,
+            "target_share": 0.0952380952380952,
+            "air_yards_share": -0.0264150943396226,
+            "wopr": 0.124366576819407,
+            "fg_made": 0,
+            "xp_made": 0,
+            "sacks": 0,
+            "tackles_solo": 0,
+            "tackles_assists": 0,
+            "tackles_for_loss": 0,
+            "qb_hits": 0,
+            "forced_fumbles": 0,
+            "defensive_interceptions": 0,
+            "passes_defended": 0,
+            "defensive_tds": 0,
+            "fg_attempts": 0,
+            "xp_attempts": 0,
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "kickoff_returns": 0,
+            "kickoff_return_yards": 0,
+            "special_teams_tds": 0,
+            "defensive_safeties": 0,
+            "anytime_td": 1,
+            "fumble_recoveries": 0,
+            "fumbles_lost": 0,
+            "tackles_combined": 0,
+            "return_yards": 0,
+            "return_attempts": 0,
+            "pass_rush_yards": 14,
+            "rush_rec_yards": 39
+          }
+        },
+        {
+          "game_id": "2026_11_CIN_WAS",
+          "week": "11",
+          "opponent": "WAS",
+          "appearanceSource": "player_stats",
+          "stats": {
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "pass_tds": 0,
+            "interceptions": 0,
+            "completions": 0,
+            "attempts": 0,
+            "sacks_suffered": 0,
+            "passing_air_yards": 0,
+            "passing_yards_after_catch": 0,
+            "rushing_yards": 26,
+            "rush_attempts": 6,
+            "rushing_tds": 0,
+            "rushing_epa": -1.37154561259218,
+            "receiving_yards": 71,
+            "receptions": 4,
+            "targets": 4,
+            "receiving_tds": 0,
+            "receiving_air_yards": 16,
+            "receiving_yards_after_catch": 55,
+            "receiving_epa": 5.09691356837849,
+            "target_share": 0.1,
+            "air_yards_share": 0.0647773279352227,
+            "wopr": 0.195344129554656,
+            "fg_made": 0,
+            "xp_made": 0,
+            "sacks": 0,
+            "tackles_solo": 0,
+            "tackles_assists": 1,
+            "tackles_for_loss": 0,
+            "qb_hits": 0,
+            "forced_fumbles": 0,
+            "defensive_interceptions": 0,
+            "passes_defended": 0,
+            "defensive_tds": 0,
+            "fg_attempts": 0,
+            "xp_attempts": 0,
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "kickoff_returns": 0,
+            "kickoff_return_yards": 0,
+            "special_teams_tds": 0,
+            "defensive_safeties": 0,
+            "anytime_td": 0,
+            "fumble_recoveries": 0,
+            "fumbles_lost": 0,
+            "tackles_combined": 1,
+            "return_yards": 0,
+            "return_attempts": 0,
+            "pass_rush_yards": 26,
+            "rush_rec_yards": 97
+          }
+        },
+        {
+          "game_id": "2026_12_NO_CIN",
+          "week": "12",
+          "opponent": "NO",
+          "appearanceSource": "player_stats",
+          "stats": {
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "pass_tds": 0,
+            "interceptions": 0,
+            "completions": 0,
+            "attempts": 0,
+            "sacks_suffered": 0,
+            "passing_air_yards": 0,
+            "passing_yards_after_catch": 0,
+            "rushing_yards": 64,
+            "rush_attempts": 14,
+            "rushing_tds": 0,
+            "rushing_epa": -0.128043824801279,
+            "receiving_yards": 0,
+            "receptions": 0,
+            "targets": 0,
+            "receiving_tds": 0,
+            "receiving_air_yards": 0,
+            "receiving_yards_after_catch": 0,
+            "target_share": 0,
+            "air_yards_share": 0,
+            "wopr": 0,
+            "fg_made": 0,
+            "xp_made": 0,
+            "sacks": 0,
+            "tackles_solo": 1,
+            "tackles_assists": 0,
+            "tackles_for_loss": 0,
+            "qb_hits": 0,
+            "forced_fumbles": 0,
+            "defensive_interceptions": 0,
+            "passes_defended": 0,
+            "defensive_tds": 0,
+            "fg_attempts": 0,
+            "xp_attempts": 0,
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "kickoff_returns": 0,
+            "kickoff_return_yards": 0,
+            "special_teams_tds": 0,
+            "defensive_safeties": 0,
+            "anytime_td": 0,
+            "fumble_recoveries": 0,
+            "fumbles_lost": 0,
+            "tackles_combined": 1,
+            "return_yards": 0,
+            "return_attempts": 0,
+            "pass_rush_yards": 64,
+            "rush_rec_yards": 64
+          }
+        },
+        {
+          "game_id": "2026_13_CIN_CLE",
+          "week": "13",
+          "opponent": "CLE",
+          "appearanceSource": "player_stats",
+          "stats": {
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "pass_tds": 0,
+            "interceptions": 0,
+            "completions": 0,
+            "attempts": 0,
+            "sacks_suffered": 0,
+            "passing_air_yards": 0,
+            "passing_yards_after_catch": 0,
+            "rushing_yards": 17,
+            "rush_attempts": 7,
+            "rushing_tds": 1,
+            "rushing_epa": -4.31386605019488,
+            "receiving_yards": 0,
+            "receptions": 0,
+            "targets": 0,
+            "receiving_tds": 0,
+            "receiving_air_yards": 0,
+            "receiving_yards_after_catch": 0,
+            "target_share": 0,
+            "air_yards_share": 0,
+            "wopr": 0,
+            "fg_made": 0,
+            "xp_made": 0,
+            "sacks": 0,
+            "tackles_solo": 0,
+            "tackles_assists": 0,
+            "tackles_for_loss": 0,
+            "qb_hits": 0,
+            "forced_fumbles": 0,
+            "defensive_interceptions": 0,
+            "passes_defended": 0,
+            "defensive_tds": 0,
+            "fg_attempts": 0,
+            "xp_attempts": 0,
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "kickoff_returns": 0,
+            "kickoff_return_yards": 0,
+            "special_teams_tds": 0,
+            "defensive_safeties": 0,
+            "anytime_td": 1,
+            "fumble_recoveries": 0,
+            "fumbles_lost": 1,
+            "tackles_combined": 0,
+            "return_yards": 0,
+            "return_attempts": 0,
+            "pass_rush_yards": 17,
+            "rush_rec_yards": 17
+          }
+        },
+        {
+          "game_id": "2026_14_KC_CIN",
+          "week": "14",
+          "opponent": "KC",
+          "appearanceSource": "player_stats",
+          "stats": {
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "pass_tds": 0,
+            "interceptions": 0,
+            "completions": 0,
+            "attempts": 0,
+            "sacks_suffered": 0,
+            "passing_air_yards": 0,
+            "passing_yards_after_catch": 0,
+            "rushing_yards": 14,
+            "rush_attempts": 6,
+            "rushing_tds": 0,
+            "rushing_epa": -1.47008341243016,
+            "receiving_yards": 7,
+            "receptions": 1,
+            "targets": 1,
+            "receiving_tds": 0,
+            "receiving_air_yards": -3,
+            "receiving_yards_after_catch": 10,
+            "receiving_epa": -0.508619732819856,
+            "target_share": 0.037037037037037,
+            "air_yards_share": -0.0227272727272727,
+            "wopr": 0.0396464646464646,
+            "fg_made": 0,
+            "xp_made": 0,
+            "sacks": 0,
+            "tackles_solo": 0,
+            "tackles_assists": 0,
+            "tackles_for_loss": 0,
+            "qb_hits": 0,
+            "forced_fumbles": 0,
+            "defensive_interceptions": 0,
+            "passes_defended": 0,
+            "defensive_tds": 0,
+            "fg_attempts": 0,
+            "xp_attempts": 0,
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "kickoff_returns": 1,
+            "kickoff_return_yards": 34,
+            "special_teams_tds": 0,
+            "defensive_safeties": 0,
+            "anytime_td": 0,
+            "fumble_recoveries": 0,
+            "fumbles_lost": 0,
+            "tackles_combined": 0,
+            "return_yards": 34,
+            "return_attempts": 1,
+            "pass_rush_yards": 14,
+            "rush_rec_yards": 21
+          }
+        }
+      ],
+      "tendencies": {
+        "rushing_yards": {
+          "n": 13,
+          "mean": 24.15,
+          "weightedMean": 25.63,
+          "median": 16,
+          "low": 6,
+          "high": 68,
+          "last5": [
+            14,
+            26,
+            64,
+            17,
+            14
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 27,
+          "last5vsSeason": 0.118,
+          "trend": "steady",
+          "slope": -0.9,
+          "roleChange": false,
+          "recentSnapShare": 0.37999999999999995,
+          "earlierSnapShare": 0.365,
+          "vsBuckets": {
+            "top8": {
+              "n": 4,
+              "mean": 12.5
+            },
+            "mid": {
+              "n": 6,
+              "mean": 14.83
+            },
+            "bot8": {
+              "n": 3,
+              "mean": 58.33
+            }
+          }
+        },
+        "rush_attempts": {
+          "n": 13,
+          "mean": 6.54,
+          "weightedMean": 7.15,
+          "median": 6,
+          "low": 2,
+          "high": 14,
+          "last5": [
+            6,
+            6,
+            14,
+            7,
+            6
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 7.8,
+          "last5vsSeason": 0.193,
+          "trend": "steady",
+          "slope": 0.1,
+          "roleChange": false,
+          "recentSnapShare": 0.37999999999999995,
+          "earlierSnapShare": 0.365,
+          "vsBuckets": {
+            "top8": {
+              "n": 2,
+              "mean": 4
+            },
+            "mid": {
+              "n": 8,
+              "mean": 4.75
+            },
+            "bot8": {
+              "n": 3,
+              "mean": 13
+            }
+          }
+        },
+        "receiving_yards": {
+          "n": 13,
+          "mean": 13.31,
+          "weightedMean": 13.39,
+          "median": 7,
+          "low": 0,
+          "high": 71,
+          "last5": [
+            25,
+            71,
+            0,
+            0,
+            7
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 20.6,
+          "last5vsSeason": 0.548,
+          "trend": "down",
+          "slope": -10.7,
+          "roleChange": false,
+          "recentSnapShare": 0.37999999999999995,
+          "earlierSnapShare": 0.365,
+          "vsBuckets": {
+            "top8": {
+              "n": 4,
+              "mean": 11.5
+            },
+            "mid": {
+              "n": 5,
+              "mean": 19.4
+            },
+            "bot8": {
+              "n": 4,
+              "mean": 7.5
+            }
+          }
+        },
+        "receptions": {
+          "n": 13,
+          "mean": 1.31,
+          "weightedMean": 1.26,
+          "median": 1,
+          "low": 0,
+          "high": 4,
+          "last5": [
+            4,
+            4,
+            0,
+            0,
+            1
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 1.8,
+          "last5vsSeason": 0.376,
+          "trend": "down",
+          "slope": -1,
+          "roleChange": false,
+          "recentSnapShare": 0.37999999999999995,
+          "earlierSnapShare": 0.365,
+          "vsBuckets": {
+            "top8": {
+              "n": 1,
+              "mean": 0
+            },
+            "mid": {
+              "n": 8,
+              "mean": 1.5
+            },
+            "bot8": {
+              "n": 4,
+              "mean": 1.25
+            }
+          }
+        },
+        "rush_rec_yards": {
+          "n": 13,
+          "mean": 37.46,
+          "weightedMean": 39.02,
+          "median": 22,
+          "low": 7,
+          "high": 97,
+          "last5": [
+            39,
+            97,
+            64,
+            17,
+            21
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 47.6,
+          "last5vsSeason": 0.271,
+          "trend": "down",
+          "slope": -11.6,
+          "roleChange": false,
+          "recentSnapShare": 0.37999999999999995,
+          "earlierSnapShare": 0.365,
+          "vsBuckets": {
+            "top8": {
+              "n": 6,
+              "mean": 24.5
+            },
+            "mid": {
+              "n": 4,
+              "mean": 38.75
+            },
+            "bot8": {
+              "n": 3,
+              "mean": 61.67
+            }
+          }
+        },
+        "longest_reception": {
+          "n": 13,
+          "mean": 8.77,
+          "weightedMean": 8.84,
+          "median": 6,
+          "low": 0,
+          "high": 44,
+          "last5": [
+            13,
+            44,
+            0,
+            0,
+            7
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "fullGameValues": [
+            14,
+            16,
+            5,
+            0,
+            6,
+            0,
+            9,
+            0,
+            13,
+            44,
+            0,
+            0,
+            7
+          ],
+          "last5Mean": 12.8,
+          "last5vsSeason": 0.46,
+          "trend": "down",
+          "slope": -5.6,
+          "roleChange": false,
+          "recentSnapShare": 0.38,
+          "earlierSnapShare": 0.373,
+          "vsBuckets": {
+            "top8": {
+              "n": 0,
+              "mean": null
+            },
+            "mid": {
+              "n": 0,
+              "mean": null
+            },
+            "bot8": {
+              "n": 0,
+              "mean": null
+            }
+          }
+        },
+        "longest_rush": {
+          "n": 13,
+          "mean": 8.46,
+          "weightedMean": 8.75,
+          "median": 7,
+          "low": 3,
+          "high": 17,
+          "last5": [
+            6,
+            11,
+            17,
+            7,
+            3
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 8.8,
+          "last5vsSeason": 0.04,
+          "trend": "down",
+          "slope": -1,
+          "roleChange": false,
+          "vsBuckets": {
+            "top8": {
+              "n": 0,
+              "mean": null
+            },
+            "mid": {
+              "n": 0,
+              "mean": null
+            },
+            "bot8": {
+              "n": 0,
+              "mean": null
+            }
+          }
+        }
+      }
+    },
+    "00-0036555": {
+      "position": "RB",
+      "recentGames": [
+        {
+          "game_id": "2026_10_CAR_NO",
+          "week": "10",
+          "opponent": "NO",
+          "appearanceSource": "player_stats",
+          "stats": {
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "pass_tds": 0,
+            "interceptions": 0,
+            "completions": 0,
+            "attempts": 0,
+            "sacks_suffered": 0,
+            "passing_air_yards": 0,
+            "passing_yards_after_catch": 0,
+            "rushing_yards": 92,
+            "rush_attempts": 27,
+            "rushing_tds": 2,
+            "rushing_epa": 3.19623487780321,
+            "receiving_yards": 80,
+            "receptions": 5,
+            "targets": 5,
+            "receiving_tds": 0,
+            "receiving_air_yards": -18,
+            "receiving_yards_after_catch": 98,
+            "receiving_epa": 4.31500119681371,
+            "target_share": 0.172413793103448,
+            "air_yards_share": -0.0891089108910891,
+            "wopr": 0.19624445203141,
+            "fg_made": 0,
+            "xp_made": 0,
+            "sacks": 0,
+            "tackles_solo": 0,
+            "tackles_assists": 0,
+            "tackles_for_loss": 0,
+            "qb_hits": 0,
+            "forced_fumbles": 0,
+            "defensive_interceptions": 0,
+            "passes_defended": 0,
+            "defensive_tds": 0,
+            "fg_attempts": 0,
+            "xp_attempts": 0,
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "kickoff_returns": 0,
+            "kickoff_return_yards": 0,
+            "special_teams_tds": 0,
+            "defensive_safeties": 0,
+            "anytime_td": 2,
+            "fumble_recoveries": 0,
+            "fumbles_lost": 0,
+            "tackles_combined": 0,
+            "return_yards": 0,
+            "return_attempts": 0,
+            "pass_rush_yards": 92,
+            "rush_rec_yards": 172
+          }
+        },
+        {
+          "game_id": "2026_11_BAL_CAR",
+          "week": "11",
+          "opponent": "BAL",
+          "appearanceSource": "player_stats",
+          "stats": {
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "pass_tds": 0,
+            "interceptions": 0,
+            "completions": 0,
+            "attempts": 0,
+            "sacks_suffered": 0,
+            "passing_air_yards": 0,
+            "passing_yards_after_catch": 0,
+            "rushing_yards": 120,
+            "rush_attempts": 27,
+            "rushing_tds": 2,
+            "rushing_epa": 2.40783501345626,
+            "receiving_yards": 0,
+            "receptions": 0,
+            "targets": 0,
+            "receiving_tds": 0,
+            "receiving_air_yards": 0,
+            "receiving_yards_after_catch": 0,
+            "target_share": 0,
+            "air_yards_share": 0,
+            "wopr": 0,
+            "fg_made": 0,
+            "xp_made": 0,
+            "sacks": 0,
+            "tackles_solo": 0,
+            "tackles_assists": 0,
+            "tackles_for_loss": 0,
+            "qb_hits": 0,
+            "forced_fumbles": 0,
+            "defensive_interceptions": 0,
+            "passes_defended": 0,
+            "defensive_tds": 0,
+            "fg_attempts": 0,
+            "xp_attempts": 0,
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "kickoff_returns": 0,
+            "kickoff_return_yards": 0,
+            "special_teams_tds": 0,
+            "defensive_safeties": 0,
+            "anytime_td": 2,
+            "fumble_recoveries": 0,
+            "fumbles_lost": 0,
+            "tackles_combined": 0,
+            "return_yards": 0,
+            "return_attempts": 0,
+            "pass_rush_yards": 120,
+            "rush_rec_yards": 120
+          }
+        },
+        {
+          "game_id": "2026_12_CAR_TB",
+          "week": "12",
+          "opponent": "TB",
+          "appearanceSource": "player_stats",
+          "stats": {
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "pass_tds": 0,
+            "interceptions": 0,
+            "completions": 0,
+            "attempts": 0,
+            "sacks_suffered": 0,
+            "passing_air_yards": 0,
+            "passing_yards_after_catch": 0,
+            "rushing_yards": 198,
+            "rush_attempts": 25,
+            "rushing_tds": 3,
+            "rushing_epa": 9.16357089438094,
+            "receiving_yards": 22,
+            "receptions": 4,
+            "targets": 5,
+            "receiving_tds": 0,
+            "receiving_air_yards": -12,
+            "receiving_yards_after_catch": 31,
+            "receiving_epa": -0.0404491706801367,
+            "target_share": 0.178571428571429,
+            "air_yards_share": -0.048582995951417,
+            "wopr": 0.233849045691151,
+            "fg_made": 0,
+            "xp_made": 0,
+            "sacks": 0,
+            "tackles_solo": 0,
+            "tackles_assists": 0,
+            "tackles_for_loss": 0,
+            "qb_hits": 0,
+            "forced_fumbles": 0,
+            "defensive_interceptions": 0,
+            "passes_defended": 0,
+            "defensive_tds": 0,
+            "fg_attempts": 0,
+            "xp_attempts": 0,
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "kickoff_returns": 0,
+            "kickoff_return_yards": 0,
+            "special_teams_tds": 0,
+            "defensive_safeties": 0,
+            "anytime_td": 3,
+            "fumble_recoveries": 0,
+            "fumbles_lost": 0,
+            "tackles_combined": 0,
+            "return_yards": 0,
+            "return_attempts": 0,
+            "pass_rush_yards": 198,
+            "rush_rec_yards": 220
+          }
+        },
+        {
+          "game_id": "2026_13_CAR_MIN",
+          "week": "13",
+          "opponent": "MIN",
+          "appearanceSource": "player_stats",
+          "stats": {
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "pass_tds": 0,
+            "interceptions": 0,
+            "completions": 0,
+            "attempts": 0,
+            "sacks_suffered": 0,
+            "passing_air_yards": 0,
+            "passing_yards_after_catch": 0,
+            "rushing_yards": 51,
+            "rush_attempts": 11,
+            "rushing_tds": 0,
+            "rushing_epa": 2.17182534089384,
+            "receiving_yards": 41,
+            "receptions": 4,
+            "targets": 6,
+            "receiving_tds": 0,
+            "receiving_air_yards": -25,
+            "receiving_yards_after_catch": 56,
+            "receiving_epa": 0.901665832631384,
+            "target_share": 0.166666666666667,
+            "air_yards_share": -0.137362637362637,
+            "wopr": 0.153846153846154,
+            "fg_made": 0,
+            "xp_made": 0,
+            "sacks": 0,
+            "tackles_solo": 0,
+            "tackles_assists": 0,
+            "tackles_for_loss": 0,
+            "qb_hits": 0,
+            "forced_fumbles": 0,
+            "defensive_interceptions": 0,
+            "passes_defended": 0,
+            "defensive_tds": 0,
+            "fg_attempts": 0,
+            "xp_attempts": 0,
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "kickoff_returns": 0,
+            "kickoff_return_yards": 0,
+            "special_teams_tds": 0,
+            "defensive_safeties": 0,
+            "anytime_td": 0,
+            "fumble_recoveries": 0,
+            "fumbles_lost": 0,
+            "tackles_combined": 0,
+            "return_yards": 0,
+            "return_attempts": 0,
+            "pass_rush_yards": 51,
+            "rush_rec_yards": 92
+          }
+        },
+        {
+          "game_id": "2026_14_NO_CAR",
+          "week": "14",
+          "opponent": "NO",
+          "appearanceSource": "player_stats",
+          "stats": {
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "pass_tds": 0,
+            "interceptions": 0,
+            "completions": 0,
+            "attempts": 0,
+            "sacks_suffered": 0,
+            "passing_air_yards": 0,
+            "passing_yards_after_catch": 0,
+            "rushing_yards": 174,
+            "rush_attempts": 31,
+            "rushing_tds": 3,
+            "rushing_epa": 11.3697548791616,
+            "receiving_yards": 21,
+            "receptions": 2,
+            "targets": 2,
+            "receiving_tds": 0,
+            "receiving_air_yards": 8,
+            "receiving_yards_after_catch": 13,
+            "receiving_epa": 0.358123914416038,
+            "target_share": 0.0689655172413793,
+            "air_yards_share": 0.0372093023255814,
+            "wopr": 0.129494787489976,
+            "fg_made": 0,
+            "xp_made": 0,
+            "sacks": 0,
+            "tackles_solo": 0,
+            "tackles_assists": 0,
+            "tackles_for_loss": 0,
+            "qb_hits": 0,
+            "forced_fumbles": 0,
+            "defensive_interceptions": 0,
+            "passes_defended": 0,
+            "defensive_tds": 0,
+            "fg_attempts": 0,
+            "xp_attempts": 0,
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "kickoff_returns": 0,
+            "kickoff_return_yards": 0,
+            "special_teams_tds": 0,
+            "defensive_safeties": 0,
+            "anytime_td": 3,
+            "fumble_recoveries": 0,
+            "fumbles_lost": 0,
+            "tackles_combined": 0,
+            "return_yards": 0,
+            "return_attempts": 0,
+            "pass_rush_yards": 174,
+            "rush_rec_yards": 195
+          }
+        }
+      ],
+      "tendencies": {
+        "rushing_yards": {
+          "n": 13,
+          "mean": 96.46,
+          "weightedMean": 107.55,
+          "median": 82,
+          "low": 33,
+          "high": 198,
+          "last5": [
+            92,
+            120,
+            198,
+            51,
+            174
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 127,
+          "last5vsSeason": 0.317,
+          "trend": "up",
+          "slope": 9.5,
+          "roleChange": false,
+          "recentSnapShare": 0.8333333333333334,
+          "earlierSnapShare": 0.8059999999999998,
+          "vsBuckets": {
+            "top8": {
+              "n": 3,
+              "mean": 117.67
+            },
+            "mid": {
+              "n": 5,
+              "mean": 76.2
+            },
+            "bot8": {
+              "n": 5,
+              "mean": 104
+            }
+          }
+        },
+        "rush_attempts": {
+          "n": 13,
+          "mean": 19.62,
+          "weightedMean": 21.14,
+          "median": 20,
+          "low": 7,
+          "high": 31,
+          "last5": [
+            27,
+            27,
+            25,
+            11,
+            31
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 24.2,
+          "last5vsSeason": 0.234,
+          "trend": "steady",
+          "slope": -0.8,
+          "roleChange": false,
+          "recentSnapShare": 0.8333333333333334,
+          "earlierSnapShare": 0.8059999999999998,
+          "vsBuckets": {
+            "top8": {
+              "n": 4,
+              "mean": 15.5
+            },
+            "mid": {
+              "n": 4,
+              "mean": 18.25
+            },
+            "bot8": {
+              "n": 5,
+              "mean": 24
+            }
+          }
+        },
+        "receiving_yards": {
+          "n": 13,
+          "mean": 25.46,
+          "weightedMean": 26.83,
+          "median": 22,
+          "low": 0,
+          "high": 80,
+          "last5": [
+            80,
+            0,
+            22,
+            41,
+            21
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 32.8,
+          "last5vsSeason": 0.288,
+          "trend": "down",
+          "slope": -7.7,
+          "roleChange": false,
+          "recentSnapShare": 0.8333333333333334,
+          "earlierSnapShare": 0.8059999999999998,
+          "vsBuckets": {
+            "top8": {
+              "n": 6,
+              "mean": 19.83
+            },
+            "mid": {
+              "n": 1,
+              "mean": 38
+            },
+            "bot8": {
+              "n": 6,
+              "mean": 29
+            }
+          }
+        },
+        "receptions": {
+          "n": 13,
+          "mean": 3.15,
+          "weightedMean": 3.21,
+          "median": 4,
+          "low": 0,
+          "high": 7,
+          "last5": [
+            5,
+            0,
+            4,
+            4,
+            2
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 3,
+          "last5vsSeason": -0.049,
+          "trend": "down",
+          "slope": -0.2,
+          "roleChange": false,
+          "recentSnapShare": 0.8333333333333334,
+          "earlierSnapShare": 0.8059999999999998,
+          "vsBuckets": {
+            "top8": {
+              "n": 3,
+              "mean": 3
+            },
+            "mid": {
+              "n": 7,
+              "mean": 3.57
+            },
+            "bot8": {
+              "n": 3,
+              "mean": 2.33
+            }
+          }
+        },
+        "rush_rec_yards": {
+          "n": 13,
+          "mean": 121.92,
+          "weightedMean": 134.38,
+          "median": 119,
+          "low": 60,
+          "high": 220,
+          "last5": [
+            172,
+            120,
+            220,
+            92,
+            195
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 159.8,
+          "last5vsSeason": 0.311,
+          "trend": "steady",
+          "slope": 1.8,
+          "roleChange": false,
+          "recentSnapShare": 0.8333333333333334,
+          "earlierSnapShare": 0.8059999999999998,
+          "vsBuckets": {
+            "top8": {
+              "n": 4,
+              "mean": 132.25
+            },
+            "mid": {
+              "n": 5,
+              "mean": 101.2
+            },
+            "bot8": {
+              "n": 4,
+              "mean": 137.5
+            }
+          }
+        },
+        "longest_reception": {
+          "n": 13,
+          "mean": 14.38,
+          "weightedMean": 14.35,
+          "median": 11,
+          "low": 0,
+          "high": 34,
+          "last5": [
+            34,
+            0,
+            11,
+            21,
+            18
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "fullGameValues": [
+            29,
+            8,
+            30,
+            7,
+            1,
+            9,
+            11,
+            8,
+            34,
+            0,
+            11,
+            21,
+            18
+          ],
+          "last5Mean": 16.8,
+          "last5vsSeason": 0.168,
+          "trend": "down",
+          "slope": -1.1,
+          "roleChange": false,
+          "recentSnapShare": 0.833,
+          "earlierSnapShare": 0.823,
+          "vsBuckets": {
+            "top8": {
+              "n": 0,
+              "mean": null
+            },
+            "mid": {
+              "n": 0,
+              "mean": null
+            },
+            "bot8": {
+              "n": 0,
+              "mean": null
+            }
+          }
+        },
+        "longest_rush": {
+          "n": 13,
+          "mean": 21.46,
+          "weightedMean": 23.39,
+          "median": 18,
+          "low": 8,
+          "high": 71,
+          "last5": [
+            17,
+            26,
+            71,
+            8,
+            18
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 28,
+          "last5vsSeason": 0.305,
+          "trend": "down",
+          "slope": -1.6,
+          "roleChange": false,
+          "vsBuckets": {
+            "top8": {
+              "n": 0,
+              "mean": null
+            },
+            "mid": {
+              "n": 0,
+              "mean": null
+            },
+            "bot8": {
+              "n": 0,
+              "mean": null
+            }
+          }
+        }
+      }
+    },
+    "00-0038597": {
+      "position": "RB",
+      "recentGames": [
+        {
+          "game_id": "2026_10_PIT_CIN",
+          "week": "10",
+          "opponent": "PIT",
+          "appearanceSource": "player_stats",
+          "stats": {
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "pass_tds": 0,
+            "interceptions": 0,
+            "completions": 0,
+            "attempts": 0,
+            "sacks_suffered": 0,
+            "passing_air_yards": 0,
+            "passing_yards_after_catch": 0,
+            "rushing_yards": 44,
+            "rush_attempts": 10,
+            "rushing_tds": 0,
+            "rushing_epa": 0.15243155082898,
+            "receiving_yards": 39,
+            "receptions": 8,
+            "targets": 9,
+            "receiving_tds": 2,
+            "receiving_air_yards": 2,
+            "receiving_yards_after_catch": 32,
+            "receiving_epa": 1.38673721814262,
+            "target_share": 0.214285714285714,
+            "air_yards_share": 0.00754716981132076,
+            "wopr": 0.326711590296496,
+            "fg_made": 0,
+            "xp_made": 0,
+            "sacks": 0,
+            "tackles_solo": 0,
+            "tackles_assists": 0,
+            "tackles_for_loss": 0,
+            "qb_hits": 0,
+            "forced_fumbles": 0,
+            "defensive_interceptions": 0,
+            "passes_defended": 0,
+            "defensive_tds": 0,
+            "fg_attempts": 0,
+            "xp_attempts": 0,
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "kickoff_returns": 0,
+            "kickoff_return_yards": 0,
+            "special_teams_tds": 0,
+            "defensive_safeties": 0,
+            "anytime_td": 2,
+            "fumble_recoveries": 0,
+            "fumbles_lost": 0,
+            "tackles_combined": 0,
+            "return_yards": 0,
+            "return_attempts": 0,
+            "pass_rush_yards": 44,
+            "rush_rec_yards": 83
+          }
+        },
+        {
+          "game_id": "2026_11_CIN_WAS",
+          "week": "11",
+          "opponent": "WAS",
+          "appearanceSource": "player_stats",
+          "stats": {
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "pass_tds": 0,
+            "interceptions": 0,
+            "completions": 0,
+            "attempts": 0,
+            "sacks_suffered": 0,
+            "passing_air_yards": 0,
+            "passing_yards_after_catch": 0,
+            "rushing_yards": 6,
+            "rush_attempts": 6,
+            "rushing_tds": 0,
+            "rushing_epa": -2.16046092922544,
+            "receiving_yards": 30,
+            "receptions": 5,
+            "targets": 8,
+            "receiving_tds": 0,
+            "receiving_air_yards": -1,
+            "receiving_yards_after_catch": 30,
+            "receiving_epa": -0.244271993819106,
+            "target_share": 0.2,
+            "air_yards_share": -0.00404858299595142,
+            "wopr": 0.297165991902834,
+            "fg_made": 0,
+            "xp_made": 0,
+            "sacks": 0,
+            "tackles_solo": 0,
+            "tackles_assists": 0,
+            "tackles_for_loss": 0,
+            "qb_hits": 0,
+            "forced_fumbles": 0,
+            "defensive_interceptions": 0,
+            "passes_defended": 0,
+            "defensive_tds": 0,
+            "fg_attempts": 0,
+            "xp_attempts": 0,
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "kickoff_returns": 0,
+            "kickoff_return_yards": 0,
+            "special_teams_tds": 0,
+            "defensive_safeties": 0,
+            "anytime_td": 0,
+            "fumble_recoveries": 0,
+            "fumbles_lost": 0,
+            "tackles_combined": 0,
+            "return_yards": 0,
+            "return_attempts": 0,
+            "pass_rush_yards": 6,
+            "rush_rec_yards": 36
+          }
+        },
+        {
+          "game_id": "2026_12_NO_CIN",
+          "week": "12",
+          "opponent": "NO",
+          "appearanceSource": "player_stats",
+          "stats": {
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "pass_tds": 0,
+            "interceptions": 0,
+            "completions": 0,
+            "attempts": 0,
+            "sacks_suffered": 0,
+            "passing_air_yards": 0,
+            "passing_yards_after_catch": 0,
+            "rushing_yards": 27,
+            "rush_attempts": 12,
+            "rushing_tds": 0,
+            "rushing_epa": -2.92032189969873,
+            "receiving_yards": 3,
+            "receptions": 1,
+            "targets": 2,
+            "receiving_tds": 0,
+            "receiving_air_yards": 2,
+            "receiving_yards_after_catch": 1,
+            "receiving_epa": -0.596375072048603,
+            "target_share": 0.111111111111111,
+            "air_yards_share": 0.0106382978723404,
+            "wopr": 0.174113475177305,
+            "fg_made": 0,
+            "xp_made": 0,
+            "sacks": 0,
+            "tackles_solo": 0,
+            "tackles_assists": 0,
+            "tackles_for_loss": 0,
+            "qb_hits": 0,
+            "forced_fumbles": 0,
+            "defensive_interceptions": 0,
+            "passes_defended": 0,
+            "defensive_tds": 0,
+            "fg_attempts": 0,
+            "xp_attempts": 0,
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "kickoff_returns": 0,
+            "kickoff_return_yards": 0,
+            "special_teams_tds": 0,
+            "defensive_safeties": 0,
+            "anytime_td": 0,
+            "fumble_recoveries": 0,
+            "fumbles_lost": 0,
+            "tackles_combined": 0,
+            "return_yards": 0,
+            "return_attempts": 0,
+            "pass_rush_yards": 27,
+            "rush_rec_yards": 30
+          }
+        },
+        {
+          "game_id": "2026_13_CIN_CLE",
+          "week": "13",
+          "opponent": "CLE",
+          "appearanceSource": "player_stats",
+          "stats": {
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "pass_tds": 0,
+            "interceptions": 0,
+            "completions": 0,
+            "attempts": 0,
+            "sacks_suffered": 0,
+            "passing_air_yards": 0,
+            "passing_yards_after_catch": 0,
+            "rushing_yards": 26,
+            "rush_attempts": 4,
+            "rushing_tds": 0,
+            "rushing_epa": 1.45584321704215,
+            "receiving_yards": 37,
+            "receptions": 4,
+            "targets": 5,
+            "receiving_tds": 0,
+            "receiving_air_yards": 19,
+            "receiving_yards_after_catch": 20,
+            "receiving_epa": 1.82129710826537,
+            "target_share": 0.108695652173913,
+            "air_yards_share": 0.0392561983471074,
+            "wopr": 0.190522817103845,
+            "fg_made": 0,
+            "xp_made": 0,
+            "sacks": 0,
+            "tackles_solo": 0,
+            "tackles_assists": 0,
+            "tackles_for_loss": 0,
+            "qb_hits": 0,
+            "forced_fumbles": 0,
+            "defensive_interceptions": 0,
+            "passes_defended": 0,
+            "defensive_tds": 0,
+            "fg_attempts": 0,
+            "xp_attempts": 0,
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "kickoff_returns": 0,
+            "kickoff_return_yards": 0,
+            "special_teams_tds": 0,
+            "defensive_safeties": 0,
+            "anytime_td": 0,
+            "fumble_recoveries": 0,
+            "fumbles_lost": 0,
+            "tackles_combined": 0,
+            "return_yards": 0,
+            "return_attempts": 0,
+            "pass_rush_yards": 26,
+            "rush_rec_yards": 63
+          }
+        },
+        {
+          "game_id": "2026_14_KC_CIN",
+          "week": "14",
+          "opponent": "KC",
+          "appearanceSource": "player_stats",
+          "stats": {
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "pass_tds": 0,
+            "interceptions": 0,
+            "completions": 0,
+            "attempts": 0,
+            "sacks_suffered": 0,
+            "passing_air_yards": 0,
+            "passing_yards_after_catch": 0,
+            "rushing_yards": 80,
+            "rush_attempts": 17,
+            "rushing_tds": 1,
+            "rushing_epa": -0.310428033056615,
+            "receiving_yards": 30,
+            "receptions": 4,
+            "targets": 5,
+            "receiving_tds": 0,
+            "receiving_air_yards": -6,
+            "receiving_yards_after_catch": 30,
+            "receiving_epa": 1.9338837923467,
+            "target_share": 0.185185185185185,
+            "air_yards_share": -0.0454545454545455,
+            "wopr": 0.245959595959596,
+            "fg_made": 0,
+            "xp_made": 0,
+            "sacks": 0,
+            "tackles_solo": 0,
+            "tackles_assists": 0,
+            "tackles_for_loss": 0,
+            "qb_hits": 0,
+            "forced_fumbles": 0,
+            "defensive_interceptions": 0,
+            "passes_defended": 0,
+            "defensive_tds": 0,
+            "fg_attempts": 0,
+            "xp_attempts": 0,
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "kickoff_returns": 0,
+            "kickoff_return_yards": 0,
+            "special_teams_tds": 0,
+            "defensive_safeties": 0,
+            "anytime_td": 1,
+            "fumble_recoveries": 0,
+            "fumbles_lost": 0,
+            "tackles_combined": 0,
+            "return_yards": 0,
+            "return_attempts": 0,
+            "pass_rush_yards": 80,
+            "rush_rec_yards": 110
+          }
+        }
+      ],
+      "tendencies": {
+        "rushing_yards": {
+          "n": 13,
+          "mean": 44.62,
+          "weightedMean": 43.16,
+          "median": 44,
+          "low": 6,
+          "high": 80,
+          "last5": [
+            44,
+            6,
+            27,
+            26,
+            80
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 36.6,
+          "last5vsSeason": -0.18,
+          "trend": "up",
+          "slope": 9.2,
+          "roleChange": false,
+          "recentSnapShare": 0.6833333333333332,
+          "earlierSnapShare": 0.6899999999999998,
+          "vsBuckets": {
+            "top8": {
+              "n": 4,
+              "mean": 42.75
+            },
+            "mid": {
+              "n": 6,
+              "mean": 47.67
+            },
+            "bot8": {
+              "n": 3,
+              "mean": 41
+            }
+          }
+        },
+        "rush_attempts": {
+          "n": 13,
+          "mean": 11.69,
+          "weightedMean": 10.97,
+          "median": 12,
+          "low": 4,
+          "high": 20,
+          "last5": [
+            10,
+            6,
+            12,
+            4,
+            17
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 9.8,
+          "last5vsSeason": -0.162,
+          "trend": "up",
+          "slope": 1.2,
+          "roleChange": false,
+          "recentSnapShare": 0.6833333333333332,
+          "earlierSnapShare": 0.6899999999999998,
+          "vsBuckets": {
+            "top8": {
+              "n": 2,
+              "mean": 12.5
+            },
+            "mid": {
+              "n": 8,
+              "mean": 11.63
+            },
+            "bot8": {
+              "n": 3,
+              "mean": 11.33
+            }
+          }
+        },
+        "receiving_yards": {
+          "n": 13,
+          "mean": 26.62,
+          "weightedMean": 27.36,
+          "median": 22,
+          "low": 2,
+          "high": 71,
+          "last5": [
+            39,
+            30,
+            3,
+            37,
+            30
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 27.8,
+          "last5vsSeason": 0.045,
+          "trend": "steady",
+          "slope": -1.1,
+          "roleChange": false,
+          "recentSnapShare": 0.6833333333333332,
+          "earlierSnapShare": 0.6899999999999998,
+          "vsBuckets": {
+            "top8": {
+              "n": 4,
+              "mean": 20
+            },
+            "mid": {
+              "n": 5,
+              "mean": 39.6
+            },
+            "bot8": {
+              "n": 4,
+              "mean": 17
+            }
+          }
+        },
+        "receptions": {
+          "n": 13,
+          "mean": 4.69,
+          "weightedMean": 4.51,
+          "median": 4,
+          "low": 1,
+          "high": 11,
+          "last5": [
+            8,
+            5,
+            1,
+            4,
+            4
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 4.4,
+          "last5vsSeason": -0.062,
+          "trend": "down",
+          "slope": -0.9,
+          "roleChange": false,
+          "recentSnapShare": 0.6833333333333332,
+          "earlierSnapShare": 0.6899999999999998,
+          "vsBuckets": {
+            "top8": {
+              "n": 1,
+              "mean": 4
+            },
+            "mid": {
+              "n": 8,
+              "mean": 4.13
+            },
+            "bot8": {
+              "n": 4,
+              "mean": 6
+            }
+          }
+        },
+        "rush_rec_yards": {
+          "n": 13,
+          "mean": 71.23,
+          "weightedMean": 70.51,
+          "median": 75,
+          "low": 30,
+          "high": 110,
+          "last5": [
+            83,
+            36,
+            30,
+            63,
+            110
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 64.4,
+          "last5vsSeason": -0.096,
+          "trend": "up",
+          "slope": 8.1,
+          "roleChange": false,
+          "recentSnapShare": 0.6833333333333332,
+          "earlierSnapShare": 0.6899999999999998,
+          "vsBuckets": {
+            "top8": {
+              "n": 6,
+              "mean": 79.83
+            },
+            "mid": {
+              "n": 4,
+              "mean": 70.5
+            },
+            "bot8": {
+              "n": 3,
+              "mean": 55
+            }
+          }
+        },
+        "longest_reception": {
+          "n": 13,
+          "mean": 10.15,
+          "weightedMean": 10.51,
+          "median": 10,
+          "low": 3,
+          "high": 19,
+          "last5": [
+            13,
+            9,
+            3,
+            19,
+            10
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "fullGameValues": [
+            9,
+            6,
+            12,
+            9,
+            12,
+            8,
+            11,
+            11,
+            13,
+            9,
+            3,
+            19,
+            10
+          ],
+          "last5Mean": 10.8,
+          "last5vsSeason": 0.064,
+          "trend": "steady",
+          "slope": 0.4,
+          "roleChange": false,
+          "recentSnapShare": 0.683,
+          "earlierSnapShare": 0.685,
+          "vsBuckets": {
+            "top8": {
+              "n": 0,
+              "mean": null
+            },
+            "mid": {
+              "n": 0,
+              "mean": null
+            },
+            "bot8": {
+              "n": 0,
+              "mean": null
+            }
+          }
+        },
+        "longest_rush": {
+          "n": 13,
+          "mean": 10.85,
+          "weightedMean": 11.28,
+          "median": 11,
+          "low": 3,
+          "high": 19,
+          "last5": [
+            11,
+            3,
+            6,
+            13,
+            19
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 10.4,
+          "last5vsSeason": -0.041,
+          "trend": "up",
+          "slope": 2.6,
+          "roleChange": false,
+          "vsBuckets": {
+            "top8": {
+              "n": 0,
+              "mean": null
+            },
+            "mid": {
+              "n": 0,
+              "mean": null
+            },
+            "bot8": {
+              "n": 0,
+              "mean": null
+            }
+          }
+        }
+      }
+    },
+    "00-0039344": {
+      "position": "RB",
+      "recentGames": [
+        {
+          "game_id": "2026_01_CHI_CAR",
+          "week": "1",
+          "opponent": "CHI",
+          "appearanceSource": "player_stats",
+          "stats": {
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "pass_tds": 0,
+            "interceptions": 0,
+            "completions": 0,
+            "attempts": 0,
+            "sacks_suffered": 0,
+            "passing_air_yards": 0,
+            "passing_yards_after_catch": 0,
+            "rushing_yards": 14,
+            "rush_attempts": 4,
+            "rushing_tds": 0,
+            "rushing_epa": -1.19555467414773,
+            "receiving_yards": 48,
+            "receptions": 1,
+            "targets": 2,
+            "receiving_tds": 0,
+            "receiving_air_yards": 30,
+            "receiving_yards_after_catch": 26,
+            "receiving_epa": 1.34940013352642,
+            "target_share": 0.0588235294117647,
+            "air_yards_share": 0.0819672131147541,
+            "wopr": 0.145612343297975,
+            "fg_made": 0,
+            "xp_made": 0,
+            "sacks": 0,
+            "tackles_solo": 0,
+            "tackles_assists": 0,
+            "tackles_for_loss": 0,
+            "qb_hits": 0,
+            "forced_fumbles": 0,
+            "defensive_interceptions": 0,
+            "passes_defended": 0,
+            "defensive_tds": 0,
+            "fg_attempts": 0,
+            "xp_attempts": 0,
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "kickoff_returns": 0,
+            "kickoff_return_yards": 0,
+            "special_teams_tds": 0,
+            "defensive_safeties": 0,
+            "anytime_td": 0,
+            "fumble_recoveries": 0,
+            "fumbles_lost": 0,
+            "tackles_combined": 0,
+            "return_yards": 0,
+            "return_attempts": 0,
+            "pass_rush_yards": 14,
+            "rush_rec_yards": 62
+          }
+        },
+        {
+          "game_id": "2026_02_CAR_ATL",
+          "week": "2",
+          "opponent": "ATL",
+          "appearanceSource": "player_stats",
+          "stats": {
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "pass_tds": 0,
+            "interceptions": 0,
+            "completions": 0,
+            "attempts": 0,
+            "sacks_suffered": 0,
+            "passing_air_yards": 0,
+            "passing_yards_after_catch": 0,
+            "rushing_yards": 16,
+            "rush_attempts": 5,
+            "rushing_tds": 0,
+            "rushing_epa": -0.826512233026475,
+            "receiving_yards": -5,
+            "receptions": 1,
+            "targets": 1,
+            "receiving_tds": 0,
+            "receiving_air_yards": -6,
+            "receiving_yards_after_catch": 1,
+            "receiving_epa": -1.23069209394354,
+            "target_share": 0.03125,
+            "air_yards_share": -0.0192926045016077,
+            "wopr": 0.0333701768488746,
+            "fg_made": 0,
+            "xp_made": 0,
+            "sacks": 0,
+            "tackles_solo": 0,
+            "tackles_assists": 0,
+            "tackles_for_loss": 0,
+            "qb_hits": 0,
+            "forced_fumbles": 0,
+            "defensive_interceptions": 0,
+            "passes_defended": 0,
+            "defensive_tds": 0,
+            "fg_attempts": 0,
+            "xp_attempts": 0,
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "kickoff_returns": 0,
+            "kickoff_return_yards": 0,
+            "special_teams_tds": 0,
+            "defensive_safeties": 0,
+            "anytime_td": 0,
+            "fumble_recoveries": 0,
+            "fumbles_lost": 0,
+            "tackles_combined": 0,
+            "return_yards": 0,
+            "return_attempts": 0,
+            "pass_rush_yards": 16,
+            "rush_rec_yards": 11
+          }
+        },
+        {
+          "game_id": "2026_13_CAR_MIN",
+          "week": "13",
+          "opponent": "MIN",
+          "appearanceSource": "player_stats",
+          "stats": {
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "pass_tds": 0,
+            "interceptions": 0,
+            "completions": 0,
+            "attempts": 0,
+            "sacks_suffered": 0,
+            "passing_air_yards": 0,
+            "passing_yards_after_catch": 0,
+            "rushing_yards": 4,
+            "rush_attempts": 2,
+            "rushing_tds": 0,
+            "rushing_epa": -0.343717900911253,
+            "receiving_yards": 4,
+            "receptions": 2,
+            "targets": 2,
+            "receiving_tds": 0,
+            "receiving_air_yards": -9,
+            "receiving_yards_after_catch": 13,
+            "receiving_epa": -0.665378276326936,
+            "target_share": 0.0555555555555556,
+            "air_yards_share": -0.0494505494505495,
+            "wopr": 0.0487179487179487,
+            "fg_made": 0,
+            "xp_made": 0,
+            "sacks": 0,
+            "tackles_solo": 0,
+            "tackles_assists": 0,
+            "tackles_for_loss": 0,
+            "qb_hits": 0,
+            "forced_fumbles": 0,
+            "defensive_interceptions": 0,
+            "passes_defended": 0,
+            "defensive_tds": 0,
+            "fg_attempts": 0,
+            "xp_attempts": 0,
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "kickoff_returns": 0,
+            "kickoff_return_yards": 0,
+            "special_teams_tds": 0,
+            "defensive_safeties": 0,
+            "anytime_td": 0,
+            "fumble_recoveries": 0,
+            "fumbles_lost": 0,
+            "tackles_combined": 0,
+            "return_yards": 0,
+            "return_attempts": 0,
+            "pass_rush_yards": 4,
+            "rush_rec_yards": 8
+          }
+        },
+        {
+          "game_id": "2026_14_NO_CAR",
+          "week": "14",
+          "opponent": "NO",
+          "appearanceSource": "player_stats",
+          "stats": {
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "pass_tds": 0,
+            "interceptions": 0,
+            "completions": 0,
+            "attempts": 0,
+            "sacks_suffered": 0,
+            "passing_air_yards": 0,
+            "passing_yards_after_catch": 0,
+            "rushing_yards": 35,
+            "rush_attempts": 8,
+            "rushing_tds": 0,
+            "rushing_epa": 0.0384752130369508,
+            "receiving_yards": 34,
+            "receptions": 2,
+            "targets": 2,
+            "receiving_tds": 1,
+            "receiving_air_yards": 20,
+            "receiving_yards_after_catch": 14,
+            "receiving_epa": 4.20477578624321,
+            "target_share": 0.0689655172413793,
+            "air_yards_share": 0.0930232558139535,
+            "wopr": 0.168564554931836,
+            "fg_made": 0,
+            "xp_made": 0,
+            "sacks": 0,
+            "tackles_solo": 0,
+            "tackles_assists": 0,
+            "tackles_for_loss": 0,
+            "qb_hits": 0,
+            "forced_fumbles": 0,
+            "defensive_interceptions": 0,
+            "passes_defended": 0,
+            "defensive_tds": 0,
+            "fg_attempts": 0,
+            "xp_attempts": 0,
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "kickoff_returns": 0,
+            "kickoff_return_yards": 0,
+            "special_teams_tds": 0,
+            "defensive_safeties": 0,
+            "anytime_td": 1,
+            "fumble_recoveries": 0,
+            "fumbles_lost": 0,
+            "tackles_combined": 0,
+            "return_yards": 0,
+            "return_attempts": 0,
+            "pass_rush_yards": 35,
+            "rush_rec_yards": 69
+          }
+        }
+      ],
+      "tendencies": {
+        "rushing_yards": {
+          "n": 4,
+          "mean": 17.25,
+          "weightedMean": 19.33,
+          "median": 15,
+          "low": 4,
+          "high": 35,
+          "last5": [
+            14,
+            16,
+            4,
+            35
+          ],
+          "last5N": 4,
+          "last5AppearanceN": 4,
+          "last5Complete": false,
+          "last5Mean": 17.25,
+          "last5vsSeason": 0,
+          "trend": "unknown",
+          "slope": null,
+          "roleChange": false,
+          "recentSnapShare": null,
+          "earlierSnapShare": null,
+          "vsBuckets": {
+            "top8": {
+              "n": 0,
+              "mean": null
+            },
+            "mid": {
+              "n": 2,
+              "mean": 9
+            },
+            "bot8": {
+              "n": 2,
+              "mean": 25.5
+            }
+          }
+        },
+        "rush_attempts": {
+          "n": 4,
+          "mean": 4.75,
+          "weightedMean": 5.04,
+          "median": 4.5,
+          "low": 2,
+          "high": 8,
+          "last5": [
+            4,
+            5,
+            2,
+            8
+          ],
+          "last5N": 4,
+          "last5AppearanceN": 4,
+          "last5Complete": false,
+          "last5Mean": 4.75,
+          "last5vsSeason": 0,
+          "trend": "unknown",
+          "slope": null,
+          "roleChange": false,
+          "recentSnapShare": null,
+          "earlierSnapShare": null,
+          "vsBuckets": {
+            "top8": {
+              "n": 1,
+              "mean": 4
+            },
+            "mid": {
+              "n": 1,
+              "mean": 2
+            },
+            "bot8": {
+              "n": 2,
+              "mean": 6.5
+            }
+          }
+        },
+        "receiving_yards": {
+          "n": 4,
+          "mean": 20.25,
+          "weightedMean": 19.89,
+          "median": 19,
+          "low": -5,
+          "high": 48,
+          "last5": [
+            48,
+            -5,
+            4,
+            34
+          ],
+          "last5N": 4,
+          "last5AppearanceN": 4,
+          "last5Complete": false,
+          "last5Mean": 20.25,
+          "last5vsSeason": 0,
+          "trend": "unknown",
+          "slope": null,
+          "roleChange": false,
+          "recentSnapShare": null,
+          "earlierSnapShare": null,
+          "vsBuckets": {
+            "top8": {
+              "n": 1,
+              "mean": 4
+            },
+            "mid": {
+              "n": 0,
+              "mean": null
+            },
+            "bot8": {
+              "n": 3,
+              "mean": 25.67
+            }
+          }
+        },
+        "receptions": {
+          "n": 4,
+          "mean": 1.5,
+          "weightedMean": 1.8,
+          "median": 1.5,
+          "low": 1,
+          "high": 2,
+          "last5": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "last5N": 4,
+          "last5AppearanceN": 4,
+          "last5Complete": false,
+          "last5Mean": 1.5,
+          "last5vsSeason": 0,
+          "trend": "unknown",
+          "slope": null,
+          "roleChange": false,
+          "recentSnapShare": null,
+          "earlierSnapShare": null,
+          "vsBuckets": {
+            "top8": {
+              "n": 1,
+              "mean": 2
+            },
+            "mid": {
+              "n": 2,
+              "mean": 1.5
+            },
+            "bot8": {
+              "n": 1,
+              "mean": 1
+            }
+          }
+        },
+        "rush_rec_yards": {
+          "n": 4,
+          "mean": 37.5,
+          "weightedMean": 39.21,
+          "median": 36.5,
+          "low": 8,
+          "high": 69,
+          "last5": [
+            62,
+            11,
+            8,
+            69
+          ],
+          "last5N": 4,
+          "last5AppearanceN": 4,
+          "last5Complete": false,
+          "last5Mean": 37.5,
+          "last5vsSeason": 0,
+          "trend": "unknown",
+          "slope": null,
+          "roleChange": false,
+          "recentSnapShare": null,
+          "earlierSnapShare": null,
+          "vsBuckets": {
+            "top8": {
+              "n": 0,
+              "mean": null
+            },
+            "mid": {
+              "n": 2,
+              "mean": 35
+            },
+            "bot8": {
+              "n": 2,
+              "mean": 40
+            }
+          }
+        },
+        "longest_reception": {
+          "n": 4,
+          "mean": 18.25,
+          "weightedMean": 16.32,
+          "median": 15,
+          "low": -5,
+          "high": 48,
+          "last5": [
+            48,
+            -5,
+            8,
+            22
+          ],
+          "last5N": 4,
+          "last5AppearanceN": 4,
+          "last5Complete": false,
+          "fullGameValues": [
+            48,
+            -5,
+            8,
+            22
+          ],
+          "last5Mean": 18.25,
+          "last5vsSeason": 0,
+          "trend": "unknown",
+          "slope": null,
+          "roleChange": false,
+          "recentSnapShare": 0.24,
+          "earlierSnapShare": 0.22,
+          "vsBuckets": {
+            "top8": {
+              "n": 0,
+              "mean": null
+            },
+            "mid": {
+              "n": 0,
+              "mean": null
+            },
+            "bot8": {
+              "n": 0,
+              "mean": null
+            }
+          }
+        },
+        "longest_rush": {
+          "n": 4,
+          "mean": 7.5,
+          "weightedMean": 8.36,
+          "median": 6.5,
+          "low": 3,
+          "high": 14,
+          "last5": [
+            6,
+            7,
+            3,
+            14
+          ],
+          "last5N": 4,
+          "last5AppearanceN": 4,
+          "last5Complete": false,
+          "last5Mean": 7.5,
+          "last5vsSeason": 0,
+          "trend": "unknown",
+          "slope": null,
+          "roleChange": false,
+          "vsBuckets": {
+            "top8": {
+              "n": 0,
+              "mean": null
+            },
+            "mid": {
+              "n": 0,
+              "mean": null
+            },
+            "bot8": {
+              "n": 0,
+              "mean": null
+            }
+          }
+        }
+      }
+    },
+    "00-0040208": {
+      "position": "RB",
+      "recentGames": [
+        {
+          "game_id": "2026_10_PIT_CIN",
+          "week": "10",
+          "opponent": "PIT",
+          "appearanceSource": "player_stats",
+          "stats": {
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "pass_tds": 0,
+            "interceptions": 0,
+            "completions": 0,
+            "attempts": 0,
+            "sacks_suffered": 0,
+            "passing_air_yards": 0,
+            "passing_yards_after_catch": 0,
+            "rushing_yards": 12,
+            "rush_attempts": 3,
+            "rushing_tds": 0,
+            "rushing_epa": -1.23291015393549,
+            "receiving_yards": 0,
+            "receptions": 0,
+            "targets": 0,
+            "receiving_tds": 0,
+            "receiving_air_yards": 0,
+            "receiving_yards_after_catch": 0,
+            "target_share": 0,
+            "air_yards_share": 0,
+            "wopr": 0,
+            "fg_made": 0,
+            "xp_made": 0,
+            "sacks": 0,
+            "tackles_solo": 2,
+            "tackles_assists": 0,
+            "tackles_for_loss": 0,
+            "qb_hits": 0,
+            "forced_fumbles": 0,
+            "defensive_interceptions": 0,
+            "passes_defended": 0,
+            "defensive_tds": 0,
+            "fg_attempts": 0,
+            "xp_attempts": 0,
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "kickoff_returns": 0,
+            "kickoff_return_yards": 0,
+            "special_teams_tds": 0,
+            "defensive_safeties": 0,
+            "anytime_td": 0,
+            "fumble_recoveries": 0,
+            "fumbles_lost": 0,
+            "tackles_combined": 2,
+            "return_yards": 0,
+            "return_attempts": 0,
+            "pass_rush_yards": 12,
+            "rush_rec_yards": 12
+          }
+        },
+        {
+          "game_id": "2026_11_CIN_WAS",
+          "week": "11",
+          "opponent": "WAS",
+          "appearanceSource": "player_stats",
+          "stats": {
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "pass_tds": 0,
+            "interceptions": 0,
+            "completions": 0,
+            "attempts": 0,
+            "sacks_suffered": 0,
+            "passing_air_yards": 0,
+            "passing_yards_after_catch": 0,
+            "rushing_yards": 0,
+            "rush_attempts": 0,
+            "rushing_tds": 0,
+            "receiving_yards": 0,
+            "receptions": 0,
+            "targets": 0,
+            "receiving_tds": 0,
+            "receiving_air_yards": 0,
+            "receiving_yards_after_catch": 0,
+            "target_share": 0,
+            "air_yards_share": 0,
+            "wopr": 0,
+            "fg_made": 0,
+            "xp_made": 0,
+            "sacks": 0,
+            "tackles_solo": 0,
+            "tackles_assists": 1,
+            "tackles_for_loss": 0,
+            "qb_hits": 0,
+            "forced_fumbles": 0,
+            "defensive_interceptions": 0,
+            "passes_defended": 0,
+            "defensive_tds": 0,
+            "fg_attempts": 0,
+            "xp_attempts": 0,
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "kickoff_returns": 0,
+            "kickoff_return_yards": 0,
+            "special_teams_tds": 0,
+            "defensive_safeties": 0,
+            "anytime_td": 0,
+            "fumble_recoveries": 0,
+            "fumbles_lost": 0,
+            "tackles_combined": 1,
+            "return_yards": 0,
+            "return_attempts": 0,
+            "pass_rush_yards": 0,
+            "rush_rec_yards": 0
+          }
+        },
+        {
+          "game_id": "2026_12_NO_CIN",
+          "week": "12",
+          "opponent": "NO",
+          "appearanceSource": "player_stats",
+          "stats": {
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "pass_tds": 0,
+            "interceptions": 0,
+            "completions": 0,
+            "attempts": 0,
+            "sacks_suffered": 0,
+            "passing_air_yards": 0,
+            "passing_yards_after_catch": 0,
+            "rushing_yards": 0,
+            "rush_attempts": 0,
+            "rushing_tds": 0,
+            "receiving_yards": 0,
+            "receptions": 0,
+            "targets": 0,
+            "receiving_tds": 0,
+            "receiving_air_yards": 0,
+            "receiving_yards_after_catch": 0,
+            "target_share": 0,
+            "air_yards_share": 0,
+            "wopr": 0,
+            "fg_made": 0,
+            "xp_made": 0,
+            "sacks": 0,
+            "tackles_solo": 0,
+            "tackles_assists": 1,
+            "tackles_for_loss": 0,
+            "qb_hits": 0,
+            "forced_fumbles": 0,
+            "defensive_interceptions": 0,
+            "passes_defended": 0,
+            "defensive_tds": 0,
+            "fg_attempts": 0,
+            "xp_attempts": 0,
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "kickoff_returns": 0,
+            "kickoff_return_yards": 0,
+            "special_teams_tds": 0,
+            "defensive_safeties": 0,
+            "anytime_td": 0,
+            "fumble_recoveries": 0,
+            "fumbles_lost": 0,
+            "tackles_combined": 1,
+            "return_yards": 0,
+            "return_attempts": 0,
+            "pass_rush_yards": 0,
+            "rush_rec_yards": 0
+          }
+        },
+        {
+          "game_id": "2026_13_CIN_CLE",
+          "week": "13",
+          "opponent": "CLE",
+          "appearanceSource": "player_stats",
+          "stats": {
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "pass_tds": 0,
+            "interceptions": 0,
+            "completions": 0,
+            "attempts": 0,
+            "sacks_suffered": 0,
+            "passing_air_yards": 0,
+            "passing_yards_after_catch": 0,
+            "rushing_yards": 18,
+            "rush_attempts": 5,
+            "rushing_tds": 0,
+            "rushing_epa": -0.945791187603954,
+            "receiving_yards": 0,
+            "receptions": 0,
+            "targets": 0,
+            "receiving_tds": 0,
+            "receiving_air_yards": 0,
+            "receiving_yards_after_catch": 0,
+            "target_share": 0,
+            "air_yards_share": 0,
+            "wopr": 0,
+            "fg_made": 0,
+            "xp_made": 0,
+            "sacks": 0,
+            "tackles_solo": 0,
+            "tackles_assists": 0,
+            "tackles_for_loss": 0,
+            "qb_hits": 0,
+            "forced_fumbles": 0,
+            "defensive_interceptions": 0,
+            "passes_defended": 0,
+            "defensive_tds": 0,
+            "fg_attempts": 0,
+            "xp_attempts": 0,
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "kickoff_returns": 0,
+            "kickoff_return_yards": 0,
+            "special_teams_tds": 0,
+            "defensive_safeties": 0,
+            "anytime_td": 0,
+            "fumble_recoveries": 0,
+            "fumbles_lost": 0,
+            "tackles_combined": 0,
+            "return_yards": 0,
+            "return_attempts": 0,
+            "pass_rush_yards": 18,
+            "rush_rec_yards": 18
+          }
+        },
+        {
+          "game_id": "2026_14_KC_CIN",
+          "week": "14",
+          "opponent": "KC",
+          "appearanceSource": "player_stats",
+          "stats": {
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "pass_tds": 0,
+            "interceptions": 0,
+            "completions": 0,
+            "attempts": 0,
+            "sacks_suffered": 0,
+            "passing_air_yards": 0,
+            "passing_yards_after_catch": 0,
+            "rushing_yards": 0,
+            "rush_attempts": 0,
+            "rushing_tds": 0,
+            "receiving_yards": 0,
+            "receptions": 0,
+            "targets": 0,
+            "receiving_tds": 0,
+            "receiving_air_yards": 0,
+            "receiving_yards_after_catch": 0,
+            "target_share": 0,
+            "air_yards_share": 0,
+            "wopr": 0,
+            "fg_made": 0,
+            "xp_made": 0,
+            "sacks": 0,
+            "tackles_solo": 0,
+            "tackles_assists": 1,
+            "tackles_for_loss": 0,
+            "qb_hits": 0,
+            "forced_fumbles": 0,
+            "defensive_interceptions": 0,
+            "passes_defended": 0,
+            "defensive_tds": 0,
+            "fg_attempts": 0,
+            "xp_attempts": 0,
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "kickoff_returns": 0,
+            "kickoff_return_yards": 0,
+            "special_teams_tds": 0,
+            "defensive_safeties": 0,
+            "anytime_td": 0,
+            "fumble_recoveries": 0,
+            "fumbles_lost": 0,
+            "tackles_combined": 1,
+            "return_yards": 0,
+            "return_attempts": 0,
+            "pass_rush_yards": 0,
+            "rush_rec_yards": 0
+          }
+        }
+      ],
+      "tendencies": {
+        "rushing_yards": {
+          "n": 11,
+          "mean": 3.27,
+          "weightedMean": 4.11,
+          "median": 0,
+          "low": 0,
+          "high": 18,
+          "last5": [
+            12,
+            0,
+            0,
+            18,
+            0
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 6,
+          "last5vsSeason": 0.833,
+          "trend": "down",
+          "slope": -0.6,
+          "roleChange": false,
+          "recentSnapShare": 0.02666666666666667,
+          "earlierSnapShare": 0.0175,
+          "vsBuckets": {
+            "top8": {
+              "n": 3,
+              "mean": 4
+            },
+            "mid": {
+              "n": 5,
+              "mean": 4.8
+            },
+            "bot8": {
+              "n": 3,
+              "mean": 0
+            }
+          }
+        },
+        "rush_attempts": {
+          "n": 11,
+          "mean": 1,
+          "weightedMean": 1.2,
+          "median": 0,
+          "low": 0,
+          "high": 5,
+          "last5": [
+            3,
+            0,
+            0,
+            5,
+            0
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 1.6,
+          "last5vsSeason": 0.6,
+          "trend": "down",
+          "slope": -0.1,
+          "roleChange": false,
+          "recentSnapShare": 0.02666666666666667,
+          "earlierSnapShare": 0.0175,
+          "vsBuckets": {
+            "top8": {
+              "n": 1,
+              "mean": 0
+            },
+            "mid": {
+              "n": 7,
+              "mean": 1.57
+            },
+            "bot8": {
+              "n": 3,
+              "mean": 0
+            }
+          }
+        },
+        "receiving_yards": {
+          "n": 11,
+          "mean": 0,
+          "weightedMean": 0,
+          "median": 0,
+          "low": 0,
+          "high": 0,
+          "last5": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 0,
+          "last5vsSeason": null,
+          "trend": "steady",
+          "slope": 0,
+          "roleChange": false,
+          "recentSnapShare": 0.02666666666666667,
+          "earlierSnapShare": 0.0175,
+          "vsBuckets": {
+            "top8": {
+              "n": 3,
+              "mean": 0
+            },
+            "mid": {
+              "n": 4,
+              "mean": 0
+            },
+            "bot8": {
+              "n": 4,
+              "mean": 0
+            }
+          }
+        },
+        "receptions": {
+          "n": 11,
+          "mean": 0,
+          "weightedMean": 0,
+          "median": 0,
+          "low": 0,
+          "high": 0,
+          "last5": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 0,
+          "last5vsSeason": null,
+          "trend": "steady",
+          "slope": 0,
+          "roleChange": false,
+          "recentSnapShare": 0.02666666666666667,
+          "earlierSnapShare": 0.0175,
+          "vsBuckets": {
+            "top8": {
+              "n": 1,
+              "mean": 0
+            },
+            "mid": {
+              "n": 7,
+              "mean": 0
+            },
+            "bot8": {
+              "n": 3,
+              "mean": 0
+            }
+          }
+        },
+        "rush_rec_yards": {
+          "n": 11,
+          "mean": 3.27,
+          "weightedMean": 4.11,
+          "median": 0,
+          "low": 0,
+          "high": 18,
+          "last5": [
+            12,
+            0,
+            0,
+            18,
+            0
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 6,
+          "last5vsSeason": 0.833,
+          "trend": "down",
+          "slope": -0.6,
+          "roleChange": false,
+          "recentSnapShare": 0.02666666666666667,
+          "earlierSnapShare": 0.0175,
+          "vsBuckets": {
+            "top8": {
+              "n": 5,
+              "mean": 3.6
+            },
+            "mid": {
+              "n": 3,
+              "mean": 6
+            },
+            "bot8": {
+              "n": 3,
+              "mean": 0
+            }
+          }
+        },
+        "longest_reception": {
+          "n": 11,
+          "mean": 0,
+          "weightedMean": 0,
+          "median": 0,
+          "low": 0,
+          "high": 0,
+          "last5": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "fullGameValues": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "last5Mean": 0,
+          "last5vsSeason": null,
+          "trend": "steady",
+          "slope": 0,
+          "roleChange": false,
+          "recentSnapShare": 0.027,
+          "earlierSnapShare": 0.02,
+          "vsBuckets": {
+            "top8": {
+              "n": 0,
+              "mean": null
+            },
+            "mid": {
+              "n": 0,
+              "mean": null
+            },
+            "bot8": {
+              "n": 0,
+              "mean": null
+            }
+          }
+        },
+        "longest_rush": {
+          "n": 11,
+          "mean": 1.45,
+          "weightedMean": 1.74,
+          "median": 0,
+          "low": 0,
+          "high": 7,
+          "last5": [
+            7,
+            0,
+            0,
+            6,
+            0
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 2.6,
+          "last5vsSeason": 0.787,
+          "trend": "down",
+          "slope": -0.8,
+          "roleChange": false,
+          "vsBuckets": {
+            "top8": {
+              "n": 0,
+              "mean": null
+            },
+            "mid": {
+              "n": 0,
+              "mean": null
+            },
+            "bot8": {
+              "n": 0,
+              "mean": null
+            }
+          }
+        }
+      }
+    },
+    "00-0040394": {
+      "position": "RB",
+      "recentGames": [
+        {
+          "game_id": "2026_10_CAR_NO",
+          "week": "10",
+          "opponent": "NO",
+          "appearanceSource": "player_stats",
+          "stats": {
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "pass_tds": 0,
+            "interceptions": 0,
+            "completions": 0,
+            "attempts": 0,
+            "sacks_suffered": 0,
+            "passing_air_yards": 0,
+            "passing_yards_after_catch": 0,
+            "rushing_yards": 0,
+            "rush_attempts": 0,
+            "rushing_tds": 0,
+            "receiving_yards": 0,
+            "receptions": 0,
+            "targets": 0,
+            "receiving_tds": 0,
+            "receiving_air_yards": 0,
+            "receiving_yards_after_catch": 0,
+            "target_share": 0,
+            "air_yards_share": 0,
+            "wopr": 0,
+            "fg_made": 0,
+            "xp_made": 0,
+            "sacks": 0,
+            "tackles_solo": 0,
+            "tackles_assists": 0,
+            "tackles_for_loss": 0,
+            "qb_hits": 0,
+            "forced_fumbles": 0,
+            "defensive_interceptions": 0,
+            "passes_defended": 0,
+            "defensive_tds": 0,
+            "fg_attempts": 0,
+            "xp_attempts": 0,
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "kickoff_returns": 4,
+            "kickoff_return_yards": 105,
+            "special_teams_tds": 0,
+            "defensive_safeties": 0,
+            "anytime_td": 0,
+            "fumble_recoveries": 0,
+            "fumbles_lost": 0,
+            "tackles_combined": 0,
+            "return_yards": 105,
+            "return_attempts": 4,
+            "pass_rush_yards": 0,
+            "rush_rec_yards": 0
+          }
+        },
+        {
+          "game_id": "2026_11_BAL_CAR",
+          "week": "11",
+          "opponent": "BAL",
+          "appearanceSource": "player_stats",
+          "stats": {
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "pass_tds": 0,
+            "interceptions": 0,
+            "completions": 0,
+            "attempts": 0,
+            "sacks_suffered": 0,
+            "passing_air_yards": 0,
+            "passing_yards_after_catch": 0,
+            "rushing_yards": 0,
+            "rush_attempts": 0,
+            "rushing_tds": 0,
+            "receiving_yards": 0,
+            "receptions": 0,
+            "targets": 0,
+            "receiving_tds": 0,
+            "receiving_air_yards": 0,
+            "receiving_yards_after_catch": 0,
+            "target_share": 0,
+            "air_yards_share": 0,
+            "wopr": 0,
+            "fg_made": 0,
+            "xp_made": 0,
+            "sacks": 0,
+            "tackles_solo": 0,
+            "tackles_assists": 0,
+            "tackles_for_loss": 0,
+            "qb_hits": 0,
+            "forced_fumbles": 0,
+            "defensive_interceptions": 0,
+            "passes_defended": 0,
+            "defensive_tds": 0,
+            "fg_attempts": 0,
+            "xp_attempts": 0,
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "kickoff_returns": 5,
+            "kickoff_return_yards": 141,
+            "special_teams_tds": 0,
+            "defensive_safeties": 0,
+            "anytime_td": 0,
+            "fumble_recoveries": 0,
+            "fumbles_lost": 0,
+            "tackles_combined": 0,
+            "return_yards": 141,
+            "return_attempts": 5,
+            "pass_rush_yards": 0,
+            "rush_rec_yards": 0
+          }
+        },
+        {
+          "game_id": "2026_12_CAR_TB",
+          "week": "12",
+          "opponent": "TB",
+          "appearanceSource": "player_stats",
+          "stats": {
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "pass_tds": 0,
+            "interceptions": 0,
+            "completions": 0,
+            "attempts": 0,
+            "sacks_suffered": 0,
+            "passing_air_yards": 0,
+            "passing_yards_after_catch": 0,
+            "rushing_yards": 0,
+            "rush_attempts": 0,
+            "rushing_tds": 0,
+            "receiving_yards": 0,
+            "receptions": 0,
+            "targets": 0,
+            "receiving_tds": 0,
+            "receiving_air_yards": 0,
+            "receiving_yards_after_catch": 0,
+            "target_share": 0,
+            "air_yards_share": 0,
+            "wopr": 0,
+            "fg_made": 0,
+            "xp_made": 0,
+            "sacks": 0,
+            "tackles_solo": 1,
+            "tackles_assists": 3,
+            "tackles_for_loss": 0,
+            "qb_hits": 0,
+            "forced_fumbles": 0,
+            "defensive_interceptions": 0,
+            "passes_defended": 0,
+            "defensive_tds": 0,
+            "fg_attempts": 0,
+            "xp_attempts": 0,
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "kickoff_returns": 3,
+            "kickoff_return_yards": 72,
+            "special_teams_tds": 0,
+            "defensive_safeties": 0,
+            "anytime_td": 0,
+            "fumble_recoveries": 0,
+            "fumbles_lost": 0,
+            "tackles_combined": 4,
+            "return_yards": 72,
+            "return_attempts": 3,
+            "pass_rush_yards": 0,
+            "rush_rec_yards": 0
+          }
+        },
+        {
+          "game_id": "2026_13_CAR_MIN",
+          "week": "13",
+          "opponent": "MIN",
+          "appearanceSource": "player_stats",
+          "stats": {
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "pass_tds": 0,
+            "interceptions": 0,
+            "completions": 0,
+            "attempts": 0,
+            "sacks_suffered": 0,
+            "passing_air_yards": 0,
+            "passing_yards_after_catch": 0,
+            "rushing_yards": 0,
+            "rush_attempts": 0,
+            "rushing_tds": 0,
+            "receiving_yards": 0,
+            "receptions": 0,
+            "targets": 0,
+            "receiving_tds": 0,
+            "receiving_air_yards": 0,
+            "receiving_yards_after_catch": 0,
+            "target_share": 0,
+            "air_yards_share": 0,
+            "wopr": 0,
+            "fg_made": 0,
+            "xp_made": 0,
+            "sacks": 0,
+            "tackles_solo": 1,
+            "tackles_assists": 1,
+            "tackles_for_loss": 0,
+            "qb_hits": 0,
+            "forced_fumbles": 0,
+            "defensive_interceptions": 0,
+            "passes_defended": 0,
+            "defensive_tds": 0,
+            "fg_attempts": 0,
+            "xp_attempts": 0,
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "kickoff_returns": 0,
+            "kickoff_return_yards": 0,
+            "special_teams_tds": 0,
+            "defensive_safeties": 0,
+            "anytime_td": 0,
+            "fumble_recoveries": 0,
+            "fumbles_lost": 0,
+            "tackles_combined": 2,
+            "return_yards": 0,
+            "return_attempts": 0,
+            "pass_rush_yards": 0,
+            "rush_rec_yards": 0
+          }
+        },
+        {
+          "game_id": "2026_14_NO_CAR",
+          "week": "14",
+          "opponent": "NO",
+          "appearanceSource": "player_stats",
+          "stats": {
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "pass_tds": 0,
+            "interceptions": 0,
+            "completions": 0,
+            "attempts": 0,
+            "sacks_suffered": 0,
+            "passing_air_yards": 0,
+            "passing_yards_after_catch": 0,
+            "rushing_yards": 0,
+            "rush_attempts": 0,
+            "rushing_tds": 0,
+            "receiving_yards": 0,
+            "receptions": 0,
+            "targets": 0,
+            "receiving_tds": 0,
+            "receiving_air_yards": 0,
+            "receiving_yards_after_catch": 0,
+            "target_share": 0,
+            "air_yards_share": 0,
+            "wopr": 0,
+            "fg_made": 0,
+            "xp_made": 0,
+            "sacks": 0,
+            "tackles_solo": 0,
+            "tackles_assists": 0,
+            "tackles_for_loss": 0,
+            "qb_hits": 0,
+            "forced_fumbles": 0,
+            "defensive_interceptions": 0,
+            "passes_defended": 0,
+            "defensive_tds": 0,
+            "fg_attempts": 0,
+            "xp_attempts": 0,
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "kickoff_returns": 1,
+            "kickoff_return_yards": 28,
+            "special_teams_tds": 0,
+            "defensive_safeties": 0,
+            "anytime_td": 0,
+            "fumble_recoveries": 0,
+            "fumbles_lost": 0,
+            "tackles_combined": 0,
+            "return_yards": 28,
+            "return_attempts": 1,
+            "pass_rush_yards": 0,
+            "rush_rec_yards": 0
+          }
+        }
+      ],
+      "tendencies": {
+        "rushing_yards": {
+          "n": 10,
+          "mean": 2.3,
+          "weightedMean": 1.67,
+          "median": 0,
+          "low": 0,
+          "high": 23,
+          "last5": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 0,
+          "last5vsSeason": -1,
+          "trend": "steady",
+          "slope": 0,
+          "roleChange": false,
+          "recentSnapShare": 0,
+          "earlierSnapShare": 0.0225,
+          "vsBuckets": {
+            "top8": {
+              "n": 3,
+              "mean": 7.67
+            },
+            "mid": {
+              "n": 4,
+              "mean": 0
+            },
+            "bot8": {
+              "n": 3,
+              "mean": 0
+            }
+          }
+        },
+        "rush_attempts": {
+          "n": 10,
+          "mean": 0.3,
+          "weightedMean": 0.22,
+          "median": 0,
+          "low": 0,
+          "high": 3,
+          "last5": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 0,
+          "last5vsSeason": -1,
+          "trend": "steady",
+          "slope": 0,
+          "roleChange": false,
+          "recentSnapShare": 0,
+          "earlierSnapShare": 0.0225,
+          "vsBuckets": {
+            "top8": {
+              "n": 3,
+              "mean": 1
+            },
+            "mid": {
+              "n": 4,
+              "mean": 0
+            },
+            "bot8": {
+              "n": 3,
+              "mean": 0
+            }
+          }
+        },
+        "receiving_yards": {
+          "n": 10,
+          "mean": 0,
+          "weightedMean": 0,
+          "median": 0,
+          "low": 0,
+          "high": 0,
+          "last5": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 0,
+          "last5vsSeason": null,
+          "trend": "steady",
+          "slope": 0,
+          "roleChange": false,
+          "recentSnapShare": 0,
+          "earlierSnapShare": 0.0225,
+          "vsBuckets": {
+            "top8": {
+              "n": 5,
+              "mean": 0
+            },
+            "mid": {
+              "n": 1,
+              "mean": 0
+            },
+            "bot8": {
+              "n": 4,
+              "mean": 0
+            }
+          }
+        },
+        "receptions": {
+          "n": 10,
+          "mean": 0,
+          "weightedMean": 0,
+          "median": 0,
+          "low": 0,
+          "high": 0,
+          "last5": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 0,
+          "last5vsSeason": null,
+          "trend": "steady",
+          "slope": 0,
+          "roleChange": false,
+          "recentSnapShare": 0,
+          "earlierSnapShare": 0.0225,
+          "vsBuckets": {
+            "top8": {
+              "n": 2,
+              "mean": 0
+            },
+            "mid": {
+              "n": 6,
+              "mean": 0
+            },
+            "bot8": {
+              "n": 2,
+              "mean": 0
+            }
+          }
+        },
+        "rush_rec_yards": {
+          "n": 10,
+          "mean": 2.3,
+          "weightedMean": 1.67,
+          "median": 0,
+          "low": 0,
+          "high": 23,
+          "last5": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 0,
+          "last5vsSeason": -1,
+          "trend": "steady",
+          "slope": 0,
+          "roleChange": false,
+          "recentSnapShare": 0,
+          "earlierSnapShare": 0.0225,
+          "vsBuckets": {
+            "top8": {
+              "n": 4,
+              "mean": 5.75
+            },
+            "mid": {
+              "n": 3,
+              "mean": 0
+            },
+            "bot8": {
+              "n": 3,
+              "mean": 0
+            }
+          }
+        },
+        "longest_reception": {
+          "n": 10,
+          "mean": 0,
+          "weightedMean": 0,
+          "median": 0,
+          "low": 0,
+          "high": 0,
+          "last5": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "fullGameValues": [
+            0,
+            0,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "last5Mean": 0,
+          "last5vsSeason": null,
+          "trend": "steady",
+          "slope": 0,
+          "roleChange": false,
+          "recentSnapShare": 0,
+          "earlierSnapShare": 0.013,
+          "vsBuckets": {
+            "top8": {
+              "n": 0,
+              "mean": null
+            },
+            "mid": {
+              "n": 0,
+              "mean": null
+            },
+            "bot8": {
+              "n": 0,
+              "mean": null
+            }
+          }
+        },
+        "longest_rush": {
+          "n": 10,
+          "mean": 1.2,
+          "weightedMean": 0.87,
+          "median": 0,
+          "low": 0,
+          "high": 12,
+          "last5": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 0,
+          "last5vsSeason": -1,
+          "trend": "steady",
+          "slope": 0,
+          "roleChange": false,
+          "vsBuckets": {
+            "top8": {
+              "n": 0,
+              "mean": null
+            },
+            "mid": {
+              "n": 0,
+              "mean": null
+            },
+            "bot8": {
+              "n": 0,
+              "mean": null
+            }
+          }
+        }
+      }
+    },
+    "00-0040644": {
+      "position": "RB",
+      "recentGames": [
+        {
+          "game_id": "2026_10_CAR_NO",
+          "week": "10",
+          "opponent": "NO",
+          "appearanceSource": "player_stats",
+          "stats": {
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "pass_tds": 0,
+            "interceptions": 0,
+            "completions": 0,
+            "attempts": 0,
+            "sacks_suffered": 0,
+            "passing_air_yards": 0,
+            "passing_yards_after_catch": 0,
+            "rushing_yards": 1,
+            "rush_attempts": 3,
+            "rushing_tds": 0,
+            "rushing_epa": -1.36332680976922,
+            "receiving_yards": 9,
+            "receptions": 2,
+            "targets": 2,
+            "receiving_tds": 0,
+            "receiving_air_yards": 5,
+            "receiving_yards_after_catch": 4,
+            "receiving_epa": -0.829945093217231,
+            "target_share": 0.0689655172413793,
+            "air_yards_share": 0.0247524752475248,
+            "wopr": 0.120775008535336,
+            "fg_made": 0,
+            "xp_made": 0,
+            "sacks": 0,
+            "tackles_solo": 0,
+            "tackles_assists": 0,
+            "tackles_for_loss": 0,
+            "qb_hits": 0,
+            "forced_fumbles": 0,
+            "defensive_interceptions": 0,
+            "passes_defended": 0,
+            "defensive_tds": 0,
+            "fg_attempts": 0,
+            "xp_attempts": 0,
+            "punt_returns": 3,
+            "punt_return_yards": 43,
+            "kickoff_returns": 0,
+            "kickoff_return_yards": 0,
+            "special_teams_tds": 0,
+            "defensive_safeties": 0,
+            "anytime_td": 0,
+            "fumble_recoveries": 0,
+            "fumbles_lost": 0,
+            "tackles_combined": 0,
+            "return_yards": 43,
+            "return_attempts": 3,
+            "pass_rush_yards": 1,
+            "rush_rec_yards": 10
+          }
+        },
+        {
+          "game_id": "2026_11_BAL_CAR",
+          "week": "11",
+          "opponent": "BAL",
+          "appearanceSource": "player_stats",
+          "stats": {
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "pass_tds": 0,
+            "interceptions": 0,
+            "completions": 0,
+            "attempts": 0,
+            "sacks_suffered": 0,
+            "passing_air_yards": 0,
+            "passing_yards_after_catch": 0,
+            "rushing_yards": 29,
+            "rush_attempts": 6,
+            "rushing_tds": 0,
+            "rushing_epa": -0.353036329973676,
+            "receiving_yards": 7,
+            "receptions": 1,
+            "targets": 1,
+            "receiving_tds": 0,
+            "receiving_air_yards": -3,
+            "receiving_yards_after_catch": 10,
+            "receiving_epa": 0.408830447042579,
+            "target_share": 0.0333333333333333,
+            "air_yards_share": -0.0135746606334842,
+            "wopr": 0.0404977375565611,
+            "fg_made": 0,
+            "xp_made": 0,
+            "sacks": 0,
+            "tackles_solo": 0,
+            "tackles_assists": 0,
+            "tackles_for_loss": 0,
+            "qb_hits": 0,
+            "forced_fumbles": 0,
+            "defensive_interceptions": 0,
+            "passes_defended": 0,
+            "defensive_tds": 0,
+            "fg_attempts": 0,
+            "xp_attempts": 0,
+            "punt_returns": 1,
+            "punt_return_yards": 8,
+            "kickoff_returns": 1,
+            "kickoff_return_yards": 36,
+            "special_teams_tds": 0,
+            "defensive_safeties": 0,
+            "anytime_td": 0,
+            "fumble_recoveries": 0,
+            "fumbles_lost": 0,
+            "tackles_combined": 0,
+            "return_yards": 44,
+            "return_attempts": 2,
+            "pass_rush_yards": 29,
+            "rush_rec_yards": 36
+          }
+        },
+        {
+          "game_id": "2026_12_CAR_TB",
+          "week": "12",
+          "opponent": "TB",
+          "appearanceSource": "player_stats",
+          "stats": {
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "pass_tds": 0,
+            "interceptions": 0,
+            "completions": 0,
+            "attempts": 0,
+            "sacks_suffered": 0,
+            "passing_air_yards": 0,
+            "passing_yards_after_catch": 0,
+            "rushing_yards": -3,
+            "rush_attempts": 2,
+            "rushing_tds": 0,
+            "rushing_epa": -1.14281860585678,
+            "receiving_yards": 0,
+            "receptions": 0,
+            "targets": 0,
+            "receiving_tds": 0,
+            "receiving_air_yards": 0,
+            "receiving_yards_after_catch": 0,
+            "target_share": 0,
+            "air_yards_share": 0,
+            "wopr": 0,
+            "fg_made": 0,
+            "xp_made": 0,
+            "sacks": 0,
+            "tackles_solo": 0,
+            "tackles_assists": 0,
+            "tackles_for_loss": 0,
+            "qb_hits": 0,
+            "forced_fumbles": 0,
+            "defensive_interceptions": 0,
+            "passes_defended": 0,
+            "defensive_tds": 0,
+            "fg_attempts": 0,
+            "xp_attempts": 0,
+            "punt_returns": 3,
+            "punt_return_yards": 11,
+            "kickoff_returns": 1,
+            "kickoff_return_yards": 28,
+            "special_teams_tds": 0,
+            "defensive_safeties": 0,
+            "anytime_td": 0,
+            "fumble_recoveries": 0,
+            "fumbles_lost": 0,
+            "tackles_combined": 0,
+            "return_yards": 39,
+            "return_attempts": 4,
+            "pass_rush_yards": -3,
+            "rush_rec_yards": -3
+          }
+        },
+        {
+          "game_id": "2026_13_CAR_MIN",
+          "week": "13",
+          "opponent": "MIN",
+          "appearanceSource": "player_stats",
+          "stats": {
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "pass_tds": 0,
+            "interceptions": 0,
+            "completions": 0,
+            "attempts": 0,
+            "sacks_suffered": 0,
+            "passing_air_yards": 0,
+            "passing_yards_after_catch": 0,
+            "rushing_yards": 0,
+            "rush_attempts": 0,
+            "rushing_tds": 0,
+            "receiving_yards": 0,
+            "receptions": 0,
+            "targets": 0,
+            "receiving_tds": 0,
+            "receiving_air_yards": 0,
+            "receiving_yards_after_catch": 0,
+            "target_share": 0,
+            "air_yards_share": 0,
+            "wopr": 0,
+            "fg_made": 0,
+            "xp_made": 0,
+            "sacks": 0,
+            "tackles_solo": 0,
+            "tackles_assists": 0,
+            "tackles_for_loss": 0,
+            "qb_hits": 0,
+            "forced_fumbles": 0,
+            "defensive_interceptions": 0,
+            "passes_defended": 0,
+            "defensive_tds": 0,
+            "fg_attempts": 0,
+            "xp_attempts": 0,
+            "punt_returns": 0,
+            "punt_return_yards": 0,
+            "kickoff_returns": 6,
+            "kickoff_return_yards": 164,
+            "special_teams_tds": 0,
+            "defensive_safeties": 0,
+            "anytime_td": 0,
+            "fumble_recoveries": 0,
+            "fumbles_lost": 0,
+            "tackles_combined": 0,
+            "return_yards": 164,
+            "return_attempts": 6,
+            "pass_rush_yards": 0,
+            "rush_rec_yards": 0
+          }
+        },
+        {
+          "game_id": "2026_14_NO_CAR",
+          "week": "14",
+          "opponent": "NO",
+          "appearanceSource": "player_stats",
+          "stats": {
+            "passing_yards": 0,
+            "passing_tds": 0,
+            "pass_tds": 0,
+            "interceptions": 0,
+            "completions": 0,
+            "attempts": 0,
+            "sacks_suffered": 0,
+            "passing_air_yards": 0,
+            "passing_yards_after_catch": 0,
+            "rushing_yards": 0,
+            "rush_attempts": 0,
+            "rushing_tds": 0,
+            "receiving_yards": 0,
+            "receptions": 0,
+            "targets": 0,
+            "receiving_tds": 0,
+            "receiving_air_yards": 0,
+            "receiving_yards_after_catch": 0,
+            "target_share": 0,
+            "air_yards_share": 0,
+            "wopr": 0,
+            "fg_made": 0,
+            "xp_made": 0,
+            "sacks": 0,
+            "tackles_solo": 0,
+            "tackles_assists": 0,
+            "tackles_for_loss": 0,
+            "qb_hits": 0,
+            "forced_fumbles": 0,
+            "defensive_interceptions": 0,
+            "passes_defended": 0,
+            "defensive_tds": 0,
+            "fg_attempts": 0,
+            "xp_attempts": 0,
+            "punt_returns": 2,
+            "punt_return_yards": 8,
+            "kickoff_returns": 5,
+            "kickoff_return_yards": 109,
+            "special_teams_tds": 0,
+            "defensive_safeties": 0,
+            "anytime_td": 0,
+            "fumble_recoveries": 0,
+            "fumbles_lost": 0,
+            "tackles_combined": 0,
+            "return_yards": 117,
+            "return_attempts": 7,
+            "pass_rush_yards": 0,
+            "rush_rec_yards": 0
+          }
+        }
+      ],
+      "tendencies": {
+        "rushing_yards": {
+          "n": 9,
+          "mean": 4.67,
+          "weightedMean": 4.45,
+          "median": 1,
+          "low": -3,
+          "high": 29,
+          "last5": [
+            1,
+            29,
+            -3,
+            0,
+            0
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 5.4,
+          "last5vsSeason": 0.157,
+          "trend": "down",
+          "slope": -3.1,
+          "roleChange": false,
+          "recentSnapShare": 0.03333333333333333,
+          "earlierSnapShare": 0.13833333333333334,
+          "vsBuckets": {
+            "top8": {
+              "n": 2,
+              "mean": 2.5
+            },
+            "mid": {
+              "n": 3,
+              "mean": 12
+            },
+            "bot8": {
+              "n": 4,
+              "mean": 0.25
+            }
+          }
+        },
+        "rush_attempts": {
+          "n": 9,
+          "mean": 2.33,
+          "weightedMean": 2.09,
+          "median": 2,
+          "low": 0,
+          "high": 6,
+          "last5": [
+            3,
+            6,
+            2,
+            0,
+            0
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 2.2,
+          "last5vsSeason": -0.057,
+          "trend": "down",
+          "slope": -1.2,
+          "roleChange": false,
+          "recentSnapShare": 0.03333333333333333,
+          "earlierSnapShare": 0.13833333333333334,
+          "vsBuckets": {
+            "top8": {
+              "n": 2,
+              "mean": 4
+            },
+            "mid": {
+              "n": 3,
+              "mean": 2.67
+            },
+            "bot8": {
+              "n": 4,
+              "mean": 1.25
+            }
+          }
+        },
+        "receiving_yards": {
+          "n": 9,
+          "mean": 3.67,
+          "weightedMean": 3.07,
+          "median": 0,
+          "low": 0,
+          "high": 17,
+          "last5": [
+            9,
+            7,
+            0,
+            0,
+            0
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 3.2,
+          "last5vsSeason": -0.127,
+          "trend": "down",
+          "slope": -2.5,
+          "roleChange": false,
+          "recentSnapShare": 0.03333333333333333,
+          "earlierSnapShare": 0.13833333333333334,
+          "vsBuckets": {
+            "top8": {
+              "n": 5,
+              "mean": 4.8
+            },
+            "mid": {
+              "n": 1,
+              "mean": 0
+            },
+            "bot8": {
+              "n": 3,
+              "mean": 3
+            }
+          }
+        },
+        "receptions": {
+          "n": 9,
+          "mean": 0.56,
+          "weightedMean": 0.48,
+          "median": 0,
+          "low": 0,
+          "high": 2,
+          "last5": [
+            2,
+            1,
+            0,
+            0,
+            0
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 0.6,
+          "last5vsSeason": 0.08,
+          "trend": "down",
+          "slope": -0.5,
+          "roleChange": false,
+          "recentSnapShare": 0.03333333333333333,
+          "earlierSnapShare": 0.13833333333333334,
+          "vsBuckets": {
+            "top8": {
+              "n": 2,
+              "mean": 0
+            },
+            "mid": {
+              "n": 6,
+              "mean": 0.83
+            },
+            "bot8": {
+              "n": 1,
+              "mean": 0
+            }
+          }
+        },
+        "rush_rec_yards": {
+          "n": 9,
+          "mean": 8.33,
+          "weightedMean": 7.52,
+          "median": 1,
+          "low": -3,
+          "high": 36,
+          "last5": [
+            10,
+            36,
+            -3,
+            0,
+            0
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 8.6,
+          "last5vsSeason": 0.032,
+          "trend": "down",
+          "slope": -5.6,
+          "roleChange": false,
+          "recentSnapShare": 0.03333333333333333,
+          "earlierSnapShare": 0.13833333333333334,
+          "vsBuckets": {
+            "top8": {
+              "n": 3,
+              "mean": 19.33
+            },
+            "mid": {
+              "n": 3,
+              "mean": 2
+            },
+            "bot8": {
+              "n": 3,
+              "mean": 3.67
+            }
+          }
+        },
+        "longest_reception": {
+          "n": 9,
+          "mean": 2.44,
+          "weightedMean": 2.15,
+          "median": 0,
+          "low": 0,
+          "high": 9,
+          "last5": [
+            6,
+            7,
+            0,
+            0,
+            0
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "fullGameValues": [
+            0,
+            9,
+            0,
+            0,
+            6,
+            7,
+            0,
+            0,
+            0
+          ],
+          "last5Mean": 2.6,
+          "last5vsSeason": 0.064,
+          "trend": "down",
+          "slope": -1.9,
+          "roleChange": false,
+          "recentSnapShare": 0.033,
+          "earlierSnapShare": 0.09,
+          "vsBuckets": {
+            "top8": {
+              "n": 0,
+              "mean": null
+            },
+            "mid": {
+              "n": 0,
+              "mean": null
+            },
+            "bot8": {
+              "n": 0,
+              "mean": null
+            }
+          }
+        },
+        "longest_rush": {
+          "n": 9,
+          "mean": 3.67,
+          "weightedMean": 3.59,
+          "median": 1,
+          "low": -1,
+          "high": 19,
+          "last5": [
+            3,
+            19,
+            1,
+            0,
+            0
+          ],
+          "last5N": 5,
+          "last5AppearanceN": 5,
+          "last5Complete": true,
+          "last5Mean": 4.6,
+          "last5vsSeason": 0.255,
+          "trend": "down",
+          "slope": -2.5,
+          "roleChange": false,
+          "vsBuckets": {
+            "top8": {
+              "n": 0,
+              "mean": null
+            },
+            "mid": {
+              "n": 0,
+              "mean": null
+            },
+            "bot8": {
+              "n": 0,
+              "mean": null
+            }
+          }
+        }
+      }
+    }
+  },
+  "windows": {
+    "CIN": {
+      "teamBackfield": [
+        {
+          "gameId": "2026_10_PIT_CIN",
+          "week": 10,
+          "team": "CIN",
+          "rows": [
+            {
+              "playerId": "00-0033526",
+              "player": "Samaje Perine",
+              "position": "RB",
+              "team": "CIN",
+              "carries": 6,
+              "rushing_yards": 14,
+              "receptions": 4,
+              "receiving_yards": 25,
+              "targets": 4
+            },
+            {
+              "playerId": "00-0038597",
+              "player": "Chase Brown",
+              "position": "RB",
+              "team": "CIN",
+              "carries": 10,
+              "rushing_yards": 44,
+              "receptions": 8,
+              "receiving_yards": 39,
+              "targets": 9
+            },
+            {
+              "playerId": "00-0040208",
+              "player": "Tahj Brooks",
+              "position": "RB",
+              "team": "CIN",
+              "carries": 3,
+              "rushing_yards": 12,
+              "receptions": 0,
+              "receiving_yards": 0,
+              "targets": 0
+            }
+          ],
+          "totals": {
+            "carries": 19,
+            "rushing_yards": 70,
+            "receptions": 12,
+            "receiving_yards": 64,
+            "targets": 13
+          }
+        },
+        {
+          "gameId": "2026_11_CIN_WAS",
+          "week": 11,
+          "team": "CIN",
+          "rows": [
+            {
+              "playerId": "00-0033526",
+              "player": "Samaje Perine",
+              "position": "RB",
+              "team": "CIN",
+              "carries": 6,
+              "rushing_yards": 26,
+              "receptions": 4,
+              "receiving_yards": 71,
+              "targets": 4
+            },
+            {
+              "playerId": "00-0038597",
+              "player": "Chase Brown",
+              "position": "RB",
+              "team": "CIN",
+              "carries": 6,
+              "rushing_yards": 6,
+              "receptions": 5,
+              "receiving_yards": 30,
+              "targets": 8
+            },
+            {
+              "playerId": "00-0040208",
+              "player": "Tahj Brooks",
+              "position": "RB",
+              "team": "CIN",
+              "carries": 0,
+              "rushing_yards": 0,
+              "receptions": 0,
+              "receiving_yards": 0,
+              "targets": 0
+            }
+          ],
+          "totals": {
+            "carries": 12,
+            "rushing_yards": 32,
+            "receptions": 9,
+            "receiving_yards": 101,
+            "targets": 12
+          }
+        },
+        {
+          "gameId": "2026_12_NO_CIN",
+          "week": 12,
+          "team": "CIN",
+          "rows": [
+            {
+              "playerId": "00-0033526",
+              "player": "Samaje Perine",
+              "position": "RB",
+              "team": "CIN",
+              "carries": 14,
+              "rushing_yards": 64,
+              "receptions": 0,
+              "receiving_yards": 0,
+              "targets": 0
+            },
+            {
+              "playerId": "00-0038597",
+              "player": "Chase Brown",
+              "position": "RB",
+              "team": "CIN",
+              "carries": 12,
+              "rushing_yards": 27,
+              "receptions": 1,
+              "receiving_yards": 3,
+              "targets": 2
+            },
+            {
+              "playerId": "00-0040208",
+              "player": "Tahj Brooks",
+              "position": "RB",
+              "team": "CIN",
+              "carries": 0,
+              "rushing_yards": 0,
+              "receptions": 0,
+              "receiving_yards": 0,
+              "targets": 0
+            }
+          ],
+          "totals": {
+            "carries": 26,
+            "rushing_yards": 91,
+            "receptions": 1,
+            "receiving_yards": 3,
+            "targets": 2
+          }
+        },
+        {
+          "gameId": "2026_13_CIN_CLE",
+          "week": 13,
+          "team": "CIN",
+          "rows": [
+            {
+              "playerId": "00-0033526",
+              "player": "Samaje Perine",
+              "position": "RB",
+              "team": "CIN",
+              "carries": 7,
+              "rushing_yards": 17,
+              "receptions": 0,
+              "receiving_yards": 0,
+              "targets": 0
+            },
+            {
+              "playerId": "00-0038597",
+              "player": "Chase Brown",
+              "position": "RB",
+              "team": "CIN",
+              "carries": 4,
+              "rushing_yards": 26,
+              "receptions": 4,
+              "receiving_yards": 37,
+              "targets": 5
+            },
+            {
+              "playerId": "00-0040208",
+              "player": "Tahj Brooks",
+              "position": "RB",
+              "team": "CIN",
+              "carries": 5,
+              "rushing_yards": 18,
+              "receptions": 0,
+              "receiving_yards": 0,
+              "targets": 0
+            }
+          ],
+          "totals": {
+            "carries": 16,
+            "rushing_yards": 61,
+            "receptions": 4,
+            "receiving_yards": 37,
+            "targets": 5
+          }
+        },
+        {
+          "gameId": "2026_14_KC_CIN",
+          "week": 14,
+          "team": "CIN",
+          "rows": [
+            {
+              "playerId": "00-0033526",
+              "player": "Samaje Perine",
+              "position": "RB",
+              "team": "CIN",
+              "carries": 6,
+              "rushing_yards": 14,
+              "receptions": 1,
+              "receiving_yards": 7,
+              "targets": 1
+            },
+            {
+              "playerId": "00-0038597",
+              "player": "Chase Brown",
+              "position": "RB",
+              "team": "CIN",
+              "carries": 17,
+              "rushing_yards": 80,
+              "receptions": 4,
+              "receiving_yards": 30,
+              "targets": 5
+            },
+            {
+              "playerId": "00-0040208",
+              "player": "Tahj Brooks",
+              "position": "RB",
+              "team": "CIN",
+              "carries": 0,
+              "rushing_yards": 0,
+              "receptions": 0,
+              "receiving_yards": 0,
+              "targets": 0
+            }
+          ],
+          "totals": {
+            "carries": 23,
+            "rushing_yards": 94,
+            "receptions": 5,
+            "receiving_yards": 37,
+            "targets": 6
+          }
+        }
+      ],
+      "opposingBackfields": [
+        {
+          "gameId": "2026_10_PIT_CIN",
+          "week": 10,
+          "team": "PIT",
+          "rows": [
+            {
+              "playerId": "00-0035594",
+              "player": "Travis Homer",
+              "position": "RB",
+              "team": "PIT",
+              "carries": 1,
+              "rushing_yards": 0,
+              "receptions": 0,
+              "receiving_yards": 0,
+              "targets": 0
+            },
+            {
+              "playerId": "00-0036139",
+              "player": "Rico Dowdle",
+              "position": "RB",
+              "team": "PIT",
+              "carries": 5,
+              "rushing_yards": 26,
+              "receptions": 2,
+              "receiving_yards": 8,
+              "targets": 2
+            },
+            {
+              "playerId": "00-0037228",
+              "player": "Jaylen Warren",
+              "position": "RB",
+              "team": "PIT",
+              "carries": 7,
+              "rushing_yards": 15,
+              "receptions": 5,
+              "receiving_yards": 26,
+              "targets": 6
+            },
+            {
+              "playerId": "00-0038409",
+              "player": "Lew Nichols III",
+              "position": "RB",
+              "team": "PIT",
+              "carries": 6,
+              "rushing_yards": 43,
+              "receptions": 1,
+              "receiving_yards": 2,
+              "targets": 1
+            }
+          ],
+          "totals": {
+            "carries": 19,
+            "rushing_yards": 84,
+            "receptions": 8,
+            "receiving_yards": 36,
+            "targets": 9
+          }
+        },
+        {
+          "gameId": "2026_11_CIN_WAS",
+          "week": 11,
+          "team": "WAS",
+          "rows": [
+            {
+              "playerId": "00-0033699",
+              "player": "Austin Ekeler",
+              "position": "RB",
+              "team": "WAS",
+              "carries": 7,
+              "rushing_yards": 41,
+              "receptions": 2,
+              "receiving_yards": 3,
+              "targets": 3
+            },
+            {
+              "playerId": "00-0037256",
+              "player": "Rachaad White",
+              "position": "RB",
+              "team": "WAS",
+              "carries": 0,
+              "rushing_yards": 0,
+              "receptions": 0,
+              "receiving_yards": 0,
+              "targets": 0
+            },
+            {
+              "playerId": "00-0040242",
+              "player": "Jacory Croskey-Merritt",
+              "position": "RB",
+              "team": "WAS",
+              "carries": 13,
+              "rushing_yards": 54,
+              "receptions": 2,
+              "receiving_yards": 23,
+              "targets": 3
+            }
+          ],
+          "totals": {
+            "carries": 20,
+            "rushing_yards": 95,
+            "receptions": 4,
+            "receiving_yards": 26,
+            "targets": 6
+          }
+        },
+        {
+          "gameId": "2026_12_NO_CIN",
+          "week": 12,
+          "team": "NO",
+          "rows": [
+            {
+              "playerId": "00-0033906",
+              "player": "Alvin Kamara",
+              "position": "RB",
+              "team": "NO",
+              "carries": 0,
+              "rushing_yards": 0,
+              "receptions": 1,
+              "receiving_yards": 13,
+              "targets": 2
+            },
+            {
+              "playerId": "00-0036973",
+              "player": "Travis Etienne",
+              "position": "RB",
+              "team": "NO",
+              "carries": 15,
+              "rushing_yards": 47,
+              "receptions": 5,
+              "receiving_yards": 22,
+              "targets": 5
+            },
+            {
+              "playerId": "00-0039373",
+              "player": "Audric Estime",
+              "position": "RB",
+              "team": "NO",
+              "carries": 6,
+              "rushing_yards": 21,
+              "receptions": 0,
+              "receiving_yards": 0,
+              "targets": 0
+            }
+          ],
+          "totals": {
+            "carries": 21,
+            "rushing_yards": 68,
+            "receptions": 6,
+            "receiving_yards": 35,
+            "targets": 7
+          }
+        },
+        {
+          "gameId": "2026_13_CIN_CLE",
+          "week": 13,
+          "team": "CLE",
+          "rows": [
+            {
+              "playerId": "00-0040162",
+              "player": "Dylan Sampson",
+              "position": "RB",
+              "team": "CLE",
+              "carries": 4,
+              "rushing_yards": 25,
+              "receptions": 1,
+              "receiving_yards": 6,
+              "targets": 2
+            },
+            {
+              "playerId": "00-0040466",
+              "player": "Raheim Sanders",
+              "position": "RB",
+              "team": "CLE",
+              "carries": 4,
+              "rushing_yards": 13,
+              "receptions": 0,
+              "receiving_yards": 0,
+              "targets": 0
+            },
+            {
+              "playerId": "00-0040784",
+              "player": "Quinshon Judkins",
+              "position": "RB",
+              "team": "CLE",
+              "carries": 12,
+              "rushing_yards": 57,
+              "receptions": 2,
+              "receiving_yards": 27,
+              "targets": 3
+            }
+          ],
+          "totals": {
+            "carries": 20,
+            "rushing_yards": 95,
+            "receptions": 3,
+            "receiving_yards": 33,
+            "targets": 5
+          }
+        },
+        {
+          "gameId": "2026_14_KC_CIN",
+          "week": 14,
+          "team": "KC",
+          "rows": [
+            {
+              "playerId": "00-0038134",
+              "player": "Kenneth Walker III",
+              "position": "RB",
+              "team": "KC",
+              "carries": 19,
+              "rushing_yards": 59,
+              "receptions": 3,
+              "receiving_yards": 16,
+              "targets": 4
+            },
+            {
+              "playerId": "00-0040959",
+              "player": "Jaydn Ott",
+              "position": "RB",
+              "team": "KC",
+              "carries": 0,
+              "rushing_yards": 0,
+              "receptions": 0,
+              "receiving_yards": 0,
+              "targets": 0
+            },
+            {
+              "playerId": "00-0041013",
+              "player": "Emmett Johnson",
+              "position": "RB",
+              "team": "KC",
+              "carries": 1,
+              "rushing_yards": 4,
+              "receptions": 0,
+              "receiving_yards": 0,
+              "targets": 0
+            }
+          ],
+          "totals": {
+            "carries": 20,
+            "rushing_yards": 63,
+            "receptions": 3,
+            "receiving_yards": 16,
+            "targets": 4
+          }
+        }
+      ]
+    },
+    "CAR": {
+      "teamBackfield": [
+        {
+          "gameId": "2026_10_CAR_NO",
+          "week": 10,
+          "team": "CAR",
+          "rows": [
+            {
+              "playerId": "00-0036555",
+              "player": "Chuba Hubbard",
+              "position": "RB",
+              "team": "CAR",
+              "carries": 27,
+              "rushing_yards": 92,
+              "receptions": 5,
+              "receiving_yards": 80,
+              "targets": 5
+            },
+            {
+              "playerId": "00-0040394",
+              "player": "Anthony Tyus III",
+              "position": "RB",
+              "team": "CAR",
+              "carries": 0,
+              "rushing_yards": 0,
+              "receptions": 0,
+              "receiving_yards": 0,
+              "targets": 0
+            },
+            {
+              "playerId": "00-0040644",
+              "player": "Trevor Etienne",
+              "position": "RB",
+              "team": "CAR",
+              "carries": 3,
+              "rushing_yards": 1,
+              "receptions": 2,
+              "receiving_yards": 9,
+              "targets": 2
+            }
+          ],
+          "totals": {
+            "carries": 30,
+            "rushing_yards": 93,
+            "receptions": 7,
+            "receiving_yards": 89,
+            "targets": 7
+          }
+        },
+        {
+          "gameId": "2026_11_BAL_CAR",
+          "week": 11,
+          "team": "CAR",
+          "rows": [
+            {
+              "playerId": "00-0036555",
+              "player": "Chuba Hubbard",
+              "position": "RB",
+              "team": "CAR",
+              "carries": 27,
+              "rushing_yards": 120,
+              "receptions": 0,
+              "receiving_yards": 0,
+              "targets": 0
+            },
+            {
+              "playerId": "00-0040394",
+              "player": "Anthony Tyus III",
+              "position": "RB",
+              "team": "CAR",
+              "carries": 0,
+              "rushing_yards": 0,
+              "receptions": 0,
+              "receiving_yards": 0,
+              "targets": 0
+            },
+            {
+              "playerId": "00-0040644",
+              "player": "Trevor Etienne",
+              "position": "RB",
+              "team": "CAR",
+              "carries": 6,
+              "rushing_yards": 29,
+              "receptions": 1,
+              "receiving_yards": 7,
+              "targets": 1
+            }
+          ],
+          "totals": {
+            "carries": 33,
+            "rushing_yards": 149,
+            "receptions": 1,
+            "receiving_yards": 7,
+            "targets": 1
+          }
+        },
+        {
+          "gameId": "2026_12_CAR_TB",
+          "week": 12,
+          "team": "CAR",
+          "rows": [
+            {
+              "playerId": "00-0036555",
+              "player": "Chuba Hubbard",
+              "position": "RB",
+              "team": "CAR",
+              "carries": 25,
+              "rushing_yards": 198,
+              "receptions": 4,
+              "receiving_yards": 22,
+              "targets": 5
+            },
+            {
+              "playerId": "00-0040394",
+              "player": "Anthony Tyus III",
+              "position": "RB",
+              "team": "CAR",
+              "carries": 0,
+              "rushing_yards": 0,
+              "receptions": 0,
+              "receiving_yards": 0,
+              "targets": 0
+            },
+            {
+              "playerId": "00-0040644",
+              "player": "Trevor Etienne",
+              "position": "RB",
+              "team": "CAR",
+              "carries": 2,
+              "rushing_yards": -3,
+              "receptions": 0,
+              "receiving_yards": 0,
+              "targets": 0
+            }
+          ],
+          "totals": {
+            "carries": 27,
+            "rushing_yards": 195,
+            "receptions": 4,
+            "receiving_yards": 22,
+            "targets": 5
+          }
+        },
+        {
+          "gameId": "2026_13_CAR_MIN",
+          "week": 13,
+          "team": "CAR",
+          "rows": [
+            {
+              "playerId": "00-0036555",
+              "player": "Chuba Hubbard",
+              "position": "RB",
+              "team": "CAR",
+              "carries": 11,
+              "rushing_yards": 51,
+              "receptions": 4,
+              "receiving_yards": 41,
+              "targets": 6
+            },
+            {
+              "playerId": "00-0039344",
+              "player": "Jonathon Brooks",
+              "position": "RB",
+              "team": "CAR",
+              "carries": 2,
+              "rushing_yards": 4,
+              "receptions": 2,
+              "receiving_yards": 4,
+              "targets": 2
+            },
+            {
+              "playerId": "00-0040394",
+              "player": "Anthony Tyus III",
+              "position": "RB",
+              "team": "CAR",
+              "carries": 0,
+              "rushing_yards": 0,
+              "receptions": 0,
+              "receiving_yards": 0,
+              "targets": 0
+            },
+            {
+              "playerId": "00-0040644",
+              "player": "Trevor Etienne",
+              "position": "RB",
+              "team": "CAR",
+              "carries": 0,
+              "rushing_yards": 0,
+              "receptions": 0,
+              "receiving_yards": 0,
+              "targets": 0
+            }
+          ],
+          "totals": {
+            "carries": 13,
+            "rushing_yards": 55,
+            "receptions": 6,
+            "receiving_yards": 45,
+            "targets": 8
+          }
+        },
+        {
+          "gameId": "2026_14_NO_CAR",
+          "week": 14,
+          "team": "CAR",
+          "rows": [
+            {
+              "playerId": "00-0036555",
+              "player": "Chuba Hubbard",
+              "position": "RB",
+              "team": "CAR",
+              "carries": 31,
+              "rushing_yards": 174,
+              "receptions": 2,
+              "receiving_yards": 21,
+              "targets": 2
+            },
+            {
+              "playerId": "00-0039344",
+              "player": "Jonathon Brooks",
+              "position": "RB",
+              "team": "CAR",
+              "carries": 8,
+              "rushing_yards": 35,
+              "receptions": 2,
+              "receiving_yards": 34,
+              "targets": 2
+            },
+            {
+              "playerId": "00-0040394",
+              "player": "Anthony Tyus III",
+              "position": "RB",
+              "team": "CAR",
+              "carries": 0,
+              "rushing_yards": 0,
+              "receptions": 0,
+              "receiving_yards": 0,
+              "targets": 0
+            },
+            {
+              "playerId": "00-0040644",
+              "player": "Trevor Etienne",
+              "position": "RB",
+              "team": "CAR",
+              "carries": 0,
+              "rushing_yards": 0,
+              "receptions": 0,
+              "receiving_yards": 0,
+              "targets": 0
+            }
+          ],
+          "totals": {
+            "carries": 39,
+            "rushing_yards": 209,
+            "receptions": 4,
+            "receiving_yards": 55,
+            "targets": 4
+          }
+        }
+      ],
+      "opposingBackfields": [
+        {
+          "gameId": "2026_10_CAR_NO",
+          "week": 10,
+          "team": "NO",
+          "rows": [
+            {
+              "playerId": "00-0033906",
+              "player": "Alvin Kamara",
+              "position": "RB",
+              "team": "NO",
+              "carries": 2,
+              "rushing_yards": 4,
+              "receptions": 3,
+              "receiving_yards": 10,
+              "targets": 4
+            },
+            {
+              "playerId": "00-0036973",
+              "player": "Travis Etienne",
+              "position": "RB",
+              "team": "NO",
+              "carries": 8,
+              "rushing_yards": 14,
+              "receptions": 3,
+              "receiving_yards": 20,
+              "targets": 5
+            },
+            {
+              "playerId": "00-0039373",
+              "player": "Audric Estime",
+              "position": "RB",
+              "team": "NO",
+              "carries": 7,
+              "rushing_yards": 6,
+              "receptions": 1,
+              "receiving_yards": 5,
+              "targets": 1
+            }
+          ],
+          "totals": {
+            "carries": 17,
+            "rushing_yards": 24,
+            "receptions": 7,
+            "receiving_yards": 35,
+            "targets": 10
+          }
+        },
+        {
+          "gameId": "2026_11_BAL_CAR",
+          "week": 11,
+          "team": "BAL",
+          "rows": [
+            {
+              "playerId": "00-0032764",
+              "player": "Derrick Henry",
+              "position": "RB",
+              "team": "BAL",
+              "carries": 13,
+              "rushing_yards": 94,
+              "receptions": 4,
+              "receiving_yards": 17,
+              "targets": 5
+            },
+            {
+              "playerId": "00-0034975",
+              "player": "Justice Hill",
+              "position": "RB",
+              "team": "BAL",
+              "carries": 6,
+              "rushing_yards": 69,
+              "receptions": 4,
+              "receiving_yards": 27,
+              "targets": 5
+            }
+          ],
+          "totals": {
+            "carries": 19,
+            "rushing_yards": 163,
+            "receptions": 8,
+            "receiving_yards": 44,
+            "targets": 10
+          }
+        },
+        {
+          "gameId": "2026_12_CAR_TB",
+          "week": 12,
+          "team": "TB",
+          "rows": [
+            {
+              "playerId": "00-0036919",
+              "player": "Kenny Gainwell",
+              "position": "RB",
+              "team": "TB",
+              "carries": 0,
+              "rushing_yards": 0,
+              "receptions": 4,
+              "receiving_yards": 23,
+              "targets": 4
+            },
+            {
+              "playerId": "00-0038951",
+              "player": "Sean Tucker",
+              "position": "RB",
+              "team": "TB",
+              "carries": 0,
+              "rushing_yards": 0,
+              "receptions": 1,
+              "receiving_yards": 9,
+              "targets": 1
+            },
+            {
+              "playerId": "00-0039361",
+              "player": "Bucky Irving",
+              "position": "RB",
+              "team": "TB",
+              "carries": 15,
+              "rushing_yards": 144,
+              "receptions": 2,
+              "receiving_yards": 13,
+              "targets": 2
+            }
+          ],
+          "totals": {
+            "carries": 15,
+            "rushing_yards": 144,
+            "receptions": 7,
+            "receiving_yards": 45,
+            "targets": 7
+          }
+        },
+        {
+          "gameId": "2026_13_CAR_MIN",
+          "week": 13,
+          "team": "MIN",
+          "rows": [
+            {
+              "playerId": "00-0033293",
+              "player": "Aaron Jones",
+              "position": "RB",
+              "team": "MIN",
+              "carries": 11,
+              "rushing_yards": 56,
+              "receptions": 2,
+              "receiving_yards": 32,
+              "targets": 3
+            },
+            {
+              "playerId": "00-0036425",
+              "player": "DeeJay Dallas",
+              "position": "RB",
+              "team": "MIN",
+              "carries": 0,
+              "rushing_yards": 0,
+              "receptions": 1,
+              "receiving_yards": 9,
+              "targets": 1
+            },
+            {
+              "playerId": "00-0037525",
+              "player": "Jordan Mason",
+              "position": "RB",
+              "team": "MIN",
+              "carries": 14,
+              "rushing_yards": 55,
+              "receptions": 0,
+              "receiving_yards": 0,
+              "targets": 2
+            }
+          ],
+          "totals": {
+            "carries": 25,
+            "rushing_yards": 111,
+            "receptions": 3,
+            "receiving_yards": 41,
+            "targets": 6
+          }
+        },
+        {
+          "gameId": "2026_14_NO_CAR",
+          "week": 14,
+          "team": "NO",
+          "rows": [
+            {
+              "playerId": "00-0033906",
+              "player": "Alvin Kamara",
+              "position": "RB",
+              "team": "NO",
+              "carries": 0,
+              "rushing_yards": 0,
+              "receptions": 1,
+              "receiving_yards": 5,
+              "targets": 1
+            },
+            {
+              "playerId": "00-0036973",
+              "player": "Travis Etienne",
+              "position": "RB",
+              "team": "NO",
+              "carries": 10,
+              "rushing_yards": 22,
+              "receptions": 3,
+              "receiving_yards": 37,
+              "targets": 3
+            },
+            {
+              "playerId": "00-0039373",
+              "player": "Audric Estime",
+              "position": "RB",
+              "team": "NO",
+              "carries": 4,
+              "rushing_yards": 8,
+              "receptions": 0,
+              "receiving_yards": 0,
+              "targets": 0
+            }
+          ],
+          "totals": {
+            "carries": 14,
+            "rushing_yards": 30,
+            "receptions": 4,
+            "receiving_yards": 42,
+            "targets": 4
+          }
+        }
+      ]
+    }
+  },
+  "actualRows": [
+    {
+      "playerId": "00-0033526",
+      "player": "Samaje Perine",
+      "position": "RB",
+      "team": "CIN",
+      "carries": 3,
+      "rushing_yards": 5,
+      "receptions": 2,
+      "receiving_yards": 11,
+      "targets": 2
+    },
+    {
+      "playerId": "00-0036555",
+      "player": "Chuba Hubbard",
+      "position": "RB",
+      "team": "CAR",
+      "carries": 19,
+      "rushing_yards": 100,
+      "receptions": 3,
+      "receiving_yards": 10,
+      "targets": 5
+    },
+    {
+      "playerId": "00-0038597",
+      "player": "Chase Brown",
+      "position": "RB",
+      "team": "CIN",
+      "carries": 13,
+      "rushing_yards": 88,
+      "receptions": 2,
+      "receiving_yards": 3,
+      "targets": 3
+    },
+    {
+      "playerId": "00-0039344",
+      "player": "Jonathon Brooks",
+      "position": "RB",
+      "team": "CAR",
+      "carries": 10,
+      "rushing_yards": 45,
+      "receptions": 0,
+      "receiving_yards": 0,
+      "targets": 0
+    },
+    {
+      "playerId": "00-0040208",
+      "player": "Tahj Brooks",
+      "position": "RB",
+      "team": "CIN",
+      "carries": 2,
+      "rushing_yards": 3,
+      "receptions": 0,
+      "receiving_yards": 0,
+      "targets": 0
+    },
+    {
+      "playerId": "00-0040394",
+      "player": "Anthony Tyus III",
+      "position": "RB",
+      "team": "CAR",
+      "carries": 0,
+      "rushing_yards": 0,
+      "receptions": 0,
+      "receiving_yards": 0,
+      "targets": 0
+    },
+    {
+      "playerId": "00-0040644",
+      "player": "Trevor Etienne",
+      "position": "RB",
+      "team": "CAR",
+      "carries": 1,
+      "rushing_yards": 1,
+      "receptions": 0,
+      "receiving_yards": 0,
+      "targets": 0
+    }
+  ],
+  "warnings": [
+    "RB/HB/FB combined; independent classification, participation, historical final timestamps and outcomes not verified",
+    "No missing stat converted to zero. Longest reception actual requires independent box score or play-by-play."
+  ],
+  "derived": {
+    "CIN": {
+      "team": {
+        "games": 5,
+        "totals": {
+          "carries": 96,
+          "rushing_yards": 348,
+          "receptions": 31,
+          "receiving_yards": 242,
+          "targets": 38
+        },
+        "yardsPerCarry": 3.625
+      },
+      "allowed": {
+        "games": 5,
+        "totals": {
+          "carries": 100,
+          "rushing_yards": 405,
+          "receptions": 24,
+          "receiving_yards": 146,
+          "targets": 31
+        },
+        "yardsPerCarry": 4.05
+      }
+    },
+    "CAR": {
+      "team": {
+        "games": 5,
+        "totals": {
+          "carries": 142,
+          "rushing_yards": 701,
+          "receptions": 22,
+          "receiving_yards": 218,
+          "targets": 25
+        },
+        "yardsPerCarry": 4.936619718309859
+      },
+      "allowed": {
+        "games": 5,
+        "totals": {
+          "carries": 90,
+          "rushing_yards": 472,
+          "receptions": 29,
+          "receiving_yards": 207,
+          "targets": 37
+        },
+        "yardsPerCarry": 5.2444444444444445
+      }
+    }
+  },
+  "originalReferenceGrades": [
+    {
+      "prop": "receiving_yards",
+      "threshold": 22,
+      "side": "over",
+      "actual": 10,
+      "status": "provisional_miss"
+    },
+    {
+      "prop": "longest_reception",
+      "threshold": 18,
+      "side": "over",
+      "actual": null,
+      "status": "held"
+    },
+    {
+      "prop": "rushing_yards",
+      "threshold": 120,
+      "side": "over",
+      "actual": 100,
+      "status": "provisional_miss"
+    }
+  ],
+  "holds": [
+    "Independent player identities, participation and final availability",
+    "Independent box scores and longest reception",
+    "Complete HB classification and historical final timestamps",
+    "Opponent offensive line and defensive personnel",
+    "Authenticated sportsbook lines and chat selection reconciliation"
+  ],
+  "notes": [
+    "Original archive evidence only; no weight changes",
+    "Hubbard recorded 121/142 carries, 42/52 after Jonathon Brooks return",
+    "Brown 49/96 carries and 29/38 RB targets",
+    "Only Hubbard eligible among extracted RB audits; other active roster players held by availability rules"
+  ]
+}
