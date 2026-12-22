@@ -1,0 +1,25 @@
+name: QB Week 15 archive extraction
+on:
+  push:
+    branches: [research/qb-week15-unattended]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci
+      - run: node research/experiments/qb01-archive.js
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qb-week15-provisional
+          path: research-output/qb-week15-provisional.json
