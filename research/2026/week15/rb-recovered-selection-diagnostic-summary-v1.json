@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "status": "all_recovered_rb_selection_matchup_diagnostics_saved_with_holds",
+  "sourceLedger": "research/2026/week15/recovered-frozen-selection-ledger-v1.json",
+  "sourceArchiveManifest": "research/2026/week15/batch-archive/manifest-v1.json",
+  "rows": [
+    {
+      "gameId": "2026_15_CHI_BUF",
+      "hits": 2,
+      "misses": 1,
+      "held": 0,
+      "record": "research/2026/week15/chi-buf-rb-consolidated-checkpoint-v1.json",
+      "selected": 3
+    },
+    {
+      "gameId": "2026_15_CIN_CAR",
+      "hits": 0,
+      "misses": 3,
+      "held": 0,
+      "record": "research/2026/week15/cin-car-rb-consolidated-checkpoint-v1.json",
+      "selected": 3
+    },
+    {
+      "gameId": "2026_15_MIA_GB",
+      "hits": 3,
+      "misses": 0,
+      "held": 0,
+      "record": "research/2026/week15/mia-gb-rb-consolidated-checkpoint-v1.json",
+      "selected": 3
+    },
+    {
+      "gameId": "2026_15_JAX_HOU",
+      "hits": 1,
+      "misses": 4,
+      "held": 1,
+      "record": "research/2026/week15/jax-hou-rb-consolidated-checkpoint-v1.json",
+      "selected": 6
+    },
+    {
+      "gameId": "2026_15_NO_TB",
+      "hits": 0,
+      "misses": 2,
+      "held": 0,
+      "record": "research/2026/week15/no-tb-rb-consolidated-checkpoint-v1.json",
+      "selected": 2
+    },
+    {
+      "gameId": "2026_15_IND_TEN",
+      "hits": 3,
+      "misses": 1,
+      "held": 0,
+      "record": "research/2026/week15/ind-ten-rb-consolidated-checkpoint-v1.json",
+      "selected": 4
+    },
+    {
+      "gameId": "2026_15_ATL_WAS",
+      "hits": 0,
+      "misses": 3,
+      "held": 0,
+      "record": "research/2026/week15/atl-was-rb-consolidated-checkpoint-v1.json",
+      "selected": 3
+    },
+    {
+      "gameId": "2026_15_NYJ_ARI",
+      "hits": 2,
+      "misses": 1,
+      "held": 0,
+      "record": "research/2026/week15/nyj-ari-rb-consolidated-checkpoint-v1.json",
+      "selected": 3
+    },
+    {
+      "gameId": "2026_15_DAL_LA",
+      "hits": 2,
+      "misses": 1,
+      "held": 0,
+      "record": "research/2026/week15/dal-la-rb-consolidated-checkpoint-v1.json",
+      "selected": 3
+    },
+    {
+      "gameId": "2026_15_DEN_LV",
+      "hits": 0,
+      "misses": 1,
+      "held": 1,
+      "record": "research/2026/week15/den-lv-rb-consolidated-checkpoint-v1.json",
+      "selected": 2
+    },
+    {
+      "gameId": "2026_15_DET_MIN",
+      "hits": 1,
+      "misses": 2,
+      "held": 0,
+      "record": "research/2026/week15/det-min-rb-consolidated-checkpoint-v1.json",
+      "selected": 3
+    }
+  ],
+  "totals": {
+    "hits": 14,
+    "misses": 19,
+    "held": 2,
+    "selected": 35
+  },
+  "hitRateDecisive": 0.42424242424242425,
+  "sideCounts": {
+    "over": 31,
+    "under": 4
+  },
+  "marketCounts": {
+    "receiving_yards": 12,
+    "longest_reception": 12,
+    "rushing_yards": 11
+  },
+  "scope": [
+    {
+      "gameId": "2026_15_SEA_PHI",
+      "archiveBlob": "bb7db5a14ccea0df9c144af6c7b54f09fde1b7b9",
+      "originalAllPositionSelections": 10,
+      "originalRbSelections": 0,
+      "actualRows": 7,
+      "eligibleRb": [],
+      "heldRb": [
+        "Saquon Barkley",
+        "AJ Dillon",
+        "Tank Bigsby",
+        "Carson Steele",
+        "Will Shipley",
+        "Velus Jones Jr.",
+        "Brady Russell",
+        "Emanuel Wilson",
+        "Zach Charbonnet",
+        "George Holani",
+        "Jadarian Price"
+      ],
+      "status": "outside recovered RB selection diagnostic cohort; archive retained; no hypothetical picks or grades added"
+    },
+    {
+      "gameId": "2026_15_CLE_NYG",
+      "archiveBlob": "d5fa32ff2cf26a6d083931615116f6b07a1479ae",
+      "originalAllPositionSelections": 12,
+      "originalRbSelections": 0,
+      "actualRows": 5,
+      "eligibleRb": [],
+      "heldRb": [
+        "Patrick Ricard",
+        "Devin Singletary",
+        "Tyrone Tracy Jr.",
+        "Phil Mafah",
+        "Cam Skattebo",
+        "Michael Burton",
+        "Dylan Sampson",
+        "Raheim Sanders"
+      ],
+      "status": "outside recovered RB selection diagnostic cohort; archive retained; no hypothetical picks or grades added"
+    },
+    {
+      "gameId": "2026_15_BAL_PIT",
+      "archiveBlob": "923b50e979fc81da4e35a682a74c1d7ba519aadc",
+      "originalAllPositionSelections": 9,
+      "originalRbSelections": 0,
+      "actualRows": 5,
+      "eligibleRb": [],
+      "heldRb": [
+        "Travis Homer",
+        "Rico Dowdle",
+        "Jaylen Warren",
+        "Lew Nichols III",
+        "Riley Nowakowski",
+        "Eli Heidenreich",
+        "Derrick Henry",
+        "Justice Hill",
+        "Rasheen Ali"
+      ],
+      "status": "outside recovered RB selection diagnostic cohort; archive retained; no hypothetical picks or grades added"
+    },
+    {
+      "gameId": "2026_15_NE_KC",
+      "archiveBlob": "761ed3e555d2b32a6aef52873eea6dc12cb0fa5b",
+      "originalAllPositionSelections": 0,
+      "originalRbSelections": 0,
+      "actualRows": 0,
+      "eligibleRb": [
+        "Jaydn Ott",
+        "Reggie Gilliam",
+        "Rhamondre Stevenson"
+      ],
+      "heldRb": [
+        "Kenneth Walker III",
+        "Ben VanSumeren",
+        "Brashard Smith",
+        "Nate Carter",
+        "Emmett Johnson",
+        "Corey Kiner",
+        "Lan Larison",
+        "TreVeyon Henderson"
+      ],
+      "status": "outside recovered RB selection diagnostic cohort; archive retained; no hypothetical picks or grades added"
+    }
+  ],
+  "verification": "Mixed prior reported independent corroboration and current inspected outcomes; Heyward receiving miss provisional, two no-reception longest markets held; no authenticated sportsbook lines or fully verified experimental cohort. Prior external sources not all reopened for this summary.",
+  "unresolved": [
+    "historical independent logs and complete HB classifications",
+    "game-specific blocking and coverage",
+    "final pregame identity and availability",
+    "original chat/market line authentication",
+    "no-reception grading convention",
+    "Heyward position/participation",
+    "NE KC no outcome rows"
+  ],
+  "decision": "Finish diagnostic pass, no production changes. Proceed to controlled validation only with appropriate evidence cohorts, no claims of model improvement."
+}
