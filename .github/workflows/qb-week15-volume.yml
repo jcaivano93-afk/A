@@ -1,0 +1,71 @@
+name: QB volume efficiency pilot
+on:
+  push:
+    branches: [research/qb-week15-unattended]
+    paths: [.github/workflows/qb-week15-volume.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: qb-recovered-verified
+          run-id: 51025816842
+          github-token: ${{ github.token }}
+          path: recovered
+      - name: Test paired historical volume and efficiency
+        run: |
+          set -euo pipefail
+          echo '0f34283536bd2816c1f3abaeac7c05b79194366895894f3c4fc2909b9003be0c  recovered/qb-week15-provisional.json' | sha256sum -c -
+          node <<'JS'
+          const fs=require('fs'),assert=require('assert/strict');
+          const a=JSON.parse(fs.readFileSync('recovered/qb-week15-provisional.json'));
+          const players=new Map(),conflicts=new Set();
+          for(const m of a)for(const p of m.comparisons){
+            if(!players.has(p.playerId))players.set(p.playerId,new Map());
+            const games=players.get(p.playerId);
+            for(const [market,w] of Object.entries(p.markets))for(const o of w.season.observations){
+              if(!Number.isFinite(o.value))continue;
+              if(!games.has(o.gameId))games.set(o.gameId,{});
+              const g=games.get(o.gameId);
+              if(market in g&&g[market]!==o.value)conflicts.add(p.playerId);
+              g[market]=o.value;
+            }
+          }
+          const mean=v=>v.reduce((a,b)=>a+b,0)/v.length;
+          const median=v=>{const s=[...v].sort((a,b)=>a-b),i=Math.floor(s.length/2);return s.length%2?s[i]:(s[i-1]+s[i])/2;};
+          const side=(v,t)=>v>t?'over':v<t?'under':'hold';
+          const rows=[],holds=[];
+          for(const [id,games] of players){
+            if(conflicts.has(id))continue;
+            const all=[...games].map(([gameId,v])=>({gameId,week:Number(gameId.split('_')[1]),...v})).sort((a,b)=>a.week-b.week);
+            assert.ok(all.every(g=>g.week>=1&&g.week<=14));
+            for(const [market,volume] of [['passing_yards','attempts'],['rushing_yards','rush_attempts'],['completions','attempts']])for(const g of all){
+              const prior=all.filter(x=>x.week<g.week&&Number.isFinite(x[market]));
+              if(prior.length<5||!Number.isFinite(g[market]))continue;
+              if(!prior.every(x=>Number.isFinite(x[volume])&&x[volume]>=0)){holds.push({id,market,gameId:g.gameId,reason:'missing_or_invalid_volume'});continue;}
+              const recent=prior.slice(-5),sum=(v,k)=>v.reduce((s,x)=>s+x[k],0);
+              const sv=sum(prior,volume),rv=sum(recent,volume);
+              if(!sv||!rv){holds.push({id,market,gameId:g.gameId,reason:'zero_volume_denominator'});continue;}
+              const se=sum(prior,market)/sv,re=sum(recent,market)/rv;
+              const threshold=median(prior.map(x=>x[market]))+0.5;
+              const estimates={seasonMean:mean(prior.map(x=>x[market])),recentMean:mean(recent.map(x=>x[market])),recentVolumeSeasonEfficiency:rv/5*se,seasonVolumeRecentEfficiency:sv/prior.length*re};
+              rows.push({id,market,gameId:g.gameId,week:g.week,priorGameIds:prior.map(x=>x.gameId),threshold,actual:g[market],seasonEfficiency:se,recentEfficiency:re,estimates});
+            }
+          }
+          const results={};for(const market of ['passing_yards','rushing_yards','completions'])for(const method of ['seasonMean','recentMean','recentVolumeSeasonEfficiency','seasonVolumeRecentEfficiency']){
+            const all=rows.filter(r=>r.market===market),graded=all.filter(r=>side(r.estimates[method],r.threshold)!=='hold'&&side(r.actual,r.threshold)!=='hold');
+            results[market+'|'+method]={hits:graded.filter(r=>side(r.estimates[method],r.threshold)===side(r.actual,r.threshold)).length,graded:graded.length,held:all.length-graded.length,mae:all.length?mean(all.map(r=>Math.abs(r.estimates[method]-r.actual))):null};
+          }
+          const report={status:'retrospective_synthetic_reference_not_holdout',rows,holds,conflicts:[...conflicts],results};
+          console.log('QB_VOLUME_SUMMARY '+JSON.stringify({rows:rows.length,holds:holds.length,conflicts:[...conflicts],results}));fs.writeFileSync('qb-volume.json',JSON.stringify(report,null,2));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qb-volume-efficiency
+          path: qb-volume.json
+          if-no-files-found: error
