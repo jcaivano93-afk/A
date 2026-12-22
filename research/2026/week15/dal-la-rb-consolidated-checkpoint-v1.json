@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "gameId": "2026_15_DAL_LA",
+  "status": "diagnostic_checkpoint_complete_with_unresolved_holds",
+  "archivePath": "research/2026/week15/batch-archive/2026_15_DAL_LA.json",
+  "archiveBlob": "5179d6a18c272bf34409027ec8f66cc70e1eda0f",
+  "sourceRun": 50980420607,
+  "grades": [
+    {
+      "gameId": "2026_15_DAL_LA",
+      "week": 15,
+      "frozenAt": "2026-12-20T20:47:29.715Z",
+      "kickoff": "2026-12-20T21:25:00.000Z",
+      "archiveCapturedAt": "2026-12-20T20:47:27.341Z",
+      "archiveSha256": "8074c5e74582170d0638ee07ff368ef2e6bcccabbd13d982e54b51ff444fe14b",
+      "archiveStatus": "byte_verified_pregame_timestamps",
+      "archiveSelectionMatch": true,
+      "originalIndex": 2,
+      "playerId": "00-0037840",
+      "player": "Kyren Williams",
+      "team": "LA",
+      "position": "RB",
+      "prop": "rushing_yards",
+      "market": null,
+      "threshold": 35,
+      "side": "over",
+      "rank": 3,
+      "thresholdStatus": "unverified_market_origin",
+      "gradingStatus": "not_graded",
+      "actual": 34,
+      "result": "miss",
+      "verification": "external_outcome_corroborated",
+      "historicalValues": [
+        45,
+        23,
+        46,
+        14,
+        35
+      ],
+      "historicalGrades": {
+        "hits": 2,
+        "misses": 2,
+        "pushes": 1,
+        "unknown": 0
+      },
+      "historicalCaution": "Longest values and participation require independent validation; archived zero is not necessarily a verified play."
+    },
+    {
+      "gameId": "2026_15_DAL_LA",
+      "week": 15,
+      "frozenAt": "2026-12-20T20:47:29.715Z",
+      "kickoff": "2026-12-20T21:25:00.000Z",
+      "archiveCapturedAt": "2026-12-20T20:47:27.341Z",
+      "archiveSha256": "8074c5e74582170d0638ee07ff368ef2e6bcccabbd13d982e54b51ff444fe14b",
+      "archiveStatus": "byte_verified_pregame_timestamps",
+      "archiveSelectionMatch": true,
+      "originalIndex": 3,
+      "playerId": "00-0037840",
+      "player": "Kyren Williams",
+      "team": "LA",
+      "position": "RB",
+      "prop": "receiving_yards",
+      "market": null,
+      "threshold": 9,
+      "side": "over",
+      "rank": 4,
+      "thresholdStatus": "unverified_market_origin",
+      "gradingStatus": "not_graded",
+      "actual": 15,
+      "result": "hit",
+      "verification": "external_outcome_corroborated",
+      "historicalValues": [
+        16,
+        9,
+        19,
+        1,
+        0
+      ],
+      "historicalGrades": {
+        "hits": 2,
+        "misses": 2,
+        "pushes": 1,
+        "unknown": 0
+      },
+      "historicalCaution": "Longest values and participation require independent validation; archived zero is not necessarily a verified play."
+    },
+    {
+      "gameId": "2026_15_DAL_LA",
+      "week": 15,
+      "frozenAt": "2026-12-20T20:47:29.715Z",
+      "kickoff": "2026-12-20T21:25:00.000Z",
+      "archiveCapturedAt": "2026-12-20T20:47:27.341Z",
+      "archiveSha256": "8074c5e74582170d0638ee07ff368ef2e6bcccabbd13d982e54b51ff444fe14b",
+      "archiveStatus": "byte_verified_pregame_timestamps",
+      "archiveSelectionMatch": true,
+      "originalIndex": 4,
+      "playerId": "00-0037840",
+      "player": "Kyren Williams",
+      "team": "LA",
+      "position": "RB",
+      "prop": "longest_reception",
+      "market": null,
+      "threshold": 7,
+      "side": "over",
+      "rank": 5,
+      "thresholdStatus": "unverified_market_origin",
+      "gradingStatus": "not_graded",
+      "actual": 8,
+      "result": "hit",
+      "verification": "external_outcome_corroborated",
+      "historicalValues": [
+        9,
+        7,
+        9,
+        1,
+        0
+      ],
+      "historicalGrades": {
+        "hits": 2,
+        "misses": 2,
+        "pushes": 1,
+        "unknown": 0
+      },
+      "historicalCaution": "Longest values and participation require independent validation; archived zero is not necessarily a verified play."
+    }
+  ],
+  "windows": {
+    "DAL": {
+      "team": {
+        "games": 5,
+        "carries": 130,
+        "rushing_yards": 533,
+        "receiving_yards": 103,
+        "targets": 20,
+        "receptions": 18
+      },
+      "allowed": {
+        "games": 5,
+        "carries": 120,
+        "rushing_yards": 576,
+        "receiving_yards": 228,
+        "targets": 19,
+        "receptions": 17
+      },
+      "playerCarryShares": [
+        {
+          "player": "Javonte Williams",
+          "carries": 97,
+          "unknown": 0,
+          "share": 0.7461538461538462
+        },
+        {
+          "player": "Tyler Goodson",
+          "carries": 12,
+          "unknown": 0,
+          "share": 0.09230769230769231
+        },
+        {
+          "player": "Israel Abanikanda",
+          "carries": 2,
+          "unknown": 0,
+          "share": 0.015384615384615385
+        },
+        {
+          "player": "Hunter Luepke",
+          "carries": 2,
+          "unknown": 0,
+          "share": 0.015384615384615385
+        },
+        {
+          "player": "Jashaun Corbin",
+          "carries": 10,
+          "unknown": 0,
+          "share": 0.07692307692307693
+        },
+        {
+          "player": "Kendre Miller",
+          "carries": 7,
+          "unknown": 0,
+          "share": 0.05384615384615385
+        }
+      ]
+    },
+    "LA": {
+      "team": {
+        "games": 5,
+        "carries": 154,
+        "rushing_yards": 786,
+        "receiving_yards": 106,
+        "targets": 28,
+        "receptions": 18
+      },
+      "allowed": {
+        "games": 5,
+        "carries": 79,
+        "rushing_yards": 285,
+        "receiving_yards": 232,
+        "targets": 31,
+        "receptions": 22
+      },
+      "playerCarryShares": [
+        {
+          "player": "Ronnie Rivers",
+          "carries": 15,
+          "unknown": 0,
+          "share": 0.09740259740259741
+        },
+        {
+          "player": "Kyren Williams",
+          "carries": 49,
+          "unknown": 0,
+          "share": 0.3181818181818182
+        },
+        {
+          "player": "Blake Corum",
+          "carries": 90,
+          "unknown": 0,
+          "share": 0.5844155844155844
+        }
+      ]
+    }
+  },
+  "findings": [
+    "Corum 90/154 prior five backfield carries, Kyren 49/154, Rivers 15/154; Corum 27/33 actual vs Kyren 6",
+    "Kyren full practice does not erase role change; Corum held despite lead depth rank and active ESPN",
+    "Corum postgame zone-run evidence is explanatory only, not a pregame feature"
+  ],
+  "sources": [
+    {
+      "url": "https://www.therams.com/team/players-roster/kyren-williams/logs/",
+      "observed": "6 carries 34 yards, 3 catches 15 yards longest 8",
+      "retrieved": "2026-12-22"
+    },
+    {
+      "url": "https://www.therams.com/news/5-interesting-stats-from-rams-week-15-win-over-cowboys-blake-corum-highly-productive-on-zone-runs-myles-garrett-finds-favorable-matchup-and-matthew-stafford-s-effectiveness-against-blitz",
+      "observed": "Retrospective 149 yards Corum, 106 on zone runs",
+      "retrieved": "2026-12-22"
+    },
+    {
+      "url": "https://www.therams.com/news/rams-cowboys-inactives-week-15-2026-josh-wallace-omar-speights",
+      "observed": "Rams defensive absences",
+      "retrieved": "2026-12-22"
+    }
+  ],
+  "holds": [
+    "Independent historical game logs and complete HB classification",
+    "Game-specific OL/DL blocking, coverage and verified pregame weather",
+    "Independent final identity and availability reconciliation",
+    "Original chat selections and sportsbook threshold authentication",
+    "No-reception longest market convention"
+  ],
+  "decision": "Diagnostic pass only; archive evidence and external corroboration kept separate. No model changes."
+}
