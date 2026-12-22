@@ -1,0 +1,82 @@
+name: QB nine market reconciliation
+on:
+  push:
+    branches: [research/qb-week15-unattended]
+    paths: [.github/workflows/qb-nine-market-reconcile.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: qb-stat-pilot
+          run-id: 51121991293
+          github-token: ${{ github.token }}
+          path: stats
+      - uses: actions/download-artifact@v4
+        with:
+          name: qb-participation-pilot
+          run-id: 51121635578
+          github-token: ${{ github.token }}
+          path: participation
+      - uses: actions/download-artifact@v4
+        with:
+          name: qb-independent-espn-evidence
+          run-id: 51118310065
+          github-token: ${{ github.token }}
+          path: independent
+      - run: |
+          node <<'JS'
+          const fs=require('fs'),assert=require('assert/strict'),crypto=require('crypto');
+          const stats=JSON.parse(fs.readFileSync('stats/qb-stat-pilot.json')),part=JSON.parse(fs.readFileSync('participation/qb-participation-pilot.json')),idx=JSON.parse(fs.readFileSync('independent/index.json'));
+          const keys=['passing_yards','passing_tds','completions','attempts','interceptions','longest_pass','rushing_yards','rush_attempts','longest_rush'];
+          const rows=[];
+          for(const g of stats){
+            const p=part.find(x=>x.id===g.id);assert.ok(p.context);
+            const file='game-'+g.id+'.json',raw=fs.readFileSync('independent/'+file);
+            assert.equal(crypto.createHash('sha256').update(raw).digest('hex'),idx.manifest.find(x=>x.file===file).sha256);
+            const j=JSON.parse(raw);
+            const tables={passing:[],rushing:[]};
+            for(const t of g.tables){
+              let mode=null,boundary=0;
+              for(const line of t.text.split('\n')){
+                const heads=[...line.matchAll(/\b(RUSHING|PASSING)\b/g)];
+                if(heads.length===2&&heads[0][1]===heads[1][1]){mode=heads[0][1].toLowerCase();boundary=heads[1].index;continue;}
+                if(/PASS RECEIVING|INTERCEPTIONS|PUNTING|FUMBLES|KICKOFF/.test(line)){mode=null;continue;}
+                if(!mode)continue;
+                for(const [side,s] of [['away',line.slice(0,boundary)],['home',line.slice(boundary)]]){
+                  const re=mode==='passing'?/^\s*(\S+)\s+(\d+)\s+(\d+)\s+(-?\d+)\s+\d+\/\d+\s+(\d+)\s+(-?\d+)\s+(\d+)\s+[\d.]+\s*$/:/^\s*(\S+)\s+(\d+)\s+(-?\d+)\s+-?[\d.]+\s+(-?\d+)\s+\d+\s*$/;
+                  const m=s.match(re);if(!m)continue;
+                  const n=m.slice(2).map(Number);
+                  tables[mode].push({side,name:m[1],values:mode==='passing'?{attempts:n[0],completions:n[1],passing_yards:n[2],passing_tds:n[3],longest_pass:n[4],interceptions:n[5]}:{rush_attempts:n[0],rushing_yards:n[1],longest_rush:n[2]}});
+                }
+              }
+            }
+            for(const q of p.rows.filter(x=>['started','substitute'].includes(x.status))){
+              const official={};for(const t of Object.values(tables)){const m=t.filter(x=>x.side===q.side&&x.name===q.name);assert.ok(m.length<=1);if(m.length)Object.assign(official,m[0].values);}
+              const espn={},id=q.espnMatches.length===1?q.espnMatches[0].id:null;
+              for(const team of j.boxscore.players||[])for(const cat of team.statistics||[])for(const a of cat.athletes||[]){
+                if(!id||String(a.athlete.id)!==String(id))continue;
+                const v=Object.fromEntries(cat.labels.map((l,i)=>[l,a.stats[i]]));
+                const num=x=>x!==undefined&&x!==null&&String(x).trim()!==''&&Number.isFinite(Number(x))?Number(x):null;
+                if(cat.name==='passing'){const ca=String(v['C/ATT']).split('/');Object.assign(espn,{completions:num(ca[0]),attempts:num(ca[1]),passing_yards:num(v.YDS),passing_tds:num(v.TD),interceptions:num(v.INT)});}
+                if(cat.name==='rushing')Object.assign(espn,{rush_attempts:num(v.CAR),rushing_yards:num(v.YDS),longest_rush:num(v.LONG)});
+              }
+              const comparisons=keys.map(k=>({market:k,official:official[k]??null,espn:espn[k]??null,status:official[k]==null||espn[k]==null?'held_missing':official[k]===espn[k]?'match':'conflict'}));
+              rows.push({game:g.id,name:q.name,team:q.team,participation:q.status,comparisons,identityStatus:'held',completenessStatus:'held'});
+            }
+          }
+          assert.equal(rows.length,11);
+          const all=rows.flatMap(r=>r.comparisons);
+          assert.equal(all.filter(x=>x.official!==null).length,90,'official extraction coverage regression');
+          console.log('QB_NINE_MARKET '+JSON.stringify({rows:rows.length,counts:all.reduce((a,x)=>(a[x.status]=(a[x.status]||0)+1,a),{}),details:rows}));
+          fs.writeFileSync('qb-nine-market.json',JSON.stringify(rows,null,2));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qb-nine-market
+          path: qb-nine-market.json
