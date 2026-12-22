@@ -1,0 +1,62 @@
+name: Restore and identify Denver gamebooks
+on:
+  push:
+    branches: [research/week15-ledger-contract]
+    paths: [.github/workflows/restore-denver-rb.yml]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify original archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/${{ github.repository }}/actions/artifacts/17604835278/zip > restored.zip
+          echo '7f3dc77e0705c6853d21d1d3f9cfbd9c9e618ec3e0f3527d869112c4af9e915c  restored.zip' | sha256sum -c -
+          unzip -q restored.zip -d restored
+          cd restored
+          sha256sum -c SHA256SUMS
+      - name: Identify matching official gamebooks
+        run: |
+          sudo apt-get update && sudo apt-get install -y poppler-utils
+          mkdir selected
+          python3 - <<'PY'
+          import pathlib,subprocess,hashlib,json,re
+          root=pathlib.Path('restored')
+          manifest=json.loads((root/'manifest.json').read_text())
+          names={'CAR':('Carolina Panthers','11/8/2026'),'LV':('Las Vegas Raiders','11/22/2026'),'PIT':('Pittsburgh Steelers','11/27/2026'),'MIA':('Miami Dolphins','12/6/2026'),'NYJ':('New York Jets','12/13/2026')}
+          selected=[]
+          for opp,(team,date) in names.items():
+              seen=set()
+              for p in sorted(root.glob(opp+'-candidate-*.pdf')):
+                  h=hashlib.sha256(p.read_bytes()).hexdigest()
+                  if h in seen: continue
+                  seen.add(h)
+                  r=subprocess.run(['pdftotext','-f','1','-l','1','-layout',str(p),'-'],capture_output=True,text=True)
+                  if r.returncode or team not in r.stdout or 'Denver Broncos' not in r.stdout or date not in r.stdout: continue
+                  full=subprocess.run(['pdftotext','-layout',str(p),'-'],capture_output=True,text=True,check=True).stdout
+                  if 'Playtime Percentage' not in full or 'PASS RECEIVING' not in full: continue
+                  print('MATCHED',opp,p.name,h)
+                  print('\n'.join(full.splitlines()[:115]))
+                  lines=full.splitlines()
+                  for i,line in enumerate(lines):
+                      if 'Playtime Percentage' in line: print('\n'.join(lines[i:i+100]))
+                  pathlib.Path('selected',opp+'-'+h[:12]+'.pdf').write_bytes(p.read_bytes())
+                  selected.append(dict(opponent=opp,sha256=h,source=next((m for m in manifest if m['name']==p.name),None)))
+          pathlib.Path('selected/manifest.json').write_text(json.dumps(selected,indent=2))
+          print(json.dumps(selected,indent=2))
+          for p in sorted(root.glob('*-summary.json')):
+              d=json.loads(p.read_text())
+              print('ESPN',p.name,json.dumps(d.get('boxscore',{}).get('players',[])))
+          PY
+          cd selected
+          sha256sum * > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: denver-selected-gamebooks
+          path: selected/
+          retention-days: 30
