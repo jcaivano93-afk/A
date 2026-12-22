@@ -1,0 +1,56 @@
+{
+  "status": "partial_conversation_reconciliation",
+  "source": "personal context retrieved prior assistant output summaries",
+  "jaxHou": {
+    "reportedTimestamp": "2026-12-20T14:34:25Z",
+    "rows": [
+      [
+        "Josh Cameron",
+        "receiving_yards",
+        "over",
+        12.5
+      ],
+      [
+        "Nico Collins",
+        "receiving_yards",
+        "over",
+        63.5
+      ],
+      [
+        "Brian Thomas Jr.",
+        "receiving_yards",
+        "under",
+        19.5
+      ],
+      [
+        "Tank Dell",
+        "receiving_yards",
+        "under",
+        31.5
+      ],
+      [
+        "Brenton Strange",
+        "receiving_yards",
+        "under",
+        23.5
+      ]
+    ],
+    "classification": "receiving shortlist supports inferred labels, original ranked message not retrieved; identity not independently verified"
+  },
+  "cleNyg": {
+    "reportedTimestamp": "2026-12-20T15:08:11Z",
+    "status": "15 preliminary candidates only; no frozen predictions reported"
+  },
+  "dalLar": {
+    "status": "QB and WR checkpoints reported, final list not retrieved"
+  },
+  "nyjAri": {
+    "reportedTimestamp": "2026-12-20T17:16:15Z",
+    "status": "prior summaries identify list as Jets–Arizona but source label Dallas–Rams; unresolved; 11:55 ET document had ranking pending"
+  },
+  "holds": [
+    "Original verbatim messages and URLs unavailable",
+    "Do not promote inferred markets or attribution to authenticated",
+    "No new outcome checks"
+  ]
+}
