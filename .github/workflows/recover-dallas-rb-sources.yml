@@ -1,0 +1,60 @@
+name: Recover Dallas RB external sources
+on:
+  push:
+    branches: [research/week15-ledger-contract]
+    paths: [.github/workflows/recover-dallas-rb-sources.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Retrieve candidate original sources
+        shell: bash
+        run: |
+          mkdir -p sources
+          python3 - <<'PY'
+          import urllib.request, hashlib, json, datetime
+          from pathlib import Path
+          urls = {
+            'sea-gamebook-1796719731.pdf':'https://static.www.nfl.com/image/upload/v1796719731/gamecenter/ac207eae-4feb-11f1-abca-2c54536568a9.pdf',
+            'sea-gamebook-1796703035.pdf':'https://static.www.nfl.com/image/upload/v1796703035/gamecenter/ac207eae-4feb-11f1-abca-2c54536568a9.pdf',
+            'sea-gamebook-1796730531.pdf':'https://static.www.nfl.com/image/upload/v1796730531/gamecenter/ac207eae-4feb-11f1-abca-2c54536568a9.pdf',
+            'phi-gamebook.pdf':'https://static.www.nfl.com/image/upload/v1795780126/gamecenter/abbf2f12-4feb-11f1-abca-2c54536568a9.pdf',
+            'jones-roster.html':'https://www.seahawks.com/news/seahawks-sign-rb-velus-jones-jr-to-53-man-roster-sign-ls-jacob-bobenmoyer-to-practice-squad',
+            'jones-log.html':'https://www.seahawks.com/team/players-roster/velus-jones-jr/logs/2026/reg/',
+            'sea-box.html':'https://www.pro-football-reference.com/boxscores/202612070sea.htm',
+            'phi-box.html':'https://www.pro-football-reference.com/boxscores/202611260dal.htm',
+            'ind-box.html':'https://www.pro-football-reference.com/boxscores/202611080dal.htm',
+            'ten-box.html':'https://www.pro-football-reference.com/boxscores/202611220dal.htm',
+            'sf-box.html':'https://www.pro-football-reference.com/boxscores/202611150dal.htm'
+          }
+          manifest=[]
+          for name,url in urls.items():
+              r={'name':name,'requested_url':url,'retrieved_at':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'GridironEdge research source recovery/1.0'}),timeout=35) as f:
+                      data=f.read(30000001)
+                      r.update(http_status=f.status,final_url=f.url,content_type=f.headers.get('Content-Type'))
+                  if len(data)>30000000 or not data: raise ValueError('invalid size')
+                  if name.endswith('.pdf') and not data.startswith(b'%PDF-'): raise ValueError('not PDF')
+                  if name.endswith('.html') and b'<html' not in data.lower(): raise ValueError('not HTML')
+                  Path('sources',name).write_bytes(data)
+                  r.update(sha256=hashlib.sha256(data).hexdigest(),bytes=len(data),status='downloaded_unreviewed')
+              except Exception as e:
+                  r.update(status='failed',error=str(e))
+              manifest.append(r)
+          Path('sources/manifest.json').write_text(json.dumps(manifest,indent=2))
+          print(json.dumps(manifest,indent=2))
+          PY
+          cd sources
+          sha256sum * > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dallas-rb-raw-source-candidates
+          path: sources/
+          retention-days: 30
+      - name: Fail closed on incomplete recovery
+        run: python3 -c "import json; assert all(x['status']=='downloaded_unreviewed' for x in json.load(open('sources/manifest.json'))), 'Missing sources; inspect artifact manifest'"
