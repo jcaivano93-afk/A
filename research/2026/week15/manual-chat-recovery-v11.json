@@ -1,0 +1,140 @@
+{
+  "status": "targeted_recovery_incomplete",
+  "source": {
+    "run": "https://agent.tinyfish.ai/runs/b2c61347-669d-4caf-ae75-c826312810c1",
+    "conversation": "https://chatgpt.com/c/6b280895-c134-83ea-b3b3-5543297c64e7",
+    "messageId": "473c7b71-e278-4937-b978-e1e3f008d430",
+    "classification": "retrospective reconstructed top-four shortlist; not original ranked 12",
+    "caveat": "I recovered only part of our original research ledger, so the first eight matchups below are provisional shortlists using recovered research and published markets, not a fully reproduced ranking."
+  },
+  "rows": {
+    "ATL_WAS": [
+      [
+        "Stefon Diggs",
+        "receiving_yards",
+        "over",
+        29.5
+      ],
+      [
+        "Jayden Daniels",
+        "passing_yards",
+        "under",
+        217.5
+      ],
+      [
+        "Drake London",
+        "receiving_yards",
+        "under",
+        80.5
+      ],
+      [
+        "Bijan Robinson",
+        "anytime_td",
+        "yes",
+        null
+      ]
+    ],
+    "CLE_NYG": [
+      [
+        "K.C. Concepcion",
+        "receiving_yards",
+        "over",
+        45.5
+      ],
+      [
+        "Cam Skattebo",
+        "rushing_yards",
+        "over",
+        49.5
+      ],
+      [
+        "Shedeur Sanders",
+        "passing_tds",
+        "under",
+        1.5
+      ],
+      [
+        "Malik Nabers",
+        "receiving_yards",
+        "over",
+        39.5
+      ]
+    ],
+    "NYJ_ARI": [
+      [
+        "Geno Smith",
+        "interceptions",
+        "under",
+        0.5,
+        "5/5",
+        "10/13"
+      ],
+      [
+        "Jason Sanders",
+        "field_goals_made",
+        "over",
+        1.5,
+        "5/5",
+        "9/13"
+      ],
+      [
+        "Garrett Wilson",
+        "receptions",
+        "over",
+        3.5,
+        "4/5",
+        "9/12"
+      ],
+      [
+        "Breece Hall",
+        "receptions",
+        "over",
+        2.5,
+        "4/5",
+        "6/8"
+      ]
+    ],
+    "DEN_LV": [
+      [
+        "Bo Nix",
+        "rushing_yards",
+        "under",
+        8.5,
+        "5/5",
+        "10/13"
+      ],
+      [
+        "Ashton Jeanty",
+        "receiving_yards",
+        "over",
+        28.5,
+        "4/5",
+        "11/13"
+      ],
+      [
+        "Wil Lutz",
+        "field_goals_made",
+        "under",
+        2.5,
+        "4/5",
+        "10/13"
+      ],
+      [
+        "RJ Harvey",
+        "receiving_yards",
+        "over",
+        28.5,
+        "4/5",
+        "6/8"
+      ]
+    ]
+  },
+  "holds": [
+    "No new complete 12-row original table located for four targets; absence from retrieved views is not proof of nonexistence",
+    "Top-four ranks are not full-list ranks",
+    "Previously recovered partial entries preserved separately",
+    "Browser agent reported inconsistent screenshot extraction and earlier runs assigned different contents to same message ID",
+    "No new independent outcome verification; do not pool with automated ledger"
+  ],
+  "next": "Inspect existing research/week15-recovery branch row-level records directly before additional browser searches."
+}
