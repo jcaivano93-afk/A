@@ -1,0 +1,30 @@
+name: QB retained archive recovery
+on:
+  push:
+    branches: [research/qb-week15-unattended]
+    paths: [.github/workflows/qb-week15-recover.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify exact retained ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api /repos/jcaivano93-afk/A/actions/artifacts/17530801060/zip > archive.zip
+          echo '0d8ac7c6e3cf708cc79cd9c61b7d7f1008de1c1251ade8ed44f4a269f96556c6  archive.zip' | sha256sum -c -
+          mkdir -p recovered
+          unzip -q archive.zip -d recovered
+          find recovered -type f -exec sha256sum {} +
+          node -e 'const fs=require("fs");const p="recovered/qb-week15-provisional.json";const a=JSON.parse(fs.readFileSync(p));if(a.length!==12||a.some(x=>x.status==="held"))throw Error("incomplete archive");console.log("QB_RECOVERY_VERIFIED",a.length)'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qb-recovered-verified
+          path: recovered/
+          if-no-files-found: error
