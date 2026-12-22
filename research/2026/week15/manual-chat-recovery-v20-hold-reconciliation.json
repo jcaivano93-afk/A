@@ -1,0 +1,118 @@
+{
+  "status": "partial_hold_resolution_no_original_prediction_authentication",
+  "date": "2026-12-22",
+  "resolutions": [
+    {
+      "matchup": "MIA-GB",
+      "rank": 4,
+      "player": "Micah Parsons",
+      "market": "sacks",
+      "side": "over",
+      "threshold": 0.5,
+      "actual": 0,
+      "conditionalGrade": "miss",
+      "evidenceType": "derived from complete team sack accounting plus participation",
+      "sources": [
+        "https://www.footballdb.com/games/boxscore/arizona-cardinals-vs-arizona-cardinals-2026122001",
+        "https://www.acmepackingcompany.com/green-bay-packers-depth-chart/91309/packers-snap-counts-week-15-how-did-green-bay-replace-tucker-kraft-karl-brooks",
+        "https://www.nfl.com/players/micah-parsons/stats/logs/2026/"
+      ],
+      "evidence": {
+        "snaps": 21,
+        "teamSacks": 4,
+        "credited": {
+          "VanNess": 2,
+          "McClellan": 1,
+          "McDuffie": 0.5,
+          "DennisSutton": 0.5
+        },
+        "officialIndividualSacks": null
+      },
+      "hold": "official individual log blank; do not mark fully verified"
+    },
+    {
+      "matchup": "MIA-GB",
+      "rank": 12,
+      "originalPlayer": "Robinson",
+      "candidateIdentity": "Chop Robinson (Demeioun Robinson)",
+      "actual": 0,
+      "conditionalGrade": "miss",
+      "sources": [
+        "https://www.nfl.com/players/chop-robinson/",
+        "https://www.nfl.com/players/chop-robinson/stats/logs/2026/",
+        "https://www.footballdb.com/games/boxscore/arizona-cardinals-vs-arizona-cardinals-2026122001"
+      ],
+      "hold": "original surname-only selection not authenticated; tackle split differs between sources, sack count agrees"
+    },
+    {
+      "matchup": "JAX-HOU",
+      "rank": 2,
+      "player": "Josh Cameron",
+      "actualReceivingYards": 25,
+      "receptions": 2,
+      "sources": [
+        "https://www.nfl.com/players/josh-cameron/",
+        "https://www.nfl.com/players/josh-cameron/stats/logs/2026/"
+      ],
+      "hold": "original receiving-yard market label and independent ESPN/DOB cross-check pending"
+    },
+    {
+      "matchup": "CLE-NYG",
+      "player": "Devin Singletary",
+      "gameParticipation": true,
+      "offensiveParticipation": null,
+      "statisticalRushYards": 0,
+      "settlement": null,
+      "sources": [
+        "https://www.nfl.com/players/devin-singletary/stats/logs/2026/",
+        "https://www.footballdb.com/games/boxscore/cleveland-browns-vs-new-york-giants-2026122004"
+      ],
+      "hold": "sportsbook action rules and offensive snaps unverified"
+    }
+  ],
+  "remainingMarkets": [
+    {
+      "matchup": "JAX-HOU",
+      "ranks": [
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      "status": "inferred receiving yards only; original market evidence missing"
+    },
+    {
+      "matchup": "CIN-CAR",
+      "rank": 1,
+      "status": "0.75 sacks recorded; original sportsbook quarter-line settlement unknown"
+    },
+    {
+      "matchup": "NYJ-ARI",
+      "rank": 4,
+      "status": "0.5 sacks equals threshold, statistical push only"
+    }
+  ],
+  "conditionalSummary": {
+    "prior": {
+      "hits": 90,
+      "misses": 59,
+      "pushes": 1,
+      "held": 2
+    },
+    "includingBothMiamiDerivedOrConditionalMisses": {
+      "hits": 90,
+      "misses": 61,
+      "pushes": 1,
+      "held": 0,
+      "hitRate": 0.5960264900662252
+    },
+    "strictPriorSummaryPreserved": true
+  },
+  "warnings": [
+    "No original transcript or sportsbook ticket authenticated",
+    "Official Packers box score URL returned page not found",
+    "Do not treat blank fields as zero",
+    "No model weights changed"
+  ]
+}
