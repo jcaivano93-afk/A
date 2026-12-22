@@ -1,0 +1,642 @@
+{
+  "status": "external_box_score_comparison_not_authenticated_pregame_predictions",
+  "sourceBranch": "research/week15-recovery",
+  "sourceTool": "Firecrawl markdown",
+  "gameDate": "2026-12-20",
+  "records": [
+    {
+      "matchup": "CIN-CAR",
+      "archive": "research/2026/week15/CIN-CAR/recovery-checkpoint-05.json",
+      "archiveSha": "89c42c97791bec7fb1660a6855bc3a183cf0ba2f",
+      "source": "https://www.footballdb.com/games/boxscore/arizona-cardinals-vs-arizona-cardinals-2026122008",
+      "sourceHeadingVerified": true,
+      "rows": [
+        {
+          "rank": 1,
+          "player": "Boye Mafe",
+          "market": "sacks",
+          "side": "over",
+          "threshold": 0.75,
+          "actual": 0,
+          "grade": "miss"
+        },
+        {
+          "rank": 2,
+          "player": "Chase Brown",
+          "market": "receiving yards",
+          "side": "over",
+          "threshold": 28.5,
+          "actual": 3,
+          "grade": "miss"
+        },
+        {
+          "rank": 3,
+          "player": "Tetairoa McMillan",
+          "market": "receptions",
+          "side": "over",
+          "threshold": 4.5,
+          "actual": 5,
+          "grade": "hit"
+        },
+        {
+          "rank": 4,
+          "player": "Chuba Hubbard",
+          "market": "rushing attempts",
+          "side": "over",
+          "threshold": 18.5,
+          "actual": 19,
+          "grade": "hit"
+        },
+        {
+          "rank": 5,
+          "player": "Bryce Young",
+          "market": "passing attempts",
+          "side": "under",
+          "threshold": 34.5,
+          "actual": 31,
+          "grade": "hit"
+        },
+        {
+          "rank": 6,
+          "player": "Chuba Hubbard",
+          "market": "rushing yards",
+          "side": "over",
+          "threshold": 83.5,
+          "actual": 100,
+          "grade": "hit"
+        },
+        {
+          "rank": 7,
+          "player": "Bryce Young",
+          "market": "interceptions",
+          "side": "under",
+          "threshold": 0.5,
+          "actual": 0,
+          "grade": "hit"
+        },
+        {
+          "rank": 8,
+          "player": "Bryce Young",
+          "market": "rushing yards",
+          "side": "under",
+          "threshold": 4.5,
+          "actual": 9,
+          "grade": "miss"
+        },
+        {
+          "rank": 9,
+          "player": "Bryce Young",
+          "market": "completions",
+          "side": "over",
+          "threshold": 21.5,
+          "actual": 23,
+          "grade": "hit"
+        },
+        {
+          "rank": 10,
+          "player": "Tommy Tremble",
+          "market": "receptions",
+          "side": "over",
+          "threshold": 3.5,
+          "actual": 6,
+          "grade": "hit"
+        },
+        {
+          "rank": 11,
+          "player": "Jalen Coker",
+          "market": "longest reception",
+          "side": "over",
+          "threshold": 23.5,
+          "actual": 12,
+          "grade": "miss"
+        },
+        {
+          "rank": 12,
+          "player": "Jonathon Brooks",
+          "market": "rushing yards",
+          "side": "over",
+          "threshold": 12.5,
+          "actual": 45,
+          "grade": "hit"
+        }
+      ],
+      "counts": {
+        "hits": 8,
+        "misses": 4,
+        "pushes": 0
+      }
+    },
+    {
+      "matchup": "BAL-PIT",
+      "archive": "research/2026/week15/BAL-PIT/pregame-recovered.json",
+      "archiveSha": "a6df4a0d3594eea3ce43e9001b703033da600b38",
+      "source": "https://www.footballdb.com/games/boxscore/arizona-cardinals-vs-arizona-cardinals-2026122005",
+      "sourceHeadingVerified": true,
+      "rows": [
+        {
+          "rank": 1,
+          "player": "DK Metcalf",
+          "market": "receptions",
+          "side": "under",
+          "threshold": 4.5,
+          "actual": 6,
+          "grade": "miss"
+        },
+        {
+          "rank": 2,
+          "player": "Jaylen Warren",
+          "market": "rushing yards",
+          "side": "under",
+          "threshold": 68.5,
+          "actual": 19,
+          "grade": "hit"
+        },
+        {
+          "rank": 3,
+          "player": "Mark Andrews",
+          "market": "receiving yards",
+          "side": "under",
+          "threshold": 29.5,
+          "actual": 23,
+          "grade": "hit"
+        },
+        {
+          "rank": 4,
+          "player": "Rashod Bateman",
+          "market": "receptions",
+          "side": "under",
+          "threshold": 3.5,
+          "actual": 0,
+          "grade": "hit"
+        },
+        {
+          "rank": 5,
+          "player": "Zay Flowers",
+          "market": "receiving yards",
+          "side": "over",
+          "threshold": 69.5,
+          "actual": 44,
+          "grade": "miss"
+        },
+        {
+          "rank": 6,
+          "player": "Pat Freiermuth",
+          "market": "receiving yards",
+          "side": "over",
+          "threshold": 24.5,
+          "actual": 42,
+          "grade": "hit"
+        },
+        {
+          "rank": 7,
+          "player": "Justice Hill",
+          "market": "receptions",
+          "side": "over",
+          "threshold": 2.5,
+          "actual": 6,
+          "grade": "hit"
+        },
+        {
+          "rank": 8,
+          "player": "Jacoby Brissett",
+          "market": "interceptions",
+          "side": "over",
+          "threshold": 0.5,
+          "actual": 1,
+          "grade": "hit"
+        },
+        {
+          "rank": 9,
+          "player": "Rico Dowdle",
+          "market": "rushing yards",
+          "side": "under",
+          "threshold": 28.5,
+          "actual": 38,
+          "grade": "miss"
+        },
+        {
+          "rank": 10,
+          "player": "Germie Bernard",
+          "market": "receptions",
+          "side": "under",
+          "threshold": 3.5,
+          "actual": 6,
+          "grade": "miss"
+        },
+        {
+          "rank": 11,
+          "player": "DK Metcalf",
+          "market": "receiving yards",
+          "side": "over",
+          "threshold": 49.5,
+          "actual": 67,
+          "grade": "hit"
+        },
+        {
+          "rank": 12,
+          "player": "Derrick Henry",
+          "market": "longest rush",
+          "side": "under",
+          "threshold": 14.5,
+          "actual": 12,
+          "grade": "hit"
+        }
+      ],
+      "counts": {
+        "hits": 8,
+        "misses": 4,
+        "pushes": 0
+      }
+    },
+    {
+      "matchup": "NO-TB",
+      "archive": "research/2026/week15/NO-TB/pregame-recovered.json",
+      "archiveSha": "81847df904488b2695cd10f543c7a030b906c4a9",
+      "source": "https://www.footballdb.com/games/boxscore/arizona-cardinals-vs-arizona-cardinals-2026122006",
+      "sourceHeadingVerified": true,
+      "rows": [
+        {
+          "rank": 1,
+          "player": "Baker Mayfield",
+          "market": "passing yards",
+          "side": "over",
+          "threshold": 227.5,
+          "recorded_american_odds": -115,
+          "actual": 167,
+          "grade": "miss"
+        },
+        {
+          "rank": 2,
+          "player": "Tyson",
+          "market": "receptions",
+          "side": "under",
+          "threshold": 3.5,
+          "recorded_american_odds": -133,
+          "actual": 4,
+          "grade": "miss"
+        },
+        {
+          "rank": 3,
+          "player": "Chris Godwin",
+          "market": "receptions",
+          "side": "over",
+          "threshold": 2.5,
+          "recorded_american_odds": -139,
+          "actual": 0,
+          "grade": "miss"
+        },
+        {
+          "rank": 4,
+          "player": "Chris Olave",
+          "market": "receiving yards",
+          "side": "over",
+          "threshold": 69.5,
+          "recorded_american_odds": -115,
+          "actual": 104,
+          "grade": "hit"
+        },
+        {
+          "rank": 5,
+          "player": "Travis Etienne",
+          "market": "receptions",
+          "side": "over",
+          "threshold": 1.5,
+          "recorded_american_odds": -182,
+          "actual": 3,
+          "grade": "hit"
+        },
+        {
+          "rank": 6,
+          "player": "Audric Estime",
+          "market": "receptions",
+          "side": "under",
+          "threshold": 0.5,
+          "recorded_american_odds": -123,
+          "actual": 2,
+          "grade": "miss"
+        },
+        {
+          "rank": 7,
+          "player": "Emeka Egbuka",
+          "market": "receiving yards",
+          "side": "under",
+          "threshold": 46.5,
+          "recorded_american_odds": -125,
+          "actual": 21,
+          "grade": "hit"
+        },
+        {
+          "rank": 8,
+          "player": "Sean Tucker",
+          "market": "rushing attempts",
+          "side": "over",
+          "threshold": 17.5,
+          "recorded_american_odds": 110,
+          "actual": 21,
+          "grade": "hit"
+        },
+        {
+          "rank": 9,
+          "player": "Baker Mayfield",
+          "market": "passing TDs",
+          "side": "over",
+          "threshold": 1.5,
+          "recorded_american_odds": -120,
+          "actual": 0,
+          "grade": "miss"
+        },
+        {
+          "rank": 10,
+          "player": "Spencer Rattler",
+          "market": "passing yards",
+          "side": "over",
+          "threshold": 208.5,
+          "recorded_american_odds": -115,
+          "actual": 241,
+          "grade": "hit"
+        },
+        {
+          "rank": 11,
+          "player": "Josh Williams",
+          "market": "receiving yards",
+          "side": "over",
+          "threshold": 12.5,
+          "recorded_american_odds": -116,
+          "actual": 35,
+          "grade": "hit"
+        },
+        {
+          "rank": 12,
+          "player": "Travis Etienne",
+          "market": "rushing attempts",
+          "side": "over",
+          "threshold": 13.5,
+          "recorded_american_odds": -110,
+          "actual": 13,
+          "grade": "miss"
+        }
+      ],
+      "counts": {
+        "hits": 6,
+        "misses": 6,
+        "pushes": 0
+      }
+    },
+    {
+      "matchup": "IND-TEN",
+      "archive": "research/2026/week15/IND-TEN/pregame-recovered.json",
+      "archiveSha": "6d161eb8d77d7a5fcc967724ba1ccd26a05d0028",
+      "source": "https://www.footballdb.com/games/boxscore/arizona-cardinals-vs-baltimore-ravens-2026122002",
+      "sourceHeadingVerified": true,
+      "rows": [
+        {
+          "rank": 1,
+          "player": "Gould",
+          "market": "receptions",
+          "side": "under",
+          "threshold": 2.5,
+          "actual": 2,
+          "grade": "hit"
+        },
+        {
+          "rank": 2,
+          "player": "Burks",
+          "market": "receptions",
+          "side": "under",
+          "threshold": 1.5,
+          "actual": 1,
+          "grade": "hit"
+        },
+        {
+          "rank": 3,
+          "player": "Bellinger",
+          "market": "receiving yards",
+          "side": "under",
+          "threshold": 9.5,
+          "actual": 9,
+          "grade": "hit"
+        },
+        {
+          "rank": 4,
+          "player": "Taylor",
+          "market": "rush+receiving yards",
+          "side": "over",
+          "threshold": 102.5,
+          "actual": 46,
+          "grade": "miss"
+        },
+        {
+          "rank": 5,
+          "player": "Treadwell",
+          "market": "receiving yards",
+          "side": "under",
+          "threshold": 30.5,
+          "actual": 12,
+          "grade": "hit"
+        },
+        {
+          "rank": 6,
+          "player": "Tate",
+          "market": "receptions",
+          "side": "over",
+          "threshold": 5.5,
+          "actual": 3,
+          "grade": "miss"
+        },
+        {
+          "rank": 7,
+          "player": "Taylor",
+          "market": "receptions",
+          "side": "over",
+          "threshold": 2.5,
+          "actual": 5,
+          "grade": "hit"
+        },
+        {
+          "rank": 8,
+          "player": "Ward",
+          "market": "passing TDs",
+          "side": "over",
+          "threshold": 1.5,
+          "actual": 2,
+          "grade": "hit"
+        },
+        {
+          "rank": 9,
+          "player": "Shrader",
+          "market": "field goals made",
+          "side": "over",
+          "threshold": 1.5,
+          "actual": 0,
+          "grade": "miss"
+        },
+        {
+          "rank": 10,
+          "player": "Restrepo",
+          "market": "receiving yards",
+          "side": "under",
+          "threshold": 27.5,
+          "actual": 66,
+          "grade": "miss"
+        },
+        {
+          "rank": 11,
+          "player": "Richardson",
+          "market": "rushing yards",
+          "side": "over",
+          "threshold": 48.5,
+          "actual": 46,
+          "grade": "miss"
+        },
+        {
+          "rank": 12,
+          "player": "Pollard",
+          "market": "rushing attempts",
+          "side": "over",
+          "threshold": 19.5,
+          "actual": 25,
+          "grade": "hit"
+        }
+      ],
+      "counts": {
+        "hits": 7,
+        "misses": 5,
+        "pushes": 0
+      }
+    },
+    {
+      "matchup": "DET-MIN",
+      "archive": "research/2026/week15/DET-MIN/pregame-recovered.json",
+      "archiveSha": "a63c3e3b1608979b916186ff5459799f2bffe7b7",
+      "source": "https://www.footballdb.com/games/boxscore/detroit-lions-vs-minnesota-vikings-2026122012",
+      "sourceHeadingVerified": true,
+      "rows": [
+        {
+          "rank": 1,
+          "player": "Jameson Williams",
+          "market": "longest reception",
+          "side": "over",
+          "threshold": 18.5,
+          "actual": 42,
+          "grade": "hit"
+        },
+        {
+          "rank": 2,
+          "player": "Jake Bates",
+          "market": "field goals made",
+          "side": "under",
+          "threshold": 2.5,
+          "actual": 2,
+          "grade": "hit"
+        },
+        {
+          "rank": 3,
+          "player": "Justin Jefferson",
+          "market": "receiving yards",
+          "side": "over",
+          "threshold": 69.5,
+          "actual": 54,
+          "grade": "miss"
+        },
+        {
+          "rank": 4,
+          "player": "Amon-Ra St. Brown",
+          "market": "receptions",
+          "side": "over",
+          "threshold": 4.5,
+          "actual": 3,
+          "grade": "miss"
+        },
+        {
+          "rank": 5,
+          "player": "Aaron Jones",
+          "market": "receiving yards",
+          "side": "over",
+          "threshold": 9.5,
+          "actual": 21,
+          "grade": "hit"
+        },
+        {
+          "rank": 6,
+          "player": "Jared Goff",
+          "market": "completions",
+          "side": "under",
+          "threshold": 24.5,
+          "actual": 19,
+          "grade": "hit"
+        },
+        {
+          "rank": 7,
+          "player": "Jordan Mason",
+          "market": "rushing attempts",
+          "side": "over",
+          "threshold": 10.5,
+          "actual": 8,
+          "grade": "miss"
+        },
+        {
+          "rank": 8,
+          "player": "Kirk Cousins",
+          "market": "interceptions",
+          "side": "over",
+          "threshold": 0.5,
+          "actual": 2,
+          "grade": "hit"
+        },
+        {
+          "rank": 9,
+          "player": "Justin Jefferson",
+          "market": "receptions",
+          "side": "over",
+          "threshold": 6.5,
+          "actual": 8,
+          "grade": "hit"
+        },
+        {
+          "rank": 10,
+          "player": "Jahmyr Gibbs",
+          "market": "rushing attempts",
+          "side": "over",
+          "threshold": 15.5,
+          "actual": 26,
+          "grade": "hit"
+        },
+        {
+          "rank": 11,
+          "player": "Sam LaPorta",
+          "market": "receptions",
+          "side": "over",
+          "threshold": 2.5,
+          "actual": 5,
+          "grade": "hit"
+        },
+        {
+          "rank": 12,
+          "player": "Will Reichard",
+          "market": "field goals made",
+          "side": "under",
+          "threshold": 2.5,
+          "actual": 1,
+          "grade": "hit"
+        }
+      ],
+      "counts": {
+        "hits": 9,
+        "misses": 3,
+        "pushes": 0
+      }
+    }
+  ],
+  "additionalSource": "https://www.bengals.com/game-day/2026/regular-season/week-15-panthers/box-score",
+  "warnings": [
+    "FootballDB URL slugs inconsistent with returned matchup headings for first four; numeric IDs and page headings/date matched, Cincinnati selected stats cross-checked with official Bengals page; remaining source identity cross-check advisable",
+    "Mafe 0.75 threshold preserved; sportsbook settlement unverified",
+    "No original final pregame provenance authenticated",
+    "No changes to model or rankings"
+  ],
+  "counts": {
+    "hits": 38,
+    "misses": 22
+  },
+  "excludeFromAuthenticatedAggregate": true
+}
