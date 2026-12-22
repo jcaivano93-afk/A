@@ -1,0 +1,220 @@
+{
+  "status": "external_outcomes_corroborated_ranked_attribution_disputed",
+  "source": "https://www.footballdb.com/games/boxscore/new-york-jets-vs-arizona-cardinals-2026122011",
+  "sourceTool": "Firecrawl markdown scrape",
+  "gameDate": "2026-12-20",
+  "candidateArchive": "research/week15-recovery:research/2026/week15/NYJ-ARI/recovery-misattributed-shortlist.json",
+  "pregameResearchArchive": "research/week15-recovery:research/2026/week15/NYJ-ARI/pregame-recovered.json",
+  "rows": [
+    {
+      "rank": 1,
+      "player": "Geno Smith",
+      "market": "interceptions",
+      "side": "under",
+      "threshold": 0.5,
+      "actual": 1,
+      "statisticalGrade": "miss"
+    },
+    {
+      "rank": 2,
+      "player": "Breece Hall",
+      "market": "receptions",
+      "side": "over",
+      "threshold": 2.5,
+      "actual": 1,
+      "statisticalGrade": "miss"
+    },
+    {
+      "rank": 3,
+      "player": "Jason Sanders",
+      "market": "field_goals_made",
+      "side": "over",
+      "threshold": 1.5,
+      "actual": 2,
+      "statisticalGrade": "hit"
+    },
+    {
+      "rank": 4,
+      "player": "David Bailey",
+      "market": "sacks",
+      "side": "over",
+      "threshold": 0.5,
+      "actual": 0.5,
+      "statisticalGrade": "push"
+    },
+    {
+      "rank": 5,
+      "player": "Garrett Wilson",
+      "market": "receptions",
+      "side": "over",
+      "threshold": 3.5,
+      "actual": 4,
+      "statisticalGrade": "hit"
+    },
+    {
+      "rank": 6,
+      "player": "Geno Smith",
+      "market": "passing_yards",
+      "side": "under",
+      "threshold": 225.5,
+      "actual": 261,
+      "statisticalGrade": "miss"
+    },
+    {
+      "rank": 7,
+      "player": "Kenyon Sadiq",
+      "market": "receptions",
+      "side": "over",
+      "threshold": 1.5,
+      "actual": 4,
+      "statisticalGrade": "hit"
+    },
+    {
+      "rank": 8,
+      "player": "Trey McBride",
+      "market": "receptions",
+      "side": "under",
+      "threshold": 7.5,
+      "actual": 6,
+      "statisticalGrade": "hit"
+    },
+    {
+      "rank": 9,
+      "player": "Braelon Allen",
+      "market": "receptions",
+      "side": "under",
+      "threshold": 1.5,
+      "actual": 3,
+      "statisticalGrade": "miss"
+    },
+    {
+      "rank": 10,
+      "player": "Geno Smith",
+      "market": "passing_tds",
+      "side": "under",
+      "threshold": 1.5,
+      "actual": 2,
+      "statisticalGrade": "miss"
+    },
+    {
+      "rank": 11,
+      "player": "Breece Hall",
+      "market": "longest_rush",
+      "side": "under",
+      "threshold": 13.5,
+      "actual": 11,
+      "statisticalGrade": "hit"
+    },
+    {
+      "rank": 12,
+      "player": "Chad Ryland",
+      "market": "field_goals_made",
+      "side": "under",
+      "threshold": 1.5,
+      "actual": 0,
+      "statisticalGrade": "hit"
+    }
+  ],
+  "counts": {
+    "hit": 6,
+    "miss": 5,
+    "push": 1
+  },
+  "workload": {
+    "Allen": {
+      "carries": 24,
+      "rushYards": 86,
+      "targets": 3,
+      "receptions": 3,
+      "receivingYards": 10,
+      "combinedYards": 96,
+      "longestRush": 28
+    },
+    "Hall": {
+      "carries": 13,
+      "rushYards": 40,
+      "targets": 2,
+      "receptions": 1,
+      "receivingYards": 9,
+      "combinedYards": 49,
+      "longestRush": 11
+    },
+    "twoBackCarryShare": 0.6486486486486487,
+    "priorArchivedCarryCounts": [
+      {
+        "week": 12,
+        "Allen": 13,
+        "Hall": 11
+      },
+      {
+        "week": 14,
+        "Allen": 16,
+        "Hall": 11
+      }
+    ]
+  },
+  "referenceScreenings": [
+    {
+      "player": "Braelon Allen",
+      "market": "rush_attempts",
+      "side": "over",
+      "threshold": 7.5,
+      "lastFive": "5/5",
+      "season": "11/13",
+      "actual": 24,
+      "statisticalGrade": "hit",
+      "classification": "archived reference screening, not final ranked selection"
+    },
+    {
+      "player": "Braelon Allen",
+      "market": "rush_attempts",
+      "side": "over",
+      "threshold": 9.5,
+      "lastFive": "3/5",
+      "season": "9/13",
+      "actual": 24,
+      "statisticalGrade": "hit",
+      "classification": "archived reference screening, not final ranked selection"
+    },
+    {
+      "player": "Braelon Allen",
+      "market": "rushing_yards",
+      "side": "over",
+      "threshold": 29.5,
+      "lastFive": "5/5",
+      "season": "11/13",
+      "actual": 86,
+      "statisticalGrade": "hit",
+      "classification": "archived reference screening, not final ranked selection"
+    },
+    {
+      "player": "Braelon Allen",
+      "market": "receptions",
+      "side": "over",
+      "threshold": 0.5,
+      "lastFive": "5/5",
+      "season": "12/13",
+      "actual": 3,
+      "statisticalGrade": "hit",
+      "classification": "archived reference screening, not final ranked selection"
+    },
+    {
+      "player": "Braelon Allen",
+      "market": "combined_yards",
+      "side": "over",
+      "threshold": 39.5,
+      "lastFive": "5/5",
+      "season": "11/13",
+      "actual": 96,
+      "statisticalGrade": "hit",
+      "classification": "archived reference screening, not final ranked selection"
+    }
+  ],
+  "holds": [
+    "Original source summary labeled DAL-LAR; all listed players appear in NYJ-ARI box score, supporting matchup association but not original message provenance",
+    "Bailey equality is statistical push; sportsbook settlement not verified",
+    "Historical pregame logs not independently revalidated in this pass",
+    "Exclude from authenticated ranked aggregate; correlated reference screenings separate"
+  ],
+  "weightsChanged": false
+}
