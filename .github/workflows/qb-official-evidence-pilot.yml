@@ -1,0 +1,54 @@
+name: QB official evidence pilot
+on:
+  push:
+    branches: [research/qb-week15-unattended]
+    paths: [.github/workflows/qb-official-evidence-pilot.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: qb-espn-athlete-identities
+          run-id: 51119554337
+          github-token: ${{ github.token }}
+          path: identities
+      - name: Acquire official PDFs and alternate identity fields
+        run: |
+          set -euo pipefail
+          mkdir -p official
+          node <<'JS'
+          const fs=require('fs'),crypto=require('crypto');
+          const sources={
+            '2026_15_MIA_GB':'https://static.www.nfl.com/image/upload/v1797800031/gamecenter/ac604a6e-4feb-11f1-abca-2c54536568a9.pdf',
+            '2026_15_DET_MIN':'https://static.www.nfl.com/image/upload/v1797826919/gamecenter/ac7f6703-4feb-11f1-abca-2c54536568a9.pdf',
+            '2026_10_PIT_CIN':'https://static.www.nfl.com/image/upload/v1794803424/gamecenter/ab78aa48-4feb-11f1-abca-2c54536568a9.pdf',
+            '2026_11_TB_DET':'https://static.www.nfl.com/image/upload/v1795430927/gamecenter/ab999586-4feb-11f1-abca-2c54536568a9.pdf'
+          };
+          const manifest=[],holds=[],profiles=[];
+          async function get(url,file){const r=await fetch(url,{signal:AbortSignal.timeout(25000)});if(!r.ok)throw Error('HTTP '+r.status);const b=Buffer.from(await r.arrayBuffer());fs.writeFileSync('official/'+file,b);manifest.push({url,file,bytes:b.length,sha256:crypto.createHash('sha256').update(b).digest('hex'),retrievedAt:new Date().toISOString(),pregameEligible:false});return b;}
+          (async()=>{
+            for(const [id,url] of Object.entries(sources)){try{const b=await get(url,id+'.pdf');if(b.subarray(0,5).toString()!=='%PDF-')throw Error('not PDF');}catch(e){holds.push({id,reason:String(e.message)});}}
+            const idx=JSON.parse(fs.readFileSync('identities/index.json'));
+            for(const p of idx.records.filter(p=>p.position==='QB')){
+              try{const b=await get('https://sports.core.api.espn.com/v2/sports/football/nfl/athletes/'+p.id,'espn-'+p.id+'.json');const j=JSON.parse(b);if(String(j.id)!==String(p.id))throw Error('ID mismatch');profiles.push({id:p.id,name:j.fullName||j.displayName,dob:j.dateOfBirth||null,position:j.position?.abbreviation||null});}catch(e){holds.push({id:p.id,reason:String(e.message)});}
+            }
+            fs.writeFileSync('official/manifest.json',JSON.stringify({manifest,holds,profiles},null,2));
+            console.log('QB_OFFICIAL_ACQUISITION '+JSON.stringify({pdfs:manifest.filter(m=>m.file.endsWith('.pdf')).length,profiles:profiles.length,withDOB:profiles.filter(p=>p.dob).length,holds:holds.length}));
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+          for f in official/*.pdf; do
+            [ -f "$f" ] || continue
+            pdftotext -layout "$f" "${f%.pdf}.txt"
+            echo "GAMEBOOK $f"
+            grep -inE 'did not play|not active|substitutions|play by play|play-by-play|passing|rushing|lineups' "${f%.pdf}.txt" | head -25 || true
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qb-official-evidence-pilot
+          path: official
