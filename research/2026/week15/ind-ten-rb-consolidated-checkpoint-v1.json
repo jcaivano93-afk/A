@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "gameId": "2026_15_IND_TEN",
+  "status": "diagnostic_checkpoint_complete_with_unresolved_holds",
+  "archivePath": "research/2026/week15/batch-archive/2026_15_IND_TEN.json",
+  "archiveBlob": "48b863f882aa48493eab6aa167daed9711000717",
+  "sourceRun": 50980420607,
+  "grades": [
+    {
+      "gameId": "2026_15_IND_TEN",
+      "week": 15,
+      "frozenAt": "2026-12-20T17:45:52.766Z",
+      "kickoff": "2026-12-20T18:00:00.000Z",
+      "archiveCapturedAt": "2026-12-20T17:45:49.993Z",
+      "archiveSha256": "91fb4c8f6c17b41bc23673fe17f4d024b6b964ddc51c755c3dc03c991ae9f500",
+      "archiveStatus": "byte_verified_pregame_timestamps",
+      "archiveSelectionMatch": true,
+      "originalIndex": 2,
+      "playerId": "00-0035261",
+      "player": "Tony Pollard",
+      "team": "TEN",
+      "position": "RB",
+      "prop": "rushing_yards",
+      "market": null,
+      "threshold": 75,
+      "side": "over",
+      "rank": 3,
+      "thresholdStatus": "unverified_market_origin",
+      "gradingStatus": "not_graded",
+      "actual": 143,
+      "result": "hit",
+      "verification": "external_outcome_corroborated",
+      "historicalValues": [
+        33,
+        110,
+        75,
+        105,
+        62
+      ],
+      "historicalGrades": {
+        "hits": 2,
+        "misses": 2,
+        "pushes": 1,
+        "unknown": 0
+      },
+      "historicalCaution": "Longest values and participation require independent validation; archived zero is not necessarily a verified play."
+    },
+    {
+      "gameId": "2026_15_IND_TEN",
+      "week": 15,
+      "frozenAt": "2026-12-20T17:45:52.766Z",
+      "kickoff": "2026-12-20T18:00:00.000Z",
+      "archiveCapturedAt": "2026-12-20T17:45:49.993Z",
+      "archiveSha256": "91fb4c8f6c17b41bc23673fe17f4d024b6b964ddc51c755c3dc03c991ae9f500",
+      "archiveStatus": "byte_verified_pregame_timestamps",
+      "archiveSelectionMatch": true,
+      "originalIndex": 3,
+      "playerId": "00-0035261",
+      "player": "Tony Pollard",
+      "team": "TEN",
+      "position": "RB",
+      "prop": "receiving_yards",
+      "market": null,
+      "threshold": 16,
+      "side": "over",
+      "rank": 4,
+      "thresholdStatus": "unverified_market_origin",
+      "gradingStatus": "not_graded",
+      "actual": 15,
+      "result": "miss",
+      "verification": "external_outcome_corroborated",
+      "historicalValues": [
+        66,
+        0,
+        17,
+        2,
+        16
+      ],
+      "historicalGrades": {
+        "hits": 2,
+        "misses": 2,
+        "pushes": 1,
+        "unknown": 0
+      },
+      "historicalCaution": "Longest values and participation require independent validation; archived zero is not necessarily a verified play."
+    },
+    {
+      "gameId": "2026_15_IND_TEN",
+      "week": 15,
+      "frozenAt": "2026-12-20T17:45:52.766Z",
+      "kickoff": "2026-12-20T18:00:00.000Z",
+      "archiveCapturedAt": "2026-12-20T17:45:49.993Z",
+      "archiveSha256": "91fb4c8f6c17b41bc23673fe17f4d024b6b964ddc51c755c3dc03c991ae9f500",
+      "archiveStatus": "byte_verified_pregame_timestamps",
+      "archiveSelectionMatch": true,
+      "originalIndex": 4,
+      "playerId": "00-0035261",
+      "player": "Tony Pollard",
+      "team": "TEN",
+      "position": "RB",
+      "prop": "longest_reception",
+      "market": null,
+      "threshold": 5,
+      "side": "over",
+      "rank": 5,
+      "thresholdStatus": "unverified_market_origin",
+      "gradingStatus": "not_graded",
+      "actual": 11,
+      "result": "hit",
+      "verification": "external_outcome_corroborated",
+      "historicalValues": [
+        32,
+        0,
+        6,
+        2,
+        5
+      ],
+      "historicalGrades": {
+        "hits": 2,
+        "misses": 2,
+        "pushes": 1,
+        "unknown": 0
+      },
+      "historicalCaution": "Longest values and participation require independent validation; archived zero is not necessarily a verified play."
+    },
+    {
+      "gameId": "2026_15_IND_TEN",
+      "week": 15,
+      "frozenAt": "2026-12-20T17:45:52.766Z",
+      "kickoff": "2026-12-20T18:00:00.000Z",
+      "archiveCapturedAt": "2026-12-20T17:45:49.993Z",
+      "archiveSha256": "91fb4c8f6c17b41bc23673fe17f4d024b6b964ddc51c755c3dc03c991ae9f500",
+      "archiveStatus": "byte_verified_pregame_timestamps",
+      "archiveSelectionMatch": true,
+      "originalIndex": 8,
+      "playerId": "00-0041125",
+      "player": "Seth McGowan",
+      "team": "IND",
+      "position": "RB",
+      "prop": "rushing_yards",
+      "market": null,
+      "threshold": 45,
+      "side": "over",
+      "rank": 9,
+      "thresholdStatus": "unverified_market_origin",
+      "gradingStatus": "not_graded",
+      "actual": 55,
+      "result": "hit",
+      "verification": "external_outcome_corroborated",
+      "historicalValues": [
+        46,
+        29,
+        45,
+        77,
+        7
+      ],
+      "historicalGrades": {
+        "hits": 2,
+        "misses": 2,
+        "pushes": 1,
+        "unknown": 0
+      },
+      "historicalCaution": "Longest values and participation require independent validation; archived zero is not necessarily a verified play."
+    }
+  ],
+  "windows": {
+    "IND": {
+      "team": {
+        "games": 5,
+        "carries": 118,
+        "rushing_yards": 529,
+        "receiving_yards": 139,
+        "targets": 27,
+        "receptions": 23
+      },
+      "allowed": {
+        "games": 5,
+        "carries": 120,
+        "rushing_yards": 522,
+        "receiving_yards": 121,
+        "targets": 25,
+        "receptions": 20
+      },
+      "playerCarryShares": [
+        {
+          "player": "Jonathan Taylor",
+          "carries": 92,
+          "unknown": 0,
+          "share": 0.7796610169491526
+        },
+        {
+          "player": "Seth McGowan",
+          "carries": 21,
+          "unknown": 0,
+          "share": 0.17796610169491525
+        },
+        {
+          "player": "DJ Giddens",
+          "carries": 5,
+          "unknown": 0,
+          "share": 0.0423728813559322
+        },
+        {
+          "player": "Davon Booth",
+          "carries": 0,
+          "unknown": 0,
+          "share": 0
+        }
+      ]
+    },
+    "TEN": {
+      "team": {
+        "games": 5,
+        "carries": 115,
+        "rushing_yards": 429,
+        "receiving_yards": 108,
+        "targets": 25,
+        "receptions": 22
+      },
+      "allowed": {
+        "games": 5,
+        "carries": 113,
+        "rushing_yards": 418,
+        "receiving_yards": 149,
+        "targets": 21,
+        "receptions": 18
+      },
+      "playerCarryShares": [
+        {
+          "player": "Tony Pollard",
+          "carries": 105,
+          "unknown": 0,
+          "share": 0.9130434782608695
+        },
+        {
+          "player": "Tyjae Spears",
+          "carries": 4,
+          "unknown": 0,
+          "share": 0.034782608695652174
+        },
+        {
+          "player": "Michael Carter",
+          "carries": 4,
+          "unknown": 0,
+          "share": 0.034782608695652174
+        },
+        {
+          "player": "Julius Chestnut",
+          "carries": 0,
+          "unknown": 0,
+          "share": 0
+        },
+        {
+          "player": "Nicholas Singleton",
+          "carries": 2,
+          "unknown": 0,
+          "share": 0.017391304347826087
+        }
+      ]
+    }
+  },
+  "findings": [
+    "McGowan hit 45 threshold on four carries, 57-yard longest run; remaining three carries net -2 yards; explosive play sensitivity",
+    "Pollard 105/115 recorded prior five team carries; returned to full practice",
+    "Taylor held despite ACT roster; 11 carries 16 yards and 30 receiving archived"
+  ],
+  "sources": [
+    {
+      "url": "https://www.tennesseetitans.com/team/players-roster/tony-pollard/logs/",
+      "observed": "25 carries 143 yards, 2 catches 15 yards, longest 11",
+      "retrieved": "2026-12-22"
+    },
+    {
+      "url": "https://www.tennesseetitans.com/game-day/2026/reg-week15/colts-at-titans/box-score",
+      "observed": "McGowan 4 carries 55 yards longest 57; Pollard 25/143",
+      "retrieved": "2026-12-22"
+    },
+    {
+      "url": "https://www.tennesseetitans.com/news/week-15-injury-report-titans-vs-colts",
+      "observed": "Dec 18 update: Pollard ankle and McGowan hamstring DNP FP FP, no designation",
+      "retrieved": "2026-12-22"
+    },
+    {
+      "url": "https://www.colts.com/news/colts-announce-7-inactive-players-for-week-15-game-vs-tennessee-titans",
+      "observed": "McGowan active first game since W11 injury",
+      "retrieved": "2026-12-22"
+    },
+    {
+      "url": "https://www.tennesseetitans.com/news/titans-colts-week-15-postgame-notes",
+      "observed": "Retrospective: Skoronski returned after five games missed",
+      "retrieved": "2026-12-22"
+    }
+  ],
+  "holds": [
+    "Independent historical game logs and complete HB classification",
+    "Game-specific OL/DL blocking, coverage and verified pregame weather",
+    "Independent final identity and availability reconciliation",
+    "Original chat selections and sportsbook threshold authentication",
+    "No-reception longest market convention"
+  ],
+  "decision": "Diagnostic pass only; archive evidence and external corroboration kept separate. No model changes."
+}
