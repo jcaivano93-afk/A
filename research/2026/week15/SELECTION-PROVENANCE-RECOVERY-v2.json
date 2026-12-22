@@ -1,0 +1,944 @@
+{
+  "schema_version": 1,
+  "project": "Gridiron Edge",
+  "season": 2026,
+  "week": 15,
+  "recovery_date": "2026-12-22",
+  "scope": "Targeted prior conversation search, append-only corroboration. Summaries of past assistant output are not authenticated original messages; no new frozen predictions, no engine edits or redeploy. Distinguish candidate comparison, screenshot offer matching, and original pick authentication. All times reported UTC, schedule-derived kickoffs; minute-rounded reported references marked approximate.",
+  "previous_audit_commit": "9731b4004f0d9a9352b2edd5aed046eaf80e69e8",
+  "market_archive_commit": "2bc1e79cd0b846a5399487f3177b2bc50d613440",
+  "schedule_source_sha256": "59149d0252f251a637ebc7a511b8e0505a56108a3b20152a4f67197c112b9d17",
+  "saturday_candidate_list": {
+    "reported_timestamp_utc": "2026-12-19T21:46:51Z",
+    "status": "20 across two games, 10 each; reference candidate list, movable/stale lines, not final 20 per game",
+    "source": "Personal Context prior assistant output retrieval; follow-up confirms list slots 1-20 and distinct top-six research order; no original full transcript available",
+    "priority_research_order_reported": [
+      "Emanuel Wilson O37.5 rushing yards",
+      "James Cook O90.5 rushing yards",
+      "Jaxon Smith-Njigba O102.5 receiving yards",
+      "Caleb Williams U252.5 passing yards",
+      "Saquon Barkley U44.5 rushing yards",
+      "Zach Charbonnet O70.5 rushing yards"
+    ],
+    "rows": [
+      {
+        "recovered_list_slot": 1,
+        "matchup": "SEA@PHI",
+        "player": "Emanuel Wilson",
+        "market": "rushing_yards",
+        "side": "over",
+        "threshold": 37.5,
+        "reported_candidate_timestamp_utc": "2026-12-19T21:46:51Z",
+        "kickoff_utc": "2026-12-19T22:00Z",
+        "candidate_timing": "before_kickoff_by_reported_timestamp",
+        "candidate_status": "provisional_reference_lines_not_frozen",
+        "original_rank_authentication": "unavailable; slot numbers from summarized list, separate priority order",
+        "confidence": null,
+        "original_offer_provenance": "exact_pregame_capture_later_than_reported_candidate",
+        "exact_offer_matches": [
+          {
+            "filename": "IMG_0382.png",
+            "source_sha256": "01773ba61ba17724a42c932f4758727d57896303ff2147912fe930cac3d50dca",
+            "threshold": 37.5,
+            "phase": "pregame",
+            "displayed_device_time": "16:55"
+          }
+        ],
+        "other_captured_thresholds": [],
+        "actual": 49,
+        "outcome_comparison": "hit",
+        "outcome_source": {
+          "official_nfl_gamebook": "https://static.www.nfl.com/image/upload/v1797728427/gamecenter/ac414151-4feb-11f1-abca-2c54536568a9.pdf",
+          "espn_final_screenshot_filename": "image(20261220-005559).png",
+          "espn_final_screenshot_sha256": "345b7f89c12b8ea8df877ae8caad5b94d674c0fdb20f7b0ecfda5e26a0e52762",
+          "independent_final_individual_tables_agree": true,
+          "does_not_certify_play_by_play_completeness": true
+        }
+      },
+      {
+        "recovered_list_slot": 2,
+        "matchup": "SEA@PHI",
+        "player": "Zach Charbonnet",
+        "market": "rushing_yards",
+        "side": "over",
+        "threshold": 70.5,
+        "reported_candidate_timestamp_utc": "2026-12-19T21:46:51Z",
+        "kickoff_utc": "2026-12-19T22:00Z",
+        "candidate_timing": "before_kickoff_by_reported_timestamp",
+        "candidate_status": "provisional_reference_lines_not_frozen",
+        "original_rank_authentication": "unavailable; slot numbers from summarized list, separate priority order",
+        "confidence": null,
+        "original_offer_provenance": "no_exact_captured_offer",
+        "exact_offer_matches": [],
+        "other_captured_thresholds": [
+          72.5
+        ],
+        "actual": 60,
+        "outcome_comparison": "miss",
+        "outcome_source": {
+          "official_nfl_gamebook": "https://static.www.nfl.com/image/upload/v1797728427/gamecenter/ac414151-4feb-11f1-abca-2c54536568a9.pdf",
+          "espn_final_screenshot_filename": "image(20261220-005559).png",
+          "espn_final_screenshot_sha256": "345b7f89c12b8ea8df877ae8caad5b94d674c0fdb20f7b0ecfda5e26a0e52762",
+          "independent_final_individual_tables_agree": true,
+          "does_not_certify_play_by_play_completeness": true
+        }
+      },
+      {
+        "recovered_list_slot": 3,
+        "matchup": "SEA@PHI",
+        "player": "Saquon Barkley",
+        "market": "rushing_yards",
+        "side": "under",
+        "threshold": 44.5,
+        "reported_candidate_timestamp_utc": "2026-12-19T21:46:51Z",
+        "kickoff_utc": "2026-12-19T22:00Z",
+        "candidate_timing": "before_kickoff_by_reported_timestamp",
+        "candidate_status": "provisional_reference_lines_not_frozen",
+        "original_rank_authentication": "unavailable; slot numbers from summarized list, separate priority order",
+        "confidence": null,
+        "original_offer_provenance": "exact_pregame_capture_later_than_reported_candidate",
+        "exact_offer_matches": [
+          {
+            "filename": "IMG_0382.png",
+            "source_sha256": "01773ba61ba17724a42c932f4758727d57896303ff2147912fe930cac3d50dca",
+            "threshold": 44.5,
+            "phase": "pregame",
+            "displayed_device_time": "16:55"
+          }
+        ],
+        "other_captured_thresholds": [],
+        "actual": 37,
+        "outcome_comparison": "hit",
+        "outcome_source": {
+          "official_nfl_gamebook": "https://static.www.nfl.com/image/upload/v1797728427/gamecenter/ac414151-4feb-11f1-abca-2c54536568a9.pdf",
+          "espn_final_screenshot_filename": "image(20261220-005559).png",
+          "espn_final_screenshot_sha256": "345b7f89c12b8ea8df877ae8caad5b94d674c0fdb20f7b0ecfda5e26a0e52762",
+          "independent_final_individual_tables_agree": true,
+          "does_not_certify_play_by_play_completeness": true
+        }
+      },
+      {
+        "recovered_list_slot": 4,
+        "matchup": "SEA@PHI",
+        "player": "Tank Bigsby",
+        "market": "rushing_yards",
+        "side": "under",
+        "threshold": 8.5,
+        "reported_candidate_timestamp_utc": "2026-12-19T21:46:51Z",
+        "kickoff_utc": "2026-12-19T22:00Z",
+        "candidate_timing": "before_kickoff_by_reported_timestamp",
+        "candidate_status": "provisional_reference_lines_not_frozen",
+        "original_rank_authentication": "unavailable; slot numbers from summarized list, separate priority order",
+        "confidence": null,
+        "original_offer_provenance": "exact_pregame_capture_later_than_reported_candidate",
+        "exact_offer_matches": [
+          {
+            "filename": "IMG_0382.png",
+            "source_sha256": "01773ba61ba17724a42c932f4758727d57896303ff2147912fe930cac3d50dca",
+            "threshold": 8.5,
+            "phase": "pregame",
+            "displayed_device_time": "16:55"
+          }
+        ],
+        "other_captured_thresholds": [],
+        "actual": 13,
+        "outcome_comparison": "miss",
+        "outcome_source": {
+          "official_nfl_gamebook": "https://static.www.nfl.com/image/upload/v1797728427/gamecenter/ac414151-4feb-11f1-abca-2c54536568a9.pdf",
+          "espn_final_screenshot_filename": "image(20261220-005559).png",
+          "espn_final_screenshot_sha256": "345b7f89c12b8ea8df877ae8caad5b94d674c0fdb20f7b0ecfda5e26a0e52762",
+          "independent_final_individual_tables_agree": true,
+          "does_not_certify_play_by_play_completeness": true
+        }
+      },
+      {
+        "recovered_list_slot": 5,
+        "matchup": "SEA@PHI",
+        "player": "Sam Darnold",
+        "market": "passing_yards",
+        "side": "under",
+        "threshold": 213.5,
+        "reported_candidate_timestamp_utc": "2026-12-19T21:46:51Z",
+        "kickoff_utc": "2026-12-19T22:00Z",
+        "candidate_timing": "before_kickoff_by_reported_timestamp",
+        "candidate_status": "provisional_reference_lines_not_frozen",
+        "original_rank_authentication": "unavailable; slot numbers from summarized list, separate priority order",
+        "confidence": null,
+        "original_offer_provenance": "exact_pregame_capture_later_than_reported_candidate",
+        "exact_offer_matches": [
+          {
+            "filename": "IMG_0384.png",
+            "source_sha256": "176863d54d3ef30e611990ec693ee56de16b355a315a6f77779893d607870fc5",
+            "threshold": 213.5,
+            "phase": "pregame",
+            "displayed_device_time": "16:56"
+          }
+        ],
+        "other_captured_thresholds": [],
+        "actual": 221,
+        "outcome_comparison": "miss",
+        "outcome_source": {
+          "official_nfl_gamebook": "https://static.www.nfl.com/image/upload/v1797728427/gamecenter/ac414151-4feb-11f1-abca-2c54536568a9.pdf",
+          "espn_final_screenshot_filename": "image(20261220-005559).png",
+          "espn_final_screenshot_sha256": "345b7f89c12b8ea8df877ae8caad5b94d674c0fdb20f7b0ecfda5e26a0e52762",
+          "independent_final_individual_tables_agree": true,
+          "does_not_certify_play_by_play_completeness": true
+        }
+      },
+      {
+        "recovered_list_slot": 6,
+        "matchup": "SEA@PHI",
+        "player": "Joe Milton III",
+        "market": "passing_yards",
+        "side": "under",
+        "threshold": 170.5,
+        "reported_candidate_timestamp_utc": "2026-12-19T21:46:51Z",
+        "kickoff_utc": "2026-12-19T22:00Z",
+        "candidate_timing": "before_kickoff_by_reported_timestamp",
+        "candidate_status": "provisional_reference_lines_not_frozen",
+        "original_rank_authentication": "unavailable; slot numbers from summarized list, separate priority order",
+        "confidence": null,
+        "original_offer_provenance": "no_exact_captured_offer",
+        "exact_offer_matches": [],
+        "other_captured_thresholds": [
+          163.5
+        ],
+        "actual": 235,
+        "outcome_comparison": "miss",
+        "outcome_source": {
+          "official_nfl_gamebook": "https://static.www.nfl.com/image/upload/v1797728427/gamecenter/ac414151-4feb-11f1-abca-2c54536568a9.pdf",
+          "espn_final_screenshot_filename": "image(20261220-005559).png",
+          "espn_final_screenshot_sha256": "345b7f89c12b8ea8df877ae8caad5b94d674c0fdb20f7b0ecfda5e26a0e52762",
+          "independent_final_individual_tables_agree": true,
+          "does_not_certify_play_by_play_completeness": true
+        }
+      },
+      {
+        "recovered_list_slot": 7,
+        "matchup": "SEA@PHI",
+        "player": "Jaxon Smith-Njigba",
+        "market": "receiving_yards",
+        "side": "over",
+        "threshold": 102.5,
+        "reported_candidate_timestamp_utc": "2026-12-19T21:46:51Z",
+        "kickoff_utc": "2026-12-19T22:00Z",
+        "candidate_timing": "before_kickoff_by_reported_timestamp",
+        "candidate_status": "provisional_reference_lines_not_frozen",
+        "original_rank_authentication": "unavailable; slot numbers from summarized list, separate priority order",
+        "confidence": null,
+        "original_offer_provenance": "no_exact_captured_offer",
+        "exact_offer_matches": [],
+        "other_captured_thresholds": [
+          104.5
+        ],
+        "actual": 65,
+        "outcome_comparison": "miss",
+        "outcome_source": {
+          "official_nfl_gamebook": "https://static.www.nfl.com/image/upload/v1797728427/gamecenter/ac414151-4feb-11f1-abca-2c54536568a9.pdf",
+          "espn_final_screenshot_filename": "image(20261220-005559).png",
+          "espn_final_screenshot_sha256": "345b7f89c12b8ea8df877ae8caad5b94d674c0fdb20f7b0ecfda5e26a0e52762",
+          "independent_final_individual_tables_agree": true,
+          "does_not_certify_play_by_play_completeness": true
+        }
+      },
+      {
+        "recovered_list_slot": 8,
+        "matchup": "SEA@PHI",
+        "player": "DeVonta Smith",
+        "market": "receiving_yards",
+        "side": "over",
+        "threshold": 61.5,
+        "reported_candidate_timestamp_utc": "2026-12-19T21:46:51Z",
+        "kickoff_utc": "2026-12-19T22:00Z",
+        "candidate_timing": "before_kickoff_by_reported_timestamp",
+        "candidate_status": "provisional_reference_lines_not_frozen",
+        "original_rank_authentication": "unavailable; slot numbers from summarized list, separate priority order",
+        "confidence": null,
+        "original_offer_provenance": "exact_pregame_capture_later_than_reported_candidate",
+        "exact_offer_matches": [
+          {
+            "filename": "IMG_0378.png",
+            "source_sha256": "c5cc7be1b1cdf4bae4cbce4ce1d9b477b94e62331771d01fbbf31cc7675ac54a",
+            "threshold": 61.5,
+            "phase": "pregame",
+            "displayed_device_time": "16:51"
+          }
+        ],
+        "other_captured_thresholds": [],
+        "actual": 99,
+        "outcome_comparison": "hit",
+        "outcome_source": {
+          "official_nfl_gamebook": "https://static.www.nfl.com/image/upload/v1797728427/gamecenter/ac414151-4feb-11f1-abca-2c54536568a9.pdf",
+          "espn_final_screenshot_filename": "image(20261220-005559).png",
+          "espn_final_screenshot_sha256": "345b7f89c12b8ea8df877ae8caad5b94d674c0fdb20f7b0ecfda5e26a0e52762",
+          "independent_final_individual_tables_agree": true,
+          "does_not_certify_play_by_play_completeness": true
+        }
+      },
+      {
+        "recovered_list_slot": 9,
+        "matchup": "SEA@PHI",
+        "player": "Makai Lemon",
+        "market": "receiving_yards",
+        "side": "over",
+        "threshold": 27.5,
+        "reported_candidate_timestamp_utc": "2026-12-19T21:46:51Z",
+        "kickoff_utc": "2026-12-19T22:00Z",
+        "candidate_timing": "before_kickoff_by_reported_timestamp",
+        "candidate_status": "provisional_reference_lines_not_frozen",
+        "original_rank_authentication": "unavailable; slot numbers from summarized list, separate priority order",
+        "confidence": null,
+        "original_offer_provenance": "exact_pregame_capture_later_than_reported_candidate",
+        "exact_offer_matches": [
+          {
+            "filename": "IMG_0378.png",
+            "source_sha256": "c5cc7be1b1cdf4bae4cbce4ce1d9b477b94e62331771d01fbbf31cc7675ac54a",
+            "threshold": 27.5,
+            "phase": "pregame",
+            "displayed_device_time": "16:51"
+          }
+        ],
+        "other_captured_thresholds": [],
+        "actual": 64,
+        "outcome_comparison": "hit",
+        "outcome_source": {
+          "official_nfl_gamebook": "https://static.www.nfl.com/image/upload/v1797728427/gamecenter/ac414151-4feb-11f1-abca-2c54536568a9.pdf",
+          "espn_final_screenshot_filename": "image(20261220-005559).png",
+          "espn_final_screenshot_sha256": "345b7f89c12b8ea8df877ae8caad5b94d674c0fdb20f7b0ecfda5e26a0e52762",
+          "independent_final_individual_tables_agree": true,
+          "does_not_certify_play_by_play_completeness": true
+        }
+      },
+      {
+        "recovered_list_slot": 10,
+        "matchup": "SEA@PHI",
+        "player": "DeVonta Smith",
+        "market": "receptions",
+        "side": "under",
+        "threshold": 5.5,
+        "reported_candidate_timestamp_utc": "2026-12-19T21:46:51Z",
+        "kickoff_utc": "2026-12-19T22:00Z",
+        "candidate_timing": "before_kickoff_by_reported_timestamp",
+        "candidate_status": "provisional_reference_lines_not_frozen",
+        "original_rank_authentication": "unavailable; slot numbers from summarized list, separate priority order",
+        "confidence": null,
+        "original_offer_provenance": "no_exact_captured_offer",
+        "exact_offer_matches": [],
+        "other_captured_thresholds": [
+          4.5
+        ],
+        "actual": 4,
+        "outcome_comparison": "hit",
+        "outcome_source": {
+          "official_nfl_gamebook": "https://static.www.nfl.com/image/upload/v1797728427/gamecenter/ac414151-4feb-11f1-abca-2c54536568a9.pdf",
+          "espn_final_screenshot_filename": "image(20261220-005559).png",
+          "espn_final_screenshot_sha256": "345b7f89c12b8ea8df877ae8caad5b94d674c0fdb20f7b0ecfda5e26a0e52762",
+          "independent_final_individual_tables_agree": true,
+          "does_not_certify_play_by_play_completeness": true
+        }
+      },
+      {
+        "recovered_list_slot": 11,
+        "matchup": "CHI@BUF",
+        "player": "James Cook",
+        "market": "rushing_yards",
+        "side": "over",
+        "threshold": 90.5,
+        "reported_candidate_timestamp_utc": "2026-12-19T21:46:51Z",
+        "kickoff_utc": "2026-12-20T01:20Z",
+        "candidate_timing": "before_kickoff_by_reported_timestamp",
+        "candidate_status": "provisional_reference_lines_not_frozen",
+        "original_rank_authentication": "unavailable; slot numbers from summarized list, separate priority order",
+        "confidence": null,
+        "original_offer_provenance": "no_exact_captured_offer",
+        "exact_offer_matches": [],
+        "other_captured_thresholds": [
+          91.5
+        ],
+        "actual": 115,
+        "outcome_comparison": "hit",
+        "outcome_source": {
+          "official_nfl_gamebook": "https://static.www.nfl.com/image/upload/v1797741751/gamecenter/ac603d57-4feb-11f1-abca-2c54536568a9.pdf",
+          "espn_final_screenshot_filename": "image(20261220-043504).png",
+          "espn_final_screenshot_sha256": "05eac48bc74ccc0cd8d360ce84ae73cdd448b8d4f7c8242d985b369d052800ea",
+          "independent_final_individual_tables_agree": true,
+          "does_not_certify_play_by_play_completeness": true
+        }
+      },
+      {
+        "recovered_list_slot": 12,
+        "matchup": "CHI@BUF",
+        "player": "James Cook",
+        "market": "rushing_attempts",
+        "side": "over",
+        "threshold": 19.5,
+        "reported_candidate_timestamp_utc": "2026-12-19T21:46:51Z",
+        "kickoff_utc": "2026-12-20T01:20Z",
+        "candidate_timing": "before_kickoff_by_reported_timestamp",
+        "candidate_status": "provisional_reference_lines_not_frozen",
+        "original_rank_authentication": "unavailable; slot numbers from summarized list, separate priority order",
+        "confidence": null,
+        "original_offer_provenance": "no_exact_captured_offer",
+        "exact_offer_matches": [],
+        "other_captured_thresholds": [],
+        "actual": 20,
+        "outcome_comparison": "hit",
+        "outcome_source": {
+          "official_nfl_gamebook": "https://static.www.nfl.com/image/upload/v1797741751/gamecenter/ac603d57-4feb-11f1-abca-2c54536568a9.pdf",
+          "espn_final_screenshot_filename": "image(20261220-043504).png",
+          "espn_final_screenshot_sha256": "05eac48bc74ccc0cd8d360ce84ae73cdd448b8d4f7c8242d985b369d052800ea",
+          "independent_final_individual_tables_agree": true,
+          "does_not_certify_play_by_play_completeness": true
+        }
+      },
+      {
+        "recovered_list_slot": 13,
+        "matchup": "CHI@BUF",
+        "player": "D'Andre Swift",
+        "market": "rushing_yards",
+        "side": "over",
+        "threshold": 46.5,
+        "reported_candidate_timestamp_utc": "2026-12-19T21:46:51Z",
+        "kickoff_utc": "2026-12-20T01:20Z",
+        "candidate_timing": "before_kickoff_by_reported_timestamp",
+        "candidate_status": "provisional_reference_lines_not_frozen",
+        "original_rank_authentication": "unavailable; slot numbers from summarized list, separate priority order",
+        "confidence": null,
+        "original_offer_provenance": "no_exact_captured_offer",
+        "exact_offer_matches": [],
+        "other_captured_thresholds": [
+          47.5
+        ],
+        "actual": 25,
+        "outcome_comparison": "miss",
+        "outcome_source": {
+          "official_nfl_gamebook": "https://static.www.nfl.com/image/upload/v1797741751/gamecenter/ac603d57-4feb-11f1-abca-2c54536568a9.pdf",
+          "espn_final_screenshot_filename": "image(20261220-043504).png",
+          "espn_final_screenshot_sha256": "05eac48bc74ccc0cd8d360ce84ae73cdd448b8d4f7c8242d985b369d052800ea",
+          "independent_final_individual_tables_agree": true,
+          "does_not_certify_play_by_play_completeness": true
+        }
+      },
+      {
+        "recovered_list_slot": 14,
+        "matchup": "CHI@BUF",
+        "player": "Kyle Monangai",
+        "market": "rushing_yards",
+        "side": "under",
+        "threshold": 39.5,
+        "reported_candidate_timestamp_utc": "2026-12-19T21:46:51Z",
+        "kickoff_utc": "2026-12-20T01:20Z",
+        "candidate_timing": "before_kickoff_by_reported_timestamp",
+        "candidate_status": "provisional_reference_lines_not_frozen",
+        "original_rank_authentication": "unavailable; slot numbers from summarized list, separate priority order",
+        "confidence": null,
+        "original_offer_provenance": "exact_untimed_capture_only",
+        "exact_offer_matches": [
+          {
+            "filename": "image(10).png",
+            "source_sha256": "3200ea7a3a0c8953b5862bf5d9d7cad146dc35ac408b1abbb6222a4d3254f84d",
+            "threshold": 39.5,
+            "phase": "unknown",
+            "displayed_device_time": null
+          }
+        ],
+        "other_captured_thresholds": [
+          40.5
+        ],
+        "actual": 42,
+        "outcome_comparison": "miss",
+        "outcome_source": {
+          "official_nfl_gamebook": "https://static.www.nfl.com/image/upload/v1797741751/gamecenter/ac603d57-4feb-11f1-abca-2c54536568a9.pdf",
+          "espn_final_screenshot_filename": "image(20261220-043504).png",
+          "espn_final_screenshot_sha256": "05eac48bc74ccc0cd8d360ce84ae73cdd448b8d4f7c8242d985b369d052800ea",
+          "independent_final_individual_tables_agree": true,
+          "does_not_certify_play_by_play_completeness": true
+        }
+      },
+      {
+        "recovered_list_slot": 15,
+        "matchup": "CHI@BUF",
+        "player": "Josh Allen",
+        "market": "passing_yards",
+        "side": "under",
+        "threshold": 254.5,
+        "reported_candidate_timestamp_utc": "2026-12-19T21:46:51Z",
+        "kickoff_utc": "2026-12-20T01:20Z",
+        "candidate_timing": "before_kickoff_by_reported_timestamp",
+        "candidate_status": "provisional_reference_lines_not_frozen",
+        "original_rank_authentication": "unavailable; slot numbers from summarized list, separate priority order",
+        "confidence": null,
+        "original_offer_provenance": "no_exact_captured_offer",
+        "exact_offer_matches": [],
+        "other_captured_thresholds": [
+          253.5
+        ],
+        "actual": 296,
+        "outcome_comparison": "miss",
+        "outcome_source": {
+          "official_nfl_gamebook": "https://static.www.nfl.com/image/upload/v1797741751/gamecenter/ac603d57-4feb-11f1-abca-2c54536568a9.pdf",
+          "espn_final_screenshot_filename": "image(20261220-043504).png",
+          "espn_final_screenshot_sha256": "05eac48bc74ccc0cd8d360ce84ae73cdd448b8d4f7c8242d985b369d052800ea",
+          "independent_final_individual_tables_agree": true,
+          "does_not_certify_play_by_play_completeness": true
+        }
+      },
+      {
+        "recovered_list_slot": 16,
+        "matchup": "CHI@BUF",
+        "player": "Josh Allen",
+        "market": "rushing_yards",
+        "side": "over",
+        "threshold": 41.5,
+        "reported_candidate_timestamp_utc": "2026-12-19T21:46:51Z",
+        "kickoff_utc": "2026-12-20T01:20Z",
+        "candidate_timing": "before_kickoff_by_reported_timestamp",
+        "candidate_status": "provisional_reference_lines_not_frozen",
+        "original_rank_authentication": "unavailable; slot numbers from summarized list, separate priority order",
+        "confidence": null,
+        "original_offer_provenance": "no_exact_captured_offer",
+        "exact_offer_matches": [],
+        "other_captured_thresholds": [
+          40.5
+        ],
+        "actual": 47,
+        "outcome_comparison": "hit",
+        "outcome_source": {
+          "official_nfl_gamebook": "https://static.www.nfl.com/image/upload/v1797741751/gamecenter/ac603d57-4feb-11f1-abca-2c54536568a9.pdf",
+          "espn_final_screenshot_filename": "image(20261220-043504).png",
+          "espn_final_screenshot_sha256": "05eac48bc74ccc0cd8d360ce84ae73cdd448b8d4f7c8242d985b369d052800ea",
+          "independent_final_individual_tables_agree": true,
+          "does_not_certify_play_by_play_completeness": true
+        }
+      },
+      {
+        "recovered_list_slot": 17,
+        "matchup": "CHI@BUF",
+        "player": "Caleb Williams",
+        "market": "passing_yards",
+        "side": "under",
+        "threshold": 252.5,
+        "reported_candidate_timestamp_utc": "2026-12-19T21:46:51Z",
+        "kickoff_utc": "2026-12-20T01:20Z",
+        "candidate_timing": "before_kickoff_by_reported_timestamp",
+        "candidate_status": "provisional_reference_lines_not_frozen",
+        "original_rank_authentication": "unavailable; slot numbers from summarized list, separate priority order",
+        "confidence": null,
+        "original_offer_provenance": "no_exact_captured_offer",
+        "exact_offer_matches": [],
+        "other_captured_thresholds": [
+          255.5
+        ],
+        "actual": 391,
+        "outcome_comparison": "miss",
+        "outcome_source": {
+          "official_nfl_gamebook": "https://static.www.nfl.com/image/upload/v1797741751/gamecenter/ac603d57-4feb-11f1-abca-2c54536568a9.pdf",
+          "espn_final_screenshot_filename": "image(20261220-043504).png",
+          "espn_final_screenshot_sha256": "05eac48bc74ccc0cd8d360ce84ae73cdd448b8d4f7c8242d985b369d052800ea",
+          "independent_final_individual_tables_agree": true,
+          "does_not_certify_play_by_play_completeness": true
+        }
+      },
+      {
+        "recovered_list_slot": 18,
+        "matchup": "CHI@BUF",
+        "player": "DJ Moore",
+        "market": "receiving_yards",
+        "side": "over",
+        "threshold": 60.5,
+        "reported_candidate_timestamp_utc": "2026-12-19T21:46:51Z",
+        "kickoff_utc": "2026-12-20T01:20Z",
+        "candidate_timing": "before_kickoff_by_reported_timestamp",
+        "candidate_status": "provisional_reference_lines_not_frozen",
+        "original_rank_authentication": "unavailable; slot numbers from summarized list, separate priority order",
+        "confidence": null,
+        "original_offer_provenance": "exact_pregame_capture_later_than_reported_candidate",
+        "exact_offer_matches": [
+          {
+            "filename": "IMG_0379.png",
+            "source_sha256": "8a332897e02091934031fe56da550f9fed4b872767a6b9072952a4d945169029",
+            "threshold": 60.5,
+            "phase": "pregame",
+            "displayed_device_time": "16:51"
+          }
+        ],
+        "other_captured_thresholds": [
+          61.5
+        ],
+        "actual": 113,
+        "outcome_comparison": "hit",
+        "outcome_source": {
+          "official_nfl_gamebook": "https://static.www.nfl.com/image/upload/v1797741751/gamecenter/ac603d57-4feb-11f1-abca-2c54536568a9.pdf",
+          "espn_final_screenshot_filename": "image(20261220-043504).png",
+          "espn_final_screenshot_sha256": "05eac48bc74ccc0cd8d360ce84ae73cdd448b8d4f7c8242d985b369d052800ea",
+          "independent_final_individual_tables_agree": true,
+          "does_not_certify_play_by_play_completeness": true
+        }
+      },
+      {
+        "recovered_list_slot": 19,
+        "matchup": "CHI@BUF",
+        "player": "Rome Odunze",
+        "market": "receiving_yards",
+        "side": "under",
+        "threshold": 63.5,
+        "reported_candidate_timestamp_utc": "2026-12-19T21:46:51Z",
+        "kickoff_utc": "2026-12-20T01:20Z",
+        "candidate_timing": "before_kickoff_by_reported_timestamp",
+        "candidate_status": "provisional_reference_lines_not_frozen",
+        "original_rank_authentication": "unavailable; slot numbers from summarized list, separate priority order",
+        "confidence": null,
+        "original_offer_provenance": "no_exact_captured_offer",
+        "exact_offer_matches": [],
+        "other_captured_thresholds": [
+          64.5
+        ],
+        "actual": 102,
+        "outcome_comparison": "miss",
+        "outcome_source": {
+          "official_nfl_gamebook": "https://static.www.nfl.com/image/upload/v1797741751/gamecenter/ac603d57-4feb-11f1-abca-2c54536568a9.pdf",
+          "espn_final_screenshot_filename": "image(20261220-043504).png",
+          "espn_final_screenshot_sha256": "05eac48bc74ccc0cd8d360ce84ae73cdd448b8d4f7c8242d985b369d052800ea",
+          "independent_final_individual_tables_agree": true,
+          "does_not_certify_play_by_play_completeness": true
+        }
+      },
+      {
+        "recovered_list_slot": 20,
+        "matchup": "CHI@BUF",
+        "player": "Khalil Shakir",
+        "market": "receiving_yards",
+        "side": "under",
+        "threshold": 55.5,
+        "reported_candidate_timestamp_utc": "2026-12-19T21:46:51Z",
+        "kickoff_utc": "2026-12-20T01:20Z",
+        "candidate_timing": "before_kickoff_by_reported_timestamp",
+        "candidate_status": "provisional_reference_lines_not_frozen",
+        "original_rank_authentication": "unavailable; slot numbers from summarized list, separate priority order",
+        "confidence": null,
+        "original_offer_provenance": "no_exact_captured_offer",
+        "exact_offer_matches": [],
+        "other_captured_thresholds": [
+          56.5
+        ],
+        "actual": 130,
+        "outcome_comparison": "miss",
+        "outcome_source": {
+          "official_nfl_gamebook": "https://static.www.nfl.com/image/upload/v1797741751/gamecenter/ac603d57-4feb-11f1-abca-2c54536568a9.pdf",
+          "espn_final_screenshot_filename": "image(20261220-043504).png",
+          "espn_final_screenshot_sha256": "05eac48bc74ccc0cd8d360ce84ae73cdd448b8d4f7c8242d985b369d052800ea",
+          "independent_final_individual_tables_agree": true,
+          "does_not_certify_play_by_play_completeness": true
+        }
+      }
+    ],
+    "outcome_counts": {
+      "hit": 9,
+      "miss": 11
+    },
+    "by_matchup": {
+      "SEA@PHI": {
+        "hit": 5,
+        "miss": 5
+      },
+      "CHI@BUF": {
+        "hit": 4,
+        "miss": 6
+      }
+    },
+    "offer_match_counts": {
+      "exact_pregame_capture_later_than_reported_candidate": 7,
+      "no_exact_captured_offer": 12,
+      "exact_untimed_capture_only": 1
+    },
+    "later_21_52_45Z_shortlist": "Already preserved independently in SATURDAY-MARKET-AND-SELECTION-RECOVERY-v1.json; 3 hits, 1 miss, Burden hold. Not combined with earlier list.",
+    "revision_overlap": [
+      {
+        "player": "DJ Moore",
+        "market": "receiving_yards",
+        "earlier_side": "over",
+        "earlier_line": 60.5,
+        "later_side": "over",
+        "later_line": 60.5,
+        "status": "same_selection_repeated"
+      },
+      {
+        "player": "Rome Odunze",
+        "market": "receiving_yards",
+        "earlier_side": "under",
+        "earlier_line": 63.5,
+        "later_side": "over",
+        "later_line": 64.5,
+        "status": "separate_revision_not_replacement"
+      }
+    ]
+  },
+  "jax_market_corroborations": [
+    {
+      "rank_in_existing_ledger": 2,
+      "matchup": "JAX-HOU",
+      "player": "Josh Cameron",
+      "side": "over",
+      "threshold": 12.5,
+      "market": "receiving yards",
+      "prior_market_status": "held_missing_original_market",
+      "new_market_status": "pregame_conversation_summary_corroborated_not_original_transcript",
+      "reported_market_reference_timestamp_utc": "2026-12-20T13:50:23Z",
+      "reported_consolidated_shortlist_timestamp_utc": "2026-12-20T14:19:41Z",
+      "kickoff_utc": "2026-12-20T18:00Z",
+      "source_scope": "Personal Context retrieval of prior assistant output. Earlier market wording and later complete pregame shortlist match player+side+threshold; prior rank number from recovered ledger, not independently authenticated.",
+      "actual": 25.0,
+      "outcome_comparison": "hit",
+      "outcome_provenance": {
+        "official_gamebook": "https://static.www.nfl.com/image/upload/v1797801771/gamecenter/ac604e37-4feb-11f1-abca-2c54536568a9.pdf",
+        "official_gamebook_sha256": "c75e3a66fc081a5c692ea8dbe744446e86cb2dfd3212b93c4d2fddf5fcb4d990",
+        "official_gamebook_text_sha256": "740d384fcd988afbd55122d9bdf2189d1169c412cec34008da4b75fb79af0532",
+        "espn_raw_source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873132",
+        "espn_game_sha256": "35a7a4bb8d898a37e9a2349cd6720ba113972925f509a22f8489ed262f387a8d",
+        "final_individual_stats_agree": true,
+        "actual_participation": "2 targets",
+        "play_by_play_completeness": "not certified"
+      }
+    },
+    {
+      "rank_in_existing_ledger": 4,
+      "matchup": "JAX-HOU",
+      "player": "Nico Collins",
+      "side": "over",
+      "threshold": 63.5,
+      "market": "receiving yards",
+      "prior_market_status": "held_missing_original_market",
+      "new_market_status": "pregame_conversation_summary_corroborated_not_original_transcript",
+      "reported_market_reference_timestamp_utc": "2026-12-20T13:58:51Z",
+      "reported_consolidated_shortlist_timestamp_utc": "2026-12-20T14:19:41Z",
+      "kickoff_utc": "2026-12-20T18:00Z",
+      "source_scope": "Personal Context retrieval of prior assistant output. Earlier market wording and later complete pregame shortlist match player+side+threshold; prior rank number from recovered ledger, not independently authenticated.",
+      "actual": 37.0,
+      "outcome_comparison": "miss",
+      "outcome_provenance": {
+        "official_gamebook": "https://static.www.nfl.com/image/upload/v1797801771/gamecenter/ac604e37-4feb-11f1-abca-2c54536568a9.pdf",
+        "official_gamebook_sha256": "c75e3a66fc081a5c692ea8dbe744446e86cb2dfd3212b93c4d2fddf5fcb4d990",
+        "official_gamebook_text_sha256": "740d384fcd988afbd55122d9bdf2189d1169c412cec34008da4b75fb79af0532",
+        "espn_raw_source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873132",
+        "espn_game_sha256": "35a7a4bb8d898a37e9a2349cd6720ba113972925f509a22f8489ed262f387a8d",
+        "final_individual_stats_agree": true,
+        "actual_participation": "7 targets",
+        "play_by_play_completeness": "not certified"
+      }
+    },
+    {
+      "rank_in_existing_ledger": 5,
+      "matchup": "JAX-HOU",
+      "player": "Brian Thomas Jr.",
+      "side": "under",
+      "threshold": 19.5,
+      "market": "receiving yards",
+      "prior_market_status": "held_missing_original_market",
+      "new_market_status": "pregame_conversation_summary_corroborated_not_original_transcript",
+      "reported_market_reference_timestamp_utc": "2026-12-20T13:58:51Z",
+      "reported_consolidated_shortlist_timestamp_utc": "2026-12-20T14:19:41Z",
+      "kickoff_utc": "2026-12-20T18:00Z",
+      "source_scope": "Personal Context retrieval of prior assistant output. Earlier market wording and later complete pregame shortlist match player+side+threshold; prior rank number from recovered ledger, not independently authenticated.",
+      "actual": 0.0,
+      "outcome_comparison": "hit",
+      "outcome_provenance": {
+        "official_gamebook": "https://static.www.nfl.com/image/upload/v1797801771/gamecenter/ac604e37-4feb-11f1-abca-2c54536568a9.pdf",
+        "official_gamebook_sha256": "c75e3a66fc081a5c692ea8dbe744446e86cb2dfd3212b93c4d2fddf5fcb4d990",
+        "official_gamebook_text_sha256": "740d384fcd988afbd55122d9bdf2189d1169c412cec34008da4b75fb79af0532",
+        "espn_raw_source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873132",
+        "espn_game_sha256": "35a7a4bb8d898a37e9a2349cd6720ba113972925f509a22f8489ed262f387a8d",
+        "final_individual_stats_agree": true,
+        "actual_participation": "2 targets",
+        "play_by_play_completeness": "not certified"
+      }
+    },
+    {
+      "rank_in_existing_ledger": 6,
+      "matchup": "JAX-HOU",
+      "player": "Tank Dell",
+      "side": "under",
+      "threshold": 31.5,
+      "market": "receiving yards",
+      "prior_market_status": "held_missing_original_market",
+      "new_market_status": "pregame_conversation_summary_corroborated_not_original_transcript",
+      "reported_market_reference_timestamp_utc": "2026-12-20T13:50:23Z",
+      "reported_consolidated_shortlist_timestamp_utc": "2026-12-20T14:19:41Z",
+      "kickoff_utc": "2026-12-20T18:00Z",
+      "source_scope": "Personal Context retrieval of prior assistant output. Earlier market wording and later complete pregame shortlist match player+side+threshold; prior rank number from recovered ledger, not independently authenticated.",
+      "actual": 68.0,
+      "outcome_comparison": "miss",
+      "outcome_provenance": {
+        "official_gamebook": "https://static.www.nfl.com/image/upload/v1797801771/gamecenter/ac604e37-4feb-11f1-abca-2c54536568a9.pdf",
+        "official_gamebook_sha256": "c75e3a66fc081a5c692ea8dbe744446e86cb2dfd3212b93c4d2fddf5fcb4d990",
+        "official_gamebook_text_sha256": "740d384fcd988afbd55122d9bdf2189d1169c412cec34008da4b75fb79af0532",
+        "espn_raw_source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873132",
+        "espn_game_sha256": "35a7a4bb8d898a37e9a2349cd6720ba113972925f509a22f8489ed262f387a8d",
+        "final_individual_stats_agree": true,
+        "actual_participation": "7 targets",
+        "play_by_play_completeness": "not certified"
+      }
+    },
+    {
+      "rank_in_existing_ledger": 7,
+      "matchup": "JAX-HOU",
+      "player": "Brenton Strange",
+      "side": "under",
+      "threshold": 23.5,
+      "market": "receiving yards",
+      "prior_market_status": "held_missing_original_market",
+      "new_market_status": "pregame_conversation_summary_corroborated_not_original_transcript",
+      "reported_market_reference_timestamp_utc": "2026-12-20T14:17:14Z",
+      "reported_consolidated_shortlist_timestamp_utc": "2026-12-20T14:19:41Z",
+      "kickoff_utc": "2026-12-20T18:00Z",
+      "source_scope": "Personal Context retrieval of prior assistant output. Earlier market wording and later complete pregame shortlist match player+side+threshold; prior rank number from recovered ledger, not independently authenticated.",
+      "actual": 20.0,
+      "outcome_comparison": "hit",
+      "outcome_provenance": {
+        "official_gamebook": "https://static.www.nfl.com/image/upload/v1797801771/gamecenter/ac604e37-4feb-11f1-abca-2c54536568a9.pdf",
+        "official_gamebook_sha256": "c75e3a66fc081a5c692ea8dbe744446e86cb2dfd3212b93c4d2fddf5fcb4d990",
+        "official_gamebook_text_sha256": "740d384fcd988afbd55122d9bdf2189d1169c412cec34008da4b75fb79af0532",
+        "espn_raw_source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873132",
+        "espn_game_sha256": "35a7a4bb8d898a37e9a2349cd6720ba113972925f509a22f8489ed262f387a8d",
+        "final_individual_stats_agree": true,
+        "actual_participation": "2 targets",
+        "play_by_play_completeness": "not certified"
+      }
+    }
+  ],
+  "sunday_previous_baseline": {
+    "hits": 61,
+    "misses": 40,
+    "held": 7,
+    "resolved": 101,
+    "rate": 0.6039603960396039,
+    "scope": "previous RAW-OUTCOME-AND-VOLUME-REPLAY-v1, 108 rows"
+  },
+  "sunday_summary_corroborated_comparison_scenario": {
+    "hits": 64,
+    "misses": 42,
+    "held": 2,
+    "resolved": 106,
+    "rate": 0.6037735849056604,
+    "scope": "same 108 rows with newly context-corroborated JAX five market labels; still recovered-summary level, not authenticated original choices"
+  },
+  "sunday_ranked_slots_missing": [
+    {
+      "matchup": "CLE-NYG",
+      "required_count": 12,
+      "status": "missing_final_list",
+      "recovered_context": "2026-12-20T15:08:11Z preliminary 15 candidates explicitly not finalized; earlier RB reference screens, no final ranks",
+      "do_not_count_as_final": true
+    },
+    {
+      "matchup": "DAL-LAR",
+      "required_count": 12,
+      "status": "missing_final_list",
+      "recovered_context": "17 preliminary candidates referenced, separate provisional 4-list at 2026-12-20T18:01:11Z before 21:25Z kickoff; no final ranked 12. Existing DAL-LAR/pregame-recovered.json preserves four RB candidate screens.",
+      "later_provisional_four": [
+        {
+          "player": "CeeDee Lamb",
+          "market": "longest reception",
+          "side": "over",
+          "line": 26.5
+        },
+        {
+          "player": "Colby Parkinson",
+          "market": "receptions",
+          "side": "over",
+          "line": 1.5
+        },
+        {
+          "player": "Brandon Aubrey",
+          "market": "field goals made",
+          "side": "under",
+          "line": 2.5
+        },
+        {
+          "player": "Matthew Stafford",
+          "market": "interceptions",
+          "side": "over",
+          "line": 0.5
+        }
+      ],
+      "do_not_count_as_final": true
+    },
+    {
+      "matchup": "NYJ-ARI",
+      "required_count": 12,
+      "status": "missing_final_list",
+      "recovered_context": "Original uploaded 11:55 AM ET document marks final ranking pending; later searches did not establish original ranked 12. Braelon Allen reference screens remain research only.",
+      "do_not_count_as_final": true
+    }
+  ],
+  "missing_slot_count": 36,
+  "direction_conflicts": [
+    {
+      "matchup": "NO-TB",
+      "player": "Chris Olave",
+      "rank_in_existing_ledger": 4,
+      "market": "receiving yards",
+      "line": 69.5,
+      "kickoff_utc": "2026-12-20T18:00Z",
+      "sources": [
+        {
+          "reported_timestamp_utc": "2026-12-20T16:50:07Z",
+          "side": "over",
+          "label": "provisional rank 4, pregame"
+        },
+        {
+          "reported_timestamp_utc": "2026-12-20T17:56:00Z",
+          "side": "under",
+          "label": "12:56 ET reference in later Dec 21 audit; reported time approximate; no formal revision proven"
+        },
+        {
+          "reported_timestamp_utc": "2026-12-20T18:01:11Z",
+          "side": "under",
+          "label": "top-four list, after scheduled kickoff, live phase not authenticated"
+        }
+      ],
+      "actual": 104,
+      "status": "held_direction_conflict",
+      "decision": "preserve original archived over and all alternates; no retrospective substitution"
+    },
+    {
+      "matchup": "MIA-GB",
+      "player": "Jordan Love",
+      "rank_in_existing_ledger": 11,
+      "market": "interceptions",
+      "line": 0.5,
+      "kickoff_utc": "2026-12-20T18:00Z",
+      "sources": [
+        {
+          "reported_timestamp_utc": "2026-12-20T07:53:00Z",
+          "side": "over",
+          "label": "early QB research candidate; not final ranking"
+        },
+        {
+          "reported_timestamp_utc": null,
+          "side": "over",
+          "label": "archived rank 11; original timestamp unavailable"
+        },
+        {
+          "reported_timestamp_utc": "2026-12-20T18:24:04Z",
+          "side": "under",
+          "label": "separate one-per-matchup interception list, after scheduled kickoff; live phase not authenticated"
+        }
+      ],
+      "actual": 0,
+      "status": "held_direction_conflict",
+      "decision": "do not infer original rank direction or use later one-per-matchup list to flip it"
+    }
+  ],
+  "authenticated_original_predictions_added": 0,
+  "decision": "Market labels now supported by timestamped pregame conversation summaries for five JAX rows; use updated comparison scenario at summary evidence tier only. Keep previous baseline intact and both direction holds. Do not present either as validated accuracy or tune from these outcomes. Three final 12 lists remain missing; retrieving summaries repeatedly cannot prove original transcript. Prioritize exact export or automatic capture for future predictions.",
+  "checks": {
+    "saturday_20_distinct_slots": true,
+    "saturday_timestamp_before_each_kickoff": true,
+    "jax_five_held_labels_corroborated_at_summary_tier": true,
+    "jax_source_hash_checks_passed": true,
+    "no_candidate_threshold_substitutions": true,
+    "sunday_same_denominator_108": true,
+    "no_cross_revision_double_count": true,
+    "no_frozen_predictions_added": true
+  }
+}
