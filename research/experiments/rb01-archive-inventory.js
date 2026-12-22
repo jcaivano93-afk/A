@@ -97,6 +97,27 @@ async function main(){
      if(Number.isFinite(kickoff)&&timestamp(e.frozenAt)<kickoff&&timestamp(a.capturedAt)<kickoff&&timestamp(a.pregameCutoff?.targetKickoffIso)===kickoff&&String(a.pregameCutoff?.targetGameId)===id&&a.pregameCutoff?.sourceAsOfKickoff===true&&a.sourceManifest?.ok===true&&Number(a.sourceManifest.season)===2026&&required.every(k=>Object.hasOwn(a.sourceManifest.sources||{},k))&&times.length&&times.every(t=>Number.isFinite(t)&&t<kickoff)){
       row.archiveStatus='byte_verified_pregame_timestamps';w.byteVerifiedPregameArchives++;
       row.archiveKickoff=a.targetKickoffIso;row.archiveCapturedAt=a.capturedAt;
+      if(id==='2026_15_CHI_BUF'){
+       try{
+        const sourceFile=path.join(dir,'chi-buf-pregame.tar.gz');
+        fs.writeFileSync(sourceFile,await checkRef(sr));
+        const priorSchedule=extractJson(sourceFile,'data/schedules.json');
+        const priorStats=extractJson(sourceFile,'data/stats_player.json');
+        const eligible=new Set(a.pregameCutoff.eligibleGameIds||[]);
+        const bufGames=priorSchedule.filter(g=>Number(g.season)===2026&&String(g.season_type||g.game_type)==='REG'&&eligible.has(g.game_id)&&(g.home_team==='BUF'||g.away_team==='BUF')&&Number(g.week)<15).sort((x,y)=>Number(y.week)-Number(x.week)).slice(0,5).reverse();
+        const num=x=>x===null||x===undefined||String(x).trim()===''?null:Number.isFinite(Number(x))?Number(x):null;
+        const statFields=['carries','rushing_yards','receptions','receiving_yards','targets'];
+        const totals=rows=>Object.fromEntries(statFields.map(k=>[k,rows.length&&rows.every(r=>r[k]!==null)?rows.reduce((n,r)=>n+r[k],0):null]));
+        const summarize=(g,team)=>{
+         const raw=priorStats.filter(r=>String(r.game_id)===String(g.game_id)&&r.team===team&&Number(r.season)===2026);
+         const backs=raw.filter(r=>['RB','HB','FB'].includes(String(r.position).toUpperCase())).map(r=>({playerId:r.player_id??r.gsis_id??null,player:r.player_display_name??r.player_name??null,position:r.position,...Object.fromEntries(statFields.map(k=>[k,num(r[k])]))}));
+         return {gameId:g.game_id,week:Number(g.week),team,home:g.home_team,away:g.away_team,rows:backs,totals:totals(backs),classification:'source RB/HB/FB combined; independent HB classification and participation not verified'};
+        };
+        const opponents=bufGames.map(g=>summarize(g,g.home_team==='BUF'?g.away_team:g.home_team));
+        const chicagoGames=priorSchedule.filter(g=>Number(g.season)===2026&&String(g.season_type||g.game_type)==='REG'&&eligible.has(g.game_id)&&(g.home_team==='CHI'||g.away_team==='CHI')&&Number(g.week)<15).sort((x,y)=>Number(y.week)-Number(x.week)).slice(0,5).reverse();
+        report.chiBufOpponent={status:bufGames.length===5&&chicagoGames.length===5?'archived_source_only':'incomplete_window',sourceArchiveSha256:sr.sha256,sourceFetchedAt:a.sourceManifest.sources.stats_player?.fetchedAt??null,buffaloOpponents:opponents,chicagoBackfield:chicagoGames.map(g=>summarize(g,'CHI')),warnings:['Five prior weeks selected from archived schedule and cutoff eligible IDs; exact historical final timestamps not independently verified.','Source position and stat rows do not establish complete HB denominator. No missing value converted to zero.']};
+       }catch{report.chiBufOpponent={status:'held_archive_extraction_error'};}
+      }
      }else row.holds.push('pregame_timing_or_manifest_incomplete');
     }catch(err){row.archiveStatus='held';row.holds.push('archive_verification_failed');}
    }
@@ -124,6 +145,7 @@ main().catch(()=>{report.status='incomplete_inventory_error';process.exitCode=1;
  console.log('RB01_WEEK15_SELECTION_SUMMARY '+JSON.stringify({count:selections.length,matched:selections.filter(s=>s.archiveSelectionMatch).length,marketCounts}));
  for(const s of selections){const {originalCandidate,...summary}=s;console.log('RB01_WEEK15_SELECTION '+JSON.stringify(summary));}
  if(report.chiBufRb)console.log('RB01_CHI_BUF_RB '+JSON.stringify(report.chiBufRb));
+ if(report.chiBufOpponent)console.log('RB01_CHI_BUF_OPPONENT '+JSON.stringify(report.chiBufOpponent));
  console.log('RB01_INVENTORY_SUMMARY '+JSON.stringify({status:report.status,weeks:report.weeks,objects:report.objects,unmatchedFrozenCount:report.unmatchedFrozenIds.length,warnings:report.warnings}));
  if(report.status!=='inventory_only')process.exitCode=1;
 });
