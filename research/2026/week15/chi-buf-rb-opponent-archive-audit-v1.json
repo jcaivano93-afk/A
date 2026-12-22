@@ -1,0 +1,548 @@
+{
+  "status": "archived_source_only",
+  "sourceRun": 50976594051,
+  "sourceJob": 157374456949,
+  "sourceArchiveSha256": "ff0f43f69a69b112ff0d4bb39b67882baaeba1022f20b0d6378d8db74c40735a",
+  "sourceFetchedAt": "2026-12-19T21:21:07.858Z",
+  "buffaloOpponents": [
+    {
+      "gameId": "2026_10_BUF_NYJ",
+      "week": 10,
+      "team": "NYJ",
+      "home": "NYJ",
+      "away": "BUF",
+      "rows": [
+        {
+          "playerId": "00-0034959",
+          "player": "Andrew Beck",
+          "position": "FB",
+          "carries": 1,
+          "rushing_yards": 2,
+          "receptions": 0,
+          "receiving_yards": 0,
+          "targets": 0
+        },
+        {
+          "playerId": "00-0036842",
+          "player": "Kene Nwangwu",
+          "position": "RB",
+          "carries": 0,
+          "rushing_yards": 0,
+          "receptions": 0,
+          "receiving_yards": 0,
+          "targets": 0
+        },
+        {
+          "playerId": "00-0038120",
+          "player": "Breece Hall",
+          "position": "RB",
+          "carries": 11,
+          "rushing_yards": 41,
+          "receptions": 4,
+          "receiving_yards": 67,
+          "targets": 4
+        },
+        {
+          "playerId": "00-0039794",
+          "player": "Braelon Allen",
+          "position": "RB",
+          "carries": 8,
+          "rushing_yards": 40,
+          "receptions": 1,
+          "receiving_yards": 6,
+          "targets": 1
+        },
+        {
+          "playerId": "00-0039798",
+          "player": "Isaiah Davis",
+          "position": "RB",
+          "carries": 0,
+          "rushing_yards": 0,
+          "receptions": 0,
+          "receiving_yards": 0,
+          "targets": 0
+        }
+      ],
+      "totals": {
+        "carries": 20,
+        "rushing_yards": 83,
+        "receptions": 5,
+        "receiving_yards": 73,
+        "targets": 5
+      },
+      "classification": "source RB/HB/FB combined; independent HB classification and participation not verified"
+    },
+    {
+      "gameId": "2026_11_MIA_BUF",
+      "week": 11,
+      "team": "MIA",
+      "home": "BUF",
+      "away": "MIA",
+      "rows": [
+        {
+          "playerId": "00-0039874",
+          "player": "Jaylen Wright",
+          "position": "RB",
+          "carries": 5,
+          "rushing_yards": 10,
+          "receptions": 0,
+          "receiving_yards": 0,
+          "targets": 0
+        },
+        {
+          "playerId": "00-0040198",
+          "player": "Ollie Gordon II",
+          "position": "RB",
+          "carries": 11,
+          "rushing_yards": 69,
+          "receptions": 2,
+          "receiving_yards": -2,
+          "targets": 3
+        },
+        {
+          "playerId": "00-0041096",
+          "player": "Kaytron Allen",
+          "position": "RB",
+          "carries": 0,
+          "rushing_yards": 0,
+          "receptions": 0,
+          "receiving_yards": 0,
+          "targets": 0
+        },
+        {
+          "playerId": "00-0041436",
+          "player": "DJ Herman",
+          "position": "RB",
+          "carries": 0,
+          "rushing_yards": 0,
+          "receptions": 1,
+          "receiving_yards": 7,
+          "targets": 1
+        }
+      ],
+      "totals": {
+        "carries": 16,
+        "rushing_yards": 79,
+        "receptions": 3,
+        "receiving_yards": 5,
+        "targets": 4
+      },
+      "classification": "source RB/HB/FB combined; independent HB classification and participation not verified"
+    },
+    {
+      "gameId": "2026_12_KC_BUF",
+      "week": 12,
+      "team": "KC",
+      "home": "BUF",
+      "away": "KC",
+      "rows": [
+        {
+          "playerId": "00-0040547",
+          "player": "Nate Carter",
+          "position": "RB",
+          "carries": 0,
+          "rushing_yards": 0,
+          "receptions": 0,
+          "receiving_yards": 0,
+          "targets": 0
+        },
+        {
+          "playerId": "00-0040959",
+          "player": "Jaydn Ott",
+          "position": "RB",
+          "carries": 0,
+          "rushing_yards": 0,
+          "receptions": 0,
+          "receiving_yards": 0,
+          "targets": 0
+        },
+        {
+          "playerId": "00-0041013",
+          "player": "Emmett Johnson",
+          "position": "RB",
+          "carries": 17,
+          "rushing_yards": 72,
+          "receptions": 4,
+          "receiving_yards": 24,
+          "targets": 4
+        }
+      ],
+      "totals": {
+        "carries": 17,
+        "rushing_yards": 72,
+        "receptions": 4,
+        "receiving_yards": 24,
+        "targets": 4
+      },
+      "classification": "source RB/HB/FB combined; independent HB classification and participation not verified"
+    },
+    {
+      "gameId": "2026_13_BUF_NE",
+      "week": 13,
+      "team": "NE",
+      "home": "NE",
+      "away": "BUF",
+      "rows": [
+        {
+          "playerId": "00-0036875",
+          "player": "Rhamondre Stevenson",
+          "position": "RB",
+          "carries": 17,
+          "rushing_yards": 92,
+          "receptions": 4,
+          "receiving_yards": 24,
+          "targets": 5
+        },
+        {
+          "playerId": "00-0040556",
+          "player": "Corey Kiner",
+          "position": "RB",
+          "carries": 6,
+          "rushing_yards": 16,
+          "receptions": 0,
+          "receiving_yards": 0,
+          "targets": 0
+        },
+        {
+          "playerId": "00-0040568",
+          "player": "Lan Larison",
+          "position": "RB",
+          "carries": 0,
+          "rushing_yards": 0,
+          "receptions": 0,
+          "receiving_yards": 0,
+          "targets": 0
+        }
+      ],
+      "totals": {
+        "carries": 23,
+        "rushing_yards": 108,
+        "receptions": 4,
+        "receiving_yards": 24,
+        "targets": 5
+      },
+      "classification": "source RB/HB/FB combined; independent HB classification and participation not verified"
+    },
+    {
+      "gameId": "2026_14_BUF_GB",
+      "week": 14,
+      "team": "GB",
+      "home": "GB",
+      "away": "BUF",
+      "rows": [
+        {
+          "playerId": "00-0035700",
+          "player": "Josh Jacobs",
+          "position": "RB",
+          "carries": 19,
+          "rushing_yards": 76,
+          "receptions": 3,
+          "receiving_yards": 15,
+          "targets": 3
+        },
+        {
+          "playerId": "00-0038685",
+          "player": "Chris Brooks",
+          "position": "RB",
+          "carries": 1,
+          "rushing_yards": 9,
+          "receptions": 3,
+          "receiving_yards": 9,
+          "targets": 3
+        }
+      ],
+      "totals": {
+        "carries": 20,
+        "rushing_yards": 85,
+        "receptions": 6,
+        "receiving_yards": 24,
+        "targets": 6
+      },
+      "classification": "source RB/HB/FB combined; independent HB classification and participation not verified"
+    }
+  ],
+  "chicagoBackfield": [
+    {
+      "gameId": "2026_09_TB_CHI",
+      "week": 9,
+      "team": "CHI",
+      "home": "CHI",
+      "away": "TB",
+      "rows": [
+        {
+          "playerId": "00-0036020",
+          "player": "Salvon Ahmed",
+          "position": "RB",
+          "carries": 5,
+          "rushing_yards": 25,
+          "receptions": 0,
+          "receiving_yards": 0,
+          "targets": 0
+        },
+        {
+          "playerId": "00-0036275",
+          "player": "D'Andre Swift",
+          "position": "RB",
+          "carries": 12,
+          "rushing_yards": 31,
+          "receptions": 0,
+          "receiving_yards": 0,
+          "targets": 1
+        },
+        {
+          "playerId": "00-0039021",
+          "player": "Roschon Johnson",
+          "position": "RB",
+          "carries": 0,
+          "rushing_yards": 0,
+          "receptions": 0,
+          "receiving_yards": 0,
+          "targets": 0
+        }
+      ],
+      "totals": {
+        "carries": 17,
+        "rushing_yards": 56,
+        "receptions": 0,
+        "receiving_yards": 0,
+        "targets": 1
+      },
+      "classification": "source RB/HB/FB combined; independent HB classification and participation not verified"
+    },
+    {
+      "gameId": "2026_11_NO_CHI",
+      "week": 11,
+      "team": "CHI",
+      "home": "CHI",
+      "away": "NO",
+      "rows": [
+        {
+          "playerId": "00-0036020",
+          "player": "Salvon Ahmed",
+          "position": "RB",
+          "carries": 6,
+          "rushing_yards": 33,
+          "receptions": 0,
+          "receiving_yards": 0,
+          "targets": 0
+        },
+        {
+          "playerId": "00-0036275",
+          "player": "D'Andre Swift",
+          "position": "RB",
+          "carries": 13,
+          "rushing_yards": 51,
+          "receptions": 2,
+          "receiving_yards": 8,
+          "targets": 2
+        },
+        {
+          "playerId": "00-0040236",
+          "player": "Kyle Monangai",
+          "position": "RB",
+          "carries": 8,
+          "rushing_yards": 18,
+          "receptions": 0,
+          "receiving_yards": 0,
+          "targets": 1
+        }
+      ],
+      "totals": {
+        "carries": 27,
+        "rushing_yards": 102,
+        "receptions": 2,
+        "receiving_yards": 8,
+        "targets": 3
+      },
+      "classification": "source RB/HB/FB combined; independent HB classification and participation not verified"
+    },
+    {
+      "gameId": "2026_12_CHI_DET",
+      "week": 12,
+      "team": "CHI",
+      "home": "DET",
+      "away": "CHI",
+      "rows": [
+        {
+          "playerId": "00-0036020",
+          "player": "Salvon Ahmed",
+          "position": "RB",
+          "carries": 3,
+          "rushing_yards": 50,
+          "receptions": 2,
+          "receiving_yards": 17,
+          "targets": 2
+        },
+        {
+          "playerId": "00-0036275",
+          "player": "D'Andre Swift",
+          "position": "RB",
+          "carries": 9,
+          "rushing_yards": 65,
+          "receptions": 7,
+          "receiving_yards": 97,
+          "targets": 8
+        },
+        {
+          "playerId": "00-0040236",
+          "player": "Kyle Monangai",
+          "position": "RB",
+          "carries": 8,
+          "rushing_yards": 15,
+          "receptions": 1,
+          "receiving_yards": 14,
+          "targets": 2
+        }
+      ],
+      "totals": {
+        "carries": 20,
+        "rushing_yards": 130,
+        "receptions": 10,
+        "receiving_yards": 128,
+        "targets": 12
+      },
+      "classification": "source RB/HB/FB combined; independent HB classification and participation not verified"
+    },
+    {
+      "gameId": "2026_13_JAX_CHI",
+      "week": 13,
+      "team": "CHI",
+      "home": "CHI",
+      "away": "JAX",
+      "rows": [
+        {
+          "playerId": "00-0036275",
+          "player": "D'Andre Swift",
+          "position": "RB",
+          "carries": 12,
+          "rushing_yards": 35,
+          "receptions": 0,
+          "receiving_yards": 0,
+          "targets": 1
+        },
+        {
+          "playerId": "00-0039021",
+          "player": "Roschon Johnson",
+          "position": "RB",
+          "carries": 0,
+          "rushing_yards": 0,
+          "receptions": 0,
+          "receiving_yards": 0,
+          "targets": 0
+        },
+        {
+          "playerId": "00-0040236",
+          "player": "Kyle Monangai",
+          "position": "RB",
+          "carries": 12,
+          "rushing_yards": 55,
+          "receptions": 1,
+          "receiving_yards": 13,
+          "targets": 1
+        }
+      ],
+      "totals": {
+        "carries": 24,
+        "rushing_yards": 90,
+        "receptions": 1,
+        "receiving_yards": 13,
+        "targets": 2
+      },
+      "classification": "source RB/HB/FB combined; independent HB classification and participation not verified"
+    },
+    {
+      "gameId": "2026_14_CHI_MIA",
+      "week": 14,
+      "team": "CHI",
+      "home": "MIA",
+      "away": "CHI",
+      "rows": [
+        {
+          "playerId": "00-0036020",
+          "player": "Salvon Ahmed",
+          "position": "RB",
+          "carries": 4,
+          "rushing_yards": 15,
+          "receptions": 1,
+          "receiving_yards": 5,
+          "targets": 1
+        },
+        {
+          "playerId": "00-0040236",
+          "player": "Kyle Monangai",
+          "position": "RB",
+          "carries": 21,
+          "rushing_yards": 82,
+          "receptions": 1,
+          "receiving_yards": 10,
+          "targets": 2
+        }
+      ],
+      "totals": {
+        "carries": 25,
+        "rushing_yards": 97,
+        "receptions": 2,
+        "receiving_yards": 15,
+        "targets": 3
+      },
+      "classification": "source RB/HB/FB combined; independent HB classification and participation not verified"
+    }
+  ],
+  "warnings": [
+    "Five prior weeks selected from archived schedule and cutoff eligible IDs; exact historical final timestamps not independently verified.",
+    "Source position and stat rows do not establish complete HB denominator. No missing value converted to zero."
+  ],
+  "derived": {
+    "buffalo": {
+      "games": 5,
+      "carries": 96,
+      "rushYards": 427,
+      "receivingYards": 150,
+      "yardsPerCarry": 4.447916666666667
+    },
+    "chicago": {
+      "games": 5,
+      "carries": 113,
+      "sharedWeeks": [
+        11,
+        12,
+        13
+      ],
+      "sharedDenominator": 71,
+      "byPlayer": {
+        "00-0036020": {
+          "player": "Salvon Ahmed",
+          "carries": 9,
+          "yards": 83,
+          "carryShare": 0.1267605633802817
+        },
+        "00-0036275": {
+          "player": "D'Andre Swift",
+          "carries": 34,
+          "yards": 151,
+          "carryShare": 0.4788732394366197
+        },
+        "00-0040236": {
+          "player": "Kyle Monangai",
+          "carries": 28,
+          "yards": 88,
+          "carryShare": 0.39436619718309857
+        },
+        "00-0039021": {
+          "player": "Roschon Johnson",
+          "carries": 0,
+          "yards": 0,
+          "carryShare": 0
+        }
+      }
+    }
+  },
+  "holds": [
+    "Independent opponent box scores and HB classification",
+    "Opponent offensive line quality",
+    "Buffalo defensive personnel and season rank",
+    "Exact final timestamps",
+    "Week 15 longest reception and final box score corroboration"
+  ],
+  "decision": "No weights changed; distinguish team opportunity from per-player workload and efficiency; do not treat injury replacement workload as shared workload."
+}
