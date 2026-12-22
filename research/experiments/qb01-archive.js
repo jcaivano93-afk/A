@@ -33,7 +33,15 @@ async function main(){
  const stats=extract('stats_player').filter(r=>Number(r.season)===2026&&Number(r.week)<15&&r.season_type==='REG');
  const schedules=new Map(extract('schedules').map(g=>[g.game_id,{kickoff:kickoff(g)}]));
  const teams=pair.split('_');const players=[...new Set(stats.filter(r=>r.position==='QB'&&teams.includes(r.team)).map(r=>r.player_id))];
- const rows=players.map(p=>({playerId:p,history:history(stats,p,a.targetKickoffIso,schedules)}));
+ const pbp=extract('pbp');
+ const byGame=new Map();
+ for(const play of pbp){if(!schedules.has(play.game_id))continue;if(!byGame.has(play.game_id))byGame.set(play.game_id,[]);byGame.get(play.game_id).push(play);}
+ const rows=players.map(p=>({playerId:p,history:history(stats,p,a.targetKickoffIso,schedules).map(h=>{
+ const plays=byGame.get(h.game_id)||[];
+ // Source bytes are authenticated, but completeness is not independently established.
+ const provisional=longest(plays,p,h.game_id,plays.length>0);
+ return {...h,provisionalLongest:provisional,playByPlayRows:plays.length,longestStatus:'held_pending_completeness_and_official_reconciliation'};
+ })}));
  report.push({id,status:'provisional_stats_only',sourceSha256:sr.sha256,players:rows,holds:['participation','identity','longest_play_completeness','opponent_allowances','market_origin']});
  }catch(err){report.push({id,status:'held',reason:String(err.message)});}}}finally{fs.rmSync(dir,{recursive:true,force:true});}
  fs.mkdirSync('research-output',{recursive:true});fs.writeFileSync('research-output/qb-week15-provisional.json',JSON.stringify(report,null,2));if(report.some(r=>r.status==='held'))process.exitCode=1;
