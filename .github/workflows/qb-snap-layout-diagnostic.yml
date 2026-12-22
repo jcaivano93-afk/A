@@ -1,0 +1,44 @@
+name: QB snap layout diagnostic
+on:
+  push:
+    branches: [research/qb-week15-unattended]
+    paths: [.github/workflows/qb-snap-layout-diagnostic.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: qb-official-evidence-pilot
+          run-id: 51120144807
+          github-token: ${{ github.token }}
+          path: official
+      - run: |
+          sudo apt-get update && sudo apt-get install -y poppler-utils
+          node <<'JS'
+          const fs=require('fs'),crypto=require('crypto'),assert=require('assert/strict'),cp=require('child_process');
+          const manifest=JSON.parse(fs.readFileSync('official/manifest.json')).manifest;
+          const output=[];
+          for(const f of manifest.filter(x=>x.file.endsWith('.pdf'))){
+            const path='official/'+f.file;
+            assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path)).digest('hex'),f.sha256);
+            const pages=cp.execFileSync('pdftotext',['-layout',path,'-'],{encoding:'utf8'}).split('\f');
+            for(const [i,p] of pages.entries()){
+              const lines=p.split('\n'),matches=lines.map((line,index)=>({line,index})).filter(x=>/\bQB\s+\d+\s+\d+\s*%/.test(x.line));
+              if(!matches.length)continue;
+              const row={file:f.file,page:i+1,header:lines.slice(0,22),matches,fullPage:p};
+              output.push(row);
+              console.log('QB_SNAP_LAYOUT '+JSON.stringify({...row,fullPage:undefined}));
+            }
+          }
+          assert.ok(output.some(p=>p.matches.some(x=>/J\.Flacco\s+QB\s+3\s+5\s*%/.test(x.line))),'known Flacco row must be located');
+          fs.writeFileSync('snap-layout.json',JSON.stringify(output,null,2));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qb-snap-layout
+          path: snap-layout.json
