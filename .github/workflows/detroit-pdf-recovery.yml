@@ -1,0 +1,35 @@
+name: Detroit PDF recovery
+on:
+  push:
+    branches: [research/detroit-pdf-recovery-20261224]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download and authenticate
+        run: |
+          mkdir -p recovery
+          cd recovery
+          status=0
+          curl --fail --location --retry 3 --max-time 120 'https://static.www.nfl.com/image/upload/v1794829721/gamecenter/ab582c2f-4feb-11f1-abca-2c54536568a9.pdf' -o NE.pdf || status=1
+          echo '26b3c925e5cd0fd34d3eebae219faa6e98bd6c6dbe64b902ae677d7f8af225a0  NE.pdf' >> expected.sha256
+          curl --fail --location --retry 3 --max-time 120 'https://static.www.nfl.com/image/upload/v1795434527/gamecenter/ab999586-4feb-11f1-abca-2c54536568a9.pdf' -o TB.pdf || status=1
+          echo '0874a2f9461346e8eae80fa54b6e617d4a8f3ed8f117d3ee4c27fa7077520995  TB.pdf' >> expected.sha256
+          curl --fail --location --retry 3 --max-time 120 'https://static.www.nfl.com/image/upload/v1795780126/gamecenter/abbf2c16-4feb-11f1-abca-2c54536568a9.pdf' -o CHI.pdf || status=1
+          echo 'e47d9c0a51ca40e5f66ff155cfc289769053c20a099bc776dff26e123ce8fae2  CHI.pdf' >> expected.sha256
+          curl --fail --location --retry 3 --max-time 120 'https://static.www.nfl.com/image/upload/v1796644133/gamecenter/ac014f46-4feb-11f1-abca-2c54536568a9.pdf' -o ATL.pdf || status=1
+          echo '7864ee8f660a0c117844b5b72229c861615dccd3e46ccbd035511304991585e7  ATL.pdf' >> expected.sha256
+          curl --fail --location --retry 3 --max-time 120 'https://static.www.nfl.com/image/upload/v1797247465/gamecenter/ac208ebc-4feb-11f1-abca-2c54536568a9.pdf' -o TEN.pdf || status=1
+          echo '410445d63b22b7bc517e054653080ff9e6327f52049c33abec43c8d38483506e  TEN.pdf' >> expected.sha256
+          sha256sum -c expected.sha256 | tee verification.txt
+          test "${PIPESTATUS[0]}" = 0 || status=1
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: detroit-pdf-recovery
+          path: recovery/
+          retention-days: 30
