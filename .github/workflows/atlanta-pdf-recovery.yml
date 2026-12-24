@@ -1,0 +1,26 @@
+name: Atlanta PDF recovery
+on:
+  push:
+    branches: [research/atlanta-pdf-recovery-20261224]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download original gamebooks
+        run: |
+          mkdir -p evidence
+          curl -fL --retry 2 'https://static.www.nfl.com/gamecenter/ab582f5b-4feb-11f1-abca-2c54536568a9.pdf' -o evidence/KC.pdf
+          curl -fL --retry 2 'https://static.www.nfl.com/image/upload/v1794214118/gamecenter/ab380bc7-4feb-11f1-abca-2c54536568a9.pdf' -o evidence/CIN.pdf
+          curl -fL --retry 2 'https://static.www.nfl.com/image/upload/v1797196125/gamecenter/ac208bad-4feb-11f1-abca-2c54536568a9.pdf' -o evidence/CLE.pdf
+          cd evidence
+          for f in *.pdf; do test "$(head -c 5 "$f")" = '%PDF-' || exit 1; done
+          sha256sum *.pdf > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlanta-original-gamebooks
+          path: evidence/
+          if-no-files-found: error
