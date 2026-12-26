@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-26",
+  "checkpoint": "IND-CIN identity worklist",
+  "previousCommit": "f3666856a2b729e278739544427167fc7fc7d2aa",
+  "totalObservations": 1176,
+  "playerContexts": 59,
+  "playerObservations": 866,
+  "opponentReceiverContexts": 23,
+  "opponentReceiverObservations": 115,
+  "defenderContexts": 10,
+  "defenderObservations": 80,
+  "teamObservations": 310,
+  "unclassified": 0,
+  "unknownTeamContexts": 6,
+  "provisionalAliasObservations": 163,
+  "unknownValues": 32,
+  "localTestsPassed": 29,
+  "supabase": {
+    "sha256": "8f5223c4da5e695f019ddaa42be576d12def76a67d895ec3b17c2950ecc593c0",
+    "bytes": 20377,
+    "exactBodyAndDigestVerified": true
+  },
+  "blobs": [
+    "e40017baa32936e7121519f1c49f2bd2f5225395",
+    "f7ba8aa0c20e100c7b2f537cbfc79370560646da"
+  ],
+  "limitations": [
+    "Queue entries are name/team/role contexts, not unique verified players.",
+    "Full raw roster export unavailable in inspected storage; no new official IDs certified.",
+    "A defending team is not a receiving player's team.",
+    "No production change."
+  ]
+}
