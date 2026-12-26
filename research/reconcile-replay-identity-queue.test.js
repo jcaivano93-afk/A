@@ -1,0 +1,12 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {reconcileReplayQueue}=require('./reconcile-replay-identity-queue');
+const player=(name,team,gsis_id)=>({name,team,gsis_id,position:'RB',teamBelongsToMatchup:true});
+const report=(players,week=5)=>({season:2026,reportType:'historical_replay_not_frozen_walk_forward',games:[{game:{week,gameId:'2026_05_IND_CIN'},bettingUniverseAudit:{offensivePlayers:players}}]});
+const entry=(name,reportedTeam)=>({name,reportedTeam,role:'player',observations:8});
+test('exact historical candidate is not official certification',()=>{const [r]=reconcileReplayQueue([entry('A Player','IND')],report([player('A Player','IND','00-0000001')]));assert.equal(r.candidateGsisId,'00-0000001');assert.equal(r.officialPlayerId,null);assert.equal(r.productionEligible,false);});
+test('unknown team and partial label held separately',()=>{const r=reconcileReplayQueue([entry('A Player',null),entry('Player','IND')],report([player('A Player','IND','00-0000001')]));assert.deepEqual(r.map(x=>x.status),['exact_name_team_unknown','partial_label_candidate_held']);assert.ok(r.every(x=>x.candidateGsisId===null));});
+test('two ids for same name and team are ambiguous',()=>{const [r]=reconcileReplayQueue([entry('A Player','IND')],report([player('A Player','IND','00-0000001'),player('A Player','IND','00-0000002')]));assert.equal(r.status,'ambiguous_exact_id');assert.equal(r.candidateGsisId,null);});
+test('wrong historical team not silently reassigned',()=>{const [r]=reconcileReplayQueue([entry('A Player','CIN')],report([player('A Player','IND','00-0000001')]));assert.equal(r.status,'historical_team_conflict');assert.equal(r.candidateGsisId,null);});
+test('reject week 15 source outside saved replay',()=>assert.throws(()=>reconcileReplayQueue([],report([],15))));
+test('ambiguous surname not promoted',()=>{const [r]=reconcileReplayQueue([entry('Player','IND')],report([player('A Player','IND','00-0000001'),player('B Player','IND','00-0000002')]));assert.equal(r.status,'ambiguous_partial_label');assert.equal(r.candidateGsisId,null);});
