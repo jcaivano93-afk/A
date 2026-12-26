@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-26",
+  "scope": "Explicit top-level defense tags only; not certification or game coverage",
+  "teams": [
+    {
+      "team": "ARI",
+      "explicitRecords": 2
+    },
+    {
+      "team": "ATL",
+      "explicitRecords": 29
+    },
+    {
+      "team": "BAL",
+      "explicitRecords": 6
+    },
+    {
+      "team": "BUF",
+      "explicitRecords": 8
+    },
+    {
+      "team": "CAR",
+      "explicitRecords": 4
+    },
+    {
+      "team": "CHI",
+      "explicitRecords": 9
+    },
+    {
+      "team": "CIN",
+      "explicitRecords": 5
+    },
+    {
+      "team": "CLE",
+      "explicitRecords": 6
+    },
+    {
+      "team": "DAL",
+      "explicitRecords": 14
+    },
+    {
+      "team": "DEN",
+      "explicitRecords": 1
+    },
+    {
+      "team": "DET",
+      "explicitRecords": 20
+    },
+    {
+      "team": "GB",
+      "explicitRecords": 19
+    },
+    {
+      "team": "HOU",
+      "explicitRecords": 4
+    },
+    {
+      "team": "IND",
+      "explicitRecords": 6
+    },
+    {
+      "team": "JAX",
+      "explicitRecords": 5
+    },
+    {
+      "team": "KC",
+      "explicitRecords": 2
+    },
+    {
+      "team": "LAC",
+      "explicitRecords": 2
+    },
+    {
+      "team": "LAR",
+      "explicitRecords": 7
+    },
+    {
+      "team": "LV",
+      "explicitRecords": 32
+    },
+    {
+      "team": "MIA",
+      "explicitRecords": 5
+    },
+    {
+      "team": "MIN",
+      "explicitRecords": 14
+    },
+    {
+      "team": "NE",
+      "explicitRecords": 4
+    },
+    {
+      "team": "NO",
+      "explicitRecords": 4
+    },
+    {
+      "team": "NYG",
+      "explicitRecords": 5
+    },
+    {
+      "team": "NYJ",
+      "explicitRecords": 6
+    },
+    {
+      "team": "PHI",
+      "explicitRecords": 1
+    },
+    {
+      "team": "PIT",
+      "explicitRecords": 6
+    },
+    {
+      "team": "SEA",
+      "explicitRecords": 5
+    },
+    {
+      "team": "SF",
+      "explicitRecords": 4
+    },
+    {
+      "team": "TB",
+      "explicitRecords": 4
+    },
+    {
+      "team": "TEN",
+      "explicitRecords": 4
+    },
+    {
+      "team": "WAS",
+      "explicitRecords": 4
+    }
+  ],
+  "positionCounts": {
+    "QB": 70,
+    "RB": 1,
+    "unknown": 358
+  },
+  "productionEligible": false
+}
