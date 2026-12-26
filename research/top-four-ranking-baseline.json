@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-26",
+  "goal": "Evaluate 20 candidate props per game and rank four highest-confidence selections; maximize out-of-sample individual hit rate and four-for-four rate",
+  "source": {
+    "workflowRun": 50166209121,
+    "artifact": 17166678706,
+    "sha256": "ef3091ce766bf764982f9277f871004bb6a70320196bd929d35412262e0e22e7",
+    "weeks": [
+      1,
+      14
+    ],
+    "games": 208,
+    "referenceThresholdsNotSportsbookLines": true,
+    "blind": false
+  },
+  "method": "Sort saved candidates by original candidateRank, take at most 20 then first four, grade existing model_recommended outcome without reranking by results. Pushes and missing outcomes separate.",
+  "atLeastFour": {
+    "games": 114,
+    "board": {
+      "hits": 492,
+      "misses": 571,
+      "pushes": 55,
+      "missing": 41
+    },
+    "topFour": {
+      "hits": 212,
+      "misses": 198,
+      "pushes": 27,
+      "missing": 19
+    },
+    "remaining": {
+      "hits": 280,
+      "misses": 373,
+      "pushes": 28,
+      "missing": 22
+    },
+    "cards": {
+      "fourHits": 6,
+      "threeHits": 18,
+      "twoHits": 30,
+      "oneHit": 15,
+      "zeroHits": 6,
+      "notFullySettled": 39
+    }
+  },
+  "completeTwenty": {
+    "games": 6,
+    "board": {
+      "hits": 59,
+      "misses": 51,
+      "pushes": 10
+    },
+    "topFour": {
+      "hits": 12,
+      "misses": 8,
+      "pushes": 4
+    },
+    "remaining": {
+      "hits": 47,
+      "misses": 43,
+      "pushes": 6
+    },
+    "confirmedFourHits": 0
+  },
+  "week15": {
+    "status": "Not included in archive; original lines and pregame freezes not authenticated; recovered summary cannot stand in for blind test."
+  },
+  "nextTest": {
+    "selection": "exact 20 when sufficient eligible evidence; no padding",
+    "evaluation": "Freeze rank before revealing outcomes; compare rank bands and 4-for-4 rates, separately track pushes and missing, use rolling training only on earlier weeks, hold untouched weeks for validation",
+    "productionChanged": false
+  }
+}
