@@ -1,0 +1,36 @@
+{
+  "week": 15,
+  "date": "2026-12-26",
+  "games": 16,
+  "picks": 320,
+  "topFour": 64,
+  "topSacks": 0,
+  "source": "Weeks 1–14 performance and grade records plus last known Weeks 13–14 roster role leads, Week 15 schedule identity/time only",
+  "privateLedgerHashes": [
+    "cf8863e35d20f279467082b5cd58c1d296a60c6a915cb31bbe09ccd8d6abd6e1",
+    "06419dafb8ce4cc93c63af7fd40b6f6904fd6005851781f8216fb188eebfffff",
+    "33cdfc70b2e4c4ff8c3850edd19deee4df840a012050a2cfd79d5b16a5e5d6da",
+    "ac7785a76a4e30dc92e14efd3367458869b8a5feed67f44f712bb4b477cacd13",
+    "f05a776fce139feac02c5a524695cbb5ccd7151c149e14e7612b7ae2907a4312",
+    "0287c93f79022ac4f6c68fb2e301357b973d662a882bd02a17e2b091b59a379e",
+    "3c13914b5c93520fc3e7080034faf06684c624bc3e2428b775501b2f527491df",
+    "8b5f19f06985eb8b9f9761197101830a556ada61afe0a0db35c545ea6577e783",
+    "f1b93fc6b26463026527dc4ce807d9a6ad9e9def133af10dd5d8a3f566168d2e",
+    "040170be9ddada8ca3be717a124eaa20285b569463adb0d2dfc2b9639781a9d9",
+    "3b3a489f2f03b2c5a6958666c2b2bf746966124c5d26cfbfe8f2513064380a2a",
+    "6b60fae342441c01c3c0e1afc08f53d99af799fcd4de4617bd887cb01f5bffd8",
+    "4d975658ab83552680e802dc69d7500eaadf28cc765f2cf53fcdfb0c282d0416",
+    "ad86d5cc38e3e80ce4d10ff1ee440ff2cdf86817df09ded487ee0c5acf68683a",
+    "d73303c0f5cd0b706a8bdd936f52beb96d0db6acac8500b0f1d00d0951120ba0",
+    "4916b367b77ab6b268398d6c14248a136c6da80f71f42168d9f558575a70c0cb"
+  ],
+  "digestVerified": true,
+  "codeBlob": "4b5951770c37c33b59334178e973c2bd7dbdf1e3",
+  "policy": "Same no-sacks ranker; no Week 15 current roster snapshot. Prior workload updated only through Week 14. No Week 15 outcomes used in selection.",
+  "limits": [
+    "Week 15 bridge is separate sensitivity case because Week 15 pregame roster snapshot is absent.",
+    "Retrospective role evidence and reference lines not authenticated sportsbook or current availability.",
+    "No production adoption."
+  ],
+  "productionEligible": false
+}
