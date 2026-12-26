@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-26",
+  "week": 1,
+  "gameId": "2026_01_NE_SEA",
+  "matchup": "NE @ SEA",
+  "status": "historical paper board frozen before grade, not contemporaneous pregame",
+  "candidateCount": 20,
+  "topFourCount": 4,
+  "privateLedger": {
+    "sha256": "138952b83b24d6b54d7fd89633c2f51c99c123d833bdd00371b6d70780145f32",
+    "bytes": 9200,
+    "exactBodyAndDigestVerified": true
+  },
+  "thresholdPolicy": "Uniform illustrative reference thresholds per role/market, not actual sportsbook lines.",
+  "confidencePolicy": "Relative subjective initial ranking; all picks low confidence. No calibrated probabilities.",
+  "source": "Previously preserved Week 1 archived roster-role board; target results not included in decision input.",
+  "limitations": [
+    "Retrospective reconstruction, unavailable authenticated source timestamps and official market lines; no new matchup-specific performance evidence.",
+    "No RB2 or defensive sack candidate from archive; paper board limited to archived roles.",
+    "No outcomes revealed or grading completed. All remaining Week 1 games must be frozen before grading."
+  ],
+  "productionEligible": false
+}
