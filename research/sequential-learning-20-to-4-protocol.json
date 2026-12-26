@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-26",
+  "objective": "Sequentially develop matchup and player judgments from Week 1 through Week 15, then carry tested lessons into Week 16; rank 20 props per matchup and select four before outcomes are released.",
+  "protocol": {
+    "week1": "Start from existing preseason/prior-season evidence and Week 1 pregame matchups only. Low confidence and lack of 2026 samples are expected. Do not require four completed 2026 appearances.",
+    "eachWeek": [
+      "Assemble pre-kickoff matchup evidence from existing research: QB, RB1/RB2, WR, TE, kicker, defense sacks, offensive line, defensive front, injury, availability, weather, opportunity, opponent and actual prop thresholds when archived.",
+      "Develop explicit offensive, defensive, and individual-player opinions grounded in evidence available through the preceding week. Mark confidence and contradicting evidence.",
+      "Construct a 20-prop research board per matchup, rank and freeze the top four and the full board before reading target-game outcomes. Missing evidence cannot be invented; any insufficient card is reported separately.",
+      "Reveal outcomes only after freezing. Grade actual line/side exactly; distinguish push, missing outcome, and unavailable market.",
+      "Compare top four with ranks 5–20 and record hit/miss causes (opportunity, efficiency, opponent, threshold, personnel or evidence error). Preserve original judgment, then form new hypotheses.",
+      "Use lessons only for later weeks. Advance in chronological order; do not change prior selections or rules retrospectively."
+    ],
+    "week16": "Use lessons learned through Week 15; freeze the latest evidence before kickoff.",
+    "scoring": [
+      "individual hit rate by rank band",
+      "confirmed 4/4 per attempted game card",
+      "complete-20 coverage",
+      "pushes/voids/missing",
+      "confidence calibration when probabilities are supportable",
+      "test against unchanged baseline"
+    ],
+    "guardrails": [
+      "No guaranteed four hits; avoid forcing weak picks as high-confidence.",
+      "If archived sportsbook lines are absent, predefine and freeze reference thresholds and label them paper-prop outcomes, not actual sportsbook wager results.",
+      "Separate reconstructed evidence from authenticated historical pregame snapshots; chronological outcome masking is not proof of a genuinely blind historical test.",
+      "No production changes without controlled validation."
+    ]
+  },
+  "existingArchive": {
+    "artifactId": 17166678706,
+    "week1GameRecords": 16,
+    "week1OffensiveUniverseEntries": 128,
+    "week1To4CandidateRecords": 0,
+    "reason": "Legacy four-usable-appearance gate; old replay cannot serve as full sequential initial-season test.",
+    "week15": "No candidate records in this archive; separately recovered research must be evaluated for timing and line integrity."
+  },
+  "status": "Protocol recorded; week-one boards not yet created, frozen or graded."
+}
