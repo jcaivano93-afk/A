@@ -1,0 +1,32 @@
+{
+  "week": 1,
+  "season": 2026,
+  "source": {
+    "artifactId": 17166678706,
+    "sha256": "ef3091ce766bf764982f9277f871004bb6a70320196bd929d35412262e0e22e7"
+  },
+  "boards": 16,
+  "candidateSlots": 320,
+  "positionSlots": {
+    "QB": 96,
+    "RB": 96,
+    "WR": 64,
+    "TE": 32,
+    "K": 32
+  },
+  "roleHolds": 4,
+  "rankedPicks": 0,
+  "frozenTopFourCards": 0,
+  "notes": [
+    "Outcome fields are excluded; historical role leads are retrospective and not certified pregame.",
+    "No RB2 or defensive watch candidates were present in the Week 1 replay universe. Current provisional menu does not establish all-market coverage.",
+    "No actual sportsbook lines supplied; no invented thresholds or ranks.",
+    "ATL QB depth rank 3; NO kicker ambiguity."
+  ],
+  "privateLedger": {
+    "sha256": "6a8c7e52d459862029bd50c4ae630e4540f20944a4ea452a8b6aea907e9f8710",
+    "bytes": 81911,
+    "exactBodyAndDigestVerified": true
+  },
+  "codeBlob": "e2331d788b6ba1a97aed0c73e2cba37522360a7d"
+}
