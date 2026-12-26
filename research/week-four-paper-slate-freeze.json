@@ -1,0 +1,35 @@
+{
+  "week": 4,
+  "date": "2026-12-26",
+  "source": "Weeks 1–3 only and Week 4 retrospective role leads",
+  "games": 16,
+  "picks": 320,
+  "topFour": 64,
+  "privateLedgerHashes": [
+    "ce0a1321c3012fa4eeb6cda35949936382cad19d4bb71dc9f2c3877297e2eaf2",
+    "e846ea4190068559b2709bfb07474d0a19fefe1a014a4ca3e9ddfa00ac727919",
+    "5ef6edb8e746fc3d4e0321090fc348a639704476f8d91471713126c6eb2db7a5",
+    "d129dde36c6b16e43df1816177906ec9e939e5494d2cb096d0f1021aad1a1afb",
+    "5bdb04ccb23ca7a482fe22b5182aa7aadeacfa121a4ca69a8d2c44090244283b",
+    "93f4802203621a394ce250dc454a94b27107d2a60bbb49aa4b737c84bff7d2f4",
+    "4bdd2f8c67201c10469e026a9282543f7e108ad2f55573e71283c4833a6fea1d",
+    "cd25b015cd4930017f0942229fa3eac36f84648dddd211bc5105cc6d323f5d93",
+    "032c172e12fbf96654e00b5b22ac2ba55982aac01a1d0b62c1591ec1a5571598",
+    "42a0e3733181e9b590701b28835cd87403b626f13ef9a1cab093106bf84568fb",
+    "dd685c4653f7a3d0a8d9a3512f4690f3891ffe94bb15371012e11815882087f3",
+    "641e96cf2c88cf9fcf66754e08fecae495e95db3c52bfec3568d5d5b1277879d",
+    "3f87be65a55d6a4d9772108ec25aec134e3cea3881f76d89da1b439dde1eb3dc",
+    "6ec480e8772b1adfe8623a5c8fba585f49a0a2706be2c5fd963dddec880d13b6",
+    "c5518b4f1458d593b6a9190cd6f9ceaaf5940d64e90a80c18a84bfa1a32a1b2e",
+    "60a6e2aee90c1593ec140dc640001c982ef3f41212dcdfc627050610d7cbf23d"
+  ],
+  "all16DigestVerified": true,
+  "codeBlob": "38f926ab4b041d3964cd43f13dedfb90a6a6207f",
+  "policy": "Market/position/side-relative prior smoothed hit rate plus score percentile; top-four max two from same market, one sack or FG each. Alternative unrestricted initially selected 64 sacks; frozen before grading alongside distinct and raw-margin comparisons.",
+  "limits": [
+    "Retrospective paper lines, prior groups unequal and small; no authenticated pregame availability.",
+    "Market concentration ceiling is experimental and not a validated improvement.",
+    "Production unchanged."
+  ],
+  "productionEligible": false
+}
