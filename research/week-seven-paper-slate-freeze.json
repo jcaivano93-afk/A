@@ -1,0 +1,29 @@
+{
+  "week": 7,
+  "date": "2026-12-26",
+  "games": 14,
+  "picks": 280,
+  "top": 56,
+  "shortBoards": [],
+  "topSacks": 0,
+  "source": "Weeks 1–6 only plus retrospective Week 7 role leads",
+  "policy": "Prior market-side learning, last five appearances and opponent games; sacks excluded from all top-four variants; fixed reference thresholds; no odds claimed",
+  "privateLedgerHashes": [
+    "97d936f74260f75bc10e8887e872bc1c28b74d3436edec2b63c671d9a89befca",
+    "1574603d95fad220150ab3c0b5c15a4e1eb87fc26d886e3d7e17f6812c3ad7f1",
+    "3b82706d88ef8a67a850e7f5795e71e99ab3b22a7235685524d8a48caa6d854c",
+    "2cc29c1b28557283248af5b18797cec6eeae2bd18a1c2e644fcc42b22a096a61",
+    "535c37a41e20191dcb2de94e2bbb1c0bd9724b053194747b45b18fff4f022186",
+    "0715373ac205365aeb02ae60958e931d1111a5151991419ed4f0d53e4b082228",
+    "41b0535582496d719d1cea1bafe91bca9c05fff50d0a391cb168afb28ce76f58",
+    "001bca1dad35eb8bf4871aff1e750ca02a2d6f3aa2ebf3e60a4c1a0640e3f557",
+    "ed27e3d6e25d55bd24add118bce015c0827fe5fd7a95342c0dc5cfbfca7698e7",
+    "fd5344808f5c32be0b7373cf8f8f823577845dbbaf32f22f4a8cbdbb74e12174",
+    "9b844ad5a0b860f7240a547f206547e550612c5d191ce2bde4e65559f0cfa96e",
+    "8fa29408d6d1f3857cf3c91419e8b2d13499ee14384e709a6c91e3e71dcc8bb2",
+    "9d7562ff0c9e336109f72697f0977324ce9a6f0d31edb8f50ee0a2d2c2608b4b",
+    "88dde4d32c0699dc33620129f1d9abea8e68844c67d96156a92fff07808ad7ac"
+  ],
+  "digestVerified": true,
+  "productionEligible": false
+}
