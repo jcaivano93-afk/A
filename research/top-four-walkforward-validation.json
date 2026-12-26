@@ -1,0 +1,382 @@
+{
+  "scope": "retrospective reference thresholds, no genuine blind claim",
+  "selection": "top 20 existing ranks, minimum four; fixed original side and line",
+  "rules": [
+    "original",
+    "distinct_player",
+    "recent_wilson",
+    "season_wilson",
+    "balanced_wilson",
+    "standardized_margin"
+  ],
+  "minimum_training_games": 20,
+  "weeks": [
+    {
+      "week": 5,
+      "prior_games": 0,
+      "chosen_rule": "original",
+      "selected": {
+        "games": 8,
+        "hits": 10,
+        "misses": 19,
+        "pushes": 1,
+        "missing_or_other": 2,
+        "four_hits": 0,
+        "fully_graded_cards": 6,
+        "four_hits_per_card": 0
+      },
+      "original": {
+        "games": 8,
+        "hits": 10,
+        "misses": 19,
+        "pushes": 1,
+        "missing_or_other": 2,
+        "four_hits": 0,
+        "fully_graded_cards": 6,
+        "four_hits_per_card": 0
+      }
+    },
+    {
+      "week": 6,
+      "prior_games": 8,
+      "chosen_rule": "original",
+      "selected": {
+        "games": 11,
+        "hits": 22,
+        "misses": 21,
+        "pushes": 1,
+        "missing_or_other": 0,
+        "four_hits": 2,
+        "fully_graded_cards": 10,
+        "four_hits_per_card": 0.18181818181818182
+      },
+      "original": {
+        "games": 11,
+        "hits": 22,
+        "misses": 21,
+        "pushes": 1,
+        "missing_or_other": 0,
+        "four_hits": 2,
+        "fully_graded_cards": 10,
+        "four_hits_per_card": 0.18181818181818182
+      }
+    },
+    {
+      "week": 7,
+      "prior_games": 19,
+      "chosen_rule": "original",
+      "selected": {
+        "games": 12,
+        "hits": 21,
+        "misses": 22,
+        "pushes": 3,
+        "missing_or_other": 2,
+        "four_hits": 0,
+        "fully_graded_cards": 7,
+        "four_hits_per_card": 0
+      },
+      "original": {
+        "games": 12,
+        "hits": 21,
+        "misses": 22,
+        "pushes": 3,
+        "missing_or_other": 2,
+        "four_hits": 0,
+        "fully_graded_cards": 7,
+        "four_hits_per_card": 0
+      }
+    },
+    {
+      "week": 8,
+      "prior_games": 31,
+      "chosen_rule": "season_wilson",
+      "selected": {
+        "games": 13,
+        "hits": 25,
+        "misses": 22,
+        "pushes": 5,
+        "missing_or_other": 0,
+        "four_hits": 1,
+        "fully_graded_cards": 9,
+        "four_hits_per_card": 0.07692307692307693
+      },
+      "original": {
+        "games": 13,
+        "hits": 26,
+        "misses": 21,
+        "pushes": 5,
+        "missing_or_other": 0,
+        "four_hits": 1,
+        "fully_graded_cards": 9,
+        "four_hits_per_card": 0.07692307692307693
+      }
+    },
+    {
+      "week": 9,
+      "prior_games": 44,
+      "chosen_rule": "standardized_margin",
+      "selected": {
+        "games": 12,
+        "hits": 30,
+        "misses": 17,
+        "pushes": 1,
+        "missing_or_other": 0,
+        "four_hits": 3,
+        "fully_graded_cards": 11,
+        "four_hits_per_card": 0.25
+      },
+      "original": {
+        "games": 12,
+        "hits": 30,
+        "misses": 14,
+        "pushes": 2,
+        "missing_or_other": 2,
+        "four_hits": 3,
+        "fully_graded_cards": 9,
+        "four_hits_per_card": 0.25
+      }
+    },
+    {
+      "week": 10,
+      "prior_games": 56,
+      "chosen_rule": "standardized_margin",
+      "selected": {
+        "games": 12,
+        "hits": 23,
+        "misses": 21,
+        "pushes": 3,
+        "missing_or_other": 1,
+        "four_hits": 0,
+        "fully_graded_cards": 8,
+        "four_hits_per_card": 0
+      },
+      "original": {
+        "games": 12,
+        "hits": 22,
+        "misses": 17,
+        "pushes": 5,
+        "missing_or_other": 4,
+        "four_hits": 0,
+        "fully_graded_cards": 5,
+        "four_hits_per_card": 0
+      }
+    },
+    {
+      "week": 11,
+      "prior_games": 68,
+      "chosen_rule": "standardized_margin",
+      "selected": {
+        "games": 10,
+        "hits": 23,
+        "misses": 15,
+        "pushes": 2,
+        "missing_or_other": 0,
+        "four_hits": 0,
+        "fully_graded_cards": 8,
+        "four_hits_per_card": 0
+      },
+      "original": {
+        "games": 10,
+        "hits": 19,
+        "misses": 19,
+        "pushes": 2,
+        "missing_or_other": 0,
+        "four_hits": 0,
+        "fully_graded_cards": 8,
+        "four_hits_per_card": 0
+      }
+    },
+    {
+      "week": 12,
+      "prior_games": 78,
+      "chosen_rule": "standardized_margin",
+      "selected": {
+        "games": 11,
+        "hits": 18,
+        "misses": 23,
+        "pushes": 1,
+        "missing_or_other": 2,
+        "four_hits": 0,
+        "fully_graded_cards": 8,
+        "four_hits_per_card": 0
+      },
+      "original": {
+        "games": 11,
+        "hits": 19,
+        "misses": 20,
+        "pushes": 2,
+        "missing_or_other": 3,
+        "four_hits": 0,
+        "fully_graded_cards": 7,
+        "four_hits_per_card": 0
+      }
+    },
+    {
+      "week": 13,
+      "prior_games": 89,
+      "chosen_rule": "standardized_margin",
+      "selected": {
+        "games": 13,
+        "hits": 28,
+        "misses": 17,
+        "pushes": 5,
+        "missing_or_other": 2,
+        "four_hits": 3,
+        "fully_graded_cards": 8,
+        "four_hits_per_card": 0.23076923076923078
+      },
+      "original": {
+        "games": 13,
+        "hits": 23,
+        "misses": 22,
+        "pushes": 4,
+        "missing_or_other": 3,
+        "four_hits": 0,
+        "fully_graded_cards": 7,
+        "four_hits_per_card": 0
+      }
+    },
+    {
+      "week": 14,
+      "prior_games": 102,
+      "chosen_rule": "standardized_margin",
+      "selected": {
+        "games": 12,
+        "hits": 22,
+        "misses": 23,
+        "pushes": 2,
+        "missing_or_other": 1,
+        "four_hits": 1,
+        "fully_graded_cards": 9,
+        "four_hits_per_card": 0.08333333333333333
+      },
+      "original": {
+        "games": 12,
+        "hits": 20,
+        "misses": 23,
+        "pushes": 2,
+        "missing_or_other": 3,
+        "four_hits": 0,
+        "fully_graded_cards": 7,
+        "four_hits_per_card": 0
+      }
+    }
+  ],
+  "walk_forward": {
+    "games": 114,
+    "hits": 222,
+    "misses": 200,
+    "pushes": 24,
+    "missing_or_other": 10,
+    "four_hits": 10,
+    "fully_graded_cards": 84,
+    "four_hits_per_card": 0.08771929824561403
+  },
+  "original_same_games": {
+    "games": 114,
+    "hits": 212,
+    "misses": 198,
+    "pushes": 27,
+    "missing_or_other": 19,
+    "four_hits": 6,
+    "fully_graded_cards": 75,
+    "four_hits_per_card": 0.05263157894736842
+  },
+  "complete_20_games": 6,
+  "fixed_rule_diagnostics": {
+    "original": {
+      "games": 114,
+      "hits": 212,
+      "misses": 198,
+      "pushes": 27,
+      "missing_or_other": 19,
+      "four_hits": 6,
+      "fully_graded_cards": 75,
+      "four_hits_per_card": 0.05263157894736842
+    },
+    "distinct_player": {
+      "games": 114,
+      "hits": 218,
+      "misses": 196,
+      "pushes": 24,
+      "missing_or_other": 18,
+      "four_hits": 5,
+      "fully_graded_cards": 76,
+      "four_hits_per_card": 0.043859649122807015
+    },
+    "recent_wilson": {
+      "games": 114,
+      "hits": 212,
+      "misses": 198,
+      "pushes": 27,
+      "missing_or_other": 19,
+      "four_hits": 6,
+      "fully_graded_cards": 75,
+      "four_hits_per_card": 0.05263157894736842
+    },
+    "season_wilson": {
+      "games": 114,
+      "hits": 213,
+      "misses": 199,
+      "pushes": 26,
+      "missing_or_other": 18,
+      "four_hits": 5,
+      "fully_graded_cards": 76,
+      "four_hits_per_card": 0.043859649122807015
+    },
+    "balanced_wilson": {
+      "games": 114,
+      "hits": 217,
+      "misses": 193,
+      "pushes": 29,
+      "missing_or_other": 17,
+      "four_hits": 5,
+      "fully_graded_cards": 74,
+      "four_hits_per_card": 0.043859649122807015
+    },
+    "standardized_margin": {
+      "games": 114,
+      "hits": 228,
+      "misses": 189,
+      "pushes": 24,
+      "missing_or_other": 15,
+      "four_hits": 10,
+      "fully_graded_cards": 83,
+      "four_hits_per_card": 0.08771929824561403
+    }
+  },
+  "source": {
+    "artifactId": 17166678706,
+    "zipSha256": "ef3091ce766bf764982f9277f871004bb6a70320196bd929d35412262e0e22e7"
+  },
+  "pairedPerfectCards": {
+    "both": 5,
+    "originalOnly": 1,
+    "experimentalOnly": 5,
+    "neither": 103
+  },
+  "completeTwentySubset": {
+    "games": 6,
+    "original": {
+      "hits": 12,
+      "misses": 8,
+      "pushes": 4,
+      "fourHits": 0
+    },
+    "experimental": {
+      "hits": 14,
+      "misses": 7,
+      "pushes": 3,
+      "fourHits": 1
+    }
+  },
+  "syntheticTestsPassed": 4,
+  "week15": "Not included: original candidate boards and sportsbook lines unavailable in archived report",
+  "productionChange": false,
+  "limitations": [
+    "Only six exact twenty-candidate games; 114 games have at least four candidates.",
+    "Historical evidence and model reference thresholds were reconstructed, not authenticated blind pregame.",
+    "Selection rule was defined after reviewing aggregate baseline; results are exploratory and not an untouched evaluation.",
+    "No calibrated probability or guarantee."
+  ]
+}
