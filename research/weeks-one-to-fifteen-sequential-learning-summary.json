@@ -1,0 +1,448 @@
+{
+  "allWeeks": {
+    "all": {
+      "hit": 2707,
+      "miss": 1455,
+      "held": 304,
+      "push": 11,
+      "rate": 0.6504084574723691
+    },
+    "topFour": {
+      "hit": 563,
+      "miss": 290,
+      "held": 41,
+      "push": 2,
+      "rate": 0.6600234466588512
+    },
+    "games": 224,
+    "perfectCards": 42
+  },
+  "noSacksWeeks5to15": {
+    "games": 160,
+    "perfectCards": 35,
+    "topFour": {
+      "hit": 425,
+      "miss": 187,
+      "held": 28,
+      "rate": 0.6944444444444444
+    },
+    "remaining": {
+      "held": 214,
+      "hit": 1580,
+      "miss": 756,
+      "push": 7,
+      "rate": 0.6763698630136986
+    },
+    "remainingNonSacks": {
+      "hit": 1087,
+      "miss": 725,
+      "held": 105,
+      "rate": 0.5998896247240618
+    },
+    "byMarket": {
+      "pass_completions": {
+        "hit": 33,
+        "miss": 19,
+        "held": 1,
+        "rate": 0.6346153846153846
+      },
+      "receptions": {
+        "hit": 189,
+        "miss": 77,
+        "held": 9,
+        "rate": 0.7105263157894737
+      },
+      "rushing_yards": {
+        "hit": 56,
+        "miss": 25,
+        "held": 7,
+        "rate": 0.691358024691358
+      },
+      "rush_attempts": {
+        "hit": 97,
+        "held": 7,
+        "miss": 44,
+        "rate": 0.6879432624113475
+      },
+      "pass_attempts": {
+        "miss": 4,
+        "rate": 0
+      },
+      "passing_yards": {
+        "hit": 11,
+        "miss": 6,
+        "rate": 0.6470588235294118
+      },
+      "receiving_yards": {
+        "hit": 39,
+        "held": 4,
+        "miss": 12,
+        "rate": 0.7647058823529411
+      }
+    },
+    "bySide": {
+      "over": {
+        "hit": 219,
+        "miss": 89,
+        "held": 12,
+        "rate": 0.711038961038961
+      },
+      "under": {
+        "hit": 206,
+        "miss": 98,
+        "held": 16,
+        "rate": 0.6776315789473685
+      }
+    },
+    "alternatives": {
+      "unrestrictedAlternative": {
+        "hit": 431,
+        "miss": 181,
+        "held": 28,
+        "rate": 0.704248366013072,
+        "perfectCards": 33
+      },
+      "distinctAlternative": {
+        "hit": 414,
+        "miss": 193,
+        "held": 33,
+        "rate": 0.6820428336079077,
+        "perfectCards": 28
+      },
+      "rawMarginAlternative": {
+        "miss": 197,
+        "hit": 413,
+        "held": 30,
+        "rate": 0.6770491803278689,
+        "perfectCards": 36
+      }
+    }
+  },
+  "weekly": [
+    {
+      "week": 1,
+      "games": 16,
+      "all": {
+        "selections": 320,
+        "hits": 176,
+        "misses": 143,
+        "pushes": 0,
+        "held": 1,
+        "hitRate": 0.5517241379310345
+      },
+      "topFour": {
+        "selections": 64,
+        "hits": 35,
+        "misses": 28,
+        "pushes": 0,
+        "held": 1,
+        "hitRate": 0.5555555555555556
+      },
+      "perfectCards": 3
+    },
+    {
+      "week": 2,
+      "games": 16,
+      "all": {
+        "selections": 320,
+        "hits": 164,
+        "misses": 143,
+        "held": 13,
+        "pushes": 0,
+        "rate": 0.5342019543973942
+      },
+      "topFour": {
+        "selections": 64,
+        "hits": 39,
+        "misses": 22,
+        "held": 3,
+        "pushes": 0,
+        "rate": 0.639344262295082
+      },
+      "perfectCards": 1
+    },
+    {
+      "week": 3,
+      "games": 16,
+      "all": {
+        "selections": 320,
+        "hits": 169,
+        "misses": 126,
+        "held": 22,
+        "pushes": 3,
+        "rate": 0.5728813559322034
+      },
+      "topFour": {
+        "selections": 64,
+        "hits": 24,
+        "misses": 37,
+        "held": 2,
+        "pushes": 1,
+        "rate": 0.39344262295081966
+      },
+      "perfectCards": 0
+    },
+    {
+      "week": 4,
+      "games": 16,
+      "all": {
+        "selections": 320,
+        "hits": 193,
+        "misses": 100,
+        "held": 26,
+        "pushes": 1,
+        "rate": 0.658703071672355
+      },
+      "topFour": {
+        "selections": 64,
+        "hits": 40,
+        "misses": 16,
+        "held": 7,
+        "pushes": 1,
+        "rate": 0.7142857142857143
+      },
+      "perfectCards": 3
+    },
+    {
+      "week": 5,
+      "games": 15,
+      "all": {
+        "selections": 299,
+        "hits": 179,
+        "misses": 96,
+        "held": 23,
+        "pushes": 1,
+        "rate": 0.6509090909090909
+      },
+      "topFour": {
+        "selections": 60,
+        "hits": 42,
+        "misses": 16,
+        "held": 2,
+        "pushes": 0,
+        "rate": 0.7241379310344828
+      },
+      "perfectCards": 3
+    },
+    {
+      "week": 6,
+      "games": 14,
+      "all": {
+        "selections": 280,
+        "hits": 170,
+        "misses": 86,
+        "held": 24,
+        "pushes": 0,
+        "rate": 0.6640625
+      },
+      "topFour": {
+        "selections": 56,
+        "hits": 32,
+        "misses": 19,
+        "held": 5,
+        "pushes": 0,
+        "rate": 0.6274509803921569
+      },
+      "perfectCards": 1
+    },
+    {
+      "week": 7,
+      "games": 14,
+      "all": {
+        "selections": 280,
+        "hits": 199,
+        "misses": 64,
+        "held": 16,
+        "pushes": 1,
+        "rate": 0.7566539923954373
+      },
+      "topFour": {
+        "selections": 56,
+        "hits": 44,
+        "misses": 10,
+        "held": 2,
+        "pushes": 0,
+        "rate": 0.8148148148148148
+      },
+      "perfectCards": 6
+    },
+    {
+      "week": 8,
+      "games": 14,
+      "all": {
+        "selections": 280,
+        "hits": 183,
+        "misses": 78,
+        "held": 18,
+        "pushes": 1,
+        "rate": 0.7011494252873564
+      },
+      "topFour": {
+        "selections": 56,
+        "hits": 37,
+        "misses": 18,
+        "held": 1,
+        "pushes": 0,
+        "rate": 0.6727272727272727
+      },
+      "perfectCards": 4
+    },
+    {
+      "week": 9,
+      "games": 15,
+      "all": {
+        "selections": 298,
+        "hits": 201,
+        "misses": 73,
+        "held": 24,
+        "pushes": 0,
+        "rate": 0.7335766423357665
+      },
+      "topFour": {
+        "selections": 60,
+        "hits": 46,
+        "misses": 13,
+        "held": 1,
+        "pushes": 0,
+        "rate": 0.7796610169491526
+      },
+      "perfectCards": 6
+    },
+    {
+      "week": 10,
+      "games": 14,
+      "all": {
+        "selections": 280,
+        "hits": 163,
+        "misses": 89,
+        "held": 27,
+        "pushes": 1,
+        "rate": 0.6468253968253969
+      },
+      "topFour": {
+        "selections": 56,
+        "hits": 35,
+        "misses": 15,
+        "held": 6,
+        "pushes": 0,
+        "rate": 0.7
+      },
+      "perfectCards": 2
+    },
+    {
+      "week": 11,
+      "games": 13,
+      "all": {
+        "selections": 260,
+        "hits": 155,
+        "misses": 86,
+        "held": 18,
+        "pushes": 1,
+        "rate": 0.6431535269709544
+      },
+      "topFour": {
+        "selections": 52,
+        "hits": 35,
+        "misses": 14,
+        "held": 3,
+        "pushes": 0,
+        "rate": 0.7142857142857143
+      },
+      "perfectCards": 2
+    },
+    {
+      "week": 12,
+      "games": 16,
+      "all": {
+        "selections": 320,
+        "hits": 205,
+        "misses": 85,
+        "held": 29,
+        "pushes": 1,
+        "rate": 0.7068965517241379
+      },
+      "topFour": {
+        "selections": 64,
+        "hits": 40,
+        "misses": 21,
+        "held": 3,
+        "pushes": 0,
+        "rate": 0.6557377049180327
+      },
+      "perfectCards": 2
+    },
+    {
+      "week": 13,
+      "games": 14,
+      "all": {
+        "selections": 280,
+        "hits": 169,
+        "misses": 90,
+        "held": 21,
+        "pushes": 0,
+        "rate": 0.6525096525096525
+      },
+      "topFour": {
+        "selections": 56,
+        "hits": 33,
+        "misses": 22,
+        "held": 1,
+        "pushes": 0,
+        "rate": 0.6
+      },
+      "perfectCards": 3
+    },
+    {
+      "week": 14,
+      "games": 15,
+      "all": {
+        "selections": 300,
+        "hits": 183,
+        "misses": 95,
+        "held": 21,
+        "pushes": 1,
+        "rate": 0.658273381294964
+      },
+      "topFour": {
+        "selections": 60,
+        "hits": 33,
+        "misses": 25,
+        "held": 2,
+        "pushes": 0,
+        "rate": 0.5689655172413793
+      },
+      "perfectCards": 2
+    },
+    {
+      "week": 15,
+      "games": 16,
+      "all": {
+        "selections": 320,
+        "hits": 198,
+        "misses": 101,
+        "held": 21,
+        "pushes": 0,
+        "rate": 0.6622073578595318
+      },
+      "topFour": {
+        "selections": 64,
+        "hits": 48,
+        "misses": 14,
+        "held": 2,
+        "pushes": 0,
+        "rate": 0.7741935483870968
+      },
+      "perfectCards": 4
+    }
+  ],
+  "date": "2026-12-26",
+  "limits": [
+    "All paper reference thresholds, not sportsbook lines or odds.",
+    "Retrospective role leads and archive stats; no authenticated historical pregame freeze, no fully blind guarantee. Week 15 lacks current roster snapshot and is separately labeled.",
+    "Grading holds excluded from hit rates but retained in attempt and perfect-card denominators.",
+    "Changing market mix and incomplete boards; no independent production validation.",
+    "No sacks in main or alternative top-four cards starting Week 5."
+  ],
+  "productionEligible": false,
+  "conclusion": "Ranking showed lift over comparable non-sack remaining selections in Weeks 5–15, but perfect cards remained uncommon. No frozen alternative consistently superior; preserve multiple signals and require actual market and availability validation before Week 16 recommendations."
+}
