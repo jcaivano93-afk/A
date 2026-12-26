@@ -1,0 +1,35 @@
+{
+  "week": 9,
+  "date": "2026-12-26",
+  "games": 15,
+  "picks": 298,
+  "top": 60,
+  "shortBoards": [
+    [
+      "TB @ CHI",
+      18
+    ]
+  ],
+  "topSacks": 0,
+  "source": "Weeks 1–8 only plus retrospective Week 9 role leads",
+  "policy": "Prior market-side learning, last five appearances and opponent games; sacks excluded from all top-four variants; fixed reference thresholds; no odds claimed",
+  "privateLedgerHashes": [
+    "d9d105fcc193121ce63560d0a1dfe75c6bb9667ea2a6d62a0f692128d07b7d93",
+    "f3fb9040453539470c95697c151aa81c32a668cbc731effdcc174c3a4eb62404",
+    "a22df63fe6eec61edd5a13e66a50c4e67f21bbed9b55774b0fc5ab18dd63c1f0",
+    "1c76bfc3096a18f71684646f536af44674092a4419b504de8df58160771582a5",
+    "5505d24a9640fcfdc5a4ef36ee5133f20a455970b6a58bc6ca98936c5101615e",
+    "4c25543b959b66a2bd7522d6e308ab45a9c6932c947c69107bc119d4bf9cacde",
+    "9bc4536fcb35b8966206a98a62f3b90a1f8a1b18517825fbb76450c36e2a064f",
+    "0f4b4113a1e588195bb22b07b02bde520797c6f95785602a65a0b0d6c1af8f70",
+    "4acb4fbb93611963d853a05de248b66597f01f7365ce6ee1affc0f050ed3aac8",
+    "542f9f11cff35fdd52d26f292eeb6b46b3129f1251e65288b3238bc8dce47756",
+    "4fb4280edd6c25c36ba34981c1bdfa879a22481c6ec5013e3bfa2de77f674a9a",
+    "5a45c1e8994dcf1ff529eebf20081d46c075803346e7ac16a51428d1dbbfdd6c",
+    "fd23c879ff7e3a6ddca769209afeec10588d2d6d6f3e31d9f5d5a1aa03c08448",
+    "da68a392bc03e796b79fb3c27c3ff204c9f8cdfd5833f57712ec42a96fbe6e94",
+    "9018a4397af3114468e0127c48dc44f8052cd544b7a4d910cab00f0e046de8f7"
+  ],
+  "digestVerified": true,
+  "productionEligible": false
+}
