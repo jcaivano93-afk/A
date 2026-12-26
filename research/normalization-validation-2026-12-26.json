@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-26",
+  "sourceBlobs": {
+    "normalize-ledger.js": "103c8bf6b04dd105f2232ecdc671cbabad2cfbf1",
+    "ledger-adapter.js": "004b1b5c082320e010231ceb78e8132c7ab98510",
+    "normalize-ledger.test.js": "0078993f1dae8224fe8277d111c7fbc7dc3d8d98"
+  },
+  "runtime": "Node.js v24.24.0",
+  "testResults": {
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0
+  },
+  "liveMatchupRestore": {
+    "selection": "exact gameId IND-CIN OR name prefix ind_cin_ via SQL LIKE",
+    "records": 17,
+    "bytes": 24198,
+    "hashesAndByteLengthsVerified": 17,
+    "kindCounts": {
+      "recovered": 12,
+      "source": 2,
+      "checkpoint": 3
+    },
+    "normalized": 17,
+    "productionEligible": 0,
+    "transport": "authorized connector SELECT; local offline restoreExport, then normalizeResearch",
+    "fullLedgerRestoration": false,
+    "directRuntimeDatabaseConnection": false
+  },
+  "holds": [
+    "Statistical certification and pregame source timing required for every record",
+    "Player-level statistical normalization and semantic duplicate reconciliation pending",
+    "No production integration or predictions performed"
+  ],
+  "production": false
+}
