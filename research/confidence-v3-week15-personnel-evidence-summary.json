@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "kind": "checkpoint",
+  "status": "retrospective_personnel_diagnostic_with_holds",
+  "id": "confidence-v3-week15-personnel-evidence-v1",
+  "week": 15,
+  "caseCount": 16,
+  "missCount": 24,
+  "byFindingProps": {
+    "allocation_unresolved": 5,
+    "in_game_exit": 3,
+    "pregame_context": 13,
+    "efficiency_unresolved": 1,
+    "team_volume_only": 1,
+    "in_game_partial": 1
+  },
+  "byFindingPlayers": {
+    "allocation_unresolved": 3,
+    "in_game_exit": 2,
+    "pregame_context": 8,
+    "efficiency_unresolved": 1,
+    "team_volume_only": 1,
+    "in_game_partial": 1
+  },
+  "holds": [
+    "Official timestamped reports establish pregame contextual risk; not causation for final outcome.",
+    "Historical log pages accessed after cutoff; underlying prior game stats only.",
+    "No verified individual coverage assignments. One explicit pregame team-level man coverage rate from Patriots article.",
+    "No changes to frozen predictions, ranking or production."
+  ],
+  "productionEligible": false,
+  "privateAuditSha256": "42d9cc8a3adc219899b5b083a1cdbbc25818d8f3373f460e8fd00551a4ea487b"
+}
