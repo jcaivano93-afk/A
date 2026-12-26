@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-26",
+  "checkpoint": "IND-CIN historical replay identity recovery",
+  "previousCommit": "19ea6f7dd086c74ea9310a4b064ad2879de703f7",
+  "source": {
+    "artifactId": 17166678706,
+    "workflowRun": 50166209121,
+    "archiveSha256": "ef3091ce766bf764982f9277f871004bb6a70320196bd929d35412262e0e22e7",
+    "zipIntegrityPassed": true,
+    "reportGames": 208,
+    "scope": "2026 Weeks 1–14 retrospective not frozen"
+  },
+  "counts": {
+    "contexts": 59,
+    "individualObservations": 866,
+    "exactNameTeam": {
+      "contexts": 40,
+      "observations": 703
+    },
+    "partialLabel": {
+      "contexts": 10,
+      "observations": 109
+    },
+    "nameOnly": {
+      "contexts": 6,
+      "observations": 36
+    },
+    "ambiguousPartial": {
+      "contexts": 1,
+      "observations": 8
+    },
+    "notFound": {
+      "contexts": 2,
+      "observations": 10
+    }
+  },
+  "positionHold": {
+    "player": "DJ Herman",
+    "savedEspnPosition": "FB",
+    "replayPosition": "RB",
+    "espnId": "4685116",
+    "auditBlob": "abc075abc8c0fc9e1199e78e2e11abfa4bc82d04",
+    "affectedObservations": 5
+  },
+  "localTestsPassed": 35,
+  "supabase": {
+    "sha256": "1f035180d801abe0cb1d9446490edb0fb1f60a15698a449942beca6cad08bb3e",
+    "bytes": 34423,
+    "exactBodyAndDigestVerified": true
+  },
+  "blobs": [
+    "7c7067e7dd7b59e101dfd318f2a22f6c494d1d1f",
+    "5cc97b0ccf3aefcbd90ac5356645aa9cb1a8b787"
+  ],
+  "limitations": [
+    "Exact historical candidate is not official identity certification or current team verification.",
+    "No historical player-game participation established by the replay universe linkage alone.",
+    "Raw roster file still not restored.",
+    "No change to production eligibility."
+  ]
+}
