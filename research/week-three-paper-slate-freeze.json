@@ -1,0 +1,37 @@
+{
+  "week": 3,
+  "date": "2026-12-26",
+  "source": "Weeks 1–2 only and Week 3 retrospective pregame role leads",
+  "games": 16,
+  "picks": 320,
+  "topFour": 64,
+  "privateLedgerHashes": [
+    "392f5d3fa0049dda6946053c9a50a2ae755d85f604a5c06290f9e2cda2bdfc87",
+    "6860938654ab0d1785297b1f09d6e1451cfd779f7860ac9f4af709689adb2b64",
+    "537f73a58d511fff713b344965bb743bfa918a627699dff356af49a1d998a8ef",
+    "746f437bd9152ac6290d152cec69ba5d43864d37ed90032f2b416c9636923323",
+    "4d05f5267917eb15503ceb6c31814e266272230fe5b77f1e6a061be1a1ee5d6d",
+    "d0920482324f88db4e5c4fc7aa5a2c581326285e2853d387b26205e279fff162",
+    "a03e5d737907844f87de4366ab615a9cd58778c6d1ce11e057937a009187b9cd",
+    "98eee7435b0937323c8556a09ee99987a22e3023d9199aff57901c97525875e5",
+    "38819a77d1c02b6c4a4e22099c15a97f5ce8faaf0ba3b47ae699162fe12f727b",
+    "e6de6dd8467887ee9eb62219f85880158c9053c79a59d4f879289e15a1deb2a7",
+    "4a4167ebc8bc52e0b0ae2afc95d63451af0043c6471e6be516b7134f3459cedf",
+    "2f46c7e2491ff8fc9e1c88f46f6985f174c65d5fd413a48ddf3b25f74aed413f",
+    "28dfd0e7badd91cfe9237db9ceb282455baa45c3fba659aeb4e6a9958cba690e",
+    "e71a2df70f278c269a627430b3a925e29be6e4e54651f8ea9c3406ef1cadec96",
+    "7f0d72c428dc72f91c08c0a72ec789c6d7d9787738f8f90f0f6fab0ba3b328bb",
+    "2574758f6a68ceb3e0ba7ee242ed26ea86aae3ad3f2c768adfe682cf90545bf1"
+  ],
+  "all16DigestVerified": true,
+  "codeBlob": "24d002d4e805134680e05385147a571ac16386ad",
+  "policy": "prior appearances, consistency, opponent allowances and distinct-player top four; score-only alternative frozen in same records",
+  "alternativeDiffersIn10Games": true,
+  "bowersNote": "User recalls early-week absence; no Brock Bowers exact statistical rows in Week 1 or Week 2 archived team profiles. Not a verified inactive report.",
+  "limits": [
+    "Retrospective paper lines, unverified pregame availability. Weights exploratory, not probabilities.",
+    "Latest team-game absence held rather than assumed zero; roster and position evidence not independently certified.",
+    "Production unchanged."
+  ],
+  "productionEligible": false
+}
