@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-26",
+  "purpose": "Research continuity inventory; not statistical certification",
+  "storage": "Private Supabase research ledger",
+  "records": 429,
+  "bytes": 4257271,
+  "hashValid": 429,
+  "counts": {
+    "checkpoint": 323,
+    "correction": 62,
+    "recovered": 27,
+    "source": 16,
+    "postgame": 1
+  },
+  "holds": [
+    "Full source datasets not remotely preserved",
+    "Independent source restoration pending",
+    "Man/zone coverage incomplete",
+    "No production integration or statistical certification implied"
+  ],
+  "productionChanged": false
+}
