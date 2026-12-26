@@ -1,0 +1,9 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {buildIdentityQueue}=require('./build-identity-queue');
+const row=(scope,props)=>({scope,value:1,recordSha256:'source',...props});
+test('opposing TE belongs to source opponent, not defense',()=>{const v=buildIdentityQueue([row('te_defense_game',{player:'Receiver',team:'IND',opponent:'MIA'})],[]);assert.equal(v.queue[0].reportedTeam,'MIA');assert.equal(v.queue[0].role,'opposing_receiver');assert.equal(v.queue[0].officialPlayerId,null);});
+test('unknown opponent does not inherit defending team',()=>{const v=buildIdentityQueue([row('te_defense_game',{player:'Receiver',team:'IND'})],[]);assert.equal(v.queue[0].reportedTeam,null);});
+test('RB labels join only explicit matchup contexts',()=>{const v=buildIdentityQueue([row('rb_usage',{player:'Jonathan Taylor',team:'IND'})],[row('ftn_recovered_summary',{subjectLabel:'Taylor'}),row('gamebook_player_snap_reconciliation',{subjectLabel:'taylor'})]);assert.equal(v.queue.length,1);assert.equal(v.queue[0].observations,3);assert.equal(v.queue[0].aliasObservations,2);assert.equal(v.queue[0].productionEligible,false);});
+test('team, concept and player are separate',()=>{const v=buildIdentityQueue([row('qb_defense_game',{team:'IND'})],[row('ftn_recovered_summary',{subjectLabel:'IND_power'}),row('gamebook_team_snap_reconciliation',{subjectLabel:'IND'}),row('ftn_recovered_summary',{subjectLabel:'unrecognized'})]);assert.equal(v.nonPlayerObservations,3);assert.equal(v.unclassifiedObservations,1);assert.equal(v.queue.length,0);});
+test('preserve unknown and never merge uncertain team or defender role',()=>{const v=buildIdentityQueue([row('wr_coverage_window_unknown',{player:'Allen',value:null}),row('rb_usage',{player:'Allen',team:'IND'})],[row('defender_all_position_coverage',{subjectLabel:'Allen',team:'IND'})]);assert.equal(v.queue.length,3);assert.equal(v.queue.reduce((n,q)=>n+q.unknownValues,0),1);});
