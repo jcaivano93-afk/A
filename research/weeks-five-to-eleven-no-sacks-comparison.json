@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-26",
+  "scope": "Weeks 5–11 no-sacks top-four frozen reference-line tests",
+  "totalExperimentThroughWeek11": {
+    "selections": 3257,
+    "topFour": 652
+  },
+  "comparison": {
+    "main": {
+      "hits": 271,
+      "misses": 105,
+      "held": 20,
+      "perfectCards": 24
+    },
+    "unrestrictedNonSack": {
+      "hits": 275,
+      "misses": 102,
+      "held": 19,
+      "perfectCards": 24
+    },
+    "distinctNonSack": {
+      "hits": 264,
+      "misses": 110,
+      "held": 22,
+      "perfectCards": 21
+    },
+    "rawMarginNonSack": {
+      "hits": 256,
+      "misses": 123,
+      "held": 17,
+      "perfectCards": 21
+    },
+    "games": 99
+  },
+  "marketCounts": {
+    "pass_completions": {
+      "hit": 23,
+      "miss": 7,
+      "held": 1
+    },
+    "receptions": {
+      "hit": 118,
+      "miss": 49,
+      "held": 6
+    },
+    "rushing_yards": {
+      "hit": 38,
+      "miss": 12,
+      "held": 6
+    },
+    "rush_attempts": {
+      "hit": 66,
+      "miss": 23,
+      "held": 5
+    },
+    "pass_attempts": {
+      "hit": 0,
+      "miss": 4
+    },
+    "passing_yards": {
+      "hit": 10,
+      "miss": 6
+    },
+    "receiving_yards": {
+      "hit": 16,
+      "miss": 4,
+      "held": 2
+    }
+  },
+  "sideCounts": {
+    "over": {
+      "hit": 132,
+      "miss": 52,
+      "held": 9
+    },
+    "under": {
+      "hit": 139,
+      "miss": 53,
+      "held": 11
+    }
+  },
+  "limitations": [
+    "Reference line experiments only. Alternative cards overlap and coverage differs; no proven production advantage.",
+    "No sacks in any top-four variant since Week 5. No production adoption."
+  ],
+  "productionEligible": false
+}
