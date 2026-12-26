@@ -1,0 +1,464 @@
+{
+  "schemaVersion": 1,
+  "kind": "checkpoint",
+  "id": "confidence-v3-cutoff-and-forward-indicator-audit-v1",
+  "status": "retrospective_diagnostic_not_prediction_eligible",
+  "cutoffChecks": {
+    "matchups": 224,
+    "sourceReferences": 34226,
+    "bad": 0,
+    "matchupsWithNoPriorSource": 16
+  },
+  "archiveVintage": "2026-12-22T21:01:35Z",
+  "workloadCategories": {
+    "team_volume_dominant": 7,
+    "player_share_dominant": 16,
+    "volume_not_adverse": 1
+  },
+  "forwardIndicatorValidation": {
+    "cohort": "v2 archived boards weeks 5–15; train on resolved non-sack v2 candidates from weeks 2 through preceding week; test resolved top-four only",
+    "variants": {
+      "marketSideBaseline": {
+        "n": 609,
+        "brier": 0.20573554415493714,
+        "logLoss": 0.6020726309323879
+      },
+      "historicalSupport": {
+        "n": 609,
+        "brier": 0.20097382666733793,
+        "logLoss": 0.5914424776363925
+      },
+      "stressedSupport": {
+        "n": 609,
+        "brier": 0.20031195570031035,
+        "logLoss": 0.589689807493191
+      },
+      "workloadStability": {
+        "n": 609,
+        "brier": 0.20310965745262818,
+        "logLoss": 0.5957907567242516
+      },
+      "directionalOpponent": {
+        "n": 609,
+        "brier": 0.2057631095714277,
+        "logLoss": 0.602161258745241
+      },
+      "priorMarketSideRate": {
+        "n": 609,
+        "brier": 0.20497196347022587,
+        "logLoss": 0.6004050925562037
+      },
+      "allExistingIndicators": {
+        "n": 609,
+        "brier": 0.19955459631356892,
+        "logLoss": 0.5871095269821279
+      }
+    },
+    "weekly": [
+      {
+        "week": 5,
+        "trainCount": 837,
+        "testCount": 58,
+        "variants": {
+          "marketSideBaseline": {
+            "brier": 0.19125605241364535,
+            "logLoss": 0.5713096255250726
+          },
+          "historicalSupport": {
+            "brier": 0.185942468939627,
+            "logLoss": 0.5588479250730778
+          },
+          "stressedSupport": {
+            "brier": 0.18801595111399544,
+            "logLoss": 0.5632757009231888
+          },
+          "workloadStability": {
+            "brier": 0.18543094182775025,
+            "logLoss": 0.5576389071301121
+          },
+          "directionalOpponent": {
+            "brier": 0.19127166773934162,
+            "logLoss": 0.5713403063397032
+          },
+          "priorMarketSideRate": {
+            "brier": 0.1882106897080807,
+            "logLoss": 0.564200044915818
+          },
+          "allExistingIndicators": {
+            "brier": 0.18016772229250158,
+            "logLoss": 0.5430568359143847
+          }
+        }
+      },
+      {
+        "week": 6,
+        "trainCount": 1076,
+        "testCount": 51,
+        "variants": {
+          "marketSideBaseline": {
+            "brier": 0.19880990659770872,
+            "logLoss": 0.5857043225145334
+          },
+          "historicalSupport": {
+            "brier": 0.19175650512927936,
+            "logLoss": 0.5692644283504438
+          },
+          "stressedSupport": {
+            "brier": 0.19252467235196216,
+            "logLoss": 0.5708743039376739
+          },
+          "workloadStability": {
+            "brier": 0.19680878362489793,
+            "logLoss": 0.5807662485947637
+          },
+          "directionalOpponent": {
+            "brier": 0.1988238259555098,
+            "logLoss": 0.5857472461917129
+          },
+          "priorMarketSideRate": {
+            "brier": 0.19672063967308248,
+            "logLoss": 0.5808147893225324
+          },
+          "allExistingIndicators": {
+            "brier": 0.18958324368228083,
+            "logLoss": 0.562283369717857
+          }
+        }
+      },
+      {
+        "week": 7,
+        "trainCount": 1295,
+        "testCount": 51,
+        "variants": {
+          "marketSideBaseline": {
+            "brier": 0.21728830898274487,
+            "logLoss": 0.6280664082768361
+          },
+          "historicalSupport": {
+            "brier": 0.20478501325694726,
+            "logLoss": 0.6030717771638627
+          },
+          "stressedSupport": {
+            "brier": 0.203461154194811,
+            "logLoss": 0.5987919186720786
+          },
+          "workloadStability": {
+            "brier": 0.21242867941376437,
+            "logLoss": 0.6173759363352193
+          },
+          "directionalOpponent": {
+            "brier": 0.21672362503110376,
+            "logLoss": 0.6266948634198599
+          },
+          "priorMarketSideRate": {
+            "brier": 0.2190546290557336,
+            "logLoss": 0.6325412259428771
+          },
+          "allExistingIndicators": {
+            "brier": 0.19872906259964704,
+            "logLoss": 0.5890258654206234
+          }
+        }
+      },
+      {
+        "week": 8,
+        "trainCount": 1511,
+        "testCount": 53,
+        "variants": {
+          "marketSideBaseline": {
+            "brier": 0.24144085363508366,
+            "logLoss": 0.678935945677508
+          },
+          "historicalSupport": {
+            "brier": 0.2489475641034654,
+            "logLoss": 0.6975427022380553
+          },
+          "stressedSupport": {
+            "brier": 0.251291075110558,
+            "logLoss": 0.7018277587798745
+          },
+          "workloadStability": {
+            "brier": 0.23713803895020097,
+            "logLoss": 0.6672772579960847
+          },
+          "directionalOpponent": {
+            "brier": 0.24262796790545896,
+            "logLoss": 0.6816900676254531
+          },
+          "priorMarketSideRate": {
+            "brier": 0.24188109547725725,
+            "logLoss": 0.6805046463582579
+          },
+          "allExistingIndicators": {
+            "brier": 0.2540798343358928,
+            "logLoss": 0.7081366315192009
+          }
+        }
+      },
+      {
+        "week": 9,
+        "trainCount": 1726,
+        "testCount": 60,
+        "variants": {
+          "marketSideBaseline": {
+            "brier": 0.1976986220916799,
+            "logLoss": 0.5857351930174661
+          },
+          "historicalSupport": {
+            "brier": 0.18846756099316953,
+            "logLoss": 0.5649815523866687
+          },
+          "stressedSupport": {
+            "brier": 0.19068013631324868,
+            "logLoss": 0.570641116497324
+          },
+          "workloadStability": {
+            "brier": 0.20511753846395123,
+            "logLoss": 0.60404889408466
+          },
+          "directionalOpponent": {
+            "brier": 0.19766445888308531,
+            "logLoss": 0.5856635557596834
+          },
+          "priorMarketSideRate": {
+            "brier": 0.19561551814763492,
+            "logLoss": 0.5812246229173947
+          },
+          "allExistingIndicators": {
+            "brier": 0.1961032324257396,
+            "logLoss": 0.5879655622574217
+          }
+        }
+      },
+      {
+        "week": 10,
+        "trainCount": 1962,
+        "testCount": 54,
+        "variants": {
+          "marketSideBaseline": {
+            "brier": 0.19599221167970549,
+            "logLoss": 0.5806769851320412
+          },
+          "historicalSupport": {
+            "brier": 0.19590835161043874,
+            "logLoss": 0.5803428308181592
+          },
+          "stressedSupport": {
+            "brier": 0.19056274525645578,
+            "logLoss": 0.5672643466575173
+          },
+          "workloadStability": {
+            "brier": 0.19209865533029044,
+            "logLoss": 0.5742857851861854
+          },
+          "directionalOpponent": {
+            "brier": 0.1964245697706972,
+            "logLoss": 0.5816887832969607
+          },
+          "priorMarketSideRate": {
+            "brier": 0.19504439718487912,
+            "logLoss": 0.578323426763095
+          },
+          "allExistingIndicators": {
+            "brier": 0.1894791035218487,
+            "logLoss": 0.5674050365590085
+          }
+        }
+      },
+      {
+        "week": 11,
+        "trainCount": 2177,
+        "testCount": 52,
+        "variants": {
+          "marketSideBaseline": {
+            "brier": 0.18866631624866764,
+            "logLoss": 0.5653416810324283
+          },
+          "historicalSupport": {
+            "brier": 0.1741976012575847,
+            "logLoss": 0.5314494982340154
+          },
+          "stressedSupport": {
+            "brier": 0.17562757449207916,
+            "logLoss": 0.535480994392743
+          },
+          "workloadStability": {
+            "brier": 0.1858791307360709,
+            "logLoss": 0.5584093925534664
+          },
+          "directionalOpponent": {
+            "brier": 0.18879097666516265,
+            "logLoss": 0.5656343103054554
+          },
+          "priorMarketSideRate": {
+            "brier": 0.1883812612773378,
+            "logLoss": 0.5646006558952081
+          },
+          "allExistingIndicators": {
+            "brier": 0.17017942411120385,
+            "logLoss": 0.5193220728260649
+          }
+        }
+      },
+      {
+        "week": 12,
+        "trainCount": 2376,
+        "testCount": 57,
+        "variants": {
+          "marketSideBaseline": {
+            "brier": 0.17186583165871988,
+            "logLoss": 0.5323457531627507
+          },
+          "historicalSupport": {
+            "brier": 0.15038212306787302,
+            "logLoss": 0.48318913924444223
+          },
+          "stressedSupport": {
+            "brier": 0.1533893376566282,
+            "logLoss": 0.49094228246269217
+          },
+          "workloadStability": {
+            "brier": 0.16263446557146083,
+            "logLoss": 0.5109057330562515
+          },
+          "directionalOpponent": {
+            "brier": 0.17187751989308897,
+            "logLoss": 0.5323705316746912
+          },
+          "priorMarketSideRate": {
+            "brier": 0.17147008643634923,
+            "logLoss": 0.5314591409423465
+          },
+          "allExistingIndicators": {
+            "brier": 0.14010567946663616,
+            "logLoss": 0.4553875378598486
+          }
+        }
+      },
+      {
+        "week": 13,
+        "trainCount": 2615,
+        "testCount": 56,
+        "variants": {
+          "marketSideBaseline": {
+            "brier": 0.20324662881307504,
+            "logLoss": 0.5953571852128506
+          },
+          "historicalSupport": {
+            "brier": 0.19953121299346188,
+            "logLoss": 0.5873482458630266
+          },
+          "stressedSupport": {
+            "brier": 0.2004378007514245,
+            "logLoss": 0.5880689363803884
+          },
+          "workloadStability": {
+            "brier": 0.19796205070089248,
+            "logLoss": 0.5827047771837036
+          },
+          "directionalOpponent": {
+            "brier": 0.20300087899370342,
+            "logLoss": 0.5948586103160737
+          },
+          "priorMarketSideRate": {
+            "brier": 0.202647424692975,
+            "logLoss": 0.5940043531038873
+          },
+          "allExistingIndicators": {
+            "brier": 0.19855969928029524,
+            "logLoss": 0.5826461958183532
+          }
+        }
+      },
+      {
+        "week": 14,
+        "trainCount": 2837,
+        "testCount": 58,
+        "variants": {
+          "marketSideBaseline": {
+            "brier": 0.23825610852288492,
+            "logLoss": 0.6725593134330322
+          },
+          "historicalSupport": {
+            "brier": 0.23916157873948798,
+            "logLoss": 0.675622757693155
+          },
+          "stressedSupport": {
+            "brier": 0.2318680375341082,
+            "logLoss": 0.6600494018417121
+          },
+          "workloadStability": {
+            "brier": 0.23563731439368887,
+            "logLoss": 0.6651595433646285
+          },
+          "directionalOpponent": {
+            "brier": 0.23729101314764636,
+            "logLoss": 0.6705807654231767
+          },
+          "priorMarketSideRate": {
+            "brier": 0.23768108671983787,
+            "logLoss": 0.671479989841693
+          },
+          "allExistingIndicators": {
+            "brier": 0.23756895902136707,
+            "logLoss": 0.6705366657101849
+          }
+        }
+      },
+      {
+        "week": 15,
+        "trainCount": 3066,
+        "testCount": 59,
+        "variants": {
+          "marketSideBaseline": {
+            "brier": 0.21914505084000913,
+            "logLoss": 0.6279622863207704
+          },
+          "historicalSupport": {
+            "brier": 0.23098777093877998,
+            "logLoss": 0.6529524908383509
+          },
+          "stressedSupport": {
+            "brier": 0.225279087464657,
+            "logLoss": 0.6387638013409345
+          },
+          "workloadStability": {
+            "brier": 0.22254681318140643,
+            "logLoss": 0.6338739974024589
+          },
+          "directionalOpponent": {
+            "brier": 0.21952377955089614,
+            "logLoss": 0.6288045589255493
+          },
+          "priorMarketSideRate": {
+            "brier": 0.21889425630749829,
+            "logLoss": 0.6272841522192514
+          },
+          "allExistingIndicators": {
+            "brier": 0.2385949206741841,
+            "logLoss": 0.6678887500827875
+          }
+        }
+      }
+    ],
+    "caveat": "diagnostic on previously selected candidate boards, not a new candidate replay or independent validation; no causal interpretation; sklearn default L2 regularization not tuned"
+  },
+  "holds": [
+    "Historical kickoff and prior game scope checked, source vintage is postgame; point-in-time availability, coverage, personnel, line evidence not certified.",
+    "Team volume/share arithmetic identifies statistical mechanism only; not cause of role or availability changes.",
+    "No Experiment 3 run; no production adoption."
+  ],
+  "productionEligible": false,
+  "privateAuditSha256": "c5bce936db91cca480fa733c21e7015837242e49b897c2358b702a0ab0820099",
+  "ledgerEvidenceScope": {
+    "cutoffFieldRecords": 94,
+    "cutoffLabels": {
+      "2026-12-13": 64,
+      "2026-12-14": 5,
+      "pre-week-15": 24,
+      "2026-12-20T01:20:00Z": 1
+    },
+    "capturedAtRecords": 20,
+    "note": "Date labels are not certification. CapturedAt review found Week 16 IND-CIN evidence, three recovered Week 15 summaries, one synthetic fixture; JAX-HOU summary concerned Tuten rather than missed players."
+  }
+}
