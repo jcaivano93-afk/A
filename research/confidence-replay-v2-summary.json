@@ -1,0 +1,716 @@
+{
+  "policy": {
+    "weights": {
+      "historical_support": 0.3,
+      "stressed_support": 0.35,
+      "prior_market_side": 0.2,
+      "opponent_context": 0.1,
+      "volume_stability": 0.05
+    },
+    "stress": "20% adverse workload vs median, also evaluate observed lower/upper quartile; scale historical efficiency with each adverse workload; yard props also require 5-yard line clearance; count props 1-unit clearance",
+    "sacks_top_four": false,
+    "max_player_props": 2,
+    "max_top_market": 2,
+    "week1": "role-only opening hypotheses, no historical data, all low evidence",
+    "reference_lines": "fixed, not sportsbook; RB/TE receiving yards added, no longest stats in archive",
+    "availability": "exclude reported out/doubtful; questionable marked down; all availability unverified",
+    "no_fit": "fixed weights, no tuning to v2 outcomes"
+  },
+  "policySha256": "035e69fce61d3652d4275d68734f452556bd4c806639ecbd4dff68be587dad09",
+  "weeks": [
+    {
+      "week": 1,
+      "matchups": 16,
+      "all": {
+        "selections": 285,
+        "hits": 131,
+        "misses": 153,
+        "held": 1,
+        "pushes": 0,
+        "rate": 0.4612676056338028
+      },
+      "topFour": {
+        "selections": 64,
+        "hits": 35,
+        "misses": 29,
+        "held": 0,
+        "pushes": 0,
+        "rate": 0.546875
+      },
+      "perfectCards": 2,
+      "threeHitCards": 4,
+      "newSelections": 108,
+      "shortBoards": 16,
+      "shortTopFour": 0,
+      "baselineAll": {
+        "selections": 320,
+        "hits": 176,
+        "misses": 143,
+        "pushes": 0,
+        "held": 1,
+        "hitRate": 0.5517241379310345
+      },
+      "baselineTopFour": {
+        "selections": 64,
+        "hits": 35,
+        "misses": 28,
+        "pushes": 0,
+        "held": 1,
+        "hitRate": 0.5555555555555556
+      },
+      "baselinePerfectCards": 3,
+      "freezeSha256": "bbfbb4663931a5fe21224169d131c4ca502c6e8e8b66cd3fe6f799be59b297d1",
+      "gradeSha256": "bbce0eb0df67dc43b4511a9efc689242a19c22b83da33554f1a82ec1073ce243"
+    },
+    {
+      "week": 2,
+      "matchups": 16,
+      "all": {
+        "selections": 320,
+        "hits": 188,
+        "misses": 120,
+        "held": 11,
+        "pushes": 1,
+        "rate": 0.6103896103896104
+      },
+      "topFour": {
+        "selections": 64,
+        "hits": 46,
+        "misses": 16,
+        "held": 2,
+        "pushes": 0,
+        "rate": 0.7419354838709677
+      },
+      "perfectCards": 4,
+      "threeHitCards": 6,
+      "newSelections": 122,
+      "shortBoards": 0,
+      "shortTopFour": 0,
+      "baselineAll": {
+        "selections": 320,
+        "hits": 164,
+        "misses": 143,
+        "held": 13,
+        "pushes": 0,
+        "rate": 0.5342019543973942
+      },
+      "baselineTopFour": {
+        "selections": 64,
+        "hits": 39,
+        "misses": 22,
+        "held": 3,
+        "pushes": 0,
+        "rate": 0.639344262295082
+      },
+      "baselinePerfectCards": 1,
+      "freezeSha256": "02c004e5f6c1a4f7a30d4d7d31ba8b1c13ffcf25e464c9a2ba50f0f8865c50a3",
+      "gradeSha256": "a599a3fd60a41685a5a70532eb7934893e500e52690457b6129847ab5068af9d"
+    },
+    {
+      "week": 3,
+      "matchups": 16,
+      "all": {
+        "selections": 320,
+        "hits": 163,
+        "misses": 139,
+        "held": 16,
+        "pushes": 2,
+        "rate": 0.5397350993377483
+      },
+      "topFour": {
+        "selections": 64,
+        "hits": 33,
+        "misses": 27,
+        "held": 4,
+        "pushes": 0,
+        "rate": 0.55
+      },
+      "perfectCards": 3,
+      "threeHitCards": 3,
+      "newSelections": 142,
+      "shortBoards": 0,
+      "shortTopFour": 0,
+      "baselineAll": {
+        "selections": 320,
+        "hits": 169,
+        "misses": 126,
+        "held": 22,
+        "pushes": 3,
+        "rate": 0.5728813559322034
+      },
+      "baselineTopFour": {
+        "selections": 64,
+        "hits": 24,
+        "misses": 37,
+        "held": 2,
+        "pushes": 1,
+        "rate": 0.39344262295081966
+      },
+      "baselinePerfectCards": 0,
+      "freezeSha256": "0bbec360a77ef8e89b3a4fbe2fe6dc7cefe89825c375cab7b24692b5025f6309",
+      "gradeSha256": "7911b137c20673751d7a0f868dc03066b0f42866393be1e70096aadfe9d16fb9"
+    },
+    {
+      "week": 4,
+      "matchups": 16,
+      "all": {
+        "selections": 320,
+        "hits": 201,
+        "misses": 95,
+        "held": 22,
+        "pushes": 2,
+        "rate": 0.6790540540540541
+      },
+      "topFour": {
+        "selections": 64,
+        "hits": 49,
+        "misses": 12,
+        "held": 3,
+        "pushes": 0,
+        "rate": 0.8032786885245902
+      },
+      "perfectCards": 4,
+      "threeHitCards": 8,
+      "newSelections": 147,
+      "shortBoards": 0,
+      "shortTopFour": 0,
+      "baselineAll": {
+        "selections": 320,
+        "hits": 193,
+        "misses": 100,
+        "held": 26,
+        "pushes": 1,
+        "rate": 0.658703071672355
+      },
+      "baselineTopFour": {
+        "selections": 64,
+        "hits": 40,
+        "misses": 16,
+        "held": 7,
+        "pushes": 1,
+        "rate": 0.7142857142857143
+      },
+      "baselinePerfectCards": 3,
+      "freezeSha256": "8f8be9c00b94054db71426eeab6a8d1a4900ff02890710d97ca86bc671ccaab1",
+      "gradeSha256": "ee250a9cafa6b35f8324b23d0f4fe0f7bbee70f316182ce24e48bf683ea0d822"
+    },
+    {
+      "week": 5,
+      "matchups": 15,
+      "all": {
+        "selections": 300,
+        "hits": 197,
+        "misses": 91,
+        "held": 10,
+        "pushes": 2,
+        "rate": 0.6840277777777778
+      },
+      "topFour": {
+        "selections": 60,
+        "hits": 43,
+        "misses": 15,
+        "held": 2,
+        "pushes": 0,
+        "rate": 0.7413793103448276
+      },
+      "perfectCards": 6,
+      "threeHitCards": 4,
+      "newSelections": 150,
+      "shortBoards": 0,
+      "shortTopFour": 0,
+      "baselineAll": {
+        "selections": 299,
+        "hits": 179,
+        "misses": 96,
+        "held": 23,
+        "pushes": 1,
+        "rate": 0.6509090909090909
+      },
+      "baselineTopFour": {
+        "selections": 60,
+        "hits": 42,
+        "misses": 16,
+        "held": 2,
+        "pushes": 0,
+        "rate": 0.7241379310344828
+      },
+      "baselinePerfectCards": 3,
+      "freezeSha256": "63827f0b5b558a4fc7d945f35925df21e362a87bbc1606bbf8d5fbf930c9382e",
+      "gradeSha256": "30f92d40bae2394c410c157a304432f9165f9151389f4aaee17a50c685134084"
+    },
+    {
+      "week": 6,
+      "matchups": 14,
+      "all": {
+        "selections": 280,
+        "hits": 188,
+        "misses": 79,
+        "held": 13,
+        "pushes": 0,
+        "rate": 0.704119850187266
+      },
+      "topFour": {
+        "selections": 56,
+        "hits": 37,
+        "misses": 14,
+        "held": 5,
+        "pushes": 0,
+        "rate": 0.7254901960784313
+      },
+      "perfectCards": 0,
+      "threeHitCards": 8,
+      "newSelections": 136,
+      "shortBoards": 0,
+      "shortTopFour": 0,
+      "baselineAll": {
+        "selections": 280,
+        "hits": 170,
+        "misses": 86,
+        "held": 24,
+        "pushes": 0,
+        "rate": 0.6640625
+      },
+      "baselineTopFour": {
+        "selections": 56,
+        "hits": 32,
+        "misses": 19,
+        "held": 5,
+        "pushes": 0,
+        "rate": 0.6274509803921569
+      },
+      "baselinePerfectCards": 1,
+      "freezeSha256": "876256d62c161df8fb76704e5846017dda5834280bbeb3cb61c8a0e1d454fad1",
+      "gradeSha256": "81787439572c9c3a4462bb20c2c48a7c2abbf9714ba15c15ad1551f28a46c4fb"
+    },
+    {
+      "week": 7,
+      "matchups": 14,
+      "all": {
+        "selections": 280,
+        "hits": 191,
+        "misses": 76,
+        "held": 13,
+        "pushes": 0,
+        "rate": 0.7153558052434457
+      },
+      "topFour": {
+        "selections": 56,
+        "hits": 37,
+        "misses": 14,
+        "held": 5,
+        "pushes": 0,
+        "rate": 0.7254901960784313
+      },
+      "perfectCards": 3,
+      "threeHitCards": 3,
+      "newSelections": 143,
+      "shortBoards": 0,
+      "shortTopFour": 0,
+      "baselineAll": {
+        "selections": 280,
+        "hits": 199,
+        "misses": 64,
+        "held": 16,
+        "pushes": 1,
+        "rate": 0.7566539923954373
+      },
+      "baselineTopFour": {
+        "selections": 56,
+        "hits": 44,
+        "misses": 10,
+        "held": 2,
+        "pushes": 0,
+        "rate": 0.8148148148148148
+      },
+      "baselinePerfectCards": 6,
+      "freezeSha256": "a8ca2be68ab33e1ad18cbec65b2ba4cbbaef6b579501ab0b2d088a2109b21ebd",
+      "gradeSha256": "790200cfb82658562b3651d4224e18226486ffcdf17b06c63398bca488768535"
+    },
+    {
+      "week": 8,
+      "matchups": 14,
+      "all": {
+        "selections": 280,
+        "hits": 181,
+        "misses": 81,
+        "held": 18,
+        "pushes": 0,
+        "rate": 0.6908396946564885
+      },
+      "topFour": {
+        "selections": 56,
+        "hits": 31,
+        "misses": 22,
+        "held": 3,
+        "pushes": 0,
+        "rate": 0.5849056603773585
+      },
+      "perfectCards": 1,
+      "threeHitCards": 4,
+      "newSelections": 148,
+      "shortBoards": 0,
+      "shortTopFour": 0,
+      "baselineAll": {
+        "selections": 280,
+        "hits": 183,
+        "misses": 78,
+        "held": 18,
+        "pushes": 1,
+        "rate": 0.7011494252873564
+      },
+      "baselineTopFour": {
+        "selections": 56,
+        "hits": 37,
+        "misses": 18,
+        "held": 1,
+        "pushes": 0,
+        "rate": 0.6727272727272727
+      },
+      "baselinePerfectCards": 4,
+      "freezeSha256": "365f64673dea68a4f7404b6a53bb4e9ae4bd9f309460542a088e6d23387c8b0c",
+      "gradeSha256": "6aa99d6dfd011165efd4d2f4e24adabb292d46d70e3f45372c0852fbdb3daf92"
+    },
+    {
+      "week": 9,
+      "matchups": 15,
+      "all": {
+        "selections": 300,
+        "hits": 200,
+        "misses": 88,
+        "held": 11,
+        "pushes": 1,
+        "rate": 0.6944444444444444
+      },
+      "topFour": {
+        "selections": 60,
+        "hits": 46,
+        "misses": 14,
+        "held": 0,
+        "pushes": 0,
+        "rate": 0.7666666666666667
+      },
+      "perfectCards": 5,
+      "threeHitCards": 6,
+      "newSelections": 143,
+      "shortBoards": 0,
+      "shortTopFour": 0,
+      "baselineAll": {
+        "selections": 298,
+        "hits": 201,
+        "misses": 73,
+        "held": 24,
+        "pushes": 0,
+        "rate": 0.7335766423357665
+      },
+      "baselineTopFour": {
+        "selections": 60,
+        "hits": 46,
+        "misses": 13,
+        "held": 1,
+        "pushes": 0,
+        "rate": 0.7796610169491526
+      },
+      "baselinePerfectCards": 6,
+      "freezeSha256": "a77350005e36e8d6ce81e49be4fe8f699211a032d031d3fddb734cdfce4aa77a",
+      "gradeSha256": "946d1022efddda9916c44c5e1778d65a2d544130e26fb41726de04cff9545cae"
+    },
+    {
+      "week": 10,
+      "matchups": 14,
+      "all": {
+        "selections": 280,
+        "hits": 173,
+        "misses": 91,
+        "held": 16,
+        "pushes": 0,
+        "rate": 0.6553030303030303
+      },
+      "topFour": {
+        "selections": 56,
+        "hits": 39,
+        "misses": 15,
+        "held": 2,
+        "pushes": 0,
+        "rate": 0.7222222222222222
+      },
+      "perfectCards": 1,
+      "threeHitCards": 11,
+      "newSelections": 143,
+      "shortBoards": 0,
+      "shortTopFour": 0,
+      "baselineAll": {
+        "selections": 280,
+        "hits": 163,
+        "misses": 89,
+        "held": 27,
+        "pushes": 1,
+        "rate": 0.6468253968253969
+      },
+      "baselineTopFour": {
+        "selections": 56,
+        "hits": 35,
+        "misses": 15,
+        "held": 6,
+        "pushes": 0,
+        "rate": 0.7
+      },
+      "baselinePerfectCards": 2,
+      "freezeSha256": "852cfc68e5f06506dde3adc3cd8155d37f44eb1083c7b1ec9c8d5f28e411c77d",
+      "gradeSha256": "ad1ea9843bbced1999dab79626130214a2e2968fd5d39adf8ea046d52c2640dc"
+    },
+    {
+      "week": 11,
+      "matchups": 13,
+      "all": {
+        "selections": 260,
+        "hits": 168,
+        "misses": 72,
+        "held": 20,
+        "pushes": 0,
+        "rate": 0.7
+      },
+      "topFour": {
+        "selections": 52,
+        "hits": 40,
+        "misses": 12,
+        "held": 0,
+        "pushes": 0,
+        "rate": 0.7692307692307693
+      },
+      "perfectCards": 5,
+      "threeHitCards": 4,
+      "newSelections": 124,
+      "shortBoards": 0,
+      "shortTopFour": 0,
+      "baselineAll": {
+        "selections": 260,
+        "hits": 155,
+        "misses": 86,
+        "held": 18,
+        "pushes": 1,
+        "rate": 0.6431535269709544
+      },
+      "baselineTopFour": {
+        "selections": 52,
+        "hits": 35,
+        "misses": 14,
+        "held": 3,
+        "pushes": 0,
+        "rate": 0.7142857142857143
+      },
+      "baselinePerfectCards": 2,
+      "freezeSha256": "3e07e31e94e3ebef1fa3d29f57190e0520e0e9fc7d87fb9546cd422f99bf752c",
+      "gradeSha256": "0a33eb76b13e4965f99a56a0dfc628b46637144177d5a6a98aab65407afc8dde"
+    },
+    {
+      "week": 12,
+      "matchups": 16,
+      "all": {
+        "selections": 320,
+        "hits": 203,
+        "misses": 88,
+        "held": 28,
+        "pushes": 1,
+        "rate": 0.697594501718213
+      },
+      "topFour": {
+        "selections": 64,
+        "hits": 48,
+        "misses": 9,
+        "held": 7,
+        "pushes": 0,
+        "rate": 0.8421052631578947
+      },
+      "perfectCards": 4,
+      "threeHitCards": 6,
+      "newSelections": 150,
+      "shortBoards": 0,
+      "shortTopFour": 0,
+      "baselineAll": {
+        "selections": 320,
+        "hits": 205,
+        "misses": 85,
+        "held": 29,
+        "pushes": 1,
+        "rate": 0.7068965517241379
+      },
+      "baselineTopFour": {
+        "selections": 64,
+        "hits": 40,
+        "misses": 21,
+        "held": 3,
+        "pushes": 0,
+        "rate": 0.6557377049180327
+      },
+      "baselinePerfectCards": 2,
+      "freezeSha256": "369eb701661d7c1cafabb70d725f05629b0fdc848f8e23d7383dbe4ab4159367",
+      "gradeSha256": "aba17def7bd28a88e553d251cbda209c67823075eb645c454ccb001badbfafb2"
+    },
+    {
+      "week": 13,
+      "matchups": 14,
+      "all": {
+        "selections": 280,
+        "hits": 191,
+        "misses": 75,
+        "held": 13,
+        "pushes": 1,
+        "rate": 0.7180451127819549
+      },
+      "topFour": {
+        "selections": 56,
+        "hits": 39,
+        "misses": 17,
+        "held": 0,
+        "pushes": 0,
+        "rate": 0.6964285714285714
+      },
+      "perfectCards": 5,
+      "threeHitCards": 3,
+      "newSelections": 130,
+      "shortBoards": 0,
+      "shortTopFour": 0,
+      "baselineAll": {
+        "selections": 280,
+        "hits": 169,
+        "misses": 90,
+        "held": 21,
+        "pushes": 0,
+        "rate": 0.6525096525096525
+      },
+      "baselineTopFour": {
+        "selections": 56,
+        "hits": 33,
+        "misses": 22,
+        "held": 1,
+        "pushes": 0,
+        "rate": 0.6
+      },
+      "baselinePerfectCards": 3,
+      "freezeSha256": "0a2ecd43f1470ce71b6d6beb4bbe8d049c43ddedf5e8ab5a50b2ed3f75654653",
+      "gradeSha256": "ebbc884cedad32664ed7fd2ea28b370dcc06347d15a8c5890bec7da06ffc216c"
+    },
+    {
+      "week": 14,
+      "matchups": 15,
+      "all": {
+        "selections": 300,
+        "hits": 188,
+        "misses": 92,
+        "held": 18,
+        "pushes": 2,
+        "rate": 0.6714285714285714
+      },
+      "topFour": {
+        "selections": 60,
+        "hits": 36,
+        "misses": 22,
+        "held": 2,
+        "pushes": 0,
+        "rate": 0.6206896551724138
+      },
+      "perfectCards": 0,
+      "threeHitCards": 8,
+      "newSelections": 140,
+      "shortBoards": 0,
+      "shortTopFour": 0,
+      "baselineAll": {
+        "selections": 300,
+        "hits": 183,
+        "misses": 95,
+        "held": 21,
+        "pushes": 1,
+        "rate": 0.658273381294964
+      },
+      "baselineTopFour": {
+        "selections": 60,
+        "hits": 33,
+        "misses": 25,
+        "held": 2,
+        "pushes": 0,
+        "rate": 0.5689655172413793
+      },
+      "baselinePerfectCards": 2,
+      "freezeSha256": "21de5e3507ab097811f1438df100576d01080fe8f97e87e9fda8976d85ba9cb0",
+      "gradeSha256": "33c0640f32ce45a55f109ba2f6dda0eb27ba55c9be7e270245cfebf7d891d59b"
+    },
+    {
+      "week": 15,
+      "matchups": 16,
+      "all": {
+        "selections": 320,
+        "hits": 207,
+        "misses": 89,
+        "held": 23,
+        "pushes": 1,
+        "rate": 0.6993243243243243
+      },
+      "topFour": {
+        "selections": 64,
+        "hits": 35,
+        "misses": 24,
+        "held": 5,
+        "pushes": 0,
+        "rate": 0.5932203389830508
+      },
+      "perfectCards": 5,
+      "threeHitCards": 1,
+      "newSelections": 150,
+      "shortBoards": 0,
+      "shortTopFour": 0,
+      "baselineAll": {
+        "selections": 320,
+        "hits": 198,
+        "misses": 101,
+        "held": 21,
+        "pushes": 0,
+        "rate": 0.6622073578595318
+      },
+      "baselineTopFour": {
+        "selections": 64,
+        "hits": 48,
+        "misses": 14,
+        "held": 2,
+        "pushes": 0,
+        "rate": 0.7741935483870968
+      },
+      "baselinePerfectCards": 4,
+      "freezeSha256": "11e06838ba8ac9295da1dcfdd93bfb7760d9dc7130ef9674831e33eea6f16d65",
+      "gradeSha256": "32f58f73176ef8723a6a1ae5907a1dbbfabb785846368be529a73b8a413ee969"
+    }
+  ],
+  "matchups": 224,
+  "all": {
+    "selections": 4445,
+    "hits": 2770,
+    "misses": 1429,
+    "held": 233,
+    "pushes": 13,
+    "rate": 0.6596808763991426
+  },
+  "topFour": {
+    "selections": 896,
+    "hits": 594,
+    "misses": 262,
+    "held": 40,
+    "pushes": 0,
+    "rate": 0.6939252336448598
+  },
+  "perfectCards": 48,
+  "newSelections": 2076,
+  "productionEligible": false,
+  "limitations": [
+    "Retrospective re-experiment designed after v1 outcomes were examined, not an independent blind validation",
+    "No archived historical sportsbook lines or authenticated availability; Week 15 stale role bridge",
+    "Opening week role-only",
+    "No independent official gamebook or identity grading; archived learning stats only",
+    "Personnel coverage and scheme unknown; not falsely scored as verified",
+    "Candidate universe expanded with reference RB and TE receiving yards; improvement cannot be attributed only to ranking"
+  ],
+  "gradeOverlapAudit": {
+    "sameSelectionComparisons": 2369,
+    "identicalGrades": 2367,
+    "differences": 2,
+    "reason": "Two lower-ranked defensive sack unders held for insufficient participation in v2 archived learning records; v1 had positive defensive participation fields unavailable in v2 records. No top-four impact."
+  }
+}
