@@ -1,0 +1,36 @@
+{
+  "week": 5,
+  "date": "2026-12-26",
+  "source": "Weeks 1–4 learning and Week 5 retrospective role leads only",
+  "games": 15,
+  "picks": 299,
+  "topFour": 60,
+  "topFourSacks": 0,
+  "allBoardSacks": 60,
+  "shortBoard": "NYG @ WAS: 19 eligible selections; no padding",
+  "privateLedgerHashes": [
+    "04aca3cb3f68e0a357c955fdb6ce9ecc8cbe1dc27982e888208f3599e5665dd6",
+    "05238cb529331ca697e2a809aca56da10b463bb30789c05d33746bcdd86f8f92",
+    "267d7f5037e4fac1fd0833b81b6f700500830dc7034395dfbdc4cce9b4352a79",
+    "40a352f2da38da484021ce9922b7d68b32502cd8977c75d00b4eb3e54bdd75de",
+    "c061f28d05097a6e623be357d4a877bf19369557bbd4d6a6bb19a7f0acb7ba65",
+    "2725dc7bdd5aa13afd6242ecd9cef1e9f0f06c447b56921143de61f2607d7540",
+    "ccd51daf222b3ee8f0d9e244a8055e209eaacaccfa950f4e937a1048cc719c09",
+    "20df5b9d80ab1a783e92d0b6bff25747e75d8128a560e6be0aa089edf941c082",
+    "a365eca045b0823d612297cbbcd0631cc14d67c1544d6708716eb5ac9b0a8471",
+    "8e7543da3232d2dd799773ebe8664fc18b759d4c3366fbb13e1772244df93b31",
+    "25e7b80f9405031eb28b404c7aa2017064257e4329d8819a85e44fb6016798c6",
+    "9051f46125989b2d92c74339e686e6a251a70514bb431e3a83db1cbdd45282b9",
+    "5ad480bdc81dea7ebd0793088d47a27929998d4385a212d777507a3ede306ec9",
+    "94b5ae52c4e72a05e0b94ad5acaf6b5148d89697da015b14267b6a3eae0006c1",
+    "28d85bc6192529f7939ff9f601e6ad347696b60f7bced8b2a9a00092240f761f"
+  ],
+  "all15DigestVerified": true,
+  "codeBlob": "c37b586d96373193963d431b0f554ade63124f81",
+  "policy": "User directive: sacks excluded from all top-four variants; permitted elsewhere in board. Previous predictions unchanged.",
+  "limits": [
+    "Retrospective reference lines, no certified availability, provisional rank score.",
+    "No production adoption."
+  ],
+  "productionEligible": false
+}
