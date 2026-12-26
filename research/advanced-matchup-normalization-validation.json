@@ -1,0 +1,39 @@
+{
+  "checkpoint": "IND-CIN advanced evidence normalization",
+  "date": "2026-12-26",
+  "source": "17 saved matchup records restored from Supabase",
+  "priorCheckpoint": "e354ff6b5f4837243784f83d977971c8a44d2649",
+  "advanced": {
+    "observations": 393,
+    "ftn": 307,
+    "defenderAllPositionCoverage": 80,
+    "snapReconciliation": 6,
+    "nullValues": 3,
+    "missingEntireRows": 1,
+    "formatErrors": 0,
+    "additionalRecordsMapped": 3
+  },
+  "combined": {
+    "observations": 1176,
+    "recordsWithMappedObservations": 15,
+    "sourceRecords": 17,
+    "unknownIndividualValues": 32,
+    "missingEntireRows": 1
+  },
+  "tests": {
+    "additionalPassed": 5,
+    "cumulativePassed": 31
+  },
+  "sourceBlobs": {
+    "normalizer": "9eb3b08aaf8b4543116f277697c0fa9d966fa9a9",
+    "tests": "c1a369f009118ad475a492601fc061609932b34b"
+  },
+  "limitations": [
+    "Normalization is not official certification; some fields and two checkpoint-only records are not mapped.",
+    "Targeted non-QB identity search did not recover usable canonical IDs; saved Ja'Marr Chase and Andrei Iosivas records explicitly have null ESPN and GSIS IDs.",
+    "FTN denominators and defender coverage positional scope must be certified before model use.",
+    "DNP is not zero; team statistical plays and participation snaps remain separate.",
+    "No new player research, no production changes, no verified model inputs."
+  ],
+  "productionEligible": 0
+}
