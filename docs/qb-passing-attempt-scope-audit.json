@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-26",
+  "source": "play_by_play_2026.csv",
+  "scope": "weeks 1–15",
+  "archiveRows": 39694,
+  "games": 224,
+  "defenses": 32,
+  "rawPassAttemptFlags": 15753,
+  "sacksExcluded": 1080,
+  "twoPointAttemptsExcluded": 76,
+  "adjustedAttempts": 14597,
+  "spikesRetained": 81,
+  "filter": "pass_attempt == 1 AND sack == 0 AND two_point_attempt == 0 AND play_type != 'no_play'",
+  "officialGamebookCertification": false,
+  "productionEligible": false
+}
