@@ -1,0 +1,728 @@
+{
+  "week": 3,
+  "sourceSha256": "cba3ef6c3ad53616ad2047e9593ee3b07c1efe87bd2a0758fd287c64bec1bf9a",
+  "all": {
+    "selections": 320,
+    "hits": 169,
+    "misses": 126,
+    "held": 22,
+    "pushes": 3,
+    "rate": 0.5728813559322034
+  },
+  "topFour": {
+    "selections": 64,
+    "hits": 24,
+    "misses": 37,
+    "held": 2,
+    "pushes": 1,
+    "rate": 0.39344262295081966
+  },
+  "remaining": {
+    "selections": 256,
+    "hits": 145,
+    "misses": 89,
+    "held": 20,
+    "pushes": 2,
+    "rate": 0.6196581196581197
+  },
+  "perfectCards": 0,
+  "cards": [
+    {
+      "gameId": "2026_03_ATL_GB",
+      "matchup": "ATL @ GB",
+      "all": {
+        "selections": 20,
+        "hits": 13,
+        "misses": 7,
+        "held": 0,
+        "pushes": 0,
+        "rate": 0.65
+      },
+      "topFour": {
+        "selections": 4,
+        "hits": 2,
+        "misses": 2,
+        "held": 0,
+        "pushes": 0,
+        "rate": 0.5
+      },
+      "rest": {
+        "selections": 16,
+        "hits": 11,
+        "misses": 5,
+        "held": 0,
+        "pushes": 0,
+        "rate": 0.6875
+      }
+    },
+    {
+      "gameId": "2026_03_CAR_CLE",
+      "matchup": "CAR @ CLE",
+      "all": {
+        "selections": 20,
+        "hits": 8,
+        "misses": 10,
+        "held": 2,
+        "pushes": 0,
+        "rate": 0.4444444444444444
+      },
+      "topFour": {
+        "selections": 4,
+        "hits": 0,
+        "misses": 4,
+        "held": 0,
+        "pushes": 0,
+        "rate": 0
+      },
+      "rest": {
+        "selections": 16,
+        "hits": 8,
+        "misses": 6,
+        "held": 2,
+        "pushes": 0,
+        "rate": 0.5714285714285714
+      }
+    },
+    {
+      "gameId": "2026_03_CIN_PIT",
+      "matchup": "CIN @ PIT",
+      "all": {
+        "selections": 20,
+        "hits": 6,
+        "misses": 11,
+        "held": 3,
+        "pushes": 0,
+        "rate": 0.35294117647058826
+      },
+      "topFour": {
+        "selections": 4,
+        "hits": 1,
+        "misses": 3,
+        "held": 0,
+        "pushes": 0,
+        "rate": 0.25
+      },
+      "rest": {
+        "selections": 16,
+        "hits": 5,
+        "misses": 8,
+        "held": 3,
+        "pushes": 0,
+        "rate": 0.38461538461538464
+      }
+    },
+    {
+      "gameId": "2026_03_HOU_IND",
+      "matchup": "HOU @ IND",
+      "all": {
+        "selections": 20,
+        "hits": 12,
+        "misses": 7,
+        "held": 1,
+        "pushes": 0,
+        "rate": 0.631578947368421
+      },
+      "topFour": {
+        "selections": 4,
+        "hits": 0,
+        "misses": 4,
+        "held": 0,
+        "pushes": 0,
+        "rate": 0
+      },
+      "rest": {
+        "selections": 16,
+        "hits": 12,
+        "misses": 3,
+        "held": 1,
+        "pushes": 0,
+        "rate": 0.8
+      }
+    },
+    {
+      "gameId": "2026_03_KC_MIA",
+      "matchup": "KC @ MIA",
+      "all": {
+        "selections": 20,
+        "hits": 9,
+        "misses": 10,
+        "held": 1,
+        "pushes": 0,
+        "rate": 0.47368421052631576
+      },
+      "topFour": {
+        "selections": 4,
+        "hits": 2,
+        "misses": 2,
+        "held": 0,
+        "pushes": 0,
+        "rate": 0.5
+      },
+      "rest": {
+        "selections": 16,
+        "hits": 7,
+        "misses": 8,
+        "held": 1,
+        "pushes": 0,
+        "rate": 0.4666666666666667
+      }
+    },
+    {
+      "gameId": "2026_03_LAC_BUF",
+      "matchup": "LAC @ BUF",
+      "all": {
+        "selections": 20,
+        "hits": 8,
+        "misses": 11,
+        "held": 1,
+        "pushes": 0,
+        "rate": 0.42105263157894735
+      },
+      "topFour": {
+        "selections": 4,
+        "hits": 1,
+        "misses": 3,
+        "held": 0,
+        "pushes": 0,
+        "rate": 0.25
+      },
+      "rest": {
+        "selections": 16,
+        "hits": 7,
+        "misses": 8,
+        "held": 1,
+        "pushes": 0,
+        "rate": 0.4666666666666667
+      }
+    },
+    {
+      "gameId": "2026_03_NE_JAX",
+      "matchup": "NE @ JAX",
+      "all": {
+        "selections": 20,
+        "hits": 14,
+        "misses": 6,
+        "held": 0,
+        "pushes": 0,
+        "rate": 0.7
+      },
+      "topFour": {
+        "selections": 4,
+        "hits": 2,
+        "misses": 2,
+        "held": 0,
+        "pushes": 0,
+        "rate": 0.5
+      },
+      "rest": {
+        "selections": 16,
+        "hits": 12,
+        "misses": 4,
+        "held": 0,
+        "pushes": 0,
+        "rate": 0.75
+      }
+    },
+    {
+      "gameId": "2026_03_NYJ_DET",
+      "matchup": "NYJ @ DET",
+      "all": {
+        "selections": 20,
+        "hits": 9,
+        "misses": 7,
+        "held": 3,
+        "pushes": 1,
+        "rate": 0.5625
+      },
+      "topFour": {
+        "selections": 4,
+        "hits": 2,
+        "misses": 1,
+        "held": 1,
+        "pushes": 0,
+        "rate": 0.6666666666666666
+      },
+      "rest": {
+        "selections": 16,
+        "hits": 7,
+        "misses": 6,
+        "held": 2,
+        "pushes": 1,
+        "rate": 0.5384615384615384
+      }
+    },
+    {
+      "gameId": "2026_03_SEA_WAS",
+      "matchup": "SEA @ WAS",
+      "all": {
+        "selections": 20,
+        "hits": 15,
+        "misses": 4,
+        "held": 1,
+        "pushes": 0,
+        "rate": 0.7894736842105263
+      },
+      "topFour": {
+        "selections": 4,
+        "hits": 2,
+        "misses": 2,
+        "held": 0,
+        "pushes": 0,
+        "rate": 0.5
+      },
+      "rest": {
+        "selections": 16,
+        "hits": 13,
+        "misses": 2,
+        "held": 1,
+        "pushes": 0,
+        "rate": 0.8666666666666667
+      }
+    },
+    {
+      "gameId": "2026_03_TEN_NYG",
+      "matchup": "TEN @ NYG",
+      "all": {
+        "selections": 20,
+        "hits": 11,
+        "misses": 7,
+        "held": 2,
+        "pushes": 0,
+        "rate": 0.6111111111111112
+      },
+      "topFour": {
+        "selections": 4,
+        "hits": 1,
+        "misses": 2,
+        "held": 1,
+        "pushes": 0,
+        "rate": 0.3333333333333333
+      },
+      "rest": {
+        "selections": 16,
+        "hits": 10,
+        "misses": 5,
+        "held": 1,
+        "pushes": 0,
+        "rate": 0.6666666666666666
+      }
+    },
+    {
+      "gameId": "2026_03_ARI_SF",
+      "matchup": "ARI @ SF",
+      "all": {
+        "selections": 20,
+        "hits": 8,
+        "misses": 11,
+        "held": 1,
+        "pushes": 0,
+        "rate": 0.42105263157894735
+      },
+      "topFour": {
+        "selections": 4,
+        "hits": 1,
+        "misses": 3,
+        "held": 0,
+        "pushes": 0,
+        "rate": 0.25
+      },
+      "rest": {
+        "selections": 16,
+        "hits": 7,
+        "misses": 8,
+        "held": 1,
+        "pushes": 0,
+        "rate": 0.4666666666666667
+      }
+    },
+    {
+      "gameId": "2026_03_MIN_TB",
+      "matchup": "MIN @ TB",
+      "all": {
+        "selections": 20,
+        "hits": 7,
+        "misses": 9,
+        "held": 2,
+        "pushes": 2,
+        "rate": 0.4375
+      },
+      "topFour": {
+        "selections": 4,
+        "hits": 1,
+        "misses": 2,
+        "held": 0,
+        "pushes": 1,
+        "rate": 0.3333333333333333
+      },
+      "rest": {
+        "selections": 16,
+        "hits": 6,
+        "misses": 7,
+        "held": 2,
+        "pushes": 1,
+        "rate": 0.46153846153846156
+      }
+    },
+    {
+      "gameId": "2026_03_BAL_DAL",
+      "matchup": "BAL @ DAL",
+      "all": {
+        "selections": 20,
+        "hits": 11,
+        "misses": 5,
+        "held": 4,
+        "pushes": 0,
+        "rate": 0.6875
+      },
+      "topFour": {
+        "selections": 4,
+        "hits": 3,
+        "misses": 1,
+        "held": 0,
+        "pushes": 0,
+        "rate": 0.75
+      },
+      "rest": {
+        "selections": 16,
+        "hits": 8,
+        "misses": 4,
+        "held": 4,
+        "pushes": 0,
+        "rate": 0.6666666666666666
+      }
+    },
+    {
+      "gameId": "2026_03_LV_NO",
+      "matchup": "LV @ NO",
+      "all": {
+        "selections": 20,
+        "hits": 15,
+        "misses": 5,
+        "held": 0,
+        "pushes": 0,
+        "rate": 0.75
+      },
+      "topFour": {
+        "selections": 4,
+        "hits": 3,
+        "misses": 1,
+        "held": 0,
+        "pushes": 0,
+        "rate": 0.75
+      },
+      "rest": {
+        "selections": 16,
+        "hits": 12,
+        "misses": 4,
+        "held": 0,
+        "pushes": 0,
+        "rate": 0.75
+      }
+    },
+    {
+      "gameId": "2026_03_LA_DEN",
+      "matchup": "LA @ DEN",
+      "all": {
+        "selections": 20,
+        "hits": 10,
+        "misses": 9,
+        "held": 1,
+        "pushes": 0,
+        "rate": 0.5263157894736842
+      },
+      "topFour": {
+        "selections": 4,
+        "hits": 1,
+        "misses": 3,
+        "held": 0,
+        "pushes": 0,
+        "rate": 0.25
+      },
+      "rest": {
+        "selections": 16,
+        "hits": 9,
+        "misses": 6,
+        "held": 1,
+        "pushes": 0,
+        "rate": 0.6
+      }
+    },
+    {
+      "gameId": "2026_03_PHI_CHI",
+      "matchup": "PHI @ CHI",
+      "all": {
+        "selections": 20,
+        "hits": 13,
+        "misses": 7,
+        "held": 0,
+        "pushes": 0,
+        "rate": 0.65
+      },
+      "topFour": {
+        "selections": 4,
+        "hits": 2,
+        "misses": 2,
+        "held": 0,
+        "pushes": 0,
+        "rate": 0.5
+      },
+      "rest": {
+        "selections": 16,
+        "hits": 11,
+        "misses": 5,
+        "held": 0,
+        "pushes": 0,
+        "rate": 0.6875
+      }
+    }
+  ],
+  "bySide": {
+    "over": {
+      "all": {
+        "selections": 157,
+        "hits": 71,
+        "misses": 78,
+        "held": 5,
+        "pushes": 3,
+        "rate": 0.47651006711409394
+      },
+      "topFour": {
+        "selections": 47,
+        "hits": 19,
+        "misses": 26,
+        "held": 1,
+        "pushes": 1,
+        "rate": 0.4222222222222222
+      }
+    },
+    "under": {
+      "all": {
+        "selections": 163,
+        "hits": 98,
+        "misses": 48,
+        "held": 17,
+        "pushes": 0,
+        "rate": 0.6712328767123288
+      },
+      "topFour": {
+        "selections": 17,
+        "hits": 5,
+        "misses": 11,
+        "held": 1,
+        "pushes": 0,
+        "rate": 0.3125
+      }
+    }
+  },
+  "byMarket": {
+    "field_goals_made": {
+      "all": {
+        "selections": 12,
+        "hits": 6,
+        "misses": 6,
+        "held": 0,
+        "pushes": 0,
+        "rate": 0.5
+      },
+      "topFour": {
+        "selections": 5,
+        "hits": 2,
+        "misses": 3,
+        "held": 0,
+        "pushes": 0,
+        "rate": 0.4
+      }
+    },
+    "pass_attempts": {
+      "all": {
+        "selections": 12,
+        "hits": 9,
+        "misses": 3,
+        "held": 0,
+        "pushes": 0,
+        "rate": 0.75
+      },
+      "topFour": {
+        "selections": 1,
+        "hits": 0,
+        "misses": 1,
+        "held": 0,
+        "pushes": 0,
+        "rate": 0
+      }
+    },
+    "pass_completions": {
+      "all": {
+        "selections": 6,
+        "hits": 4,
+        "misses": 2,
+        "held": 0,
+        "pushes": 0,
+        "rate": 0.6666666666666666
+      },
+      "topFour": {
+        "selections": 0,
+        "hits": 0,
+        "misses": 0,
+        "held": 0,
+        "pushes": 0,
+        "rate": null
+      }
+    },
+    "passing_yards": {
+      "all": {
+        "selections": 11,
+        "hits": 7,
+        "misses": 4,
+        "held": 0,
+        "pushes": 0,
+        "rate": 0.6363636363636364
+      },
+      "topFour": {
+        "selections": 0,
+        "hits": 0,
+        "misses": 0,
+        "held": 0,
+        "pushes": 0,
+        "rate": null
+      }
+    },
+    "receiving_yards": {
+      "all": {
+        "selections": 37,
+        "hits": 17,
+        "misses": 19,
+        "held": 1,
+        "pushes": 0,
+        "rate": 0.4722222222222222
+      },
+      "topFour": {
+        "selections": 14,
+        "hits": 7,
+        "misses": 7,
+        "held": 0,
+        "pushes": 0,
+        "rate": 0.5
+      }
+    },
+    "receptions": {
+      "all": {
+        "selections": 87,
+        "hits": 38,
+        "misses": 44,
+        "held": 5,
+        "pushes": 0,
+        "rate": 0.4634146341463415
+      },
+      "topFour": {
+        "selections": 31,
+        "hits": 9,
+        "misses": 20,
+        "held": 2,
+        "pushes": 0,
+        "rate": 0.3103448275862069
+      }
+    },
+    "rush_attempts": {
+      "all": {
+        "selections": 30,
+        "hits": 17,
+        "misses": 12,
+        "held": 1,
+        "pushes": 0,
+        "rate": 0.5862068965517241
+      },
+      "topFour": {
+        "selections": 2,
+        "hits": 1,
+        "misses": 1,
+        "held": 0,
+        "pushes": 0,
+        "rate": 0.5
+      }
+    },
+    "rushing_yards": {
+      "all": {
+        "selections": 31,
+        "hits": 16,
+        "misses": 13,
+        "held": 2,
+        "pushes": 0,
+        "rate": 0.5517241379310345
+      },
+      "topFour": {
+        "selections": 8,
+        "hits": 4,
+        "misses": 4,
+        "held": 0,
+        "pushes": 0,
+        "rate": 0.5
+      }
+    },
+    "sacks": {
+      "all": {
+        "selections": 94,
+        "hits": 55,
+        "misses": 23,
+        "held": 13,
+        "pushes": 3,
+        "rate": 0.7051282051282052
+      },
+      "topFour": {
+        "selections": 3,
+        "hits": 1,
+        "misses": 1,
+        "held": 0,
+        "pushes": 1,
+        "rate": 0.5
+      }
+    }
+  },
+  "heldReasons": {
+    "missing_or_ambiguous_box_row": 22
+  },
+  "frozenScoreOnlyAlternative": {
+    "counts": {
+      "miss": 36,
+      "hit": 25,
+      "held": 3
+    },
+    "perfectCards": 0,
+    "rate": 0.4098360655737705
+  },
+  "privateLedger": {
+    "hashes": [
+      "96f4db8cf4690d20644432a18599ca0d35de94adb4313c7c0d09ff6867e67428",
+      "18b21d6734027df0f8d7668bfb041c1c2412f9ac8900d1e078f13b0f9d61dabb",
+      "9087fa85d4540b2baa8fa658f32a7840be81abdc0d23723f97134744be60556f",
+      "69784b8936f9bc3d2dc2f0693bb13e581802781871bf9a004443fd471226c09a",
+      "d5803a4d907cc459e3576e92f7594d575113ad8d51ea2580817e974082f068b0",
+      "2dd67f7b437777a04adb687011edb974ff2d3ecce8e8a30f4e5d6c4cfff04dcd",
+      "a1caef0b6fa80a37e0b754d443bc65b6e7dcff0a20378ecb2d0b3d01a262236a",
+      "4f335520aec2f29544beefc3c664b29100a19aa20df85e1b763627cd5568079a",
+      "0d15cbbba0d20740de03eb971f5f7cb004d3919a225b82a7dad6206520e67404",
+      "97101f96f5eb0bde90f9ed4519bcd2ebd0fe8e3337ac8b0df5305cb3b97153a9",
+      "94f7558b52dbc23ace188f4fd91b0706528b1b36b31dbb65063482f5aae06c10",
+      "c04c10af1b7d4c6331f6407739053627d4fac0c3d05c3fd56cc1164fb97e90aa",
+      "32164c45f67c8c58334de1712913f8059e973e615aa76d24358001e6a0cab1e1",
+      "32bb292e3a097aee4bdd78fdaed59b2436a91a9b3d9c08ed21970fbf8473a43a",
+      "b7643f04082ba37afa245d5e0e941ea093e1ae0b922ef0965d4f54aad01a07e0",
+      "9337dc3b230a8e8f464383c1ad35d1e4b9653580642a7ce6c5472eb1812591d6"
+    ],
+    "recordsVerified": 16,
+    "grades": 320,
+    "teams": 32
+  },
+  "learning": [
+    "Top-four hit rate worsened despite improvement in overall board. Retain negative result.",
+    "Distinct-player top four and frozen score-only variant both failed; neither endorsed.",
+    "Receptions dominated top four but performed poorly. A high relative margin on low reference thresholds can crowd out other markets.",
+    "Sacks had 94 candidate selections this week because all Week 2 defensive box rows were preserved, not just players with positive sacks; market mix changed, limiting week-to-week comparisons.",
+    "Prioritize testing market-relative score normalization and repeated evidence in Week 4 without retroactive revisions."
+  ],
+  "limits": [
+    "Paper reference thresholds, not sportsbook lines; source retrospective and no official pregame availability. 22 holds, 3 pushes.",
+    "Sample small, changing market mix, no calibrated confidence or production adoption."
+  ],
+  "productionEligible": false
+}
