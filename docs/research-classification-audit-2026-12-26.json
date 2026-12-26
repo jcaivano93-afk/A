@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-26",
+  "records": 429,
+  "distinctJson": 429,
+  "originalStatusLabels": 193,
+  "missingStatus": 71,
+  "holdFields": 367,
+  "explicitMetadata": {
+    "season": 288,
+    "week": 61,
+    "defense": 247,
+    "position": 71,
+    "player": 3
+  },
+  "policy": {
+    "originalRecordsImmutable": true,
+    "missingMetadata": null,
+    "defaultProductionEligibility": false,
+    "semanticOverlapReview": "pending",
+    "statusNormalization": "pending"
+  },
+  "productionChanged": false
+}
