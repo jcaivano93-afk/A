@@ -1,0 +1,27 @@
+{
+  "total": 62,
+  "matchedCorrections": 47,
+  "matchedEdges": 49,
+  "unresolved": 15,
+  "unresolvedByDefense": {
+    "GB": 8,
+    "BUF": 2,
+    "CHI": 3,
+    "JAX": 1,
+    "unclassified": 1
+  },
+  "referenceFields": [
+    "parent",
+    "parentDigest",
+    "parents",
+    "prior",
+    "supersedes"
+  ],
+  "method": "Exact stored SHA-256 substring in selected top-level reference values, excluding self references",
+  "holds": [
+    "Semantic supersession not established",
+    "Unresolved corrections held",
+    "No production eligibility inferred"
+  ],
+  "production": false
+}
