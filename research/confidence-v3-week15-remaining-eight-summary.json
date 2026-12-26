@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "kind": "checkpoint",
+  "status": "retrospective_remaining_cases_reviewed_causal_holds_retained",
+  "id": "confidence-v3-week15-remaining-eight-v1",
+  "week": 15,
+  "remainingMissesReviewCount": 8,
+  "newPregameContradictions": 3,
+  "newPregameCautionOnly": 2,
+  "noSpecificDirectionalWarning": 3,
+  "holds": [
+    "All underlying causal claims remain unverified for these eight; only statistical mechanisms and dated context established. Individual coverage assignments not verified.",
+    "No target-week data may enter pregame replay; current retrospective play sequence and source reports used only for diagnostics.",
+    "No new weights or production changes."
+  ],
+  "productionEligible": false,
+  "privateAuditSha256": "ac04f48beb834605ddf1b0bc0ad2669f9b2fa8c3fcafe30e97fdc1cb954818ca"
+}
