@@ -1,0 +1,30 @@
+{
+  "week": 14,
+  "date": "2026-12-26",
+  "games": 15,
+  "picks": 300,
+  "top": 60,
+  "shortBoards": [],
+  "topSacks": 0,
+  "source": "Weeks 1–13 only plus retrospective Week 14 role leads",
+  "policy": "Prior market-side learning, last five appearances and opponent games; sacks excluded from all top-four variants; fixed reference thresholds; no odds claimed",
+  "privateLedgerHashes": [
+    "a34b7cc7b8056772275f6ba64e02535f616d21b5cf057a4e733fa318def4c9c7",
+    "3a50d0c2f5d95833fc7141ddf02670654e0e35d6c0082df1b26d4b10b7f676fd",
+    "954b1d70b9de9833ca9fbb918d868ad1c626462ceb87f25e5b777ed93c0a3506",
+    "dabfd3373c3476ab861ee21c6585b4a9e145b92295fe7cb15e4b3d86a7595293",
+    "2f8b8d203bae427d9ab9245f2d09bf011c9698b4f80b38de5505c50a43a2a8f2",
+    "c85030ac69356d42aff916e5a6f05b77f3a83d3aa176c5f087d18a7283f47026",
+    "a7ff631c24929fe2e4c399f61a8a8cfd144fa348e17bede66654cf94aaea7963",
+    "369dd04b0349cdede8a34fe42bbad75cf0d02542879f99ebf56a33243c624a6b",
+    "fbd1f63bfe178a464543576e5bab8d97ee668f13f8156d7ff0429b841a2f49b7",
+    "48a2dd74d6fcdb1c5dc374f6f78357ec7d9e4968821f9b0e16a753316836cd5d",
+    "543fc0cdc89012bb82806d75bdb3536c30c56ab655cb965d685327243c8779bf",
+    "f28942b586d2771835044d7933747fe26f591d736b3fca8829c40f5b280c630c",
+    "9f8ea3739ffe6c4796c7fa5e5fb0a2f17b1754e15270f4f20f9bc896cc40aa69",
+    "6246905f57fc1ab09a41519c811754109efcc99e783a35df1f64b13c760a8b6d",
+    "3b821b7bc13eeaa7aa552b41804563b4f3167d66106d2f97fad8868ffaf510b6"
+  ],
+  "digestVerified": true,
+  "productionEligible": false
+}
