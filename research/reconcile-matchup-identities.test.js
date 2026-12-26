@@ -1,0 +1,15 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {reconcileMatchupIdentities}=require('./reconcile-matchup-identities');
+const id='00-1234567';
+const game={game_id:'2026_11_CIN_WAS',week:'11',offense:'CIN',defense:'WAS'};
+const archive={games:[game],identities:[{name:'Test QB',gsis:id,espn:'123',dob:'1999-01-01'}],qbRows:[['2026_11_CIN_WAS',11,'WAS','CIN',id,'T.QB',40,28,300,2,0,44,2,-1,0].join(',')],sourceHashes:{identity:'id-source',qbArchive:'game-source'}};
+const obs={season:2026,team:'CIN',player:'Test QB',week:11,opponent:'WAS',scope:'qb_game',metric:'passYds',value:300};
+const run=(o=obs,a=archive)=>reconcileMatchupIdentities([o],a)[0];
+test('exact archive identity and game match does not certify production',()=>{const n=run();assert.equal(n.candidateGsisId,id);assert.equal(n.archivedGameId,game.game_id);assert.equal(n.comparison.status,'match');assert.equal(n.productionEligible,false);});
+test('different source values retained',()=>{const n=run({...obs,value:299});assert.deepEqual(n.comparison,{status:'difference',archiveValue:300,recoveredValue:299});});
+test('ambiguous opponent only match held',()=>{const n=run({...obs,week:null},{...archive,games:[game,{...game,week:'15',game_id:'2026_15_WAS_CIN'}]});assert.equal(n.archivedGameId,null);assert.equal(n.gameCandidates.length,2);assert.equal(n.candidateGsisId,null);});
+test('wrong opponent or season not mapped',()=>{assert.equal(run({...obs,opponent:'NYG'}).archivedGameId,null);assert.equal(run({...obs,season:2025}).archivedGameId,null);});
+test('unknown name, duplicate identity, and missing appearance stay held',()=>{assert.equal(run({...obs,player:'Other QB'}).candidateGsisId,null);assert.equal(run(obs,{...archive,identities:[...archive.identities,...archive.identities]}).candidateGsisId,null);assert.equal(run(obs,{...archive,qbRows:[]}).candidateGsisId,null);});
+test('missing source stat not converted to zero',()=>{const a={...archive,qbRows:[archive.qbRows[0].split(',').map((v,i)=>i===8?'':v).join(',')]};assert.equal(run({...obs,value:0},a).comparison,null);});
+test('unknown window not mapped',()=>{assert.equal(run({...obs,scope:'wr_coverage_window_unknown'}).archivedGameId,null);});
