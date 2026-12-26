@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-26",
+  "sources": {
+    "identityLedgerSha256": "9c0d10e1c708c5cfb1dd5c730188efa68b8d0b011b121d4b218d7b6b9b6fab7d",
+    "qbArchiveLedgerSha256": "0e0a7041b0f5a1879cf01ffd88ea585d49549c4e28d68d4a6a1f5a01044b39a7",
+    "libraryBackupSha256": "7287a48a1210f369ea906d96f62892fd0e991ffce0fab1851c7b615a475af2f6",
+    "backupContents": "evidence and ledger JSON plus screenshots; not raw engine data"
+  },
+  "sourceBlobs": {
+    "research/reconcile-matchup-identities.js": "833a235582547f7ade4b19c565c5bb0586dd5c21",
+    "research/reconcile-matchup-identities.test.js": "d8d0682d1612b82ea40282771f19ba0240b6eb7e"
+  },
+  "observations": 783,
+  "archiveGameLinked": 685,
+  "ambiguousGames": 44,
+  "noGameCandidate": 54,
+  "archiveIdentityLinked": 130,
+  "qbPlayersLinked": 2,
+  "comparableQBStats": 89,
+  "matchingQBStats": 89,
+  "conflictingQBStats": 0,
+  "productionEligible": 0,
+  "tests": {
+    "passed": 7,
+    "failed": 0
+  },
+  "holds": [
+    "Archive candidates not official certification; shared source provenance possible",
+    "653 observations not linked to an archived player identity",
+    "98 observations lack unique archive game mapping",
+    "Production raw data not available via inspected GitHub paths",
+    "No engine execution"
+  ],
+  "production": false
+}
