@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-26",
+  "command": "node --test ledger-adapter.test.js",
+  "sourceBlobs": {
+    "ledger-adapter.js": "004b1b5c082320e010231ceb78e8132c7ab98510",
+    "ledger-adapter.test.js": "0415120fcfdc47480cde4f743eb261dd8b5d5a8b"
+  },
+  "localBlobHashesMatched": true,
+  "tests": 7,
+  "passed": 7,
+  "failed": 0,
+  "skipped": 0,
+  "liveDatabaseRestore": false,
+  "production": false
+}
