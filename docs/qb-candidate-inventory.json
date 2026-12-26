@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-26",
+  "scope": "QB candidate metadata only",
+  "records": 121,
+  "defenses": 31,
+  "weekTag": 4,
+  "opponentTag": 12,
+  "rowTables": 91,
+  "playerTag": 1,
+  "holdFields": 118,
+  "byDefense": [
+    {
+      "defense": "ARI",
+      "n": 2
+    },
+    {
+      "defense": "ATL",
+      "n": 26
+    },
+    {
+      "defense": "BAL",
+      "n": 2
+    },
+    {
+      "defense": "BUF",
+      "n": 3
+    },
+    {
+      "defense": "CAR",
+      "n": 2
+    },
+    {
+      "defense": "CHI",
+      "n": 1
+    },
+    {
+      "defense": "CIN",
+      "n": 2
+    },
+    {
+      "defense": "CLE",
+      "n": 2
+    },
+    {
+      "defense": "DAL",
+      "n": 2
+    },
+    {
+      "defense": "DEN",
+      "n": 1
+    },
+    {
+      "defense": "DET",
+      "n": 2
+    },
+    {
+      "defense": "GB",
+      "n": 2
+    },
+    {
+      "defense": "HOU",
+      "n": 2
+    },
+    {
+      "defense": "JAX",
+      "n": 3
+    },
+    {
+      "defense": "KC",
+      "n": 2
+    },
+    {
+      "defense": "LAC",
+      "n": 1
+    },
+    {
+      "defense": "LAR",
+      "n": 2
+    },
+    {
+      "defense": "LV",
+      "n": 3
+    },
+    {
+      "defense": "MIA",
+      "n": 2
+    },
+    {
+      "defense": "MIN",
+      "n": 2
+    },
+    {
+      "defense": "NE",
+      "n": 2
+    },
+    {
+      "defense": "NO",
+      "n": 2
+    },
+    {
+      "defense": "NYG",
+      "n": 2
+    },
+    {
+      "defense": "NYJ",
+      "n": 2
+    },
+    {
+      "defense": "PHI",
+      "n": 1
+    },
+    {
+      "defense": "PIT",
+      "n": 1
+    },
+    {
+      "defense": "SEA",
+      "n": 1
+    },
+    {
+      "defense": "SF",
+      "n": 3
+    },
+    {
+      "defense": "TB",
+      "n": 2
+    },
+    {
+      "defense": "TEN",
+      "n": 2
+    },
+    {
+      "defense": "WAS",
+      "n": 2
+    },
+    {
+      "defense": null,
+      "n": 37
+    }
+  ],
+  "productionEligible": false
+}
