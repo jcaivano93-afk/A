@@ -1,0 +1,44 @@
+{
+  "week": 2,
+  "date": "2026-12-26",
+  "source": "Week 1 postgame team profiles and archived Week 2 role leads, no Week 2 outcome inputs",
+  "games": 16,
+  "picks": 320,
+  "topFour": 64,
+  "sideCounts": {
+    "over": 185,
+    "under": 135
+  },
+  "topSideCounts": {
+    "over": 55,
+    "under": 9
+  },
+  "privateLedgerHashes": [
+    "5389775251d6dcd0ae456ed94cc20687604b405b6a7357a31724ae44864e5008",
+    "158facfd464af057e2d9d5e4160c061e5cf181741a3f01095d741b83f0e21f25",
+    "9dcdd8bc99cad7ecea07a7e8831abf169b83956afaf8c22a7fbb050e62b47e3c",
+    "a23a2ef69bcc6bb5efd37ca3945f8ec4bc128f717db76e310e85e23f8c81e29c",
+    "a44b0832eff321b0128b866687fac5cc45350246f93cd3cd444a05959f0f256d",
+    "c131d4f7caba1c289f8f6e2c1e26381ec161760c896ffb0aa135497ac4338b88",
+    "81da5157aac83c330e7abf468b4ae375878d2c7330c657c1996cafc3822fe87b",
+    "fa9ad8fd9ca0360035c2960eef2bcaa9842fcd46860697b6bc3915322269cc5b",
+    "e1db8908bfff574bf3fcfdb1bbba32e916a3fd0f85a0f9df60ddee9853b89095",
+    "e3cece2381307033ad3899335ef923e7d7b2e83093398c01a0b5f26c406202d4",
+    "d8408398e2d383440c4cf6743fbf7b6a9b9728e9b06078bc3066c9d3a26297e9",
+    "8335f19ce563cdc23ca027457d24be15eaac547f592ba2bb9ef1c2bf391141a0",
+    "b9e89a098f2eab9ecc8a33c7d3cf3cf94bec732691f3006be0b39f1a3b19320c",
+    "99705c926c249e8d2487c701bb439d6f48da8972b006eef0746d4aa8d719d8e6",
+    "62129bdbbbf2967be9fca2bc281d53cc0448c7187cfb3ef13a1bb04ac097ee7f",
+    "0085ebbbdcb2780f6103b7f3f0af8cce421cfef8821c352b490f59428ce7cde1"
+  ],
+  "all16DigestVerified": true,
+  "codeBlob": "d3ce3308d195bae96db819b3dde2642c4789b1de",
+  "policy": "Reference margin shrunk halfway to line, opponent ratio clipped 0.75–1.25, prior opportunity gate, 2 props per player at most, reserve-specific reference lines. Experimental not calibrated.",
+  "limits": [
+    "Retrospective reconstruction, reference lines not actual sportsbook.",
+    "One-week evidence, heuristic weights; prior defense-sack player set incomplete.",
+    "Multiple props for same player may be correlated; not independent.",
+    "No production adoption or outcome grades yet."
+  ],
+  "productionEligible": false
+}
