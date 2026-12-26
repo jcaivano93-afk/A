@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-26",
+  "sourceBlobs": {
+    "research/normalize-matchup-stats.js": "6b85b84e3cc1fb4d6eb99c09023ae4efc8172aaa",
+    "research/normalize-matchup-stats.test.js": "4d8085c58e86f2c49da894ad58d05d4324204a54"
+  },
+  "liveRecords": 17,
+  "mappedRecords": 12,
+  "unmappedRecords": 5,
+  "numericOrNullObservations": 783,
+  "unknownValues": 29,
+  "tableErrors": 0,
+  "sameScopeRepeatedGroups": 10,
+  "sameScopeConflictingGroups": 0,
+  "rbOpportunityProviderDifferenceGroups": 4,
+  "productionEligible": 0,
+  "tests": {
+    "passed": 5,
+    "failed": 0
+  },
+  "engineSchemaInspected": "normalize.js at main; gsis_id and game_id required for actual identity reconciliation",
+  "holds": [
+    "Provisional player labels and team mappings; no canonical IDs assigned",
+    "Further source fields in mapped records remain unmapped",
+    "Deferred FTN, coverage, snap reconciliation and checkpoints not normalized",
+    "No existing engine raw data comparison or production use"
+  ],
+  "production": false
+}
