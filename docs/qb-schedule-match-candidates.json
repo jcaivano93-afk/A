@@ -1,0 +1,248 @@
+{
+  "scope": "Candidate schedule matches from supplied 2026 CSV weeks 1–15; not official certification",
+  "totals": {
+    "unique": 75,
+    "ambiguous": 32,
+    "missing": 29
+  },
+  "pairs": [
+    {
+      "defense": "ATL",
+      "opponent": "CIN",
+      "records": 1,
+      "weeks": [
+        9
+      ]
+    },
+    {
+      "defense": "ATL",
+      "opponent": "CLE",
+      "records": 1,
+      "weeks": [
+        14
+      ]
+    },
+    {
+      "defense": "ATL",
+      "opponent": "DET",
+      "records": 1,
+      "weeks": [
+        13
+      ]
+    },
+    {
+      "defense": "ATL",
+      "opponent": "KC",
+      "records": 2,
+      "weeks": [
+        10
+      ]
+    },
+    {
+      "defense": "ATL",
+      "opponent": "MIN",
+      "records": 1,
+      "weeks": [
+        12
+      ]
+    },
+    {
+      "defense": "BUF",
+      "opponent": "NE",
+      "records": 1,
+      "weeks": [
+        4,
+        13
+      ]
+    },
+    {
+      "defense": "CIN",
+      "opponent": null,
+      "records": 7,
+      "weeks": []
+    },
+    {
+      "defense": "CLE",
+      "opponent": null,
+      "records": 6,
+      "weeks": []
+    },
+    {
+      "defense": "DAL",
+      "opponent": "SEA",
+      "records": 1,
+      "weeks": [
+        13
+      ]
+    },
+    {
+      "defense": "DAL",
+      "opponent": "SF",
+      "records": 1,
+      "weeks": [
+        10
+      ]
+    },
+    {
+      "defense": "HOU",
+      "opponent": null,
+      "records": 6,
+      "weeks": []
+    },
+    {
+      "defense": "LAR",
+      "opponent": "ARI",
+      "records": 5,
+      "weeks": [
+        6,
+        10
+      ]
+    },
+    {
+      "defense": "LAR",
+      "opponent": "GB",
+      "records": 5,
+      "weeks": [
+        12
+      ]
+    },
+    {
+      "defense": "LAR",
+      "opponent": "KC",
+      "records": 5,
+      "weeks": [
+        13
+      ]
+    },
+    {
+      "defense": "LAR",
+      "opponent": "SF",
+      "records": 5,
+      "weeks": [
+        1,
+        14
+      ]
+    },
+    {
+      "defense": "LAR",
+      "opponent": "WAS",
+      "records": 5,
+      "weeks": [
+        9
+      ]
+    },
+    {
+      "defense": "LV",
+      "opponent": "CLE",
+      "records": 10,
+      "weeks": [
+        12
+      ]
+    },
+    {
+      "defense": "LV",
+      "opponent": "DEN",
+      "records": 5,
+      "weeks": [
+        11,
+        15
+      ]
+    },
+    {
+      "defense": "LV",
+      "opponent": "LAC",
+      "records": 5,
+      "weeks": [
+        2,
+        14
+      ]
+    },
+    {
+      "defense": "LV",
+      "opponent": "SEA",
+      "records": 5,
+      "weeks": [
+        10
+      ]
+    },
+    {
+      "defense": "LV",
+      "opponent": "SF",
+      "records": 9,
+      "weeks": [
+        9
+      ]
+    },
+    {
+      "defense": "MIN",
+      "opponent": "ATL",
+      "records": 5,
+      "weeks": [
+        12
+      ]
+    },
+    {
+      "defense": "MIN",
+      "opponent": "CAR",
+      "records": 6,
+      "weeks": [
+        13
+      ]
+    },
+    {
+      "defense": "MIN",
+      "opponent": "GB",
+      "records": 10,
+      "weeks": [
+        1,
+        10
+      ]
+    },
+    {
+      "defense": "MIN",
+      "opponent": "NE",
+      "records": 5,
+      "weeks": [
+        14
+      ]
+    },
+    {
+      "defense": "MIN",
+      "opponent": "SF",
+      "records": 11,
+      "weeks": [
+        11
+      ]
+    },
+    {
+      "defense": "NO",
+      "opponent": null,
+      "records": 5,
+      "weeks": []
+    },
+    {
+      "defense": "SF",
+      "opponent": "DAL",
+      "records": 1,
+      "weeks": [
+        10
+      ]
+    },
+    {
+      "defense": "SF",
+      "opponent": "LAR",
+      "records": 1,
+      "weeks": [
+        1,
+        14
+      ]
+    },
+    {
+      "defense": "TB",
+      "opponent": null,
+      "records": 5,
+      "weeks": []
+    }
+  ],
+  "productionEligible": false
+}
