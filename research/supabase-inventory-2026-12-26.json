@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-26",
+  "baseline": "927bff21a8e70bb8ba6beba04d8d7cebc6f79a93",
+  "ledger": {
+    "records": 444,
+    "bytes": 4661467,
+    "uniqueHashes": 444,
+    "byteMismatches": 0,
+    "hashMismatches": 0,
+    "kinds": {
+      "checkpoint": 338,
+      "correction": 62,
+      "recovered": 27,
+      "source": 16,
+      "postgame": 1
+    },
+    "correctionsWithTopLevelParent": 25
+  },
+  "mergedPRs": [
+    48,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    60,
+    61,
+    62,
+    63
+  ],
+  "scope": "latest 25 main commits and SQL ledger inventory",
+  "holds": [
+    "Full repository file inventory incomplete",
+    "Semantic overlap not reconciled",
+    "37 correction records lack top-level parent field; nested references not checked",
+    "Storage integrity is not statistical certification"
+  ],
+  "production": false
+}
