@@ -1,0 +1,29 @@
+{
+  "week": 10,
+  "date": "2026-12-26",
+  "games": 14,
+  "picks": 280,
+  "top": 56,
+  "shortBoards": [],
+  "topSacks": 0,
+  "source": "Weeks 1–9 only plus retrospective Week 10 role leads",
+  "policy": "Prior market-side learning, last five appearances and opponent games; sacks excluded from all top-four variants; fixed reference thresholds; no odds claimed",
+  "privateLedgerHashes": [
+    "e7a71aee75c0332fd88b1af6218902ed02ea182c1a8bea912674a6b5d1b541a8",
+    "5392e59d6cf834ef689e070c918c7a46e31513e33f5390f6a86982adcfbfb444",
+    "9fc666d56b0d0c9ae5d3e71f724ea0a5aea46c2e03d810db8de3ff9f69392ad3",
+    "616e56557a6378431482f6a5fc345c105bab8aafbd70055eb53be6292f3d6360",
+    "665ddb5b5831547e942775836f0d16e84211f64992b9b70bbae8bde03fc352a9",
+    "b4f4f1a5a1c6bbea25434b22508220a6e0f6e252d74a0af04ba56203a7cabaff",
+    "9b20697b766218ad3f5a62e81253bc0909fe2df4df9547a353e8933121a00dde",
+    "64912669228e39bbba83aef179f88921912adc4dfb8775201fba1b6bf1a425cc",
+    "fc35b69abb12afb6d6034bfb6dbba4ea42fd66a6324933f7c53305278eb4293c",
+    "a6228fb091e9546fd0e8257c9494c629fce212fadcf45c0fbb3a45590c24c614",
+    "9b3fb5f4f764aa00aff629136b08a1d2eee8fc747a1bfbbf0c2b4726f5283fca",
+    "3524c22762a671d1fe5fb0e174bc417a390bfd261802152b1438a1a73ade6674",
+    "b05fb76b0c10d7933db6254cef4f7622c5a036ccc4a5104e33452f53ee8d81c6",
+    "7699d764c65408e79a992dba8e8b20df7b8cf1c8e8ec2b740f2e25aaeec738bf"
+  ],
+  "digestVerified": true,
+  "productionEligible": false
+}
