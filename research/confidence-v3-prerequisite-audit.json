@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "kind": "checkpoint",
+  "id": "confidence-v3-prerequisite-audit-v1",
+  "status": "postgame_diagnostic_not_prediction_eligible",
+  "week": 15,
+  "cutoffScope": "retrospective; no training or production changes",
+  "supabaseInventory": {
+    "ledgerRecords": 895,
+    "v1Frozen": 224,
+    "v1Postgame": 224,
+    "otherResearch": 447,
+    "otherWithCutoffField": 94,
+    "otherWithCapturedAtField": 20,
+    "otherWithGameIdField": 31,
+    "otherWithSourcesField": 174,
+    "otherWithHoldsField": 377,
+    "note": "Presence of a field does not authenticate a pregame timestamp or resolve holds."
+  },
+  "week15": {
+    "topHits": 35,
+    "topMisses": 24,
+    "held": 5,
+    "missesComparableOpportunity": 22,
+    "missesAdverseOpportunity": 21,
+    "samePlayerDoubleMissPairs": 8,
+    "rankFourHits": 8,
+    "rankFourMisses": 8
+  },
+  "priorFeatureScreen": {
+    "weeks": "2–14",
+    "cohort": "resolved v2 top four only; median split exploratory, not causal or independent",
+    "indicators": [
+      {
+        "feature": "historicalSupport",
+        "median": 0.8333333333333334,
+        "below": {
+          "hits": 230,
+          "resolved": 343,
+          "rate": 0.6705539358600583
+        },
+        "atOrAbove": {
+          "hits": 294,
+          "resolved": 390,
+          "rate": 0.7538461538461538
+        }
+      },
+      {
+        "feature": "stressedSupport",
+        "median": 0.75,
+        "below": {
+          "hits": 222,
+          "resolved": 320,
+          "rate": 0.69375
+        },
+        "atOrAbove": {
+          "hits": 302,
+          "resolved": 413,
+          "rate": 0.7312348668280871
+        }
+      },
+      {
+        "feature": "workloadStability",
+        "median": 0.7000576756710126,
+        "below": {
+          "hits": 278,
+          "resolved": 364,
+          "rate": 0.7637362637362637
+        },
+        "atOrAbove": {
+          "hits": 246,
+          "resolved": 369,
+          "rate": 0.6666666666666666
+        }
+      },
+      {
+        "feature": "directionalOpponentFactor",
+        "median": 0.055139550714771945,
+        "below": {
+          "hits": 258,
+          "resolved": 366,
+          "rate": 0.7049180327868853
+        },
+        "atOrAbove": {
+          "hits": 266,
+          "resolved": 367,
+          "rate": 0.7247956403269755
+        }
+      },
+      {
+        "feature": "priorMarketSideRate",
+        "median": 0.6263736263736264,
+        "below": {
+          "hits": 249,
+          "resolved": 361,
+          "rate": 0.6897506925207756
+        },
+        "atOrAbove": {
+          "hits": 275,
+          "resolved": 372,
+          "rate": 0.739247311827957
+        }
+      }
+    ]
+  },
+  "holds": [
+    "No verified personnel cause or individual coverage cause assigned. Matchup-level ledger mapping and cutoff certification incomplete.",
+    "Features scored on selected props, selection bias and confounding; no weight derivation or validation.",
+    "Week 15 role bridge was stale; cannot use postgame facts as pregame evidence.",
+    "No actual sportsbook lines."
+  ],
+  "productionEligible": false,
+  "privateAuditSha256": "67989fdeb5addd7d47fdeb0193e5b613ad0a3d23f93d5f58444caadfbac54e58"
+}
