@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-26",
+  "week": 1,
+  "scope": "historical paper-prop reference-line opening judgment",
+  "games": 16,
+  "fullBoardPicks": 320,
+  "topFourPicks": 64,
+  "privateLedgerHashes": [
+    "138952b83b24d6b54d7fd89633c2f51c99c123d833bdd00371b6d70780145f32",
+    "9f2ebf3e7ef6c934e7921bba41f09575046a6bbc5a3ae76d47d191fdbeee52f5",
+    "4d0d216b34625ce482330af860ceee5f12ed7ded4b88e68a4089c3347114cc87",
+    "3ef188753887a728332f494f0385fdd46a3992ef1b88c903eea7afac10a2e853",
+    "6e46fc052270f12b4afb69c3570d6cfa21804d6b33053d4bc0d4ca25193494f3",
+    "04fa7cdb54a25408d24b844c337d5afaebad7f88ce23e8070682e02e7b7a3cee",
+    "ce8a8d11d306c4b496d92bacb4182f9aa6951c6841883f0126ddb18b0909b98c",
+    "9dcc69cc4e251ac1f89aea0a9ec7c084857bf17f97d5f0f66bd797b7dd1b8064",
+    "353e7921b88ab2cf20c0e2d4267cbe9e7412fa4f7af75b7cd6870cb6a99d6a83",
+    "868fc9bb592d03a95d3c534d028d18baf3e958043835afde1fa6c5cd48a4f22a",
+    "8a7d1506103739cf5f3225388f0646143bc0cde1b23c86afd86d7784c98c248a",
+    "111cd74e320979d53f1083dd60958b9e2e655b5f30ada3e9fccbe33105ef768f",
+    "260dde36e7fc6e199c697c0b6603ef125b06c9fe053159f6d7c7af3781a1be27",
+    "88dbccee95122f97008c0486903c0607020939e872b1869fc4ac082c0f07084a",
+    "5c9940e39d70c5d68675977ca493df7ccf1b9a5af43586f075f0c08f28856124",
+    "d6a068be6c356e9c219ecd7042ff79d9f125d408209895b5d67c7a07174dd2c4"
+  ],
+  "verified": {
+    "matched": 16,
+    "digestMatched": 16,
+    "distinctGames": 16,
+    "picks": 320,
+    "topFour": 64
+  },
+  "policy": {
+    "topFour": "subjective role-based ranking; all low confidence",
+    "otherRanks": "first board subjective; remaining boards fixed market priority after top four",
+    "thresholds": "common role-market illustrative references, not actual sportsbook lines",
+    "heldRoleReplacement": "ATL rank-three QB slots replaced with other archived skill roles; NO unresolved kicker slot replaced with WR longest reception"
+  },
+  "limitations": [
+    "No authenticated pregame odds or availability, no new opponent performance metrics, retrospective roster source.",
+    "Week 1 forms initial hypotheses, does not establish calibrated probability.",
+    "Outcomes not opened; full grades pending; none of these are real bets or production picks."
+  ],
+  "productionEligible": false
+}
