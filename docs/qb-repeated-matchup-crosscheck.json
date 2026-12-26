@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-26",
+  "scope": "Local CSV cross-check, passing yards and completions; identity certification pending",
+  "matches": [
+    [
+      "LAR",
+      "ARI",
+      "Carson Beck",
+      10,
+      108,
+      11
+    ],
+    [
+      "LAR",
+      "SF",
+      "Brock Purdy",
+      14,
+      217,
+      20
+    ],
+    [
+      "LV",
+      "DEN",
+      "Bo Nix",
+      11,
+      225,
+      19
+    ],
+    [
+      "LV",
+      "LAC",
+      "Justin Herbert",
+      14,
+      272,
+      18
+    ],
+    [
+      "MIN",
+      "GB",
+      "Jordan Love",
+      10,
+      220,
+      17
+    ],
+    [
+      "MIN",
+      "GB",
+      "Tyrod Taylor",
+      10,
+      3,
+      1
+    ],
+    [
+      "BUF",
+      "NE",
+      "Tommy DeVito",
+      13,
+      265,
+      19
+    ],
+    [
+      "SF",
+      "LAR",
+      "Matthew Stafford",
+      14,
+      236,
+      20
+    ]
+  ],
+  "columns": [
+    "defense",
+    "opponent",
+    "qb",
+    "week",
+    "passingYards",
+    "completions"
+  ],
+  "productionEligible": false
+}
