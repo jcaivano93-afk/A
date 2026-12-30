@@ -1,0 +1,6 @@
+week,date,opponent,qb,completions,pass_att,pass_yd,pass_td,int,sacks,rush_att,rush_yd,rush_td,goal_rush_att,goal_rush_td,play_source,official_total_source,certification
+1,2026-09-10,SF,Brock Purdy,25,34,205,3,1,0,5,29,0,0,0,https://nflmeta.org/games/22774,https://www.49ers.com/team/players-roster/brock-purdy/,reconciled_secondary_pbp
+2,2026-09-21,NYG,Jaxson Dart,3,5,20,0,0,0,0,0,0,0,0,https://nflmeta.org/games/22803?team=LAR,https://www.giants.com/team/players-roster/jaxson-dart/logs/2026/reg/,reconciled_secondary_pbp
+2,2026-09-21,NYG,Jameis Winston,11,27,111,0,1,2,2,1,0,0,0,https://nflmeta.org/games/22803?team=LAR,https://www.giants.com/team/players-roster/jameis-winston/,reconciled_secondary_pbp
+3,2026-09-27,DEN,Bo Nix,17,34,186,2,1,1,4,7,1,2,1,https://nflmeta.org/games/22818,https://www.denverbroncos.com/team/players-roster/bo-nix/,reconciled_secondary_pbp
+4,2026-10-04,PHI,Jalen Hurts,12,27,93,2,0,4,5,18,0,1,0,https://static.www.nfl.com/image/upload/v1791197522/gamecenter/aa4b63de-4feb-11f1-abca-2c54536568a9.pdf,https://www.philadelphiaeagles.com/game-day/2026/reg-week4/rams-at-eagles/,official_gamebook

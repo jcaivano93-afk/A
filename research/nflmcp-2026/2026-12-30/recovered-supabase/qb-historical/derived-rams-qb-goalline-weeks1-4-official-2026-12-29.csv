@@ -1,0 +1,6 @@
+week,us_schedule_date,gamebook_local_date,opponent,qb,completions,pass_att,pass_yd,pass_td,int,sacks,rush_att,rush_yd,rush_td,goal_rush_att,goal_rush_td,off_snaps,snap_pct,official_gamebook,certification
+1,2026-09-10,2026-09-11,SF,Brock Purdy,25,34,205,3,1,0,5,29,0,0,0,65,100,https://static.www.nfl.com/image/upload/v1789125324/gamecenter/a8fc08da-4feb-11f1-abca-2c54536568a9.pdf,official_gamebook
+2,2026-09-21,2026-09-21,NYG,Jaxson Dart,3,5,20,0,0,0,0,0,0,0,0,7,12,https://static.www.nfl.com/image/upload/v1790075729/gamecenter/aa04989c-4feb-11f1-abca-2c54536568a9.pdf,official_gamebook
+2,2026-09-21,2026-09-21,NYG,Jameis Winston,11,27,111,0,1,2,2,1,0,0,0,51,88,https://static.www.nfl.com/image/upload/v1790075729/gamecenter/aa04989c-4feb-11f1-abca-2c54536568a9.pdf,official_gamebook
+3,2026-09-27,2026-09-27,DEN,Bo Nix,17,34,186,2,1,1,4,7,1,2,1,67,100,https://static.www.nfl.com/image/upload/v1790594141/gamecenter/aa29d387-4feb-11f1-abca-2c54536568a9.pdf,official_gamebook
+4,2026-10-04,2026-10-04,PHI,Jalen Hurts,12,27,93,2,0,4,5,18,0,1,0,61,100,https://static.www.nfl.com/image/upload/v1791197522/gamecenter/aa4b63de-4feb-11f1-abca-2c54536568a9.pdf,official_gamebook

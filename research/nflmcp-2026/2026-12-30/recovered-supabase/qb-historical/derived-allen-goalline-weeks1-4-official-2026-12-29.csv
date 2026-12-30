@@ -1,0 +1,5 @@
+week,date,opponent,qb,pass_cmp,pass_att,pass_yd,pass_td,int,sacks,rush_att,rush_yd,rush_td,goal_rush_att,goal_rush_td,off_snaps,snap_pct,official_gamebook,certification
+1,2026-09-13,HOU,Josh Allen,20,29,334,2,0,2,6,23,2,1,1,58,100,https://static.www.nfl.com/image/upload/v1789384526/gamecenter/a8fc1393-4feb-11f1-abca-2c54536568a9.pdf,official_gamebook
+2,2026-09-17,DET,Josh Allen,20,31,248,3,0,2,14,69,2,2,2,74,100,https://static.www.nfl.com/image/upload/v1789730127/gamecenter/a9a8944e-4feb-11f1-abca-2c54536568a9.pdf,official_gamebook
+3,2026-09-27,LAC,Josh Allen,16,26,204,0,2,4,8,22,2,2,2,66,100,https://static.clubs.nfl.com/image/upload/chargers/hnil3t3buekozsj6epxu,official_gamebook
+4,2026-10-04,NE,Josh Allen,23,33,253,1,1,1,5,4,1,1,1,59,100,https://static.www.nfl.com/image/upload/v1791197518/gamecenter/aa4b51c9-4feb-11f1-abca-2c54536568a9.pdf,official_gamebook
