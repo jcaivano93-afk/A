@@ -1,0 +1,2 @@
+# Rams Week 1 QB allowance, pre-Week 5 input
+2026-09-10 SF at LAR, Brock Purdy: 25/34, 205 pass yards, 3 TD, 1 INT, long completion 39, 5 rush attempts, 29 rush yards, long rush 18, 0 sacks. Sources independently retrieved: https://www.pro-football-reference.com/boxscores/202609100ram.htm and https://fantasydata.com/nfl/boxscore/19454-san-francisco-49ers-vs-los-angeles-rams-week-1-2026 . Longest values from PFR only. Official gamebook certification pending. No paid API requests or production changes.
