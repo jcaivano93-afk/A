@@ -1,0 +1,914 @@
+season,game_type,team,week,gsis_id,position,full_name,first_name,last_name,report_primary_injury,report_secondary_injury,report_status,practice_primary_injury,practice_secondary_injury,practice_status,date_modified,season_type
+2026,REG,ARI,9,00-0041113,T,Jayden Williams,Jayden,Williams,Knee,,Out,Knee,,Did Not Participate In Practice,,REG
+2026,REG,ARI,9,00-0039807,CB,Max Melton,Malachi,Melton,Knee,,Questionable,Knee,,Limited Participation in Practice,,REG
+2026,REG,ARI,9,00-0035258,C,Hjalte Froholdt,Hjalte,Froholdt,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,ARI,9,00-0032954,G,Isaac Seumalo,Isaac,Seumalo,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,ARI,9,00-0038571,G,Jon Gaines II,Jon,Gaines,Ankle,,Out,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,ARI,9,00-0034381,LB,Josh Sweat,Josh,Sweat,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,ARI,9,00-0033890,S,Budda Baker,Bishard,Baker,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,ARI,9,00-0040706,DT,Walter Nolen,Walter,Nolen,Ankle,,Questionable,Ankle,,Limited Participation in Practice,,REG
+2026,REG,ARI,9,00-0039808,G,Isaiah Adams,Isaiah,Adams,Ankle,,Questionable,Ankle,,Limited Participation in Practice,,REG
+2026,REG,ATL,9,00-0040156,CB,Billy Bowman Jr.,Billy,Bowman,,,,Hamstring,,Full Participation in Practice,,REG
+2026,REG,ATL,9,00-0040687,T,Cameron Williams,Cameron,Williams,Ankle,,Out,Ankle,,Full Participation in Practice,,REG
+2026,REG,ATL,9,00-0040578,DE,James Pearce Jr.,James,Pearce,Back,,Questionable,Back,,Limited Participation in Practice,,REG
+2026,REG,ATL,9,00-0038580,DE,Yasir Abdullah,Yasir,Abdullah,Hamstring,,Questionable,Hamstring,,Full Participation in Practice,,REG
+2026,REG,ATL,9,00-0036990,LB,Divine Deablo,Divine,Deablo,Forearm,,Questionable,Forearm,,Full Participation in Practice,,REG
+2026,REG,BAL,9,00-0026190,DT,Calais Campbell,Calais,Campbell,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,BAL,9,00-0030070,DT,John Jenkins,Jonathan,Jenkins,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,BAL,9,00-0032965,T,Ronnie Stanley,Ronnie,Stanley,,,,Toe,Ankle,Full Participation in Practice,,REG
+2026,REG,BAL,9,00-0033935,LB,Trey Hendrickson,Collins,Hendrickson,,,,Finger,Ribs,Full Participation in Practice,,REG
+2026,REG,BAL,9,00-0034874,LB,Roquan Smith,Roquan,Smith,,,,Foot,,Full Participation in Practice,,REG
+2026,REG,BAL,9,00-0036302,S,Jaylinn Hawkins,Jaylinn,Hawkins,Knee,,Out,Knee,,Did Not Participate In Practice,,REG
+2026,REG,BAL,9,00-0036369,G,John Simpson,John,Simpson,,,,Back,,Full Participation in Practice,,REG
+2026,REG,BAL,9,00-0039233,T,Roger Rosengarten,Roger,Rosengarten,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,BAL,9,00-0040866,G,Olaivavega Ioane,Olaivavega,Ioane,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,BAL,9,00-0039232,CB,Nate Wiggins,Nathaniel,Wiggins,Stinger,Illness,Questionable,Stinger,Illness,Did Not Participate In Practice,,REG
+2026,REG,BUF,9,00-0033904,T,Dion Dawkins,Dion,Dawkins,Rib,,Questionable,Rib,,Did Not Participate In Practice,,REG
+2026,REG,BUF,9,00-0036037,S,Sam Franklin Jr.,Samuel,Franklin,,,,Illness,,Full Participation in Practice,,REG
+2026,REG,BUF,9,00-0039763,LB,Joe Andreessen,Joe,Andreessen,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,BUF,9,00-0041128,G,Ar'maj Reed-Adams,Ar'maj,Reed-Adams,,,,Back,Elbow,Full Participation in Practice,,REG
+2026,REG,BUF,9,00-0037254,LB,Terrel Bernard,Terrel,Bernard,,,,Not injury related - resting player,,Did Not Participate In Practice,,REG
+2026,REG,BUF,9,00-0035667,DT,Greg Gaines,Greg,Gaines,Calf,,Questionable,Calf,,Limited Participation in Practice,,REG
+2026,REG,BUF,9,00-0040710,DT,Deone Walker,Deone,Walker,,,,Thumb,,Full Participation in Practice,,REG
+2026,REG,BUF,9,00-0036976,T,Spencer Brown,Spencer,Brown,,,,Back,,Full Participation in Practice,,REG
+2026,REG,BUF,9,00-0034832,LB,Bradley Chubb,Bradley,Chubb,,,,Chest,Thumb,Full Participation in Practice,,REG
+2026,REG,BUF,9,00-0040192,CB,Jordan Hancock,Jordan,Hancock,Hamstring,,Questionable,Hamstring,,Limited Participation in Practice,,REG
+2026,REG,BUF,9,00-0041036,LB,TJ Parker,Tomarrion,Parker,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,BUF,9,00-0035230,DE,Ed Oliver,Edward,Oliver,,,,Knee,Not injury related - resting player,Did Not Participate In Practice,,REG
+2026,REG,BUF,9,00-0037034,CB,Dee Alford,DeAundre,Alford,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,BUF,9,00-0040724,DE,T.J. Sanders,Tanaeri,Sanders,,,,Shoulder,,Full Participation in Practice,,REG
+2026,REG,BUF,9,00-0037428,G,Alec Anderson,Alec,Anderson,Ankle,,Questionable,Ankle,,Limited Participation in Practice,,REG
+2026,REG,CAR,9,00-0036417,G,Damien Lewis,Damien,Lewis,Knee,,Out,Knee,,Did Not Participate In Practice,,REG
+2026,REG,CAR,9,00-0036305,LB,Trevis Gipson,Trevis,Gipson,,,,Not injury related - personal matter,,Full Participation in Practice,,REG
+2026,REG,CAR,9,00-0036934,LB,Jaelan Phillips,Jaelan,Phillips,Hamstring,,Out,Hamstring,,Did Not Participate In Practice,,REG
+2026,REG,CAR,9,00-0039242,G,Corey Bullock,Corey,Bullock,Quadricep,,Questionable,Quadricep,,Full Participation in Practice,,REG
+2026,REG,CAR,9,00-0036903,DT,Bobby Brown III,Bobby,Brown,,,,Hand,,Full Participation in Practice,,REG
+2026,REG,CAR,9,00-0035687,LB,Bobby Okereke,Robert,Okereke,Foot,,Out,Foot,,Did Not Participate In Practice,,REG
+2026,REG,CAR,9,00-0041063,CB,Will Lee III,Will,Lee,Hamstring,,Out,Hamstring,,Did Not Participate In Practice,,REG
+2026,REG,CAR,9,00-0040541,G,Torricelli Simpkins III,Torricelli,Simpkins,Ankle,,Questionable,Ankle,,Full Participation in Practice,,REG
+2026,REG,CAR,9,00-0036968,G,Brady Christensen,Brady,Christensen,Hamstring,,Questionable,Hamstring,,Full Participation in Practice,,REG
+2026,REG,CHI,9,00-0031583,DT,Grady Jarrett,Grady,Jarrett,,,,Groin,,Full Participation in Practice,,REG
+2026,REG,CHI,9,00-0039071,CB,Tyrique Stevenson,Tyrique,Stevenson,Thumb,,Questionable,Thumb,,Limited Participation in Practice,,REG
+2026,REG,CHI,9,00-0035386,LB,T.J. Edwards,T.J.,Edwards,,,,Not injury related - personal matter,,Full Participation in Practice,,REG
+2026,REG,CHI,9,00-0032391,G,Joe Thuney,Joseph,Thuney,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,CHI,9,00-0037271,LB,D'Marco Jackson,D'Marco,Jackson,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,CHI,9,00-0039459,T,Theo Benedet,Theo,Benedet,,,,Shoulder,,Full Participation in Practice,,REG
+2026,REG,CHI,9,00-0041060,CB,Malik Muhammad,Malik,Muhammad,Toe,,Questionable,Toe,,Limited Participation in Practice,,REG
+2026,REG,CIN,9,00-0035683,DT,Dexter Lawrence,Dexter,Lawrence,,,,Not injury related - resting player,,Did Not Participate In Practice,,REG
+2026,REG,CIN,9,00-0038560,S,Jordan Battle,Jordan,Battle,,,,Hamstring,,Full Participation in Practice,,REG
+2026,REG,CIN,9,00-0039752,DE,Cedric Johnson,Cedric,Johnson,Ankle,Foot,Questionable,Ankle,Foot,Full Participation in Practice,,REG
+2026,REG,CIN,9,00-0036231,S,Kyle Dugger,Kyle,Dugger,Quadricep,,Out,Quadricep,,Did Not Participate In Practice,,REG
+2026,REG,CIN,9,00-0034800,DT,B.J. Hill,Bobby,Hill,,,,Not injury related - resting player,,Did Not Participate In Practice,,REG
+2026,REG,CIN,9,00-0038549,CB,DJ Turner II,DJ,Turner,,,,Heel,,Full Participation in Practice,,REG
+2026,REG,CIN,9,00-0033523,DT,Jonathan Allen,Jonathan,Allen,,,,Not injury related - resting player,,Limited Participation in Practice,,REG
+2026,REG,CLE,9,00-0041049,T,Austin Barber,Austin,Barber,,,,Calf,,Full Participation in Practice,,REG
+2026,REG,CLE,9,00-0041471,S,Emmanuel McNeil-Warren,Emmanuel,McNeil-Warren,,,,Hip,,Limited Participation in Practice,,REG
+2026,REG,CLE,9,00-0035526,C,Elgton Jenkins,Elgton,Jenkins,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,CLE,9,00-0033131,DT,Maliek Collins,Maliek,Collins,Elbow,Illness,Out,Elbow,Illness,Did Not Participate In Practice,,REG
+2026,REG,CLE,9,00-0039852,DE,Jared Verse,Jared,Verse,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,CLE,9,00-0040579,LB,Carson Schwesinger,Carson,Schwesinger,,,,Wrist,Ankle,Full Participation in Practice,,REG
+2026,REG,CLE,9,00-0039417,CB,Myles Harden,Myles,Harden,,,,Hamstring,,Full Participation in Practice,,REG
+2026,REG,CLE,9,00-0035680,LB,Quincy Williams,Quincy,Williams,,,,Hamstring,,Limited Participation in Practice,,REG
+2026,REG,DAL,9,00-0039109,T,Broderick Jones,Broderick,Jones,,,,Not injury related - personal matter,,Did Not Participate In Practice,,REG
+2026,REG,DAL,9,00-0040874,T,Drew Shelton,Andrew,Shelton,,,,Hamstring,,Full Participation in Practice,,REG
+2026,REG,DAL,9,00-0033093,DE,Jonathan Bullard,Jonathan,Bullard,Calf,,Questionable,Calf,,Full Participation in Practice,,REG
+2026,REG,DAL,9,00-0038556,LB,DeMarvion Overshown,DeMarvion,Overshown,Hamstring,Back,Questionable,Hamstring,Back,Limited Participation in Practice,,REG
+2026,REG,DAL,9,00-0035227,S,P.J. Locke,James,Locke,,,,Concussion,,Full Participation in Practice,,REG
+2026,REG,DAL,9,00-0027940,LB,Von Miller,Vonnie,Miller,,,,Not injury related - resting player,,Did Not Participate In Practice,,REG
+2026,REG,DAL,9,00-0038625,LB,Dee Winters,Dee,Winters,,,,Calf,,Full Participation in Practice,,REG
+2026,REG,DAL,9,00-0039167,CB,Joey Porter Jr.,Joey,Porter,Ankle,,Questionable,Ankle,,Limited Participation in Practice,,REG
+2026,REG,DAL,9,00-0040865,S,Caleb Downs,Caleb,Downs,,,,Concussion,Ankle,Full Participation in Practice,,REG
+2026,REG,DAL,9,00-0037243,G,Tyler Smith,Tyler,Smith,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,DAL,9,00-0033120,DT,Kenny Clark,Kenneth,Clark,,,,Back,,Full Participation in Practice,,REG
+2026,REG,DAL,9,00-0039352,LB,Marist Liufau,Marist,Liufau,Forearm,,Questionable,Forearm,,Full Participation in Practice,,REG
+2026,REG,DAL,9,00-0041537,LB,Malachi Lawrence,Malachi,Lawrence,Ankle,,Out,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,DEN,9,00-0036221,S,Brandon Jones,Brandon,Jones,Hamstring,,Out,Hamstring,,Did Not Participate In Practice,,REG
+2026,REG,DEN,9,00-0037799,LB,Dondrea Tillman,Dondrea,Tillman,Hip,,Questionable,Hip,,Full Participation in Practice,,REG
+2026,REG,DEN,9,00-0036564,S,Talanoa Hufanga,Talanoa,Hufanga,Ankle,,Questionable,Ankle,,Limited Participation in Practice,,REG
+2026,REG,DEN,9,00-0035248,DE,Zach Allen,Zachary,Allen,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,DEN,9,00-0038106,DE,Eyioma Uwazurike,Eyioma,Uwazurike,Shoulder,,Out,Shoulder,,Did Not Participate In Practice,,REG
+2026,REG,DEN,9,00-0039371,CB,Kris Abrams-Draine,Kris,Abrams-Draine,Ankle,,Out,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,DET,9,00-0037297,C,Cade Mays,Cade,Mays,Ankle,,Out,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,DET,9,00-0039141,S,Brian Branch,Brian,Branch,,,,Concussion,,Full Participation in Practice,,REG
+2026,REG,DET,9,00-0036335,DE,DJ Wonnum,Dennis,Wonnum,Concussion,,Out,Concussion,,Did Not Participate In Practice,,REG
+2026,REG,DET,9,00-0035637,CB,Rock Ya-Sin,Abdurrahman,Ya-Sin,,,,Cramps,,Full Participation in Practice,,REG
+2026,REG,DET,9,00-0039018,LB,Jack Campbell,Jack,Campbell,Neck,,Out,Neck,,Did Not Participate In Practice,,REG
+2026,REG,DET,9,00-0037667,S,Kerby Joseph,Kerby,Joseph,Knee,,Out,Knee,,Limited Participation in Practice,,REG
+2026,REG,DET,9,00-0034384,CB,D.J. Reed,Dennis,Reed,Hip,,Out,Hip,,Did Not Participate In Practice,,REG
+2026,REG,DET,9,00-0036716,LB,Amen Ogbongbemiga,Amen,Ogbongbemiga,,,,Toe,,Full Participation in Practice,,REG
+2026,REG,GB,9,00-0034431,LB,Zaire Franklin,Zaire,Franklin,Shin,,Out,Shin,,Did Not Participate In Practice,,REG
+2026,REG,GB,9,00-0035133,CB,Keisean Nixon,Keisean,Nixon,Groin,,Questionable,Groin,,Limited Participation in Practice,,REG
+2026,REG,GB,9,00-0039867,S,Javon Bullard,Javon,Bullard,,,,Not injury related - personal matter,,Did Not Participate In Practice,,REG
+2026,REG,GB,9,00-0036551,G,Aaron Banks,Aaron,Banks,,,,Knee,,Limited Participation in Practice,,REG
+2026,REG,GB,9,00-0039819,G,Travis Glover,Travis,Glover,Knee,,Out,Knee,,Did Not Participate In Practice,,REG
+2026,REG,GB,9,00-0036932,LB,Micah Parsons,Micah,Parsons,Knee,,Out,Knee,,Limited Participation in Practice,,REG
+2026,REG,GB,9,00-0037076,C,Sean Rhyan,Sean,Rhyan,Ankle,,Out,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,HOU,9,00-0039857,T,Blake Fisher,Blake,Fisher,,,,Thumb,,Full Participation in Practice,,REG
+2026,REG,HOU,9,00-0037130,S,Reed Blankenship,Reed,Blankenship,Concussion,Hand,Out,Concussion,Hand,Did Not Participate In Practice,,REG
+2026,REG,HOU,9,00-0035166,LB,Azeez Al-Shaair,Azeez,Al-Shaair,,,,Groin,,Full Participation in Practice,,REG
+2026,REG,HOU,9,00-0037246,S,Jalen Pitre,Jalen,Pitre,,,,Shoulder,,Full Participation in Practice,,REG
+2026,REG,HOU,9,00-0034836,T,Braden Smith,Braden,Smith,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,IND,9,00-0033952,DT,Grover Stewart,Grover,Stewart,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,IND,9,00-0041043,S,AJ Haulcy,Adari,Haulcy,Ankle,,Out,Ankle,,Limited Participation in Practice,,REG
+2026,REG,IND,9,00-0034573,CB,Charvarius Ward,Charvarius,Ward,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,IND,9,00-0040139,CB,Justin Walley,Justin,Walley,Knee,,Out,Knee,,Did Not Participate In Practice,,REG
+2026,REG,IND,9,00-0040163,T,Jalen Travis,Jalen,Travis,Thumb,Hamstring,Questionable,Thumb,Hamstring,Full Participation in Practice,,REG
+2026,REG,IND,9,00-0036298,LB,Akeem Davis-Gaither,Akeem,Davis-Gaither,Knee,,Out,Knee,,Did Not Participate In Practice,,REG
+2026,REG,IND,9,00-0041518,LB,Bryce Boettcher,Bryce,Boettcher,,,,Groin,,Full Participation in Practice,,REG
+2026,REG,JAX,9,00-0036327,G,Ezra Cleveland,Ezra,Cleveland,,,,Knee,Ankle,Limited Participation in Practice,,REG
+2026,REG,JAX,9,00-0036262,DT,DaVon Hamilton,DaVon,Hamilton,,,,Knee,,Did Not Participate In Practice,,REG
+2026,REG,JAX,9,00-0039353,CB,Jarrian Jones,Jarrian,Jones,,,,Ankle,,Limited Participation in Practice,,REG
+2026,REG,JAX,9,00-0037235,DE,Travon Walker,Yury,Walker,Rib,,Questionable,Rib,,Limited Participation in Practice,,REG
+2026,REG,JAX,9,00-0038596,S,Antonio Johnson,Antonio,Johnson,,,,Ankle,,Limited Participation in Practice,,REG
+2026,REG,JAX,9,00-0033038,S,Eric Murray,Eric,Murray,,,,Elbow,,Did Not Participate In Practice,,REG
+2026,REG,JAX,9,00-0040326,LB,Branson Combs,Branson,Combs,,,,Shoulder,,Limited Participation in Practice,,REG
+2026,REG,KC,9,00-0041545,DT,Peter Woods,Peter,Woods,Neck,,Out,Neck,,Did Not Participate In Practice,,REG
+2026,REG,KC,9,00-0036621,LB,Nick Bolton,Nicholas,Bolton,,,,Neck,,Full Participation in Practice,,REG
+2026,REG,KC,9,00-0040748,DT,Omarr Norman-Lott,Omarr,Norman-Lott,Knee,,Out,Knee,,Limited Participation in Practice,,REG
+2026,REG,KC,9,00-0035262,LB,Drue Tranquill,Drue,Tranquill,,,,Pectoral,,Full Participation in Practice,,REG
+2026,REG,KC,9,00-0041543,CB,Mansoor Delane,Mansoor,Delane,Shoulder,,Out,Shoulder,,Limited Participation in Practice,,REG
+2026,REG,LA,9,00-0033868,LB,Myles Garrett,Myles,Garrett,,,,Knee,Not injury related - resting player,Did Not Participate In Practice,,REG
+2026,REG,LA,9,00-0039137,LB,Byron Young,Byron,Young,,,,Not injury related - resting player,,Did Not Participate In Practice,,REG
+2026,REG,LA,9,00-0037195,CB,Jaylen Watson,Jaylen,Watson,Shoulder,,Out,Shoulder,,Did Not Participate In Practice,,REG
+2026,REG,LA,9,00-0036672,LB,Grant Stuard,Grant,Stuard,Hamstring,,Questionable,Hamstring,,Limited Participation in Practice,,REG
+2026,REG,LA,9,00-0039058,G,Steve Avila,Steve,Avila,,,,Hamstring,,Full Participation in Practice,,REG
+2026,REG,LA,9,00-0036349,S,Kam Curl,Kamren,Curl,Foot,,Questionable,Foot,,Limited Participation in Practice,,REG
+2026,REG,LA,9,00-0037191,CB,Trent McDuffie,Trent,McDuffie,Back,,Questionable,Back,,Did Not Participate In Practice,,REG
+2026,REG,LA,9,00-0036603,T,Alaric Jackson,Alaric,Jackson,,,,Not injury related - resting player,,Did Not Participate In Practice,,REG
+2026,REG,LA,9,00-0031388,DT,Aaron Donald,Aaron,Donald,,,,Not injury related - resting player,,Did Not Participate In Practice,,REG
+2026,REG,LAC,9,00-0038414,S,Kendall Williamson,Kendall,Williamson,Calf,,Out,Calf,,Did Not Participate In Practice,,REG
+2026,REG,LAC,9,00-0036736,G,Kayode Awosika,Kayode,Awosika,Fibula,,Doubtful,Fibula,,Limited Participation in Practice,,REG
+2026,REG,LAC,9,00-0032103,LB,Denzel Perryman,Denzel,Perryman,Pectoral,,Doubtful,Pectoral,,Limited Participation in Practice,,REG
+2026,REG,LAC,9,00-0037320,CB,Deane Leonard,Deane,Leonard,Concussion,,Out,Concussion,,Limited Participation in Practice,,REG
+2026,REG,LAC,9,00-0032146,DE,Bud Dupree,Alvin,Dupree,,,,Illness,,Full Participation in Practice,,REG
+2026,REG,LAC,9,00-0038553,LB,Daiyan Henley,Daiyan,Henley,,,,Shoulder,,Full Participation in Practice,,REG
+2026,REG,LAC,9,00-0034356,CB,Donte Jackson,Donte,Jackson,,,,Hamstring,,Full Participation in Practice,,REG
+2026,REG,LAC,9,00-0031040,DE,Khalil Mack,Khalil,Mack,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,LAC,9,00-0041381,CB,Rodney Shelley,Rodney,Shelley,,,,Hamstring,,Full Participation in Practice,,REG
+2026,REG,LV,9,00-0034275,DT,Folorunso Fatukasi,Folorunso,Fatukasi,,,,Shoulder,Elbow,Full Participation in Practice,,REG
+2026,REG,LV,9,00-0037262,DT,Thomas Booker,Earl,Booker,Ankle,,Out,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,LV,9,00-0040641,CB,Darien Porter,Darien,Porter,Groin,,Questionable,Groin,,Full Participation in Practice,,REG
+2026,REG,MIA,9,00-0040182,S,Dante Trader Jr.,Dante,Trader,,,,Shoulder,,Full Participation in Practice,,REG
+2026,REG,MIA,9,00-0041528,S,Michael Taaffe,Michael,Taaffe,,,,Wrist,,Full Participation in Practice,,REG
+2026,REG,MIA,9,00-0036682,DE,Malik Herring,Al'Malik,Herring,Neck,,Questionable,Neck,,Limited Participation in Practice,,REG
+2026,REG,MIA,9,00-0038521,CB,Reese Taylor,Reese,Taylor,,,,Quadricep,,Full Participation in Practice,,REG
+2026,REG,MIA,9,00-0041521,T,Kadyn Proctor,Kadyn,Proctor,,,,Concussion,,Full Participation in Practice,,REG
+2026,REG,MIA,9,00-0039911,LB,Chop Robinson,Demeioun,Robinson,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,MIA,9,00-0034285,DT,Zach Sieler,Zach,Sieler,,,,Shoulder,,Full Participation in Practice,,REG
+2026,REG,MIN,9,00-0035272,LB,Andrew Van Ginkel,Andrew,Van Ginkel,,,,Chest,,Full Participation in Practice,,REG
+2026,REG,MIN,9,00-0029606,S,Harrison Smith,Harrison,Smith,,,,Not injury related - resting player,,Limited Participation in Practice,,REG
+2026,REG,MIN,9,00-0037301,S,Theo Jackson,Thedarrius,Jackson,Quadricep,,Questionable,Quadricep,,Limited Participation in Practice,,REG
+2026,REG,MIN,9,00-0038578,S,Jay Ward,Jay,Ward,Knee,,Questionable,Knee,,Limited Participation in Practice,,REG
+2026,REG,MIN,9,00-0036222,CB,Isaiah Rodgers,Isaiah,Rodgers,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,MIN,9,00-0041495,LB,Jake Golday,Jake,Golday,,,,Calf,,Full Participation in Practice,,REG
+2026,REG,MIN,9,00-0036616,T,Christian Darrisaw,Christian,Darrisaw,,,,Shoulder,Not injury related - resting player,Did Not Participate In Practice,,REG
+2026,REG,NE,9,00-0037205,S,Brenden Schooler,Brenden,Schooler,Hamstring,,Questionable,Hamstring,,Limited Participation in Practice,,REG
+2026,REG,NE,9,00-0029685,G,Greg Van Roten,Gregory,Van Roten,Hamstring,,Out,Hamstring,,Limited Participation in Practice,,REG
+2026,REG,NE,9,00-0036981,DT,Christian Barmore,Christian,Barmore,,,,Illness,,Full Participation in Practice,,REG
+2026,REG,NE,9,00-0034778,CB,Carlton Davis III,Carlton,Davis,Neck,,Questionable,Neck,,Full Participation in Practice,,REG
+2026,REG,NE,9,00-0031330,T,Morgan Moses,Morgan,Moses,Foot,,Questionable,Foot,,Limited Participation in Practice,,REG
+2026,REG,NE,9,00-0037253,CB,Marcus Jones,Marcus,Jones,,,,Foot,,Full Participation in Practice,,REG
+2026,REG,NE,9,00-0035678,LB,Dre'Mont Jones,Dre'Mont,Jones,,,,Shoulder,Knee,Full Participation in Practice,,REG
+2026,REG,NE,9,00-0041569,LB,Gabe Jacas,Gabe,Jacas,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,NE,9,00-0033132,S,Kevin Byard,Kevin,Byard,Chest,,Questionable,Chest,,Full Participation in Practice,,REG
+2026,REG,NO,9,00-0034361,S,Justin Reid,Justin,Reid,,,,Concussion,,Full Participation in Practice,,REG
+2026,REG,NO,9,00-0037250,CB,Martin Emerson,Martin,Emerson,Shin,,Questionable,Shin,,Did Not Participate In Practice,,REG
+2026,REG,NO,9,00-0036408,G,Cesar Ruiz,Cesar,Ruiz,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,NO,9,00-0038601,T,Asim Richards,Asim,Richards,Thumb,,Questionable,Thumb,,Limited Participation in Practice,,REG
+2026,REG,NO,9,00-0034760,DT,Nathan Shepherd,Nathan,Shepherd,,,,Illness,,Full Participation in Practice,,REG
+2026,REG,NO,9,00-0040125,T,Kelvin Banks Jr.,Kelvin,Banks,Ankle,,Questionable,Ankle,,Limited Participation in Practice,,REG
+2026,REG,NO,9,00-0033860,DT,Davon Godchaux,Davon,Godchaux,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,NYG,9,00-0037259,LB,Micah McFadden,Micah,McFadden,,,,Foot,,Full Participation in Practice,,REG
+2026,REG,NYG,9,00-0036386,T,Andrew Thomas,Andrew,Thomas,,,,Groin,,Full Participation in Practice,,REG
+2026,REG,NYG,9,00-0040677,LB,Abdul Carter,Abdul,Carter,,,,Illness,,Full Participation in Practice,,REG
+2026,REG,NYG,9,00-0036280,LB,Malik Harrison,Malik,Harrison,,,,Groin,,Full Participation in Practice,,REG
+2026,REG,NYG,9,00-0033290,T,Jermaine Eluemunor,Jermaine,Eluemunor,,,,Calf,,Full Participation in Practice,,REG
+2026,REG,NYG,9,00-0040181,T,Marcus Mbow,Marcus,Mbow,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,NYG,9,00-0040434,LB,Trace Ford,Trace,Ford,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,NYG,9,00-0040694,DT,Darius Alexander,Darius,Alexander,,,,Foot,,Full Participation in Practice,,REG
+2026,REG,NYG,9,00-0032424,DT,DJ Reader,David,Reader,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,NYG,9,00-0041462,CB,Colton Hood,Colton,Hood,,,,Illness,,Full Participation in Practice,,REG
+2026,REG,NYJ,9,00-0041120,S,VJ Payne,Victor,Payne,Knee,,Out,Knee,,Full Participation in Practice,,REG
+2026,REG,NYJ,9,00-0041026,DE,David Bailey,David,Bailey,,,,Groin,,Full Participation in Practice,,REG
+2026,REG,NYJ,9,00-0029607,LB,Demario Davis,DeMario,Davis,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,NYJ,9,00-0036986,CB,Nahshon Wright,Nahshon,Wright,Back,,Out,Back,,Did Not Participate In Practice,,REG
+2026,REG,NYJ,9,00-0034782,DT,Harrison Phillips,Harrison,Phillips,Ankle,,Questionable,Ankle,,Full Participation in Practice,,REG
+2026,REG,NYJ,9,00-0039347,LB,Trevin Wallace,Trevin,Wallace,Groin,,Out,Groin,,Did Not Participate In Practice,,REG
+2026,REG,NYJ,9,00-0036902,DE,Joseph Ossai,Joseph,Ossai,Ankle,,Out,Ankle,,Limited Participation in Practice,,REG
+2026,REG,PHI,9,00-0036418,LB,Zack Baun,Zack,Baun,,,,Shoulder,,Full Participation in Practice,,REG
+2026,REG,PHI,9,00-0041554,T,Markel Bell,Markel,Bell,,,,Finger,,Full Participation in Practice,,REG
+2026,REG,PHI,9,00-0040708,LB,Jihaad Campbell,Jihaad,Campbell,Hamstring,Quadricep,Out,Hamstring,Quadricep,Did Not Participate In Practice,,REG
+2026,REG,PHI,9,00-0036501,CB,Michael Carter II,Michael,Carter,Abdomen,,Out,Abdomen,,Did Not Participate In Practice,,REG
+2026,REG,PHI,9,00-0039740,LB,Jalyx Hunt,Jalyx,Hunt,,,,Knee,Ankle,Limited Participation in Practice,,REG
+2026,REG,PHI,9,00-0034429,T,Jordan Mailata,Jordan,Mailata,,,,Elbow,,Full Participation in Practice,,REG
+2026,REG,PHI,9,00-0037073,DT,Jordan Davis,Jordan,Davis,,,,Thumb,,Full Participation in Practice,,REG
+2026,REG,PHI,9,00-0032580,CB,Jonathan Jones,Jonathan,Jones,Hamstring,,Out,Hamstring,,Did Not Participate In Practice,,REG
+2026,REG,PHI,9,00-0036224,LB,Jonathan Greenard,Jonathan,Greenard,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,PHI,9,00-0033393,CB,Kenny Moore II,Kenneth,Moore,,,,Glute,,Full Participation in Practice,,REG
+2026,REG,PHI,9,00-0038412,DT,Moro Ojomo,Moro,Ojomo,,,,Neck,,Full Participation in Practice,,REG
+2026,REG,PHI,9,00-0037002,G,Landon Dickerson,Landon,Dickerson,,,,Hip,,Full Participation in Practice,,REG
+2026,REG,SEA,9,00-0039815,LB,Tyrice Knight,Tyrice,Knight,,,,Thigh,,Full Participation in Practice,,REG
+2026,REG,SEA,9,00-0031933,DT,Leonard Williams,Leonard,Williams,Stinger,,Out,Stinger,,Did Not Participate In Practice,,REG
+2026,REG,SEA,9,00-0037821,T,Charles Cross,Charles,Cross,Ankle,,Out,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,SEA,9,00-0039047,LB,Derick Hall,Derick,Hall,,,,Back,,Full Participation in Practice,,REG
+2026,REG,SEA,9,00-0038694,DT,Brandon Pili,Brandon,Pili,Back,,Out,Back,,Did Not Participate In Practice,,REG
+2026,REG,SEA,9,00-0036994,LB,Ernest Jones,Ernest,Jones,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,SEA,9,00-0039020,G,Anthony Bradford,Anthony,Bradford,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,SEA,9,00-0034350,LB,Uchenna Nwosu,Anon,Nwosu,Ankle,,Out,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,SEA,9,00-0040061,LB,Connor O'Toole,Connor,O'Toole,Foot,,Questionable,Foot,,Did Not Participate In Practice,,REG
+2026,REG,SEA,9,00-0040733,S,Nick Emmanwori,Nicholas,Emmanwori,,,,Shoulder,,Full Participation in Practice,,REG
+2026,REG,SEA,9,00-0034342,G,Quenton Nelson,Quenton,Nelson,Knee,,Out,Knee,,Did Not Participate In Practice,,REG
+2026,REG,SF,9,00-0036844,LB,Garret Wallow,Garret,Wallow,,,,Hamstring,,Full Participation in Practice,,REG
+2026,REG,SF,9,00-0034391,S,Siran Neal,Siran,Neal,Knee,Foot,Questionable,Knee,Foot,Limited Participation in Practice,,REG
+2026,REG,SF,9,00-0040660,DE,Mykel Williams,Mykel,Williams,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,SF,9,00-0040185,S,Marques Sigle,Marques,Sigle,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,SF,9,00-0036871,CB,Nate Hobbs,Nate,Hobbs,Groin,,Questionable,Groin,,Limited Participation in Practice,,REG
+2026,REG,SF,9,00-0035717,DE,Nick Bosa,Nicholas,Bosa,,,,Knee,Calf,Full Participation in Practice,,REG
+2026,REG,SF,9,00-0035413,LB,Luke Gifford,Luke,Gifford,,,,Groin,,Full Participation in Practice,,REG
+2026,REG,SF,9,00-0027857,T,Trent Williams,Trenton,Williams,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,SF,9,00-0040152,CB,Upton Stout,Upton,Stout,Shoulder,Neck,Questionable,Shoulder,Neck,Limited Participation in Practice,,REG
+2026,REG,TB,9,00-0039846,S,Tykee Smith,Tykee,Smith,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,TB,9,00-0036406,T,Tristan Wirfs,Tristan,Wirfs,,,,Toe,,Limited Participation in Practice,,REG
+2026,REG,TB,9,00-0040183,DT,Elijah Roberts,Elijah,Roberts,,,,Not injury related - personal matter,,Full Participation in Practice,,REG
+2026,REG,TB,9,00-0039068,LB,Yaya Diaby,Yaya,Diaby,Knee,,Out,Knee,,Did Not Participate In Practice,,REG
+2026,REG,TB,9,00-0039157,G,Cody Mauch,Cody,Mauch,,,,Back,,Full Participation in Practice,,REG
+2026,REG,TB,9,00-0032889,DT,A'Shawn Robinson,A'Shawn,Robinson,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,WAS,9,00-0035409,DT,Shy Tuttle,Shyheim,Tuttle,,,,Shoulder,,Limited Participation in Practice,,REG
+2026,REG,WAS,9,00-0033947,DE,Deatrich Wise,Deatrich,Wise,,,,Not injury related - resting player,,Limited Participation in Practice,,REG
+2026,REG,WAS,9,00-0036618,G,Sam Cosmi,Samuel,Cosmi,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,WAS,9,00-0040686,T,Josh Conerly Jr.,Joshua,Conerly,,,,Finger,,Full Participation in Practice,,REG
+2026,REG,WAS,9,00-0039906,DT,Jer'Zhan Newton,Jer'Zhan,Newton,Pectoral,,Questionable,Pectoral,,Full Participation in Practice,,REG
+2026,REG,ARI,10,00-0039854,DT,Darius Robinson,Darius,Robinson,Wrist,,Questionable,Wrist,,Limited Participation in Practice,,REG
+2026,REG,ARI,10,00-0038623,DT,Dante Stills,Dante,Stills,,,,Shoulder,,Full Participation in Practice,,REG
+2026,REG,ARI,10,00-0034381,LB,Josh Sweat,Josh,Sweat,,,,Not injury related - resting player,Shoulder,Full Participation in Practice,,REG
+2026,REG,ARI,10,00-0035258,C,Hjalte Froholdt,Hjalte,Froholdt,Concussion,,Out,Concussion,,Did Not Participate In Practice,,REG
+2026,REG,ARI,10,00-0032954,G,Isaac Seumalo,Isaac,Seumalo,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,ARI,10,00-0037804,DT,Zachary Carter,Zachary,Carter,Knee,,Out,Knee,,Limited Participation in Practice,,REG
+2026,REG,ARI,10,00-0039807,CB,Max Melton,Malachi,Melton,Knee,Hand,Questionable,Knee,Hand,Limited Participation in Practice,,REG
+2026,REG,ARI,10,00-0033890,S,Budda Baker,Bishard,Baker,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,ARI,10,00-0035378,S,Andrew Wingard,Andrew,Wingard,Groin,,Questionable,Groin,,Did Not Participate In Practice,,REG
+2026,REG,ARI,10,00-0041113,T,Jayden Williams,Jayden,Williams,Knee,,Questionable,Knee,,Limited Participation in Practice,,REG
+2026,REG,ARI,10,00-0035144,LB,Mack Wilson,Lyndell,Wilson,,,,Not injury related - resting player,Knee,Full Participation in Practice,,REG
+2026,REG,ARI,10,00-0036568,DT,Roy Lopez,Roy,Lopez,Toe,Ankle,Questionable,Toe,Ankle,Limited Participation in Practice,,REG
+2026,REG,ARI,10,00-0038571,G,Jon Gaines II,Jon,Gaines,Ankle,,Out,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,ATL,10,00-0041066,LB,Kendal Daniels,Kendal,Daniels,,,,Achilles,,Full Participation in Practice,,REG
+2026,REG,ATL,10,00-0039070,DT,Gervon Dexter Sr.,Gervon,Dexter,Illness,,Questionable,Illness,,Limited Participation in Practice,,REG
+2026,REG,ATL,10,00-0031279,T,Jake Matthews,Jacob,Matthews,,,,Not injury related - resting player,,Limited Participation in Practice,,REG
+2026,REG,ATL,10,00-0035237,T,Jawaan Taylor,Jawaan,Taylor,,,,Not injury related - resting player,,Limited Participation in Practice,,REG
+2026,REG,ATL,10,00-0031576,DE,Za'Darius Smith,Za'Darius,Smith,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,ATL,10,00-0040578,DE,James Pearce Jr.,James,Pearce,Back,,Questionable,Back,,Limited Participation in Practice,,REG
+2026,REG,ATL,10,00-0036990,LB,Divine Deablo,Divine,Deablo,Forearm,,Doubtful,Forearm,,Did Not Participate In Practice,,REG
+2026,REG,ATL,10,00-0034801,LB,Josh Woods,Josh,Woods,Ankle,,Questionable,Ankle,,Full Participation in Practice,,REG
+2026,REG,ATL,10,00-0037815,DE,Cameron Thomas,Cameron,Thomas,,,,Groin,,Full Participation in Practice,,REG
+2026,REG,BAL,10,00-0032965,T,Ronnie Stanley,Ronnie,Stanley,,,,Not injury related - resting player,Toe,Did Not Participate In Practice,,REG
+2026,REG,BAL,10,00-0026190,DT,Calais Campbell,Calais,Campbell,,,,Not injury related - resting player,,Did Not Participate In Practice,,REG
+2026,REG,BAL,10,00-0039232,CB,Nate Wiggins,Nathaniel,Wiggins,,,,Illness,,Full Participation in Practice,,REG
+2026,REG,BAL,10,00-0038038,S,Kyle Hamilton,Kyle,Hamilton,,,,Hip,,Full Participation in Practice,,REG
+2026,REG,BAL,10,00-0036302,S,Jaylinn Hawkins,Jaylinn,Hawkins,Knee,,Out,Knee,,Limited Participation in Practice,,REG
+2026,REG,BAL,10,00-0040866,G,Olaivavega Ioane,Olaivavega,Ioane,,,,Knee,Shoulder,Full Participation in Practice,,REG
+2026,REG,BUF,10,00-0041128,G,Ar'maj Reed-Adams,Ar'maj,Reed-Adams,,,,Back,Elbow,Full Participation in Practice,,REG
+2026,REG,BUF,10,00-0036976,T,Spencer Brown,Spencer,Brown,Ankle,,Doubtful,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,BUF,10,00-0037428,G,Alec Anderson,Alec,Anderson,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,BUF,10,00-0037254,LB,Terrel Bernard,Terrel,Bernard,,,,Not injury related - resting player,,Did Not Participate In Practice,,REG
+2026,REG,BUF,10,00-0036037,S,Sam Franklin Jr.,Samuel,Franklin,Shoulder,,Questionable,Shoulder,,Limited Participation in Practice,,REG
+2026,REG,BUF,10,00-0033904,T,Dion Dawkins,Dion,Dawkins,,,,Rib,,Full Participation in Practice,,REG
+2026,REG,BUF,10,00-0035667,DT,Greg Gaines,Greg,Gaines,,,,Calf,,Full Participation in Practice,,REG
+2026,REG,BUF,10,00-0037288,CB,Christian Benford,Christian,Benford,Wrist,,Questionable,Wrist,,Full Participation in Practice,,REG
+2026,REG,BUF,10,00-0040192,CB,Jordan Hancock,Jordan,Hancock,Hamstring,,Questionable,Hamstring,,Full Participation in Practice,,REG
+2026,REG,BUF,10,00-0035679,C,Connor McGovern,Connor,McGovern,,,,Neck,,Full Participation in Practice,,REG
+2026,REG,BUF,10,00-0035230,DE,Ed Oliver,Edward,Oliver,,,,Not injury related - resting player,,Did Not Participate In Practice,,REG
+2026,REG,BUF,10,00-0040724,DE,T.J. Sanders,Tanaeri,Sanders,,,,Shoulder,,Full Participation in Practice,,REG
+2026,REG,CAR,10,00-0035687,LB,Bobby Okereke,Robert,Okereke,Foot,,Out,Foot,,Did Not Participate In Practice,,REG
+2026,REG,CAR,10,00-0040541,G,Torricelli Simpkins III,Torricelli,Simpkins,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,CAR,10,00-0036968,G,Brady Christensen,Brady,Christensen,Hamstring,,Questionable,Hamstring,,Full Participation in Practice,,REG
+2026,REG,CAR,10,00-0036934,LB,Jaelan Phillips,Jaelan,Phillips,Hamstring,,Questionable,Hamstring,,Full Participation in Practice,,REG
+2026,REG,CAR,10,00-0041063,CB,Will Lee III,Will,Lee,Hamstring,,Questionable,Hamstring,,Limited Participation in Practice,,REG
+2026,REG,CAR,10,00-0035277,CB,Michael Jackson,Michael,Jackson,Groin,,Doubtful,Groin,,Limited Participation in Practice,,REG
+2026,REG,CAR,10,00-0036417,G,Damien Lewis,Damien,Lewis,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,CAR,10,00-0041478,DT,Lee Hunter,Lee,Hunter,,,,Calf,,Full Participation in Practice,,REG
+2026,REG,CIN,10,00-0034800,DT,B.J. Hill,Bobby,Hill,,,,Not injury related - resting player,,Did Not Participate In Practice,,REG
+2026,REG,CIN,10,00-0034446,CB,Jalen Davis,Jalen,Davis,Hamstring,,Doubtful,Hamstring,,Full Participation in Practice,,REG
+2026,REG,CIN,10,00-0041098,G,Brian Parker II,Brian,Parker,Knee,,Doubtful,Knee,,Full Participation in Practice,,REG
+2026,REG,CIN,10,00-0035683,DT,Dexter Lawrence,Dexter,Lawrence,,,,Not injury related - resting player,,Did Not Participate In Practice,,REG
+2026,REG,CIN,10,00-0038549,CB,DJ Turner II,DJ,Turner,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,CIN,10,00-0040140,G,Dylan Fairchild,Dylan,Fairchild,,,,Pectoral,,Full Participation in Practice,,REG
+2026,REG,CIN,10,00-0036231,S,Kyle Dugger,Kyle,Dugger,Quadricep,,Out,Quadricep,,Did Not Participate In Practice,,REG
+2026,REG,CIN,10,00-0033523,DT,Jonathan Allen,Jonathan,Allen,,,,Not injury related - resting player,,Limited Participation in Practice,,REG
+2026,REG,CLE,10,00-0033131,DT,Maliek Collins,Maliek,Collins,,,,Elbow,,Full Participation in Practice,,REG
+2026,REG,CLE,10,00-0041049,T,Austin Barber,Austin,Barber,,,,Calf,,Full Participation in Practice,,REG
+2026,REG,CLE,10,00-0040263,S,Donovan McMillon,Donovan,McMillon,,,,Hip,,Limited Participation in Practice,,REG
+2026,REG,CLE,10,00-0035526,C,Elgton Jenkins,Elgton,Jenkins,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,CLE,10,00-0035234,T,Tytus Howard,Tytus,Howard,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,CLE,10,00-0034856,CB,Denzel Ward,Denzel,Ward,,,,Quadricep,,Limited Participation in Practice,,REG
+2026,REG,CLE,10,00-0035680,LB,Quincy Williams,Quincy,Williams,,,,Hamstring,,Full Participation in Practice,,REG
+2026,REG,CLE,10,00-0040579,LB,Carson Schwesinger,Carson,Schwesinger,,,,Wrist,Ankle,Full Participation in Practice,,REG
+2026,REG,CLE,10,00-0038715,S,Ronnie Hickman Jr.,Ronnie,Hickman,Concussion,,Out,Concussion,,Did Not Participate In Practice,,REG
+2026,REG,DAL,10,00-0033093,DT,Jonathan Bullard,Jonathan,Bullard,Calf,,Questionable,Calf,,Full Participation in Practice,,REG
+2026,REG,DAL,10,00-0037578,S,Juanyeh Thomas,Juanyeh,Thomas,Hamstring,,Doubtful,Hamstring,,Did Not Participate In Practice,,REG
+2026,REG,DAL,10,00-0039167,CB,Joey Porter Jr.,Joey,Porter,Ankle,Foot,Questionable,Ankle,Foot,Limited Participation in Practice,,REG
+2026,REG,DAL,10,00-0033877,S,Malik Hooker,Malik,Hooker,,,,Not injury related - personal matter,,Did Not Participate In Practice,,REG
+2026,REG,DAL,10,00-0035227,S,P.J. Locke,James,Locke,Concussion,,Out,Concussion,,Did Not Participate In Practice,,REG
+2026,REG,DAL,10,00-0037275,CB,DaRon Bland,DaRon,Bland,Ankle,,Questionable,Ankle,,Limited Participation in Practice,,REG
+2026,REG,DAL,10,00-0038556,LB,DeMarvion Overshown,DeMarvion,Overshown,,,,Hamstring,Back,Full Participation in Practice,,REG
+2026,REG,DAL,10,00-0027940,LB,Von Miller,Vonnie,Miller,,,,Not injury related - resting player,,Did Not Participate In Practice,,REG
+2026,REG,DAL,10,00-0039352,LB,Marist Liufau,Marist,Liufau,,,,Forearm,,Full Participation in Practice,,REG
+2026,REG,DAL,10,00-0040045,S,Alijah Clark,Alijah,Clark,Illness,,Questionable,Illness,,Did Not Participate In Practice,,REG
+2026,REG,DAL,10,00-0040725,LB,Donovan Ezeiruaku,Donovan,Ezeiruaku,Ankle,,Out,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,DAL,10,00-0040875,CB,Devin Moore,Devin,Moore,Hip,,Questionable,Hip,,Full Participation in Practice,,REG
+2026,REG,DET,10,00-0034384,CB,D.J. Reed,Dennis,Reed,Hip,,Out,Hip,,Did Not Participate In Practice,,REG
+2026,REG,DET,10,00-0036335,DE,DJ Wonnum,Dennis,Wonnum,,,,Concussion,,Full Participation in Practice,,REG
+2026,REG,DET,10,00-0037297,C,Cade Mays,Cade,Mays,Ankle,,Out,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,DET,10,00-0037667,S,Kerby Joseph,Kerby,Joseph,Knee,,Out,Knee,,Did Not Participate In Practice,,REG
+2026,REG,DET,10,00-0039141,S,Brian Branch,Brian,Branch,,,,Hip,,Full Participation in Practice,,REG
+2026,REG,GB,10,00-0036932,LB,Micah Parsons,Micah,Parsons,Knee,Illness,Out,Knee,Illness,Limited Participation in Practice,,REG
+2026,REG,GB,10,00-0039112,LB,Lukas Van Ness,Lukas,Van Ness,Back,,Questionable,Back,,Limited Participation in Practice,,REG
+2026,REG,GB,10,00-0036551,G,Aaron Banks,Aaron,Banks,,,,Knee,Hip,Limited Participation in Practice,,REG
+2026,REG,GB,10,00-0039867,S,Javon Bullard,Javon,Bullard,Ankle,Knee,Questionable,Ankle,Knee,Limited Participation in Practice,,REG
+2026,REG,GB,10,00-0039812,LB,Ty'Ron Hopper,Ty'Ron,Hopper,,,,Illness,,Full Participation in Practice,,REG
+2026,REG,GB,10,00-0037076,C,Sean Rhyan,Sean,Rhyan,Ankle,,Out,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,GB,10,00-0039819,G,Travis Glover,Travis,Glover,Knee,,Questionable,Knee,,Limited Participation in Practice,,REG
+2026,REG,GB,10,00-0029592,G,Kevin Zeitler,Kevin,Zeitler,Ankle,Triceps,Questionable,Ankle,Triceps,Did Not Participate In Practice,,REG
+2026,REG,GB,10,00-0034431,LB,Zaire Franklin,Zaire,Franklin,Shin,,Doubtful,Shin,,Did Not Participate In Practice,,REG
+2026,REG,GB,10,00-0036388,S,Xavier McKinney,Xavier,McKinney,Foot,,Questionable,Foot,,Limited Participation in Practice,,REG
+2026,REG,HOU,10,00-0039108,DE,Will Anderson Jr.,William,Anderson,Ankle,,Questionable,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,HOU,10,00-0034399,G,Wyatt Teller,William,Teller,Illness,Back,Questionable,Illness,Back,Limited Participation in Practice,,REG
+2026,REG,HOU,10,00-0037130,S,Reed Blankenship,Reed,Blankenship,,,,Concussion,Hand,Full Participation in Practice,,REG
+2026,REG,HOU,10,00-0036883,DT,Tommy Togiai,Tommy,Togiai,,,,Elbow,Shoulder,Full Participation in Practice,,REG
+2026,REG,HOU,10,00-0031565,DE,Danielle Hunter,Danielle,Hunter,Hamstring,,Out,Hamstring,,Did Not Participate In Practice,,REG
+2026,REG,HOU,10,00-0040149,CB,Jaylin Smith,Jaylin,Smith,Hamstring,,Questionable,Hamstring,,Full Participation in Practice,,REG
+2026,REG,HOU,10,00-0037633,LB,Jacob Hummel,Jacob,Hummel,Groin,,Questionable,Groin,,Full Participation in Practice,,REG
+2026,REG,HOU,10,00-0041532,G,Keylan Rutledge,Keylan,Rutledge,Neck,Shoulder,Out,Neck,Shoulder,Did Not Participate In Practice,,REG
+2026,REG,HOU,10,00-0039857,T,Blake Fisher,Blake,Fisher,,,,Thumb,,Full Participation in Practice,,REG
+2026,REG,HOU,10,00-0035166,LB,Azeez Al-Shaair,Azeez,Al-Shaair,Groin,Not injury related - personal matter,Out,Groin,Not injury related - personal matter,Did Not Participate In Practice,,REG
+2026,REG,HOU,10,00-0032071,T,Trent Brown,Trenton,Brown,Wrist,Illness,Questionable,Wrist,Illness,Did Not Participate In Practice,,REG
+2026,REG,IND,10,00-0040139,CB,Justin Walley,Justin,Walley,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,IND,10,00-0041039,LB,CJ Allen,Christian,Allen,,,,Back,,Full Participation in Practice,,REG
+2026,REG,IND,10,00-0034573,CB,Charvarius Ward,Charvarius,Ward,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,IND,10,00-0035674,DT,Jerry Tillery,Jerry,Tillery,Calf,,Out,Calf,,Did Not Participate In Practice,,REG
+2026,REG,IND,10,00-0033952,DT,Grover Stewart,Grover,Stewart,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,IND,10,00-0040163,T,Jalen Travis,Jalen,Travis,Knee,,Out,Knee,,Did Not Participate In Practice,,REG
+2026,REG,IND,10,00-0036298,LB,Akeem Davis-Gaither,Akeem,Davis-Gaither,Knee,,Out,Knee,,Did Not Participate In Practice,,REG
+2026,REG,IND,10,00-0041043,S,AJ Haulcy,Adari,Haulcy,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,IND,10,00-0034825,DE,Arden Key,Arden,Key,,,,Hamstring,,Full Participation in Practice,,REG
+2026,REG,IND,10,00-0039377,LB,Jaylon Carlies,Jaylon,Carlies,Neck,,Out,Neck,,Did Not Participate In Practice,,REG
+2026,REG,JAX,10,00-0036327,G,Ezra Cleveland,Ezra,Cleveland,,,,Knee,Ankle,Full Participation in Practice,,REG
+2026,REG,JAX,10,00-0036985,C,Robert Hainsey,Robert,Hainsey,Concussion,,Questionable,Concussion,,Limited Participation in Practice,,REG
+2026,REG,JAX,10,00-0037073,DT,Jordan Davis,Jordan,Davis,Not injury related - resting player,,Out,Not injury related - resting player,,Limited Participation in Practice,,REG
+2026,REG,JAX,10,00-0040329,DE,BJ Green II,BJ,Green,Forearm,,Out,Forearm,,Full Participation in Practice,,REG
+2026,REG,JAX,10,00-0037235,DE,Travon Walker,Yury,Walker,,,,Rib,,Limited Participation in Practice,,REG
+2026,REG,JAX,10,00-0038596,S,Antonio Johnson,Antonio,Johnson,,,,Ankle,,Limited Participation in Practice,,REG
+2026,REG,JAX,10,00-0040326,LB,Branson Combs,Branson,Combs,,,,Shoulder,,Full Participation in Practice,,REG
+2026,REG,JAX,10,00-0034675,S,Jessie Bates,Jessie,Bates,Not injury related - resting player,,Out,Not injury related - resting player,,Limited Participation in Practice,,REG
+2026,REG,KC,10,00-0041545,DT,Peter Woods,Peter,Woods,Neck,,Out,Neck,,Did Not Participate In Practice,,REG
+2026,REG,KC,10,00-0040072,LB,Jeffrey Bassa,Jeffrey,Bassa,,,,Hand,,Full Participation in Practice,,REG
+2026,REG,KC,10,00-0041543,CB,Mansoor Delane,Mansoor,Delane,Shoulder,,Questionable,Shoulder,,Full Participation in Practice,,REG
+2026,REG,KC,10,00-0036557,T,Jaylon Moore,Jaylon,Moore,Ankle,,Out,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,KC,10,00-0039825,S,Jaden Hicks,Jaden,Hicks,,,,Shoulder,,Full Participation in Practice,,REG
+2026,REG,KC,10,00-0040748,DT,Omarr Norman-Lott,Omarr,Norman-Lott,Knee,,Out,Knee,,Limited Participation in Practice,,REG
+2026,REG,LA,10,00-0031388,DT,Aaron Donald,Aaron,Donald,,,,Not injury related - resting player,,Did Not Participate In Practice,,REG
+2026,REG,LA,10,00-0033868,LB,Myles Garrett,Myles,Garrett,Knee,Not injury related - resting player,Questionable,Knee,Not injury related - resting player,Did Not Participate In Practice,,REG
+2026,REG,LA,10,00-0037191,CB,Trent McDuffie,Trent,McDuffie,Back,,Questionable,Back,,Limited Participation in Practice,,REG
+2026,REG,LA,10,00-0039137,LB,Byron Young,Byron,Young,,,,Not injury related - resting player,,Did Not Participate In Practice,,REG
+2026,REG,LA,10,00-0039058,G,Steve Avila,Steve,Avila,Hamstring,,Out,Hamstring,,Did Not Participate In Practice,,REG
+2026,REG,LA,10,00-0036349,S,Kam Curl,Kamren,Curl,Toe,,Questionable,Toe,,Limited Participation in Practice,,REG
+2026,REG,LA,10,00-0039734,DT,Braden Fiske,Braden,Fiske,,,,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,LAC,10,00-0035688,T,Trey Pipkins,Trey,Pipkins,Not injury related - personal matter,Knee,Questionable,Not injury related - personal matter,Knee,Limited Participation in Practice,,REG
+2026,REG,LAC,10,00-0032103,LB,Denzel Perryman,Denzel,Perryman,Pectoral,,Questionable,Pectoral,,Full Participation in Practice,,REG
+2026,REG,LAC,10,00-0032146,DE,Bud Dupree,Alvin,Dupree,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,LAC,10,00-0036736,G,Kayode Awosika,Kayode,Awosika,Fibula,,Questionable,Fibula,,Full Participation in Practice,,REG
+2026,REG,LAC,10,00-0031040,LB,Khalil Mack,Khalil,Mack,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,LAC,10,00-0041381,CB,Rodney Shelley,Rodney,Shelley,,,,Calf,,Full Participation in Practice,,REG
+2026,REG,LAC,10,00-0040212,G,Branson Taylor,Branson,Taylor,Ankle,,Out,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,LAC,10,00-0041107,G,Alex Harkey,Alex,Harkey,,,,Foot,,Full Participation in Practice,,REG
+2026,REG,LAC,10,00-0037320,CB,Deane Leonard,Deane,Leonard,,,,Concussion,,Full Participation in Practice,,REG
+2026,REG,LAC,10,00-0040065,CB,Isas Waxter,Isas,Waxter,Ankle,,Out,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,LAC,10,00-0039369,CB,Cam Hart,Cameron,Hart,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,LAC,10,00-0039835,DE,Justin Eboigbe,Justin,Eboigbe,Ankle,,Questionable,Ankle,,Limited Participation in Practice,,REG
+2026,REG,LAC,10,00-0038414,S,Kendall Williamson,Kendall,Williamson,Calf,,Out,Calf,,Did Not Participate In Practice,,REG
+2026,REG,LAC,10,00-0038553,LB,Daiyan Henley,Daiyan,Henley,,,,Not injury related - personal matter,,Full Participation in Practice,,REG
+2026,REG,LV,10,00-0037262,DT,Thomas Booker,Earl,Booker,Ankle,,Questionable,Ankle,,Full Participation in Practice,,REG
+2026,REG,LV,10,00-0040871,C,Trey Zuhn III,Trey,Zuhn,,,,Concussion,,Full Participation in Practice,,REG
+2026,REG,LV,10,00-0034275,DT,Folorunso Fatukasi,Folorunso,Fatukasi,,,,Shoulder,Back,Full Participation in Practice,,REG
+2026,REG,MIA,10,00-0041528,S,Michael Taaffe,Michael,Taaffe,,,,Wrist,,Full Participation in Practice,,REG
+2026,REG,MIA,10,00-0036171,C,Aaron Brewer,Aaron,Brewer,Concussion,,Out,Concussion,,Did Not Participate In Practice,,REG
+2026,REG,MIA,10,00-0040182,S,Dante Trader Jr.,Dante,Trader,,,,Shoulder,Groin,Full Participation in Practice,,REG
+2026,REG,MIA,10,00-0036682,DE,Malik Herring,Al'Malik,Herring,,,,Neck,,Full Participation in Practice,,REG
+2026,REG,MIA,10,00-0037549,CB,Darrell Baker Jr.,Darrell,Baker,Knee,,Questionable,Knee,,Full Participation in Practice,,REG
+2026,REG,MIN,10,00-0036348,S,Josh Metellus,Josh,Metellus,Shoulder,,Questionable,Shoulder,,Limited Participation in Practice,,REG
+2026,REG,MIN,10,00-0038578,S,Jay Ward,Jay,Ward,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,MIN,10,00-0031360,LB,Kyle Van Noy,Kyle,Van Noy,Calf,,Questionable,Calf,,Limited Participation in Practice,,REG
+2026,REG,MIN,10,00-0036616,T,Christian Darrisaw,Christian,Darrisaw,,,,Not injury related - resting player,,Did Not Participate In Practice,,REG
+2026,REG,MIN,10,00-0035276,LB,Blake Cashman,Blake,Cashman,Concussion,,Out,Concussion,,Limited Participation in Practice,,REG
+2026,REG,MIN,10,00-0029606,S,Harrison Smith,Harrison,Smith,,,,Not injury related - resting player,,Limited Participation in Practice,,REG
+2026,REG,MIN,10,00-0037301,S,Theo Jackson,Thedarrius,Jackson,,,,Quadricep,,Full Participation in Practice,,REG
+2026,REG,MIN,10,00-0040173,DT,Tyrion Ingram-Dawkins,Tyrion,Ingram-Dawkins,Ankle,,Out,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,NE,10,00-0029685,G,Greg Van Roten,Gregory,Van Roten,Hamstring,,Questionable,Hamstring,,Full Participation in Practice,,REG
+2026,REG,NE,10,00-0031330,T,Morgan Moses,Morgan,Moses,,,,Foot,,Full Participation in Practice,,REG
+2026,REG,NE,10,00-0039828,T,Walter Rouse,Walter,Rouse,Concussion,,Questionable,Concussion,,Limited Participation in Practice,,REG
+2026,REG,NE,10,00-0037205,S,Brenden Schooler,Brenden,Schooler,Hamstring,,Questionable,Hamstring,,Limited Participation in Practice,,REG
+2026,REG,NE,10,00-0033132,S,Kevin Byard,Kevin,Byard,Chest,,Questionable,Chest,,Full Participation in Practice,,REG
+2026,REG,NE,10,00-0037413,C,Ben Brown,Timothy,Brown,Knee,,Out,Knee,,Did Not Participate In Practice,,REG
+2026,REG,NE,10,00-0034778,CB,Carlton Davis III,Carlton,Davis,Knee,,Out,Knee,,Did Not Participate In Practice,,REG
+2026,REG,NE,10,00-0039770,CB,Charles Woods,Charles,Woods,Hamstring,,Questionable,Hamstring,,Full Participation in Practice,,REG
+2026,REG,NO,10,00-0035242,C,Erik McCoy,Erik,McCoy,Biceps,,Out,Biceps,,Did Not Participate In Practice,,REG
+2026,REG,NO,10,00-0035668,G,David Edwards,David,Edwards,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,NO,10,00-0038601,T,Asim Richards,Asim,Richards,,,,Thumb,,Full Participation in Practice,,REG
+2026,REG,NO,10,00-0039339,T,Taliese Fuaga,Taliese,Fuaga,Knee,,Out,Knee,,Did Not Participate In Practice,,REG
+2026,REG,NO,10,00-0037250,CB,Martin Emerson,Martin,Emerson,Shin,,Questionable,Shin,,Limited Participation in Practice,,REG
+2026,REG,NO,10,00-0040125,T,Kelvin Banks Jr.,Kelvin,Banks,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,NO,10,00-0040166,CB,Quincy Riley,Quincy,Riley,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,NO,10,00-0041390,DT,Christen Miller,Christen,Miller,Knee,,Out,Knee,,Did Not Participate In Practice,,REG
+2026,REG,NYG,10,00-0036280,LB,Malik Harrison,Malik,Harrison,Groin,,Questionable,Groin,,Limited Participation in Practice,,REG
+2026,REG,NYG,10,00-0033290,T,Jermaine Eluemunor,Jermaine,Eluemunor,,,,Calf,,Full Participation in Practice,,REG
+2026,REG,NYG,10,00-0041462,CB,Colton Hood,Colton,Hood,,,,Finger,,Full Participation in Practice,,REG
+2026,REG,NYG,10,00-0040677,LB,Abdul Carter,Abdul,Carter,,,,Knee,Back,Full Participation in Practice,,REG
+2026,REG,NYG,10,00-0036386,T,Andrew Thomas,Andrew,Thomas,,,,Groin,,Full Participation in Practice,,REG
+2026,REG,NYJ,10,00-0036902,DE,Joseph Ossai,Joseph,Ossai,Ankle,,Questionable,Ankle,,Full Participation in Practice,,REG
+2026,REG,NYJ,10,00-0036986,CB,Nahshon Wright,Nahshon,Wright,Back,,Questionable,Back,,Full Participation in Practice,,REG
+2026,REG,NYJ,10,00-0039372,CB,Jarvis Brownlee Jr.,Jarvis,Brownlee,Illness,,Questionable,Illness,,Limited Participation in Practice,,REG
+2026,REG,NYJ,10,00-0039347,LB,Trevin Wallace,Trevin,Wallace,Groin,,Out,Groin,,Did Not Participate In Practice,,REG
+2026,REG,NYJ,10,00-0041120,S,VJ Payne,Victor,Payne,Knee,,Questionable,Knee,,Full Participation in Practice,,REG
+2026,REG,NYJ,10,00-0034782,DT,Harrison Phillips,Harrison,Phillips,Ankle,,Questionable,Ankle,,Full Participation in Practice,,REG
+2026,REG,PIT,10,00-0036504,CB,Brandin Echols,Brandin,Echols,,,,Hamstring,,Full Participation in Practice,,REG
+2026,REG,PIT,10,00-0033886,LB,T.J. Watt,Trent,Watt,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,PIT,10,00-0034277,S,DeShon Elliott,Armentae,Elliott,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,PIT,10,00-0040678,DT,Derrick Harmon,Derrick,Harmon,Foot,,Questionable,Foot,,Full Participation in Practice,,REG
+2026,REG,PIT,10,00-0040341,CB,Doneiko Slaughter,Doneiko,Slaughter,,,,Hamstring,,Full Participation in Practice,,REG
+2026,REG,PIT,10,00-0027969,DT,Cameron Heyward,Cameron,Heyward,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,SEA,10,00-0031933,DT,Leonard Williams,Leonard,Williams,Stinger,,Out,Stinger,,Did Not Participate In Practice,,REG
+2026,REG,SEA,10,00-0039020,G,Anthony Bradford,Anthony,Bradford,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,SEA,10,00-0037821,T,Charles Cross,Charles,Cross,Ankle,,Out,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,SEA,10,00-0038694,DT,Brandon Pili,Brandon,Pili,,,,Back,,Full Participation in Practice,,REG
+2026,REG,SEA,10,00-0038764,LB,Patrick O'Connell,Patrick,O'Connell,,,,Toe,,Full Participation in Practice,,REG
+2026,REG,SEA,10,00-0034342,G,Quenton Nelson,Quenton,Nelson,Knee,,Out,Knee,,Did Not Participate In Practice,,REG
+2026,REG,SEA,10,00-0034350,LB,Uchenna Nwosu,Anon,Nwosu,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,SEA,10,00-0032387,DT,Jarran Reed,Jarran,Reed,,,,Not injury related - personal matter,,Full Participation in Practice,,REG
+2026,REG,SEA,10,00-0040061,LB,Connor O'Toole,Connor,O'Toole,,,,Foot,,Full Participation in Practice,,REG
+2026,REG,SEA,10,00-0039047,LB,Derick Hall,Derick,Hall,,,,Back,,Did Not Participate In Practice,,REG
+2026,REG,SF,10,00-0040152,CB,Upton Stout,Upton,Stout,Shoulder,Neck,Questionable,Shoulder,Neck,Limited Participation in Practice,,REG
+2026,REG,SF,10,00-0034391,S,Siran Neal,Siran,Neal,,,,Knee,Foot,Full Participation in Practice,,REG
+2026,REG,SF,10,00-0027857,T,Trent Williams,Trenton,Williams,Shoulder,,Questionable,Shoulder,,Did Not Participate In Practice,,REG
+2026,REG,SF,10,00-0039345,CB,Renardo Green,Renardo,Green,Back,,Questionable,Back,,Limited Participation in Practice,,REG
+2026,REG,SF,10,00-0036563,CB,Deommodore Lenoir,Deommodore,Lenoir,Foot,,Questionable,Foot,,Limited Participation in Practice,,REG
+2026,REG,SF,10,00-0036871,CB,Nate Hobbs,Nate,Hobbs,Groin,,Questionable,Groin,,Full Participation in Practice,,REG
+2026,REG,SF,10,00-0034982,LB,Dre Greenlaw,Keaundre,Greenlaw,Knee,,Questionable,Knee,,Limited Participation in Practice,,REG
+2026,REG,SF,10,00-0040711,DT,C.J. West,Chaddrian,West,Knee,,Questionable,Knee,,Full Participation in Practice,,REG
+2026,REG,TEN,10,00-0040201,CB,Marcus Harris,Marcus,Harris,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,TEN,10,00-0035672,LB,Cody Barton,Cody,Barton,Concussion,,Out,Concussion,,Did Not Participate In Practice,,REG
+2026,REG,TEN,10,00-0040141,S,Kevin Winston Jr.,Kevin,Winston,,,,Shoulder,,Full Participation in Practice,,REG
+2026,REG,TEN,10,00-0039034,G,Peter Skoronski,Peter,Skoronski,Hamstring,,Out,Hamstring,,Did Not Participate In Practice,,REG
+2026,REG,TEN,10,00-0039731,T,JC Latham,JC,Latham,,,,Finger,,Full Participation in Practice,,REG
+2026,REG,TEN,10,00-0038407,CB,Jaylon Jones,Jaylon,Jones,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,TEN,10,00-0034805,DE,John Franklin-Myers,John,Franklin-Myers,,,,Back,,Full Participation in Practice,,REG
+2026,REG,TEN,10,00-0041479,LB,Anthony Hill Jr.,Anthony,Hill,Neck,,Out,Neck,,Did Not Participate In Practice,,REG
+2026,REG,WAS,10,00-0035409,DT,Shy Tuttle,Shyheim,Tuttle,,,,Shoulder,,Full Participation in Practice,,REG
+2026,REG,WAS,10,00-0033082,C,Lucas Patrick,Lucas,Patrick,Concussion,,Out,Concussion,,Did Not Participate In Practice,,REG
+2026,REG,WAS,10,00-0041108,C,Matt Gulbin,Matt,Gulbin,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,WAS,10,00-0036375,CB,Amik Robertson,Amik,Robertson,,,,Ankle,,Limited Participation in Practice,,REG
+2026,REG,ARI,11,00-0035258,C,Hjalte Froholdt,Hjalte,Froholdt,,,,Concussion,,Full Participation in Practice,,REG
+2026,REG,ARI,11,00-0035144,LB,Mack Wilson,Lyndell,Wilson,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,ARI,11,00-0032954,G,Isaac Seumalo,Isaac,Seumalo,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,ARI,11,00-0036568,DT,Roy Lopez,Roy,Lopez,,,,Toe,Ankle,Full Participation in Practice,,REG
+2026,REG,ARI,11,00-0034381,LB,Josh Sweat,Josh,Sweat,,,,Not injury related - resting player,Shoulder,Full Participation in Practice,,REG
+2026,REG,ARI,11,00-0033890,S,Budda Baker,Bishard,Baker,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,ARI,11,00-0039854,DT,Darius Robinson,Darius,Robinson,,,,Wrist,,Full Participation in Practice,,REG
+2026,REG,ARI,11,00-0037804,DT,Zachary Carter,Zachary,Carter,Knee,,Out,Knee,,Full Participation in Practice,,REG
+2026,REG,ARI,11,00-0041113,T,Jayden Williams,Jayden,Williams,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,ARI,11,00-0038571,G,Jon Gaines II,Jon,Gaines,Ankle,,Out,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,ARI,11,00-0039807,CB,Max Melton,Malachi,Melton,,,,Knee,Hand,Full Participation in Practice,,REG
+2026,REG,ARI,11,00-0040706,DT,Walter Nolen,Walter,Nolen,,,,Illness,,Full Participation in Practice,,REG
+2026,REG,BAL,11,00-0036302,S,Jaylinn Hawkins,Jaylinn,Hawkins,Knee,,Out,Knee,,Did Not Participate In Practice,,REG
+2026,REG,BAL,11,00-0026190,DT,Calais Campbell,Calais,Campbell,,,,Not injury related - resting player,,Did Not Participate In Practice,,REG
+2026,REG,BAL,11,00-0033281,CB,Marlon Humphrey,Marlon,Humphrey,Not injury related - personal matter,,Out,Not injury related - personal matter,,Did Not Participate In Practice,,REG
+2026,REG,BAL,11,00-0040722,LB,Mike Green,Michael,Green,,,,Biceps,,Full Participation in Practice,,REG
+2026,REG,BAL,11,00-0032965,T,Ronnie Stanley,Ronnie,Stanley,,,,Not injury related - resting player,Toe,Did Not Participate In Practice,,REG
+2026,REG,BAL,11,00-0036130,DT,Nnamdi Madubuike,Justin,Madubuike,Hamstring,,Out,Hamstring,,Did Not Participate In Practice,,REG
+2026,REG,BAL,11,00-0036369,G,John Simpson,John,Simpson,,,,Shoulder,,Limited Participation in Practice,,REG
+2026,REG,BAL,11,00-0040866,G,Olaivavega Ioane,Olaivavega,Ioane,,,,Knee,Shoulder,Full Participation in Practice,,REG
+2026,REG,BUF,11,00-0037254,LB,Terrel Bernard,Terrel,Bernard,,,,Not injury related - resting player,,Did Not Participate In Practice,,REG
+2026,REG,BUF,11,00-0035679,C,Connor McGovern,Connor,McGovern,,,,Neck,,Full Participation in Practice,,REG
+2026,REG,BUF,11,00-0036888,S,Damar Hamlin,Damar,Hamlin,Toe,,Questionable,Toe,,Limited Participation in Practice,,REG
+2026,REG,BUF,11,00-0037034,CB,Dee Alford,DeAundre,Alford,,,,Concussion,,Full Participation in Practice,,REG
+2026,REG,BUF,11,00-0038548,G,O'Cyrus Torrence,O'Cyrus,Torrence,,,,Not injury related - personal matter,,Full Participation in Practice,,REG
+2026,REG,BUF,11,00-0035632,S,Amani Hooker,Amani,Hooker,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,BUF,11,00-0038557,LB,Dorian Williams,Dorian,Williams,Calf,,Out,Calf,,Did Not Participate In Practice,,REG
+2026,REG,BUF,11,00-0037288,CB,Christian Benford,Christian,Benford,Groin,,Out,Groin,,Did Not Participate In Practice,,REG
+2026,REG,BUF,11,00-0039872,S,Cole Bishop,Cole,Bishop,,,,Shoulder,,Full Participation in Practice,,REG
+2026,REG,BUF,11,00-0040724,DE,T.J. Sanders,Tanaeri,Sanders,Shoulder,,Questionable,Shoulder,,Limited Participation in Practice,,REG
+2026,REG,CAR,11,00-0036305,LB,Trevis Gipson,Trevis,Gipson,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,CAR,11,00-0036968,G,Brady Christensen,Brady,Christensen,Hamstring,,Questionable,Hamstring,,Full Participation in Practice,,REG
+2026,REG,CAR,11,00-0035277,CB,Michael Jackson,Michael,Jackson,Groin,,Questionable,Groin,,Full Participation in Practice,,REG
+2026,REG,CAR,11,00-0036356,S,Isaiah Simmons,Isaiah,Simmons,Knee,,Out,Knee,,Did Not Participate In Practice,,REG
+2026,REG,CAR,11,00-0035687,LB,Bobby Okereke,Robert,Okereke,Foot,,Out,Foot,,Did Not Participate In Practice,,REG
+2026,REG,CAR,11,00-0041063,CB,Will Lee III,Will,Lee,,,,Hamstring,,Full Participation in Practice,,REG
+2026,REG,CAR,11,00-0041119,LB,Jackson Kuwatch,Jackson,Kuwatch,,,,Shoulder,,Full Participation in Practice,,REG
+2026,REG,CHI,11,00-0035643,DT,Jeffery Simmons,Jeffery,Simmons,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,CHI,11,00-0038111,CB,Kyler Gordon,Kyler,Gordon,Shoulder,,Out,Shoulder,,Did Not Participate In Practice,,REG
+2026,REG,CHI,11,00-0041060,CB,Malik Muhammad,Malik,Muhammad,,,,Toe,,Full Participation in Practice,,REG
+2026,REG,CIN,11,00-0034754,LB,Oren Burks,Oren,Burks,Groin,,Out,Groin,,Did Not Participate In Practice,,REG
+2026,REG,CIN,11,00-0040140,G,Dylan Fairchild,Dylan,Fairchild,Oblique,,Questionable,Oblique,,Full Participation in Practice,,REG
+2026,REG,CIN,11,00-0037743,CB,Daxton Hill,Daxton,Hill,Illness,,Questionable,Illness,,Did Not Participate In Practice,,REG
+2026,REG,CIN,11,00-0034446,CB,Jalen Davis,Jalen,Davis,Hamstring,,Doubtful,Hamstring,,Full Participation in Practice,,REG
+2026,REG,CIN,11,00-0035683,DT,Dexter Lawrence,Dexter,Lawrence,,,,Not injury related - resting player,,Did Not Participate In Practice,,REG
+2026,REG,CIN,11,00-0040015,T,Myles Hinton,Myles,Hinton,,,,Illness,,Full Participation in Practice,,REG
+2026,REG,CIN,11,00-0036231,S,Kyle Dugger,Kyle,Dugger,Quadricep,,Questionable,Quadricep,,Full Participation in Practice,,REG
+2026,REG,CIN,11,00-0039313,LB,Swayze Bozeman,Swayze,Bozeman,Forearm,,Questionable,Forearm,,Full Participation in Practice,,REG
+2026,REG,CIN,11,00-0034800,DT,B.J. Hill,Bobby,Hill,,,,Not injury related - resting player,,Did Not Participate In Practice,,REG
+2026,REG,CIN,11,00-0039632,S,PJ Jules,PJ,Jules,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,CIN,11,00-0033523,DT,Jonathan Allen,Jonathan,Allen,,,,Not injury related - resting player,,Limited Participation in Practice,,REG
+2026,REG,CIN,11,00-0035702,G,Dalton Risner,Dalton,Risner,Knee,Knee,Out,Knee,Knee,Did Not Participate In Practice,,REG
+2026,REG,CIN,11,00-0041098,G,Brian Parker II,Brian,Parker,Knee,,Questionable,Knee,,Full Participation in Practice,,REG
+2026,REG,DAL,11,00-0040007,G,Tyler Booker,Tyler,Booker,Ankle,,Out,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,DAL,11,00-0037578,S,Juanyeh Thomas,Juanyeh,Thomas,,,,Hamstring,,Full Participation in Practice,,REG
+2026,REG,DAL,11,00-0040872,LB,Jaishawn Barham,Jaishawn,Barham,Hip,Groin,Questionable,Hip,Groin,Did Not Participate In Practice,,REG
+2026,REG,DAL,11,00-0035705,S,Jalen Thompson,Jalen,Thompson,Hamstring,,Questionable,Hamstring,,Full Participation in Practice,,REG
+2026,REG,DAL,11,00-0037270,DE,Otito Ogbonnia,Otito,Ogbonnia,,,,Finger,,Full Participation in Practice,,REG
+2026,REG,DAL,11,00-0040725,LB,Donovan Ezeiruaku,Donovan,Ezeiruaku,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,DAL,11,00-0037275,CB,DaRon Bland,DaRon,Bland,Ankle,,Out,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,DAL,11,00-0040875,CB,Devin Moore,Devin,Moore,Hip,,Questionable,Hip,,Full Participation in Practice,,REG
+2026,REG,DAL,11,00-0039167,CB,Joey Porter Jr.,Joey,Porter,,,,Ankle,Foot,Full Participation in Practice,,REG
+2026,REG,DAL,11,00-0027940,LB,Von Miller,Vonnie,Miller,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,DAL,11,00-0040008,CB,Shavon Revel Jr.,Shavon,Revel,,,,Illness,,Full Participation in Practice,,REG
+2026,REG,DAL,11,00-0037310,LB,James Houston,James,Houston,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,DAL,11,00-0035227,S,P.J. Locke,James,Locke,Concussion,,Out,Concussion,,Did Not Participate In Practice,,REG
+2026,REG,DAL,11,00-0033877,S,Malik Hooker,Malik,Hooker,,,,Groin,,Full Participation in Practice,,REG
+2026,REG,DEN,11,00-0038552,CB,Riley Moss,Riley,Moss,,,,Concussion,,Full Participation in Practice,,REG
+2026,REG,DEN,11,00-0039371,CB,Kris Abrams-Draine,Kris,Abrams-Draine,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,DEN,11,00-0036564,S,Talanoa Hufanga,Talanoa,Hufanga,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,DEN,11,00-0035248,DE,Zach Allen,Zachary,Allen,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,DEN,11,00-0036221,S,Brandon Jones,Brandon,Jones,Hamstring,,Questionable,Hamstring,,Limited Participation in Practice,,REG
+2026,REG,DET,11,00-0040193,G,Miles Frazier,Miles,Frazier,,,,Not injury related - personal matter,,Did Not Participate In Practice,,REG
+2026,REG,DET,11,00-0034384,CB,D.J. Reed,Dennis,Reed,Hip,,Questionable,Hip,,Limited Participation in Practice,,REG
+2026,REG,DET,11,00-0037297,C,Cade Mays,Cade,Mays,Ankle,,Out,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,DET,11,00-0037667,S,Kerby Joseph,Kerby,Joseph,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,DET,11,00-0036124,CB,Khalil Dorsey,Khalil,Dorsey,Ankle,,Questionable,Ankle,,Limited Participation in Practice,,REG
+2026,REG,DET,11,00-0038940,DE,Tyler Lacy,Tyler,Lacy,Shoulder,,Questionable,Shoulder,,Limited Participation in Practice,,REG
+2026,REG,DET,11,00-0039862,CB,Ennis Rakestraw Jr.,Ennis,Rakestraw,Shoulder,,Questionable,Shoulder,,Limited Participation in Practice,,REG
+2026,REG,DET,11,00-0035895,LB,Joe Bachie,Joe,Bachie,Knee,,Questionable,Knee,,Limited Participation in Practice,,REG
+2026,REG,HOU,11,00-0031565,DE,Danielle Hunter,Danielle,Hunter,Hamstring,,Out,Hamstring,,Did Not Participate In Practice,,REG
+2026,REG,HOU,11,00-0034399,G,Wyatt Teller,William,Teller,Back,,Questionable,Back,,Full Participation in Practice,,REG
+2026,REG,HOU,11,00-0035166,LB,Azeez Al-Shaair,Azeez,Al-Shaair,,,,Groin,,Did Not Participate In Practice,,REG
+2026,REG,HOU,11,00-0037130,S,Reed Blankenship,Reed,Blankenship,,,,Hand,,Full Participation in Practice,,REG
+2026,REG,HOU,11,00-0037633,LB,Jacob Hummel,Jacob,Hummel,Groin,,Questionable,Groin,,Full Participation in Practice,,REG
+2026,REG,HOU,11,00-0039343,CB,Kamari Lassiter,Kamari,Lassiter,,,,Wrist,,Full Participation in Practice,,REG
+2026,REG,HOU,11,00-0039857,T,Blake Fisher,Blake,Fisher,,,,Thumb,,Full Participation in Practice,,REG
+2026,REG,HOU,11,00-0040149,CB,Jaylin Smith,Jaylin,Smith,Hamstring,,Questionable,Hamstring,,Full Participation in Practice,,REG
+2026,REG,HOU,11,00-0041532,G,Keylan Rutledge,Keylan,Rutledge,,,,Shoulder,,Full Participation in Practice,,REG
+2026,REG,HOU,11,00-0041559,G,Febechi Nwaiwu,Febechi,Nwaiwu,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,IND,11,00-0037190,CB,Sauce Gardner,Ahmad,Gardner,Calf,,Questionable,Calf,,Did Not Participate In Practice,,REG
+2026,REG,IND,11,00-0036195,T,Charlie Heck,Charlie,Heck,,,,Not injury related - personal matter,,Did Not Participate In Practice,,REG
+2026,REG,IND,11,00-0040163,T,Jalen Travis,Jalen,Travis,Knee,,Out,Knee,,Did Not Participate In Practice,,REG
+2026,REG,IND,11,00-0037757,T,Bernhard Raimann,Bernhard,Raimann,Concussion,,Out,Concussion,,Did Not Participate In Practice,,REG
+2026,REG,IND,11,00-0039377,LB,Jaylon Carlies,Jaylon,Carlies,,,,Neck,,Did Not Participate In Practice,,REG
+2026,REG,IND,11,00-0034573,CB,Charvarius Ward,Charvarius,Ward,Knee,,Out,Knee,,Did Not Participate In Practice,,REG
+2026,REG,IND,11,00-0035674,DT,Jerry Tillery,Jerry,Tillery,Calf,,Out,Calf,,Did Not Participate In Practice,,REG
+2026,REG,IND,11,00-0039578,G,Dalton Tucker,Dalton,Tucker,,,,Shoulder,,Full Participation in Practice,,REG
+2026,REG,JAX,11,00-0032164,DT,Arik Armstead,Arik,Armstead,,,,Not injury related - personal matter,,Full Participation in Practice,,REG
+2026,REG,JAX,11,00-0034657,DT,Matt Dickerson,Matthew,Dickerson,Neck,,Questionable,Neck,,Limited Participation in Practice,,REG
+2026,REG,JAX,11,00-0040329,DE,BJ Green II,BJ,Green,Forearm,,Out,Forearm,,Full Participation in Practice,,REG
+2026,REG,JAX,11,00-0040227,C,Jonah Monheim,Jonah,Monheim,,,,Ankle,,Limited Participation in Practice,,REG
+2026,REG,JAX,11,00-0036655,T,Cole Van Lanen,Cole,Van Lanen,,,,Ankle,,Limited Participation in Practice,,REG
+2026,REG,JAX,11,00-0038596,S,Antonio Johnson,Antonio,Johnson,,,,Ankle,,Limited Participation in Practice,,REG
+2026,REG,JAX,11,00-0036985,C,Robert Hainsey,Robert,Hainsey,Knee,,Out,Knee,,Did Not Participate In Practice,,REG
+2026,REG,JAX,11,00-0037235,DE,Travon Walker,Yury,Walker,,,,Rib,,Full Participation in Practice,,REG
+2026,REG,JAX,11,00-0040342,DE,Danny Striggow,Danny,Striggow,Concussion,,Questionable,Concussion,,Limited Participation in Practice,,REG
+2026,REG,JAX,11,00-0040209,LB,Jalen McLeod,Jalen,McLeod,,,,Groin,,Limited Participation in Practice,,REG
+2026,REG,KC,11,00-0036660,G,Trey Smith,Henry,Smith,Concussion,,Out,Concussion,,Did Not Participate In Practice,,REG
+2026,REG,KC,11,00-0036557,T,Jaylon Moore,Jaylon,Moore,Ankle,,Out,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,KC,11,00-0040748,DT,Omarr Norman-Lott,Omarr,Norman-Lott,Knee,,Questionable,Knee,,Limited Participation in Practice,,REG
+2026,REG,KC,11,00-0041497,CB,Jadon Canady,Jadon,Canady,,,,Thumb,,Full Participation in Practice,,REG
+2026,REG,KC,11,00-0036621,LB,Nick Bolton,Nicholas,Bolton,,,,Shin,,Full Participation in Practice,,REG
+2026,REG,KC,11,00-0041543,CB,Mansoor Delane,Mansoor,Delane,,,,Shoulder,,Full Participation in Practice,,REG
+2026,REG,KC,11,00-0041545,DT,Peter Woods,Peter,Woods,Neck,,Questionable,Neck,,Limited Participation in Practice,,REG
+2026,REG,KC,11,00-0040072,LB,Jeffrey Bassa,Jeffrey,Bassa,,,,Hand,,Full Participation in Practice,,REG
+2026,REG,KC,11,00-0036380,S,Alohi Gilman,Alohi,Gilman,,,,Quadricep,,Full Participation in Practice,,REG
+2026,REG,LAC,11,00-0031040,LB,Khalil Mack,Khalil,Mack,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,LAC,11,00-0040065,CB,Isas Waxter,Isas,Waxter,Ankle,,Questionable,Ankle,,Limited Participation in Practice,,REG
+2026,REG,LAC,11,00-0038553,LB,Daiyan Henley,Daiyan,Henley,Knee,,Out,Knee,,Did Not Participate In Practice,,REG
+2026,REG,LAC,11,00-0032146,LB,Bud Dupree,Alvin,Dupree,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,LAC,11,00-0033546,DT,Dalvin Tomlinson,Dalvin,Tomlinson,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,LAC,11,00-0039835,DE,Justin Eboigbe,Justin,Eboigbe,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,LAC,11,00-0039366,CB,Tarheeb Still,Tarheeb,Still,Ankle,,Questionable,Ankle,,Limited Participation in Practice,,REG
+2026,REG,LAC,11,00-0041381,CB,Rodney Shelley,Rodney,Shelley,Ankle,,Out,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,LAC,11,00-0034356,CB,Donte Jackson,Donte,Jackson,,,,Groin,,Full Participation in Practice,,REG
+2026,REG,LAC,11,00-0038414,S,Kendall Williamson,Kendall,Williamson,Calf,,Out,Calf,,Did Not Participate In Practice,,REG
+2026,REG,LAC,11,00-0035688,T,Trey Pipkins,Trey,Pipkins,Knee,,Questionable,Knee,,Full Participation in Practice,,REG
+2026,REG,LV,11,00-0037262,DT,Thomas Booker,Earl,Booker,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,LV,11,00-0034275,DT,Folorunso Fatukasi,Folorunso,Fatukasi,Toe,,Questionable,Toe,,Full Participation in Practice,,REG
+2026,REG,LV,11,00-0040871,C,Trey Zuhn III,Trey,Zuhn,,,,Illness,,Full Participation in Practice,,REG
+2026,REG,LV,11,00-0040169,DT,Tonka Hemingway,Terrell,Hemingway,Stinger,,Out,Stinger,,Did Not Participate In Practice,,REG
+2026,REG,MIA,11,00-0039383,CB,Jaylin Simpson,Jaylin,Simpson,Knee,,Doubtful,Knee,,Limited Participation in Practice,,REG
+2026,REG,MIA,11,00-0039390,CB,Marcellas Dial Jr.,Marcellas,Dial,Toe,,Questionable,Toe,,Full Participation in Practice,,REG
+2026,REG,MIA,11,00-0037549,CB,Darrell Baker Jr.,Darrell,Baker,Knee,,Questionable,Knee,,Full Participation in Practice,,REG
+2026,REG,MIA,11,00-0036171,C,Aaron Brewer,Aaron,Brewer,Concussion,,Questionable,Concussion,,Full Participation in Practice,,REG
+2026,REG,MIA,11,00-0039156,CB,Julius Brents,Julius,Brents,,,,Neck,,Full Participation in Practice,,REG
+2026,REG,MIA,11,00-0040182,S,Dante Trader Jr.,Dante,Trader,Shoulder,Groin,Doubtful,Shoulder,Groin,Did Not Participate In Practice,,REG
+2026,REG,MIA,11,00-0039485,C,Andrew Meyer,Andrew,Meyer,,,,Neck,,Full Participation in Practice,,REG
+2026,REG,MIN,11,00-0038578,S,Jay Ward,Jay,Ward,Knee,,Questionable,Knee,,Limited Participation in Practice,,REG
+2026,REG,MIN,11,00-0029606,S,Harrison Smith,Harrison,Smith,,,,Not injury related - resting player,,Limited Participation in Practice,,REG
+2026,REG,MIN,11,00-0036222,CB,Isaiah Rodgers,Isaiah,Rodgers,Quadricep,,Questionable,Quadricep,,Limited Participation in Practice,,REG
+2026,REG,MIN,11,00-0035272,LB,Andrew Van Ginkel,Andrew,Van Ginkel,,,,Quadricep,,Full Participation in Practice,,REG
+2026,REG,MIN,11,00-0036616,T,Christian Darrisaw,Christian,Darrisaw,,,,Not injury related - resting player,,Did Not Participate In Practice,,REG
+2026,REG,MIN,11,00-0031360,LB,Kyle Van Noy,Kyle,Van Noy,,,,Calf,,Full Participation in Practice,,REG
+2026,REG,MIN,11,00-0035276,LB,Blake Cashman,Blake,Cashman,,,,Concussion,,Full Participation in Practice,,REG
+2026,REG,MIN,11,00-0040173,DT,Tyrion Ingram-Dawkins,Tyrion,Ingram-Dawkins,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,NO,11,00-0038601,T,Asim Richards,Asim,Richards,Knee,,Out,Knee,,Did Not Participate In Practice,,REG
+2026,REG,NO,11,00-0035242,C,Erik McCoy,Erik,McCoy,Biceps,,Out,Biceps,,Did Not Participate In Practice,,REG
+2026,REG,NO,11,00-0034361,S,Justin Reid,Justin,Reid,Not injury related - personal matter,,Out,Not injury related - personal matter,,Did Not Participate In Practice,,REG
+2026,REG,NO,11,00-0037250,CB,Martin Emerson,Martin,Emerson,Concussion,,Out,Concussion,,Did Not Participate In Practice,,REG
+2026,REG,NO,11,00-0039357,CB,Decamerion Richardson,Decamerion,Richardson,Thigh,,Questionable,Thigh,,Limited Participation in Practice,,REG
+2026,REG,NO,11,00-0036927,LB,Pete Werner,Pete,Werner,Hamstring,,Questionable,Hamstring,,Did Not Participate In Practice,,REG
+2026,REG,NO,11,00-0039339,T,Taliese Fuaga,Taliese,Fuaga,Knee,,Out,Knee,,Did Not Participate In Practice,,REG
+2026,REG,NO,11,00-0039622,LB,Isaiah Stalbird,Isaiah,Stalbird,,,,Not injury related - personal matter,,Did Not Participate In Practice,,REG
+2026,REG,NYG,11,00-0039000,CB,Deonte Banks,Deonte,Banks,,,,Shoulder,,Full Participation in Practice,,REG
+2026,REG,NYG,11,00-0036280,LB,Malik Harrison,Malik,Harrison,,,,Groin,,Full Participation in Practice,,REG
+2026,REG,NYG,11,00-0038986,CB,Nic Jones,Nic,Jones,,,,Knee,,Limited Participation in Practice,,REG
+2026,REG,NYG,11,00-0036502,S,Jason Pinnock,Jason,Pinnock,,,,Hip,,Full Participation in Practice,,REG
+2026,REG,NYG,11,00-0034248,S,Elijah Campbell,Elijah,Campbell,,,,Knee,,Limited Participation in Practice,,REG
+2026,REG,NYJ,11,00-0039347,LB,Trevin Wallace,Trevin,Wallace,Groin,,Questionable,Groin,,Full Participation in Practice,,REG
+2026,REG,NYJ,11,00-0033051,DT,David Onyemata,Ebuka,Onyemata,Abdomen,,Out,Abdomen,,Limited Participation in Practice,,REG
+2026,REG,NYJ,11,00-0036902,DE,Joseph Ossai,Joseph,Ossai,Foot,Ankle,Questionable,Foot,Ankle,Full Participation in Practice,,REG
+2026,REG,NYJ,11,00-0037255,G,Dylan Parham,Dylan,Parham,Knee,,Questionable,Knee,,Full Participation in Practice,,REG
+2026,REG,NYJ,11,00-0034782,DT,Harrison Phillips,Harrison,Phillips,Ankle,,Questionable,Ankle,,Limited Participation in Practice,,REG
+2026,REG,PHI,11,00-0036224,LB,Jonathan Greenard,Jonathan,Greenard,,,,Not injury related - resting player,Ankle,Did Not Participate In Practice,,REG
+2026,REG,PHI,11,00-0039740,LB,Jalyx Hunt,Jalyx,Hunt,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,PHI,11,00-0040708,LB,Jihaad Campbell,Jihaad,Campbell,,,,Hamstring,Quadricep,Full Participation in Practice,,REG
+2026,REG,PHI,11,00-0032580,CB,Jonathan Jones,Jonathan,Jones,,,,Hamstring,,Full Participation in Practice,,REG
+2026,REG,PHI,11,00-0040749,S,Andrew Mukuba,Andrew,Mukuba,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,PHI,11,00-0036501,CB,Michael Carter II,Michael,Carter,,,,Abdomen,,Full Participation in Practice,,REG
+2026,REG,PHI,11,00-0040013,LB,Smael Mondon Jr.,Smael,Mondon,Ankle,,Doubtful,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,PHI,11,00-0039013,LB,Nolan Smith,Nolan,Smith,,,,Illness,,Full Participation in Practice,,REG
+2026,REG,PHI,11,00-0036418,LB,Zack Baun,Zack,Baun,Back,,Out,Back,,Did Not Participate In Practice,,REG
+2026,REG,PIT,11,00-0038577,LB,Nick Herbig,Nick,Herbig,Hip,Ribs,Questionable,Hip,Ribs,Did Not Participate In Practice,,REG
+2026,REG,PIT,11,00-0033055,CB,Jalen Ramsey,Jalen,Ramsey,,,,Not injury related - personal matter,,Full Participation in Practice,,REG
+2026,REG,PIT,11,00-0036323,LB,Patrick Queen,Patrick,Queen,Hand,,Questionable,Hand,,Full Participation in Practice,,REG
+2026,REG,PIT,11,00-0034277,S,DeShon Elliott,Armentae,Elliott,Knee,,Questionable,Knee,,Full Participation in Practice,,REG
+2026,REG,PIT,11,00-0033886,LB,T.J. Watt,Trent,Watt,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,PIT,11,00-0027969,DT,Cameron Heyward,Cameron,Heyward,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,PIT,11,00-0041396,G,Gennings Dunker,Gennings,Dunker,Knee,,Questionable,Knee,,Full Participation in Practice,,REG
+2026,REG,SF,11,00-0027857,T,Trent Williams,Trenton,Williams,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,SF,11,00-0040660,DE,Mykel Williams,Mykel,Williams,,,,Hand,Ankle,Full Participation in Practice,,REG
+2026,REG,SF,11,00-0034391,S,Siran Neal,Siran,Neal,,,,Knee,Foot,Full Participation in Practice,,REG
+2026,REG,SF,11,00-0035413,LB,Luke Gifford,Luke,Gifford,Chest,,Questionable,Chest,,Limited Participation in Practice,,REG
+2026,REG,SF,11,00-0036341,DE,Khalid Kareem,Khalid,Kareem,Ankle,,Questionable,Ankle,,Limited Participation in Practice,,REG
+2026,REG,SF,11,00-0036871,CB,Nate Hobbs,Nate,Hobbs,Groin,,Questionable,Groin,,Full Participation in Practice,,REG
+2026,REG,SF,11,00-0038554,S,Ji'Ayir Brown,Ji'Ayir,Brown,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,SF,11,00-0039345,CB,Renardo Green,Renardo,Green,,,,Back,,Full Participation in Practice,,REG
+2026,REG,SF,11,00-0040152,CB,Upton Stout,Upton,Stout,Shoulder,Neck,Questionable,Shoulder,Neck,Limited Participation in Practice,,REG
+2026,REG,SF,11,00-0034982,LB,Dre Greenlaw,Keaundre,Greenlaw,Neck,Not injury related - resting player,Questionable,Neck,,Limited Participation in Practice,,REG
+2026,REG,SF,11,00-0040711,DT,C.J. West,Chaddrian,West,Knee,,Questionable,Knee,,Full Participation in Practice,,REG
+2026,REG,TB,11,00-0032889,DT,A'Shawn Robinson,A'Shawn,Robinson,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,TB,11,00-0036406,T,Tristan Wirfs,Tristan,Wirfs,,,,Toe,,Full Participation in Practice,,REG
+2026,REG,TB,11,00-0036411,S,Antoine Winfield Jr.,Antoine,Winfield,Ankle,,Out,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,TB,11,00-0039051,CB,Josh Hayes,Josh,Hayes,Knee,,Out,Knee,,Full Participation in Practice,,REG
+2026,REG,TB,11,00-0039068,LB,Yaya Diaby,Yaya,Diaby,Knee,,Questionable,Knee,,Full Participation in Practice,,REG
+2026,REG,TEN,11,00-0034805,DE,John Franklin-Myers,John,Franklin-Myers,,,,Back,,Full Participation in Practice,,REG
+2026,REG,TEN,11,00-0040881,G,Fernando Carmona,Fernando,Carmona,Ankle,,Out,Ankle,,Full Participation in Practice,,REG
+2026,REG,TEN,11,00-0040020,CB,Micah Robinson,Micah,Robinson,Hip,,Questionable,Hip,,Full Participation in Practice,,REG
+2026,REG,TEN,11,00-0040141,S,Kevin Winston Jr.,Kevin,Winston,,,,Shoulder,,Full Participation in Practice,,REG
+2026,REG,TEN,11,00-0037155,S,Tony Adams,Tony,Adams,Concussion,,Questionable,Concussion,,Full Participation in Practice,,REG
+2026,REG,TEN,11,00-0041479,LB,Anthony Hill Jr.,Anthony,Hill,Neck,,Questionable,Neck,,Full Participation in Practice,,REG
+2026,REG,TEN,11,00-0035672,LB,Cody Barton,Cody,Barton,,,,Concussion,,Full Participation in Practice,,REG
+2026,REG,WAS,11,00-0033082,C,Lucas Patrick,Lucas,Patrick,Concussion,,Questionable,Concussion,,Full Participation in Practice,,REG
+2026,REG,WAS,11,00-0033831,T,Andrew Wylie,Andrew,Wylie,,,,Hip,,Full Participation in Practice,,REG
+2026,REG,WAS,11,00-0033947,DE,Deatrich Wise,Deatrich,Wise,,,,Not injury related - resting player,,Limited Participation in Practice,,REG
+2026,REG,WAS,11,00-0035149,G,Nick Allegretti,Nick,Allegretti,,,,Chest,,Full Participation in Practice,,REG
+2026,REG,WAS,11,00-0036375,CB,Amik Robertson,Amik,Robertson,Ankle,,Questionable,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,WAS,11,00-0039149,S,Quan Martin,Jartavius,Martin,,,,Shoulder,,Full Participation in Practice,,REG
+2026,REG,WAS,11,00-0039681,S,Tyler Owens,Tyler,Owens,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,ARI,12,00-0032954,G,Isaac Seumalo,Isaac,Seumalo,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,ARI,12,00-0033890,S,Budda Baker,Bishard,Baker,,,,Not injury related - resting player,Elbow,Full Participation in Practice,,REG
+2026,REG,ARI,12,00-0038571,G,Jon Gaines II,Jon,Gaines,Ankle,,Out,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,ARI,12,00-0041093,LB,Karson Sharar,Karson,Sharar,Groin,,Questionable,Groin,,Limited Participation in Practice,,REG
+2026,REG,ARI,12,00-0035258,C,Hjalte Froholdt,Hjalte,Froholdt,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,ARI,12,00-0034381,LB,Josh Sweat,Josh,Sweat,,,,Not injury related - resting player,Shoulder,Full Participation in Practice,,REG
+2026,REG,ARI,12,00-0037804,DT,Zachary Carter,Zachary,Carter,Knee,,Out,Knee,,Full Participation in Practice,,REG
+2026,REG,ARI,12,00-0035144,LB,Mack Wilson,Lyndell,Wilson,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,ARI,12,00-0040645,LB,Cody Simon,Cody,Simon,Calf,,Questionable,Calf,,Limited Participation in Practice,,REG
+2026,REG,ATL,12,00-0040156,CB,Billy Bowman Jr.,Billy,Bowman,Hamstring,,Out,Hamstring,,Did Not Participate In Practice,,REG
+2026,REG,ATL,12,00-0039048,G,Matthew Bergeron,Matthew,Bergeron,Back,,Out,Back,,Did Not Participate In Practice,,REG
+2026,REG,ATL,12,00-0035237,T,Jawaan Taylor,Jawaan,Taylor,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,ATL,12,00-0037815,DE,Cameron Thomas,Cameron,Thomas,,,,Groin,,Full Participation in Practice,,REG
+2026,REG,ATL,12,00-0031576,DE,Za'Darius Smith,Za'Darius,Smith,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,ATL,12,00-0038628,S,DeMarcco Hellams,DeMarcco,Hellams,Foot,,Out,Foot,,Did Not Participate In Practice,,REG
+2026,REG,ATL,12,00-0041066,LB,Kendal Daniels,Kendal,Daniels,,,,Achilles,,Full Participation in Practice,,REG
+2026,REG,ATL,12,00-0040578,DE,James Pearce Jr.,James,Pearce,,,,Back,,Full Participation in Practice,,REG
+2026,REG,ATL,12,00-0031279,T,Jake Matthews,Jacob,Matthews,,,,Not injury related - resting player,,Limited Participation in Practice,,REG
+2026,REG,BAL,12,00-0040722,LB,Mike Green,Michael,Green,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,BAL,12,00-0026190,DT,Calais Campbell,Calais,Campbell,,,,Not injury related - resting player,Ribs,Did Not Participate In Practice,,REG
+2026,REG,BAL,12,00-0040076,DT,Aeneas Peebles,Aeneas,Peebles,,,,Elbow,,Full Participation in Practice,,REG
+2026,REG,BAL,12,00-0040866,G,Olaivavega Ioane,Olaivavega,Ioane,Hand,,Out,Hand,,Did Not Participate In Practice,,REG
+2026,REG,BAL,12,00-0036369,G,John Simpson,John,Simpson,,,,Groin,,Full Participation in Practice,,REG
+2026,REG,BAL,12,00-0036302,S,Jaylinn Hawkins,Jaylinn,Hawkins,Knee,,Out,Knee,,Limited Participation in Practice,,REG
+2026,REG,BAL,12,00-0033548,CB,Chidobe Awuzie,Chidobe,Awuzie,,,,Back,,Full Participation in Practice,,REG
+2026,REG,BAL,12,00-0036130,DT,Nnamdi Madubuike,Justin,Madubuike,Hamstring,,Out,Hamstring,,Did Not Participate In Practice,,REG
+2026,REG,BAL,12,00-0032965,T,Ronnie Stanley,Ronnie,Stanley,,,,Not injury related - resting player,Toe,Did Not Participate In Practice,,REG
+2026,REG,BUF,12,00-0038548,G,O'Cyrus Torrence,O'Cyrus,Torrence,Ankle,,Questionable,Ankle,,Limited Participation in Practice,,REG
+2026,REG,BUF,12,00-0039872,S,Cole Bishop,Cole,Bishop,,,,Shoulder,,Full Participation in Practice,,REG
+2026,REG,BUF,12,00-0035632,S,Amani Hooker,Amani,Hooker,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,BUF,12,00-0036888,S,Damar Hamlin,Damar,Hamlin,,,,Toe,Neck,Full Participation in Practice,,REG
+2026,REG,BUF,12,00-0036914,LB,Greg Rousseau,Gregory,Rousseau,,,,Back,,Full Participation in Practice,,REG
+2026,REG,BUF,12,00-0036976,T,Spencer Brown,Spencer,Brown,,,,Back,,Full Participation in Practice,,REG
+2026,REG,BUF,12,00-0037288,CB,Christian Benford,Christian,Benford,Groin,,Questionable,Groin,,Limited Participation in Practice,,REG
+2026,REG,BUF,12,00-0040724,DE,T.J. Sanders,Tanaeri,Sanders,Shoulder,,Questionable,Shoulder,,Limited Participation in Practice,,REG
+2026,REG,BUF,12,00-0035230,DE,Ed Oliver,Edward,Oliver,,,,Oblique,,Full Participation in Practice,,REG
+2026,REG,BUF,12,00-0038557,LB,Dorian Williams,Dorian,Williams,Calf,,Questionable,Calf,,Limited Participation in Practice,,REG
+2026,REG,BUF,12,00-0035679,C,Connor McGovern,Connor,McGovern,,,,Neck,,Full Participation in Practice,,REG
+2026,REG,CAR,12,00-0041119,LB,Jackson Kuwatch,Jackson,Kuwatch,,,,Illness,,Full Participation in Practice,,REG
+2026,REG,CAR,12,00-0036934,LB,Jaelan Phillips,Jaelan,Phillips,,,,Ankle,,Limited Participation in Practice,,REG
+2026,REG,CAR,12,00-0038791,LB,Thomas Incoom,Thomas,Incoom,Calf,,Questionable,Calf,,Full Participation in Practice,,REG
+2026,REG,CAR,12,00-0037007,LB,Patrick Jones II,Patrick,Jones,Ankle,,Out,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,CAR,12,00-0035687,LB,Bobby Okereke,Robert,Okereke,Foot,,Out,Foot,,Did Not Participate In Practice,,REG
+2026,REG,CHI,12,00-0037096,S,Elijah Hicks,Elijah,Hicks,Concussion,,Out,Concussion,,Did Not Participate In Practice,,REG
+2026,REG,CHI,12,00-0037271,LB,D'Marco Jackson,D'Marco,Jackson,Elbow,,Questionable,Elbow,,Full Participation in Practice,,REG
+2026,REG,CHI,12,00-0038111,CB,Kyler Gordon,Kyler,Gordon,Shoulder,,Out,Shoulder,,Did Not Participate In Practice,,REG
+2026,REG,CHI,12,00-0039071,CB,Tyrique Stevenson,Tyrique,Stevenson,Groin,,Questionable,Groin,,Limited Participation in Practice,,REG
+2026,REG,CHI,12,00-0039459,T,Theo Benedet,Theo,Benedet,,,,Quadricep,,Full Participation in Practice,,REG
+2026,REG,CIN,12,00-0033523,DT,Jonathan Allen,Jonathan,Allen,,,,Not injury related - resting player,,Limited Participation in Practice,,REG
+2026,REG,CIN,12,00-0034446,CB,Jalen Davis,Jalen,Davis,Hamstring,,Doubtful,Hamstring,,Full Participation in Practice,,REG
+2026,REG,CIN,12,00-0037193,S,Bryan Cook,Bryan,Cook,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,CIN,12,00-0035702,G,Dalton Risner,Dalton,Risner,Knee,Knee,Out,Knee,Knee,Did Not Participate In Practice,,REG
+2026,REG,CIN,12,00-0035683,DT,Dexter Lawrence,Dexter,Lawrence,,,,Not injury related - resting player,,Did Not Participate In Practice,,REG
+2026,REG,CIN,12,00-0034800,DT,B.J. Hill,Bobby,Hill,,,,Not injury related - resting player,,Did Not Participate In Practice,,REG
+2026,REG,CLE,12,00-0033876,DE,Derek Barnett,Derek,Barnett,Hamstring,,Out,Hamstring,,Did Not Participate In Practice,,REG
+2026,REG,CLE,12,00-0035680,LB,Quincy Williams,Quincy,Williams,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,CLE,12,00-0035526,C,Elgton Jenkins,Elgton,Jenkins,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,CLE,12,00-0038574,DE,Isaiah McGuire,Isaiah,McGuire,,,,Calf,,Limited Participation in Practice,,REG
+2026,REG,CLE,12,00-0041049,G,Austin Barber,Austin,Barber,Knee,,Questionable,Knee,,Limited Participation in Practice,,REG
+2026,REG,CLE,12,00-0038715,S,Ronnie Hickman Jr.,Ronnie,Hickman,,,,Concussion,,Full Participation in Practice,,REG
+2026,REG,DAL,12,00-0035705,S,Jalen Thompson,Jalen,Thompson,Hamstring,,Questionable,Hamstring,,Full Participation in Practice,,REG
+2026,REG,DAL,12,00-0040875,CB,Devin Moore,Devin,Moore,Hip,,Questionable,Hip,,Full Participation in Practice,,REG
+2026,REG,DAL,12,00-0040872,LB,Jaishawn Barham,Jaishawn,Barham,,,,Hip,Groin,Full Participation in Practice,,REG
+2026,REG,DAL,12,00-0037839,CB,Cobie Durant,Decobie,Durant,,,,Neck,,Full Participation in Practice,,REG
+2026,REG,DAL,12,00-0038625,LB,Dee Winters,Dee,Winters,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,DAL,12,00-0039167,CB,Joey Porter Jr.,Joey,Porter,,,,Foot,,Full Participation in Practice,,REG
+2026,REG,DAL,12,00-0037270,DE,Otito Ogbonnia,Otito,Ogbonnia,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,DAL,12,00-0040007,G,Tyler Booker,Tyler,Booker,Ankle,,Out,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,DAL,12,00-0035227,S,P.J. Locke,James,Locke,Concussion,,Out,Concussion,,Limited Participation in Practice,,REG
+2026,REG,DAL,12,00-0040725,LB,Donovan Ezeiruaku,Donovan,Ezeiruaku,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,DEN,12,00-0038605,S,JL Skinner,JL,Skinner,,,,Shoulder,,Full Participation in Practice,,REG
+2026,REG,DEN,12,00-0040153,DE,Sai'vion Jones,Sai'vion,Jones,Hamstring,,Out,Hamstring,,Did Not Participate In Practice,,REG
+2026,REG,DEN,12,00-0035663,S,Taylor Rapp,Taylor,Rapp,Quadricep,,Out,Quadricep,,Did Not Participate In Practice,,REG
+2026,REG,DEN,12,00-0036221,S,Brandon Jones,Brandon,Jones,,,,Hamstring,,Full Participation in Practice,,REG
+2026,REG,DET,12,00-0036335,DE,DJ Wonnum,Dennis,Wonnum,Back,,Questionable,Back,,Limited Participation in Practice,,REG
+2026,REG,DET,12,00-0041447,DT,Skyler Gill-Howard,Skyler,Gill-Howard,Knee,,Out,Knee,,Did Not Participate In Practice,,REG
+2026,REG,DET,12,00-0033294,S,Chuck Clark,Charles,Clark,Hamstring,,Questionable,Hamstring,,Limited Participation in Practice,,REG
+2026,REG,DET,12,00-0036124,CB,Khalil Dorsey,Khalil,Dorsey,,,,Wrist,,Full Participation in Practice,,REG
+2026,REG,DET,12,00-0034384,CB,D.J. Reed,Dennis,Reed,,,,Hip,,Full Participation in Practice,,REG
+2026,REG,DET,12,00-0039862,CB,Ennis Rakestraw Jr.,Ennis,Rakestraw,Shoulder,,Out,Shoulder,,Did Not Participate In Practice,,REG
+2026,REG,GB,12,00-0036932,LB,Micah Parsons,Micah,Parsons,Knee,,Questionable,Knee,,Limited Participation in Practice,,REG
+2026,REG,GB,12,00-0034431,LB,Zaire Franklin,Zaire,Franklin,Shin,,Questionable,Shin,,Limited Participation in Practice,,REG
+2026,REG,GB,12,00-0029592,G,Kevin Zeitler,Kevin,Zeitler,Triceps,,Questionable,Triceps,,Limited Participation in Practice,,REG
+2026,REG,GB,12,00-0036658,LB,Isaiah McDuffie,Stevenson,McDuffie,,,,Rib,,Full Participation in Practice,,REG
+2026,REG,GB,12,00-0036551,G,Aaron Banks,Aaron,Banks,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,GB,12,00-0039819,G,Travis Glover,Travis,Glover,Shoulder,,Questionable,Shoulder,,Limited Participation in Practice,,REG
+2026,REG,GB,12,00-0041470,CB,Brandon Cisse,Brandon,Cisse,,,,Rib,,Full Participation in Practice,,REG
+2026,REG,GB,12,00-0037076,C,Sean Rhyan,Sean,Rhyan,Ankle,,Questionable,Ankle,,Limited Participation in Practice,,REG
+2026,REG,HOU,12,00-0031565,DE,Danielle Hunter,Danielle,Hunter,Hamstring,,Out,Hamstring,,Did Not Participate In Practice,,REG
+2026,REG,HOU,12,00-0037457,LB,Jake Hansen,Jake,Hansen,,,,Elbow,,Full Participation in Practice,,REG
+2026,REG,HOU,12,00-0037633,LB,Jacob Hummel,Jacob,Hummel,Abdomen,Groin,Questionable,Abdomen,Groin,Full Participation in Practice,,REG
+2026,REG,HOU,12,00-0032071,T,Trent Brown,Trenton,Brown,,,,Wrist,,Full Participation in Practice,,REG
+2026,REG,HOU,12,00-0037130,S,Reed Blankenship,Reed,Blankenship,,,,Hand,,Full Participation in Practice,,REG
+2026,REG,HOU,12,00-0038127,DE,Logan Hall,Logan,Hall,,,,Hip,Shoulder,Full Participation in Practice,,REG
+2026,REG,HOU,12,00-0032759,DT,Sheldon Rankins,Sheldon,Rankins,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,HOU,12,00-0039343,CB,Kamari Lassiter,Kamari,Lassiter,,,,Wrist,,Full Participation in Practice,,REG
+2026,REG,HOU,12,00-0039857,T,Blake Fisher,Blake,Fisher,,,,Thumb,,Full Participation in Practice,,REG
+2026,REG,HOU,12,00-0041532,G,Keylan Rutledge,Keylan,Rutledge,Neck,Shoulder,Out,Neck,Shoulder,Did Not Participate In Practice,,REG
+2026,REG,IND,12,00-0034573,CB,Charvarius Ward,Charvarius,Ward,Knee,,Out,Knee,,Did Not Participate In Practice,,REG
+2026,REG,IND,12,00-0033952,DT,Grover Stewart,Grover,Stewart,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,IND,12,00-0035674,DT,Jerry Tillery,Jerry,Tillery,Calf,,Out,Calf,,Did Not Participate In Practice,,REG
+2026,REG,IND,12,00-0037753,CB,Cam Taylor-Britt,Cam,Taylor-Britt,,,,Groin,,Full Participation in Practice,,REG
+2026,REG,IND,12,00-0037190,CB,Sauce Gardner,Ahmad,Gardner,,,,Calf,,Full Participation in Practice,,REG
+2026,REG,IND,12,00-0037757,T,Bernhard Raimann,Bernhard,Raimann,,,,Concussion,,Full Participation in Practice,,REG
+2026,REG,IND,12,00-0040163,T,Jalen Travis,Jalen,Travis,Knee,,Out,Knee,,Did Not Participate In Practice,,REG
+2026,REG,JAX,12,00-0036655,T,Cole Van Lanen,Cole,Van Lanen,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,JAX,12,00-0039353,CB,Jarrian Jones,Jarrian,Jones,,,,Chest,,Full Participation in Practice,,REG
+2026,REG,JAX,12,00-0034473,LB,Dennis Gardeck,Dennis,Gardeck,,,,Neck,,Limited Participation in Practice,,REG
+2026,REG,JAX,12,00-0040329,DE,BJ Green II,BJ,Green,Forearm,,Out,Forearm,,Full Participation in Practice,,REG
+2026,REG,JAX,12,00-0036975,T,Walker Little,Walker,Little,,,,Knee,,Limited Participation in Practice,,REG
+2026,REG,JAX,12,00-0036985,C,Robert Hainsey,Robert,Hainsey,Knee,,Questionable,Knee,,Limited Participation in Practice,,REG
+2026,REG,JAX,12,00-0040227,C,Jonah Monheim,Jonah,Monheim,,,,Ankle,,Limited Participation in Practice,,REG
+2026,REG,JAX,12,00-0035112,G,Patrick Mekari,Patrick,Mekari,Back,,Out,Back,,Limited Participation in Practice,,REG
+2026,REG,JAX,12,00-0034657,DT,Matt Dickerson,Matthew,Dickerson,,,,Neck,,Limited Participation in Practice,,REG
+2026,REG,JAX,12,00-0040342,DE,Danny Striggow,Danny,Striggow,,,,Concussion,,Full Participation in Practice,,REG
+2026,REG,KC,12,00-0040748,DT,Omarr Norman-Lott,Omarr,Norman-Lott,Knee,,Out,Knee,,Limited Participation in Practice,,REG
+2026,REG,KC,12,00-0041543,CB,Mansoor Delane,Mansoor,Delane,,,,Shoulder,,Full Participation in Practice,,REG
+2026,REG,KC,12,00-0036660,G,Trey Smith,Henry,Smith,,,,Concussion,,Full Participation in Practice,,REG
+2026,REG,KC,12,00-0041545,DT,Peter Woods,Peter,Woods,Neck,,Questionable,Neck,,Full Participation in Practice,,REG
+2026,REG,KC,12,00-0036557,T,Jaylon Moore,Jaylon,Moore,Ankle,,Out,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,LA,12,00-0039784,G,Justin Dedich,Justin,Dedich,,,,Hand,,Full Participation in Practice,,REG
+2026,REG,LA,12,00-0036349,S,Kam Curl,Kamren,Curl,,,,Toe,,Limited Participation in Practice,,REG
+2026,REG,LA,12,00-0033868,LB,Myles Garrett,Myles,Garrett,,,,Knee,Not injury related - resting player,Limited Participation in Practice,,REG
+2026,REG,LA,12,00-0031388,DT,Aaron Donald,Aaron,Donald,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,LA,12,00-0037191,CB,Trent McDuffie,Trent,McDuffie,,,,Back,,Full Participation in Practice,,REG
+2026,REG,LA,12,00-0037587,LB,Nate Landman,Nate,Landman,,,,Toe,,Full Participation in Practice,,REG
+2026,REG,LA,12,00-0039058,G,Steve Avila,Steve,Avila,Hamstring,,Out,Hamstring,,Did Not Participate In Practice,,REG
+2026,REG,LA,12,00-0039138,DT,Kobie Turner,Kobie,Turner,,,,Groin,,Full Participation in Practice,,REG
+2026,REG,LA,12,00-0034114,C,Coleman Shelton,Coleman,Shelton,Hamstring,,Out,Hamstring,,Did Not Participate In Practice,,REG
+2026,REG,LA,12,00-0039137,LB,Byron Young,Byron,Young,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,LAC,12,00-0031040,DE,Khalil Mack,Khalil,Mack,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,LAC,12,00-0038553,LB,Daiyan Henley,Daiyan,Henley,Knee,,Out,Knee,,Did Not Participate In Practice,,REG
+2026,REG,LAC,12,00-0036181,DT,Teair Tart,Teair,Tart,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,LAC,12,00-0039366,CB,Tarheeb Still,Tarheeb,Still,Ankle,,Questionable,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,LAC,12,00-0038414,S,Kendall Williamson,Kendall,Williamson,Calf,,Questionable,Calf,,Limited Participation in Practice,,REG
+2026,REG,LAC,12,00-0039111,DE,Tuli Tuipulotu,Tuli,Tuipulotu,Ankle,,Questionable,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,LAC,12,00-0037320,CB,Deane Leonard,Deane,Leonard,,,,Groin,,Did Not Participate In Practice,,REG
+2026,REG,LAC,12,00-0033546,DT,Dalvin Tomlinson,Dalvin,Tomlinson,Knee,,Questionable,Knee,,Limited Participation in Practice,,REG
+2026,REG,LAC,12,00-0041544,DE,Akheem Mesidor,Akheem,Mesidor,Ankle,,Doubtful,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,LV,12,00-0039735,G,Jackson Powers-Johnson,Jackson,Powers-Johnson,Achilles,,Out,Achilles,,Limited Participation in Practice,,REG
+2026,REG,LV,12,00-0036922,DE,Patrick Johnson,Patrick,Johnson,Stinger,,Questionable,Stinger,,Full Participation in Practice,,REG
+2026,REG,LV,12,00-0038594,CB,Darrell Luter Jr.,Darrell,Luter,Knee,Hamstring,Questionable,Knee,Hamstring,Limited Participation in Practice,,REG
+2026,REG,LV,12,00-0033381,DT,Adam Butler,Adam,Butler,Concussion,,Out,Concussion,,Did Not Participate In Practice,,REG
+2026,REG,LV,12,00-0040199,DT,JJ Pegues,Jeremiah,Pegues,Elbow,,Questionable,Elbow,,Full Participation in Practice,,REG
+2026,REG,LV,12,00-0037074,LB,Quay Walker,Jaquavian,Walker,,,,Hand,,Full Participation in Practice,,REG
+2026,REG,LV,12,00-0041534,DT,Tim Keenan III,Timothy,Keenan,Knee,,Out,Knee,,Did Not Participate In Practice,,REG
+2026,REG,LV,12,00-0040169,DT,Tonka Hemingway,Terrell,Hemingway,Stinger,,Out,Stinger,,Did Not Participate In Practice,,REG
+2026,REG,MIA,12,00-0034779,LB,Ronnie Harrison,Ronnie,Harrison,Hamstring,,Questionable,Hamstring,,Limited Participation in Practice,,REG
+2026,REG,MIA,12,00-0039156,CB,Julius Brents,Julius,Brents,Neck,Shoulder,Out,Neck,Shoulder,Did Not Participate In Practice,,REG
+2026,REG,MIA,12,00-0040182,S,Dante Trader Jr.,Dante,Trader,,,,Shoulder,Groin,Full Participation in Practice,,REG
+2026,REG,MIA,12,00-0039383,CB,Jaylin Simpson,Jaylin,Simpson,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,MIA,12,00-0041159,DE,Rodney McGraw,Rodney,McGraw,,,,Shoulder,,Full Participation in Practice,,REG
+2026,REG,MIA,12,00-0036248,T,Austin Jackson,Austin,Jackson,,,,Elbow,Knee,Limited Participation in Practice,,REG
+2026,REG,MIA,12,00-0041522,LB,Jacob Rodriguez,Jacob,Rodriguez,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,MIA,12,00-0040066,LB,Jackson Woodard,Ernest,Woodard,,,,Hand,,Full Participation in Practice,,REG
+2026,REG,MIN,12,00-0029606,S,Harrison Smith,Harrison,Smith,Thigh,,Questionable,Thigh,,Limited Participation in Practice,,REG
+2026,REG,MIN,12,00-0036222,CB,Isaiah Rodgers,Isaiah,Rodgers,Thigh,,Out,Thigh,,Did Not Participate In Practice,,REG
+2026,REG,MIN,12,00-0036616,T,Christian Darrisaw,Christian,Darrisaw,Shoulder,,Out,Shoulder,,Did Not Participate In Practice,,REG
+2026,REG,MIN,12,00-0038778,DT,Jalen Redmond,Jalen,Redmond,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,NE,12,00-0034778,CB,Carlton Davis III,Carlton,Davis,Knee,,Out,Knee,,Did Not Participate In Practice,,REG
+2026,REG,NE,12,00-0036979,G,Alijah Vera-Tucker,Solomon,Vera-Tucker,Hamstring,,Questionable,Hamstring,,Limited Participation in Practice,,REG
+2026,REG,NE,12,00-0036981,DT,Christian Barmore,Christian,Barmore,Knee,,Questionable,Knee,,Did Not Participate In Practice,,REG
+2026,REG,NE,12,00-0037413,C,Ben Brown,Timothy,Brown,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,NE,12,00-0039828,T,Walter Rouse,Walter,Rouse,Concussion,,Questionable,Concussion,,Full Participation in Practice,,REG
+2026,REG,NO,12,00-0038601,T,Asim Richards,Asim,Richards,Knee,,Questionable,Knee,,Limited Participation in Practice,,REG
+2026,REG,NO,12,00-0037250,CB,Martin Emerson,Martin,Emerson,,,,Concussion,,Full Participation in Practice,,REG
+2026,REG,NO,12,00-0035668,G,David Edwards,David,Edwards,,,,Hamstring,,Limited Participation in Practice,,REG
+2026,REG,NO,12,00-0035242,C,Erik McCoy,Erik,McCoy,,,,Biceps,,Full Participation in Practice,,REG
+2026,REG,NO,12,00-0036927,LB,Pete Werner,Pete,Werner,,,,Hamstring,,Full Participation in Practice,,REG
+2026,REG,NO,12,00-0039339,T,Taliese Fuaga,Taliese,Fuaga,Knee,,Questionable,Knee,,Limited Participation in Practice,,REG
+2026,REG,NYG,12,00-0031270,DT,Shelby Harris,Shelby,Harris,Illness,,Out,Illness,,Did Not Participate In Practice,,REG
+2026,REG,NYG,12,00-0034248,S,Elijah Campbell,Elijah,Campbell,Hamstring,,Out,,,,,REG
+2026,REG,NYG,12,00-0036998,S,Jevon Holland,Jevon,Holland,,,,Elbow,,Full Participation in Practice,,REG
+2026,REG,NYG,12,00-0039821,CB,Andru Phillips,Andru,Phillips,Neck,,Questionable,Illness,,Limited Participation in Practice,,REG
+2026,REG,NYG,12,00-0040677,LB,Abdul Carter,Abdul,Carter,,,,Calf,Illness,Limited Participation in Practice,,REG
+2026,REG,NYG,12,00-0041509,LB,Arvell Reese,Arvell,Reese,,,,Back,,Full Participation in Practice,,REG
+2026,REG,NYJ,12,00-0039886,DT,T'Vondre Sweat,T'Vondre,Sweat,Knee,,Questionable,Knee,,Full Participation in Practice,,REG
+2026,REG,NYJ,12,00-0034782,DT,Harrison Phillips,Harrison,Phillips,Ankle,,Questionable,Ankle,,Limited Participation in Practice,,REG
+2026,REG,NYJ,12,00-0037255,G,Dylan Parham,Dylan,Parham,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,NYJ,12,00-0036902,DE,Joseph Ossai,Joseph,Ossai,,,,Ankle,Foot,Full Participation in Practice,,REG
+2026,REG,NYJ,12,00-0033051,DT,David Onyemata,Ebuka,Onyemata,Abdomen,,Out,Abdomen,,Full Participation in Practice,,REG
+2026,REG,PHI,12,00-0032580,CB,Jonathan Jones,Jonathan,Jones,Ankle,,Out,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,PHI,12,00-0036224,LB,Jonathan Greenard,Jonathan,Greenard,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,PHI,12,00-0038386,DT,Jalen Carter,Jalen,Carter,,,,Quadricep,,Full Participation in Practice,,REG
+2026,REG,PHI,12,00-0038116,LB,Arnold Ebiketie,Arnold,Ebiketie,Oblique,,Out,Oblique,,Did Not Participate In Practice,,REG
+2026,REG,PHI,12,00-0036501,CB,Michael Carter II,Michael,Carter,,,,Abdomen,,Full Participation in Practice,,REG
+2026,REG,PHI,12,00-0040013,LB,Smael Mondon Jr.,Smael,Mondon,,,,Ankle,,Limited Participation in Practice,,REG
+2026,REG,PHI,12,00-0039888,CB,Quinyon Mitchell,Quinyon,Mitchell,,,,Hamstring,,Full Participation in Practice,,REG
+2026,REG,PHI,12,00-0039140,CB,Kelee Ringo,Kelee,Ringo,,,,Neck,,Full Participation in Practice,,REG
+2026,REG,PIT,12,00-0027969,DT,Cameron Heyward,Cameron,Heyward,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,PIT,12,00-0034277,S,DeShon Elliott,Armentae,Elliott,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,PIT,12,00-0036333,LB,Alex Highsmith,Alex,Highsmith,Ankle,,Out,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,PIT,12,00-0035286,LB,Cole Holcomb,Cole,Holcomb,Heel,,Questionable,Heel,,Limited Participation in Practice,,REG
+2026,REG,PIT,12,00-0041396,G,Gennings Dunker,Gennings,Dunker,Knee,,Out,Knee,,Full Participation in Practice,,REG
+2026,REG,PIT,12,00-0038577,LB,Nick Herbig,Nick,Herbig,,,,Hip,Ribs,Full Participation in Practice,,REG
+2026,REG,SEA,12,00-0031411,LB,DeMarcus Lawrence,DeMarcus,Lawrence,,,,Shoulder,,Full Participation in Practice,,REG
+2026,REG,SEA,12,00-0037821,T,Charles Cross,Charles,Cross,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,SEA,12,00-0036994,LB,Ernest Jones,Ernest,Jones,,,,Knee,,Full Participation in Practice,,REG
+2026,REG,SEA,12,00-0034342,G,Quenton Nelson,Quenton,Nelson,Knee,,Out,Knee,,Did Not Participate In Practice,,REG
+2026,REG,SEA,12,00-0039020,G,Anthony Bradford,Anthony,Bradford,,,,Knee,Illness,Full Participation in Practice,,REG
+2026,REG,SEA,12,00-0032387,DT,Jarran Reed,Jarran,Reed,Toe,,Out,Toe,,Did Not Participate In Practice,,REG
+2026,REG,SEA,12,00-0031933,DT,Leonard Williams,Leonard,Williams,,,,Stinger,,Full Participation in Practice,,REG
+2026,REG,SEA,12,00-0037812,T,Abraham Lucas,Abraham,Lucas,Ankle,,Out,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,SEA,12,00-0038764,LB,Patrick O'Connell,Patrick,O'Connell,,,,Toe,,Full Participation in Practice,,REG
+2026,REG,SEA,12,00-0034350,LB,Uchenna Nwosu,Anon,Nwosu,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,SF,12,00-0034391,S,Siran Neal,Siran,Neal,Knee,Foot,Questionable,Knee,Foot,Limited Participation in Practice,,REG
+2026,REG,SF,12,00-0036563,CB,Deommodore Lenoir,Deommodore,Lenoir,,,,Foot,,Full Participation in Practice,,REG
+2026,REG,SF,12,00-0041061,G,Carver Willis,Carver,Willis,,,,Illness,,Full Participation in Practice,,REG
+2026,REG,SF,12,00-0040152,CB,Upton Stout,Upton,Stout,Shoulder,Neck,Questionable,Shoulder,Neck,Limited Participation in Practice,,REG
+2026,REG,SF,12,00-0035829,T,Austen Pleasants,Austen,Pleasants,Knee,,Questionable,Knee,,Full Participation in Practice,,REG
+2026,REG,SF,12,00-0041556,DE,Romello Height,Romello,Height,,,,Hand,,Full Participation in Practice,,REG
+2026,REG,SF,12,00-0034982,LB,Dre Greenlaw,Keaundre,Greenlaw,Neck,,Questionable,Neck,,Limited Participation in Practice,,REG
+2026,REG,SF,12,00-0027857,T,Trent Williams,Trenton,Williams,,,,Not injury related - resting player,,Full Participation in Practice,,REG
+2026,REG,SF,12,00-0036341,DE,Khalid Kareem,Khalid,Kareem,,,,Ankle,,Full Participation in Practice,,REG
+2026,REG,SF,12,00-0040660,DE,Mykel Williams,Mykel,Williams,,,,Hand,,Full Participation in Practice,,REG
+2026,REG,TB,12,00-0035942,LB,Christian Rozeboom,Christian,Rozeboom,Finger,,Questionable,Finger,,Full Participation in Practice,,REG
+2026,REG,TB,12,00-0040747,CB,Benjamin Morrison,Benjamin,Morrison,Hamstring,Back,Out,Hamstring,Back,Did Not Participate In Practice,,REG
+2026,REG,TB,12,00-0036411,S,Antoine Winfield Jr.,Antoine,Winfield,Ankle,,Out,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,TB,12,00-0040143,CB,Jacob Parrish,Jacob,Parrish,,,,Back,,Full Participation in Practice,,REG
+2026,REG,TB,12,00-0039051,CB,Josh Hayes,Josh,Hayes,Knee,,Out,Knee,,Full Participation in Practice,,REG
+2026,REG,TB,12,00-0041502,LB,Josiah Trotter,Josiah,Trotter,,,,Oblique,,Full Participation in Practice,,REG
+2026,REG,TB,12,00-0039049,LB,SirVocea Dennis,SirVocea,Dennis,Back,Back,Questionable,Back,Back,Did Not Participate In Practice,,REG
+2026,REG,TB,12,00-0040384,DT,Elijah Simmons,Elijah,Simmons,Concussion,,Questionable,Concussion,,Full Participation in Practice,,REG
+2026,REG,TEN,12,00-0036869,T,Dan Moore Jr.,Dan,Moore,Knee,,Questionable,Knee,,Limited Participation in Practice,,REG
+2026,REG,TEN,12,00-0040503,LB,Dorian Mausi,Dorian,Mausi,,,,Knee,Foot,Full Participation in Practice,,REG
+2026,REG,TEN,12,00-0040141,S,Kevin Winston Jr.,Kevin,Winston,,,,Shoulder,,Full Participation in Practice,,REG
+2026,REG,TEN,12,00-0034805,DE,John Franklin-Myers,John,Franklin-Myers,,,,Back,,Full Participation in Practice,,REG
+2026,REG,TEN,12,00-0036421,S,Terrell Burgess,Terrell,Burgess,Knee,,Out,Knee,,Did Not Participate In Practice,,REG
+2026,REG,TEN,12,00-0037155,S,Tony Adams,Tony,Adams,,,,Illness,,Full Participation in Practice,,REG
+2026,REG,TEN,12,00-0040881,G,Fernando Carmona,Fernando,Carmona,Ankle,,Questionable,Ankle,,Full Participation in Practice,,REG
+2026,REG,TEN,12,00-0037758,CB,Cordale Flott,Cordale,Flott,Neck,,Out,Neck,,Did Not Participate In Practice,,REG
+2026,REG,WAS,12,00-0036375,CB,Amik Robertson,Amik,Robertson,Ankle,,Out,Ankle,,Did Not Participate In Practice,,REG
+2026,REG,WAS,12,00-0035279,DE,Charles Omenihu,Charles,Omenihu,,,,Rib,,Full Participation in Practice,,REG
+2026,REG,WAS,12,00-0039149,S,Quan Martin,Jartavius,Martin,,,,Shoulder,,Full Participation in Practice,,REG
+2026,REG,WAS,12,00-0033831,T,Andrew Wylie,Andrew,Wylie,,,,Hip,,Full Participation in Practice,,REG
+2026,REG,WAS,12,00-0041028,LB,Sonny Styles,Alex,Styles,,,,Ankle,,Full Participation in Practice,,REG
